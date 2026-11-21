@@ -45,4 +45,37 @@ There is an open arc where this continuous representative is bounded away from z
 
 **What worked.** The interior multiplier has coefficient \(1/2\) on highly separated frequencies; the balanced-frequency term has an absolutely convergent Fourier expansion by convexity and finite Dirichlet energy. The hypothetical core has a \(C^1\) open arc.
 
-**Remaining step.** The earlier determinant obstruction excludes a \(C^{1,1}\) arc. Continuity of the derivative alone leaves a regularity gap. Equation (4) has an elliptic first variation where \(f\ne0\); converting it to Hölder and then differentiable regularity is pursued separately.
+**Where it stops.** The earlier determinant obstruction excludes a \(C^{1,1}\) arc. Continuity of the derivative alone leaves a regularity gap.
+
+## Experiment 3. Ellipticity on a nonvanishing arc
+
+The local Hardy-space estimate in the [companion bootstrap proof](dirichlet-multiplier-bootstrap.md) uses the following structure. Project to strictly positive Fourier frequencies. The square term becomes the coanalytic Toeplitz operator \(v\mapsto P_+(\bar f v)\) applied to \(f\). On the same output, the nonconstant part of \(T\) becomes the operator
+\[
+        (K_f v)_n=\sum_{l\ge1}\frac l{n+l}\,v_{n+l}\overline {a_l}.
+\]
+It is Hilbert–Schmidt on every positive-order Hardy–Sobolev space, since its squared Hilbert–Schmidt norm is bounded by \(\sum_l |a_l|^2\sum_{n\ge1}l^2/(n+l)^2\le C\sum l|a_l|^2\); monotonic weights can only improve this bound. After localizing on a small continuous arc and freezing the nonzero Toeplitz coefficient, the high-\(l\) tail of \(K_f\) and the oscillation of the Toeplitz coefficient are small, while the finite-\(l\) part and cutoff commutators gain a derivative. The localized boundary factor therefore belongs to \(H^{0.9}\), giving local \(C^{0.39}\). The min/max multiplier defining \(T(f,f)\) maps \(C^\alpha\) locally into every noninteger \(C^\sigma\), \(\sigma<2\alpha\), for \(0<\alpha<1\). This follows by separating comparable and separated dyadic input frequencies. In the separated range the multiplier contributes the smaller scale divided by the larger; in the comparable range the product has size \(O(2^{-2\alpha m})\) at dyadic input level \(m\). Taking \(\alpha=0.39\), (4) gives \(C^{0.76}\) for the positive modulus squared. The real part of the outer logarithm is \(\log|f^*|\), so by local boundedness of the Hilbert transform on noninteger Hölder spaces and smoothness of its kernel away from the diagonal, \(f\) is \(C^{0.76}\) on a smaller arc. The same reasoning applies with any slightly smaller exponent.
+
+**What worked.** Projection to positive frequencies makes the potentially nonsmooth quadratic term a compact operator in the unknown high-frequency factor. The stable inverse is local to an arc where the boundary modulus is positive.
+
+## Experiment 4. One further derivative excludes the convex core
+
+Choose \(\alpha=0.75\) on a closed subarc of the \(C^{0.76}\) arc. The holomorphic \(f\) has \(C^\alpha\) continuation up to this arc from inside the disk by local Poisson estimates. Therefore \(q\) is \(C^\alpha\) in the closed conformal collar locally. Even reflection and the homogeneous Neumann condition give \(W\in C^{2,\alpha}\) up to the wall by Schauder estimates.
+
+In (2) the commutator remainder now belongs locally to \(C^{1,\alpha}\). Here are the kernel details, allowing for just \(C^\alpha\) regularity of \(q\). Smooth cutoff and distant-angular terms have the asserted regularity. For the near-boundary term, absorb the smooth factor \(e^{2y}\) into \(b(\theta,y)=e^{2y}W(\theta,y)\), so \(b(\theta,0)=W(\theta,0)\). For small \(y\) the integrand remainder is
+\[
+ E_y(x)=\int K_y(x-t)\,Q(t,y)[b(t,y)-b(x,0)]\,dt,\qquad Q(t,y)=|f(e^{-y+it})|^2.
+\]
+For each output point \(x\) and each derivative order \(m=1,2\), first differentiate this formula in \(x\) with \(y>0\), then split off the constant \(Q(x,0)\) in each resulting integral. For the part where it is constant, \(\partial_x^m E_y=Q(x,0)\int K_y(x-t)\partial_t^m b(t,y)\,dt\) in this pointwise computation, by \(\int K_y=0\) and integration by parts. For localized estimates multiply the integrand by a fixed cutoff equal to one on a neighborhood of the output subarc; the remote pieces are smooth-kernel errors. Subtracting the constant or the boundary value of \(\partial_t^m b\) and using its Hölder continuity controls this part by \(C y^{\alpha-1}\). For the remaining terms one uses \(|Q(t,y)-Q(x,0)|\le C(y+|x-t|)^\alpha\), \(|b(t,y)-b(x,0)|\le C(y+|x-t|)\), bounded derivatives of \(b(x,0)\) through order two, and \(|\partial_x^p K_y(x-t)|\le C_p(y+|x-t|)^{-2-p}\). It follows that uniformly on the output subarc
+\[
+       |\partial_x E_y|\le C y^{\alpha-1},\qquad
+       |\partial_x^2 E_y|\le C y^{\alpha-2}.
+\]
+The first estimate permits differentiation under the \(y\) integral. For the difference of first derivatives at distance \(\delta\), integrate the first estimate on \(0<y<\delta\) and the second, multiplied by \(\delta\), on \(\delta<y<1\). The result is \(O(\delta^\alpha)\), proving the improved regularity of \(R\).
+
+Equations (1)–(3) now give \(B(f)=|f^*|^2+T(f,f)\in C^{1,\alpha}\) on a smaller arc. The same dyadic bilinear bound as above gives \(T(f,f)\in C^{1,1/2}\) at \(\alpha=0.75\). Hence the positive \(|f^*|^2\) is \(C^{1,0.4}\) there. The local Hilbert transform of \(\log|f^*|\) gives the same regularity for \(f^*\), so \(F(e^{i\theta})\) is a regular \(C^{2,0.4}\) parametrization of that core arc. This contradicts the no-\(C^{1,1}\)-arc theorem from the limiting-core analysis.
+
+**Consequence, using the companion local Hardy-space estimate.** For every fixed wavenumber, traveling incident wave and complex measured far field, the planar convex \(C^2\) sound-hard fiber is finite. The true obstacle itself need not be convex in this formulation. The conclusion permits distinct members in the resulting finite list.
+
+**What worked.** One additional differentiation of the localized Neumann kernel only uses the Hölder regularity already obtained. It rules out the rough core required by an infinite convex family.
+
+**Where it stops.** The finite Dirichlet estimate for the conformal derivative uses convexity. A general Jordan core can fail the bounded conformal potential and monotonic tangent-angle estimates that begin the argument.
