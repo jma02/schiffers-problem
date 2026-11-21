@@ -6,6 +6,14 @@ specified incident directions separately. A finite set of incident
 directions does not give an open set in the product of spheres, so the
 analytic-continuation remark in the PDF does not give the answer.
 
+**One-wave uniqueness for generic soft references:** fix any single
+\(k,d\) in advance. In every dimension \(N\ge2\), a [residual set of
+sound-soft references is determined against *every* admissible
+competitor](single-soft-generic.md). This holds in the \(C^2\) and the
+smooth embedding topologies. It is genericity of the **reference**,
+not a restriction on the competitor or a uniqueness theorem for every
+reference. No second illumination or derivative is measured.
+
 **One prescribed sound-soft wave, no shape restriction:** every attainable
 pattern has [only finitely many possible obstacles](finite-soft-fiber.md)
 at the given \(k,d\), in any dimension. For each such first pattern only
@@ -87,6 +95,7 @@ Run from the workspace root:
 - Experiment 26: `python3 -I scratchpad/phase_current.py` and `python3 -I scratchpad/hard_ball_phase.py` (standard library, including a rational certificate).
 - Experiment 27: `python3 -I scratchpad/pencil_control.py` (standard library).
 - Experiment 28: `python3 -I scratchpad/soft_chamber_control.py` (standard library). The checks exercise an exact multi-plane-wave control and the finite-hull argument; finiteness for one plane wave is proved separately.
+- Experiment 29: `python3 -I scratchpad/shape_wall_control.py` (NumPy/SciPy). This compares mixed shape derivatives with independent deformed-disk solves and tests the subleading planar kernel term.
 
 Floating-point results are diagnostics. The conditional proofs do not depend on them.
 
@@ -586,6 +595,27 @@ touching walls loses control when the gap is smaller than the error. A
 gradient estimate up to the physical boundary is essential. Finite does
 not mean one; the ovals are not a counterexample for a single plane wave.
 
+### 29. Can a false soft wall persist when the reference shape changes?
+
+Keep the real plane wave and \(k\) fixed. A false exterior zero
+hypersurface supplies a complex zero at a simple real-part crossing
+of one of countably many rational line segments. If that crossing
+persisted on a shape neighborhood, two independent boundary displacements
+would force a point-source Green function to agree with a multiple of
+the conjugate total field, contradicting its pole. [Derivation, including
+the planar logarithmic term](single-soft-generic.md)
+
+**Worked:** one prescribed wave identifies a residual set of references
+against *all* soft rivals in every dimension. For any smooth reference
+a simple crossing can already be broken by a first- or second-order
+shape variation. Independent centered differences on perturbed disks
+converged to the predicted mixed response, with error
+\(1.73\cdot10^{-7}\) at the finest step. **What failed:** the first
+variation alone leaves a phase ambiguity; in 2D the principal kernel
+term cancels as well. The next, logarithmic term survived, with a
+numerical slope of 4.41003 versus 4.41. None of this excludes a wall
+that exists only at an exceptional, unperturbed reference.
+
 ## What is still missing
 
 The missing condition is still compatibility with the **specified plane
@@ -596,6 +626,8 @@ The 3D bracket now gives a data-dependent test against larger hard
 rivals, but it need not exclude a closed tangent surface or a strictly
 inward one. Even a **finite** fiber and finitely many bad second
 directions for each soft first pattern still allow a distinct pair
-matching a prescribed direction. For planar hard data the corresponding
+matching a prescribed direction. Experiment 29 confines all members
+of any such nontrivial soft fiber to an exceptional set of shapes, but
+does not show that this set contains no collisions. For planar hard data the corresponding
 bounds remain countable. There is no proof that all these fibers are
 singletons or that every prescribed finite experiment is injective.
