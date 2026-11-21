@@ -27,7 +27,7 @@ def solve(A, objective):
     raise ValueError("Simplex did not finish")
 
 
-def optimize(kappa, alpha, steps, ns=200, nv=125):
+def optimize(kappa, alpha, steps, ns=200, nv=125, certificates=False):
     moment = 2 * kappa
     # Use S=X/(2kappa) and V=R-S; reducing X modulo 2pi preserves the bounds.
     S = np.linspace(0, 6.29 / moment, ns + 1)
@@ -44,6 +44,18 @@ def optimize(kappa, alpha, steps, ns=200, nv=125):
     A = np.column_stack((A, np.eye(rows)[:, 1:]))
     phase = np.r_[np.exp(1j*moment*s), np.zeros(rows-1)]
     wall = []
+    if certificates:
+        import json
+        residual = 1-alpha*phase
+        residual[-rows+1:] = 0
+        table = []
+        for j in range(steps):
+            direction = np.exp(-2j*np.pi*j/steps)
+            dual, basis, weights = solve(A, (direction*residual).real)
+            table.append([max(0, round(value * 10**8)) for value in dual[1:]])
+        with open("shifted-equilibrium-duals.json","w") as output:
+            json.dump(table, output, separators=(",",":"))
+        return "Stored dual multipliers, scaled by 10^8"
     for j in range(steps):
         direction = np.exp(-2j*np.pi*j/steps)
         dual, basis, weights = solve(A, (direction*phase).real)
@@ -70,4 +82,4 @@ if __name__ == "__main__":
     k = float(sys.argv[1]) if len(sys.argv)>1 else .365
     alpha = complex(float(sys.argv[2]),float(sys.argv[3])) if len(sys.argv)>3 else 1.0428-.2938j
     steps = int(sys.argv[4]) if len(sys.argv)>4 else 64
-    print(optimize(k, alpha, steps))
+    print(optimize(k, alpha, steps, certificates="--write-duals" in sys.argv))
