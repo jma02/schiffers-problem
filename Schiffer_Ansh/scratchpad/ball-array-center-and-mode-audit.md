@@ -69,3 +69,32 @@ In \(N\ge3\) the joint exterior of any two arrays is connected. A slightly enlar
 Once one true ball and one rival ball match exactly, its individual outgoing layer can be subtracted if one collar patch is accessible. The difference of the two outgoing local fields equals the negative sum of all other differences in that patch. The latter is regular on a neighborhood of the entire closed matched ball since it is disjoint from both residual families. The collar is connected, so gluing extends the local outgoing difference through the ball; an entire outgoing Helmholtz field vanishes. In particular this subtraction is always possible in \(N\ge3\).
 
 The residual illumination is then the plane wave **plus** the common outgoing field of the removed ball. Its source is still present in that incoming term. Kelvin inversion about an unremoved ball maps such sources toward the removed center and can produce continuation barriers outside the convex hull of the residual centers. The previous convex-hull proof does not simply iterate on the subtracted far field. If the recovered vertices already include every true center, no such step is needed. For a general full-affine-dimensional array with interiors, or axial illumination of a collinear chain, this argument does not establish unrestricted layer stripping.
+
+## Experiment 5. Unknown Dirichlet and Neumann labels on each round component
+
+The convex-position result of Experiments 1–2 identifies the centers, radii and individual labels of a true ball array against every finite rival ball array, even when the label of each component can independently be Dirichlet or Neumann in both arrays. Here are the changes needed for the Neumann wall.
+
+At a Neumann sphere \(V_t(0)=hV(0)\), \(h=(N-2)/2\). The inward reflected function at time \(t\ge0\) has derivative \(-hV(0)\) at zero. To reflect, use \(Tf(t)=f(t)+\int_0^t K(t,s)f(s)\,ds\). Put \(q_0(t)=q(t),\ q_1(t)=q(-t)\). Choose
+\[
+ K_{tt}-K_{ss}=(q_0(s)-q_1(t))K,\quad
+ K(t,t)=-2h+\tfrac12\int_0^t(q_0-q_1)(u)\,du,\quad K_s(t,0)=hK(t,0).
+\]
+Twice integrating by parts gives \((\partial_t^2+q_1)Tf=T(\partial_t^2+q_0)f\) for \(f'(0)=hf(0)\). The initial values are \((Tf)(0)=f(0)\) and \((Tf)'(0)=-hf(0)\). Applied to the total field this produces its reflection, by agreement near the sphere with the analytic Cauchy extension. For these round analytic walls with analytic homogeneous boundary data, local analytic regularity up to the wall (or the same cylinder reflection and matching of the value and first derivative) gives the required initial matching. The construction commutes with every angular derivative.
+
+For completeness the kernel problem is directly Volterra. Set \(\xi=(t+s)/2,\ \eta=(t-s)/2\), \(M=q_0(\xi-\eta)-q_1(\xi+\eta)\), \(g(\xi)=K(\xi,0)\) in these coordinates, so \(g\) is the prescribed diagonal value. Put \(B(v)=K(v,v)\). Integrating \(K_{\xi\eta}=MK\) and the Robin condition gives
+\[
+\begin{split}
+ B(v)&=e^{-2hv}g(0)+2\int_0^v e^{-2h(v-u)}
+    \left[g'(u)+\int_0^u M(u,z)K(u,z)\,dz\right]du,\\
+ K(\xi,\eta)&= B(\eta)+g(\xi)-g(\eta)+
+    \int_\eta^\xi\int_0^\eta M(u,z)K(u,z)\,dz\,du .
+\end{split}
+\]
+On \(0\le\eta\le\xi\le T\), substituting the first identity in the second bounds the linear integral operator by \(C_T\int_0^\xi\sup_{z\le u}|K(u,z)|\,du\). Successive approximations thus converge with a factorial denominator on every finite triangle. The integral identities give the differentiated kernel by the same argument. This supplies the finite real radial reflection used in the hull argument for every mix of labels.
+
+At a missing exposed center with a Neumann sphere, the cap instead gives \(X\cdot\nabla U(X)=0\). Differentiation of either Green layer costs only a polynomial in \(e^s\) on the previously constructed complex strip. The incident differentiated factor is \(ik(X\cdot d)e^{ikX\cdot d}\). The same choice \(\ell_t\cdot d<0\) gives \(|X\cdot d|\ge a_i|\ell_t\cdot d|\sinh s\), so the contradiction survives.
+
+For two concentric observed radii allow independent Dirichlet or Robin conditions at each endpoint of the finite radial interval, always using the derivative in increasing \(t\). All \(L^pV=\Delta_\omega^pV\) satisfy those same endpoint conditions. The resulting regular self-adjoint Sturm–Liouville eigenbasis has the same eventual quadratic eigenvalues. The derivative bound on \(J\) still follows by integration by parts and the one-dimensional trace inequality
+\(\sum_{\partial J}|\phi|^2\le\varepsilon\|\phi'\|_2^2+C_\varepsilon\|\phi\|_2^2\), absorbing the fixed Robin boundary terms. The rest of Experiment 2 applies verbatim. Equal radii with opposite labels give zero Cauchy data on an open cap, an immediate contradiction. An extra rival hard sphere disjoint from the true array provides a regular interior expansion using only the finitely many orders with vanishing derivative of the regular radial Bessel factor, since at fixed \(ka>0\) the high orders have a nonzero derivative by their convergent power series. Again the finite sum decays at infinity.
+
+**What worked.** The one-dimensional logarithmic reflection and endpoint comparison allow Neumann or Dirichlet data independently at each wall. A rival cannot switch a matched label at an exposed center. **Where it stops.** This extension compares arrays of round components. A general sound-hard rival supplies a free normal derivative on its wall, so the scalar zero-curve test in Experiment 3 alone does not imply rotational symmetry for such rivals.
