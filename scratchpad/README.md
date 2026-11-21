@@ -16,6 +16,14 @@ the **reference**, not a restriction on the competitor or a uniqueness
 theorem for every reference. No second illumination or derivative is
 measured.
 
+**Results for a fixed reference, not a generic shape:** almost every
+single incidence [detects precisely which physical boundary points
+admit analytic continuation](incidence-continuation.md), for either
+condition. For a fixed hard obstacle, \(N\) generically chosen directions
+[preserve every boundary component with even one nonanalytic point](hard-components.md).
+If each component has such a point, those \(N\) waves identify the
+obstacle against every hard rival, without a size bound.
+
 **One prescribed sound-soft wave, no shape restriction:** every attainable
 pattern has [only finitely many possible obstacles](finite-soft-fiber.md)
 at the given \(k,d\), in any dimension. For each such first pattern only
@@ -99,6 +107,7 @@ Run from the workspace root:
 - Experiment 28: `python3 -I scratchpad/soft_chamber_control.py` (standard library). The checks exercise an exact multi-plane-wave control and the finite-hull argument; finiteness for one plane wave is proved separately.
 - Experiment 29: `python3 -I scratchpad/shape_wall_control.py` (NumPy/SciPy). This compares mixed shape derivatives with independent deformed-disk solves and tests the subleading planar kernel term.
 - Experiment 30: `python3 -I scratchpad/hard_jet_control.py` (NumPy/SciPy). Tests real control of the compatible second-order field derivatives and compares disjoint Neumann shape variations with direct solves.
+- Experiments 31-32: `python3 -I scratchpad/incidence_barriers.py` (NumPy/SciPy). Compares fixed and moving source singularities and tests tangential rank on an actual hard sphere.
 
 Floating-point results are diagnostics. The conditional proofs do not depend on them.
 
@@ -640,12 +649,53 @@ itself exclude a moving wall. An additional bracket supplies a second
 independent condition. A rank calculation at a disk does not prove
 jet control, let alone uniqueness, at every exceptional reference.
 
+### 31. Can a single physical incidence hide a continuation barrier?
+
+Fix the reference, not the incidence. The incident-angle dependence
+is entire on every continuation ball for all directions, provided a
+positive-measure set of directions reaches that ball. A harmonic
+expansion and a trigonometric Remez estimate give the propagation;
+countably many ball chains and branch comparisons handle loops.
+[Continuation dichotomy and pointwise boundary probes](incidence-continuation.md)
+
+**Worked:** for a conull residual set of single incidences of *each*
+fixed reference, the physical field extends through a wall point exactly
+when the wall is analytic there. Thus even an isolated nonanalytic
+point must remain in every inward rival. **What failed:** continuation
+of the other incidence germs does not impose the other boundary
+conditions on a rival. A bounded common pocket can also carry a
+different branch. In the source control a coefficient of \(10^{-14}\)
+gives an apparent radius of 18.33 at order 10 instead of the true 2;
+real-angle analyticity on a finite strip alone allows genuinely
+moving poles.
+
+### 32. Propagate a single protected point over a whole hard component
+
+For a fixed hard obstacle the real tangential gradients from \(N\)
+generic directions span off a set of dimension at most \(N-3\)
+(empty in 2D). This set cannot separate the boundary component.
+One nonanalytic point forces contact with an inward rival and
+uniqueness of the tangential flows propagates the contact.
+[Fixed-reference theorem and an example analytic except at one point](hard-components.md)
+
+**Worked:** every component containing even one nonanalytic point is
+preserved, without a rival-shape restriction. A strict alternative must
+change a globally analytic component and introduce a new component
+that is not globally analytic. **What failed:** a countable list of
+entire analytic walls does not count all possible \(C^2\) inward walls.
+The sphere control also shows why dropping a direction is not free:
+two hard incident waves in 3D lose rank on a whole equator, whereas
+three coordinate incidences at \(ka=0.8\) have sampled minimum second
+singular value 1.2027.
+
 ## What is still missing
 
 The missing condition is still compatibility with the **specified plane
 wave plus an outgoing field**, not the existence of two interior
 eigenfunctions. For hard obstacles one specific remaining target is a
 strictly inward rival reaching the region where the sign proof fails.
+For the generic \(N\)-direction hard experiment, any such strict rival
+would have to alter a globally analytic component of the reference.
 The 3D bracket now gives a data-dependent test against larger hard
 rivals, but it need not exclude a closed tangent surface or a strictly
 inward one. Even a **finite** fiber and finitely many bad second
