@@ -16,7 +16,7 @@ For physical fields with vanishing columns the weak limit is \(I\) off \(K\) and
 
 Allow at most \(p<\infty\) components, star-shaped about independently varying points and with pairwise distance at least \(\delta>0\). Their Hausdorff limits \(K_i\) are star-shaped about limits of the individual centers. Choose small disjoint neighborhoods \(V_i\) of \(K_i\), each a smooth topological ball, with boundaries in the outer fluid, uniformly separated from all true sets along the subsequence. To construct them, take \(K_i+\overline B_h\) for a fixed sufficiently small \(h>0\); it is star-shaped with respect to every point of the open \(h\)-ball about the original center. Thus its radial function is positive and Lipschitz, and one may choose a smooth radial graph strictly between the offsets of radii \(h\) and \(2h\). The common exterior of the closed \(V_i\) is connected by detouring paths along their disjoint outer collars.
 
-The local flux identity on \(\partial V_i\) is the same as on a measuring sphere. For the true component inside \(V_i\), take its own star center \(b_{j,i}\). Then
+The local flux identity on \(\partial V_i\) is the same as on a measuring sphere. Use \(P_b\) from the [volume certificate](soft-far-field-volume-certificate.md), which includes \((n-2)\Re(\bar U\nabla U)\). The total coefficient after the extra displayed term below is \(n-1\). For the true component inside \(V_i\), take its own star center \(b_{j,i}\). Then
 \[
  \int_{V_i}|\nabla(e^{-ik_j d_j\cdot x}\tilde U_j)|^2
    \le \int_{\partial V_i}

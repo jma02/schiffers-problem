@@ -1,0 +1,93 @@
+# Identify an unknown elliptic transmission sheet and its coupling from one column
+
+Let \(P\) be an unknown affine hyperplane in \(\mathbb R^n\), \(n\ge2\), \(S\subset P\) an unknown full-dimensional filled ellipsoid with center \(c\) and positive quadratic form \(A\) on the tangent plane, and \(0<t<\infty\). The real transmission measure in the weak Helmholtz equation is \(\sigma(y)\,dy\), with
+
+\[
+ \sigma=t[1-(y-c)^TA(y-c)]^{-1/2}\quad (y\in S^\circ),\qquad \sigma=0\quad(y\notin S).
+\]
+
+At every prescribed positive frequency and incident traveling wave, the full complex angular far field identifies \(P,S,t\). An exact ideal Dirichlet plate can also be distinguished and recovered (denote it by \(t=\infty\)). For finite \(t\) in compact nondegenerate parameter families the geometric and coupling inverse is **uniformly Lipschitz** in the measured angular \(L^2\) norm, uniformly over all directions and wave numbers in a fixed compact subinterval of \((0,\infty)\). The constants obtained below are qualitative and depend on the compact parameter family. These assertions concern the exact effective screen model, distinct from the [identification of individual finite granular arrays](elliptic-critical-array-audit.md).
+
+## Experiment 1. Determine the ambient charge and all its active footprint
+
+Use the far-field normalization in which \(F(\omega)=\widehat\mu(k\omega)\), \(U=I-G_k*\mu\), \(\mu=\sigma TU\,dy\) for finite \(t\). Here \(G_k\) is the outgoing fundamental solution of \(-\Delta-k^2\), and \(T\) denotes trace. The charge is a finite complex measure by the weighted trace and Cauchy–Schwarz, and is ambient \(H^{-1}_{\rm loc}\) by the distributional equation. The Dirichlet screen's analogous compact charge is a distribution of ambient order at most one in this Sobolev sense.
+
+Two compact plane-supported charges of ambient \(H^{-1}\) with the same column coincide. Their difference outgoing potential vanishes near infinity by Rellich, hence throughout the connected complement of the union of the two bounded planar supports. Indeed every open chamber of two whole hyperplanes reaches infinity; points of either plane off the supports can first move a small distance into a chamber. The potential vanishes almost everywhere by zero volume of the supports, so its distributional source vanishes. This is the [plane-source reconstruction argument](thin-carrier-data.md). Thus a nonzero charge fixes the unique supporting plane as soon as its support has relative interior. Alternatively, the codimension-two intersection of two different planes has zero ambient \(H^1\) capacity. Once the plane is known, the two observation hemispheres give the tangential transform of the charge on the open frequency disk, with only the known translation phase. Compact support determines its entire continuation and hence the whole charge.
+
+In fact the support of \(\mu\) is **all of \(S\)**. If the charge vanished as a distribution on any relative interior patch, the field would be analytic through that patch. The local trace is zero, by its finite positive coupling law, or directly for the Dirichlet screen. Reflect the field about \(P\) and take the even part. On the patch its trace is zero and its normal derivative is zero by even reflection. Cauchy uniqueness gives zero even part there and throughout the connected plate exterior. On the plane far away its even incident term has unit modulus, whereas the outgoing parts decay, a contradiction. This proves the assertion including the closure of the footprint, without assuming generic incidence or any pointwise lower bound for the trace. It also excludes a zero column. For the ideal Dirichlet case the charge lies in \(H^{-1}\) on the plane and is a monopole: a normal derivative of a nonzero tangential distribution times a delta cannot belong to ambient \(H^{-1}\), as the normal Fourier integral diverges. Alternatively use the continuity of the two zero lip traces in the weak jump formula.
+
+After obtaining \(S\) from the support, the physical field follows from the layer. Vanishing trace on its whole relative interior gives the Dirichlet case and is impossible for finite coupling by full support. Otherwise compute the finite scalar, for example,
+
+\[
+             t=\frac{\int_S\overline{TU}\,d\mu}
+                        {\int_S [1-(y-c)^TA(y-c)]^{-1/2}|TU|^2\,dy}.
+\]
+
+The denominator is strictly positive. The numerator can be interpreted using \(H^{-1},H^1\) duality with a cutoff of the field equal to one near the support in the multiplier sense (i.e. pair \(\mu\) with \(\chi\bar U\), where \(\chi=1\) near \(S\)). The measured charge determines the field including its sign convention.
+
+There is a stronger finite-coupling comparison. Inside \(S^\circ\), \(TU\) is real analytic: its even physical field obeys analytic Robin boundary data on a flat half-space patch with analytic coefficient, or one can restrict the factorially convergent angular expansion at \(\xi=0\) away from the equator. By the preceding no-open-zero argument it is nonzero almost everywhere there. Outside \(S\) the [effective elliptic screen theorem](ellipsoidal-critical-soft-arrays.md) bounds the local dimension of its complex zero set by \(n-2\). Consequently any competitor consisting of a compact Lipschitz hypersurface sheet or finite collection of them, with absolutely continuous scalar coefficient and finite ambient \(H^{-1}\) charge, is identified as the same surface **interaction measure** if its union with \(S\) has connected complement. Equality of the outgoing layers gives the same charge and hence the same physical total field. On the common hyperplane the density is recovered wherever \(TU\ne0\). Off \(S\) the zero set has zero hypersurface measure on every Lipschitz sheet, so an additional nonzero absolutely continuous coefficient could not be silent. A declared sheet carrying a zero coefficient adds no physical interaction. In particular this includes one arbitrary unknown supporting plane, or a union of at most \(n-1\) unknown supporting planes for the competitor. With at most \(n\) affine planes altogether every open chamber of the arrangement is unbounded (a common null direction exists for dependent normals; for a square invertible signed normal matrix choose a vector strictly increasing all the selected inequalities). Compact truncation therefore leaves the complement connected. No such assertion is made for arbitrary surface measures singular with respect to hypersurface area.
+
+**What worked.** Even reflection turns a putative open gap in the charge support into two zero Cauchy data for a nonzero even physical field. It makes the footprint observable without estimating the far-field Fourier continuation numerically. **Where it stops.** The model with \(t=0\) always has a zero column, so its footprint is unobservable. Reconstruction of an unrestricted source density by Fourier continuation need not be stable.
+
+## Experiment 2. The linearized finite-parameter map has no kernel
+
+Use coordinates on the finite-dimensional manifold of centers, unoriented tangent hyperplanes, positive quadratic forms on those planes, and \(t>0\). Equivalently record the center and the symmetric positive-semidefinite semiaxis-squared tensor of rank \(n-1\) whose null line is the normal, together with \(t\). This removes changes of principal-axis frames at repeated semiaxes. The far-field map into \(L^2(S^{n-1})\) is continuously differentiable jointly in these parameters, the fixed wave number and direction on positive compact ranges. To verify the shape assertion, map the reference screen to a nearby one by an ambient diffeomorphism which is affine near the entire screen and is the identity outside a larger fixed ball. Such a diffeomorphism can be selected smoothly in each local geometric chart by cutting off a near-identity affine motion, including a smooth square root of a positive in-plane matrix. In reference variables the weight becomes precisely its fixed inverse-square-root profile times a smoothly varying constant surface Jacobian and the coupling. All bulk coefficients and the incident terms vary smoothly in operator norm. The weighted trace form is bounded by [the rim estimate](elliptic-critical-array-audit.md); the fixed outer DtN varies smoothly for \(k>0\). Invertibility of the radiating variational operator and the inverse-map identity give differentiability of the pulled-back field in \(H^1\). Its exterior far field follows on a fixed free surface or directly by integrating \(e^{-ik\omega\cdot y}\) against the pulled-back source. This also proves the needed continuous derivative for the angular \(L^2\) norm.
+
+If a parameter velocity has zero far-field derivative at a fixed \(k,d\), its ambient differentiated charge has the form, in normal coordinates \((y,v)\) at \(P\),
+
+\[
+               \dot\mu=E(y)\delta(v)+B(y)\delta'(v),
+               \qquad B=-V_n(y)\,\mu_P .
+\]
+
+Both coefficients are compactly supported tangential distributions. In fact differentiating the pullback action on a smooth ambient test gives one measure term from the material trace derivative/weight and one first-derivative term from moving the test. Tangential derivatives are included in \(E\); the normal velocity \(V_n\) of an affine plane motion is affine in \(y\). This conclusion requires no derivative of the singular rim density in physical coordinates. After removing the known phase of the plane offset, the zero derivative column gives
+
+\[
+   \widehat E(\eta)+i\tau\widehat B(\eta)=0,
+   \qquad \widehat E(\eta)-i\tau\widehat B(\eta)=0,
+   \quad |\eta|<k,\quad \tau=\sqrt{k^2-|\eta|^2}.
+\]
+
+Entire continuation of the two tangential Fourier transforms implies \(E=B=0\). The full support of \(\mu_P\) forces \(V_n=0\) on all of \(S\), hence on the whole plane. Thus the normal translation and tilt velocities vanish. Represent the remaining tangent vector by a parameter path with the plane fixed exactly.
+
+Now the raw trace derivative vanishes distributionally on the fixed plane. For every parameter on this path one has
+
+\[
+             TU=I|_P-(G_k|_P)*_P\mu_P .
+\]
+
+The restricted kernel is locally integrable on the plane (logarithmic for ambient dimension two, and of order \(|y|^{2-n}\) otherwise). The identity follows either from the usual continuous trace of a single layer or by convergence of its off-plane kernel in \(L^1_{\rm loc}\), tested against a smooth function and integrated against the finite charge. Convolution with a compactly supported source is continuous distributionally with common compact support. Thus \(\dot\mu_P=0\) gives \(\partial TU=0\) on the plane, without interchanging a moving-interface derivative with an \(H^1\) trace. On every compact interior patch \(\sigma\) varies smoothly and \(\mu_P=\sigma TU\). Its derivative yields \(\dot\sigma TU=0\); on an open patch where \(\dot\sigma\) was nonzero this would give zero trace and charge, contrary to full support. Hence \(\dot\sigma=0\) everywhere in the relative interior.
+
+The polynomial \(\sigma^{-2}=t^{-2}[1-(y-c)^TA(y-c)]\) therefore has zero coefficientwise derivative. Evaluation at \(y=c\) gives \(\dot t=0\); differentiation in \(y\) and evaluation at \(c\) gives \(A\dot c=0\), hence the in-plane center velocity vanishes. The Hessian then gives \(\dot A=0\). This proves injectivity of the entire geometric and coupling derivative.
+
+**What worked.** Opposite observation hemispheres separate the normal dipole created by plane motion from every tangential density and rim displacement. A fixed-plane layer trace then resolves all in-plane velocities. **Where it stops.** This derivative proof concerns finite positive coupling. It does not give a uniform lower singular value as the interaction disappears.
+
+## Experiment 3. Quantitative stability on compact families and a qualitative Dirichlet endpoint
+
+On any compact family of full-rank footprints with finite positive coupling, the minimum singular value of this derivative in geometric parameter directions is strictly positive, uniformly for \(k\) and \(d\) in the stated compact ranges. This follows by compactness of the unit tangent bundle and continuity of the derivative. Uniform local charts and the first-order remainder give \(\|F(p;k,d)-F(q;k,d)\|_2\ge c\,\operatorname{dist}(p,q)\) for nearby parameters. Use ambient Euclidean norms of the center and semiaxis tensor and the usual scalar distance for \(t\), or any equivalent smooth local metric. For separated parameter pairs the same inequality after decreasing \(c\) follows by compactness and global injectivity for the *same* wave. The matching forward Lipschitz bound follows from the continuous derivative. This proves a uniform two-sided bound in this finite-dimensional setting. The constant may deteriorate near zero frequency, very thin or very small footprints, and extreme coupling; no universal numerical value is asserted.
+
+If the parameter range is instead compactified to \(t\in[t_0,\infty]\), with \(t_0>0\), the map and its inverse are at least uniformly continuous up to the true Dirichlet case, on compact nondegenerate footprints and positive frequency ranges. For \(t_j\to\infty\) first use the same bounded near-identity affine pullbacks to a fixed footprint. Positivity of the penalization and the fixed outer Gårding estimate give bounded physical \(H^1\) norms by normalization: the surface norm times \(t_j\) is bounded for a normalized sequence, its weak limit has zero plate trace, and tests of zero plate trace give the limiting Dirichlet equation. Uniqueness, strong \(L^2\) compactness and Gårding exclude blowup. The same passage gives the actual Dirichlet exterior field and strong far-field convergence. Finite-parameter continuity, injectivity including this endpoint, and compactness give uniform inverse continuity in the compactified coupling coordinate. A Lipschitz rate at \(t=\infty\) is not claimed here.
+
+**What worked.** The finite-dimensional parameter norm is controlled without using the unstable continuation of an arbitrary Fourier density as a numerical inversion step. **What remains.** The resulting positive constant is existential. It is separate from the approximation rate of finite arrays, and no Lipschitz estimate for arbitrary unknown spatial densities follows.
+
+## Experiment 4. Use finitely many observation angles and recover macroscopic array parameters
+
+On the compact finite-positive parameter families in Experiment 3 the same uniform lower bound holds for a fixed sufficiently dense **finite set of receiver directions**. In fact the variational pullback and the compact-source representation show continuous dependence into \(C^1(S^{n-1})\) of the far field and of its parameter derivative: differentiating the plane-wave receiver kernel on a fixed bounded support only costs bounded polynomial factors. Consequently the normalized nontrivial secants \((F(p)-F(q))/\operatorname{dist}(p,q)\) have uniformly bounded angular Lipschitz constant; local pairs use differentiation in parameter charts and separated pairs use compactness. Their angular \(L^2\) norms are uniformly bounded below by Experiment 3. Therefore each takes modulus at least \(c/\sqrt{|S^{n-1}|}\) somewhere. A sufficiently fine fixed angular net, independent of the shape, coupling and the known incident wave in the compact range, contains a receiver where its modulus is at least half this value. This proves the same inverse Lipschitz estimate with the maximum discrepancy of those complex receiver values. Their number may depend on the family; this argument does not give a minimal sampling count.
+
+For the actual calibrated granular arrays let \(F_{\ell,p}\) be their exact single-column data at mesh \(\ell\) and macroscopic screen parameters \(p\) in such a compact family, and \(F_p\) their homogeneous-limit data. There is a function \(e(h)\to0\) such that
+
+\[
+  \sup_{0<\ell\le h,\,p,k,d}\|F_{\ell,p}(\,\cdot\,;k,d)-F_p(\,\cdot\,;k,d)\|_{C(S^{n-1})}\le e(h).
+\]
+
+For detail, take any convergent parameter subsequence, rotate and translate the moving support planes to the limiting plane by near-identity rigid motions, and normalize the vanishing change of the known incident translation phase. In fixed plane coordinates, the varying centers and positive-definite semiaxis matrices converge. Their densities, extended by zero, converge strongly in each \(L^p\), \(1<p<2\), by writing them as converging affine images of the fixed unit-ball density and using continuity of affine pullbacks on \(L^p\) by density. The omitted rim strips have uniformly vanishing \(L^p\) norms, by uniform ellipse geometry and the integrability of the common reference profile. Averaging on shrinking plane grids is an \(L^p\) contraction and tends to identity on every fixed \(L^p\) function, uniformly over grid orientations and offsets by approximation with compactly supported smooth functions. The squared-weight logarithmic bound in the corrector comparison is uniform on this compact nondegenerate family. Thus exactly the [finite-capacity corrector proof](elliptic-critical-array-audit.md) identifies the subsequential scattering limit with the limiting parameter column. Smooth convergence of the solutions in a fixed free measuring collar gives uniform angular far-field convergence by the outgoing representation. Continuity of \(F_p\) finishes the compactness argument and proves the uniform estimate.
+
+In particular two finite arrays from the family, compared at the same wave but with possibly different unknown meshes \(\ell,\ell'\), satisfy
+
+\[
+ \operatorname{dist}(p,q)\le C\left(\max_{j\in\mathcal O}|F_{\ell,p}(\omega_j)-F_{\ell',q}(\omega_j)|+e(\ell)+e(\ell')\right)
+\]
+
+for the fixed finite receiver net \(\mathcal O\). Minimizing the discrepancy of a noisily measured granular datum against the effective family likewise bounds the fitted parameter error by a constant times the noise plus \(e(\ell)\). This is a macroscopic single-illumination recovery statement, not exact identification of the individual ball positions from those finitely many receivers.
+
+**What worked.** Uniform control in the observation direction turns the full-aperture differential lower bound into a finite receiver test. The weak edge singularity is stable under affine parameter changes, so the compact homogenization estimate survives unknown semiaxes and orientation. **Where it stops.** The corrector convergence supplies no explicit rate (e(h)), and the finite sampling conclusion relies on uniform nondegeneracy and lower and upper positive bounds for the physical parameters and frequency.
