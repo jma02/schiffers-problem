@@ -6,6 +6,13 @@ specified incident directions separately. A finite set of incident
 directions does not give an open set in the product of spheres, so the
 analytic-continuation remark in the PDF does not give the answer.
 
+**One prescribed sound-soft wave, no shape restriction:** every attainable
+pattern has [only finitely many possible obstacles](finite-soft-fiber.md)
+at the given \(k,d\), in any dimension. For each such first pattern only
+**finitely many** second directions fail to separate the entire list.
+The proof does not show that the list has only one member or that one
+pair of directions works for every possible pattern.
+
 **With the directions prescribed in advance:** in \(N\ge3\), *any two
 nonparallel directions* identify a [residual set of sound-soft
 references against every admissible rival](global-generic.md). This is
@@ -14,11 +21,11 @@ For the original *single* plane wave, either boundary condition, every
 hypothetical discrepancy must contain a [loop of nonzero phase
 winding](phase-obstruction.md) at the specified frequency.
 
-**Finite counts without shape restrictions, at any frequency:** for any
-attainable first sound-soft pattern, [all but countably many second
-directions distinguish every realization of that pattern](two-soft-waves.md)
-in any dimension. [The same two-wave count holds for planar sound-hard
-obstacles](two-hard-waves-2d.md), by a different proof. These are
+**Finite measurements at any frequency:** for planar sound-hard data,
+[all but countably many second directions distinguish every realization
+of the first pattern](two-hard-waves-2d.md). An independent
+[volume-witness proof](two-soft-waves.md) gives countability for
+sound-soft data before the stronger finiteness result above. These are
 exact-data measurement counts, not assertions for an arbitrary fixed last
 direction, and do not imply uniqueness from that first wave alone.
 
@@ -79,6 +86,7 @@ Run from the workspace root:
 - Experiment 24: `python3 -I scratchpad/bracket_probe.py` (NumPy). Experiment 25 uses a compactness argument and exact counterexamples to the wrong compactness assumption.
 - Experiment 26: `python3 -I scratchpad/phase_current.py` and `python3 -I scratchpad/hard_ball_phase.py` (standard library, including a rational certificate).
 - Experiment 27: `python3 -I scratchpad/pencil_control.py` (standard library).
+- Experiment 28: `python3 -I scratchpad/soft_chamber_control.py` (standard library). The checks exercise an exact multi-plane-wave control and the finite-hull argument; finiteness for one plane wave is proved separately.
 
 Floating-point results are diagnostics. The conditional proofs do not depend on them.
 
@@ -557,6 +565,27 @@ amplitude can have whole nodal lines for *every* relative phase, and
 one special weight can cancel a source singularity. This result does
 not give the particular weight zero, i.e. a single constituent plane wave.
 
+### 28. Count all soft realizations of one prescribed plane wave
+
+A filled pair hull, viewed from either member, cannot cut a connected
+region where its physical total field is nonzero. Each bounded such
+region uses at least the Faber-Krahn volume. The hard case for the count
+is when many pairs give the *same* hull. Three pairwise-equal hulls force
+a \(C^1\) outer boundary; a smaller soft obstacle cannot partly peel
+away from this boundary, even at a high-order field zero. Each opening
+then uses an entire disjoint enclosed region. An induction on filled
+volume gives [a finite bound on the entire fiber](finite-soft-fiber.md).
+
+**Worked:** the result holds for arbitrary size, topology, and frequency;
+there are now only *finitely* many exceptional second directions per first
+pattern. The control checks all 32,767 subfamilies of 15 unions of actual
+soft nodal ovals for a **six-wave sum**, including five distinct obstacles
+with identical pair hulls. **What failed:** volume growth alone misses
+that configuration, and restricting the value expansion to two nearly
+touching walls loses control when the gap is smaller than the error. A
+gradient estimate up to the physical boundary is essential. Finite does
+not mean one; the ovals are not a counterexample for a single plane wave.
+
 ## What is still missing
 
 The missing condition is still compatibility with the **specified plane
@@ -565,8 +594,8 @@ eigenfunctions. For hard obstacles one specific remaining target is a
 strictly inward rival reaching the region where the sign proof fails.
 The 3D bracket now gives a data-dependent test against larger hard
 rivals, but it need not exclude a closed tangent surface or a strictly
-inward one. For soft data and planar hard data the remaining obstacle
-is sharper: a countable one-pattern fiber and a countable set of bad
-second directions per fiber still allow an individual pair sharing a
-prescribed direction. There is no proof that all these fibers are
+inward one. Even a **finite** fiber and finitely many bad second
+directions for each soft first pattern still allow a distinct pair
+matching a prescribed direction. For planar hard data the corresponding
+bounds remain countable. There is no proof that all these fibers are
 singletons or that every prescribed finite experiment is injective.
