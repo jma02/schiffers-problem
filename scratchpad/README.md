@@ -6,6 +6,14 @@ specified incident directions separately. A finite set of incident
 directions does not give an open set in the product of spheres, so the
 analytic-continuation remark in the PDF does not give the answer.
 
+**With the directions prescribed in advance:** in \(N\ge3\), *any two
+nonparallel directions* identify a [residual set of sound-soft
+references against every admissible rival](global-generic.md). This is
+genericity in shape, not a guarantee for a possibly exceptional reference.
+For the original *single* plane wave, either boundary condition, every
+hypothetical discrepancy must contain a [loop of nonzero phase
+winding](phase-obstruction.md) at the specified frequency.
+
 **Finite counts without shape restrictions, at any frequency:** for any
 attainable first sound-soft pattern, [all but countably many second
 directions distinguish every realization of that pattern](two-soft-waves.md)
@@ -41,6 +49,8 @@ and [uniqueness for a small hard ball against rivals containing its inner core](
 
 | Extra information about the candidates | Conclusion |
 | --- | --- |
+| The reference is a body of revolution in \(N\ge3\); rival arbitrary | One axial wave detects the symmetry; one nonparallel wave completes identification. For a ball any two nonparallel waves work, at any size. [Axial data](axial-data.md) |
+| Hard reference in any \(N\), no shape prior | After \(N-1\) independent waves, one more generic direction excludes *all protruding* rivals. In 3D, [nonaxial first-pattern intensity](frobenius-data.md) reduces the count to two. [One-sided result](outer-recovery.md) |
 | Both are single planar ellipses, not necessarily confocal | One wave suffices at any \(k\); even Dirichlet versus Neumann can be distinguished. [Foci and confocal shells](ellipses.md) |
 | A known regular \(p\)-parameter shape family | Almost every preselected \(2p+1\) incidence/observation pairs distinguish the entire family, for either condition. Not every prescribed list. [Dimension argument](finite-models.md) |
 | Both boundaries have no relatively open real-analytic patch, \(N=2,3\) | One plane wave suffices, Dirichlet or Neumann, at any \(k\). [Exposed-boundary argument](exposed-patch.md) |
@@ -65,6 +75,10 @@ Run from the workspace root:
 - Experiments 11-14: `python3 -I scratchpad/wall_diagnostics.py` for the quantifier, parallel-line and winding controls (same environment); the compactness arguments are analytic.
 - Experiments 15-17 use proof and exact geometric controls rather than numerical sampling.
 - Experiment 18: `python3 -B scratchpad/radial_crossing.py` (standard library). Experiment 19 is a category argument. Experiment 20: `python3 -I scratchpad/operator_control.py` (NumPy).
+- Experiment 21: `python3 -I scratchpad/axial_trace.py` (NumPy/SciPy). Experiments 22-23: `python3 -B scratchpad/normal_probe.py` (standard library).
+- Experiment 24: `python3 -I scratchpad/bracket_probe.py` (NumPy). Experiment 25 uses a compactness argument and exact counterexamples to the wrong compactness assumption.
+- Experiment 26: `python3 -I scratchpad/phase_current.py` and `python3 -I scratchpad/hard_ball_phase.py` (standard library, including a rational certificate).
+- Experiment 27: `python3 -I scratchpad/pencil_control.py` (standard library).
 
 Floating-point results are diagnostics. The conditional proofs do not depend on them.
 
@@ -442,15 +456,116 @@ differ by 0.1373, and all three tested radial slopes were nonzero.
 alone do not disallow a finite angular collision. The toy operators
 do not realize homogeneous boundary conditions on actual obstacles.
 
+### 21. Can a first pattern enforce rotational symmetry on an arbitrary rival?
+
+An axially invariant pattern for an axial incidence forces the reference
+field in the connected exterior to be axially invariant. A transverse
+boundary patch projects openly onto the meridian plane. In the hard case
+the two real meridian gradients span that plane on a dense part of such a
+patch; its normal would have to be entirely azimuthal. This would propagate
+a straight line along the bounded boundary. [Proof and two-wave conclusion](axial-data.md)
+
+**Worked:** an axial plus a nonparallel wave identifies a body of revolution
+against *arbitrary* rivals at any size or frequency. **What failed:** at
+one point of a deformed radius-7 sphere the reference normal residual
+is below \(2\cdot10^{-15}\) although the test normal's azimuthal component
+is 0.196. Nearby it is 0.106. Transversality must be tested on a patch.
+
+### 22. Defeat countably many hard wall patches without counting obstacles
+
+After \(N-1\) independent incidences an exterior analytic determinant
+detects every exposed Neumann patch. A generic additional incidence
+invalidates one point-normal test in each patch simultaneously: the
+corresponding dipole Green function cannot have identically zero far
+field. [Greatest-element proof and quantifiers](outer-recovery.md)
+
+**Worked:** against any fixed reference all matching hard rivals must be
+contained in it. In the sphere control the scaled finite-distance dipole
+agrees with the plane-wave derivative to \(5.51\cdot10^{-4}\) at radius
+10000, down from 0.0536 at 100. **What failed:** a full great circle of
+incidences still passes one symmetry-plane normal test, and a strictly
+inward rival has no patch in the reference exterior to test.
+
+### 23. Hold both soft directions fixed and rotate the reference
+
+The exceptions for the second wave after the first soft datum are
+*countable*, not just null. In \(N\ge3\) a nonparallel prescribed direction
+has a positive-dimensional orbit under rotations fixing the first.
+[Orbit argument](prescribed-azimuth.md)
+
+**Worked:** for almost every such orientation, including orientations
+arbitrarily close to the given one, the fixed pair identifies the shape
+against every rival. **What failed:** an exceptional orientation can still
+be the one supplied. In the exact azimuth toy at angle \(\pi/3\) the gap
+is quadratic in the rotation, with coefficient 0.5625, not linear.
+
+### 24. Can the 3D Lie bracket be detected from one measurement?
+
+For the normalized real gradients \(X,Y\), the first surviving coefficient
+of \(\det(X,Y,[X,Y])\) at infinity is proportional to the azimuthal
+derivative of the *intensity* \(|A|^2\). Thus one pattern satisfying this
+data test, plus one generic extra wave, excludes all protruding hard
+rivals. [Formula, derivation and controls](frobenius-data.md)
+
+**Worked:** on two separated hard spheres the refined boundary fit gave
+a predicted limit of \(-0.00064257\); independently differentiating the
+field gave \(-0.00064395\) at radius 10000. **What failed:** phase alone
+can vary around a shifted symmetry axis with determinant still zero. Even
+at radius 2500 the small coefficient had a 0.89% pre-asymptotic error.
+
+### 25. Upgrade fixed-design density to generic global identifiability
+
+Cover *all* potential competitors by countably many compact strata of
+regular level sets, permitting \(C^{1,1}\) limits. In each stratum,
+existence of a rival at positive Hausdorff distance is a closed condition.
+The dense references distinguished even against these limit shapes make
+that condition nowhere dense. [Proof, regularity and Neumann variant](global-generic.md)
+
+**Worked:** any two prescribed nonparallel soft waves in \(N\ge3\) globally
+identify a residual set of references; the rivals need not be generic.
+**What failed:** bounded \(C^2\) shape parameters are *not* compact in
+\(C^2\). A high-frequency boundary ripple, or smooth approximations to
+\(x|x|\), demonstrate why passing to \(C^{1,1}\) limits must be justified.
+
+### 26. Test conservation of phase current at the actual fixed \(k,d\)
+
+Each nonzero component of a hypothetical gap field must contain a loop
+of nonzero phase winding. Moreover its phase-energy measure pushes to
+uniform measure on the circle. The proof uses nodal cutoffs and does not
+need a smooth seam. [Proof and certified hard-ball example](phase-obstruction.md)
+
+**Worked:** exact rational bounds show \(|u^s|<0.996421\) everywhere
+outside the \(0.97a\) core of a hard 3D ball at \(ka=1\). No rival can
+protrude; one containing that core equals the ball. In the square control
+the weighted second phase moment tends to zero, unlike the unweighted
+moment \(-0.410\). **What failed:** a plane wave plus an outgoing monopole
+already has a vortex ring; radiation alone does not eliminate winding.
+
+### 27. Replace two measurements by one coherent illumination?
+
+For a fixed soft reference, if two directions jointly identify it,
+almost every **complex weight** in a coherent superposition gives a
+single full pattern identifying it. A countable analytic continuation
+argument removes exceptional cancellations; Sard's theorem forces mixed
+nodal hypersurfaces to be common hypersurfaces. Small-volume witnesses
+then count the possible rivals *across* generic weights.
+[Proof and quantifiers](coherent-pencil.md)
+
+**Worked:** all sizes and topologies are allowed, and unknown rivals need
+not extend through their own walls. **What failed:** two waves of equal
+amplitude can have whole nodal lines for *every* relative phase, and
+one special weight can cancel a source singularity. This result does
+not give the particular weight zero, i.e. a single constituent plane wave.
+
 ## What is still missing
 
 The missing condition is still compatibility with the **specified plane
 wave plus an outgoing field**, not the existence of two interior
 eigenfunctions. For hard obstacles one specific remaining target is a
 strictly inward rival reaching the region where the sign proof fails.
-An independent route is to test for a closed surface tangent to both
-real gradients of a 3D field, without assuming separability or a finite
-shape model. For soft data and planar hard data the residual obstacle
+The 3D bracket now gives a data-dependent test against larger hard
+rivals, but it need not exclude a closed tangent surface or a strictly
+inward one. For soft data and planar hard data the remaining obstacle
 is sharper: a countable one-pattern fiber and a countable set of bad
 second directions per fiber still allow an individual pair sharing a
 prescribed direction. There is no proof that all these fibers are
