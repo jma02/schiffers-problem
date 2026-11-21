@@ -1,0 +1,457 @@
+# Problem 1: do finitely many incident plane waves identify the obstacle?
+
+**Status: no general proof or counterexample.** The data are the *complex*
+far field in all observation directions at one fixed \(k\), for each of the
+specified incident directions separately. A finite set of incident
+directions does not give an open set in the product of spheres, so the
+analytic-continuation remark in the PDF does not give the answer.
+
+**Finite counts without shape restrictions, at any frequency:** for any
+attainable first sound-soft pattern, [all but countably many second
+directions distinguish every realization of that pattern](two-soft-waves.md)
+in any dimension. [The same two-wave count holds for planar sound-hard
+obstacles](two-hard-waves-2d.md), by a different proof. These are
+exact-data measurement counts, not assertions for an arbitrary fixed last
+direction, and do not imply uniqueness from that first wave alone.
+
+**A necessary condition on every one-wave counterexample:** for either
+boundary condition in any dimension, a collision must split
+[to first order when the frequency changes](frequency-crossing.md).
+Knowing the pattern *and its frequency derivative* would give uniqueness;
+the derivative is not part of Problem 1.
+
+**A finite-data distinction:** for every fixed sound-soft obstacle, *some*
+finite prefix of any sequence of distinct incidences identifies it against
+all admissible obstacles. The first pattern bounds the size of every
+competitor; the resulting number of waves depends on that pattern, not just
+on \(k\). This does not answer the question for an \(m\) fixed in advance.
+In 3D there is also an explicit one-pattern certificate. For example, at
+\(ka=1\) the data of a soft ball of radius \(a\) identify it even against
+arbitrary nonspherical competitors of unknown size. [Proof and certificate](first-pattern.md)
+
+**Further progress:** one plane wave distinguishes all single planar
+ellipses (including disks), with unknown foci, at every frequency and
+incidence. Separately, one Neumann pattern gives a size bound on arbitrary
+competitors, but shrinking that bound does *not* rule out a multiple
+Neumann eigenvalue. Testing the actual wave instead gives
+[one-sided containment for any fixed 3D hard reference at low frequency](low-frequency.md),
+and [uniqueness for a small hard ball against rivals containing its inner core](hard-ball.md).
+
+## What the arguments establish
+
+| Extra information about the candidates | Conclusion |
+| --- | --- |
+| Both are single planar ellipses, not necessarily confocal | One wave suffices at any \(k\); even Dirichlet versus Neumann can be distinguished. [Foci and confocal shells](ellipses.md) |
+| A known regular \(p\)-parameter shape family | Almost every preselected \(2p+1\) incidence/observation pairs distinguish the entire family, for either condition. Not every prescribed list. [Dimension argument](finite-models.md) |
+| Both boundaries have no relatively open real-analytic patch, \(N=2,3\) | One plane wave suffices, Dirichlet or Neumann, at any \(k\). [Exposed-boundary argument](exposed-patch.md) |
+| Both are bodies of revolution about the same axis in 3D | One non-axial plane wave suffices, Dirichlet or Neumann, at any \(k\). Even one discrepancy component with this symmetry is impossible under data equality. [Angular-energy argument](angular-obstruction.md) |
+| Sound-soft, both inside a common ball \(B_R\) | A sufficient finite-data condition is \(k^2<\lambda_{r+1}(B_R)\), where \(r\) counts independent real fields. For one wave in 3D this recovers \(kR<4.493409\ldots\). [Multiplicity argument and antipodal caveat](finite-waves.md) |
+
+These are partial results, not claims of novelty. The notes give derivations
+and relevant earlier work. In particular the 3D sound-soft common-axis and
+small-ball conclusions are known. The exposed-boundary argument uses the
+outgoing wave to extract a second real tangent direction from one complex
+Neumann measurement in 3D.
+
+## Reproduce the experiments
+
+Run from the workspace root:
+
+- Experiments 1-4: `python3 -I scratchpad/experiment.py` (standard library, \(k=1\)).
+- Experiments 5-6: `python3 -I scratchpad/ellipse_experiment.py` in an environment with NumPy and SciPy (tested with Python 3.10, `numpy==2.2.6`, `scipy==1.15.3`).
+- Experiments 7-8: `python3 -B scratchpad/hard_support.py` (standard library).
+- Experiment 9 is exact algebra; no numerical solver is used.
+- Experiment 10: `python3 -I scratchpad/ball_compatibility.py` (same NumPy/SciPy environment as 5-6).
+- Experiments 11-14: `python3 -I scratchpad/wall_diagnostics.py` for the quantifier, parallel-line and winding controls (same environment); the compactness arguments are analytic.
+- Experiments 15-17 use proof and exact geometric controls rather than numerical sampling.
+- Experiment 18: `python3 -B scratchpad/radial_crossing.py` (standard library). Experiment 19 is a category argument. Experiment 20: `python3 -I scratchpad/operator_control.py` (NumPy).
+
+Floating-point results are diagnostics. The conditional proofs do not depend on them.
+
+### 1. Deliberately manufacture a resonance
+
+For a sphere of radius \(a\), the outgoing partial-wave coefficient is
+\(c_\ell(a)=-Bj_\ell(a)/(Bj_\ell(a)+iBy_\ell(a))\), where \(B\) is the
+value or radial derivative and \(j_\ell,y_\ell\) are spherical Bessel
+functions. Fix \(a=2\) and pick \(b\in(5,6)\) by requiring
+\[
+ Bj_1(a)By_1(b)-By_1(a)Bj_1(b)=0.
+\]
+At the exact root, the shell \(a<|x|<b\) supports an eigenfunction at
+eigenvalue **one** for each of the three degree-one spherical harmonics:
+use the radial factor \(By_1(a)j_1(r)-Bj_1(a)y_1(r)\). The two spheres thus
+have the **same nonzero** scattered field for the same regular dipole
+illumination \(j_1(r)Y_1^1(\hat x)\). Even this complex illumination can
+have independent real and imaginary parts. But it is **not a plane wave**.
+
+| \(B\) | Outer radius \(b\) | Matched dipole gap \(\lvert\Delta c_1\rvert\) | \(\lvert\Delta c_6\rvert\) | Plane-wave RMS gap, degrees 0-14 |
+| --- | ---: | ---: | ---: | ---: |
+| Dirichlet | 5.422885139856 | < \(2\cdot10^{-15}\) | 0.169678 | 4.209625 |
+| Neumann | 5.903724186025 | < \(2\cdot10^{-15}\) | 0.286533 | 3.288236 |
+
+For plane incidence the far-field difference is
+\(-i\sum_\ell(2\ell+1)\Delta c_\ell P_\ell(\hat x\cdot d)\). Orthogonality
+makes the RMS squared, with observation directions averaged over the
+sphere, \(\sum_\ell(2\ell+1)|\Delta c_\ell|^2\). Thus the truncated RMS
+is a lower bound in exact arithmetic; the missing degrees cannot cancel
+the discrepancy. Spherical degree and azimuthal order are not the same:
+for an axis perpendicular to \(d\), the degree-six term has a nonzero
+order-six component, and \(6>b\) in both examples.
+
+**Worked:** constructed an exact ambiguity for a dipole. **What failed:**
+the plane wave also excites the unmatched degrees; the ambiguity does not transfer.
+
+### 2. Try the angular proof on a slightly nonround obstacle
+
+Take the *entire* real Helmholtz solution in spherical coordinates
+\[
+ w(r,\theta,\phi)=j_0(r)+\epsilon j_5(r)\sin^5\theta\cos(5\phi).
+\]
+The angular factor is a degree-five spherical harmonic. For small
+\(\epsilon\) the simple radial zero at \(\pi\) deforms to a smooth closed
+Dirichlet surface. For the tested \(\epsilon=0.2\), the zero lies between
+3 and 3.3 on every ray: on that interval \(j_0'<-0.25\), and the alternating
+Bessel series gives \(|j_5|<0.038,\ |j_5'|<0.074\). The perturbed scalar
+therefore changes sign and remains strictly decreasing across the interval.
+
+At the equator, \(\phi=0\), the zero is at \(r=3.154386059\); the full
+trace is below \(2\cdot10^{-15}\) in magnitude, but its zero-order
+azimuthal projection \(P_0w=j_0(r)\) is about **-0.00405564** there.
+The order-five modes really are present despite \(5>3.3\). Even when a
+field extends across the entire discrepancy, projecting it need not
+preserve the Dirichlet condition. This falsifies a proposed step in the
+general proof, **not** the uniqueness conjecture.
+
+**Worked:** a small analytic deformation tests the disputed projection
+step directly. **What failed:** even the zero angular mode lost the
+boundary condition; the rotational proof cannot just be perturbed.
+
+### 3. Check the mechanism supplying two Neumann gradients
+
+Use the hard sphere of radius 2 and observe along \(\omega\perp d\). Compute
+the gradient of the full plane-plus-scattered field by spherical Hankel
+recurrence, not by substituting the leading far-field term. Set
+\(Z=\nabla u/(i e^{ix\cdot d})\) and take the two components in the ordered
+basis \((d,\omega)\). Choose radii so that the leading scattered term in
+\(Z\) is imaginary. The [rank argument](exposed-patch.md) predicts
+\(r\det(\Re Z,\Im Z)\to |u_\infty(\omega,d)|=1.062390854\ldots\).
+
+| \(r\) | 17.796 | 187.442 | 1883.902 |
+| --- | ---: | ---: | ---: |
+| Scaled determinant | 1.008466 | 1.057913 | 1.061951 |
+
+The script checks the Bessel Wronskian independently of the scattering
+matches and repeats the gradient calculation with degree cutoffs 18 and 24.
+
+**Worked:** the outgoing/incident interference supplies a second real
+gradient direction. **What failed:** independence of the two real *fields*
+alone does not imply this rank, and rank somewhere does not exclude a
+closed analytic boundary elsewhere.
+
+### 4. Can a single pattern certify uniqueness against arbitrary competitors?
+
+For data generated by a soft sphere, evaluate the [enclosure test](first-pattern.md)
+at \(R=4\). If the weighted harmonic norm \(L_A(4)\le1\), every candidate
+fits in that ball and the one-wave multiplicity bound applies.
+
+| Generating radius \(a\) | Sum, degrees 0-14 | Omitted tail bound (rounded up) | Test |
+| --- | ---: | ---: | --- |
+| 1.0 | 0.400017 | \(4.2\cdot10^{-17}\) | Pass |
+| 1.5 | 0.779569 | \(2.8\cdot10^{-14}\) | Pass |
+| 2.0 | 1.293631 | \(2.9\cdot10^{-12}\) | Inconclusive |
+
+The tail bound is analytic; the displayed partial sums are floating point.
+The \(ka=1\) example also has an entirely analytic proof. A failed test is
+not evidence of a second obstacle.
+
+**Worked:** the test passes with room to spare at radii 1 and 1.5.
+**What failed:** at radius 2 the low modes alone exceed the threshold at
+\(R=4\); increasing the cutoff cannot rescue that particular certificate.
+
+### 5. Can the continued field distinguish two different focal pairs?
+
+Use a noncircular ellipse at \(kc=5\) (focal half-distance \(c\)), level
+\(t=0.55\), incidence angle 0.37 radians from its major axis. Its semimajor
+axis already exceeds the 2D one-wave small-ball cutoff in wavenumber units.
+Follow the local inverse elliptic coordinates on loops around either focus
+or both. Evaluate the *scattered field* at the resulting lifts by continuing
+its separated radial ODEs. This tests sheet dependence, not blind recovery
+from a noisy far field. See [why the continuation exists](ellipses.md).
+
+| Boundary | Change around \(+c\) | Change around \(-c\) | Change around both |
+| --- | ---: | ---: | ---: |
+| Dirichlet | 9.126197 | 10.963218 | 0 |
+| Neumann | 14.527226 | 10.693363 | 0 |
+
+**Worked:** the two lifts give different field values, stable between
+orders 32 and 40. Two turns return to the initial lift; this is a control
+on path tracking, not independent evidence for identifiability.
+**What failed:** order 24 gave a physical boundary residual near \(10^{-14}\)
+but missed a continued value difference by \(1.7\cdot10^{-4}\). Refining
+the continuation itself mattered. We also used the radial Wronskian to
+normalise the small first-kind solution rather than divide two inaccurate
+high-order values.
+
+### 6. Can a second ellipse with the *same* foci mimic the first?
+
+For the same inner ellipse, tune the outer confocal level until the
+even order-one Mathieu mode satisfies the outer condition too. Evaluate
+the entire inner solution's trace on this candidate boundary; for
+Neumann use \(\partial_t u\), a positive metric factor times the unit
+normal derivative. The norms use uniform elliptic angle, not arclength.
+
+| Boundary | Outer level | Matched mode residual | Order-eight residual | Full angular RMS (order 40) |
+| --- | ---: | ---: | ---: | ---: |
+| Dirichlet | 1.0926344123 | < \(10^{-14}\) | 0.320174 | 1.004814 |
+| Neumann | 1.0968765446 | < \(10^{-14}\) | 1.348999 | 4.915223 |
+
+**Worked:** we deliberately matched a separated channel in a genuinely
+nonround shell. **What failed:** the high angular modes of a plane wave
+cannot all satisfy both boundary conditions. The shell energy proof,
+rather than the observed mismatch, rules out *every* second level.
+
+### 7. Switch approaches: does one hard pattern bound arbitrary competitors?
+
+Use the gradient of the scattered field on the outside of a ball. Test
+supporting planes whose normals are tilted towards either \(d\) or \(-d\).
+For hard sphere data at \(ka=2,\ k=1\), the [gradient majorant](hard-support.md)
+is 1.07249 at \(R=4\) (fails), 0.72593 at \(R=5\) (outer bound 7.270),
+and 0.54681 at \(R=6\) (outer bound 7.167, rounded up). The degree tail
+bounds in the latter two tests are below \(6\cdot10^{-9}\).
+
+**Worked:** tilted supporting planes bound transverse extent even from
+one wave, with no convexity assumption on a rival. **What failed:** the
+two axial planes give only a slab, and even the improved ball is an
+enclosure, not an identification.
+
+### 8. Stress-test a Neumann small-ball uniqueness shortcut
+
+Put an analytic three-lobed strictly convex obstacle inside a disk; the
+annulus has three narrow necks. A trial field whose phase changes in the
+necks has small Neumann Rayleigh quotient \(Q\). Conjugate rotational
+characters guarantee a genuine eigenvalue of real multiplicity at least
+two below or at \(Q\). [Construction and scaling proof](hard-support.md)
+
+| Minimum gap | \(10^{-4}\) | \(10^{-6}\) | \(10^{-8}\) | \(10^{-10}\) |
+| --- | ---: | ---: | ---: | ---: |
+| Trial \(Q\) | 0.1596763 | 0.0159979 | 0.0015998 | 0.0001600 |
+
+**Worked:** rescaling by the *actual* eigenvalue gives an arbitrarily
+small nested convex pair with a multiple eigenvalue exactly at the
+prescribed \(k^2\). **What failed:** size plus multiplicity cannot prove
+Neumann uniqueness. The trial quotient is not the actual eigenvalue, and
+the construction does not match exterior plane-wave data.
+
+### 9. Switch to generic measurements in finite shape models
+
+Count the dimension of the collision set over *both* shape parameters
+and all measured angle pairs. The [result and exact toy test](finite-models.md)
+apply the \(2p+1\) experiment bound. For instance, arbitrary positive
+planar radial profiles with Fourier degree at most \(L\) need at most
+\(4L+3\) generic waves for either boundary condition.
+
+**Worked:** the exceptional lists have measure zero even after accounting
+for all pairs in the fixed model. **What failed:** pairwise measure-zero
+reasoning alone does not do this; an explicit one-parameter polynomial
+toy model has an open set of bad two-sample lists. There is no fixed
+finite parameter bound for the whole class in the PDF.
+
+### 10. Return to the necked gap: does the *actual* Neumann field fit?
+
+Every matching gap has zero volume mean for the total field. For hard
+3D ball data at \(ka\le0.1\), the [continuation bound](hard-ball.md) instead
+gives \(\Re u>0.0435\) throughout the relevant slab outside the half-radius
+core. Thus no rival can protrude outside the ball, and a rival containing
+that core must coincide with the ball. This excludes the tiny 3D necked
+examples of experiment 8 despite their exact spectral resonance.
+
+As a direct check, integrate the continued hard-sphere field over a sphere
+minus a triaxial ellipsoid of relative semiaxes \(0.90,0.75,0.60\), with
+incidence oblique to all three axes. At \(ka=0.1\), increasing the harmonic
+cutoff from 6 to 12 and refining the volume quadrature gives means
+\(0.9946631082-0.0003296567i\) and \(0.9946631081-0.0003296567i\).
+
+**Worked:** zero mean tests exterior-wave compatibility and eliminates
+rivals that the eigenvalue test could not. The same sign method gives
+outer containment for arbitrary fixed 3D hard references at sufficiently
+small \(k\) by a static-layer estimate. **What failed:** positivity of an
+exterior field gives only one direction of containment. Even for the ball,
+the proved continuation bound is not uniform down to the center.
+
+### 11. Count candidates *after* the first soft pattern
+
+Surround each candidate by rational inner and outer approximations with
+less than one Dirichlet wavelength-volume between them (the exact
+Faber-Krahn threshold is in [the note](two-soft-waves.md)). No two
+realizations fit the same witness. There are countably many witnesses,
+and each fixed false pair has only finitely many bad incidence directions.
+
+**Worked:** all but countably many second directions separate all
+realizations simultaneously, independently of size or topology. **What
+failed:** a reciprocal analytic two-candidate toy fiber gives a different
+bad second direction for each first pattern; a single preassigned list
+does not follow by interchanging the quantifiers.
+
+### 12. Collapse a planar Neumann discrepancy to its boundary
+
+Two close boundaries enclose strips. Normalizing their absolute width
+by the total gap volume produces a positive boundary measure rather than
+the zero function. The limiting tangential flux equations constrain all
+measured traces to a common second-order ODE wherever the density persists.
+[Strip calculation](planar-strips.md)
+
+**Worked:** with two incidences, any non-isolation by this mechanism must
+concentrate at finitely many common critical zeros of the traces. **What
+failed:** an atom at such a zero satisfies the limiting equations. Bounds
+in units of gap volume alone do not exclude it.
+
+### 13. Replace the uncertain strip by the fixed exterior field
+
+A nearby protruding arc must either leave the true boundary or go
+around an entire component. At a departure point a vanishing real field
+has a leading even harmonic polynomial of bounded order; its crossing
+angles cannot tend to zero and a distinct tangent branch cannot depart.
+For an entire floating arc, rescale its height to one. Two independent
+incidences supply a nontrivial real combination with a critical zero on
+the wall; its limiting polynomial cannot have zero normal derivative on
+both parallel lines. [Boundary proof and countable-fiber argument](three-hard-waves.md)
+
+**Worked:** local *outer* exclusion suffices: area is a strict local
+maximum at each realization relative to its fiber, hence there are at
+most countably many realizations. **What failed:** a test only at the
+center of the second line misses odd orders. For the exact order-three
+Bessel field at height 0.01, the scaled derivative is zero there but
+reaches 8.40 elsewhere on the line; the relative error against the
+leading polynomial over the test points is \(2.07\cdot10^{-5}\).
+
+### 14. Reduce the planar hard argument to one initial wave?
+
+For one complex trace the two real components can have nonzero Wronskian
+everywhere. A surviving outer layer then requires a positive common
+weight for their tangential ODE and nonzero phase winding around that
+boundary component. [Proof and limitation](hard-wall-2d.md)
+
+**Worked:** the physical hard disk at \(ka=8.2\) has sign changes in
+its Wronskian (computed range \([-22.62,22.62]\)); that winding
+alternative does not occur here. **What failed:** the leading weighted
+ODE is not sufficient for accumulation. A tuned *vortex*, not a plane
+wave, has winding two and satisfies the exact limiting ODE on the unit
+circle; its next hard circle is at 3.13297, not arbitrarily close.
+Its field-value Jacobian off the wall is nonzero at second order:
+\(J(1+h)/h^2\) tends to \(-8\). No zero-winding theorem for arbitrary
+plane-wave hard obstacles was established.
+
+### 15. Count planar hard alternatives without excluding winding
+
+Mark a reference boundary component if its wave extends analytically
+through some patch. The planar departure result from experiment 13 still
+applies to a single complex wave. On a marked component the determinant
+of its two real gradients is analytic across one patch; off the boundary
+it is not identically zero, by outgoing interference. On a suitable
+fixed normal its zero is isolated. An unmarked component cannot acquire
+an outward arc from a rival with the same mark: that arc itself would
+extend the rival's field. [Marking and countability proof](two-hard-waves-2d.md)
+
+**Worked:** within each component-mark stratum no sufficiently close
+realization protrudes, so each realization is a strict local maximum of
+area there. Second countability counts them all. The third wave of
+experiment 13 can therefore be dropped. **What failed:** neither the
+marks nor the exceptional second directions can be read off stably by
+this proof. The method counts possibilities; it does not show the first
+pattern already has just one realization.
+
+### 16. Put all rivals of one soft pattern inside a finite envelope
+
+Grow the filled union of a list of matching obstacles, adding another
+one only when it protrudes. Every increment contains a Dirichlet
+discrepancy at eigenvalue \(k^2\), so consumes at least \(v_k\) of volume.
+The first-pattern enclosure makes the process finite.
+[Proof and slitted-annulus control](finite-envelope.md)
+
+**Worked:** some bounded-length finite list already generates the
+outer envelope of *all* realizations, and strictly nested chains have
+bounded length. **What failed:** infinitely many geometries can have the
+same two-member filled hull. A narrow window closing can add a large
+cavity to the hull; this is not a packing bound on all obstacles.
+
+### 17. Try to generalize planar hard countability without angles
+
+With \(N\) independent incident waves in \(N\) dimensions the determinant
+of suitable normalized real gradients is nonzero at infinity; it vanishes
+on any exposed hard wall. Continuation along rational-ball chains and
+regular zero patches of derivatives produce a countable set of probes.
+[Probe-cover attempt](probe-cover.md)
+
+**Worked:** outward alternatives are detected by a common countable
+collection of realizations carrying exposed patches. **What failed:**
+the patch belongs to the *other* obstacle and does not generally specify
+its entire boundary. In \(N>2\), a plane wave propagating along the
+intersection of two planes also defeats the planar small-angle test at
+arbitrary crossing angles. Neither argument counts the unrestricted
+higher-dimensional hard fiber.
+
+### 18. Differentiate a hypothetical exact collision
+
+If the full far-field difference and its frequency derivative both
+vanished, the discrepancy would contain \(u\ne0\) and \(v\) with the
+same homogeneous boundary condition, satisfying
+\((-\Delta-k^2)u=0,\ (-\Delta-k^2)v=2ku\). Testing each equation
+against the other gives \(2k\int|u|^2=0\), even for a rough hard gap.
+Outside an enclosing sphere it is the *difference* that has zero
+zeroth-order field, so its derivative there is genuinely outgoing.
+[Proof and controlled resonance test](frequency-crossing.md).
+For nested rivals one [scalar slope functional](nested-delays.md)
+even has a strict sign.
+
+**Worked:** the dipole matches from experiment 1 split linearly,
+with coefficient-slope magnitudes 3.644546 (soft) and 4.746691 (hard).
+Independent volume quadrature and boundary differences agree to better
+than \(4\cdot10^{-8}\). **What failed:** differentiating along the sphere
+of incident directions does *not* give the volume source \(2ku\).
+Neither the slope nor the sign is extracted from the one-frequency data.
+
+### 19. Keep a single incidence prescribed; vary only shapes
+
+In any \(C^2\) embedding neighborhood, having a Lipschitz Hessian on
+some graph disk is a countable union of nowhere dense conditions.
+Consequently an obstacle with no analytic patch is typical in the
+sense of Baire category. At equal data every such candidate must be
+contained in *all* its rivals: an outward patch would have to contain
+an analytic subpatch. [Residual shape result and precise scope](prescribed-generic.md)
+
+**Worked:** the same prescribed wave distinguishes every two members of
+a residual infinite-dimensional shape class (soft in all dimensions,
+hard in 2D and 3D). **What failed:** this does not exclude a larger
+exceptional rival for a typical reference. Projecting a meagre set of
+pairs onto one factor may give the entire factor.
+
+### 20. Test whether energy conservation forces angular propagation
+
+Construct two *abstract*, unitary, reciprocal scattering operators
+with analytic kernels, the same nonzero columns on any prescribed finite
+list, an infinite-rank difference, and simple radial splitting there.
+Their difference can vanish to arbitrarily high angular order on that
+list. The common square-integrable nullspace of the **difference** has
+dimension one, independent of how many measured Dirac columns agree.
+[Continuum construction](operator-control.md)
+
+**Worked:** on 72- and 144-point circle grids the matched column gaps
+were below \(2\cdot10^{-16}\) in kernel normalization; other columns
+differ by 0.1373, and all three tested radial slopes were nonzero.
+**What failed:** unitarity, reciprocity and the proved radial behavior
+alone do not disallow a finite angular collision. The toy operators
+do not realize homogeneous boundary conditions on actual obstacles.
+
+## What is still missing
+
+The missing condition is still compatibility with the **specified plane
+wave plus an outgoing field**, not the existence of two interior
+eigenfunctions. For hard obstacles one specific remaining target is a
+strictly inward rival reaching the region where the sign proof fails.
+An independent route is to test for a closed surface tangent to both
+real gradients of a 3D field, without assuming separability or a finite
+shape model. For soft data and planar hard data the residual obstacle
+is sharper: a countable one-pattern fiber and a countable set of bad
+second directions per fiber still allow an individual pair sharing a
+prescribed direction. There is no proof that all these fibers are
+singletons or that every prescribed finite experiment is injective.
