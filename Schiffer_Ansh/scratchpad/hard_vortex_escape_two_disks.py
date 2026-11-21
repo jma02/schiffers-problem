@@ -12,7 +12,7 @@ from hard_convex_current_search import hankel_table
 
 
 def dot(x, y):
-    return (x.conj()*y).real
+    return (np.conj(x)*y).real
 
 
 def polygon(halfspaces):
@@ -86,6 +86,24 @@ def moment_matrix(z,u,ux,uy,k,box,top):
                 term+=n/sy*uy/k**2*x**m*y**(n-1)
             column.extend([term.real,term.imag])
     return np.array(column).T
+
+
+def mixed_moment_matrix(z,u,ux,uy,k,box,top):
+    cx,cy,sx,sy=box
+    x=(z.real-cx)/sx
+    y=(z.imag-cy)/sy
+    comp=[(u.real,ux.real,uy.real),(u.imag,ux.imag,uy.imag)]
+    out=[]
+    for degree in range(top+1):
+        for m in range(degree+1):
+            n=degree-m
+            h=x**m*y**n
+            hx=m/sx*x**(m-1)*y**n if m else 0
+            hy=n/sy*x**m*y**(n-1) if n else 0
+            for v,vx,vy in comp:
+                for w,wx,wy in comp:
+                    out.append(h*((vx*wx+vy*wy)/k**2-v*w)+v*(hx*wx+hy*wy)/k**2)
+    return np.array(out).T
 
 
 class Field:
@@ -264,6 +282,15 @@ def main():
                 print("    held-out degree 2..4 minima:", " ".join(f"{t:.4g}" for t in test_min),
                       "minimum sampled current on accepted lines:", f"{sampled_min:.4g}",
                       "polygon sides:",len(corners))
+                mm=mixed_moment_matrix(ze,uu[mask],uxgrid[mask],uygrid[mask],f.k,box,3)
+                mm_test=mixed_moment_matrix(test,vv,vx,vy,f.k,box,3)
+                mixed=[]
+                for j in range(4):
+                    count=2*(j+1)*(j+2)
+                    _,co=margin_certificate(mm[:,:count])
+                    mixed.append((mm_test[:,:count]@co).min())
+                print("    mixed-wall held-out minima, degrees 0..3:",
+                      " ".join(f"{x:.4g}" for x in mixed))
 
 
 if __name__=="__main__":
