@@ -13,7 +13,7 @@ def bessel_scale(n, t):
     return total
 
 
-def free_ports(t, phases, npoints=8192, modes=400):
+def free_ports(t, phases, npoints=8192, modes=400, matrix=False):
     theta = np.arange(npoints) * (2 * np.pi / npoints)
     coord = t * np.cos(theta)
     model = []
@@ -43,7 +43,50 @@ def free_ports(t, phases, npoints=8192, modes=400):
                 integrand = -np.cos(2 * t * np.sin(v) - a - b)
                 interior = (H - L) / 2 * np.dot(weights, integrand * np.cos(v)**2) * t*t/np.pi
             M[i, j] = M[j, i] = interior - np.real(np.dot(fi.conj(), eig_dtn * fj))
-    return np.linalg.eigvalsh(M)
+    return M if matrix else np.linalg.eigvalsh(M)
+
+
+def monochrome_partitions(n):
+    """Noncrossing monochromatic partitions in cyclic order (even n)."""
+    def rec(prefix):
+        j = len(prefix)
+        if j == n:
+            yield prefix
+            return
+        for z in range(max(prefix, default=-1) + 2):
+            if any(v == z and i % 2 != j % 2 for i, v in enumerate(prefix)):
+                continue
+            if any(prefix[i] != z and prefix[i] == prefix[b] and prefix[a] == z
+                   for i in range(j) for a in range(i+1, j) for b in range(a+1, j)):
+                continue
+            yield from rec(prefix + [z])
+    yield from rec([])
+
+
+def disk_partition_test(t, phase=0, npoints=8192, modes=400):
+    th = np.arange(npoints) * (2*np.pi/npoints)
+    coord = t*np.cos(th)
+    f = np.cos(coord - phase)
+    signs = f >= 0
+    ports = np.cumsum(signs != np.roll(signs, 1))
+    if signs[0] == signs[-1]:
+        ports[ports == ports.max()] = 0
+    indices = np.unique(ports)
+    rows = np.array([np.fft.rfft(np.where(ports == q, f, 0.0))[:modes+1]/npoints
+                     for q in indices])
+    eigen = np.array([n - t*t*bessel_scale(n+1, t)/(2*(n+1)*bessel_scale(n, t))
+                      for n in range(modes+1)])
+    eigen[1:] *= 2
+    D = np.diag([np.mean(np.where(ports == q, -f*coord*np.sin(coord-phase), 0))
+                 for q in indices])
+    C = D - ((rows.conj()*eigen) @ rows.T).real
+    ranks = {}
+    for part in monochrome_partitions(len(indices)):
+        P = np.eye(1+max(part))[part]
+        val = np.linalg.eigvalsh(P.T @ C @ P)
+        r = int(np.sum(val < -1e-4))
+        ranks[r] = ranks.get(r, 0) + 1
+    return len(indices), ranks
 
 
 if __name__ == "__main__":
@@ -52,3 +95,5 @@ if __name__ == "__main__":
             vals = free_ports(t, phases)
             print(t, len(phases), sum(vals < -1e-5),
                   np.array2string(vals[vals < -1e-5], precision=3))
+    for t in [6.4, 7.05]:
+        print("all compatible partitions", t, disk_partition_test(t))

@@ -148,7 +148,9 @@ const pi=sub(mul(integer(16),atanSmall(rational(1,5))),mul(integer(4),atanSmall(
 let harmonicN=integer(0);
 for(let j=1;j<=32768;j++) harmonicN=add(harmonicN,rational(1,j));
 const gammaHigh=sub(harmonicN,mul(integer(15),atanhLog(integer(2))));
-const gamma=[gammaHigh[0]-rational(1,32768)[1],gammaHigh[1]];
+// Sum the trapezoidal errors for integral of 1/x from N to infinity.
+// Their total absolute value is <=sum_{j>=N}1/(6j^3)<1/N^2.
+const gamma=widen(sub(gammaHigh,rational(1,65536)),rational(1,32768*32768)[1]);
 function cylindricalJ(l,z){
   let term=integer(1),sum;
   for(let j=1;j<=l;j++)term=div(mul(term,z),integer(2*j));
@@ -174,11 +176,12 @@ function cylindricalY(z,L){
   for(let l=1;l<L;l++) y.push(sub(div(mul(integer(2*l),y[l]),z),y[l-1]));
   return y;
 }
-const diskX=[rational(383170,100000)[0],rational(383173,100000)[1]];
+const diskX=[rational(3831705,1000000)[0],rational(3831711,1000000)[1]];
 if(!(cylindricalJ(1,rational(3831705,1000000))[0]>0n &&
      cylindricalJ(1,rational(3831707,1000000))[1]<0n &&
      cylindricalJ(2,rational(51,10))[0]>0n && cylindricalJ(2,rational(52,10))[1]<0n &&
-     cylindricalJ(0,rational(287,100))[1]<-Q/6n)) throw Error("planar spectral brackets");
+     cylindricalJ(0,rational(287,100))[1]<-Q/6n &&
+     magnitude(cylindricalJ(0,diskX))<Q/2n)) throw Error("planar spectral brackets");
 const diskZ=mul(R,diskX),y1=cylindricalY(diskX,25),yR=cylindricalY(diskZ,25);
 let zr=integer(0),zi=integer(0),sumK=0n,sumDK=0n,sumG=0n,sumDG=0n;
 for(let l=0;l<=25;l++){
@@ -206,4 +209,43 @@ if(add(mul(zr,zr),mul(zi,zi))[0]*10000n<=10816n*Q)throw Error("disk forward lowe
 // tails thus have consecutive ratio <0.9. The forcing ratio is smaller.
 if(sumK>=4n*pi[0] || sumDK>=30n*pi[0] || sumG>=30n*Q || sumDG>=200n*Q)
   throw Error("disk kernel bounds");
-console.log("Disk dipole root in (3.831705,3.831707), next root in (5.1,5.2). At r=3/2 forward amplitude exceeds 1.04 on [3.83170,3.83173]. Kernel/forcing extension bounds 2, 15, 30, 200.");
+console.log("Disk dipole root in (3.831705,3.831707), next root in (5.1,5.2). At r=3/2 forward amplitude exceeds 1.04 on [3.831705,3.831711]. Kernel/forcing extension bounds 2, 15, 30, 200.");
+// A fixed sphere for the exact finite-observation nested countertest.
+// The same directed spherical Bessel routines above also give exp(i t).
+function satelliteExp(t) {
+  const j0=regular(0,t), j1=regular(1,t);
+  return [sub(j0,mul(t,j1)),mul(t,j0)];
+}
+function satelliteProduct(u,v) {
+  return [sub(mul(u[0],v[0]),mul(u[1],v[1])),
+          add(mul(u[0],v[1]),mul(u[1],v[0]))];
+}
+function satelliteField(r,sign) {
+  const a=integer(6), phase=satelliteExp(sub(r,a));
+  let re=integer(0), im=integer(0);
+  for(let l=0;l<=25;l++) {
+    const ratio=complexDiv(besselPolynomial(l,r),besselPolynomial(l,a));
+    const weight=mul(regular(l,a),integer(-(2*l+1)*(sign===1?1:(-1)**l)));
+    const term=quarters([mul(weight,ratio[0]),mul(weight,ratio[1])],l);
+    re=add(re,term[0]); im=add(im,term[1]);
+  }
+  const scaled=div(a,r);
+  const scattered=satelliteProduct(phase,[mul(scaled,re),mul(scaled,im)]);
+  const incident=satelliteExp(mul(integer(sign),r));
+  let first=integer(1);
+  for(let l=1;l<=26;l++) first=div(mul(first,a),integer(2*l+1));
+  // |h_l(r)/h_l(a)|<=a/r, and the tail majorant ratio is <=6/53<1/8.
+  const tail=mul(mul(mul(first,integer(53)),scaled),rational(8,7))[1];
+  return [widen(add(incident[0],scattered[0]),tail),
+          widen(add(incident[1],scattered[1]),tail)];
+}
+for(const [radius,bounds] of [[integer(11),[-300,-290,250,260]],
+                              [rational(79,10),[-190,-180,-90,-75]]]){
+  const product=satelliteProduct(satelliteField(radius,1),satelliteField(radius,-1));
+  for(let i=0;i<2;i++){
+    if(product[i][0]*1000n<=BigInt(bounds[2*i])*Q ||
+       product[i][1]*1000n>=BigInt(bounds[2*i+1])*Q)
+      throw Error("satellite forward cone check failed");
+  }
+}
+console.log("Radius-6 forward products certified in (-.300,-.290)+i(.250,.260) and (-.190,-.180)+i(-.090,-.075).");
