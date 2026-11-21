@@ -58,3 +58,25 @@ Reflection in \(y=0\) leaves the incident wave and the obstacle invariant. Uniqu
 **What worked.** The incident field and all obstacles are physical, smooth and fixed-frequency. The shrinking door separates an interior constant mode with arbitrarily small Rayleigh quotient, while the chosen positive \(k^2\) is outside the Neumann spectrum of the limiting chamber. The two statements concern different limiting modes and hold simultaneously.
 
 **Where it stops.** The example disproves a universal zero-free or zero-degree hypothesis even for arbitrarily small hard obstacles. Opposite vortex degrees are necessary tests for some proposed rival configurations. Their presence here establishes no second obstacle with the same far field.
+
+## Experiment 3. One fixed obstacle for all directions and a prescribed frequency band
+
+Given \(0<k_-\le k_+<\infty\) and a positive diameter bound, choose \(R\) small enough for the limiting hard-disk estimate \(\Re U>1/2\) on \(\partial B_{2R}\) uniformly over this band and every incident direction; disk rotation and low-frequency scaling give this choice. Require also \(k_+^2<\lambda_{1,+}^N(B_R)\). The compactness argument above is uniform on the band and direction circle. Otherwise take a violating subsequence \(k_j\to k\in[k_-,k_+]\), \(d_j\to d\), using the continuity of the incident forcing and circular outgoing DtN on a compact positive band. The disk-independence of the limiting chamber problem and uniform limiting outer margin give exactly the same contradiction. Choose one sufficiently large \(j\) for this uniform margin and for the mixed eigenvalue to be less than \(k_-^2\).
+
+This *one* real-analytic C-shaped obstacle, inside the prescribed diameter, now has a compact region of nonzero degree for **every** illumination direction and **every** wavenumber in the prescribed compact positive band. The degree test region may depend on the illumination. For incidence along the reflection axis the disjoint opposite-sign conclusion holds simultaneously for every wavenumber in the band.
+
+**What worked.** Varying incidence and wavenumber in a compact parameter set does not introduce exceptional parameters in the nonresonant limiting transmission argument. **Where it stops.** The obstacle and degree tests may depend on the frequency band. Independent single-incidence zeros do not imply a shared zero of several fields.
+
+## Experiment 4. Exact spectral criterion inside an enclosing measurement circle
+
+The test of Experiment 1 has a converse. Under the same open-half-plane condition on \(\partial B\), the following three properties are equivalent:
+
+1. The mixed principal eigenvalue on \(B\setminus\bar D\) satisfies \(\lambda_1>k^2\).
+2. The real part of the rotated total field is strictly positive throughout \(\overline{B\setminus\bar D}\).
+3. Every loop in \((B\setminus\bar D)\setminus\{U=0\}\) has zero winding of its field trace.
+
+Indeed the negative part of the rotated real field is an admissible test vanishing on the outer circle and satisfies \(\int|\nabla w_-|^2=k^2\int w_-^2\). The Rayleigh infimum in (1) forces \(w_-=0\); strict positivity follows by the strong minimum principle and the Neumann Hopf argument. Property (2) implies (3). Experiment 1 proves that (3) implies (1). In fact \(\lambda_1=k^2\) cannot occur with strictly positive outer trace: the Green identity against the principal mixed eigenfunction gives \(0=\int_{\partial B}w\partial_\nu\psi<0\), irrespective of the sign of \(w\) inside.
+
+Consequently a candidate hard Jordan obstacle admits a spectral and exterior-data inclusion certificate without curvature, size or slope assumptions. Assume the common measured exterior field is zero-free outside the encompassing circle and takes values in a single open half-plane on the circle. Nonvanishing outside is verifiable from the field there; at infinity the field has winding zero. If (1) holds for the candidate, it has a global exterior phase, hence contains every equal-data rival by the phase-flux comparison. A single nonanalytic true germ gives uniqueness against unrestricted rivals by the contact and continuation arguments. With wholly analytic candidates, two such candidates satisfying the spectral condition for the same measurement circle coincide by two inclusions. The second candidate need not be known to lie in the circle in advance if it is first subjected to the inclusion argument for the first candidate.
+
+**What worked.** The mixed eigenvalue exactly detects the loss of phase trapping under a half-plane outer measurement. The closing-door family lies on its low-eigenvalue side. **Where it stops.** Without the enclosing half-plane trace hypothesis the equivalence need not apply, and the inclusion step alone does not distinguish a strictly interior candidate below the spectral threshold.

@@ -10,7 +10,9 @@ import math
 from pathlib import Path
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+directory = Path(__file__).resolve().parent
+solver_directory = directory if (directory / "ellipse_test.py").is_file() else directory.parents[1]
+sys.path.insert(0, str(solver_directory))
 from ellipse_test import j1, solve, y1
 
 
