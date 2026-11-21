@@ -6,13 +6,15 @@ specified incident directions separately. A finite set of incident
 directions does not give an open set in the product of spheres, so the
 analytic-continuation remark in the PDF does not give the answer.
 
-**One-wave uniqueness for generic soft references:** fix any single
-\(k,d\) in advance. In every dimension \(N\ge2\), a [residual set of
-sound-soft references is determined against *every* admissible
-competitor](single-soft-generic.md). This holds in the \(C^2\) and the
-smooth embedding topologies. It is genericity of the **reference**,
-not a restriction on the competitor or a uniqueness theorem for every
-reference. No second illumination or derivative is measured.
+**One-wave uniqueness for generic references:** fix any single \(k,d\)
+in advance. In every dimension \(N\ge2\), a residual set of nonempty
+shapes is determined against **every** admissible competitor, for
+[Dirichlet](single-soft-generic.md) and [Neumann](single-hard-generic.md).
+Even the constant type (soft or hard) need not be supplied. This holds
+in the \(C^2\) and the smooth embedding topologies. It is genericity of
+the **reference**, not a restriction on the competitor or a uniqueness
+theorem for every reference. No second illumination or derivative is
+measured.
 
 **One prescribed sound-soft wave, no shape restriction:** every attainable
 pattern has [only finitely many possible obstacles](finite-soft-fiber.md)
@@ -96,6 +98,7 @@ Run from the workspace root:
 - Experiment 27: `python3 -I scratchpad/pencil_control.py` (standard library).
 - Experiment 28: `python3 -I scratchpad/soft_chamber_control.py` (standard library). The checks exercise an exact multi-plane-wave control and the finite-hull argument; finiteness for one plane wave is proved separately.
 - Experiment 29: `python3 -I scratchpad/shape_wall_control.py` (NumPy/SciPy). This compares mixed shape derivatives with independent deformed-disk solves and tests the subleading planar kernel term.
+- Experiment 30: `python3 -I scratchpad/hard_jet_control.py` (NumPy/SciPy). Tests real control of the compatible second-order field derivatives and compares disjoint Neumann shape variations with direct solves.
 
 Floating-point results are diagnostics. The conditional proofs do not depend on them.
 
@@ -616,6 +619,27 @@ term cancels as well. The next, logarithmic term survived, with a
 numerical slope of 4.41003 versus 4.41. None of this excludes a wall
 that exists only at an exceptional, unperturbed reference.
 
+### 30. One prescribed hard plane wave against all rivals, generically
+
+A Neumann wall must be tangent to both real gradients and every
+iterated bracket. [The hard-wall proof](single-hard-generic.md) first
+shows that in every shape neighborhood some smooth base allows real
+normal displacements to control all compatible field derivatives up
+to any specified finite order at a selected exterior point. A mixed
+shape variation and a point-source contradiction prove this density
+without adding incident waves.
+
+**Worked:** one prescribed plane wave identifies a residual set of
+hard references in all dimensions against arbitrary rivals. A common
+residual set even admits recovery of the constant boundary type
+as well as the shape. A hard-disk check resolved all ten real second-jet
+coordinates and matched the predicted mixed variation to
+\(7.09\times10^{-6}\). **What failed:** the first square determinant
+locates a possible wall but provides only one condition; it cannot by
+itself exclude a moving wall. An additional bracket supplies a second
+independent condition. A rank calculation at a disk does not prove
+jet control, let alone uniqueness, at every exceptional reference.
+
 ## What is still missing
 
 The missing condition is still compatibility with the **specified plane
@@ -626,8 +650,9 @@ The 3D bracket now gives a data-dependent test against larger hard
 rivals, but it need not exclude a closed tangent surface or a strictly
 inward one. Even a **finite** fiber and finitely many bad second
 directions for each soft first pattern still allow a distinct pair
-matching a prescribed direction. Experiment 29 confines all members
-of any such nontrivial soft fiber to an exceptional set of shapes, but
-does not show that this set contains no collisions. For planar hard data the corresponding
-bounds remain countable. There is no proof that all these fibers are
-singletons or that every prescribed finite experiment is injective.
+matching a prescribed direction. Experiments 29-30 confine all members
+of any nontrivial fiber to an exceptional set of shapes, but do not show
+that this set contains no collisions. For arbitrary planar hard data
+the fiber bound remains countable. There is no proof that all these
+fibers are singletons or that every prescribed finite experiment is
+injective.
