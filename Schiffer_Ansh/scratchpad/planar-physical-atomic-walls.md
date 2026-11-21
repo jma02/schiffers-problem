@@ -113,3 +113,13 @@ The global uniqueness proof is uniform in this varying separation. Outside every
 The finite-cluster construction can also be read at a single prescribed frequency after dilation, since the two-dimensional point weights are invariant under simultaneous wavenumber and coordinate scaling. The explicit \(k^{-2}\) separations then give examples whose scaled diameters diverge. A fixed seed with all sites held in a bounded region, by contrast, yields only electrically small examples as \(k\to0\).
 
 **What worked.** Separate bordered masses for physically separated clusters let a single traveling wave excite monopoles with opposite signs and known equal absolute totals. The far transverse separation avoids the zeros of the incident cosine and makes the coupling small even after shape differentiation. The analysis assumes a fixed finite number of clusters and supplies no uniform threshold as that number grows.
+
+## Experiment 6. Check the divided mean against the exact disk Fourier mode
+
+For a disk of radius \(a\), the circular physical constant mode has integrated complex conormal \(-4i/H_0^{(1)}(ka)\) by the Bessel Wronskian. Testing its radial interior point-source equation with \(J_0(kr)\) gives the corresponding real atomic weight
+\[
+    -4\,J_0(ka)Y_0(ka)/(J_0(ka)^2+Y_0(ka)^2).
+\]
+Solve the scalar equality to \(2\pi/(\ell-s)\) in \(\log a\). Its small-\(k\) solution obeys \((\ell-s)(\log a-s)\to\pi^2/4\): with \(L=\ell-\log a\), the left source weight is \(2\pi L/(L^2+\pi^2/4)\) up to exponentially small errors. The [standard-library radial check](planar_atomic_log_mode.py) evaluated the convergent real Bessel series at \(s=0.3\). For \(\ell=10,20,40,80\) the scaled shifts were \(2.535740,\ 2.483291,\ 2.471276,\ 2.468360\), approaching \(2.467401\). This also locates the sign of the capacity shift arising from the \(+i\pi/2\) radiation constant in (1).
+
+**What worked.** The exact circular mean independently checks the sign and normalization of the fixed physical weight. Matching this one mode is insufficient at any given positive frequency for a true circular obstacle under a traveling plane wave; the other angular modes require the shape correction in Experiment 3.
