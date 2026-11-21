@@ -172,3 +172,25 @@ The arguments do not require any symmetry, simplicity, or prior separation of an
 With an oriented measured separating interface and a consistent choice of root on it, §1 also improves to \(T\ge2\pi m\sup_I|\int_{\Sigma\cap\{\psi\in I\}}J\cdot\nu|\), because the derivative of the restricted kinetic density now equals \(\mp m\,\psi_\#(J\cdot\nu)\). A common constant rotation of the root leaves the arc supremum invariant.
 
 **What worked.** Lifting to the full period of the phase produces \(2m-1\) negative modes, two further nonpositive modes, and \(2m\) separately volume-costing sign sectors. **What stopped.** An additional loop of coprime winding collapses the group index to one. A local high-winding loop alone supplies no large-\(m\) certificate without control of other periods.
+
+## 7. An exactly measured single trial with any higher angular harmonic
+
+The saturated test (3) has an elementary scalar-free equivalent, and the six-mode example can be read directly from it. For any real mean-zero periodic \(h\), put
+\[
+ \gamma_h=\sqrt{c(h,h)},\qquad f_\pm=h\pm\gamma_h .
+\]
+The quantity under the square root is nonnegative by the circle Poincaré inequality. Both shifted functions obey \(c(f_\pm,f_\pm)=0\). Each individual measured corrected trial \(w_{f_\pm}\) therefore has exactly known energy \(H(f_\pm,f_\pm)\), with its couplings to the known block of §5 also measured. This supplies scalar-free tests with arbitrary high Fourier harmonics, including odd ones. Every angular null \(f\) has this form by taking \(h=f-\operatorname{average}f\). In the six-mode example, if the residual dipole of \(h=\sin(2\theta)\) is outside the two measured quadrature directions, at least one of the two shifts retains that property since their sum is \(2h\). Its negative residue proves the same exclusion without estimating \(T_\Omega\).
+
+More generally fix a measured lower bound \(T_0\) for \(T_\Omega\), such as zero or the observed-patch estimate of §1. On any space of tested angular profiles containing the constant and a positive \(c\)-direction, the existence of a common feasible \(T\ge T_0\) in (3) is *equivalent* to both scalar-free inequalities
+\[
+  \widetilde H(f,f)\ge0\quad(c(f,f)=0),\qquad
+  \widetilde H(f,f)+T_0 c(f,f)\ge0\quad(c(f,f)<0).
+\]
+For proof, necessity is immediate because \(c<0\) uses the smaller proposed constant. For sufficiency, take any vectors scaled to \(c(x,x)=1,\ c(y,y)=-1\). Rotate this ordered pair by an ordinary two-dimensional rotation of its two coefficients. For some rotation the first vector has zero \(c\)-energy by continuity, and then the second does as well since the sum of the two \(c\)-energies is zero for every rotation. Their \(\widetilde H\)-energy sum is also invariant, so the first scalar-free test gives \(\widetilde H(x,x)+\widetilde H(y,y)\ge0\). Consequently
+\[
+ \sup_{c(x,x)>0}-\widetilde H(x,x)/c(x,x)
+   \le \inf_{c(y,y)<0}-\widetilde H(y,y)/c(y,y).
+\]
+Each side is bounded on its relevant side by choosing one sample of the opposite sign. The second scalar-free test puts \(T_0\) below the same infimum. A common \(T\) exists. This reasoning works for any number of smooth profiles, including an infinite linear trial space, since the inequalities are scalar and every comparison uses just two vectors.
+
+**What worked.** A constant shift exactly cancels the angular energy of any chosen higher harmonic, and a two-vector rotation characterizes the consistency of the entire measured pencil. **What stopped.** Consistency of this necessary variational pencil does not construct a matching rival or establish that its scalar is physically realized.

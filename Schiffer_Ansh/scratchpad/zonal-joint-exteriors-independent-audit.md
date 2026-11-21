@@ -22,4 +22,6 @@ I also checked the isolation consequence. In the nested contact calculation the 
 
 **What worked.** The cylindrical drift is controlled after projecting before differentiating, and axial zonality supplies a coercive scalar phase even at a pole. I find no missing geometry or uniform estimate for finite joint exteriors relative to the fixed generator, finite containing generators, and filled-Hausdorff isolation of every same-data generator.
 
+I independently reran the [physical hard-sphere check](zonal-mixed-sphere-drift-check.py). All 15 cases passed; the maximum scaled error in the second boundary coefficient was \(2.674\cdot10^{-6}\), and switching the partial-wave cutoff from 35 to 42 did not change the predicted coefficient in double precision.
+
 **What remains.** The orbit count depends on the chosen generator and gives no finite bound on all possible inner generators. Countability follows from isolation and separability; an infinite set escaping the class is still possible. [All-dimensional intrinsic continuation test](orbit-wall-flux-finiteness.md)
