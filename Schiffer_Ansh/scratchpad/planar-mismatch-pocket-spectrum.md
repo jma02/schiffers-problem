@@ -94,4 +94,42 @@ The central joint fluid is connected and star-shaped with radius \(\min(r_1,r_2)
 
 The parity convergence at \(s=\pm s_*\) is unchanged. The discrepancies contain the stretched disk of radius \(1-O(\epsilon)\), and their additional possible limiting supports outside the stretched unit disk comprise only the collapsed radial gap and part of the limiting outer ellipse. Both have zero planar area. For fixed \(\epsilon\), continuity of the eigenvalues in \(s\) still holds including the four corners. One may radially interpolate between the ordered four pre-stretch wall radii for two nearby values of \(s\), mapping the corresponding radial intervals affinely. At their double radii \(\cos\theta=0\), the ratio of corresponding interval lengths extends smoothly on each side with positive limit. For fixed \(\epsilon\) this gives bi-Lipschitz maps with the operator norms of the derivative and its inverse tending to one as the stretch parameters approach one another. Within the thinner band at each cut the mapping is one smooth radial-affine chart, so fix its smooth rounding in that chart throughout. Composing with the external stretch preserves both the convergence and horizontal reflection symmetry. Pullback of the Rayleigh quotient and min–max yield continuity in each parity class. The same intermediate-value and dilation arguments now produce exact doublets at the prescribed \(k^2\).
 
+For odd \(m\), the two complex Helmholtz fields can even agree as analytically continued germs on both exposed exterior corner neighborhoods while disagreeing in the trapped pocket. Let \(X(x,y)=(-x,y)\). It exchanges the discrepancies and fixes the upper and lower exposed vertices. The straight edges at each vertex have directions \(\pm\pi/(2m)\); the reflection lines of their local dihedral group have directions \((j+1/2)\pi/m\). For odd \(m\) this includes the vertical line, and every reflection acts by minus one on the continued Dirichlet eigenfunction. Choose \(U_1=u_{\rm even}+i u_{\rm odd}\), where the two real functions are the doublet modes in their respective horizontal parity sectors, and define \(U_2=-U_1\circ X\) on its congruent discrepancy. Near each exposed vertex the analytic extensions therefore coincide throughout a ball, including on an open exterior piece. But \(u_{\rm odd}\) is the first odd eigenfunction in its parity class. It is positive on the connected upper half of the first discrepancy after choosing its sign, by equivalence with the first Dirichlet eigenfunction on that half-domain. Connectedness follows from the star-shaped center and the positive-angle portion of the same gap joining the upper crescent. At a point \(x=0,\ y>0\) in the central pocket one obtains \({\rm Im}\,U_2=-{\rm Im}\,U_1\ne0\). Thus the continuations definitely disagree there. Agreement in the two exterior corner balls does not identify their germs along a connecting path throughout the unbounded joint exterior; a single traveling exterior solution remains an independent physical constraint.
+
 **What worked.** The uniform angular width of the transverse crossings can stay fixed as the Hausdorff distance goes to zero. A small-amplitude geometric variation over a shrinking angular interval enforces that width without changing the limiting spectrum. **Limit.** Local reflection determines an analytic continuation near each exposed corner, but does not identify its Cauchy data with one common physical traveling wave on the unbounded joint exterior.
+
+## 5. The measured wave quadratures must themselves concentrate in the pocket modes
+
+Let \(u\) be any real Dirichlet eigenfunction on \(C\) at \(k^2\), in particular either physical quadrature or a linear combination. Write \(t=kh_C\) and \(w=\zeta u\) as in section 2. For \(v\in H^1_0(P_C)\), use its zero extension in \(H^1_0(C)\) and the equation with test \(\zeta v\). It gives
+\[
+ \int_{P_C}\nabla w\cdot\nabla v-k^2wv
+   =\int_C u\nabla\zeta\cdot\nabla v-v\nabla\zeta\cdot\nabla u .
+\]
+The first term is at most \(4k t^{1/4}\|u\|_2\|\nabla v\|_2\) by the cutoff energy estimate. On the second term apply \(\|v/d\|_2\le4\|\nabla v\|_2\). For all \(s>0\), the planar gradient boundary estimate gives \(\int_{d<s}|\nabla u|^2\le114\sqrt{s}k^{5/2}\|u\|_2^2\). The layer integral from section 2 now gives
+\[
+ \|d|\nabla\zeta|\,|\nabla u|\|_2^2
+ \le\frac{h_C}{4}\int_{d>h_C}|\nabla u|^2/d
+ \le57\sqrt{t}\,k^2\|u\|_2^2.
+\]
+Thus the residual in the dual of the gradient norm on \(H^1_0(P_C)\) is at most \(A kt^{1/4}\|u\|_2\), with \(A=4+4\sqrt{57}\). [Davies, Corollary 10](https://arxiv.org/pdf/math/9809171#page=9)
+
+Let \(\Pi_\eta\) be the spectral projection of the Dirichlet Laplacian of \(P_C\) on \([k^2(1-\eta),k^2(1+\eta)]\), \(0<\eta<1\). In its eigenbasis the squared dual residual is \(\sum_j (\mu_j-k^2)^2|\langle w,v_j\rangle|^2/\mu_j\). Outside this band the spectral factor is at least \(k^2\eta^2/(1+\eta)\). Section 2's cutoff norm estimate now gives
+\[
+ \|(1-\Pi_\eta)(u|_{P_C})\|_{L^2(P_C)}
+ \le e(t,\eta)\|u\|_{L^2(C)},\qquad
+ e(t,\eta)=2\sqrt t+A\sqrt{1+\eta}\,t^{1/4}/\eta.
+\]
+The same absolute bound applies on any one pocket \(V\subset P_C\) with its own corresponding spectral projection. Choose a real orthonormal basis of each side's physical quadrature pair on its corresponding \(C_i\) containing \(V\), and let \(\sigma^2\) be the smallest eigenvalue of the \(4\times4\) Gram matrix of these four functions restricted to \(V\). If
+\[
+ \sigma>\sqrt{2e(t_1,\eta)^2+2e(t_2,\eta)^2},
+\]
+then the four projected functions remain independent by Cauchy–Schwarz on their individual error bounds. The pocket \(V\) alone must have at least four Dirichlet eigenvalues in the band. In particular for families with a uniform lower Gram bound, any choice \(\eta=t^\alpha,\ 0<\alpha<1/4,\ t=\max(t_1,t_2)\to0\) implies four eigenvalues converge to \(k^2\).
+
+There is a different conclusion when the two physical spans do intersect *exactly*. Let \(Z_i\) be the real span of the two quadratures restricted to \(V\). Each has dimension two by continuation to its own exterior. Every \(f\in Z_1\cap Z_2\) vanishes on all of \(\partial V\): at every boundary point at least one of the obstacles supplies a soft boundary value, and \(f\) has a linear representation in that obstacle's two quadratures. Their continuity up to the physical wall from the side of \(V\) gives the full zero trace. Boundedness and first-order regularity of the physical fields together with zero-amplitude truncation give \(f\in H^1_0(V)\). Therefore
+\[
+ {\rm mult}_D(k^2;V)\ \ge\ \dim(Z_1\cap Z_2)
+                           =4-\dim(Z_1+Z_2).
+\]
+This is valid with no small-distance assumption. Under (1) each exact eigenvalue thus pinned at \(k^2\) is disjoint from the two eigenvalues strictly above \(k^2\) guaranteed over \(P_C\). In particular if the physical continuations on \(V\) are related by an invertible constant real \(2\times2\) change of quadratures while they disagree as complex functions, the pocket carries a full doublet exactly at \(k^2\). Three-dimensional combined real span gives at least one such eigenvalue.
+
+**What worked.** The result concerns the actual two independent quadratures, and not only eigenvalues with the same numerical sizes. Exact relations between opposite continuations turn into genuine eigenvectors of the trapped pocket. A quantitative four-phase independence condition gives a different increase in the required number of near modes. **Limit.** No uniform positive lower bound for that local Gram matrix follows just from nonidentical continuation. The exact intersection and well-conditioned alternatives do not cover a sequence of four independent but increasingly dependent quadratures.
