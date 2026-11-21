@@ -53,6 +53,13 @@ boundary condition in any dimension, a collision must split
 Knowing the pattern *and its frequency derivative* would give uniqueness;
 the derivative is not part of Problem 1.
 
+**A prescribed one-wave result at an analytic reference:** in 3D a hard
+ball with \(0<ka\le1\) [is uniquely identified against all hard and
+soft rivals](hard-sphere-equator.md), even strictly inward rivals with
+no core assumption. A separate [multipole obstruction](finite-multipoles.md)
+shows that *every* nonempty sound-soft obstacle, in odd dimension at
+any frequency, scatters a plane wave in infinitely many angular degrees.
+
 **A finite-data distinction:** for every fixed sound-soft obstacle, *some*
 finite prefix of any sequence of distinct incidences identifies it against
 all admissible obstacles. The first pattern bounds the size of every
@@ -68,7 +75,8 @@ incidence. Separately, one Neumann pattern gives a size bound on arbitrary
 competitors, but shrinking that bound does *not* rule out a multiple
 Neumann eigenvalue. Testing the actual wave instead gives
 [one-sided containment for any fixed 3D hard reference at low frequency](low-frequency.md),
-and [uniqueness for a small hard ball against rivals containing its inner core](hard-ball.md).
+and first gave a [hard-ball test with an inner core](hard-ball.md).
+Experiment 33 removes that core entirely throughout \(0<ka\le1\).
 
 ## What the arguments establish
 
@@ -77,6 +85,7 @@ and [uniqueness for a small hard ball against rivals containing its inner core](
 | The reference is a body of revolution in \(N\ge3\); rival arbitrary | One axial wave detects the symmetry; one nonparallel wave completes identification. For a ball any two nonparallel waves work, at any size. [Axial data](axial-data.md) |
 | Hard reference in any \(N\), no shape prior | After \(N-1\) independent waves, one more generic direction excludes *all protruding* rivals. In 3D, [nonaxial first-pattern intensity](frobenius-data.md) reduces the count to two. [One-sided result](outer-recovery.md) |
 | Both are single planar ellipses, not necessarily confocal | One wave suffices at any \(k\); even Dirichlet versus Neumann can be distinguished. [Foci and confocal shells](ellipses.md) |
+| The reference is a 3D hard ball, \(0<ka\le1\); rival arbitrary, type unknown | One prescribed wave identifies the ball and its type. [Equatorial disk and sphere flows](hard-sphere-equator.md) |
 | A known regular \(p\)-parameter shape family | Almost every preselected \(2p+1\) incidence/observation pairs distinguish the entire family, for either condition. Not every prescribed list. [Dimension argument](finite-models.md) |
 | Both boundaries have no relatively open real-analytic patch, \(N=2,3\) | One plane wave suffices, Dirichlet or Neumann, at any \(k\). [Exposed-boundary argument](exposed-patch.md) |
 | Both are bodies of revolution about the same axis in 3D | One non-axial plane wave suffices, Dirichlet or Neumann, at any \(k\). Even one discrepancy component with this symmetry is impossible under data equality. [Angular-energy argument](angular-obstruction.md) |
@@ -108,6 +117,8 @@ Run from the workspace root:
 - Experiment 29: `python3 -I scratchpad/shape_wall_control.py` (NumPy/SciPy). This compares mixed shape derivatives with independent deformed-disk solves and tests the subleading planar kernel term.
 - Experiment 30: `python3 -I scratchpad/hard_jet_control.py` (NumPy/SciPy). Tests real control of the compatible second-order field derivatives and compares disjoint Neumann shape variations with direct solves.
 - Experiments 31-32: `python3 -I scratchpad/incidence_barriers.py` (NumPy/SciPy). Compares fixed and moving source singularities and tests tangential rank on an actual hard sphere.
+- Experiment 33: `python3 -I scratchpad/sphere_equator.py` (standard library, exact rational certificate) and `python3 -I scratchpad/sphere_equator_check.py` (independent NumPy/SciPy check).
+- Experiment 34: `python3 -I scratchpad/multipole_obstruction.py` (NumPy/SciPy). Tests angular truncation on a soft wall and the two independent hard-monopole constraints.
 
 Floating-point results are diagnostics. The conditional proofs do not depend on them.
 
@@ -688,12 +699,50 @@ two hard incident waves in 3D lose rank on a whole equator, whereas
 three coordinate incidences at \(ka=0.8\) have sampled minimum second
 singular value 1.2027.
 
+### 33. Close the inward-rival gap for hard balls with \(0<ka\le1\)
+
+On the punctured inner equator, all even angular orders of the continued
+ball field except the monopole reinforce the negative real radial
+derivative; the odd orders give an independent axial derivative. The
+continued field blows up on approaching the center along this disk.
+An exterior or boundary ray cannot carry that blow-up, so every hard
+rival contains the disk. Its rim is on the sphere, where a meridian
+gradient propagates contact up to both poles.
+[Proof, including the opposite boundary type](hard-sphere-equator.md)
+
+**Worked:** one prescribed wave now identifies the whole ball without
+assuming a known center, symmetry, or an inner core for the rival.
+The exact bounds on 256 closed \(ka\)-intervals give an equatorial
+rank margin above 0.395. **What failed:** exterior meridian rank is
+not everywhere nonzero; the direct calculation gives opposite signs
+at \(kr=1.8\) and 5 for \(ka=1\). The separate exterior phase bound
+must not be replaced by a global rank argument.
+
+### 34. Can a finite set of outgoing multipoles create a false wall?
+
+In odd dimension a finite spherical expansion removes the outgoing
+exponential and leaves a rational amplitude. Its unit-modulus locus
+would force an algebraic patch on any soft wall. The remaining
+plane/spherical phase cannot satisfy the resulting polynomial equation
+on an interval. [All-shape soft obstruction and hard monopole test](finite-multipoles.md)
+
+**Worked:** at any frequency no nonempty soft obstacle in odd dimension
+can have an exactly terminating angular far field about even one center.
+Nor can an arbitrary hard obstacle in 3D produce a pure monopole.
+**What failed:** partial sums of a true soft-ball field give tiny
+but nonzero wall errors. For a hard monopole each pair of axis tests
+can pass at \(R=S=\pi/2\), but that choice violates flux conservation;
+the flux requirement and the forward trace instead force \(R=1\).
+Our proof does not rule out general finite hard multipoles on arbitrary
+nonalgebraic walls.
+
 ## What is still missing
 
 The missing condition is still compatibility with the **specified plane
 wave plus an outgoing field**, not the existence of two interior
-eigenfunctions. For hard obstacles one specific remaining target is a
-strictly inward rival reaching the region where the sign proof fails.
+eigenfunctions. The one-wave inward question is now settled for 3D
+hard balls through \(ka=1\), but remains for larger hard balls and
+general nonball references.
 For the generic \(N\)-direction hard experiment, any such strict rival
 would have to alter a globally analytic component of the reference.
 The 3D bracket now gives a data-dependent test against larger hard

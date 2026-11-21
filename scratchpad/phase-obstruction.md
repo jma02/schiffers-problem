@@ -116,6 +116,9 @@ Several consequences use exactly the data type of Problem 1:
 
 ## Certified example and failure controls
 
+The later [equatorial disk argument](hard-sphere-equator.md) uses a different
+test inside the ball, removing the core hypothesis throughout \(0<ka\le1\).
+
 For a 3D hard ball with **\(ka=1\)**, `hard_ball_phase.py` proves with
 rational interval arithmetic that \(|s|<1\) for **all** \(|x|\ge0.97a\).
 Thus every matching hard obstacle is inside the true ball; if it contains
