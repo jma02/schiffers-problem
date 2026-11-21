@@ -167,3 +167,30 @@ To prove this, use the Schur test on the symmetric positive kernel \(N(x-y)\) re
 The scalar is monotone under harmonic upper barriers. If \(\mu\ge0\) is compactly supported and \(p\le N*\mu\), then \(h\le\|J*\mu\|_\infty\) by convolution with \(\rho\). For a cover by compact smooth sets \(K_i\), the positive superharmonic sum \(\sum_i p_i\) dominates \(p_K\) by the minimum principle. Thus it suffices to bound the potential of \(\sum_i\mu_{K_i}\) against the truncated kernel. In physical units this is at most \(\sup_x\sum_i k a_i/(1+k\operatorname{dist}(x,K_i))\), which is at most \(2H_k\) by the nearest-point argument. The covering sets may overlap or touch and need not partition the actual solid. In particular \(H_k\le1/4096\) alone suffices.
 
 **What worked.** The truncated Newton kernel is itself a Newton potential of a positive density. Equilibrium level charges can therefore be controlled by one smoothed potential, and the same number controls the Newton potential of all available discrepancy volume. **Where it stops.** The estimate is a sufficient smallness test on the true geometry; no bound here computes it from the measured column alone.
+
+## Experiment 6. The actual power threshold of the Yukawa comparison on long prolates
+
+In the dimensionless units of Experiment 4, let \(b=L^{-M}\) for a fixed \(M>2\). **Every admissible sound-soft obstacle inside the corresponding prolate is determined by one wave for all sufficiently large \(L\)**. The threshold in \(L\) may depend on \(M\), and the direction is arbitrary. In physical units use dimensionless focal half-length \(kL_{\mathrm{phys}}\) and minor semiaxis \(kb_{\mathrm{phys}}\). The comparison also covers smaller minor semiaxes by inclusion.
+
+We use the positive Yukawa comparison and its pointwise improvement. Write \(N=1/(4\pi r)\), \(Y_m=e^{-mr}N\), \(p=N*\mu_K\), \(h_m(x)=(N-Y_m)*\mu_K(x)\), \(H_m=\|h_m\|_\infty\) and \(A_m=1+m^{-2}\). The sufficient condition is \(3A_m H_m<1\). To verify it briefly, the bounded static Yukawa extension of trace \(f\) obeys \(|V[f]|\le\|f\|_\infty (p-h_m)/(1-H_m)\) by comparison at the wall, and its outgoing correction to the Yukawa potential obeys \(|(1+m^2)G*V[f]|\le\|f\|_\infty A_m h_m/(1-H_m)\) by \(|G|=N\) and \(m^2N*Y_m=N-Y_m\). Inverting the boundary system therefore gives
+\[
+                |w(x)|\le\frac{p(x)+(A_m-1)H_m}
+                                {1-(1+A_m)H_m}.
+\]
+Choose \(A_m H_m<t<1-2A_mH_m\); the scattered modulus is less than one outside the level \(p\ge t\), whose exterior is connected. On this level \(Y_m*\mu_K\ge t-H_m\), so \(N*\mathbf1_{\{p\ge t\}}\le H_m/(m^2(t-H_m))<1\). The Newton Schur estimate eliminates every discrepancy. For a subset \(K\) of the prolate, \(H_m(K)\le H_m(\mathrm{prolate})\) since \(h_m=m^2Y_m*p\) is a positive average of its monotone equilibrium potential. [Positive Yukawa comparison](soft-yukawa-comparison.md)
+
+For the full prolate let \(A=(L^2+b^2)^{1/2}\) be its major semiaxis. Its equilibrium flux measure is \((L/T)\,du\,d\theta\), \(z=Au\), by Experiment 4 at \(p=1\). The kernel \((1-e^{-mr})/r\) is radially decreasing. Bounding the distance below by its axial separation gives, for \(mA\ge1\),
+\[
+ H_m\le \frac{L}{AT}\int_0^A\frac{1-e^{-ms}}s\,ds
+              \le\frac{L}{AT}(1+\log(mA)).
+\]
+Conversely, evaluating at the origin and using \(|y|\le b+A|u|\) on the prolate wall gives \(H_m\ge [L/(AT)]\int_b^{A+b}(1-e^{-ms})\,ds/s\). For fixed \(m\) and \(b\le1\) this lower integral is \(\log A+O_m(1)\) as \(A\to\infty\). Thus at \(b=L^{-M}\), \(H_m\to1/(M+1)\), because \(T=\operatorname{arsinh}(L/b)\sim(M+1)\log L\) and \(A/L\to1\). Select a fixed \(m>0\) large enough that \(3(1+m^{-2})<M+1\). The sufficient condition holds for large \(L\), proving the asserted power range.
+
+For comparison the original intrinsic scalar \(h_1\) itself is bracketed exactly by
+\[
+ \frac{L}{AT}\log\!\left(1+\frac{A}{1+b}\right)
+       \ \le h_1\le\frac{L}{AT}\log(1+A).
+\]
+The upper bound again uses the axial difference and the lower uses distance at the center. Thus a fixed positive \(b\) gives \(h_1\to1\), no matter how small that fixed cross-section is. When \(M\le2\), the fixed-\(m\) sufficient comparison \(3A_mH_m<1\) cannot hold asymptotically for \(b=L^{-M}\). This is an obstruction to that comparison and does not establish failure of uniqueness at those powers.
+
+**What worked.** The explicit axial flux identifies the exact logarithmic growth of both smoothed potentials, and separating the Yukawa decay scale from the physical wave number improves the admissible powers. **Where it stops.** This estimate does not cover a fixed three-dimensional thickness while the length grows without bound.
