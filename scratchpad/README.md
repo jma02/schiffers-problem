@@ -31,6 +31,20 @@ at the given \(k,d\), in any dimension. For each such first pattern only
 The proof does not show that the list has only one member or that one
 pair of directions works for every possible pattern.
 
+**Probability versus a prescribed design (sound-soft):**
+
+| Quantifiers | What the bound means |
+| --- | --- |
+| One fixed \(k,d\); every attainable first pattern \(A\) | Its fiber is **finite**, not known to be a singleton. There is no universal numerical fiber-size bound here. |
+| Fix \(A\), then draw one further direction with an absolutely continuous law | **Two waves total** identify every member of that fiber with probability one: its set of bad second directions is finite. The exceptional set depends on \(A\). |
+| Fix any infinite sequence of distinct directions in advance; then fix \(D\) | Some finite prefix identifies \(D\). The proof does not bound that length uniformly over all \(D\). |
+| One fixed \(k,d\) and a 3D reference satisfying [the capacity bound](capacity-control.md) or [the dilute-array bound](cluster-enclosure.md) | **One wave**, no probability qualifier and no restriction on any admissible **soft rival**. These hypotheses on the reference are not necessary conditions for uniqueness. |
+
+The residual-reference result is category-theoretic, not a probability-one
+statement about random shapes. The hard-obstacle results have their own
+quantifiers; a two-wave bound for all fixed first data in every dimension
+is not being claimed for them.
+
 **With the directions prescribed in advance:** in \(N\ge3\), *any two
 nonparallel directions* identify a [residual set of sound-soft
 references against every admissible rival](global-generic.md). This is
@@ -86,6 +100,8 @@ Experiment 33 removes that core entirely throughout \(0<ka\le1\).
 | Hard reference in any \(N\), no shape prior | After \(N-1\) independent waves, one more generic direction excludes *all protruding* rivals. In 3D, [nonaxial first-pattern intensity](frobenius-data.md) reduces the count to two. [One-sided result](outer-recovery.md) |
 | Both are single planar ellipses, not necessarily confocal | One wave suffices at any \(k\); even Dirichlet versus Neumann can be distinguished. [Foci and confocal shells](ellipses.md) |
 | The reference is a 3D hard ball, \(0<ka\le1\); rival arbitrary, type unknown | One prescribed wave identifies the ball and its type. [Equatorial disk and sphere flows](hard-sphere-equator.md) |
+| 3D soft reference with \(k\,\operatorname{cap}(\bar D)/(4\pi)\le1/6\); rival arbitrary soft | One prescribed wave suffices with no diameter bound, even on the reference. [Capacity proof](capacity-control.md) |
+| 3D soft reference in sufficiently dilute balls of radii \(a\), \(ka\le1/10\); rival arbitrary soft | One prescribed wave suffices with no total capacity or component-count restriction. [Coupled estimate](cluster-enclosure.md) |
 | A known regular \(p\)-parameter shape family | Almost every preselected \(2p+1\) incidence/observation pairs distinguish the entire family, for either condition. Not every prescribed list. [Dimension argument](finite-models.md) |
 | Both boundaries have no relatively open real-analytic patch, \(N=2,3\) | One plane wave suffices, Dirichlet or Neumann, at any \(k\). [Exposed-boundary argument](exposed-patch.md) |
 | Both are bodies of revolution about the same axis in 3D | One non-axial plane wave suffices, Dirichlet or Neumann, at any \(k\). Even one discrepancy component with this symmetry is impossible under data equality. [Angular-energy argument](angular-obstruction.md) |
@@ -119,6 +135,7 @@ Run from the workspace root:
 - Experiments 31-32: `python3 -I scratchpad/incidence_barriers.py` (NumPy/SciPy). Compares fixed and moving source singularities and tests tangential rank on an actual hard sphere.
 - Experiment 33: `python3 -I scratchpad/sphere_equator.py` (standard library, exact rational certificate) and `python3 -I scratchpad/sphere_equator_check.py` (independent NumPy/SciPy check).
 - Experiment 34: `python3 -I scratchpad/multipole_obstruction.py` (NumPy/SciPy). Tests angular truncation on a soft wall and the two independent hard-monopole constraints.
+- Experiments 35-36: `python3 -I scratchpad/capacity_control.py` (NumPy/SciPy). Compares static and dynamic layer potentials and solves a coupled scattering test for a dilute cloud.
 
 Floating-point results are diagnostics. The conditional proofs do not depend on them.
 
@@ -736,6 +753,38 @@ the flux requirement and the forward trace instead force \(R=1\).
 Our proof does not rule out general finite hard multipoles on arbitrary
 nonalgebraic walls.
 
+### 35. Replace the small enclosing ball by a small Newtonian capacity
+
+For any 3D sound-soft reference with \(k\,\operatorname{cap}(\bar D)/(4\pi)
+\le1/6\), **every single incident direction works** against arbitrary
+soft rivals. The static and dynamic source potentials are uniformly
+close in terms of capacity; a superlevel of the reference's equilibrium
+potential confines the whole comparison hull. Its volume is too small
+for an interior eigenfunction. [Diameter-free argument](capacity-control.md)
+
+**Worked:** the same deterministic criterion applies to smooth connected
+spheroids of unbounded diameter and to many tiny components at arbitrary
+separations. The direct sphere calculation at \(kc=1/6\) gives a
+relative energy perturbation 0.1618 versus a proved bound 0.5086.
+**What failed:** small volume allows flat disks of large capacity; and a
+Taylor approximation across the full diameter need not be accurate.
+The Neumann condition does not force a zero on a protruding wall.
+
+### 36. Handle large total capacity one component at a time
+
+A local static-energy estimate controls the actual coupled surface
+charges of a dilute soft scatterer. A small inverse-distance row sum
+keeps all other partial fields small near each piece. Every matching
+soft rival is confined to a union of disjoint balls, each individually
+too small to contain a discrepancy. [Cloud theorem](cluster-enclosure.md)
+
+**Worked:** the resulting one-wave guarantee is uniform in component
+count even for a sequence of references whose **total capacity tends
+to infinity**. A seven-ball control gave a coupled wall error below
+\(5\cdot10^{-14}\). **What failed:** pretending the same seven
+scatterers act independently left a wall error of 0.0162. Small nearest
+neighbor interaction by itself does not bound a sum of many interactions.
+
 ## What is still missing
 
 The missing condition is still compatibility with the **specified plane
@@ -751,7 +800,9 @@ inward one. Even a **finite** fiber and finitely many bad second
 directions for each soft first pattern still allow a distinct pair
 matching a prescribed direction. Experiments 29-30 confine all members
 of any nontrivial fiber to an exceptional set of shapes, but do not show
-that this set contains no collisions. For arbitrary planar hard data
+that this set contains no collisions. The deterministic capacity and
+dilution tests do not cover arbitrary dense high-capacity soft obstacles.
+For arbitrary planar hard data
 the fiber bound remains countable. There is no proof that all these
 fibers are singletons or that every prescribed finite experiment is
 injective.
