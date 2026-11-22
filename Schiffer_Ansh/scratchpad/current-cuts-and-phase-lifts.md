@@ -1,0 +1,40 @@
+# Directed flux cuts and one-sided identification for one wave
+
+Take any smooth physical generator \(D\) in dimension \(n\ge2\), with a soft or hard condition separately on each wall. Let \(U\) be its total field for one prescribed traveling wave, \(J=\operatorname{Im}(\bar U\nabla U)\), and \(E_D\) its connected exterior. Use the measured exterior \(R\) obtained by saturating a far open seed along \(J\), or use the larger saturation by \(J, |U|^2\nabla\Re U, |U|^2\nabla\Im U\). Always regularize by taking the interior of the closure. Write \(H=R^c\). These constructions and \(H\) use only the exact far field. The conditions below may be tested on the field of a particular candidate, so also apply to the forward question of whether a given true shape is distinguishable. [Construction and common outer bound](mixed-largest-controlled-obstacle.md)
+
+## Experiment 1. A sign condition can cut the exterior into independent phase tests
+
+Use finitely many oriented affine hyperplanes \(P_j\), each with normal \(e_j\). Assume \(J\cdot e_j\ge0\) on \(\overline{E_D}\cap P_j\), and that its zero set has empty relative interior in \(E_D\cap P_j\). Impose the following additional condition on each connected component \(V\) of \(E_D\setminus\bigcup P_j\): on each component of \(V\setminus\{U=0\}\) the physical field admits a single-valued continuous real phase, i.e. a continuous choice of \(\arg U\). Then
+\[
+                         R=E_D,\qquad H=\bar D .
+\]
+In particular every equal-data rival of any componentwise wall labels is contained in \(\bar D\). The planes may divide a region with nontrivial winding into individually testable pieces. A nonvanishing real projection with a fixed sign in each cell is sufficient for the phase condition. There is no restriction on the total number of phase turns between opposite ends of the physical obstacle.
+
+Indeed consider any nonempty connected component \(\Omega\) of \(E_D\setminus\overline R\). It is bounded. In the physical exterior it is invariant under the local flow of \(J\) since \(A,R,\overline R\) are invariant, where \(A\) is the original saturation. A continuous local flow path confined to the complement stays in the same component. Equivalently use the two gradient controls wherever \(U\ne0\) to see that their invariant open sets are invariant under \(J\); including \(J\) itself eliminates any need for this observation at a zero. On all of \(\mathbb R^n\) we have the distributional identity
+\[
+                          \operatorname{div}({\bf1}_\Omega J)=0 .
+\]
+Use volume preservation for the current flow in free balls. Approaching the finitely many true walls, \(J\cdot\nu=0\) and the normal component on their width-\(\epsilon\) exterior collars is \(O(\epsilon^\alpha)\), by the smooth physical wall and \(C^{1,\alpha}\) bounds. Cutting off across these collars proves the global identity. The boundary of \(\Omega\) itself requires no smoothness.
+
+Suppose \(\Omega\) meets \(P_j\) at a point. Since \(\Omega\) is open, there is a disk in that plane inside \(\Omega\); inside the disk there is a point with \(J\cdot e_j>0\). Positivity persists on a smaller cylinder in \(\Omega\). Test the divergence identity with smooth approximations of the indicator of the halfspace and a spatial cutoff equal to one on \(\overline\Omega\). The normalized slice kernel is nonnegative, supported in an arbitrarily thin slab, and has integral one. Near this cylinder its flux is bounded below by a positive constant. Negative flux elsewhere is \(o(1)\): by compactness and continuity from the closed physical fluid, the negative part of \(J\cdot e_j\) tends uniformly to zero on the bounded intersection with the thinning slab; all its parallel cross sections have bounded area. This contradicts zero flux. Thus \(\Omega\) lies in one \(V\).
+
+For completeness, no such bounded invariant fluid region can have single-valued phases on all its nonzero components. Let \(P\) be a phase on each of those components, with separate choices of additive constant, and \(b=\arctan P\). Away from the walls and the zeros,
+\[
+     \operatorname{div}({\bf1}_{\Omega} bJ)
+        ={\bf1}_{\Omega}\frac{|J|^2}{|U|^2(1+P^2)} .
+\]
+This holds by the same flow change of variables: \(b\) is bounded and its derivative along \(J\) is locally bounded on compact sets away from zeros even if \(\Omega\) has irregular boundary. Cut off the true walls as above and then cut off near \(|U|\le\epsilon\). The last error is bounded by \(C\int_{\Omega\cap\{0<|U|<2\epsilon\}}|\nabla U|^2\to0\) since \(|J|\le |U||\nabla U|\). The nonnegative right side has zero integral. But if \(J=0\) on the nonempty chamber, on a smaller zero-free ball a real phase projection vanishes identically, impossible by continuation to the traveling wave. This is the winding obstruction of the hidden-fluid calculation. [Proof for irregular chambers](mixed-hidden-fluid-doublets.md)
+
+There are consequently no such \(\Omega\). Thus \(E_D\subset\overline R\), and since \(E_D\) is open and \(R\) regular open, \(E_D\subset R\). The reverse inclusion holds for every physical realization.
+
+**What worked.** Zero net current across an entire halfspace gives a test on a single plane even when the chamber cross sections themselves are irregular. The chamber would have to stay between the planes, where its winding is impossible. **Limit.** Local positivity on a small patch of a plane alone does not exclude a counterbalancing negative flux elsewhere in the same slice. The resulting inclusion can still leave smaller rival obstacles.
+
+## Experiment 2. From containment to equality
+
+Assume additionally that every open patch of the true wall contains a point through which the measured exterior field admits no real-analytic continuation to a full neighborhood. Then every equal-data rival contains \(D\). Otherwise a path in the rival exterior from infinity to an interior point of \(D\) meets its wall for the first time at a point strictly free for the rival. A graph box there gives an entire open patch across which the rival field analytically continues the true exterior field, by equality in the unbounded joint exterior. Contradiction. If \(D\setminus\bar K\) is empty, regular openness gives the desired containment without choosing a path. Together with Experiment 1 this gives equality with every mixed rival, including the labels by boundary Cauchy uniqueness. More generally one obstruction marker per component suffices in the plane when \(H\) is smooth and the component has a nonanalytic wall germ, by same-side mixed contact. [Maximal and forced components](mixed-largest-controlled-obstacle.md)
+
+For a smooth true soft boundary which is nowhere analytic on open patches, the continuation hypothesis follows without knowledge of the entire exterior. On an analytically continued open soft patch at least one scalar normal derivative is nonzero on a smaller open part, by boundary Cauchy uniqueness. The regular scalar nodal hypersurface there is real analytic and coincides locally with the wall. This supplies the required contradiction. For higher-dimensional hard components, a free analytic field can have nonanalytic invariant hypersurfaces, so the same geometric replacement alone has not been justified.
+
+One further route to equality uses opposite orientations of the cut. If the one-sided test is valid for **each** of two proposed generators of the same datum, each has \(H\) as its closure and they coincide. In particular, within the subclass meeting this sign-and-phase condition, arbitrary unknown shapes and wall labels are recovered without any extension obstruction. A single true shape meeting both the sign-and-phase and continuation hypotheses has uniqueness against all rivals.
+
+**What worked.** The inward and outward inclusion tests use the same wave and have independent hypotheses. **Limit.** Assessing the cell phases for a proposed candidate requires its physical field, or continuation from the data to the corresponding cells. The hypotheses have not been established for every true obstacle.

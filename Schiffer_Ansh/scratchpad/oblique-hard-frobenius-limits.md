@@ -1,0 +1,37 @@
+# Independent check of the backward and forward transverse curves
+
+This audit concerns Experiments 2 and 4 of [the hard spheroid Frobenius proof](hard-oblique-spheroid-frobenius.md). The surface under consideration is a closed irreducible complex analytic hypersurface in the continued coordinate domain, invariant under both total-field gradients. All comparisons below use the large physical exterior sheet and bounded-angular charts. These arguments use the hypothesis \(F(-d)\ne0\) and, in the forward argument, the nonscalar translated real Hessian condition of that proof.
+
+## 1. Exact planarity at a backward limit
+
+Fix the exponentially dominant sign and the backwards ray \(s=e^{i\alpha}T\) along which \(R\sim-s\). The dominant characteristic slope and its transverse derivatives are \(O(e^{-cT})\) on every fixed bounded transverse set. Starting with small fixed \(|q|/|s|\) at sufficiently large \(T\), their integration is finite and keeps the solution in the backward sector. First choose the initially bounded patch, then enlarge the lower \(T\) if a larger fixed transverse bidisc is needed. The terminal first integral \(q=Q(s,y)\) satisfies \(Q=y+O(e^{-c'T})\) and \(D_yQ=I+O(e^{-c'T})\). On an ordinary surface patch the nonzero \(s\)-component makes the transverse section a nonconstant complex curve \(\Gamma\), preserved in \(y\) along this dominant flow.
+
+At fixed \(y\) on a regular subarc, the transverse component of the opposite gradient modulo the dominant tangent is tangent to \(D_yQ\,T_y\Gamma\). After removing its exponential and longitudinal power, replace \(q\) by \(y\), \(Q_s\) by zero, and \(D_yQ\) by \(I\). Every error is flat in \(T^{-1}\). The remaining transverse series in \(1/s\) converges, so projection onto the quotient by \(T_y\Gamma\) gives zero at every coefficient \(\nabla M_j(y)\). The nonzero backscatter makes \(\nabla M_1\) a nonzero constant multiple of \(y-q_0\), with \(q_0\) potentially complex. Away from \(q_0\) the ODE has a straight complex line for each integral curve. The nonconstant invariant \(\Gamma\) consequently lies on one line \(L\) on a subarc. Polynomial continuation in \(y\), then convergence of the \(s^{-1}\) series, make the opposite gradient exactly tangent to \(\Pi=\mathbb C_s\times L\). For an isotropic \(L\) the proof uses the quotient by \(T L\), not a reflection or an orthogonal splitting.
+
+For exact coincidence, holomorphic continuation of the dominant characteristic map at fixed sufficiently large \(T\) puts \(Q(s,\cdot)\) of a fixed disk of \(L\) near \(q_0\) on the surface. The inverse image of the closed analytic surface contains a nonempty open part of the connected line section of the large bidisc, hence the whole section. The opposite slope satisfies \(\dot q=(q-q_0)/T+O(T^{-2})\) with \(D_q\dot q=I/T+O(T^{-2})\). For fixed large \(T_0\), the backwards flow to \(T_0\) from \(T_1\to\infty\) keeps the terminal disk within a fixed bidisc. Its derivative is
+
+\[
+ (T_0/T_1)(I+O(1/T_0))
+\]
+
+uniformly there, by factoring the scalar solution in its variational equation and integrating \(O(T^{-2})\). Compare with the solution from \(y\in L\) itself, which stays on the plane by exact invariance. The normal coordinate of the transported surface is \(O((T_0/T_1)e^{-c'T_1})\); normal here means projection along any fixed complex-linear complement. Its tangential disk projection has derivative \((T_0/T_1)(1+O(1/T_0))\). Integration on each circle or Rouché's theorem gives an image containing a disk of radius \(\gtrsim T_0/T_1\). The constants may depend on the chosen line but do not depend on \(T_1\).
+
+For every local holomorphic defining function \(H\) of the surface near a limit of the disk centers at \(T_0\), \(H|_\Pi\) on those small disks has magnitude \(O(e^{-c''T_1})\). Its \(m\)-th tangential derivative at the centers is bounded by \(C_m T_1^m e^{-c''T_1}\). The centers converge along a subsequence inside one physical chart; continuity gives vanishing of every Taylor coefficient at the limit point. Thus the full plane slice lies in the surface locally, and the identity theorem along its connected line extends the conclusion up to the comparison center. Repeating \(T_0\) on a real interval and taking the identity theorem in \(s\) gives an open complex plane piece. This argument also works at a singular point of the surface by using its local analytic ideal.
+
+**What worked.** Exponential flatness is stronger than every power of the shrinking disk size. This promotes asymptotic line selection to an actual component, including for complex tangents of zero bilinear length. The proof needs nonzero backscatter for both the leading affine radial gradient and the scalar backwards-flow derivative.
+
+## 2. Forward terminal line and phase transport
+
+At bounded transverse \(q\) the forward characteristic \(dq/dt=-V_+(t,q)\), \(t=1/s\), is genuinely holomorphic at \(t=0\). Its map satisfies \(Q=y-t(ay+v)+O(t^2)\) and \(D_yQ=I-taI+O(t^2)\). The real optical translation makes the same \(v\) appear for both radiation signs and leaves \(a-\bar a\ne0\). The second tangency becomes tangency of \((D_yQ)^{-1}(V_+-V_-)(t,Q(t,y))\) to \(\Gamma\). Its zeroth coefficient \((a-\bar a)y\) forces a complex line through zero. At first order the contributions \(-a(a-\bar a)y\) from the shifted argument and \(+a(a-\bar a)y\) from the inverse derivative cancel exactly. The remainder is \(B_+(y)-B_-(y)-(a-\bar a)v\).
+
+All terms are polynomial, so tangency on a line subarc implies tangency along the entire complex line, separately in each homogeneous degree. The linear part consists of a scalar matrix and
+
+\[
+ (i)^{-1}D^2F_+(d)-(-i)^{-1}D^2F_-(d)=-2i\,\Re D^2F_+(d)
+\]
+
+in the translated optical frame. Hence that line is an eigendirection of the real symmetric matrix \(K\). Distinct eigenvalues give real one-dimensional eigenspaces after complexification. Their directions have nonzero bilinear norm; scaling a nonzero real vector by a complex scalar preserves the uniform ratio \(|q\cdot q|/|q|^2\). The identity theorem on each fixed terminal disk now permits points with arbitrarily large transverse norm \(M\); one first fixes \(M\) and only afterwards enlarges \(|s|\) so that \(Q-y\) and \(M/|s|\) are small. The argument does not assert holomorphic control on a disk growing at a prescribed rate with \(s\).
+
+For such nonisotropic impacts put \(h=q\cdot q\), \(\zeta=s-R=-h/(s+R)\), and let \(M=|q_j|\). Moving \(\zeta\) out on its initial ray retains \(|e^{\sigma i\zeta}|\ge1\), even when its initial real exponent is zero. While \(|q-q_j|\le cM\), \(|h|\asymp M^2\), and \(|\zeta|\le\epsilon M\), the exact formulas give \(|s|\asymp M^2/|\zeta|\), \(|R|\asymp |s|\). The normalized dominant gradient slope is \(O(M/|s|^2)\). Dividing by \(d\zeta/ds=(-\zeta/R)(1+O(1/|s|))\) bounds \(|dq/d\zeta|\) by \(O(1/M)\). The path length is \(O(M)\), so its actual drift is \(O(1)\); this closes the bootstrap uniformly for \(M\to\infty\). The endpoint has bounded physical angle and \(|1-d\cdot\omega|\gtrsim\epsilon^2\). The backwards transport of Experiment 3 then enters the regime of the first experiment above.
+
+**What worked.** Polynomial coefficient extraction is legitimate on a complex line even when the real physical wall does not itself intersect that line. The Hessian condition is what subsequently supplies a real, nonisotropic direction. **Scope.** These checks validate the indicated local steps, not by themselves the separate large-angular meridian trace or low-frequency nondegeneracy estimates.

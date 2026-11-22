@@ -6,6 +6,9 @@ obstacle from its far-field patterns?
 
 - [Problem setup](problem_setup.pdf)
 - [Research notes and reproduction instructions](scratchpad/README.md)
+- [Ansh Desai's research notes and experiments](Schiffer_Ansh/README.md),
+  including [bounds on the number of compatible sound-soft obstacles](Schiffer_Ansh/scratchpad/soft-fiber-binary-bound.md)
+  and [one-wave uniqueness at small capacitary radius](Schiffer_Ansh/scratchpad/uniform-soft-capacitary-radius.md).
 
 The notes report partial results, not a general proof or counterexample.
 

@@ -1,0 +1,7 @@
+coefficient bounds 69.7393, 8.58213
+certified sample residual 1.605334e-11
+F0 4.279441e-08, F1 1.383883e-05, physical error 0.005127641
+k=4.25, real range [1.006087,1.024770]
+k=3.25, real range [0.954141,0.974500]
+q=3.125, imaginary range [-0.167339,-0.053229]
+q=3.21875, imaginary range [0.009399,0.133532]

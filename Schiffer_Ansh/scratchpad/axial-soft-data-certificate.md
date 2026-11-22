@@ -1,0 +1,30 @@
+# A one-column harmonic certificate against arbitrary sound-soft rivals in three dimensions
+
+Let \(F\) be the full complex far field of a physical, nonempty sound-soft obstacle for one traveling plane wave. The generators are arbitrary bounded admissible \(C^2\) solids with connected exterior. Choose a trial center \(c\), a unit direction \(a\nparallel d\), and standard orthonormal spherical harmonics with pole \(a\). Set \(f_{lm}=\langle e^{ikc\cdot(\omega-d)}F,Y_{lm}^{a}\rangle\). Consider the following two tests for some constants \(C<\infty\), \(\delta>0\):
+\[
+  \|\Pi_l f\|_2\le {C^{l+1}\over(l!)^{1+\delta}},\qquad
+  |f_{lm}|\le {C^{l+1}\over l!\,|m|!}.                       \tag{1}
+\]
+If both tests pass, **every obstacle generating \(F\) is rotationally invariant about \(c+\mathbb Ra\)**. The common-axis theorem then shows that the physical datum has exactly one admissible sound-soft generator. No hypothesis on an unknown generator's symmetry or on the geometry of a rival appears in this implication. Within the class satisfying the first inequality at \(c\), the second holds if and only if a generator has that rotation axis. These are exact infinite-coefficient tests.
+
+## Experiment 1. Remove reflection symmetry from the horizontal slices
+
+The [horizontal-slice proof](oblique-axis-growth.md) first obtains the second inequality using a physical generating body of revolution. Its angular estimates thereafter use only (1). On any plane of fixed real axial height \(z\), use the transverse complex azimuth \(w\in\mathbb C^*\), \(b=(w+w^{-1})/2\), and its radial parametrization \(r=|z|\cosh\ell,\ \rho=|z|\sinh\ell\) when \(z\ne0\), or \(r=\rho=e^\ell\) at zero height. The incident phase is the same on the two azimuth sheets: \(k(z\,d\cdot a+h\rho b)\), \(h=|d-(d\cdot a)a|>0\). The first inequality gives single-valued continued outgoing and incoming conjugate fields on real space except at \(c\). The two inequalities together give compact-base angular growth at most \(\exp(C(1+|b|))\) for **each** azimuth sheet of the total field. On the far logarithmic strip the outgoing scattered field after division by \(e^{ikr}\) has the same bound times \(O(1/|r|)\), with the conjugate incoming bound as well. Indeed the normalized Hankel series at fixed order \(m\) is bounded by \(\sum_{l\ge|m|}C_z^{l+1}\min(1/|m|!,1/(l!)^\delta)\le D_z^{|m|+1}/|m|!\). This follows by splitting at \(M(|m|+1)\) with \(M>2/\delta\). The bound on each spherical harmonic before summing follows from its single azimuth factor \(w^m\) and its trigonometric-polynomial bound on a complex meridian. [Derivation of the slice estimates, §6](oblique-axis-growth.md)
+
+To work with the scalar entire angular coordinate \(b\), take the product of the two sheet values of the normalized outgoing total, and separately of the two sheet values of the normalized incoming conjugate total. These products descend holomorphically across \(b=\pm1\) by symmetry of the product. The individual fields may differ on the two sheets. At the anchor \(b_0=1/h\) both factors of the outgoing product tend on the far strip to the same nonzero \(e^{ikz(d\cdot a)}\). A common product zero gives at least one zero factor of each sign. Even if it is on opposite sheets the incident phases still agree. Consequently at each common zero of the products,
+\[
+ |b-b_0|\ge c_z \Re\ell,\qquad
+ \frac{|\Im[kh\rho(b-b_0)]|}{|kh\rho(b-b_0)|}
+                   \le C_z e^{-\Re\ell}
+\]
+there. The proof uses \(\rho-r=O(1/r)\) uniformly in the strip and the growth bounds above. The normalized outgoing product has at most \(O(e^{\Re\ell}T)\) zeros in the angular disk of radius \(T\ge1\) about \(b_0\), by Jensen. The holomorphic inverse-square trace and higher moments imply every common-zero curve on this horizontal slice is at a single \(\ell\). The trace lemma applies on the connected base omitting the isolated zeros of \(r\) and of the anchor, and the base projection of a nonvertical component is open. [Trace and nonproper fibers](soft-disk-angular-fibers.md) · [Two-sheet products](angular-decay-all-dimensions.md)
+
+At a nonaxial wall point a transverse intersection of the wall with its fixed-height plane is consequently part of a circle about the trial axis. At a horizontal tangent plane the axial rotation vector is already tangent; on the axis it vanishes. Everywhere the associated real vector field is tangent, so its flow preserves the compact wall and its interior side. Finally a common axis and one nonaxial wave distinguish any two such solids by projecting to a high angular order and integrating its positive energy on their bounded discrepancy. [Comparison proof](hard-nonaxial-common-axis.md)
+
+**What worked.** Replacing each total field by its two-sheet product removes the assumed reflection symmetry at the start of the reconstruction. The scalar incidence phase and the nonzero anchor survive that operation. The hypotheses are stronger than mere continuation to punctured space.
+
+## Experiment 2. Check the converse within the prescribed coefficient class
+
+If an actual generating body is invariant about \(c+\mathbb Ra\), complex rotation of the full direct scattering kernel in both angular arguments gives the one-column estimate \( |f_{lm}|\le C^{l+1}/(l!|m|!)\). Alternatively project the incident data on its wall to azimuth \(m\), bound its Bessel series by \(C^{|m|+1}/|m|!\), apply the bounded physical solution operator, and project the Green formula on an enclosing sphere to degree \(l\). The degree-\(l\) regular Bessel factor supplies \(C^{l+1}/l!\), with polynomial losses absorbed in the exponential. This only uses covariance of the forward equation. [One-axis growth and harmonic projections](oblique-axis-growth.md)
+
+**What worked.** The combined data tests both infer a shape property and establish uniqueness against arbitrary soft rivals. The general one-wave problem also includes physical columns that fail these decay rates at every center. A nonspherical soft ellipsoid, for instance, has a nontrivial focal carrier and is identified by a different angular operator. [Focal-carrier calculation](focal-disk-from-data.md)
