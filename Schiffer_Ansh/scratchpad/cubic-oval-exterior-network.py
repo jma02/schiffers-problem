@@ -9,7 +9,7 @@ os.environ["OPENBLAS_NUM_THREADS"] = "1"
 os.environ["OMP_NUM_THREADS"] = "1"
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = next(p for p in Path(__file__).resolve().parents if (p/'gaussian-beam-nested-ovals.py').is_file())
 sys.path.insert(0, str(ROOT))
 spec = importlib.util.spec_from_file_location("beam_cubic", ROOT / "gaussian-beam-nested-ovals.py")
 beam = importlib.util.module_from_spec(spec)

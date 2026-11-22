@@ -4,7 +4,8 @@ Use bundled Python and NumPy. Optionally set SCHIFFER_FLINT to a directory
 containing python-flint. The proof and binary64 error budgets are in the
 accompanying cubic-oval-exterior-network.md.
 """
-import importlib.util
+import hashlib
+import json
 import os
 import sys
 from pathlib import Path
@@ -12,15 +13,12 @@ from pathlib import Path
 os.environ["OPENBLAS_NUM_THREADS"] = "1"
 os.environ["OMP_NUM_THREADS"] = "1"
 BASE = Path(__file__).resolve().parent
-ROOT = BASE.parents[2]
-sys.path.insert(0, os.environ.get("SCHIFFER_FLINT", str(ROOT / ".publication/beam-validation-deps")))
+SCRATCH = next(p for p in (BASE,*BASE.parents) if (p/'gaussian-beam-nested-ovals.py').is_file())
+sys.path.insert(0, os.environ.get("SCHIFFER_FLINT", str(SCRATCH.parent / ".publication/beam-validation-deps")))
 import numpy as np
 from flint import acb, arb, ctx
 
 ctx.prec = 320
-spec = importlib.util.spec_from_file_location("candidate", BASE/"cubic-oval-exterior-network.py")
-candidate = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(candidate)
 pi = arb.pi()
 eps = np.finfo(float).eps/2
 assert eps == 2.0**-53
@@ -49,9 +47,28 @@ def angular_nodes(count):
     return [(2*pi*ii*j/count).exp() for j in range(count)]
 
 
+def circle_lower(values, width, maxmod, sample_error):
+    next_value=np.roll(values,-1,axis=-1)
+    dv=next_value-values
+    mix=np.clip(-np.real(values*np.conj(dv))/np.maximum(abs(dv)**2,1e-40),0,1)
+    mid=values+mix*dv
+    direction=mid/np.maximum(abs(mid),1e-30)
+    chord=np.minimum(np.real(values*np.conj(direction)),np.real(next_value*np.conj(direction)))
+    sec=abs(next_value+np.roll(values,1,axis=-1)-2*values)
+    worst=np.maximum.reduce([np.roll(sec,j,axis=-1) for j in range(-4,4)])
+    h=2*np.pi/values.shape[-1]
+    truncation=3600*maxmod*(h/width)**10
+    return np.min(chord-1.856*worst,axis=-1)-truncation-10*sample_error-1e-12
+
+
 class Trial:
     def __init__(self):
-        self.src,self.coeff,_,_=candidate.mfs(448,.9)
+        frozen=(SCRATCH/'soft-cubic-mfs448-trial.json').read_bytes()
+        digest='b339cce002e99313765e9a445fd0cf0784c7c845a5ecca45d75afa9c8537036b'
+        assert any(hashlib.sha256(v).hexdigest()==digest for v in (frozen,frozen.replace(b'\r\n',b'\n'),frozen.replace(b'\r\n',b'\n').replace(b'\n',b'\r\n')))
+        data=json.loads(frozen)
+        data_array=lambda label: np.array([complex(float.fromhex(x),float.fromhex(y)) for x,y in data[label]])
+        self.src,self.coeff=data_array('sources'),data_array('coefficients')
         assert sum(abs(from_dyadic(z)) for z in self.coeff)<556
         for u,z in zip(angular_nodes(len(self.src)),self.src):
             assert abs(from_dyadic(z)-arb('.9')*wall(u))<arb('1e-12')
@@ -73,7 +90,7 @@ class Trial:
             self.table[j-first]=[midpoint(y,arb("5e-17")) for y in b]
         assert np.max(abs(self.table)) < .24
 
-    def at(self, points):
+    def at(self, points, connector=False):
         # points are binary64 approximations with true Euclidean error <2e-15.
         z=np.asarray(points).ravel()
         out=np.empty(len(z),complex)
@@ -83,12 +100,19 @@ class Trial:
             dy=v.imag[:,None]-self.src.imag
             x=16*np.sqrt(dx*dx+dy*dy)
             addr=np.rint(16*x).astype(int)
-            assert addr.min()>=self.first and addr.max()<self.first+len(self.table)
+            assert addr.min()>=self.first
+            large=x>=80
+            assert connector or not np.any(large)
+            addr=np.minimum(addr,self.first+len(self.table)-1)
             dt=x-addr/16
+            dt[large]=0
             addr-=self.first
             h=self.table[addr,-1]
             for p in range(self.table.shape[1]-2,-1,-1):
                 h=h*dt+self.table[addr,p]
+            if connector and np.any(large):
+                xx=x[large]
+                h[large]=.25j*np.sqrt(2/(np.pi*xx))*unit_exp(xx-np.pi/4)*(1-1j/(8*xx))
             terms=h*self.coeff
             # Fixed binary addition tree, no BLAS summation required.
             while terms.shape[1]>1:
@@ -142,7 +166,7 @@ def near(trial,nodes):
         points= [midpoint(((10-j)*z+j*arb('2.7')*w)/10,arb('2e-15'))
                  for z,w in zip(walls,orient)]
         values=trial.at(np.array(points))
-        margin=candidate.interpolation_bound(values,1/128,500,delta)-physical
+        margin=circle_lower(values,1/128,500,delta)-physical
         print('inner ring',j,'lower',margin,flush=True)
         assert margin > 5e-6
     # Reuse the exact circular anchor in the usual polar parameter.
@@ -152,7 +176,83 @@ def near(trial,nodes):
     return incident-native
 
 
+def radix_transform(input_vector, twiddles, sign):
+    # In-place radix-two butterflies; each twiddle's disk error is <=1.3e-16.
+    out=np.asarray(input_vector)
+    n=out.shape[-1]
+    p=n.bit_length()-1
+    assert 2**p==n
+    bit=np.array([int(format(j,'0'+str(p)+'b')[::-1],2) for j in range(n)])
+    out=out[...,bit].copy()
+    for stage in range(p):
+        half=2**stage
+        t=twiddles[:n//2:n//(2*half)]
+        if sign<0: t=t.conjugate()
+        block=out.reshape(*out.shape[:-1],n//(2*half),2*half)
+        a=block[...,:half].copy(); b=block[...,half:]*t
+        block[...,:half]=a+b; block[...,half:]=a-b
+    return out
+
+
+def hankel_sequence(argument, degree):
+    h=[acb(argument.bessel_j(j),argument.bessel_y(j)) for j in (0,1)]
+    for j in range(1,degree): h.append((2*j/argument)*h[-1]-h[-2])
+    return h
+
+
+def far(native, angular):
+    deg=320
+    modes=np.arange(-deg,deg+1)
+    roots=np.array([midpoint(v,arb('1.3e-16')) for v in angular])
+    b=radix_transform(native,roots,-1)[modes%N]/N
+    assert np.sum(abs(b))<6
+    # Uniform circular angular tail bound at 2.7; all later ratios <=1.
+    tail=2*arb(18000)*(-arb(deg+1)/8).exp()/(1-(-arb(1)/8).exp())
+    assert tail < arb('1.3e-12')
+    # Higher precision for the interval forward recurrence to order 320,
+    # including the oscillatory/transition regimes.
+    ctx.prec=1024
+    anchor=hankel_sequence(16*arb('2.7'),deg)
+    worst=10; lim=10
+    for first in range(0,458,16):
+        js=range(first,min(458,first+16)); radii=np.array([(54+3*j)/20 for j in js])
+        vals=np.zeros((len(radii),N),complex)
+        for row,j in enumerate(js):
+            hr=hankel_sequence(16*arb(54+3*j)/20,deg)
+            ratio=np.array([midpoint(v/w,arb('1e-15')) for v,w in zip(hr,anchor)])
+            vals[row,modes%N]=b*ratio[abs(modes)]
+            if j==457: lim=float(np.sum(abs(vals[row])))
+        scattered=radix_transform(vals,roots,1)
+        values=unit_exp(16*radii[:,None]*roots.real)-scattered
+        widths=np.minimum(.06,8/(16*radii))
+        lower=circle_lower(values,widths,5000,6.5e-8)-1.18e-7
+        worst=min(worst,np.min(lower))
+    ctx.prec=320
+    assert lim+6.5e-8+1.18e-7 < .993
+    assert worst > 1.8e-5
+    print('outer circles: minimum certified bound',worst,'outgoing final bound',lim+6.5e-8+1.18e-7,flush=True)
+
+
+def connector(trial):
+    direction=wall((ii*2*pi*17/64).exp()); r_wall=abs(direction); direction/=r_wall
+    r_start=(9*r_wall+arb('2.7'))/10
+    h=arb(1)/256
+    assert r_start-r_wall>5*h
+    num=int(float((arb('71.25')-r_start)/h))+2
+    pts=[midpoint((r_start+j*h)*direction,arb('2e-14')) for j in range(-4,num+5)]
+    v=trial.at(np.array(pts),connector=True)
+    a=v[4:-5]; b=v[5:-4]
+    rough=.5*(abs(a+b)-abs(a-b))
+    sec=abs(np.diff(v,2)); reject=np.maximum.reduce([sec[j:j+len(rough)] for j in range(8)])
+    tail=3600*300*(float(h)/.06)**10
+    margin=min(rough-1.856*reject)-tail-10*.00016-1.18e-7
+    print('radial connector lower',margin,flush=True)
+    assert margin>.35
+
+
 if __name__=="__main__":
     trial=Trial()
     nodes=angular_nodes(N)
     outgoing=near(trial,nodes)
+    connector(trial)
+    far(outgoing,nodes)
