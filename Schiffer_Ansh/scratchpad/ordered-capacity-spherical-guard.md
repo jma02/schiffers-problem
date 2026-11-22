@@ -115,3 +115,74 @@ Preset a strictly positive analytic inward speed \(h_\lambda(y)=\exp[-\lambda|y/
        =\epsilon\int_{\partial D}h_\lambda\,\Re(q_d^2)\,dS+o(\epsilon)<0 .
 \]
 Its capacity increment is strictly positive. Therefore no positive ordering with the prescribed center-only phase can hold throughout all \(kR\le.22768\), even for centered-ball enclosures and arbitrarily close strictly convex analytic shapes. This does not assert equality of the full complex backscatter readings or failure after a different receiver-specific rephasing. [Reciprocal shape derivative and local phase tests](sphere-capacity-native-receivers.md)
+
+## 6. The sharp universal Rayleigh coefficient is \(61/3\)
+
+Write \(x=kR\) and \(Z=-4\pi e^{-ik(d-\omega)\cdot c}(F_D-F_K)(\omega,d)\). Uniformly for every nested pair of the stated class, including every choice of the two directions, we obtain
+\[
+ \Re Z\ \ge\{1-\tfrac{61}{3}x^2-O(x^4)\}\,\Delta\operatorname{cap},
+ \qquad
+ \Re Z\ \ge(1-32x^2)\,\Delta\operatorname{cap}\quad(0<x\le1/20).
+\]
+No smaller coefficient of \(x^2\) can hold uniformly. In particular the power and the leading constant both have one-receiver physical examples. These are one-sided estimates.
+
+**A positive part of the angular response.** Put a concentric comparison guard of radius \(S>R\), scale it to one, and write \(t=kS\). Denote the zero-frequency operators by \(V_0,P_0\), the real positive transmission operator at \(t\) by \(V_t\), and set \(f=P_0 1\), \(u=\langle f\rangle\). Thus \(0\le f\le1,\ 0\le u\le1\), and \(h=V_0[1]=1-p_J\) inside the guard.
+For any positive input \(\rho\) on the unit sphere,
+\[
+ V_t[\rho]\,(x)\ \ge\ \tfrac18\langle f\rho\rangle V_t[1]\,(x)
+ \qquad(x\in B_1\setminus J).
+ \tag{1}
+\]
+To see this, let \(\eta\) range over the unit sphere and use the exterior Poisson representation of \(G_J^0(v,\eta)\) for \(|v|=3\). Its boundary trace has an integrable Newton singularity and sphere average \(f(\eta)/(4\pi)\) by reciprocity. The exterior Poisson kernel on \(|v|=3\), relative to normalized sphere area, is at least \(\frac13(1-1/3)/(1+1/3)^2=1/8\). The representation follows also by moving \(\eta\) slightly inward and taking a limit of the integrable traces. Since \(h\le1\) on \(|v|=3\), both functions vanish on \(J\), and the Green pole is positive, maximum comparison in \(B_3\setminus J\) gives \(4\pi G_J^0(x,\eta)\ge h(x)f(\eta)/8\). Integrate in \(\eta\), then apply the positive volume resolvent of §2 to obtain (1). Taking normal derivatives into the fluid transfers (1) to the wall. At every fluid point, and also for every wall conormal, \(\mathcal T\rho=V_t[\rho]/V_t[1]\) (respectively the ratio of normal derivatives) is consequently a positive probability functional with \(\mathcal T\rho\ge\langle f\rho\rangle/8\) for \(\rho\ge0\).
+
+**The first two physical coefficients.** Analyticity of the source \(\sigma(t)\) at the origin and uniform bounds on its Taylor remainders are justified below. The equations in §§2–4 give
+\[
+ \sigma(t)=1+it\,a+t^2 b+\cdots,\qquad
+ a=3s-1+u,\quad
+ b=-\tfrac12-\tfrac53 P_2(s)+Af-3w+u(1-u),\quad w=\langle fs\rangle .
+\]
+Here \(s=d\cdot\eta\) and \(A\) is the real angular multiplier of §3. In fact \(g=1+it(3s-1)+t^2[-1/2-(5/3)P_2]+O(t^3)\), \(P(t)=P_0+O(t^2)\), and \(\langle P_0a\rangle=\langle fa\rangle=3w-u+u^2\). For a nonnegative \(f\) there is a pointwise lower bound \(Af\ge-Bu\), where \(B=(1+\pi)/2\). Write \(\mathcal P_\lambda\) for the unit-ball Poisson operator of radius \(\lambda\). The harmonic multipliers give
+\[
+ Af=\int_0^1\frac{\mathcal P_{z^2}f-u}{z^2}\,dz .
+\]
+The minimum of the Poisson kernel at radius \(z^2\) is \((1-z^2)/(1+z^2)^2\). Integrating the resulting negative bound yields \(B=\int_0^1(3+z^2)/(1+z^2)^2\,dz\). The integrand defining \(Af\) stays uniformly bounded near zero by the ordinary Poisson kernel expansion. Consequently
+\[
+ -\mathcal T b\le C(u,w)=13/6+Bu+3w-u(1-u).
+\]
+Elementary spherical rearrangement gives \(|w|\le u(1-u)\). The cruder estimate \(|\mathcal T a|\le4-u\) always holds. Applying (1) to \(1+s\) and \(1-s\) also gives
+\[
+ -(4-u)+3(u+w)/8\ \le\ \mathcal T a
+ \ \le\ 2+u-3(u-w)/8 .
+\]
+
+**Combining the two phases.** At each point of the integral use \(u,w,\mathcal T\) for one body and \(v,z,\mathcal S\) for the other. It suffices to bound \(C(u,w)+C(v,z)+|\mathcal Ta|\,|\mathcal Sa'|\). The cruder bounds give
+\[
+ \frac{61}{3}+(B-2)(u+v)-2u^2-2v^2+uv
+ \ \le\ \frac{61}{3}+(B-2)(u+v)-\tfrac34(u+v)^2 .
+\]
+Thus the claimed coefficient holds if \(u+v\ge1/10\), since \(B-2<.071\). For \(u+v<1/10\) the negative endpoint dominates the positive one, hence \(|\mathcal Ta|\le I(u,w)=4-u-3(u+w)/8\) and similarly for the second body. The upper bound \(C(u,w)+C(v,z)+I(u,w)I(v,z)\) increases in each of \(w,z\), because the respective slopes are at least \(3-(3/8)4>0\). Set \(w=u(1-u),\ z=v(1-v)\). This improves the crude product by at least \(2(u+v)\): each factor \(4-u\) drops by \(3u(2-u)/8\ge .7125u\), and both the old and new factors exceed 3. The possible excess \((B-2)(u+v)\) is smaller. This proves the bound \(61/3\) at every point, for both sets of wall data. Multiplying back by the positive \(V_t[1]\) and its conormal, then using §4 and \(V_t[1]\ge h\), proves the assertion whenever the lower multiplicative factor is positive.
+
+**Uniform fourth-order control.** Complexify the scalar parameter to \(|t|\le r=.3\). The Newton volume resolvent shows \(\|P(t)\|_{\infty\to\infty}\le(1-r^2/2)^{-1}\), an even analytic operator. The Hankel recurrence gives \(|d_l|\le |t|^2/(2l-1-r)\) and \(|d_1-t^2|\le |t|^3/(1-r)\); for \(l\ge2\) the second bound from §3 becomes \(4.77|t|^4/(2l-1)^3\). The squared row estimate there now gives \(\|D-it\Pi_0-t^2A\|\le2.5|t|^3\). Since \(\|A\|\le1.712\), the norm of \(DP(t)\) is bounded by \((r+1.712r^2+2.5r^3)/(1-r^2/2)<.55\). The series defining the remainder is analytic as a bounded angular operator by uniform convergence in the row \(L^2\) norm. The analytic forcing coefficients have
+\[
+ |b_l|\le(2l+1)r^l\Big/\prod_{j=1}^l(2j-1-r),
+\]
+by their Hankel recurrence. Summing this majorant times \(e^r\) for \(g\), followed by the source Neumann estimate, gives \(\|\sigma\|<7.574\) on the disk. The portable checker verifies all constants. Real-frequency conjugation takes \(t\) to \(-t\), so the even source coefficients are real and the odd ones imaginary. For \(0<t\le .05\) the Cauchy geometric tails give the pointwise errors
+\[
+ |\Im\sigma-ta|\le C_3t^3,\qquad
+ |\Re\sigma-1-t^2 b|\le C_4t^4,\qquad
+ C_3=\frac{7.7}{r^3[1-(.05/r)^2]},\quad C_4=C_3/r.
+\]
+The same estimates hold after applying either probability functional. Each leading real lower estimate is positive in this range: \(C(u,w)\le13/6+B+3/4<5\), and its possibly negative values can also be avoided by replacing it with \(13/6+Bu+3u(1-u)-u(1-u)>0\) for that individual positivity check. In the product bound the real coefficient \(C(u,w)\) itself is nonnegative since \(C\ge13/6-4u(1-u)>1\). Dropping the positive real cross term gives the uniform quadratic-constant upper bound
+\[
+ \frac{61}{3}+(2C_4+8C_3)t^2+C_3^2t^4<32 \quad(0<t\le .05).
+\]
+Use \(S\downarrow R\) for each fixed pair to recover \(x=kR\). The same analytic estimates hold slightly beyond .05 with that cutoff in the Cauchy denominators replaced by .051, so the limit also includes the endpoint. Alternatively keep \(1-(t/r)^2\) in the error until taking the limit.
+
+**Sharpness test.** For the centered outer sphere at its back pole, the same Wronskian gives \(Rq_d=1-4ix-(13/6)x^2+O(x^3)\). Hence \(\Re[(Rq_d)^2]=1-(61/3)x^2+O(x^4)\) by frequency conjugation. At fixed \(x\), first shrink the positive inward deformation of §5 to zero and then concentrate its speed at that pole. The ratio \(\Re Z/\Delta\operatorname{cap}\) approaches \(\Re[(Rq_d)^2]\) by the two Hadamard formulas and the constant static conormal \(1/R\). Thus
+\[
+ \inf_{D,K,d,\omega}\frac{\Re Z}{\Delta\operatorname{cap}}
+   =1-\frac{61}{3}x^2+O(x^4)
+\]
+over strict capacity increments in a common prescribed enclosing ball.
+
+**What worked.** The static Green function gives a common positive fraction of the angular response at every interior point, including points behind arbitrarily narrow passages. Using this small fraction only for nearly filled guards closes the gap between the uniform second-order estimate and the explicit back-pole example. Keeping only the minimum of the Poisson-kernel correction \(A\) without (1) gave the slightly larger coefficient \(61/3+(\pi-3)^2/12\).

@@ -56,6 +56,15 @@ def main():
     assert interaction < arb(".036") and array_error < arb(".221")
     assert (1-array_error)**2 > arb(".60") and slab_margin > arb(".20")
     print("array, slab sufficient margins", ((1-array_error)**2).str(12), slab_margin.str(12))
+    aperture_sum = arb(1)/40
+    tau = 2*t/(1-3*t)
+    sigma = tau*aperture_sum
+    own = (arb(1)/3+t)/(1-3*t)
+    beam_error = radius_error + (arb(3)/2)*(1+own)*sigma/(1-sigma)
+    off_diagonal = (1+beam_error)*(arb(3)/2)*(1+own)*(aperture_sum + sigma*(1+aperture_sum)/(1-sigma))
+    multiple_margin = (1-beam_error)**2-off_diagonal
+    assert multiple_margin > arb(".65")
+    print("minimum mixed-order cluster norm coefficient", multiple_margin.str(12))
     for r in (".09", ".48", ".49", ".50"):
         s = negative_real_radial_slope(r, -1)
         print("radial slope of minus real backscatter", r, s.str(12))

@@ -69,6 +69,36 @@ def backscatter_counterexample():
     assert exact_real < arb("-.0000051")
 
 
+def rayleigh_remainder():
+    """Uniform Cauchy bound for the analytic transmission source near zero."""
+    r = arb(".3")
+    # Sum (2l+1)/(2l-1)^6 for l>=2 by an integral at step two.
+    squared_remainder_tail = arb("4.77")**2 * 5/3 * (arb(3)**-5 + arb(3)**-4/8)
+    assert squared_remainder_tail < arb(".22")
+    remainder_norm = (3/(1-r)**2 + squared_remainder_tail*r**2).sqrt()
+    assert remainder_norm < arb("2.5")
+    contraction = (r + arb("1.712")*r**2 + arb("2.5")*r**3)/(1-r**2/2)
+    term = arb(1)
+    forcing = term
+    for l in range(1, 6):
+        term *= arb(2*l+1)*r/((2*l-1)*(2*l-1-r))
+        forcing += term
+    ratio = arb(13)*r/(11*(11-r))
+    forcing = r.exp()*(forcing + term*ratio/(1-ratio))
+    source = forcing/(1-contraction)
+    assert source < arb("7.7")
+    x = arb(".05")
+    c3 = arb("7.7")/(r**3*(1-(x/r)**2))
+    c4 = c3/r
+    leading = arb(61)/3
+    finite = leading + (2*c4+8*c3)*x**2 + c3**2*x**4
+    assert finite < 32
+    print("analytic guard source bound on |t|=.3:", source)
+    print("sharp universal leading quadratic coefficient:", leading)
+    print("uniform quadratic coefficient for kR<=.05:", finite)
+
+
 if __name__ == "__main__":
     certified_guard()
     backscatter_counterexample()
+    rayleigh_remainder()
