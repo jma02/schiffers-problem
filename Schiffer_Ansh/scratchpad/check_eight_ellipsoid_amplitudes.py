@@ -1,5 +1,7 @@
 """Deterministic checks of the static eight- and six-receiver calculations."""
 
+from fractions import Fraction
+
 import numpy as np
 
 
@@ -65,3 +67,18 @@ if __name__ == "__main__":
     assert tangent_smallest > 0.1 and max(errors) < 1e-8
     print(f"Pentagon and forward tangent matrix smallest singular value: {tangent_smallest:.10g}")
     print(f"Maximum ball dipole derivative error: {max(errors):.3g}")
+
+    for h, spacing in ((2, 524289), (7, 1000001), (24, 2000003)):
+        z0 = 1 - Fraction(1, h)
+        b = (1 - z0**2) / 2
+        t = Fraction(1, h * spacing)
+        z1 = z0 + t
+        ell = (1 - z1**2) / b
+        eps = t / (b * (ell - 1))
+        gamma_y = ell - Fraction(1, 2)
+        assert ell.denominator % 2 == 1
+        assert gamma_y.denominator % 4 == 2
+        assert eps < Fraction(2, spacing)
+        assert (1-z1**2 - t/eps) / 2 == b / 2
+        assert (1-z1**2 + t/eps) / 2 == b * gamma_y
+    print("Translation designs: three exact rational parity and coordinate checks passed.")

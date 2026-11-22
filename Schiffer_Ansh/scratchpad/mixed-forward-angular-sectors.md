@@ -53,6 +53,19 @@ For any smooth test in the reporting ball multiply it by one minus a condenser c
 
 The bounded far-trace map also gives \(Q_x(w)\ge c'\|F_s\|_2^2\). Thus the soft inequality stays uniformly strict over all such physical obstacles and waves. The hard minimum \(m(x)\) is continuous locally on \((0,\pi)\), by the finite stopping rule uniform in a neighborhood. This proves the openness at equality in the stated two-radius criterion. In particular when both centered radii equal \(\pi/(2k)\), all soft forward readings lie a uniform positive angle beyond the hard limiting line. The proof also recovers the weak-soft exclusion against every star rival of any prescribed \(x_h<\pi\): the uniform weak-capacity expansion has strictly negative real physical forward part of order \(\|F_s\|\), whereas its imaginary part is quadratic. [Weak soft forward expansion](capacitary-far-pattern.md)
 
+## 4. Fixed-dimensional generalization
+
+In dimension \(N\ge2\) put \(\nu=(N-2)/2\) and \(Z=F(d,d)/c_{N,k}\), where \(c_{N,k}=e^{i(3-N)\pi/4}k^{(N-3)/2}/(2(2\pi)^{(N-1)/2})\) is the far amplitude of the outgoing fundamental solution. Then \(A_{\rm soft}=-Z,\ A_{\rm hard}=\bar Z,\ \Im Z=k\|F\|^2\). For \(x_s,x_h<j_{\nu,1}\) the same forward sectors \(\Re Z_s\le-a_0(x_s)\Im Z_s,\ \Re Z_h\ge\min_\ell b_\ell(x_h)\Im Z_h\) hold, now with
+\[
+ a_\ell(x)=-Y_{\nu+\ell}(x)/J_{\nu+\ell}(x),\qquad
+ b_\ell(x)=\frac{\pi x}{2}|H_{\nu+\ell}^{(1)}(x)|^2
+       \left[\frac{J_\nu'(x)}{J_\nu(x)}-
+              \Re\frac{H_{\nu+\ell}^{(1)\prime}(x)}{H_{\nu+\ell}^{(1)}(x)}\right].
+\]
+Divide each sphere real energy multiplier by its positive imaginary-DtN multiplier \(2/(\pi R|H_{\nu+\ell}^{(1)}|^2)\) to obtain these coefficients. The order-adjacent Wronskian again implies \(a_{\ell+1}>a_\ell\). For fixed \(x<j_{\nu,1}\) large-order Bessel asymptotics give \(b_\ell\to+\infty\), locally uniformly in \(x\). The physical soft coercivity argument uses \(v=r^{-\nu}J_\nu(kr)\), continued positively at the origin and strictly decreasing up to the first zero by its derivative recurrence. Its intersections with plane-wave levels still have zero \(H^1\) capacity by the logarithmic tube cutoff in the two transverse dimensions, including the case of individual planar points.
+
+At \(x=y_{\nu,1}\), the first positive zero of \(Y_\nu\), one has \(a_0=b_0=0\) and \(b_\ell\ge0\) for all \(\ell\). Indeed \(\Re H_\gamma'/H_\gamma\) decreases with \(\gamma\ge0\) by Nicholson's integral. Increasing \(\gamma\) reweights its positive integral by a monotone ratio of hyperbolic cosines in the integration variable \(s\). The logarithmic derivative in \(x\) is a negative multiple of the mean of \(uK_1(u)/K_0(u)\), \(u=2x\sinh s\), an increasing function with derivative \(u((K_1/K_0)^2-1)>0\). At a zero of \(Y_\nu\) one has \(J_\nu'/J_\nu=\Re H_\nu'/H_\nu\), proving the stated signs. The uniform physical gap therefore separates all arbitrary soft and centered-star hard columns by one complex forward reading in a fixed interval extending beyond that threshold. The planar threshold is \(y_{0,1}=.893576\ldots\). [Nicholson integral](https://dlmf.nist.gov/10.9.E30) · [Bessel Wronskians and recurrences](https://dlmf.nist.gov/10.6)
+
 **What worked.** The hard radial comparison yields an explicit circle of possible observation phases through the native monopole and dipole, and the optical theorem collapses the remaining norm to one forward reading. The only soft trial saturating its least angular coefficient is radial, which cannot be approximated by any normalized physical scattered field from a single traveling plane.
 
 **Limits.** The strict gain over the listed threshold equality pairs is qualitative. The hard comparison uses an actual star center; a non-star-shaped wall can have an inner boundary contribution of either sign. The argument does not resolve almost closed hard cavities with no star center, or infer two wave columns from a single experiment.

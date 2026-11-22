@@ -84,3 +84,8 @@ def certify(N=16384):
 
 if __name__ == "__main__":
     certify()
+    waist = arb(2)
+    cylinder_weight = waist.bessel_y(0)/waist.bessel_j(0)
+    assert arb("2.27957") < cylinder_weight < arb("2.27958")
+    assert waist.bessel_j(0)>0 and waist.bessel_y(1)<arb("-.107")
+    print("cylinder monopole ratio at kb=2",cylinder_weight.str(14))

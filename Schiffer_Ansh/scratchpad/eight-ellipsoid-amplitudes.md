@@ -74,4 +74,46 @@ At any fixed SPD reference, possibly far from round, six individually selected d
 
 The [deterministic static check](check_eight_ellipsoid_amplitudes.py) at \(z_*=.82,\delta=.06,\epsilon=.04\) gives least reduced sampling singular value \(2.28385842\,10^{-6}\). For the stated round tangent basis the pentagon and forward sample give .1863389981. Differentiating the integral formula by a numerical central difference agreed with its spherical derivative within \(6.15\,10^{-12}\). These checks illustrate the cost of the narrow latitude spacing; they do not set a quantitative physical frequency threshold.
 
-**What worked.** Eight fixed ordinary magnitudes on any open cap leave exactly one missing degree-two angular polynomial. Its large linear-to-quadratic coefficient ratio rules out every physical equal-capacity secant. Six suffice near any specified shape; for all sufficiently round shapes one explicit regular pentagon and the forward receiver work. **What remains.** This proof does not settle whether six or seven fixed magnitudes determine the entire bounded-aspect class. Neither smallness threshold nor the inverse conditioning constants have been numerically optimized.
+## 5. The same eight complex samples recover an unbounded center
+
+The three equally spaced heights in §2 permit an exact vertical period \(2\pi/(k\epsilon\delta)\) whenever \(d_z=z_*\). An explicit refinement preserves the entire amplitude theorem and encodes every translation, simultaneously for all incidences \(d\). Use the \(4,3,1\) sign pattern of §2. Pick an integer \(H\ge2\) with \(1/H<(1-\cos\theta)/2\), for a cap of angular radius \(\theta\). Choose any odd integer \(K\ge\max(17,128a^{-6})\), with \(a=1/(4M^2)\), and define
+\[
+ z_0=1-1/H,\quad b=(1-z_0^2)/2,\quad t=1/(HK),\quad
+ z_1=z_0+t,\quad z_2=z_0-\sqrt2\,t,\quad
+ L=(1-z_1^2)/b,\quad
+ \epsilon=\frac{t}{b(L-1)} .
+\]
+All nodes still lie on \(z-z_0+\epsilon(x^2-y^2)=0\) with positive squared horizontal coordinates. Indeed \(t/b\le4/(3K)\), \(L=2-(2z_0+t)t/b\ge2-8/(3K)\), and \(\epsilon<2/K\le a^6/64\). At \(z_2\), the smaller horizontal squared coordinate is \([1-z_2^2-\sqrt2 t/\epsilon]/2>0\) since \(0<z_2<z_0\), \(t/\epsilon=b(L-1)<b\). All three heights exceed \(\cos\theta\), by the stated margin. The proof of the amplitude gap needs just the three distinct heights, the signs, and the upper bound on \(\epsilon\).
+
+Denote the two horizontal coordinate magnitudes by \(X_i,Y_i\) at each height. On the first ring \(X_0=Y_0=\sqrt b\), and on the second ring
+\[
+   (X_1/X_0)^2=1/2,\qquad (Y_1/Y_0)^2=L-1/2 .
+\]
+The positive rational \(L=2[H^2 K^2-((H-1)K+1)^2]/[K^2(2H-1)]\) has odd reduced denominator. Therefore \(L-1/2\) has exactly one factor of 2 in its reduced denominator and is not a rational square. Both horizontal ratios and the vertical baseline ratio \(\sqrt2\) are quadratic irrationals.
+
+Recover \(A\) from the amplitudes and divide each complex value by the corresponding nonzero centered prediction. The result is \(e^{ik(d-u_j)\cdot c}\). For two centers differing by \(h\), let \(v=kh/(2\pi)\) and \(s=\max_j\mathrm{dist}((d-u_j)\cdot v,\mathbb Z)\). Differences of readings at the first ring give \(2X_0 v_x,2Y_0v_y\) within \(2s\) of integers; two differences at the second ring do the same for \(2X_1 v_x,2Y_1v_y\). Accordingly \(s=0\) forces \(v_x=v_y=0\) by the two irrational ratios. Comparing any one reading at each of the three heights then forces \(tv_z\) and \(\sqrt2 tv_z\) integral, so \(v_z=0\).
+
+There is also a global phase bound with computable positive constant \(c_*\) depending only on the design:
+\[
+ \max_j\left|e^{ik(d-u_j)\cdot h}-1\right|
+       \ \ge\ c_*\,\min\{k|h|,(1+k|h|)^{-1}\}.
+ \tag{3}
+\]
+Every fixed positive quadratic irrational \(\alpha\) above satisfies \(|m\alpha-n|\ge c_\alpha/(1+|m|)\) for \(m\ne0,\ n\in\mathbb Z\). For \(\alpha=\sqrt{P/Q}\) in lowest terms, when \(|m\alpha-n|<1\) this follows from \(|P m^2-Q n^2|\ge1\) and \(|m\alpha+n|\le2\alpha|m|+1\). For the first coordinate let \(m,n\) be the nearest integers to \(2X_0v_x,2X_1v_x\). They give \(|m(X_1/X_0)-n|\le2s(1+X_1/X_0)\) and \(|m|\le2X_0|v|+1\). Thus either \(s\ge c/(1+|v|)\) or \(m=0\) and \(|v_x|\le s/X_0\). The second coordinate gives the same alternative for \(v_y\). In the remaining case their contributions to any difference between two chosen ring points are \(O(s)\). Hence \(tv_z,\sqrt2 tv_z\) are within \(C s\) of integers. The same quadratic estimate gives \(s\ge c'/(1+|v|)\) or \(|v_z|\le C's/t\). The inequality \(|e^{2\pi i w}-1|\ge4\,\mathrm{dist}(w,\mathbb Z)\) proves (3). On a prescribed search ball of physical radius \(B\), calibrated phase error below a design multiple of \((1+2kB)^{-1}\) forces center error at most a design multiple of the phase error divided by \(k\). Calibration here means that the centered shape phases have been accounted for. The estimate allows very close phase recurrences at large distances.
+
+If only a tiny perturbation of the literal original three latitudes is desired, the following alternative preserves an arbitrary strict cap and secant margin. Choose rational first and second heights close to their given values, put \(b=(1-z_0^2)/2,\ L=(1-z_1^2)/b\), and choose a positive rational \(\gamma=n/q\) as close as needed to the original \(X_1^2/b\). Take \(q\) prime not dividing the denominator of \(L\), and \(q\nmid n\). Then \(\gamma\) and \(L-\gamma\) both have a factor \(q\) of multiplicity one in their reduced denominators. Use \(X_1^2=b\gamma,\ Y_1^2=b(L-\gamma)\), and \(\epsilon=(z_1-z_0)/[b(L-2\gamma)]\). It is as close as required to the original positive coefficient. Take \(z_2=z_0-\beta(z_1-z_0)\) with \(\beta=1+\sqrt2/j\) arbitrarily close to 1. Real coordinates, the aperture margin and the strict static secant condition all persist. The same proof gives (3), using the integer quadratic of \(\beta\) for the final Diophantine estimate.
+
+## 6. An arbitrarily small perturbation of five or more general receivers
+
+The near-round six-sample design of §4, or any other receiver design with a stable shape secant bound and at least five point readings, can also incorporate center recovery. Choose the first four unit vectors arbitrarily near their original values with rational coordinates and affine independence. Such choices are dense by rational stereographic parametrization, since any three chosen points' plane cuts out a proper circle. The three difference rows give an invertible rational matrix \(B\). Choose the fifth vector as a rational orthogonal rotation of
+\[
+ u(\xi)=(2\xi,\,2\xi^2,\,1-\xi^2-\xi^4)/(1+\xi^2+\xi^4),
+ \qquad \xi=(1+\sqrt[4]2)/m .
+\]
+For large integer \(m\) this approaches the rotated north pole. Rational rotations can put that pole in any prescribed open patch: rational sphere points are dense, and a Householder reflection from the pole to any such rational point has rational entries (a second rational reflection fixing the pole corrects the determinant). Thus the perturbation can be kept inside any given open measurement aperture and within any stable shape neighborhood.
+
+The four scalars \(1,u_x,u_y,u_z\) are linearly independent over the rationals. Clearing the displayed denominator converts a rational dependence into a polynomial of degree at most four having no cubic term. The irreducible quartic \((m\xi-1)^4-2\) has nonzero cubic coefficient, so the resulting polynomial must be zero identically. Its constant, linear, quadratic and quartic coefficients force all four rational coefficients to vanish. Rational rotations preserve this independence. Let \(u_5\) be the rotated fifth direction and \(u_1\) the first rational one. Exact equality of all phase differences would force \(Bv\in\mathbb Z^3\), so \(v\in\mathbb Q^3\); \((u_5-u_1)\cdot v\in\mathbb Z\) then forces \(v=0\).
+
+With phase discrepancy \(s\) as in §5, choose the nearest integer vector \(n\) to \(Bv\); then \(v=B^{-1}n+O_B(s)\). If \(n\ne0\), the nonzero real algebraic number \((u_5-u_1)\cdot B^{-1}n-\ell\), with nearest integer \(\ell\), lies in \(\mathbb Q(\sqrt[4]2)\). One fixed integer clears its algebraic denominators for all \(n,\ell\). Each of its three other conjugates is \(O(1+|n|)\), so the absolute field norm of the cleared algebraic integer, a positive integer in modulus, bounds the displayed quantity below by \(c/(1+|n|)^3\). Its upper bound from phase comparisons is \(O(s)\). If \(n=0\), then \(|v|\le C s\). Consequently the general perturbed design has a phase inequality of the form (3) with inverse-cubic instead of inverse-linear decay. The near-round shape secant bound persists for a sufficiently small perturbation by uniform \(C^1(A)\) continuity. The design and its constants can be rotated with the incidence.
+
+**What worked.** Eight fixed ordinary magnitudes on any open cap leave exactly one missing degree-two angular polynomial. Its large linear-to-quadratic coefficient ratio rules out every physical equal-capacity secant. Six suffice near any specified shape; for all sufficiently round shapes one explicit regular pentagon and the forward receiver work. Three explicitly incommensurate baselines allow the same eight complex readings to locate an arbitrary center, and an algebraic perturbation also supplies center recovery for the six-reading designs. **What remains.** This proof does not settle whether six or seven fixed magnitudes determine the entire bounded-aspect class. Neither smallness threshold nor the inverse conditioning constants have been numerically optimized.
