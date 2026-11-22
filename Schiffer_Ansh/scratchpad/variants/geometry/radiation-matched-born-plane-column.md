@@ -100,6 +100,64 @@ Consequently the first line of (3) is one explicitly calibrated real-linear rece
 
 Equations (3) provide the projection and its exact residual for any finite family of nonzero real strengths, with neither derivatives nor an a priori operator bound. If distinct strengths accumulate at any finite real value, the residual decreases to zero for each fixed model. In fact any \(q\) orthogonal to all the resulting vectors satisfies \(\langle w_t,q\rangle=0\) on a real sequence. The analytic resolvent provides a neighborhood of each real strength including zero, since no nonzero real number is a spectral value of \(X\). The identity theorem and continuation along the real interval give orthogonality to all Taylor vectors at zero. Their span contains \(\Delta\) in its closure. Specific noise tolerance for very close strength samples would need additional conditioning estimates.
 
-**What worked.** The outer radiation Gram operator normalizes the layer to a unitary angular evolution, whose iterates require only zero-coupling derivative columns. The incident plane's high harmonics become factorially small after one known exterior adjoint, giving the stated quantitative rate without a second illumination.
+## Rapid convergence of the computed orthogonal projection
 
-**What failed.** The unfiltered plane delta carries a growing angular norm; the unit-vector bound for an abstract known source cannot be applied directly. A fixed pair of actual spheres attains the resulting logarithmic loss on a subsequence. The coating is nonlocal and the jets are not provided by one unmodified native column.
+In three dimensions the projection just described from the first \(N\) positive Taylor columns has residual bounded by
+\[
+ C_{D,k,K}\exp[-L\log L+C_{D,k}L],\qquad L=\lfloor\sqrt{\lfloor N/2\rfloor}\rfloor-1. \tag{4a}
+\]
+The leading exponential order is \(\exp[-(1/(2\sqrt2)+o(1))\sqrt N\log N]\). The estimator uses solely the actual supplied jets and known \(v\), and its error is measured exactly as above. A common bound on \(\|M_K\|\) suffices for uniformity. This improves on the explicit model-independent binomial combination, whose sphere lower bound applied to that combination alone.
+
+To prove this, let \(m=\lfloor N/2\rfloor\) and let \(s_1\ge s_2\ge\cdots\) be the singular values of the compact normal \(X\). A finite-rank operator with at most \(m\) nonzero singular values gives exact recovery by the same argument with fewer factors. Otherwise form the ordinary polynomial
+\[
+ R(z)=z\prod_{j=1}^m(1+2iz-z^2/s_j^2).
+\]
+It has linear coefficient one and degree at most \(N+1\). On the spectral circle \(z^2=(1+2iz)|z|^2\) and \(|1+2iz|=1\). Therefore this single polynomial vanishes at every eigenvalue of modulus among the largest \(m\) singular values, including ties, and \(|R(z)|\le|z|\) at all remaining spectral values. Hence \((X-R(X))v\) is a trial element of the known jet span and its error is bounded by \(\|P_{|X|\le s_{m+1}}\Delta\|_2\). The symbols \(s_j\) enter only this comparison proof. The algorithm needs none of them.
+
+The degree-\(L\) cutoff \(P_L\) has rank \((L+1)^2\le m\). The Hilbert–Schmidt kernel bound in the factorial-tail proof gives \(s_{m+1}\le\|X(I-P_L)\|\le C_{D,k}\|M_K\|\exp[-L\log L+C_{D,k}L]\). Spectral projections commute with \(X\), whence
+\[
+ \|P_{|X|\le s_{m+1}}\Delta\|\le s_{m+1}\|P_Lv\|+\|X(I-P_L)v\|.
+\]
+Absorb the linear prefactor in the exponential to obtain (4a). The potentially large monomial coefficients in \(R\) do not enter the exact-data error bound.
+
+The same comparison works with any \(N\) distinct finite nonzero real strengths in a fixed bounded interval, or any distinct passive strengths \(t_j=-iT_j\), \(T_j>0\). Put \(D_N(z)=\prod(1+t_jz)\). The rational residual \(R(z)/D_N(z)\) is admissible because \(z-R(z)/D_N(z)\) has numerator divisible by \(z^2\) and total numerator degree at most \(N+1\). Partial fractions express it in the basis \(t_jz^2/(1+t_jz)\). At passive strengths \(|D_N(z)|\ge1\) on the entire spectral circle. For bounded real strengths, \(\sup_{|z|\le s_{m+1}}|D_N(z)|^{-1}\le\exp(2N\max_j|t_j|s_{m+1})\le2\) for all sufficiently large \(N\) by the singular value bound. The exceptional large eigenvalues are roots of \(R\). Thus these finite-strength spans also give the rapid rate (4a), with their exact orthogonal residual obtained from (3) or its passive analogue below. Clustering strengths can make the supplied Gram matrix extremely ill-conditioned with noisy data.
+
+## One passive-sheet power, uniform relative bounds and scalar extrapolation
+
+Take \(t=-iT\) with \(T>0\), let \(F_t\) be the actual transmitted far column and define its absorption cross-section \(A_T=(4\pi/k)\Im F_t(d)-\|F_t\|_2^2\). Then
+\[
+ \boxed{A_T=T\|F_D-F_t\|_2^2=T\|(I-iTX)^{-1}\Delta\|_2^2.} \tag{4}
+\]
+For a direct proof, write \(g_t\) for the finite-coated total trace on \(\Gamma\). The radiated change to the soft reporting obstacle has far field \(F_D-F_t=-Zg_t\). Standard surface flux balance amounts in this normalization to \(A_T=-(\Im t/k)\langle Qg_t,g_t\rangle\), giving (4). Independently the angular scattering matrix is \(\big(I+(t+2i)X\big)(I+tX)^{-1}S_D\). The normalized multiplier loses squared modulus \(4T|z|^2/|1-iTz|^2\), and the smooth difference of the incident and outgoing squared-norm forms on \(v=-(4\pi/k)S_D\delta_d\) is \(4A_T\). This checks the constants and signs.
+
+Now \(|1-iTz|^2=1+T(T+2)|z|^2\) on the spectral circle and \(|z|\le1\). For every buried \(K\), every \(k\), and every \(T>0\), one finite scalar power obeys
+\[
+ \sqrt{A_T/T}\ \le\ \|F_D-F_K\|_2\ \le\ (1+T)\sqrt{A_T/T}.
+\]
+Zero absorption is therefore equivalent to equality of the original single columns. The relative interval can be made arbitrarily tight by using a weak sheet, with no upper bound on the unknown background response. Its required measurement accuracy changes with the strength. In particular \(A'_0=E\). If the full difference \(w_t\) is available, the finite passive counterpart of (3) is \(E=-\Im m(w_t)/T+(1+1/T)(1+2/T)\|w_t\|^2\). This follows on clearing \(|1-iTz|^2\) as before.
+
+The second line of (3) is unchanged for complex \(t=-iT\), since its verification involves no conjugate of \(t\). Together these formulas give all passive-sample correlations required in the rational projection argument.
+
+Even if each allowed loss is bounded below, several scalar powers give a pointwise, explicit relative error. Let \(u=T(T+2)\), let \(\mu\) be the scalar spectral measure of \(X^*X\) for the ordinary vector \(\Delta\), and set \(S(u)=A_T/T\). Then
+\[
+ S(u)=\int_0^1\frac{d\mu(s)}{1+us},\qquad E=\mu([0,1]).
+\]
+For distinct \(u_1,\ldots,u_N>0\), let \(L_N\) be the degree-\((N-1)\) Lagrange extrapolate evaluated at zero from the measured \(S(u_j)\). Interpolating the elementary rational kernel, or clearing its denominator, gives
+\[
+ E-L_N=\int_0^1\prod_{j=1}^N\frac{u_js}{1+u_js}\,d\mu(s).
+\]
+Thus \(L_N\le E\le L_N/(1-\prod_j u_j/(1+u_j))\). If all finite strengths lie in any positive bounded interval, the certified relative gap decreases geometrically, uniformly over the physical geometries. There is a confluent version from derivatives at one finite positive \(u\): take \(L_N=\sum_{j=0}^{N-1}(-u)^j S^{(j)}(u)/j!\). These summands are all nonnegative and \(0\le E-L_N\le[u/(1+u)]^N E\). The entire loss curve determines the spectral measure of \(X^*X\) on the one incident difference by these Hausdorff moments. Its mass determines the norm, while angular reconstruction uses the vector observations above.
+
+For a specified additive measurement tolerance \(\varepsilon\) in each scalar \(S(u_j)\), take \(N\ge2\) Chebyshev extrema in a fixed allowed interval \([a,b]\subset(0,\infty)\). The sum of absolute Lagrange weights at zero is \(|T_{N-1}((a+b)/(b-a))|\le\Lambda^{N-1}\), \(\Lambda=(\sqrt b+\sqrt a)/(\sqrt b-\sqrt a)\): their alternating signs agree up to a common sign with the extremal values of the degree-\((N-1)\) Chebyshev polynomial. The noise contribution to \(L_N\) is therefore at most \(\Lambda^{N-1}\varepsilon\), in addition to truncation at most \([b/(1+b)]^N E\). These are absolute noise bounds even when the true measured power vanishes. Relative bounds in noise would require a lower bound on \(E\).
+
+## Strong passive strength and a sharp fixed-sphere asymptotic
+
+For \(T\to\infty\), the error in the single passive finite-strength angular column again admits the bound (1), with \(n\) replaced by \(T\), since \(|z/(1-iTz)|\le 1/T\) and \(|1/(1-iTz)|\le1\). It is \(O_{D,K,k}(\log T/(T\log\log T))\). For every strictly nested fixed concentric spherical pair the full asymptotic is
+\[
+ \|F_D-F_{-iT}\|_2\ \sim\ \frac{\sqrt\pi}{k}\,\frac{\log T}{T\log\log T}.
+\]
+Indeed on round degree \(l\) the squared error is \((4\pi/k^2)(2l+1)|z_l|^2/[1+T(T+2)|z_l|^2]\), with \(2|z_l|=|1-\zeta_l|\). Put \(L=\log T/(2\log\log T)\). From the fixed-argument asymptotic, \(\log|z_l|=-2l\log l+O(l)\), and consecutive ratios \(|z_{l+1}/z_l|=O(l^{-2})\). For any fixed \(0<\epsilon<1\), the rescaled factor \(T^2|z_l|^2/[1+T(T+2)|z_l|^2]\) tends to one uniformly from a fixed sufficiently large degree through \((1-\epsilon)L\); the finitely many low modes affect the sum by \(O(1)\). Degrees from there through \((1+\epsilon)L\) each have rescaled factor at most one. Beyond that last degree the squared tail is \(o(L^2/T^2)\) by the ratio bound and \(T|z_{\lceil(1+\epsilon)L\rceil}|\to0\). Squeeze the rescaled squared norm between \((4\pi/k^2)(1\pm\epsilon)^2L^2(1+o(1))\) and send \(\epsilon\) to zero.
+
+**What worked.** The outer radiation Gram operator normalizes the layer to a unitary angular evolution. The spectral circle fixes the missing norm and correlations, giving a computable orthogonal estimator with a rapid, exact-data error bound. Absorption measures a Stieltjes transform whose finite extrapolates have certified signs and uniform relative errors. A deterministic signed-phase matrix check tests the Taylor identities, both finite-strength laws, loss extrapolation and the paired spectral factors. [Standalone numerical check](../../radiation_matched_gram_check.py)
+
+**What failed.** The unfiltered plane delta carries a growing angular norm. A fixed pair of actual spheres attains the binomial rule's logarithmic loss on a subsequence, and the strong passive single-reading error has that loss at every sufficiently large strength. The faster projection uses inner products of full measured columns and can be ill-conditioned. The sheet is nonlocal and all its responses require a modified configuration.

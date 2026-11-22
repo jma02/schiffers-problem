@@ -56,11 +56,12 @@ def setup(args):
     nodes=v.angular_nodes(32768);zw=[v.wall(u) for u in nodes]
     z=np.array([v.midpoint(u,arb("2e-15")) for u in zw])
     jj=np.argsort(np.angle(z))
-    wall=(np.angle(z[jj]),abs(z[jj]),z)
+    ta=np.angle(z[jj]);wr=abs(z[jj])
+    wall=(np.r_[ta[-1]-2*np.pi,ta,ta[0]+2*np.pi],np.r_[wr[-1],wr,wr[0]],z)
     return tr,c,rot,aq,mat,L,angles_e,spatial_e,wall
 
 def derivatives(co,args,L):
-    p=N;R=arb("2.75")
+    p=N;R=arb("2.75") if args.rmax<=2.25 else arb("2.80")
     # Plane angle derivatives of I and the directed frame (ikI,0).
     bell=[arb(1)]
     for j in range(p):bell.append(16*R*sum(math.comb(j,s)*bell[j-s] for s in range(j+1)))
@@ -122,7 +123,7 @@ def local_test(row,i,settings,args,consts):
     center=complex(np.mean(aq[i]),np.mean(aq[row]))
     rr=abs(center)
     if rr<1.4 or rr-rho>args.rmax or rr+rho<args.rmin:return None
-    rw=np.interp(np.angle(center),*wall[:2],period=2*np.pi)
+    rw=np.interp(np.angle(center),*wall[:2])
     # Radial function is 3.5-Lipschitz in angle; the wall parameter nodes
     # change physical angle by at most 1.85*2*pi/32768. The radial gap on
     # r>=1.35 is at most 3.7-Lipschitz in Euclidean coordinates.
@@ -165,7 +166,7 @@ def local_test(row,i,settings,args,consts):
         rbox=math.hypot(xs[1]-xs[0],ys[1]-ys[0])/2
         r=abs(middle)
         if r-rbox>args.rmax or r+rbox<args.rmin:return True
-        rw=np.interp(np.angle(middle),*wall[:2],period=2*np.pi)
+        rw=np.interp(np.angle(middle),*wall[:2])
         if r-rw+3.7*rbox+.0014<.008:return True
         ang=(as_[0]+as_[1])/2
         if (middle.real*math.cos(ang)+middle.imag*math.sin(ang)
@@ -221,35 +222,37 @@ def scalar_boxes(vv,error,center,half,use,args,wall):
     for ax in range(1,4):small=mode_axis(small,a,ax)
     f,g,h=small[...,0],small[...,1],small[...,2]
     p=abs(f)**2;q=abs(g)**2+abs(h)**2
-    sval=np.imag(f.conj()*g)+b*(q-p)-.004*(q+p)
+    sval=np.stack((np.imag(f.conj()*g)+b*(q-p),q+p),axis=-1)
     for ax in range(1,4):sval=mode_axis(sval,d,ax)
     # Numerical construction and all dyadic scalar restrictions are paid
     # relative to this box's own trial amplitudes, including at tiny fields.
     amplitude=np.max(np.sum(abs(small),axis=-1),axis=(1,2,3))
-    thresh=67*(error+omitted)**2+1e-8*amplitude**2+2e-16
-    def rec(a,target,box,level):
+    round_budget=1e-8*amplitude**2+2e-16
+    def rec(a,eps,zround,box,level):
         nonlocal count,depth,weak
-        simple=a[:2,:2,:2]
+        simple=a[:2,:2,:2,0]
         corn=simple
         for k in range(3):corn=mode_axis(corn,np.array([[1.,1.],[1.,-1.]]),k)
-        mass=np.sum(abs(a)); low=float(corn.min()-(mass-np.sum(abs(simple)))-2e-10*(mass+1e-12)-target)
+        mass=np.sum(abs(a[...,0]));power=np.sum(abs(a[...,1]))+zround
+        target=zround+Hnorm*eps*(2*math.sqrt(power)+eps)
+        low=float(corn.min()-(mass-np.sum(abs(simple)))-2e-10*(mass+1e-12)-target)
         if low>0:
             weak=min(weak,low);depth=max(depth,level);return True
         cx,cy,ca,hx,hy,ha=box; r=math.hypot(cx,cy); pad=math.hypot(hx,hy)+2e-13
         if r-pad>args.rmax or r+pad<args.rmin:return True
-        rw=np.interp(math.atan2(cy,cx),*wall[:2],period=2*np.pi)
+        rw=np.interp(math.atan2(cy,cx),*wall[:2])
         if r-rw+3.7*pad+.0014<.008:return True
         if cx*math.cos(ca)+cy*math.sin(ca)+pad+(r+pad)*ha < -1e-10:return True
         if level>=args.depth:
             fails.append((box,low,target));return False
-        axis=int(np.argmax([np.sum(abs(np.take(a,range(1,len(a)),axis=j))) for j in range(3)]))
+        axis=int(np.argmax([np.sum(abs(np.take(a[...,0],range(1,len(a)),axis=j))) for j in range(3)]))
         for k,m in enumerate(cuts):
             dest=list(box);dest[3+axis]/=2;dest[axis]+=(2*k-1)*dest[3+axis];count+=1
-            if not rec(mode_axis(a,m,axis),target,dest,level+1):return False
+            if not rec(mode_axis(a,m,axis),eps,zround,dest,level+1):return False
         return True
     for j in range(len(use)):
         box=(center.real,center.imag,2*np.pi*(use[j]+.5)/args.angles,half,half,np.pi/args.angles)
-        if not rec(sval[j],thresh[j],box,0) and len(fails)>=2:break
+        if not rec(sval[j],error+omitted[j],round_budget[j],box,0) and len(fails)>=2:break
     return count,depth,weak,fails,error
 
 def main():
@@ -265,6 +268,8 @@ def main():
     ap.add_argument("--poly",type=int,default=6)
     ap.add_argument("--angle-subset",nargs="*",type=int)
     args=ap.parse_args()
+    assert args.rmax+math.sqrt(2)*5.4/args.squares<=(2.75 if args.rmax<=2.25 else 2.80)
+    assert args.depth<=24 and 2<=args.poly<=6
     settings=setup(args)
     # Add centers down to k*r=.5 for harmless padding inside the native
     # obstacle; the public kernel table otherwise starts at 2.

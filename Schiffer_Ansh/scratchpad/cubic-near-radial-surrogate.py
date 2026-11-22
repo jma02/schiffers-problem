@@ -41,16 +41,23 @@ def plane_table():
 
 
 class Native:
-    def __init__(self,count,table):
+    def __init__(self,count,table,fit=False):
         points=v.angular_nodes(count)
         wall,unit=v.network_input(points)
         self.wall=np.array([v.midpoint(z,arb("2e-15")) for z in wall])
         self.unit=np.array([v.midpoint(z,arb("1.3e-16")) for z in unit])
         self.gap=2.7-abs(self.wall)
-        angle=np.array([float(2*v.pi*j/count) for j in range(count)])
-        principal=np.array([float(u.arg()) for u in unit])
-        self.spatial= v.unit_exp(-angle[:,None]*INC[None,:])
-        self.inc_angle=v.unit_exp((principal-angle)[:,None]*INC[None,:])*(1j**(abs(INC)%4))
+        self.roots=np.array([v.midpoint(p,arb("1.3e-16")) for p in points])
+        self.spatial=self.roots[(-np.arange(count)[:,None]*INC[None,:])%count]
+        rel=np.array([float((u*p.conjugate()).arg()) for u,p in zip(unit,points)])
+        self.inc_angle=v.unit_exp(rel[:,None]*INC[None,:])*(1j**(abs(INC)%4))
+        if fit:
+            # Preserve the original unvalidated fit. The independent checker
+            # above uses interval-rounded roots and a principal relative angle.
+            angle=np.array([float(2*v.pi*j/count) for j in range(count)])
+            principal=np.array([float(u.arg()) for u in unit])
+            self.spatial=v.unit_exp(-angle[:,None]*INC[None,:])
+            self.inc_angle=v.unit_exp((principal-angle)[:,None]*INC[None,:])*(1j**(abs(INC)%4))
         self.tr=v.Trial()
         bank=next(p for p in (v.SCRATCH/"cubic-incidence-mfs448.npz",HERE.parent/"radiation"/"cubic-incidence-mfs448.npz") if p.is_file())
         assert hashlib.sha256(bank.read_bytes()).hexdigest()=="72c5a1c13d9d7d539eda5e6ba3dac1c370c0ab3adcc3f1a1c54f8c1f2bb0dc39"
@@ -90,7 +97,7 @@ class Native:
 
 
 def coefficients(nt,nd,degree,table):
-    obj=Native(nt,table);m=np.arange(-degree,degree+1)
+    obj=Native(nt,table,fit=True);m=np.arange(-degree,degree+1)
     sampled=np.empty((nd+1,len(m),len(INC)),complex)
     tail=0.
     for j in range(nd+1):
@@ -99,8 +106,7 @@ def coefficients(nt,nd,degree,table):
         mask=np.ones(nt,bool);mask[m%nt]=False
         tail=max(tail,np.sum(abs(row[mask])))
         sampled[j]=row[m%nt]
-    out=np.fft.rfft if False else np.fft.fft
-    d=out(np.concatenate((sampled,sampled[-2:0:-1])),axis=0)[:nd+1]/nd
+    d=np.fft.fft(np.concatenate((sampled,sampled[-2:0:-1])),axis=0)[:nd+1]/nd
     d[0]*=.5;d[-1]*=.5
     print("input angular truncation at sampled depths",tail,flush=True)
     for bound in (10,16,24,32,40,50,64,84,110):
@@ -109,13 +115,48 @@ def coefficients(nt,nd,degree,table):
     return d
 
 
+def load_model(path, maxj=32):
+    with np.load(path) as f:
+        idx=f["index"];c=f["coefficients"];shape=tuple(f["shape"])
+    keep=idx[:,0]<=maxj
+    d=np.zeros((maxj+1,*shape[1:]),complex)
+    d[tuple(idx[keep].T)]=c[keep]
+    assert np.sum(abs(d))<1930
+    return d
+
+
+def verify(path,start,end,nt=8192,nb=640):
+    table=plane_table()
+    native=Native(nt,table)
+    assert np.sum(abs(native.co))<11417
+    d=load_model(path);hs=np.arange(-(d.shape[1]//2),d.shape[1]//2+1)
+    fs=np.zeros((len(INC),nt),complex)
+    worst=0.
+    for j in range(start,min(end,nb//2)+1):
+        angle=2*v.pi*j/nb
+        eta=float((1-angle.cos())/2)
+        t=np.array([v.midpoint((p*angle).cos(),arb("1.3e-16")).real for p in range(len(d))])
+        fs[:,hs%nt]=(t@d.reshape(len(d),-1)).reshape(d.shape[1:]).T
+        model=v.radix_transform(fs,native.roots,1).T
+        e=np.max(np.sum(abs(model-native.at(eta,True)),axis=1))
+        worst=max(worst,e)
+        assert e<1e-8,(j,e)
+        if j%20==0:print("depth",j,"cumulative sample-error",worst,flush=True)
+    print("VERIFIED",start,min(end,nb//2),"worst sample l1",worst,flush=True)
+
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--walls",type=int,default=512)
     parser.add_argument("--depth-degree",type=int,default=72)
     parser.add_argument("--spatial-degree",type=int,default=110)
     parser.add_argument("--save",type=Path)
+    parser.add_argument("--check",type=Path)
+    parser.add_argument("--range",nargs=2,type=int,default=[0,320])
     args=parser.parse_args()
+    if args.check:
+        verify(args.check,*args.range)
+        return
     table=plane_table()
     d=coefficients(args.walls,args.depth_degree,args.spatial_degree,table)
     if args.save:

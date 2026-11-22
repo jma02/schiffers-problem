@@ -1,0 +1,2 @@
+row 27 leaves 2054 depth 3 min 7.279282371629255e-08 fails 0 []
+row 28 leaves 1908 depth 3 min 1.341056470253464e-07 fails 0 []

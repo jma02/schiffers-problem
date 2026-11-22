@@ -1,0 +1,4 @@
+row 54 leaves 2274 depth 9 min 8.479336845108527e-11 fails 0 []
+row 55 leaves 2485 depth 9 min 2.7184036800951885e-11 fails 0 []
+row 56 leaves 2768 depth 10 min 1.6369915626603655e-10 fails 0 []
+row 57 leaves 3430 depth 16 min 1.4095654652836912e-12 fails 0 []
