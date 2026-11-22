@@ -2,7 +2,6 @@
 Uses python-flint. The calibrated channel has scalar Dirichlet endpoint one.
 """
 from pathlib import Path
-import os
 import sys
 local=Path(__file__).resolve().parent.parent/".publication"/"beam-validation-deps"
 if local.is_dir():

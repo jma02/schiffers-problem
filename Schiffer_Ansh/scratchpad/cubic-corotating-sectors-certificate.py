@@ -58,7 +58,7 @@ def extract():
     omit=np.r_[np.arange(-320,-100),np.arange(101,321)]
     tail=np.sum(abs(full[omit%count]))
     print("anchor omitted angular coefficient l1",tail,flush=True)
-    assert tail<2e-6
+    assert tail<3.68e-7
     return full[SPATIAL%count]
 
 def interpolation():

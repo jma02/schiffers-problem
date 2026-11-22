@@ -72,9 +72,27 @@ def benchmark(k, radius):
     return lower>cutoff
 
 
+def flux_upper(k, radius, cutoff_l):
+    """Certify the empty-core DtN difference when all omitted j_l are positive."""
+    k, r = arb(k), arb(radius)
+    assert cutoff_l*(cutoff_l+1)>=k**2
+    assert k*r < arb.pi()
+    h_outer, h_inner = spherical_h(k, cutoff_l), spherical_h(k*r, cutoff_l)
+    upper = arb(0)
+    for l in range(cutoff_l):
+        h, g = h_outer[l], h_inner[l]
+        upper += (2*l+1)*h.real/abs(h)**2 * (h.real*g.imag/g.real - h.imag)
+    upper *= 4*arb.pi()/k
+    print("finite upper bound on inner DtN difference", float(upper.upper()), flush=True)
+    return upper<0
+
+
 if __name__ == "__main__":
     if len(sys.argv)>1:
         for radius in sys.argv[2:]:
             benchmark(sys.argv[1], radius)
     else:
-        assert benchmark("1", ".428")
+        assert benchmark("1", ".43")
+        assert benchmark("5", ".37")
+        assert benchmark("8", ".30")
+        assert flux_upper("5", ".37", 6)

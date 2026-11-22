@@ -1,0 +1,9 @@
+anchor omitted angular coefficient l1 3.6718065305050876e-07
+nodes/order 40 1024 1024 16 scalar remainder by axis [8.92226686e-11 5.16792666e-09 2.64887138e-10] leb 1.7723060047538355 total 5.917642244101578e-09 physical budget 1e-08
+radial cell 0 of 40 r 2.7 coarse fails 0 remaining 0 boxes 299008 control lower 2.560374732212579e-07 net 2.3011983097715634e-07
+radial cell 8 of 40 r 2.78 coarse fails 0 remaining 0 boxes 2633728 control lower 2.560374732212579e-07 net 2.3011983097715634e-07
+radial cell 16 of 40 r 2.86 coarse fails 0 remaining 0 boxes 4880384 control lower 2.560374732212579e-07 net 2.3011983097715634e-07
+radial cell 24 of 40 r 2.94 coarse fails 4 remaining 0 boxes 7045120 control lower 2.560374732212579e-07 net 2.3011983097715634e-07
+radial cell 32 of 40 r 3.02 coarse fails 84 remaining 0 boxes 9136128 control lower 2.475150929073297e-07 net 2.215974506632281e-07
+radial cell 39 of 40 r 3.09 coarse fails 249 remaining 0 boxes 10909696 control lower 2.475150929073297e-07 net 2.215974506632281e-07
+net continuous bound 2.7 3.1 2.215974506632281e-07

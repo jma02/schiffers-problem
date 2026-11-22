@@ -109,5 +109,6 @@ def run():
     tail=np.array([0,0,err[2]/(1+LB[2])])
     loss=combined(err)+combined(np.array([0,0,err[2]])+(np.pi**2/32)*LB*(d2+4*(numeric+tail)))
     print("continuous lower",peaks-numeric-loss-native,"loss",loss,"Lebesgue",LB,"analytic errors",err,flush=True)
+    assert peaks[2]-numeric-loss-native>.12
 
 if __name__=="__main__":run()
