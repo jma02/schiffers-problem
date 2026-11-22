@@ -165,3 +165,58 @@ For the last bound take $z<5/2$ in dimension two or $z<\pi$ in dimension three. 
 ### Why a positive-source argument alone cannot control supercritical point evaluation
 
 In two dimensions take the circle $|x|=a$ with $ka=j_{0,1}$. The uniform positive arclength measure has zero transform on the entire observation circle at this $k$. For any real-even trigonometric polynomial $P(\theta)$ of zero mean with only positive even cosine orders choose a real trigonometric density $h$ on the source circle so its Fourier transform on the observation circle is exactly $P$. Indeed each cosine of degree $2j$ is multiplied by $2\pi a\,(-1)^jJ_{2j}(ka)\ne0$. Thus the positive densities $(1+\epsilon h)dS$, for sufficiently small $\epsilon>0$, have exact radiation $\epsilon P$. Choosing $P=\sum_{j=1}^M\cos(2j\theta)$ makes its point-value to angular-$L^2$-norm ratio grow as $\sqrt M$. Every source is positive with a uniformly bounded mass after reducing $\epsilon$ further. This is a source countermodel at precisely the first possible hidden frequency. It shows that positivity and an optical $L^2$ estimate on the radiation do not by themselves yield a uniform relative point-evaluation bound beyond the first cutoff. No such density is asserted to be a physical conormal.
+
+
+## 5. Signed beam disk and a single certified grazing receiver
+
+The signed charge on $K$ can also be tested directly, avoiding the $1/\phi$ loss and the need for any prescribed gap between $K$ and $\partial E$. With $g_\Psi=(\partial_\nu-T)\Psi$, Green's identity and transpose symmetry of the outgoing exterior DtN give the bilinear identity
+\[
+ M_K(\Psi)=\int_{\partial K}\Psi q_K
+ =\int_{\partial E}\Psi g_I-\int_{\partial E}b\,g_\Psi .
+\]
+Here $\Psi$ is the entire superposition of receiver test planes and $g_I$ is the analogous residual for the incident plane. Reciprocity of the outgoing map implies its real and imaginary selfadjoint parts have real kernels; $B_c$ commutes with complex conjugation. Centering the section 4 trace ellipsoid therefore gives
+\[
+ \left|M_K(\Psi)-\int_{\partial E}\left(\Psi g_I-\tfrac12 (B_c^{-1}a)g_\Psi\right)\right|
+ \le \tfrac12\|a\|_{B_c^{-1}}\|g_\Psi\|_{B_c^{-1}},
+ \qquad a=(1+ic)g_I .
+\]
+This holds for every $K\Subset E$, uniformly without a minimum gap. For compactly touching sets for which the usual exterior trace on the guard is unavailable, the note only claims the strict-containment version. It applies to every complex receiver with finite angular measure, and to all the slab guards in section 4.
+
+For an explicit example in dimension three use units $k=1$. Let $R=z<\pi$ and choose real $c>\max(0,y_0(z)/j_0(z))$. All far charges are normalized by $4\pi$. For incidence $I=e^{id\cdot x}$ and a plane receiver $e^{-i\omega\cdot x}$ put $C_l=j_l/h_l^{(1)}$, $v_l=y_l/j_l$ at $z$, and $P_l=P_l(d\cdot\omega)$. From the previous disk formula its center and radius are
+\[
+ \frac{1-ic}{2}\sum_{l\ge0}\frac{(2l+1)P_l}{c-v_l},
+ \qquad \frac{\sqrt{1+c^2}}{2}\sum_{l\ge0}\frac{2l+1}{c-v_l}.
+\]
+Indeed the regular incident coefficient in degree $l$ is $j_l$ times its angular plane coefficient, and the DtN residual is the same angular coefficient times $\gamma_l=-i/(z^2h_l^{(1)}(z))$. The addition theorem gives a factor $(2l+1)P_l$ in the bilinear pairings and $2l+1$ in each squared dual norm. One has $z^2|\gamma_l|^2/B_l=1/(c-v_l)$. The identity
+\[
+ -iC_l+\frac{(1+ic)(2C_l-1)}{2(c-v_l)}
+           =\frac{1-ic}{2(c-v_l)}
+\]
+gives the displayed center. Since $|P_l|\le1$, its modulus plus radius yields
+\[
+ \frac{|M_K(\Psi)|}{4\pi}\le
+ \sqrt{1+c^2}\sum_{l\ge0}\frac{2l+1}{c-v_l}
+\]
+for every receiver with angular density of total variation at most one. In particular the same uniform bound applies to a normalized Gaussian with any real shift of its waist. It allows all possible topologies and numbers of components of the soft material inside $B_z$.
+
+Take $z=3$ and $c=10$. The rational check below gives a uniform upper bound $20.6$. Use a true sphere $B_7$, and a single receiver directed along $d$ with waist $p=7 e_x$ for any unit $e_x\perp d$, Gaussian parameter $\tau=200$, and normalized positive density times $e^{ip\cdot\omega}$. Its central line is tangent to the true sphere and stays at least four units from the entire competing ball. On the sphere $B_7$ the reading is
+\[
+ M_{B_7}/(4\pi)=-i\sum_{l\ge0}(2l+1)w_l\, C_l(7),
+ \quad
+ w_l=\mathbb E\big[P_l(d\cdot\omega)e^{ip\cdot\omega}\big],
+\]
+where the probability density is proportional to $e^{\tau d\cdot\omega}$. The shifted Funk–Hecke formula gives $w_l=i_l(s)P_l(\tau/s)/i_0(\tau)>0$ for $s=\sqrt{\tau^2-|p|^2}>0$, by positivity of the modified spherical Bessel series and of Legendre polynomials for arguments larger than one. This also follows by complexifying the standard real spherical exponential identity. Moreover
+\[
+ w_l\ge1-\frac{l(l+1)+|p|^2}{2\tau}.
+\]
+To verify this, reflection across $e_x^\perp$ makes the moment real. Use $1-P_l(t)\cos\xi\le(1-P_l(t))+(1-\cos\xi)$ and $|P_l'|\le l(l+1)/2$ on $[-1,1]$, which follows by expanding $P_l'$ into lower same-parity-shifted Legendre degrees with positive coefficients summing to $P_l'(1)$. The axial density has $\mathbb E(1-t)=1-\coth\tau+1/\tau<1/\tau$ and by rotational symmetry $\mathbb E[(e_x\cdot\omega)^2]=\mathbb E(1-t^2)/2\le\mathbb E(1-t)$. The claimed lower bound follows. Every term in $-\Im M_{B_7}$ is nonnegative, since $\Re C_l=j_l^2/(j_l^2+y_l^2)$. Retaining degrees zero through six gives $-\Im M_{B_7}/(4\pi)>23.3$. A single fixed-frequency Gaussian reading therefore distinguishes this true obstacle from all possible soft shapes confined to $B_3$. The strictly separated readings persist for outer true shapes in a sufficiently small $C^2$ neighborhood. If strict convexity persists, the waist may also be moved to the actual outer support point with normal $e_x$, keeping its line tangent. The candidate body requires no such regularity beyond the given scattering class. [Exact rational check](beam_guard_forward_check.py) [Shifted spherical Gaussian identity](soft-gaussian-shell-angle-at-a-triple.md)
+
+The script encloses all low spherical Bessel terms with exact rational sine, cosine and alternating regular power series. At $z=3$, $y_{13}<y_{12}<-1$ implies $y_l<-1$ for all higher orders by recurrence. Their total omitted guard sum is at most the first term and a geometric tail from $(2l+1)j_l(3)\le 3^l/(2l-1)!!$. The true lower bound only drops positive terms. The numerical thresholds $20.6$ and $23.3$ have opposite one-sided inequalities and the comparisons are made using rational arithmetic. The waist width is specified through the angular parameter; this experiment uses no assumption that energy vanishes away from the central ray.
+
+
+
+In fact the last exclusion needs no assumption on the center of the rival. The $20.6$ estimate controls the supremum of its full one-wave pattern in every direction $d$ for any $K$ inside a radius-three guard. A rigid translation multiplies the far pattern by a unit-modulus angular function, leaving this supremum unchanged. Every normalized shifted Gaussian has angular total variation one regardless of its absolute waist position. Consequently the same fixed measured reading with lower bound $23.3$ excludes every candidate of **circumradius at most three anywhere in space**. Passing from strict to closed containment follows by slightly increasing the guard radius: the bound is continuous in a neighborhood of $z=3$, by the positive finite-mode denominators and uniformly convergent high-order tail there. The strict separation consequently gives a positive extra margin in radius as well. Scaling all lengths divides the bound by $k$.
+
+The full DtN argument of section 4 also allows $E$ to be the disjoint union of any fixed finite number of smooth bounded components with connected joint exterior, as long as the individual first Dirichlet eigenvalues exceed $k^2$. The regular interior DtN is block diagonal and the outgoing exterior DtN automatically couples all portions of the boundary. Its strictly positive radiation form and elliptic principal symbol are unchanged. Thus no weak interaction or row-sum hypothesis between separated guard pieces is required, although the actual constants depend on their arrangement.
+
+**What worked.** The imaginary exterior flux turns the guard estimate into a signed far-field disk. One shifted receiver supplies a certified, location-independent lower bound on the circumradius of every possible generator. **Limit.** The bound supplies a minimum enclosing radius. Generators requiring a larger enclosing radius still need further information.
