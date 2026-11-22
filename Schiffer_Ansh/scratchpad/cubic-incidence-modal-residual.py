@@ -7,7 +7,6 @@ import time
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-ROOT = next(p for p in (HERE, *HERE.parents) if (p/"soft-cubic-mfs448-trial.json").is_file())
 for p in (HERE, *HERE.parents):
     bundled = p/".publication"/"beam-validation-deps"
     if bundled.is_dir():
@@ -91,6 +90,40 @@ def physical_rms_bound(sup,rms):
     return arb(2).sqrt()*(wall.max(measuring)+1024*energy/(2*pi).sqrt())
 
 
+def angular_arb_check(spectra,tail,extra):
+    """Certify sup and RMS by transforming only the incidence variable."""
+    cutoff, nodes=640,1024
+    count=len(spectra[0])
+    modes=len(spectra)//2
+    linear=[[arb(0) for _ in range(nodes)] for j in range(3)]
+    squares=[[arb(0) for _ in range(nodes)] for j in range(2)]
+    unpaid=[tail[j]+extra[j] for j in range(3)]
+    for index in range(count):
+        n=min(index,count-index)
+        if n>cutoff:
+            total=sum(abs(col[index]).upper() for col in spectra)
+            for j in range(3):
+                unpaid[j]+=n**j*total
+            continue
+        row=[acb(0)]*nodes
+        for l in range(-modes,modes+1):
+            row[l%nodes]=spectra[l+modes][index]
+        for a,value in enumerate(acb.dft(row)):
+            term=abs(value).upper()
+            linear[0][a]+=term
+            squares[0][a]+=term**2
+            linear[1][a]+=n*term
+            squares[1][a]+=(n*term)**2
+            linear[2][a]+=n*n*term
+    packet=1-(pi*modes/nodes)**2/2
+    sup=[max(x.upper() for x in row)/packet+unpaid[j] for j,row in enumerate(linear)]
+    rms=[max(x.upper() for x in row).sqrt()/packet+unpaid[j] for j,row in enumerate(squares)]
+    bound=physical_rms_bound(sup,rms)
+    print("All-Arb angular grid sup, RMS:",*[float(x.upper()) for x in sup+rms],flush=True)
+    print("All-Arb angular grid physical gradient:",bound.upper(),flush=True)
+    return sup,bound
+
+
 def run(filename, count=4096):
     digest=hashlib.sha256(filename.read_bytes()).hexdigest()
     original=digest=="72c5a1c13d9d7d539eda5e6ba3dac1c370c0ab3adcc3f1a1c54f8c1f2bb0dc39"
@@ -167,6 +200,8 @@ def run(filename, count=4096):
     print("All-Arb mode-triangle physical gradient:",simpler.upper(),flush=True)
     if original and count==4096:
         assert linear[0]<arb("1.20e-10") and simpler<arb("8.75e-6")
+        angular_sup,angular_gradient=angular_arb_check(spectra,tail,extra)
+        assert angular_sup[0]<arb("4.59e-11") and angular_gradient<arb("3.01e-6")
     # A posteriori real-incidence cancellation. FFT centers below are advisory
     # until the verified absolute FFT error is added in the companion routine.
     np.savez_compressed(str(filename.with_suffix(""))+"-wall-spectrum.npz",

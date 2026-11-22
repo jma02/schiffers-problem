@@ -1,0 +1,33 @@
+# An infinite-tube exclusion from the complex forward value in any dimension
+
+Let a nonempty bounded sound-soft obstacle in \(\mathbb R^n\), \(n\ge2\), have connected exterior and a smooth boundary \(\Gamma\), possibly disconnected. Fix \(k>0\) and a single incident direction \(d\). Normalize the complex forward measurement by the outgoing free fundamental solution: if \(U^{sc}(r\omega)\sim\gamma_{n,k}e^{ikr}r^{-(n-1)/2}P(\omega)\), then \(P(\omega)=-\widehat\sigma(k\omega)\) for the physical soft charge \(\sigma=\partial_\nu U\). In \(n=3\), \(\gamma_{3,k}=1/(4\pi)\), so the ordinary far field has the same real-to-imaginary ratio. The following bound uses just \(r_d=\operatorname{Re}P(d)/\operatorname{Im}P(d)\).
+
+**Tube bound.** Fix \(2\le p\le n\) and \(\nu=p/2-1\). Let \(x_p\) be the unique root
+\[
+ \frac{Y_\nu(x_p)}{J_\nu(x_p)}=r_d,\qquad 0<x_p<j_{\nu,1}.
+\]
+Every radius-\(b\) circular tube about every affine plane of codimension \(p\) that could contain a sound-soft realization of this datum must satisfy \(kb\ge x_p\). Its longitudinal directions have infinite extent. For \(p=n\) the tube is an ordinary ball. For \(p=2\) this rules out candidates near an arbitrary codimension-two plane at any orientation without size information along it. For \(p=1\) a slab of half-thickness \(b\) obeys \(kb\ge\arctan(\max(r_d,0))\). The last inequality gives a positive thickness when \(r_d>0\).
+
+**Layer proof.** Let \(R_k^+\) denote convolution with the outgoing fundamental solution. We prove a quadratic inequality for every compact smooth source supported inside the tube. Integrate the time-harmonic energy in Fourier variables \(\xi\in\mathbb R^{n-p}\) along the plane by Plancherel. Equivalently take the limit of the free resolvent multiplier \((|\xi|^2+|\eta|^2-k^2-i0)^{-1}\). For \(|\xi|>k\) the transverse resolvent is positive real. For \(|\xi|<k\) it is the outgoing \(p\)-dimensional resolvent at \(\kappa=\sqrt{k^2-|\xi|^2}\). The threshold is interpreted by limiting absorption; for smooth compact sources the transverse singularities at threshold are locally integrable (at worst inverse square root for \(p=1\), logarithmic for \(p=2\)). With no longitudinal variables only the \(\kappa=k\) fiber occurs.
+
+Suppose \(0<kb<j_{\nu,1}\) and \(p\ge2\). The interior Dirichlet Green operator for the transverse ball \(B_b\) at \(\kappa\) is positive by its first eigenvalue. In spherical harmonic degree \(l\) write \(\lambda=\nu+l\), \(R_\lambda(t)=t^{-\nu}J_\lambda(\kappa t)\). On \(B_b\), subtract the Dirichlet Green operator from the real free resolvent plus \(M\) times its imaginary part. The remaining regular solution in each variable has kernel
+\[
+ \frac{\pi}{2}\left[M-\frac{Y_\lambda(\kappa b)}{J_\lambda(\kappa b)}\right]
+ R_\lambda(t)R_\lambda(t')
+\]
+times the unit-sphere harmonic projector in that degree. The coefficient follows by the radial Wronskian, or by evaluating the free and Dirichlet kernels at \(t=b\). The free imaginary kernel has coefficient \(+\pi/2\) in the same normalization. The argument works first for interior test functions and by energy approximation for surface charges. All \(J_{\nu+l}\) are positive before \(j_{\nu,1}\), from the ordering of first Dirichlet eigenvalues on the transverse ball. Adjacent orders satisfy
+\[
+ \frac{Y_{\lambda+1}(x)}{J_{\lambda+1}(x)}-
+ \frac{Y_\lambda(x)}{J_\lambda(x)}
+ =-\frac{2}{\pi xJ_\lambda(x)J_{\lambda+1}(x)}<0,\qquad
+ (Y_\nu/J_\nu)'=\frac{2}{\pi xJ_\nu(x)^2}>0.
+\]
+Consequently one may take \(M=Y_\nu(kb)/J_\nu(kb)\) for every transverse frequency and every angular degree. Both the interior Dirichlet Green term and the correction are positive semidefinite. For \(p=1\), use the even and odd solutions on \((-b,b)\). Their respective ratios are \(\tan(\kappa b)\) and \(-\cot(\kappa b)\) for \(kb<\pi/2\), so \(M=\tan(kb)\) works. [Bessel Wronskians](https://dlmf.nist.gov/10.5) · [Recurrences](https://dlmf.nist.gov/10.6) · [Zeros](https://dlmf.nist.gov/10.21)
+
+The full quadratic form therefore satisfies \(\operatorname{Re}\langle q,R_k^+q\rangle+M\operatorname{Im}\langle q,R_k^+q\rangle\ge0\). A compact surface density on the physical wall is in \(H^{-1}(\mathbb R^n)\). Mollify inside a slightly larger tube, use local outgoing-resolvent continuity from compact \(H^{-1}\) to \(H^1_{\rm loc}\), and then decrease the tube radius. On the true wall \(S_k^+\sigma=I\), so the charge form is exactly \(-\overline{P(d)}\). Its imaginary part is a positive constant times the squared norm of the radiated far field and is strictly positive for a nonempty sound-soft obstacle. Thus \(r_d\le M\). For \(p\ge2\) the first Bessel ratio increases from minus infinity to plus infinity on the stated interval. For \(p=1\) the even ratio starts at zero. Radii outside the interval already satisfy the claimed bounds.
+
+**A three-dimensional check.** At \(k=1\) the true unit soft ball gives \(F(d)=-1.1687530668+0.8456094624\,i\) in the usual three-dimensional convention. The cylindrical equation yields \(0.12755452<x_2<0.12755455\). Every compatible bounded sound-soft obstacle, at every position and orientation, therefore requires a minor semiaxis greater than \(0.12755\) even in an infinite cylinder. The ball equation gives \(x_3=\operatorname{arccot}(-r_d)\). The stronger finite-prolate test still uses both the ends of a fixed focal segment and angular information: at focal half-length 1.2 the measured column rules out minor semiaxes below 0.30609 for every pose. [Verified forward datum](prolate-capacity-born-interval.py) · [Finite-prolate comparison](prolate-one-column-support-budget.md)
+
+**What worked.** The radiating frequencies of the axial Fourier transform share one upper bound on all transverse modal phase ratios. The evanescent frequencies have the required sign. This removes the artificial upper bound on the length of a trial enclosure and needs only the original forward value. **What remains.** A candidate with enough transverse width can still pass this necessary test. It supplies no center or longitudinal location. It constrains geometry under a sound-soft boundary condition; a sign-indefinite arbitrary source does not satisfy the physical charge-to-forward identity.
+
+Two independent three-dimensional derivations use partial Fourier resolution of the physical charge and a Dirichlet energy comparison in the infinite cylinder, respectively. The charge proof gives strict inequality on the limiting wall and the sharper unit-ball bracket 0.12755453313626 to 0.12755453313627. [Three-dimensional proof](soft-forward-scalar-infinite-cylinder.md) · [Directed interval benchmark](soft-forward-cylinder-ball.py)

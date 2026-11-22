@@ -35,7 +35,8 @@ def proposals():
     z=curve.frame(ref.model.directions(2*ns))[0]
     src=.88*curve.frame(ref.model.directions(ns))[0]
     p=curve.f(np.exp(2.12j))
-    incoming=np.stack([np.exp(16j*z.real),ref.model.beam(z,p,16,omega,w)],axis=1)
+    incoming=np.stack([np.exp(16j*z.real),ref.model.beam(z,p,16,omega,w),
+                       np.exp(-16j*z.real)],axis=1)
     d=16*abs(z[:,None]-src)
     phi=.25*(-ref.model.bessel_real("y0",d)+1j*ref.model.bessel_real("j0",d))
     fit=np.linalg.lstsq(phi,incoming,rcond=2e-14)[0]
@@ -49,7 +50,7 @@ def main():
     directions=[ref.radial(2*pi*j/count) for j in range(count)]
     src=[ratio*curve.frame(2*pi*j/ns)[0] for j in range(ns)]
     coeff=proposals()
-    mass=max(sum(abs(row[l]) for row in coeff).abs_upper() for l in range(2))
+    mass=max(sum(abs(row[l]) for row in coeff).abs_upper() for l in range(3))
     assert mass<3000
 
     # Real distances >= (1-.88)*1.5 = .18. Both analytic coordinate
@@ -69,17 +70,19 @@ def main():
     sup0=(16*B).exp()+mass*hankel/4
     sup1=16*speed*(16*B).exp()+4*mass*hankel*grad_dist
     assert sup0<arb("4e4") and sup1<arb("1e7")
-    moments=[acb(0) for _ in marks]
-    sums=[[arb(0) for _ in range(3)] for _ in range(2)]
+    moments=[[acb(0) for _ in marks] for _ in range(2)]
+    sums=[[arb(0) for _ in range(3)] for _ in range(3)]
     for n in range(grid):
         theta=2*pi*n/grid
         z,normal=curve.frame(theta)
         tangent=ii*normal
         I=ref.radial(16*z.real)
         beams=[w*ref.radial(-16*((z-p)*v.conjugate()).real) for w,v in zip(weights,directions)]
-        vals=[I,sum(beams)]
-        tang=[16*ii*tangent.real*I,-16*ii*sum(b*(tangent*v.conjugate()).real for b,v in zip(beams,directions))]
-        normals=[16*ii*normal.real*I,-16*ii*sum(b*(normal*v.conjugate()).real for b,v in zip(beams,directions))]
+        vals=[I,sum(beams),I.conjugate()]
+        tang=[16*ii*tangent.real*I,-16*ii*sum(b*(tangent*v.conjugate()).real for b,v in zip(beams,directions)),
+              -16*ii*tangent.real*I.conjugate()]
+        normals=[16*ii*normal.real*I,-16*ii*sum(b*(normal*v.conjugate()).real for b,v in zip(beams,directions)),
+                 -16*ii*normal.real*I.conjugate()]
         for point,row in zip(src,coeff):
             dz=z-point
             r=abs(dz)
@@ -98,12 +101,13 @@ def main():
                 vals[l]-=c*phi
                 tang[l]-=c*tp
                 normals[l]-=c*np_
-        for l in range(2):
+        for l in range(3):
             for j,value in enumerate((vals[l],tang[l],normals[l])):
                 sums[l][j]+=abs(value)**2
         for j,m in enumerate(marks):
             bump=((1+(theta-2*pi*m/384).cos())/2)**120
-            moments[j]+=bump*normals[0]*normals[1]
+            for l in range(2):
+                moments[l][j]+=bump*normals[0]*normals[l+1]
         if n % 1024 == 1023:
             print("Verified wall nodes",n+1,flush=True)
 
@@ -120,9 +124,11 @@ def main():
         norm.append((2*pi/vmin*(q/grid+alias*sup1**2)).upper().sqrt())
         Brel=(rmax*t0+41*f0)/hr.sqrt()
         eps.append((2*Brel+rmax.sqrt()*t0)/hr.sqrt())
-    noise=vmax*(eps[0]*norm[1]+eps[1]*norm[0]+eps[0]*eps[1])
-    noise+=2*pi*alias*sup1**2*((1+strip.cosh())/2)**120
-    approx=[2*pi*v/grid for v in moments]
+    def moment_noise(l):
+        return (vmax*(eps[0]*norm[l]+eps[l]*norm[0]+eps[0]*eps[l])+
+                2*pi*alias*sup1**2*((1+strip.cosh())/2)**120)
+    noise=moment_noise(1)
+    approx=[2*pi*v/grid for v in moments[0]]
     # All signed edge distances have one sign. Moving each vertex by
     # at most noise shrinks its convex hull's support by at most noise.
     edges=[]
@@ -136,6 +142,17 @@ def main():
     print("Common moment-error radius, oriented edge distances",noise,edges)
     assert noise<arb(".1")
     assert all(e>noise for e in edges)
+    def complex_pad(r):
+        w=arb(0,r.upper())
+        return acb(w,w)
+    vertices=[a+complex_pad(noise) for a in approx]
+    raw=[(vertices[(j+1)%3].conjugate()*vertices[(j+2)%3]).imag for j in range(3)]
+    barycentric=[v/sum(raw) for v in raw]
+    forward=[2*pi*v/grid+complex_pad(moment_noise(2)) for v in moments[1]]
+    extra=sum(v*w for v,w in zip(barycentric,forward))
+    assert extra.real>arb("1.3")
+    print("Normalized chain barycentric coordinates",barycentric)
+    print("Forward conormal product on its tangent",extra)
 
 
 if __name__=="__main__":

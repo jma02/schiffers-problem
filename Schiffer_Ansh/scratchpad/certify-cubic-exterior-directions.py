@@ -16,7 +16,8 @@ v=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(v)
 arb,acb=v.arb,v.acb
 SCALE=.01
-DELTA=.00135
+ORIGINAL='--original' in sys.argv
+DELTA=.0007 if ORIGINAL else .00135
 BETA=DELTA/SCALE
 ORDER=5
 w=BETA**np.arange(ORDER+1)
@@ -80,12 +81,6 @@ def continuous(f,strip,maxmod,node_error,scattered=None,plane_error=0,weights=No
 
 
 def subbands(f,scatter,radius,number=64):
-    def shifted(data,c):
-        out=np.zeros_like(data)
-        for j in range(ORDER+1):
-            for i in range(j+1):
-                out[...,i]+=math.comb(j,i)*c**(j-i)*data[...,j]
-        return out
     half=BETA/number; powers=half**np.arange(ORDER+1); lower=10
     for j in range(number):
         center=(2*j+1-number)*half
@@ -97,6 +92,14 @@ def subbands(f,scatter,radius,number=64):
                              shifted(scatter,center),plane_remainder(radius),powers)
         lower=min(lower,bound)
     return lower
+
+
+def shifted(data,c):
+    out=np.zeros_like(data)
+    for j in range(ORDER+1):
+        for i in range(j+1):
+            out[...,i]+=math.comb(j,i)*c**(j-i)*data[...,j]
+    return out
 
 
 def plane_remainder(radius):
@@ -149,10 +152,10 @@ def run():
     worst=1; where=None; lim=1
     count=550
     for first in range(0,count,10):
-        js=range(first,min(count,first+10)); rr=np.array([3.03 if j==2 else (54+3*j)/20 for j in js])
+        js=range(first,min(count,first+10)); rr=np.array([3.03 if j==2 and not ORIGINAL else (54+3*j)/20 for j in js])
         terms=np.zeros((len(rr),ORDER+1,v.N),complex)
         for p,j in enumerate(js):
-            exact_radius=arb('3.03') if j==2 else arb(54+3*j)/20
+            exact_radius=arb('3.03') if j==2 and not ORIGINAL else arb(54+3*j)/20
             h=v.hankel_sequence(16*exact_radius,320)
             ratio=np.array([v.midpoint(a/b,arb('1e-15')) for a,b in zip(h,anchor)])
             for i in range(ORDER+1):
@@ -164,24 +167,33 @@ def run():
         for p in np.flatnonzero(rlow<0):
             rlow[p]=subbands(f[p],sc[p],rr[p])-budget
         if min(rlow)<worst: worst=min(rlow); where=rr[np.argmin(rlow)]
-    v.ctx.prec=320
-    direct=v.wall((v.ii*2*v.pi*17/64).exp()); rwall=abs(direct); direct/=rwall
-    rfirst=(9*rwall+arb('2.7'))/10; step=arb(1)/256
-    last=arb(54+3*(count-1))/20
-    num=int(float((last-rfirst)/step))+2
-    pts=np.array([v.midpoint((rfirst+j*step)*direct,arb('2e-14')) for j in range(-4,num+5)])
-    dat=trial_values(trial,c,pts,connector=True)
-    a,b=dat[4:-5],dat[5:-4]; a0,b0=a[:,0],b[:,0]
-    unit=np.conj((a0+b0)/np.maximum(abs(a0+b0),1e-30))
-    bound=np.minimum(np.real(a0*unit),np.real(b0*unit))
-    for j in range(1,ORDER+1):
-        bound-=w[j]*np.maximum(abs(np.real(a[:,j]*unit)),abs(np.real(b[:,j]*unit)))
-    dd=abs(np.diff(dat,2,axis=0))@w
-    bound-=1.856*np.maximum.reduce([dd[j:j+len(bound)] for j in range(8)])
-    conn=min(bound)-3600*350*(float(step)/.06)**10-10*.00019-budget-plane_remainder(float(last))-1e-10
+    conn=connector(trial,c,budget)
     print('circular lower',worst,'at radius',where,'connector lower',conn,
           'exterior scattered upper',lim+9e-8+budget,flush=True)
     assert worst>0 and conn>0 and lim+9e-8+budget<1
+
+
+def connector(trial,c,budget):
+    v.ctx.prec=320
+    direct=v.wall((v.ii*2*v.pi*17/64).exp()); rwall=abs(direct); direct/=rwall
+    rfirst=(9*rwall+arb('2.7'))/10; step=arb(1)/256
+    last=arb('85.05')
+    num=int(float((last-rfirst)/step))+2
+    pts=np.array([v.midpoint((rfirst+j*step)*direct,arb('2e-14')) for j in range(-4,num+5)])
+    dat=trial_values(trial,c,pts,connector=True)
+    nband=32; half=BETA/nband; weight=half**np.arange(ORDER+1)
+    conn=np.inf
+    for band in range(nband):
+        data=shifted(dat,(2*band+1-nband)*half)
+        a,b=data[4:-5],data[5:-4]; a0,b0=a[:,0],b[:,0]
+        unit=np.conj((a0+b0)/np.maximum(abs(a0+b0),1e-30))
+        bound=np.minimum(np.real(a0*unit),np.real(b0*unit))
+        for j in range(1,ORDER+1):
+            bound-=weight[j]*np.maximum(abs(np.real(a[:,j]*unit)),abs(np.real(b[:,j]*unit)))
+        dd=abs(np.diff(data,2,axis=0))@weight
+        bound-=1.856*np.maximum.reduce([dd[j:j+len(bound)] for j in range(8)])
+        conn=min(conn,min(bound))
+    return conn-3600*350*(float(step)/.06)**10-10*.00019-budget-plane_remainder(float(last)+.025)-1e-10
 
 
 def crossing():
@@ -229,4 +241,7 @@ def crossing():
 
 if __name__=='__main__':
     if '--crossing' in sys.argv: crossing()
+    elif '--connector' in sys.argv:
+        t=v.Trial()
+        print(connector(t,coefficient_rows(t),2.05e-7),flush=True)
     else: run()

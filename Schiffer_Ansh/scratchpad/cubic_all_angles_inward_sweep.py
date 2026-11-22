@@ -11,8 +11,8 @@ from numpy.polynomial import chebyshev as cheb,legendre
 from critical_ray_scalar_reflection import m,entire_one
 
 
-def kernel_axes(z,z0,src):
-    w=16*np.sqrt((z[:,None]-src)*(z0-src).conj())
+def kernel_axes(z,z0,src,k=16):
+    w=k*np.sqrt((z[:,None]-src)*(z0-src).conj())
     r=abs(w)
     delta=w-r
     if np.max(abs(delta)/r)>.93:
@@ -46,7 +46,7 @@ def fit(n,angles):
     return outer,src,coeff
 
 
-def reflected(outer,src,coeff,angles,tc,delta=0,bend=0,degree=60,modal=False,all_axes=False):
+def reflected(outer,src,coeff,angles,tc,delta=0,bend=0,degree=60,modal=False,all_axes=False,k=16):
     T=-np.log(abs(tc))
     ang=np.angle(tc)
     # Distinct wall normal and interior detour, common terminal critical point.
@@ -67,10 +67,10 @@ def reflected(outer,src,coeff,angles,tc,delta=0,bend=0,degree=60,modal=False,all
     zpu,dpu=coord(u,1)
     zmu,dmu=coord(u,-1)
     zmu=z0-zmu
-    hn,hm=kernel_axes(zp,z0,src)
+    hn,hm=kernel_axes(zp,z0,src,k)
     dirs=np.exp(1j*(2*np.pi*np.arange(512)/512 if modal else angles))
-    left=np.exp(8j*(zp[:,None]*dirs.conj()+z0.conjugate()*dirs))
-    right=np.exp(8j*(z0*dirs.conj()+zp[:,None].conj()*dirs))
+    left=np.exp((k*.5j)*(zp[:,None]*dirs.conj()+z0.conjugate()*dirs))
+    right=np.exp((k*.5j)*(z0*dirs.conj()+zp[:,None].conj()*dirs))
     if modal:
         left=np.fft.ifft(left,axis=1)[:,angles%512]
         right=np.fft.ifft(right,axis=1)[:,angles%512]
@@ -84,12 +84,12 @@ def reflected(outer,src,coeff,angles,tc,delta=0,bend=0,degree=60,modal=False,all
         a=scale*w*xp*y[:,None]*entire_one(scale*(x[:,None]-xu)*y[:,None])
         b=scale*w*yp*x[:,None]*entire_one(scale*(y[:,None]-yu)*x[:,None])
         return np.einsum("ij,ijn->in",a,pu),np.einsum("ij,ijn->in",b,pu)
-    a,b=integrals(zp,zm.conj(),zpu,zmu.conj(),dpu,dmu.conj(),64)
+    a,b=integrals(zp,zm.conj(),zpu,zmu.conj(),dpu,dmu.conj(),k**2/4)
     apl=np.linalg.solve(phi,left-left[-1])
     apr=np.linalg.solve(phi,right-right[-1])
     bpl=np.linalg.solve(phi+b,-(phi+a)@apl)
     bpr=np.linalg.solve(phi+b.conj(),-(phi+a.conj())@apr)
-    a,b=integrals(zm,zm.conj(),zmu,zmu.conj(),dmu,dmu.conj(),-64)
+    a,b=integrals(zm,zm.conj(),zmu,zmu.conj(),dmu,dmu.conj(),-k**2/4)
     ret=(phi+a)@bpr+(phi+b)@bpl
     out=np.linalg.solve(phi,ret-ret[-1])
     return np.stack((apl,apr,bpl,bpr,out)) if all_axes else out
