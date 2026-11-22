@@ -67,3 +67,13 @@ The Cartesian test can run as independent row ranges. Its default inner annulus 
     python cubic-near-ghost-energy-certificate.py --scalar --rmin 2.25 --rmax 2.7 --rows 0 26
 
 The checker imports the degree-twelve transforms, geometry and real special-function helpers from the [radial-tangency checker](cubic-radial-tangent-certificate.py). The frozen bank is [the all-incidence trial](cubic-incidence-mfs448.npz). The companion exterior current calculation already proves the sign for all azimuths on \(2.7\le r\le6.5\), and the [isolated-zero exterior certificate](cubic-near-shadow-vortex.md) gives material exclusion beyond radius 6. [Outer signed current](cubic-outer-forward-current.md)
+
+## Completed inner range
+
+For every incidence the native signed current is strictly positive throughout
+\[
+ r_D(\theta)+.008\le r\le2.25,\qquad x\cdot d\ge0 .
+\]
+The four final Cartesian jobs checked 450,840 boxes counting all subdivided parents and descendants, with zero unresolved boxes and maximal depth 20. The smallest reported lower surplus after physical and arithmetic transfer exceeded \(1.0\,10^{-15}\). The small surplus records when dyadic subdivision stopped. Four checkpoint logs give the individual results. [Rows 8–30](near-current-final-8-30.txt) · [Rows 31–53](near-current-final-31-53.txt) · [Rows 54–76](near-current-final-54-76.txt) · [Rows 77–99](near-current-final-77-99.txt)
+
+The initial Young-inequality test with a single fixed relative mass penalty left unresolved boxes at weak shadow conormals. Jointly bounding the local power polynomial and the signed current eliminated all such failures in this range. The companion \(2.7\le r\le6.5\) result and the collar identity leave \(2.25<r<2.7\) as the unverified part of this particular integrated proof. A separate five-contour proof has already finished the original cubic benchmark at every incidence, including disconnected rivals. [Full all-incidence cubic result](cubic-every-direction-all-rivals.md)

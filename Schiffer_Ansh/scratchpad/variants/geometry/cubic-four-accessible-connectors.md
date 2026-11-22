@@ -12,6 +12,10 @@ The connectedness result persists when the native shape varies in an ordinary su
 
 ## Connector construction
 
+Both outer bands passed independent reruns from the frozen original bank. On \(2.7\le r\le3.1\) the lowest directed tangential derivative reserve was \(0.10115454487145517\); on \(3.1\le r\le7\) it was \(0.26213459103733044\). Both had zero unresolved slices. The latter band's unfiltered value boxes alone left a possible area \(0.2726878388429753\) before the directed derivative test.
+
+The independent \(j/6\) pilot detected fourteen simultaneous roots on each loop, with minimum separations in incident angle above \(0.15888,0.16627,0.17717,0.19059,0.20583\) radians in order. Its uneventful winding cells were not used as a certificate. The near-wall proof uses the finite strict physical derivative margins above.
+
 For the unmodified cubic Laurent oval, \(k=16\), and **each separate incident azimuth** \(\alpha\), at least one of four radial segments has native physical modulus greater than \(0.1717145\) at every point of the segment. The segments are
 \[
  z_w(\eta)=(1-\eta)f(w)+2.7\eta\,f(w)/|f(w)|,

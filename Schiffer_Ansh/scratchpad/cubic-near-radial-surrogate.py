@@ -125,7 +125,26 @@ def load_model(path, maxj=32):
     return d
 
 
+def continuum_transfer():
+    k=arb(16);nt,nb=8192,640;mt,mb=2550,254
+    width=arb(".02");beta=arb("1.2")
+    bank=(k/4)*210*21*11417*(112*width).exp()
+    polynomial=1930*max((110*width).exp(),beta**32,key=float)
+    strip=arb(3)*10**9
+    assert bank+polynomial+100000<strip
+    lt=arb(nt)/(nt-2*mt);lb=arb(nb)/(nb-2*mb)
+    tail_t=2*strip*(-width*(mt+1)).exp()/(1-(-width).exp())
+    tail_b=2*strip*beta**(-mb-1)/(1-1/beta)
+    err=lt*lb*arb("1.1e-7")+(1+lt)*tail_t+lt*(1+lb)*tail_b
+    assert err<arb("1.43e-6")
+    assert arb(2).sqrt()*(err+arb("1.2")*arb("3.197e-6"))<arb("8e-6")
+    # First term of the positive majorant is order 112 on each tail.
+    assert 40*arb("21.6")**112/math.factorial(112)/(1-arb("21.6")/113)<arb("1e-27")
+    return float(err.upper())
+
+
 def verify(path,start,end,nt=8192,nb=640):
+    print("per-component uniform trial transfer",continuum_transfer(),flush=True)
     table=plane_table()
     native=Native(nt,table)
     assert np.sum(abs(native.co))<11417
