@@ -1,0 +1,52 @@
+# Two real readings for all sizes and both wall laws in any confocal ellipsoid family
+
+Let \(d\) be one fixed incident direction in \(\mathbb R^D,\ D\ge2\), and let \(k>0\). Prescribe a confocal ellipsoid pencil, with arbitrary multiplicities of its fixed axis offsets. Two sequential real receivers identify each member of unknown shortest semiaxis and homogeneous Dirichlet or Neumann law: first an intensity of one angular combination of the scattered field, then a phase quadrature of one selected angular coefficient. On **any prescribed upper bound** for the size, one predetermined real linear quadrature already suffices. With no adaptive choice, three fixed real linear readings suffice, using four separated angular modes. The selection never calls for a second incident wave.
+
+If only one axis attains the minimum offset, the family includes its two-sided focal hyperdisk with either boundary condition, and the compact-size results have a positive label gap and a Lipschitz radius inverse. If \(q\ge2\) axes attain the minimum, the results cover every positive size, including sizes arbitrarily close to zero. The collapsed focal set then has codimension at least two. Its two labels are not distinguished as separate physical obstacles. Gap and Lipschitz conclusions in this case are made on closed intervals bounded away from zero.
+
+## 1. The compact-prior single-mode test in every dimension
+
+In dimensionless coordinates write \(X_i=\sqrt{z^2+b_i}\,\omega_i\), \(b_i\ge0\), with \(q\) smallest offsets zero. The [all-dimensional angular separation](soft-confocal-ellipsoid-all-k.md) constructs commuting angular operators for the distinct blocks, and a joint real eigenbasis \(\Phi_j\), of definite antipodal parity and, when \(q=1\), definite reflection parity in the first coordinate. In dimensionless units \(\sum\gamma_\alpha=1\), where \(\gamma_\alpha\) are the separated first-order-denominator operator eigenvalues, and \(\tau_\alpha\le0\) are the corresponding block rotational Casimir eigenvalues. The common elliptic angular operator \(A=-\Delta_{S^{D-1}}+\sum_i b_i\omega_i^2\) has eigenvalue \(\lambda_j=\sum_\alpha b_\alpha\gamma_\alpha-\sum_\alpha\tau_\alpha\). Put
+
+\[
+ a(z)=z^{q-1}\prod_{b_i>0}\sqrt{z^2+b_i},\quad
+ (aR')'+aQ_jR=0,\quad
+ Q_j(z)=z^2\sum_\alpha\left(\frac{\gamma_\alpha}{z^2+b_\alpha}
+                           +\frac{\tau_\alpha}{(z^2+b_\alpha)^2}\right).
+\]
+
+As in the [three-dimensional construction](triaxial-four-modal-receivers.md), a round degree-\(n\) band has \(\lambda_j=n(n+D-2)+O(1)\), and all sufficiently high modes in that band have parity \((-1)^n\). Each parity has infinitely many active modes at every \(d\), by the nonsmooth distributions \(\delta_d\pm\delta_{-d}\). Define physical outgoing normalization \(\sqrt a\,R_j\sim\exp(i[z-n\pi/2-(D-1)\pi/4])\). Two-stationary-point asymptotics of the regular plane-wave projection show that its radial factor is \(\Re R_j=J_j\), multiplied by a known nonzero dimensional constant, \(i^n\) and \(\Phi_j(d)\). Both spherical saddles have the indicated parity and phase, and \(X=z\omega+O(z^{-1})\) with fixed angular derivatives. Therefore known linear calibration plus a real unit offset gives the same \(E_j^D=-\bar R_j/R_j,\ E_j^H=-\bar R_j'/R_j'\). The physical outgoing flux is \(a\Im(\bar R_j R_j')=1\).
+
+For every guard \(Z>0\), \(-Q_j(z)\ge c_Z n-C_Z>0\) uniformly for large modes and \(0<z\le Z\), including all multiplicities. To verify the statement when \(q>1\), inspect the ungrouped rotational kinetic terms in the separated quadratic form. Every \(L_{1i}\), \(i>1\), has positive coefficient \(1/z^2\) if \(i\) is another minimum axis and \(1/(z^2+b_i)\) otherwise. The remainder kinetic terms are nonnegative, and the incident-frequency multiplication term is at most one. The sum \(-\sum_{i>1}L_{1i}^2\) on round degree \(\ell\) has lower bound \(\ell\), by subtracting the transverse rotational Casimir, bounded above by \(\ell(\ell+D-3)\), from \(\ell(\ell+D-2)\). In \(D=2\) the single rotation already has eigenvalue \(\ell^2\). Since the projection of \(\Phi_j\) to degrees \(\ell\le n/2\) tends uniformly to zero by the bounded-potential angular gap, the bound follows. For \(q=1\) the same argument includes the regular endpoint.
+
+At \(q=1\) the regular real radial factor is even or odd in \(z\) by the first-coordinate reflection, and the compact-prior argument of the triaxial proof applies unchanged. At \(q\ge2\) the minimum block has \(\tau_0=-m(m+q-2)\), \(m\ge0\). The origins of the indicial power are \(m\) and \(-(m+q-2)\), with the usual repeated root for \(m=0,q=2\). The bounded native plane-wave integral is analytic in \(z\) at zero, and its nontrivial radial factor must have leading power \(m\): substitution of its first nonzero Taylor coefficient gives the indicial equation and the parity or the repeated-root alternative just described. When \(m=q-2=0\), the other independent solution is logarithmic, and a nontrivial analytic solution has nonzero constant term. In the \(m=0\) sector \(aJ'\to0\). After the common sign choice \(J>0,J_s>0\) for all \(0<z\le Z\) by forward integration of \(J_{ss}=-a^2 Q_jJ\) in \(ds=dz/a\), using its leading positive value or power. When the endpoint time is infinite one can equivalently integrate \((aJ')'=-a Q_jJ\) in \(z\) from zero; in the \(m=0\) sector \(Q_j\) is bounded at zero and this integral is well-defined.
+
+On the fixed regular guard the same elliptic exterior Dirichlet-to-Neumann form yields \(\Re(R'/R)<0\) for all high modes: the measure times physical normal derivative again has constant angular Jacobian \(a(Z)\), the traced angular \(H^{1/2}\) squared norm grows at least like \(n\), and its \(L^2\) norm stays bounded. With flux one and the signs of the two native real Cauchy data, \(Y=\Im R<0,\ Y_s>0\) at the guard and inward. The high-mode plane-wave projection and its derivative are \(O_Z(e^{-\gamma n\log n})\) on \(0\le z\le Z\), by the same bandwidth-two angular compression in every dimension. The factor \(a\) is bounded for \(q\ge2\), so this also bounds \(J_s\). The Wronskian and the first inward strip propagate both \(-Y,Y_s\ge c_Te^{\gamma n\log n}\) throughout \(0<z\le T<Z-1\), regardless of infinite inward time. This last step requires a uniform lower bound for \(-a^2Q_j\) only on the regular **first strip** from \(Z\) to \(T\), and only its positivity after that. All these calculations appear explicitly in [the compact guard argument](triaxial-four-modal-receivers.md).
+
+As a result, for all sufficiently high active modes \(E_j^D,E_j^H\) are uniformly close to \(1\) across the bounded prior. In the positive-radius region \(\Im E_j^D<0<\Im E_j^H\), and they are respectively strictly decreasing and strictly increasing in \(z\), from the two phase derivatives \(1/|R|^2\) and \(a^2Q_j/|R_s|^2\) in outward time \(s\). Exactly the same real measurement therefore identifies both size and label. At the regular endpoint \(q=1\), the variational screen projection uses the controlled \(a|U_z|^2\) term and the remaining bounded angular kinetic coefficients as in the three-dimensional note. The focal rim has codimension two. The two analytic radial endpoint values \(J,J_s\) have exactly one zero, and the two labeled measurement ranges stay a positive distance apart.
+
+## 2. The tail and the adaptive or fixed acquisitions
+
+For fixed angular mode the potential of \(u=\sqrt a\,R\) has the even expansion
+
+\[
+V=1-Q_j+\frac{a''}{2a}-\frac{(a')^2}{4a^2}
+ =\frac{\lambda_j+(D-1)(D-3)/4}{z^2}+O_j(z^{-4}).
+\]
+
+Indeed the \(z^{-2}\) angular coefficient is \(\sum b_\alpha\gamma_\alpha-\sum\tau_\alpha=\lambda_j\), and \(a=z^{D-1}(1+O(z^{-2}))\). The two-mode asymptotics from the triaxial note now have the same positive gap \(\Delta=\lambda_B-\lambda_A\). For two active high opposite-parity modes \(A,B\), chosen with separated degrees and initially close to \(1\) for both labels on \(0<z\le1\),
+
+\[
+s=|E_A+E_B|=\Delta/z+O(z^{-3}),\qquad
+s'=-\Delta/z^2+O(z^{-4}).
+\]
+
+The tail decoder of that proof gains only a known constant unit phase depending on dimension. Specifically \(E^D_A\sim C_A e^{-2iz}\) for \(C_A=-e^{i[n_A\pi+(D-1)\pi/2]}\); the demodulated sum tends to \(i C_A\) or \(-i C_A\) for the respective labels. The formulas are independent of the actual radius and use only the supplied geometry.
+
+The adaptive first intensity \(I=|E_A-E_B|^2/4\) determines \(s=2\sqrt{1-I}\). If \(s=0\) then all possible radii are below the known onset \(T_0\) of the strict tail bound \(0<s\le 2\Delta/z\). Otherwise all radii are at most \(\max(T_0,2\Delta/s)\). Apply the single real modal measurement of §1 at that bound. These two real readings recover the unbounded family with unknown label.
+
+For fixed hardware, the four-separated-mode and three-fixed-real constructions from the [triaxial proof](triaxial-four-modal-receivers.md) apply. For \(q\ge2\), no radial analyticity of \(E\) **at zero** is needed in the finite-zero argument. The initial pair's two factors are uniformly close to \(1\) on \(0<z\le1\), hence the sum cannot vanish there or even tend to zero along a sequence approaching zero. All possible interfering bounded zeros lie in a compact subinterval of positive radii where both boundary laws are real analytic. The same facts prevent an escaping far member from mimicking any sequence tending to zero. Exhaustion by compact positive radial subintervals suffices for the final root-avoidance construction. For each direction we have four nonzero angular weights; their activity persists on an angular neighborhood. Compactness of the sphere consequently gives a finite collection of such four-mode options covering all directions when the known direction is used to select and calibrate the receiver weights.
+
+**What worked.** The angular Casimir lower bound survives every multiplicity of the shortest axis. A fixed smooth guard and one finite inward strip suffice to obtain strict signs and a single radius-sensitive phase, even though the rest of the inward interval may have infinite natural length. The large-radius calibration depends only on the difference of two angular eigenvalues.
+
+**Where it stops.** The shape is a member of the given confocal family. For repeated minimum axes no quantitative gap persists at zero size. These modal acquisitions compare homogeneous soft/hard boundary conditions; a general physical impedance need not separate in the same coordinates.

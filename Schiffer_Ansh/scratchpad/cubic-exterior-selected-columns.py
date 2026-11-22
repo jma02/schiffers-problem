@@ -23,11 +23,13 @@ direction=(2*v.pi*v.ii*num/den).exp()
 d=v.midpoint(direction,arb("1.3e-16"))
 N=v.N
 physical=4.57e-9
+scale=1.0
 
 def plane(z):
     return v.unit_exp(16*(z.real*d.real+z.imag*d.imag))
 
 def trial_for_direction():
+    global scale
     p=next(p for p in (v.SCRATCH/"cubic-incidence-mfs448.npz", HERE.parent/"radiation"/"cubic-incidence-mfs448.npz") if p.is_file())
     assert hashlib.sha256(p.read_bytes()).hexdigest()=="72c5a1c13d9d7d539eda5e6ba3dac1c370c0ab3adcc3f1a1c54f8c1f2bb0dc39"
     b=np.load(p); roots=[(2*v.pi*v.ii*j/den).exp() for j in range(den)]
@@ -38,13 +40,14 @@ def trial_for_direction():
     assert np.array_equal(trial.src,b["sources"])
     trial.coeff=np.array([v.midpoint(z,arb('2e-14')) for z in exact])
     strength=sum(abs(z) for z in exact)
-    assert strength<1100
+    assert strength<3300
+    scale=1 if strength<1100 else (2 if strength<2200 else 3)
     print('angle in turns',num,den,'source sum',float(strength),flush=True)
     return trial
 
 
 def strength_lower(total,scattered,r):
-    direct=v.circle_lower(total,min(.06,8/(16*r)),12000,1.5e-7)
+    direct=v.circle_lower(total,min(.06,8/(16*r)),12000*scale,1.5e-7*scale)
     # Compare the two tests per spatial cell, so a distant sector controlled
     # by outgoing amplitude need not resolve the fast direct-plane phase.
     nex=np.roll(total,-1)
@@ -57,10 +60,10 @@ def strength_lower(total,scattered,r):
         sec=abs(np.roll(field,1)+np.roll(field,-1)-2*field)
         return 1.856*np.maximum.reduce([np.roll(sec,j) for j in range(-4,4)])
     h=2*np.pi/N
-    low-=local_rough(total)+3600*12000*(h/min(.06,8/(16*r)))**10
+    low-=local_rough(total)+3600*12000*scale*(h/min(.06,8/(16*r)))**10
     amp=1-np.maximum(abs(scattered),abs(np.roll(scattered,-1)))-local_rough(scattered)
-    amp-=3600*1600*(h/.06)**10
-    enhanced=np.min(np.maximum(low,amp))-1.5e-6-2e-12
+    amp-=3600*1600*scale*(h/.06)**10
+    enhanced=np.min(np.maximum(low,amp))-1.5e-6*scale-2e-12
     return max(direct,enhanced)-physical
 
 
@@ -74,7 +77,7 @@ def near(trial,nodes):
             lam=arb(100*j+shift)/1000
             pts=np.array([v.midpoint((1-lam)*z+lam*arb('2.7')*u,arb('2e-15')) for z,u in zip(walls,unit)])
             us=trial.at(pts)+plane(pts)-v.unit_exp(16*pts.real)
-            low=v.circle_lower(us,1/128,1100,1.9e-10)-physical
+            low=v.circle_lower(us,1/128,1100*scale,1.9e-10*scale)-physical
             if low>top: top,select=low,shift
             if top>2e-5: break
         print('inner',j,select,top,flush=True)
@@ -97,7 +100,7 @@ def connector(trial,first_shift):
         a,b=us[4:-5],us[5:-4]
         c=.5*(abs(a+b)-abs(a-b)); sec=abs(np.diff(us,2))
         rough=np.maximum.reduce([sec[i:i+len(c)] for i in range(8)])
-        bound=min(c-1.856*rough)-3600*650*(float(step)/.06)**10-.0033-physical
+        bound=min(c-1.856*rough)-3600*650*scale*(float(step)/.06)**10-.0033*scale-physical
         print("ray",j,bound,flush=True)
         if bound>0:return bound
     raise AssertionError("no connector")
@@ -119,7 +122,7 @@ def far(sc,nodes):
             hr=v.hankel_sequence(16*rr,320)
             ratio=np.array([v.midpoint(h/q,arb('1e-15')) for h,q in zip(hr,anchor)])
             fr=np.zeros(N,complex);fr[modes%N]=a*ratio[abs(modes)]
-            if j==729: assert np.sum(abs(fr))+1.6e-7<.99
+            if j==729: assert np.sum(abs(fr))+1.6e-7*scale<.99
             scattered=v.radix_transform(fr,roots,1)
             total=plane(r*roots)-scattered
             bound=strength_lower(total,scattered,r)

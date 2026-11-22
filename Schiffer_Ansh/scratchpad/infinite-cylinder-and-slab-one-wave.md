@@ -60,6 +60,31 @@ For a propagating horizontal Fourier covariable \(\xi\), \(\kappa=\sqrt{k^2-|\xi
 
 The infimum of \(p\) over *all* central-plane locations and orientations is strictly positive precisely when no such affine rephasing has even complex column. For a plane at distance \(a\) from the fixed origin the parity cross term is \(\int_{S^2} e^{2ika\,\omega\cdot n}F(\omega)\overline{F(\omega-2(\omega\cdot n)n)}d\omega\). It tends uniformly to zero as \(|a|\to\infty\): choose rotating coordinates along a convergent subsequence of normals, use uniform convergence of amplitudes, then the one-dimensional Riemann–Lebesgue lemma in \(\omega\cdot n\). On bounded offsets the term depends continuously on pose. A simpler sufficient condition uses intensity alone, since \(\|F_o\|^2\ge\frac14\int(|F(\omega)|-|F(\omega-2(\omega\cdot n)n)|)^2 d\omega\). Non-mirror intensity in every orientation gives a positive uniform bound by compactness. Unlike the two-transverse-dimensional cylinder, the even slab channel remains finite at vanishing width; a flat source may have nonzero even emission.
 
+### The evanescent data can exclude even a mirror plane
+
+Compactness of the physical source implies that the complex extension of \(F\) to \(\zeta\cdot\zeta=1\) is determined by the real measured column: it is the restriction of \(\widehat\rho(k\zeta)/(4\pi)\), and the real sphere is a totally real uniqueness set of full dimension in the connected complex quadric. In the translated plane frame let \(F_e^\mathbb C,F_o^\mathbb C\) be the half-sum and half-difference of its values at \((\xi,\pm i\gamma)/k\), \(\gamma=\sqrt{|\xi|^2-k^2}>0\). The previously discarded term on the right of the energy identity is exactly the negative of
+\[
+  \int_{|\xi|>k}\frac{2e^{-2\gamma b}}{\gamma}
+   [(1+\tanh\gamma b)|F_e^\mathbb C|^2
+       +(1+\coth\gamma b)|F_o^\mathbb C|^2]\,d\xi . \tag{3}
+\]
+Indeed the two Fourier traces are \(2\pi e^{-\gamma b}F^\mathbb C_\pm/\gamma\). Any compact subregion of this integral can be subtracted in the measured test.
+
+Consider any sequence of containing slabs for this same column with \(b\downarrow0\). The quadratic in Section 2 forces \(p\to0\). The offsets are bounded by the uniform limit \(p\to1/2\) at infinity, hence the limiting plane along a subsequence is a rephased mirror. On each fixed compact domain in \(|\xi|>k\), the even term of (3) converges by uniform analyticity after continuously rotating the coordinate frames. The propagating part is at most \(kS\tan(kb)\). Exhaust the evanescent domain. A necessary condition at this limiting plane is
+\[
+        \int_{|\xi|>k}2 |F^\mathbb C_e|^2\,d\xi/\gamma\ \le\ kHS. \tag{4}
+\]
+Consequently failure of (4) on each possible affine mirror forces a positive *uniform* containing half-width over all poses. Compact certification can use finite truncated evanescent intervals with strict margins. This condition is stronger than absence of an ordinary real mirror.
+
+As a concrete example suppose \(F=A(\omega\cdot d)\) about some center and \(\int\omega|F|^2\,d\omega\ne0\). Every affine mirror must have normal perpendicular to \(d\), by invariance of the intensity moment, which is parallel to \(d\). Exact zonality then implies that the mirror contains the center: any nonzero normal shift would produce a nonconstant linear phase on an open set of nonzero amplitudes. In such a plane write \(\xi=k s d+u e\), with \(e\perp d,n\). Then for \(|s|<1\), \(|u|\ge k\), both complex observations give exactly the **real measured** \(A(s)\). For example, invariance under real rotations fixing \(d\) extends holomorphically to the connected complex circle acting in \(d^\perp\); equivalently, on each smooth connected fiber \(\zeta\cdot d=s\), the holomorphic continuation is constant by its real circle of equal values. Therefore (4) diverges logarithmically at almost every \(s\) with \(A(s)\ne0\), since \(\gamma\le|u|\). This proves uniform positive slab thickness for the unit soft ball's \(k=1\) column using its nonzero first intensity moment, including planes containing the incidence axis. The argument applies to any measured column with the stated zonality and moment.
+
+For each plane with normal perpendicular to \(d\), even at arbitrary offset \(a\), the even squared amplitude in the preceding integration becomes \(\cosh^2(\gamma a)|A(s)|^2\). Integrating (3) over \(|s|\le1,\ |u|\ge k\) gives the explicit necessary inequality
+\[
+ H+\tan(kb)\ \ge\frac2\pi E_1(2kb),\qquad
+ E_1(x)=\int_x^\infty e^{-t}\frac{dt}{t},\qquad 0<kb<\pi/2.
+\]
+The lower side uses only the real zonal amplitudes since \(S=2\pi\int_{-1}^1|A(s)|^2ds\). The bound tends to a strict violation as \(b\downarrow0\).
+
 ## 3. Audit of the finite prolate reference
 
 In [the prolate calculation](prolate-long-guard-plancherel.md), the normalized Newton equilibrium measure of the spheroid is uniform in the round angular parameter. Its projection onto its axis is uniform on \([-fs,fs]\), and mass is \(4\pi f/\operatorname{arccoth}s\) for the \(1/(4\pi r)\) kernel. Monotonic decrease of \((1-e^{-mr})/r\) followed by interval centering gives the asserted bound \(\mathrm{Ein}(mfs)/(s\operatorname{arccoth}s)\). The capacity sign and factor \(4\pi\) are correct. The plane-wave spheroidal expansion on normalized round measure has eigenvalues \(i^\ell J_{\ell m}\), by separation and stationary phase at infinity using the standard radial normalization. A single azimuthal copy reduces to the axial Fourier kernel on \(d\eta/2\), with Plancherel norm at most \(\sqrt{\pi/(2c\xi)}\). The separated cylindrical Bessel power series permits the \(I_m\) upper bound. For \(m=1\), the squared block Hilbert–Schmidt bound is \((h^2/16)(\int_{-1}^1(1-\eta^2)d\eta)^2=h^2/9\). The stronger coefficient \(\ell^1\) assertion requires coefficients in the separated spheroidal basis, while finite ordinary harmonic *power* in a common azimuthal block is a valid lower bound. The benchmark uses the latter correctly.
@@ -67,3 +92,25 @@ In [the prolate calculation](prolate-long-guard-plancherel.md), the normalized N
 Choosing Yukawa mass multiplier \(\sqrt{\log c}\) gives the claimed \(O(1)\) remainder in \(2\log c+\log\log c\) for the upper reference exponent. The earlier all-pose containment using an exterior radius \(R\), projection of that enclosing ball to the axial coordinate and the expanded prolate guard is valid. Independent execution of the interval checker reproduced the published \(0.00284291,\ 0.00103554\) forward-only finite-foci bounds and the \(0.02870400\) infinite-cylinder radius for the unit soft ball. Section 1 here bypasses the axial enclosing radius.
 
 **Outcome.** The finite prolate estimates pass the audit with the coefficient-basis qualification. The positive direct cylinder lower bound follows from just the forward phase and an infinite-waveguide variational comparison. The two-channel slab comparison gives a separate, orientation-sensitive test of a full measured column. The fixed-\(k\) nonradiating nullspace of unrelated arbitrary surface charges cannot replace the specific soft identity \(W|_{\partial K}=-I\) in these conclusions.
+
+## 5. A certified numerical lower bound on slab width in every pose
+
+For the three-dimensional unit soft ball at \(k=1\), **every closed slab containing any matching bounded soft obstacle has half-width greater than \(0.006\)**. There is no prescribed center or orientation. This statement tests a set that remains unbounded in *two* directions.
+
+Write \(F=A(\omega\cdot d)\), \(M=\int(\omega\cdot d)|F|^2\,d\omega\), \(S=\int|F|^2\,d\omega\), and \(\chi=|n\cdot d|\) for the plane normal \(n\). Reflection of the rephased column in the test plane changes the normal component of its intensity moment by \(2\chi |M|\). Factoring the difference of the two intensities and using Cauchy–Schwarz gives \(2\chi |M|\le4 S\sqrt p\). This argument is independent of the offset and also gives the stronger factor \(\sqrt{p(1-p)}\) in place of \(\sqrt p\). The checker uses the weaker bound.
+
+For the evanescent term choose horizontal Cartesian frequency coordinates \((s,u)\) with the \(s\)-axis along the tangential projection of \(d\) and use \(|s|\le1,\ 1\le|u|\le32\). The two zonal arguments are
+\[
+ z,\bar z=\sqrt{1-\chi^2}\,s \ \pm i\chi\sqrt{s^2+u^2-1}.
+\]
+The unknown plane offset multiplies these two column values by exponential factors of mutually inverse moduli. The sum \(|F_e^\mathbb C|^2+|F_o^\mathbb C|^2\) is at least \(|A(z)A(\bar z)|\) by the arithmetic-geometric mean inequality. From \(\gamma=\sqrt{s^2+u^2-1}\le |u|\), equation (3), including both signs of \(u\), gives the following lower bound for \(E_b\):
+\[
+    4\int_{-1}^1\int_1^{32} e^{-2bu}|A(z)A(\bar z)|\,du\,ds/u.
+\]
+It must be at most \(S[H+(1-p)\tan b-p/\tan b]\). The ball coefficients are \(c_l=i(2l+1)j_l(1)/h_l^{(1)}(1)\) in \(A(s)=\sum c_lP_l(s)\). The first Legendre recurrence gives
+\[
+ M=8\pi\sum_{l\ge0}\frac{(l+1)\operatorname{Re}(c_l\bar c_{l+1})}{(2l+1)(2l+3)} .
+\]
+The small-argument alternating series for \(j_l(1)\) bounds its modulus by \(1/(2l+1)!!\). The negative \(y_l(1)\) obey \(|y_l(1)|\ge l!/2\) by the three-term recurrence and monotonicity of their magnitudes. Consequently \(|c_l|\le2/(l!)^2\), and the Legendre recurrence gives \(|P_l(z)|\le (2|z|+1)^l\). These bounds control the tails after degree 31 throughout every integration box.
+
+The accompanying Python/Arb checker uses 360-bit interval arithmetic. At \(b=0.006,\ \chi\ge0.61\), the propagating quadratic is violated by more than \(0.001005\). On \(0\le\chi\le0.61\), it certifies the integral by lower rectangles, using 24 tilt bins, 44 bins in \(s\), and 56 logarithmic bins in \(u\). In every tilt bin the lower bound for \(E_b/S\) exceeds the allowed upper bound by more than \(0.05731\). The test also excludes a closed slab at exactly this width by continuity of its strictly violating finite-frequency integral when the test width increases slightly. The same test at \(b=0.008,\ \chi_*=0.68\) left a lower-bound deficit of \(0.0296\) on this grid. That failed certificate sets no upper bound on the actual minimum width. The benchmark uses the full known analytic continuation of a physical column, and makes no numerical stability assertion for noisy far fields.
