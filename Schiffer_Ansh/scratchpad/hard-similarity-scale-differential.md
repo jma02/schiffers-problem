@@ -55,3 +55,93 @@ For \(s\) in any compact positive interval, enclose all \(sD\) in a fixed ball. 
 The analytic quotient-arclength proof for soft templates now applies. In brief, remove the translation-orbit component by orthogonal projection of \(F_D'(s)\) and integrating the resulting analytic translation gauge; the two translation directions are independent at every nonzero column. The remaining analytic speed is strictly positive by Experiment 2 (or the stated mirror alternative). The gauge-normalized curves in intrinsic arclength have unit speed. An interval of matches gives an analytic branch of scales and bounded poses by subanalytic stratification on compact boxes. Its finite orthogonal part is constant on a smaller interval. Differentiation and horizontality force the relative translation constant and the intrinsic arclength correspondence to have derivative \(+1\) or \(-1\). The resulting identity of analytic curves extends until a scale approaches zero or infinity. A divergent scale cannot match a bounded positive band; reaching either small scale forces actual geometric equality on an interval. For dissimilar templates this is impossible. For similar templates, absorb their fixed similarity and set \(T=D\); geometric equality near the small-scale endpoint forces \(s=t\) by volume, hence by analyticity throughout the overlap. A rigid stabilizer match remaining in this identical-scale branch is a geometric symmetry: in the horizontal gauge its fixed rigid motion stabilizes the column at every corresponding scale, including a small scale. In the plane one may choose that gauge equivariantly under the geometric stabilizer (for a centered template the only possible nonidentity incidence-fixing orthogonal element is a reflection; uniqueness of the translation projection makes its gauge velocity reflection invariant). Small-scale equality therefore identifies the same geometric symmetry at all scales. Finally, compact analytic stratification as in the cited proof turns the absence of any interval of distinct matches into local finiteness. [Full arclength and stratification proof](soft-similarity-template-discrete-frequencies.md)
 
 **Outcome.** The all-scale differential control gives a deterministic one-wave template theorem without requiring the true hard generator to be identifiable against every arbitrary rival at general frequency. An isolated admissible template collision at a specific frequency is not excluded. For a connected strictly star-shaped asymmetric template an actual fold of its quotient curve at an exceptional scale is not excluded by the present methods.
+
+## Experiment 5. All axial hard templates, including toroidal components
+
+In dimension \(n\ge3\) let the obstacle be any smooth solid of revolution about its incident axis. Its normalized scale derivative is transverse to its full allowed rigid orbit at every positive frequency. This includes axis-free toroidal components and components meeting the axis, without a star-shapedness requirement.
+
+Use cylindrical coordinates \((\rho,z)\), with \(z\) parallel to \(d\) and origin on the axis. The actual field is invariant under \(O(n-1)\) by uniqueness. If \(h=(\sigma x+Ax+b)\cdot\nu\) were invisible, so would its rotation average, by equivariance and linearity of \(B_hU\). The averaged normal speed on a meridian is \(H=(\sigma\rho,\sigma z+b_\parallel)\cdot\nu_{\rm mer}\): perpendicular translations average to zero, and the possible axial rotations are tangent to the wall. Every connected solid component is invariant under the connected rotation group, and the flux of \(H\) through it is \(n\sigma|D_j|>0\). One could equivalently average over that connected group.
+
+On each regular meridian with oriented arclength \(l\), the imaginary part of \(\bar U B_HU=0\) gives
+
+\[
+  \frac{d}{dl}\left(\rho^{n-2}H\,\Im(\bar U U_l)\right)=0 .
+\]
+
+If the meridian ends at the axis the integration constant is zero by \(\rho\to0\) and bounded derivatives of the physical smooth field. A closed meridian avoiding the axis lies entirely in \(\rho>0\). Its \(H\) must vanish somewhere. Otherwise the polar angle around the point \((0,-b_\parallel/\sigma)\) would have strictly one-signed derivative along the closed generator, hence nonzero winding, whereas its containing open half-plane has zero winding around that point. Thus on these meridians the integration constant also vanishes. On every open arc where \(H\ne0\), the meridian phase current vanishes. There is a subarc where \(U\ne0\), since zero trace on an open meridian together with hard data would force the physical field to vanish. Hence a real quadrature has constant zero value and zero normal derivative on the open revolved patch. Physical Cauchy uniqueness excludes this. We conclude \(H=0\) everywhere, contradicting its flux.
+
+For two such prescribed axial templates at the same axial incidence, the locally finite exceptional-frequency statement of Experiment 4 carries over to all these dimensions. In the centered template frames the rotations fixing \(d\) already fix the shapes and fields. Only translations act effectively, with independent tangent directions at a nonzero far-field column by their explicit phase factors. The width and transverse-translation compactness proofs are unchanged. The direction-uniform small-frequency physical phase containment on each fixed hard template follows for example from the fixed-domain boundary resolvent estimates on an enclosing ball, exterior continuation and the global phase current theorem. In the setting of [the all-dimensional enclosure theorem](hard-mixed-gap-inclusion.md), the fixed exterior's positive mixed eigenvalue meets its low-frequency gap hypothesis for all sufficiently small \(k\). Each matching small copy therefore contains the other. The quotient-arclength argument now has a strictly positive speed and no remaining continuous stabilizer beyond the geometrically trivial rotations.
+
+**Outcome.** Even the connected, spin-symmetric and toroidal cases permit the entire incidence-preserving rigid group. With nonaxial incidence, Experiment 3 still certifies invariant fixed-axis speeds, but its angular Fourier equation does not include arbitrary tilts or translations of that axis.
+
+## Experiment 6. At high frequency a convex illuminated cap detects scale modulo full pose
+
+Let the fixed true wall be smooth, strictly convex with everywhere positive principal curvatures, in any dimension. For every fixed \(d\), the derivative of normalized scale is transverse to the full permitted rigid orbit at all sufficiently large \(k\). Together with Experiment 1, only **finitely many** positive frequencies can be exceptional for this true shape and direction. This conclusion concerns the local scale differential, not a global matching theorem for two arbitrary convex templates.
+
+On a cap \(P=\{x:d\cdot\nu<-1+\eta\}\), \(0<\eta<1\), the illuminated transversely reflected Neumann wave has \(U_k e^{-ikd\cdot x}\to2\) uniformly on each compact subpatch. This is the elementary principal coefficient of the hard Kirchhoff expansion: the incident and reflected phases agree on the wall and their opposite normal covectors require equal leading amplitudes. The general-dimensional boundary-parametrix construction and expansion are given in Appendix A of [Anand, Boubendir, Ecevit and Lazergui](https://arxiv.org/pdf/2011.04133). No derivatives of this amplitude estimate are needed here.
+
+Let \(V\) be the finite-dimensional space of normal speeds of infinitesimal similarities \(v(x)=\sigma x+Ax+b\), \(A d=0\), restricted to the cap, modulo speeds vanishing identically there. No nonzero \(\sigma\) represents zero in this space. For otherwise the flow of \(\sigma x+Ax+b\) is tangent on \(P\) and preserves its normals by the rotational part of its similarity, keeping the value \(d\cdot\nu\) fixed. For each initial point of the cap its full backward trajectory for \(\sigma>0\) stays on that cap: the closure of the level of \(d\cdot\nu<-1+\eta\) stays in the cap, so compactness allows continuation for all backward times. Replace the field by its negative if necessary. The trajectory at the unique support with normal \(-d\) has constant normal \(-d\), thus is fixed by strict convexity. It is therefore the unique affine fixed point and all backward trajectories converge to it. A cap point with another normal has \(d\cdot\nu>-1\) constant and cannot converge to this fixed support point by continuity of normals. This contradiction proves the assertion about \(\sigma\).
+
+If \(B_hU_k=0\), test on the cap by \(e^{-ikd\cdot x}\psi\), \(\psi\) smooth compactly supported there, integrating the surface divergence by parts twice. Division by \(k^2\) yields
+
+\[
+ 0=\int_P U_k e^{-ikd\cdot x}
+       \left(h(d\cdot\nu)^2\psi+O_\psi(k^{-1})\|h\|_V\right)\,dS,
+\]
+
+where the displayed error means a smooth bounded integral coefficient linear in \(h,\nabla_\Gamma h\) on the chosen support. Any norm on \(V\) bounds those quantities on each compact patch. If a sequence of invisible nonzero cap restrictions existed at \(k\to\infty\), normalize their \(V\)-norm to one and extract a limit in this finite-dimensional space. The weak identity and the physical illuminated trace give \(h_*(d\cdot\nu)^2=0\) as a distribution on the entire cap. This makes \(h_*=0\) in \(V\), contrary to its norm. Exact rigid symmetries on the front cap have already been quotiented out, so large coefficients along them cause no problem.
+
+**Outcome.** The weak local equation keeps the Kirchhoff amplitude undifferentiated. It detects the dilation even if a geometric symmetry of just the illuminated portion is broken in the shadow. This does not exclude isolated intermediate-wavelength critical scales.
+
+## Experiment 7. A planar invisible analytic velocity forces an analytic wall
+
+Let the physical wall be smooth. On any component where an invisible normal velocity \(h=V\cdot\nu\) from a real-analytic ambient vector field is nonzero, the planar classification gives \(h\,\Im(\bar U U_l)=C\ne0\) everywhere, with \(l\) arclength. Every point of that component is real analytic. Here is a direct nonlinear boundary regularity proof.
+
+Choose a real physical quadrature \(w\ne0\) on a small collar and let \(v\) be the other real quadrature divided by \(w\), changing the orientation of the real phase basis if necessary. Then \(\operatorname{div}(w^2\nabla v)=0\) by the two Helmholtz equations, and \(\partial_\nu v=0\) on the wall. A local stream \(\psi\) has \(\nabla\psi=Jw^2\nabla v\), with \(J\) the fixed right-angle rotation in physical coordinates. It is constant along the wall, normalized there to zero, has nonzero normal derivative by \(C\ne0\), and satisfies \(\operatorname{div}(w^{-2}\nabla\psi)=0\). With signs incorporated in the nonzero constant, the second boundary condition is precisely \(V\cdot\nabla\psi=C\); the other equation is \((\Delta+k^2)w=0\) with \(\partial_\nu w=0\).
+
+Choose local physical Cartesian coordinates \((x,y)\) with the wall tangent horizontal at the basepoint, and set \(s=x,\ t=\psi\), reversing the stream sign if necessary. Invert \(y=g(s,t)\) and put \(q=w(s,g)\). For any transformed scalar the physical Laplacian is \(A:D^2+(\Delta\psi)\partial_t\), with
+
+\[
+ A=\begin{pmatrix}1&-g_s/g_t\\-g_s/g_t&(1+g_s^2)/g_t^2\end{pmatrix}.
+\]
+
+The quantity \(L=\Delta\psi=2\nabla\psi\cdot\nabla w/w\) is an analytic function of \(g_s,g_t,q,q_s,q_t\) since \(g_tq\ne0\). The transformed equations are \(A:D^2g+g_tL=0\) and \(A:D^2q+q_tL+k^2q=0\). On \(t=0\) the two analytic first-order boundary equations are
+
+\[
+ Cg_t+V_x(s,g)g_s=V_y(s,g),\qquad
+ -g_s q_s+(1+g_s^2)q_t/g_t=0,
+\]
+
+where \(V_x,V_y\) denote Cartesian components. Thus the principal interior system is diagonal, with the same positive scalar elliptic matrix on both entries. The linearized boundary principals are triangular: the first is a strictly oblique condition on \(g\), the second a strictly oblique one on \(q\) plus first derivatives of \(g\). A real scalar oblique operator is nonzero on the decaying root of this elliptic operator at every nonzero tangent frequency; its normal coefficient multiplies a root with nonzero real part. Hence the square system is properly elliptic with complementing boundary conditions. The smooth actual solution is real analytic up to the flat boundary by the nonlinear analytic elliptic boundary theorem. In particular its graph \(g(s,0)\) is analytic. [Morrey, Theorem 6.7.6′, p. 276](https://www.math.sci.hokudai.ac.jp/~jimbo/morrey.pdf)
+
+For a nonzero dilation plus any infinitesimal rigid motion the volume flux forces \(h\) nonzero on every filled Jordan component. Thus a planar true object with even one nonanalytic boundary germ is transverse to its allowed rigid orbit at **every** scale. Any such hard template may be included in the locally finite template theorem of Experiment 4, including a connected strictly star-shaped nonanalytic template without a mirror.
+
+**Outcome.** The argument uses bounded-frequency physical Cauchy data and the analyticity of the ambient kinematic generator. An arbitrary smooth invisible normal deformation need not be the normal projection of an analytic generator. Analytic star-shaped templates remain an actual residual case in the plane.
+
+## Experiment 8. Rank-two nonanalytic patches in dimension three
+
+At a point of a smooth three-dimensional hard wall where the two real physical tangential gradients are independent, any invisible similarity generator \(V=\sigma x+Ax+b\) with \(h=V\cdot\nu\ne0\) makes the wall real analytic near that point. For clarity the fields \(v_i=V\cdot\nabla u_i\), \(u_1=\Re U,u_2=\Im U\), satisfy in the actual fluid
+
+\[
+ (\Delta+k^2)v_i=-2\sigma k^2u_i,\qquad
+ \partial_\nu v_i=-B_hu_i=0 .
+\]
+
+The interior identity uses skew-symmetry of \(A\). For the boundary identity differentiate \(V\cdot\nabla u_i\) in the normal direction; the tangential Hessian cross term comes from differentiating the original zero normal trace along \(V_\tau\). Together with \(\partial_{\nu\nu}u_i=-\Delta_\Gamma u_i-k^2u_i\) and \(\nabla_\Gamma h=(\nabla V)^\mathsf{T}\nu|_\tau+(\nabla_\Gamma\nu)^\mathsf{T} V_\tau\), the skew terms give precisely the displayed sign.
+
+Take local Cartesian coordinates with horizontal tangent plane and physical fluid above its graph. Choose an auxiliary smooth harmonic defining function \(t\), vanishing on the wall and positive inside the fluid, rescaled so that its inward derivative is one at the chosen point. For example solve a local Dirichlet problem in a smooth bounded subdomain agreeing with the physical wall near this point, with nonnegative smooth data supported away from the patch, then use Hopf's lemma. Set \(s=x_\tau\), \(x_n=g(s,t)\), and regard \(u_i,v_i\) as functions of \((s,t)\). The transformed scalar Laplacian is \(A:D^2\), with \(A_{\alpha\beta}=\delta_{\alpha\beta}\), \(A_{\alpha t}=-g_\alpha/g_t\), \(A_{tt}=(1+|\nabla_s g|^2)/g_t^2\); the usual first-order \((\Delta t)\partial_t\) term is zero. The graph obeys \(A:D^2g=0\). The four fields satisfy the preceding constant-coefficient physical equations in these new coordinates. Add one auxiliary identically zero unknown \(\eta\) satisfying \(A:D^2\eta=0\). This gives six analytic second-order equations with identical scalar properly elliptic leading operators.
+
+There are six first-order boundary conditions. Use the four exact zero normal traces for the \(u_i,v_i\), and use the actual identities \(v_i=V\cdot\nabla u_i\) after adding the terms \(a_2\cdot\nabla_s\eta\) and \(-a_1\cdot\nabla_s\eta\) respectively on their left. Here \(a_i=\nabla_\Gamma u_i\) at the distinguished physical point are **constant** horizontal vectors in these two extra boundary operators. These terms vanish on the actual solution but make the elliptic system square. The coefficients and equations are analytic in transformed coordinates, graph jets and field jets as long as \(g_t\ne0\).
+
+At the frozen point \(g_t=1,\nabla_sg=0\). Write \(G,U_i',V_i',H\) for a decaying-mode amplitude of the linearized graph, fields and auxiliary unknown at real tangent frequency \(\xi\ne0\), with inward root \(-|\xi|\). The Neumann equations determine \(-|\xi|U_i'=i(a_i\cdot\xi)G\) and likewise \(V_i'\) using the tangential gradients of \(v_i\). In the final two constraints the variations of \(\nabla g\) in the transformed \(V\cdot\nabla u_i\) multiply the base \(\partial_tu_i=0\), and the undifferentiated \(v_i\) has lower order. After eliminating \(U_i'\), the remaining symbol has columns proportional, with nonzero scalar factors, to
+
+\[
+ (a_1\cdot\xi,a_2\cdot\xi)^\mathsf T,\qquad
+ (a_2\cdot\xi,-a_1\cdot\xi)^\mathsf T .
+\]
+
+The first factor includes \(iV_\tau\cdot\xi-h_{\rm in}|\xi|\), nonzero since the inward component \(h_{\rm in}\ne0\). The two real vectors in the display are independent by the assumed rank. Hence \(G=H=0\) and all four field variations vanish. The complementing property persists on a small patch by openness on the compact unit tangent-frequency circle. Morrey's theorem used in Experiment 7 makes the graph analytic.
+
+In particular, if points where the physical tangential rank is two and the wall is nonanalytic are dense on one component of a smooth obstacle, an invisible scale motion would have zero \(h\) on that component, incompatible with positive similarity flux. More generally the normal component of any putative invisible kinematic speed vanishes on every such measured point, giving linear constraints on \((\sigma,A,b)\). This is a fixed-\(k\) test without meridional symmetry. In dimension two the same construction with one \(u\), one \(v\), the graph and no auxiliary unknown gives a second proof of the kinematic special case in Experiment 7.
+
+**Outcome.** The extra zero unknown reduces the overdetermined two-phase boundary equations to a square analytic elliptic system. In higher dimensions a nonzero tangential covector can annihilate both physical gradients, so this particular boundary symbol need not be invertible.
