@@ -44,7 +44,9 @@ def slow_density_and_threshold(a, radii, cosines, degree):
         u = value @ p
         ur = deriv @ p
         ut = -(value @ dp)*np.sqrt(1-cosines**2)/r
-        phase_square = (np.imag(ur/u)**2 + np.imag(ut/u)**2)
+        radial_phase = np.divide(ur,u,out=np.zeros_like(u),where=u!=0).imag
+        tangential_phase = np.divide(ut,u,out=np.zeros_like(u),where=u!=0).imag
+        phase_square = radial_phase**2 + tangential_phase**2
         density.append(abs(u)*np.maximum(0, 1-phase_square))
         threshold.append(1 + abs(u) + abs(np.exp(1j*r*cosines)-u))
     return np.array(density).ravel(), np.array(threshold).ravel()

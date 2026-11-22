@@ -113,3 +113,5 @@ I checked the dominant sign and exponent using a direct angular quadrature indep
 | 7 | −1 | .4756913 | .4951460 | .4990295 | .5 |
 
 **What worked.** The direct integral approaches the common formula in odd and even dimensions, for an oblique traveling wave and the axial ray on which the lower trace must carry positive height. **Limit.** The calculation tests the incident forcing and the signs in the Robin differentiation; it is not a numerical inversion of scattered fields or a substitute for the characteristic proof.
+
+The radiation audit independently checked §§1–3, including the squared-distance branch on the meridian product, the derivative factor of the variable-potential kernel, and domination of the true projected incident wave at a maximizing ray. The spheroid audit separately checked the four-dimensional proof, and established a stronger result for the original hard/soft labels by a different radial argument on [every supporting hyperplane](mixed-balls-on-projected-hull.md). The constant complex Robin extension in §5 is distinct from that last statement.

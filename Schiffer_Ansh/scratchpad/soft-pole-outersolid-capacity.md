@@ -70,3 +70,16 @@ Every actual strict shell stays in every \(A_m\), by positivity of the Newton ke
 **What worked.** Every iteration uses only the field of the specified smaller true shape and an initial outer support bound. The same proof works with any number of true components when the whole smaller solid is strictly buried. **Limit.** A positive surviving region does not certify any actual outer nodal wall. These Newton bounds alone do not establish a new unrestricted shape family.
 
 The [all-dimensional acoustic Hankel extension](soft-hankel-pole-all-dimensions.md) treats the exact radius-dependent phase speed, including dimensions four and five.
+
+## 4. An incident derivative gives a strict quantitative two-unit margin
+
+Suppose \(B_a(z)\subset D\subset B_b(z)\), with \(a>0\) and finite \(b\), and \(z\) inside a soft generator. Its native charge satisfies
+\[
+     \int_{\partial D} N(x-z)|q|\,dS\ \ge\
+       \left[1-\frac{(a/b)^2}{(1+k^2a^2)(4+(ka)^{-2})}\right]^{-1/2}>1 .
+\]
+To see this apply \(1+\epsilon(1+ika)(\partial_{d,z}/(ik)-1)\) to the native interior single-layer representation. It preserves \(I(z)\). The new kernel divided by \(\Phi_k(z-x)\) is \(1+\epsilon(1+ika)(u(1+i/(kr))-1)\), where \(r=|z-x|\) and \(u=d\cdot(z-x)/r\). The added factor's real part before multiplication by \(\epsilon\) is \(u(1-a/r)-1\le-a/b\). Its squared modulus is at most \((1+k^2a^2)(4+(ka)^{-2})=L^2\). Choosing \(\epsilon=(a/b)/L^2\) gives the bound by the triangle inequality. Equivalently a hypothetical equality with one at an interior point would turn \(\Phi_k q/I(z)\) into a probability measure, and the real part of the first derivative formula would put the whole measure on the one backward ray. Its imaginary part would then be strictly positive, contrary to the derivative of the incident plane wave.
+
+Both enclosing layers enjoy this quantitative margin at a pole in the smaller solid, using their respective distance bounds or a common enclosure. The method only uses analytic derivatives of the given traveling wave, so it requires no second illumination.
+
+**What worked.** The outward radial phase of the monopole and its decreasing Newton modulus prevent perfect alignment with all the native Cauchy densities of a bounded closed surface. **Limit.** The explicit margin degenerates on approaches to the wall and cannot directly be integrated over its equilibrium measure to give a uniform trace margin there.

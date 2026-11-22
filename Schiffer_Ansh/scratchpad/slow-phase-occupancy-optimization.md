@@ -79,6 +79,32 @@ For a known soft inner sphere \(B_2\), put \(k=1\) and test all enclosing rivals
 
 The \(26\times36\) grid gives 1.4263 at step zero and 0.9403 at step five. These are ordinary quadrature results and do not certify the continuum five-step result. They show why tracking the field threshold on the proposed fluid can improve the compulsory query. The independently certified inner-shell result above uses continuous interval bounds.
 
+## Experiment 5. Pruning is strictly stronger for physical data at every frequency
+
+For **every** nonempty soft inner generator and each prescribed \(k,d\), there are bounded connected trial masks of arbitrarily large capacity and arbitrarily large subfrequency Dirichlet index with the following property. On the full mask the compulsory inequality \(V_M>2\) holds throughout the known solid \(Q=\overline D\). One pruning step leaves a mask for which \(V_{M_1}<2\) throughout \(Q\). All sources in this example come from the same actual exterior total field. The mask is a proposed region for the exterior fluid of an enclosing candidate, and may include fixed tubes of arbitrarily small width.
+
+Put the source origin in a fixed ball containing the true obstacle. The familiar differentiated outgoing expansion gives uniformly at large radius
+
+\[
+ s(r\theta)=\frac{2k^2}{r}(1-d\cdot\theta)\,[\Re(F(\theta)e^{ikr(1-d\cdot\theta)})]_+ + O(r^{-2}).
+\]
+
+This follows by writing \(U=I(1+F(\theta)e^{ikr(1-d\cdot\theta)}/r+O(r^{-2}))\) and differentiating its phase. The positive part is Lipschitz. In particular the physical slow source is positive in some exterior ball, since \(F\) is analytic and nonzero. Choose a bounded near mask \(H\) consisting of a sufficiently thin full exterior collar, a sufficiently small such source ball, and thin connecting tubes. Arrange \(\|V_H\|_\infty<1/2\). For bounded \(s\), the upper bound \(\|N*(s1_E)\|_\infty\le c\|s\|_\infty |E|^{2/3}\) follows by filling a ball of the same volume about the receiver. The conormal is bounded on a compact smooth-wall collar. We then have \(m=\min_Q V_H>0\) since the Newton kernel is strictly positive. Use \(A=2-m/3\).
+
+Choose finitely many compact angular patches \(G\) with interior, lying away from \(d\) and the zeros of \(F\), so \(A|G|/(4\pi)>2-2m/3\). This is possible because the excluded analytic zero set is null. For large \(L\) and \(\theta\in G\), select a radial layer \(L<r<L+t_L(\theta)\) whose exact source mass in that direction satisfies
+
+\[
+ \int_L^{L+t_L(\theta)}s(r\theta)r^2\,dr=A L.
+\]
+
+There is a uniform upper bound for \(t_L\): the oscillation frequency \(k(1-d\cdot\theta)\) and coefficient \((1-d\cdot\theta)|F(\theta)|\) have positive lower bounds on \(G\), so the integral over a sufficiently long fixed interval exceeds \(AL\) uniformly for large \(L\). The cumulative integral is continuous and nondecreasing. Take its first crossing to define a measurable layer \(P_L\); its open version on the interiors of the angular patches is given by requiring the cumulative integral to be less than \(AL\), and has the same source mass. Closure only adds angular patch edges or possible plateau points that carry zero source.
+
+At bounded \(x\in Q\), \(V_{P_L}(x)\to A|G|/(4\pi)\) uniformly as \(L\to\infty\). At every point \(x=r\omega\) with \(r\ge L\), the opposite uniform bound \(V_{P_L}(x)\le A\) holds: \(|r\omega-r'\theta|^2=(r-r')^2+rr'|\omega-\theta|^2\ge L^2|\omega-\theta|^2\) on the source layer, and \(\int_{S^2}|\omega-\theta|^{-1}d\theta=4\pi\). Also \(V_H=O(1/L)\) there. Thus the full source passes the compulsory query with positive slack, although the entire remote layer has potential strictly below two and is discarded by the local shell threshold \(h\ge2\). After its removal only the near source remains.
+
+Connect all specified pieces by tubes with potential \(<m/24\); for each finite geometry these can be taken sufficiently thin. To impose any desired capacity and Dirichlet index, append a fixed ball of sufficiently large radius \(R\), then place its center sufficiently far beyond the layer, at distance \(\gg R^2\). The far source bound \(s=O(1/r)\) and the ball potential estimate \(O(R^2)\) make its contribution \(<m/24\) everywhere. Its connecting tube can be included in the above tube budget. The same strict margins give the claimed one-step change. The appended ball ensures the comparison region has the stipulated geometric budgets by monotonicity.
+
+This construction distinguishes the nonlinear test from its first compulsory-potential query and from size or spectrum alone. A separate outgoing-field envelope can also eliminate the remote parts in this construction. The independent buried comparison in Experiment 3 uses an interior shell beyond such an exterior envelope.
+
 **What worked.** The maximum fixed point decides the positivity relaxation exactly. Finite probes eliminate fractional common-wall ambiguity at the level of their values. On the radius-six physical field an independently verified upper bound on the source mass excludes a supercritical comparison shell and quantifies unavoidable shared conormal charge.
 
 **What failed.** The relaxed maximum need not come from a genuine obstacle, and finite common-wall queries cannot distinguish rapidly oscillating subsets from fractional shared sources. The occupied-potential bounds for the radius-six example leave room for an unshared rival whose exterior penetrates the radius-two core; this experiment does not resolve that remaining geometry.

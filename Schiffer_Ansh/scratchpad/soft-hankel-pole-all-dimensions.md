@@ -21,7 +21,7 @@ Subtract the volume lower bound on \(\mu\) and take absolute values of its wall-
       [c(|x-z|)^2-|\nabla\arg U(x)|^2]_+ |U(x)|\,dx
        \ \ge\ b(z)+\sum_i|I(z)-\widetilde U_i(z)|.
 \]
-One may first justify the inequality almost everywhere by positive convolutions and use a nonnegative smooth receiver approximation. The version at each \(z\) follows by continuity of the right-hand side and of the positive-part integral: away from the diagonal dominated convergence applies, while the near-diagonal contribution is uniformly bounded by the shrinking \(L^1\) mass of \(c^2M\) times \(\sup|U|\). For interlocking pairs use the two discrepancy measures as in Experiment 2. The lower bound \(2\) still holds over the filled hull in each dimension. No Newton equilibrium integration is claimed here with the radius-dependent kernel.
+One may first justify the inequality almost everywhere by positive convolutions and use a nonnegative smooth receiver approximation. The version at each \(z\) follows by continuity of the right-hand side and of the positive-part integral: away from the diagonal dominated convergence applies, while the near-diagonal contribution is uniformly bounded by the shrinking \(L^1\) mass of \(c^2M\) times \(\sup|U|\). For interlocking pairs use the two discrepancy measures as in Experiment 2. The right-hand side is at least two on the filled hull when the two physical walls have no common accessible conormal of positive area. With such a common charge, the hull bound is twice the modulus of the effective incident field obtained by subtracting its shared single layer. No Newton equilibrium integration is claimed here with the radius-dependent kernel.
 
 In dimension three \(c=k\) and this recovers the preceding Newton bounds. In dimensions at least four the Nicholson integral for \(|H_\nu^{(1)}|^2\) increases strictly with \(\nu\ge1/2\) at fixed positive argument, so \(c<k\) at every finite radius. Near the pole \(c(r)\) is of order \(k(kr)^{n-3}\). In dimension five,
 \[
@@ -29,7 +29,7 @@ In dimension three \(c=k\) and this recovers the preceding Newton bounds. In dim
        c(r)=\frac{k^3r^2}{1+k^2r^2},\qquad
        c(r)^2M(r)=\frac{k^6r}{8\pi^2(1+k^2r^2)^{3/2}} .
 \]
-The receiver automatically ignores any region where the actual local phase speed exceeds this smaller radial speed. In the plane \(c>k\) and the extra integrable near-pole term must be retained. [Hankel Wronskians](https://dlmf.nist.gov/10.5) · [Nicholson integral](https://dlmf.nist.gov/10.9)
+The receiver automatically ignores any region where the actual local phase speed exceeds this smaller radial speed. In the plane \(c>k\) and the extra integrable near-pole term must be retained. [Hankel Wronskians](https://dlmf.nist.gov/10.5.E2) · [Nicholson integral](https://dlmf.nist.gov/10.9.E30)
 
 **What worked.** The natural acoustic pole supplies its own radial phase speed. Replacing it by \(k\) would discard a strict gain throughout space for \(n\ge4\) and would give the wrong sign near planar poles. **Limit.** The radial weight need not be a Newton potential, so the simple three-dimensional interpretation through ordinary electrostatic capacity does not directly carry over.
 

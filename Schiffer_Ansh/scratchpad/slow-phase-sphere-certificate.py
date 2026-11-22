@@ -206,6 +206,9 @@ def certificate(nr,nt):
 
 
 if __name__=='__main__':
-    nr=int(sys.argv[1]) if len(sys.argv)>1 else 256
-    nt=int(sys.argv[2]) if len(sys.argv)>2 else 512
-    print(f'{nr} radial cells x {nt} polar cells; mass ratio upper bound {certificate(nr,nt):.10g}')
+    nr=int(sys.argv[1]) if len(sys.argv)>1 else 320
+    nt=int(sys.argv[2]) if len(sys.argv)>2 else 640
+    bound=certificate(nr,nt)
+    if (nr,nt)==(320,640):
+        assert bound<0.557
+    print(f'{nr} radial cells x {nt} polar cells; mass ratio upper bound {bound:.10g}')
