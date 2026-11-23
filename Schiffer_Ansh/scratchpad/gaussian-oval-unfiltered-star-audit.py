@@ -98,16 +98,26 @@ def force_integral():
     return exact_upper.sqrt().upper()
 
 
-def unconditional_budget():
+def unconditional_budget(continuous=False):
     # Separate the actual cylindrical expansion, keeping both signs and all
     # discrete angular aliases in the high part.
-    om = [cis(2*pi*j/96) for j in range(96)]
+    nodecount=256 if continuous else 96
+    om = [cis(2*pi*j/nodecount) for j in range(nodecount)]
     raw = [(36*(o.real-1)).exp() for o in om]
     focus = curve(arb("2.12"))[0]
-    base = [w/sum(raw)*cis(k*((focus-c)*o.conjugate()).real) for w,o in zip(raw,om)]
+    norm=sum(raw)
+    base = [w/norm*cis(k*((focus-c)*o.conjugate()).real) for w,o in zip(raw,om)]
     beta = {m:sum(v*o.conjugate()**m for v,o in zip(base,om))
             for m in range(-45,46)}
-    low = sum(abs(beta[m])**2 for m in range(-21,22)).sqrt()
+    if continuous:
+        amp=(36*(arb(1).cosh()-1)+k*abs(focus-c)*arb(1).sinh()+45).exp()
+        norm_lower=(-arb(1)/2).exp()/(6*pi)
+        delta=4*amp/((arb(nodecount).exp()-1)*norm_lower)
+        assert delta<arb("1e-58")
+    else:
+        delta=arb(0)
+    beta_abs={m:abs(v).upper()+delta for m,v in beta.items()}
+    low = sum(beta_abs[m]**2 for m in range(-21,22)).sqrt()
     assert low<arb(".465")
 
     # In the unit cutoff annulus the high part of the incident plane's regular
@@ -139,7 +149,7 @@ def unconditional_budget():
         at=arb(0)
         for m in range(22,last+1):
             val=lap*Jv[m]+k*dp*(Jv[m-1]-Jv[m+1])
-            at+=(abs(beta[m])**2+abs(beta[-m])**2)*abs(val).upper()**2
+            at+=(beta_abs[m]**2+beta_abs[-m]**2)*abs(val).upper()**2
         joint+=r.upper()*at*width/count
         leftJ=rightJ
     # For |m|>=46, |beta_m|<=1. The two sums of squares are bounded by
@@ -153,7 +163,9 @@ def unconditional_budget():
     total=4*scatter*low+140*high
     print("Full-plane outgoing coefficient norm, low beam coefficient norm, high annulus force",
           scatter.upper(),low.upper(),high.upper(),flush=True)
-    print("Unconditional ORIGINAL scalar-only upper",total.upper(),flush=True)
+    print("Unconditional scalar-only upper (%s)" %
+          ("continuous Gaussian" if continuous else "original 96 receivers"),
+          total.upper(),flush=True)
     assert total<20
 
 
@@ -167,3 +179,4 @@ if __name__ == "__main__":
           l2,l2*force,flush=True)
     assert l2*force<arb("22")
     unconditional_budget()
+    unconditional_budget(continuous=True)

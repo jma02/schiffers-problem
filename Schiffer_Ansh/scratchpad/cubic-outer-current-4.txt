@@ -1,0 +1,15 @@
+anchor omitted angular coefficient l1 3.6718065305050876e-07
+nodes/order 84 1024 1024 16 scalar remainder by axis [1.21597596e-07 2.79910388e-08 1.12260920e-10] leb 1.7723060047538355 total 1.7155890122807574e-07 physical budget 1e-08
+radial cell 0 of 84 r 5.1 coarse fails 2323 remaining 0 boxes 143360 control lower 4.1483512176209466e-07 net 2.232762205340189e-07
+radial cell 8 of 84 r 5.233333333333333 coarse fails 20955 remaining 0 boxes 1265664 control lower 4.1402547342206397e-07 net 2.224665721939882e-07
+radial cell 16 of 84 r 5.366666666666666 coarse fails 39573 remaining 0 boxes 2359296 control lower 4.1402547342206397e-07 net 2.224665721939882e-07
+radial cell 24 of 84 r 5.5 coarse fails 58279 remaining 0 boxes 3426304 control lower 4.1402547342206397e-07 net 2.224665721939882e-07
+radial cell 32 of 84 r 5.633333333333334 coarse fails 76733 remaining 0 boxes 4466688 control lower 4.1402547342206397e-07 net 2.224665721939882e-07
+radial cell 40 of 84 r 5.766666666666667 coarse fails 94555 remaining 0 boxes 5480448 control lower 4.127495916139137e-07 net 2.2119069038583793e-07
+radial cell 48 of 84 r 5.9 coarse fails 112022 remaining 0 boxes 6471680 control lower 4.1202147528962736e-07 net 2.204625740615516e-07
+radial cell 56 of 84 r 6.033333333333333 coarse fails 129530 remaining 0 boxes 7438336 control lower 4.1202147528962736e-07 net 2.204625740615516e-07
+radial cell 64 of 84 r 6.166666666666667 coarse fails 147078 remaining 0 boxes 8382464 control lower 4.1202147528962736e-07 net 2.204625740615516e-07
+radial cell 72 of 84 r 6.3 coarse fails 164843 remaining 0 boxes 9308160 control lower 4.1202147528962736e-07 net 2.204625740615516e-07
+radial cell 80 of 84 r 6.433333333333334 coarse fails 182195 remaining 0 boxes 10213376 control lower 4.1202147528962736e-07 net 2.204625740615516e-07
+radial cell 83 of 84 r 6.483333333333333 coarse fails 188524 remaining 0 boxes 10547200 control lower 4.1202147528962736e-07 net 2.204625740615516e-07
+net continuous bound 5.1 6.5 2.2046257406155158e-07

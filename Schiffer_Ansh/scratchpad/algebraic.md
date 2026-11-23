@@ -4,7 +4,7 @@ Fix either the sound-soft or sound-hard condition, any \(k>0\), and any one inci
 \[
 z=f(t)=at+a_0+\sum_{j=1}^{p}b_jt^{-j},\qquad a b_p\ne0,\quad p\ge1,\qquad |t|>1.
 \]
-Assume the map is one-to-one and regular up to the unit circle. Assume its finite critical points are simple and have pairwise distinct images. The degree, coefficients, location and axes may all be unknown.
+Assume the map is one-to-one and regular up to the unit circle. Arbitrary finite critical multiplicities and repeated critical values are allowed by the extension following Experiment 2. The degree, coefficients, location and axes may all be unknown.
 
 **Result.** If two such obstacles have identical data, their maps satisfy \(f_1(t)=f_2(c t)\) for a complex constant \(c\ne0\). Thus the two physical boundaries are circles of possibly different radii in the parameter plane of a *single* map, projected into the physical plane. For any measured pattern only finitely many such radii can occur. If the two obstacles have the same area, then they coincide. There is full one-wave uniqueness on all translated, rotated and rescaled copies of the explicit nonconic ovals in Experiment 4 when their relative distortion is specified.
 
@@ -57,7 +57,7 @@ The isomorphism extends over all omitted points, including the two poles over in
 
 **What worked.** It is possible to distinguish *all* finite sheets even though any particular local loop may fix the physical sheet. The full permutation action on the available analytic continuations supplies the obstruction.
 
-**Where it stops.** Repeated critical values need a different monodromy argument. The covering fixes a conformal coordinate only up to complex scaling, leaving the radius of the physical boundary undetermined at this step.
+**Extension to every finite Laurent chart.** A loop around infinity fixes the native inverse sheet and cycles all \(p\) inverse sheets at the other pole. The monodromy action is transitive, hence doubly transitive. The distinct-germ, removability and covering arguments above now apply with arbitrary local critical permutations, including several ramifications over one value. In the covering comparison it suffices that a small loop around a branch value acts nontrivially. In the gauge \(\zeta=at\), the data determine \(a_0\) and every \(A_j=a^j b_j\). The remaining parameter is the radius \(\lvert a\rvert\), equal to logarithmic capacity. Prescribing capacity or material area determines it. This result also compares the two possible homogeneous wall labels. [Proof and explicit examples of repeated critical data](finite-laurent-monodromy-audit.md)
 
 ## Experiment 3. Restrict the remaining radii
 

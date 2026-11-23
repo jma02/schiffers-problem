@@ -33,7 +33,46 @@ All weights are positive and \(J_0,J_1=-J_0'\) never vanish simultaneously. Ever
  B_R(0)=\frac{e^\kappa}{2I_0(\kappa)}+
          \frac{i e^{-\kappa}}{2I_0(\kappa)}e^{-2ix}+o(1).
 \]
-Here \(\sum I_m(\kappa)=e^\kappa\), \(\sum(-1)^mI_m(\kappa)=e^{-\kappa}\). Thus every nonzero real linear projection has alternating large-radius subsequences above and below its midpoint, even when the focus and both disk centers coincide exactly. This makes no claim about exact complex scalar coincidences along that concentric one-parameter family.
+Here \(\sum I_m(\kappa)=e^\kappa\), \(\sum(-1)^mI_m(\kappa)=e^{-\kappa}\). Thus every nonzero real linear projection has alternating large-radius subsequences above and below its midpoint, even when the focus and both disk centers coincide exactly.
+
+### Infinitely many exactly equal complex readings at the common sphere center
+
+In dimension \(n\ge2\), put \(p=n-1\). If \(\kappa>p/2\), then already the family of concentric spheres with the focus fixed at their common center has infinitely many pairs of distinct radii with identical complex forward Gaussian readings. The outer radii tend to infinity while the corresponding inner radii stay bounded. This result concerns an axis that meets both bodies.
+
+Normalize the spherical angular harmonics by zonal polynomials \(P_l(1)=1\), and expand \(e^{\kappa t}=\sum_{l\ge0} c_lP_l(t)\). In the plane one may take the even Fourier series. The coefficients are nonnegative with factorial decay, by the Funk–Hecke integral or the power series of \(I_{l+(n-2)/2}(\kappa)\). Write \(C=\operatorname{avg}e^{\kappa d\cdot\omega}\), \(\nu_l=l+(n-2)/2\). Separation of the incident plane wave and the outgoing radial wave cancels their opposing \(l\)-dependent phases in the far field. Removing the one common nonzero dimensional constant gives
+\[
+ B(x)=\frac1C\sum_{l\ge0}c_l\,\frac{J_{\nu_l}(x)}{H_{\nu_l}^{(1)}(x)},
+ \qquad x=kR.
+\]
+For example, expanding the plane wave as \(\sum_l c_{n,l} i^l (kr)^{-(n-2)/2}J_{\nu_l}(kr)P_l(\omega\cdot d)\) gives a far-field kernel with the reproducing zonal multiplicities \(c_{n,l}\), up to a common constant. Pairing this kernel against the Gaussian recovers exactly its coefficients \(c_l\). Put \(A=e^\kappa/(2C)\), \(b=e^{-\kappa}/(2C)\), and \(Z=B-A\). Dominated convergence and \(J_\nu(x)/H_\nu(x)\to0\) at zero give \(|Z(0+)|=A>b\). At infinity a second-order expansion gives
+\[
+ |Z(x)|=b\left[1-\frac{p\kappa(2\kappa-p)}{2x^2}+O_\kappa(x^{-3})\right],
+ \qquad \arg Z(x)=\tfrac{p\pi}{2}-2x+O_\kappa(x^{-1})\pmod{2\pi}.
+ \tag{1}
+\]
+
+To verify this formula, use signed weights \(W_l=(-1)^lc_l/e^{-\kappa}\), summing to one. With \(a_l=(4\nu_l^2-1)/8\), the outgoing phase ratio in \(J_\nu/H_\nu=(1+\bar H_\nu/H_\nu)/2\) gives
+\[
+ \frac{Z(x)}{b\,e^{ip\pi/2-2ix}}
+ =1-\frac{2i}{x}\sum W_la_l-\frac{2}{x^2}\sum W_la_l^2+O_\kappa(x^{-3}).
+\]
+The dimension \(n\) is fixed in these constants. Uniform summation follows from the exact Hankel representation
+\[
+ \frac{H_\nu^{(1)}(x)}
+ {\sqrt{2/(\pi x)}e^{i(x-\nu\pi/2-\pi/4)}}=
+ \frac1{\Gamma(\nu+1/2)}\int_0^\infty
+  e^{-s}s^{\nu-1/2}(1+is/(2x))^{\nu-1/2}\,ds.
+\]
+It follows from the real Laplace integral of \(K_\nu\) by changing variables and analytically continuing the resulting integral to argument \(-ix\). For \(\nu\le 2x^{1/8}\), Taylor's integral remainder after the quadratic term is bounded by \(C(1+\nu)^3(s/x)^3e^{(\nu+3)s/(2x)}\). Gamma integration makes its error \(O((1+\nu)^6/x^3)\), since \((1-(\nu+3)/(2x))^{-\nu-7/2}\) stays uniformly bounded in this range. The first coefficient is \(ia_l/x\); the quadratic coefficient is real and cancels when dividing the conjugate series by the series. The same polynomial remainder therefore bounds that ratio. For \(l>x^{1/8}\) the original ratio has modulus one, and the factorial coefficient tail with any fixed polynomial factor decays faster than every inverse power of \(x\). [NIST DLMF, modified Bessel Laplace integral](https://dlmf.nist.gov/10.32.E8)
+
+The eigenvalue \(\lambda_l=l(l+p-1)\) of \(-\Delta_{\mathbb S^p}\) gives \(a_l=\lambda_l/2+\mathrm{constant}\). Write \(D=(1-t^2)\partial_t^2-pt\partial_t\) for the zonal spherical Laplacian. Evaluating \(De^{\kappa t}\) and \(D^2e^{\kappa t}\) at the antipode \(t=-1\), where \(P_l(-1)=(-1)^l\), gives
+\[
+ \sum W_l\lambda_l=-p\kappa,\qquad
+ \sum W_l\lambda_l^2=p\kappa((p+2)\kappa-p).
+\]
+Consequently \(\sum W_la_l^2-(\sum W_la_l)^2=p\kappa(2\kappa-p)/4\). Taking the absolute value gives (1).
+
+If \(\kappa>p/2\), the tail of \(Z\) approaches the radius-\(b\) circle strictly from the inside and winds around its center without bound. Choose an early finite time \(x_0\) with \(|Z(x_0)|<b\), then a small positive \(\eta\) with \(|Z(x_0)|<b-\eta\). A compact initial subarc crosses from radius \(b\) to radius \(b-\eta\) inside that closed annulus, using first and last hitting times. Its lift to the annular covering strip joins its two radial edges and has bounded angular coordinate. Every sufficiently late tail lies in \(b-\eta<|Z|<b\), and its lifted angle tends to \(-\infty\). Therefore it crosses infinitely many \(2\pi\)-translates of the early crosscut: enclose the chosen compact lift in a finite rectangle in the strip. A curve going from strictly to the right of this rectangle to strictly to its left, while remaining between the radial edges, must meet a curve joining those two radial edges. This rectangle crossing property applies to continuous curves and needs no simplicity assumption. Projection gives the exact scalar coincidences. The full columns of distinct spheres differ, as the fixed-argument large-order asymptotic of \(J_{\nu_l}(x)/H_{\nu_l}(x)\) distinguishes every positive radius through its factor \(x^{2\nu_l}\).
 
 ## 2. A forward receiver can miss a change even with the focus inside the new solid
 
@@ -64,6 +103,8 @@ For the forward angular value the corresponding leading expression is
 \(\sum_j t_j U_K(p_j,d)U_K(p_j,-d)\). In particular its real part is positive uniformly when the \(t_j\) stay positive. These are expansions for the *physical* exterior boundary problem. To verify them, use the total outgoing Green kernel of \(K_\epsilon\) in a three-sphere single-layer system. On each scaled sphere the inverse constant-charge block has total charge \(\epsilon t_j\) times its exciting incident value to relative \(o(1)\) in the scaled distribution norm (or absolute \(o(\epsilon)\) when that value vanishes). Cross blocks are smooth since the centers are separated. Their fields are \(O(\epsilon)\), so contribute only \(o(\epsilon)\) to the leading charges. Smooth convergence of the background, separation and compactness of the \(t_j\) give uniform errors. Pairing with the reciprocal exterior solution gives the stated coefficients. The detailed one-ball operator scaling and block extension are in [the earlier probe proof, §1](common-exterior-probe-transfer.md). [Planar acoustic small-disk justification](https://www.fresnel.fr/perso/cassier/papers/Foldy-Lax.pdf)
 
 Fix \(t_0=1\). Since the perturbed triangle still contains the origin in its interior, \(\sum t_jv_j=0\) has a solution with \(t_1,t_2>0\), and its real \(2\times2\) derivative in these two weights is invertible. Choose a closed parameter disk around it contained in the positive quadrant. The limiting affine map has nonzero degree at zero on that disk. For small \(\epsilon>0\), the physical scalar difference on its boundary stays uniformly close after scaling, so the same degree gives exact equality somewhere inside. The separately controlled forward angular value differs everywhere on the parameter disk. The focus lies at the center of an added ball throughout.
+
+One may instead begin with empty background and omit its enlargement. The same degree shows that an entire complex neighborhood of zero (of radius proportional to the common strength \(\epsilon\)) occurs among forward Gaussian scalar readings of nonempty obstacles containing the focus. The exactly zero reading coexists with nonzero forward angular scattering. The construction below makes these examples connected for \(n\ge3\).
 
 ### Connecting the components in dimensions three and higher
 

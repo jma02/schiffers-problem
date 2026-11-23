@@ -57,3 +57,30 @@ For jointly analytic finite-dimensional physical model families, the previous no
 **What worked.** Width or depth variation on grazing lines resolves the longitudinal angular latitude by an exact transform. The remaining loss of information at an individual transverse Dirichlet eigenvalue is confined to finitely many latitudes at fixed \(k\). These measure-zero latitudes do not prevent exact reconstruction of a complete measured column.
 
 **Where it stops.** The representation changes the geometry of the measurements; it supplies no separation when the physical columns themselves match. Recovery is ill-conditioned for high transverse harmonics, and finite unconditional sampling of arbitrary angular patterns fails.
+
+## 4. One tangent line works at every sufficiently narrow angular width for analytic data
+
+Actual compact-obstacle far patterns are real analytic in the observation angle. Let a nonzero difference \(f\) have angular vanishing order \(r\ge0\) at the forward observation \(d\). Set \(h=1-t\). Then
+\[
+ V_{1-h}(y)=\sum_{j\ge0}P_j(y)h^j
+\]
+near \(h=0\), with polynomial coefficients in the transverse impact point. Indeed write \(F(w)=f(\sqrt{1-|w|^2}d+w)\) in transverse Cartesian coordinates, with first nonzero homogeneous Taylor part \(H_r(w)\). Insert \(F(su)e^{iksu\cdot y}\) in the angular integral. Negating \(u\) removes every odd total degree in \(s\), and \(s^2=2h-h^2\). The first nonzero polynomial \(P_j\) satisfies \(\lceil r/2\rceil\le j\le r\). For the upper bound, the homogeneous \(y\)-degree \(r\) coefficient in \(P_r\) is
+\[
+  \frac{2^r(ik)^r}{r!}\int_{S^{n-2}}H_r(u)(u\cdot y)^r\,du.
+\]
+This polynomial is nonzero: the powers \((u\cdot y)^r\) span all homogeneous degree-\(r\) polynomials in \(u\), including the conjugate of \(H_r\). No term of the angular Taylor series of degree \(>r\) enters this \(y\)-degree at order \(h^r\), and lower Taylor terms vanish. The lower bound follows because the expansion starts with order at least \(s^r\).
+
+The transverse Helmholtz equation yields
+\[
+ \Delta P_j=-2k^2P_{j-1}+k^2P_{j-2},\qquad P_{-1}=P_{-2}=0 .
+\]
+Thus the first nonzero \(P_j\) is harmonic. It cannot vanish on the whole boundary of the bounded footprint \(P\), by Dirichlet uniqueness at energy zero and analyticity of the polynomial. Choose any \(y\) with \(P_j(y)\ne0\) there, and place its waist at the desired tangency point \(y+zd\). After dividing the Gaussian reading by \(Z(\tau)=\int_{S^{n-1}}e^{\tau d\cdot\omega}dS_\omega\), the ordinary endpoint Laplace asymptotic at \(h=0\) gives
+\[
+ \frac{{\cal J}_f(y,z,\tau)}{Z(\tau)}
+  = e^{ikz}\frac{\Gamma((n-1)/2+j)}
+                  {|S^{n-2}|\Gamma((n-1)/2)}P_j(y)\,\tau^{-j}
+        +O(\tau^{-j-1}),\qquad \tau\to+\infty .
+\]
+To check the constant, write \(s^{n-3}=h^{(n-3)/2}(2-h)^{(n-3)/2}\) and integrate the leading power against \(e^{-\tau h}\). The factors \(2^{(n-3)/2}\) and \(e^\tau\) cancel against \(Z\). The part with \(h\) bounded away from zero is exponentially smaller. Therefore **the same physical grazing line and waist separate the two columns for every sufficiently large \(\tau\)**, with a pair-dependent positive lower bound times \(\tau^{-j}\). On a connected analytic silhouette, an open patch contains such a \(y\). For \(r=0\) every line has the same leading \(f(d)\) up to the waist phase.
+
+There is also finite-jet recovery. The first \(M+1\) inverse-width coefficients of the normalized grazing reading over \(\partial P\) determine the angular Taylor jet of \(f\) at \(d\) through order \(M\). At each waist the Laplace expansion is triangular with nonzero diagonal in \(P_0(y),\ldots,P_M(y)\) (the known factor \(e^{ikzt}\) and the geometric power of \(s\) give only lower-order corrections). Successive interior Poisson solves by the displayed recursion recover the polynomials on \(P\). At order \(m\), subtract the angular Taylor terms of degrees below \(m\), already determined. The degree-\(m\) impact coefficient of \(P_m\) now gives the invertible homogeneous moment pairing above, hence \(H_m\), regardless of all higher unknown angular jets. Any unbounded sequence of widths suffices for these exact asymptotic limits. The argument concerns narrowing the **angular** receiver at fixed \(k\); the physical transverse Gaussian waist broadens in this limit. It gives an angular-jet identity and supplies no new localization of a boundary current.
