@@ -24,6 +24,17 @@ condition. For a fixed hard obstacle, \(N\) generically chosen directions
 If each component has such a point, those \(N\) waves identify the
 obstacle against every hard rival, without a size bound.
 
+**Prescribed sequences for sound-hard obstacles:** fix the directions
+in advance, dense in an open angular aperture (in 2D any infinite
+sequence of distinct directions suffices). At every fixed reference
+and \(k>0\), [some finite prefix excludes every protruding rival](hard-positive-trace.md).
+It identifies the reference if every boundary component has a nonanalytic
+point. Regardless of the reference shape, a finite prefix also excludes
+[every distinct convex rival](hard-inward-resolvent.md). A hypothetical
+sequence of distinct rivals matching longer and longer prefixes must
+have reach tending to zero and unbounded near-field amplification at the
+measured frequency. No universal prefix length follows.
+
 **One prescribed sound-soft wave, no shape restriction:** every attainable
 pattern has [only finitely many possible obstacles](finite-soft-fiber.md)
 at the given \(k,d\), in any dimension. For each such first pattern only
@@ -136,6 +147,7 @@ Run from the workspace root:
 - Experiment 33: `python3 -I scratchpad/sphere_equator.py` (standard library, exact rational certificate) and `python3 -I scratchpad/sphere_equator_check.py` (independent NumPy/SciPy check).
 - Experiment 34: `python3 -I scratchpad/multipole_obstruction.py` (NumPy/SciPy). Tests angular truncation on a soft wall and the two independent hard-monopole constraints.
 - Experiments 35-36: `python3 -I scratchpad/capacity_control.py` (NumPy/SciPy). Compares static and dynamic layer potentials and solves a coupled scattering test for a dilute cloud.
+- Experiments 37-38: `python3 -I scratchpad/hard_trace_control.py` (NumPy/SciPy). Tests a synthesized Neumann trace, a divided gradient frame, thin resonant annuli and the approaching Green-function pole.
 
 Floating-point results are diagnostics. The conditional proofs do not depend on them.
 
@@ -784,6 +796,41 @@ to infinity**. A seven-ball control gave a coupled wall error below
 \(5\cdot10^{-14}\). **What failed:** pretending the same seven
 scatterers act independently left a wall error of 0.0162. Small nearest
 neighbor interaction by itself does not bound a sum of many interactions.
+
+### 37. Exclude protrusions without randomizing any hard incidence
+
+Finite combinations of the prescribed plane-wave totals approximate 1
+uniformly on any fixed Neumann boundary. Bulk dipole tests trap all
+competitors in a thin outer neighborhood; the real-positive combination
+excludes every remaining protrusion, including when the two solids
+jointly enclose fluid pockets. Only globally analytic boundary components
+can be replaced, away from a whole inner collar independent of the rival.
+[Containment, compact-class exact recovery and reach escape](hard-positive-trace.md)
+
+**Worked:** at \(ka=12\), 16 disk incidences gave a normalized trace
+with sampled real part at least 0.933. With a reach lower bound on the
+rival a finite prefix gives equality, not merely approximate recovery.
+**What failed:** thin gaps alone can have a double Neumann eigenvalue
+at the measured energy. Nor may one transfer the reference field
+across a wall facing a hidden pocket. The flux subtraction uses the
+whole complement of the unbounded common exterior in the true fluid.
+
+### 38. Force unbounded amplification in any surviving inward sequence
+
+A point pole approaching a changed true wall would have to lose its
+singular normal derivative there. For a sequence of rivals separated
+from that wall, this contradicts any uniform bound on their responses
+to bounded volume sources. No such source is measured: mixed reciprocity
+uses the actual plane-wave columns. Convex rivals have the needed
+bound even as their curvature diverges or they flatten. [Resolvent
+obstruction and convex-rival corollary](hard-inward-resolvent.md)
+
+**Worked:** any fixed hard reference is identified against every convex
+hard rival by a reference-dependent finite prefix, at any frequency.
+**What failed:** an almost sealed chamber tuned to the prescribed \(k\)
+really can have unbounded gain while its exterior stays connected.
+This provides no equal plane-wave columns, and its interior forcing
+does not demonstrate the required amplification of remote sources.
 
 ## What is still missing
 
