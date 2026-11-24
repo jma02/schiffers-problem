@@ -35,6 +35,12 @@ sequence of distinct rivals matching longer and longer prefixes must
 have reach tending to zero and unbounded near-field amplification at the
 measured frequency. No universal prefix length follows.
 
+The [many-channel test](hard-many-return-channels.md) strengthens this:
+even after discarding any fixed number of large responses, the remaining
+gain must diverge, for sources in a fixed free collar rather than inside
+hidden chambers. In the plane each fixed-index gain must grow at least
+exponentially in the number of distinct matched directions.
+
 **One prescribed sound-soft wave, no shape restriction:** every attainable
 pattern has [only finitely many possible obstacles](finite-soft-fiber.md)
 at the given \(k,d\), in any dimension. For each such first pattern only
@@ -148,6 +154,7 @@ Run from the workspace root:
 - Experiment 34: `python3 -I scratchpad/multipole_obstruction.py` (NumPy/SciPy). Tests angular truncation on a soft wall and the two independent hard-monopole constraints.
 - Experiments 35-36: `python3 -I scratchpad/capacity_control.py` (NumPy/SciPy). Compares static and dynamic layer potentials and solves a coupled scattering test for a dilute cloud.
 - Experiments 37-38: `python3 -I scratchpad/hard_trace_control.py` (NumPy/SciPy). Tests a synthesized Neumann trace, a divided gradient frame, thin resonant annuli and the approaching Green-function pole.
+- Many-channel test: `python3 -I scratchpad/wall_dipole_control.py` (NumPy/SciPy). Checks wall-dipole flux, reciprocity, exact angular cancellations and the cost of converting far to near fields.
 
 Floating-point results are diagnostics. The conditional proofs do not depend on them.
 
@@ -831,6 +838,23 @@ hard rival by a reference-dependent finite prefix, at any frequency.
 really can have unbounded gain while its exterior stays connected.
 This provides no equal plane-wave columns, and its interior forcing
 does not demonstrate the required amplification of remote sources.
+
+### Many-channel follow-up: fixed normal dipoles on a changed wall
+
+A point of a replaced reference wall is in the rival's fluid. A dipole
+placed there, normal to the reference wall, has zero far field at the
+negative of each matched incidence. Its local Green flux is nevertheless
+exactly one. Several separated marks give independent fluxes, so no
+fixed-dimensional space of exceptional responses suffices. [Proof,
+planar exponential bound and higher-dimensional sampling condition](hard-many-return-channels.md)
+
+**Worked:** the dipole locations, source loads and flux circles stay
+fixed as more columns match. In 2D even clustered angles give the
+exponential bound. **What failed:** a full-resolvent singular-value
+count alone is insufficient. A sequence of nearly sealed smooth
+dumbbell cells in one fixed enclosure has arbitrarily many divergent
+channels at the very same frequency for loads *inside* the cells.
+This gives no collision for the prescribed incident waves.
 
 ## What is still missing
 
