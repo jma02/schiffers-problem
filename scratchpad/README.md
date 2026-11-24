@@ -6,8 +6,14 @@ specified incident directions separately. A finite set of incident
 directions does not give an open set in the product of spheres, so the
 analytic-continuation remark in the PDF does not give the answer.
 
-**Current focus: sound-soft, one prescribed plane wave.** On the
-[planar exact double-resonance locus](soft-pocket-resonance-locus.md),
+**Current focus: sound-soft, one prescribed plane wave.** A fixed
+analytic planar pocket must have [a positive-capacity obstruction
+to Schwarz reflection](soft-pocket-schwarz-capacity.md). This excludes
+[quadrature domains and isolated essential reflection singularities](soft-pocket-schwarz-examples.md)
+at all frequencies. [Keeping several reflection branches](soft-pocket-lemniscate.md)
+also excludes connected rational lemniscates that pass the single-valued
+test. There is a [same-column far-field consequence](soft-one-column-antipodal-gap.md).
+On the [planar exact double-resonance locus](soft-pocket-resonance-locus.md),
 impossible pocket geometries are dense, even keeping inner walls fixed.
 The [escape-path criterion](soft-pocket-shadow.md) handles attached
 as well as detached pockets and needs no shape bound on the background.
@@ -175,6 +181,7 @@ Run from the workspace root:
 - Soft angular tests: `python3 -I scratchpad/soft_confocal_control.py` (NumPy/SciPy). Checks the conormal trace kernel defect, physical rotation jets and two confocal triaxial walls for one coherent illumination.
 - Soft conormal/copy tests: `python3 -I scratchpad/soft_relabel_control.py` (NumPy/SciPy). Compares charts for the same resonant wall and checks rigid-copy far fields and shift multiplicities.
 - Soft pocket-edge test: `python3 -I scratchpad/soft_pocket_edge_control.py` (NumPy/SciPy). Checks three independent eigenvalue controls against a pullback Ritz solve and tests a two-sided singular chart of a genuine disk.
+- Soft Schwarz-capacity test: `python3 -I scratchpad/soft_schwarz_capacity_control.py` (NumPy/SciPy). Checks atomic growth, Hankel winding, reflected strip area, Cassini branching, the antipodal gap and a coherent periodic doublet.
 
 Floating-point results are diagnostics. The conditional proofs do not depend on them.
 
@@ -959,6 +966,42 @@ some of the forbidden domains have full rank for *every* chart.
 A badly continued parametrisation alone proves nothing when its two
 characteristic coordinates are both singular. Density at exact
 resonance is not exclusion of each individual pocket.
+
+### Sound-soft follow-up: constrain the reflection of a fixed pocket
+
+On an analytic planar pocket \(W\) the wall Schwarz function agrees
+with \(\bar z\). If a physical traveling plane produces this pocket,
+every compact interior cut off which the wall germs become one
+meromorphic function has planar \(H^1\) capacity at least \(c>0\),
+uniformly over cuts for that fixed configuration. An angular measure
+containing even one atom forces the same obstruction. [Lifted-strip
+proof](soft-pocket-schwarz-capacity.md). This excludes multiply
+connected quadrature pockets and conformal disk maps meromorphic in
+the whole finite parameter plane. For a proper \(m\)-sheet cover the
+necessary condition is \(m\log(e+m){\rm Cap}(K)\ge c\) when no sheet
+can leak through the pocket wall into the primary exterior.
+[Rational lemniscates and a sharp Cassini cut](soft-pocket-lemniscate.md).
+
+**Worked:** the incident atom grows exponentially along parallel
+complex-coordinate paths. Tracking the *variation* of the source
+logarithms bounds the continued Hankel layers by a polynomial times
+\(e^{C\sqrt T}\) on enough paths, even at a wall attachment. For a
+single measured column \(F\), one actual soft component in either
+excluded class forces a [strict antipodal inequality](soft-one-column-antipodal-gap.md)
+at every frequency; \(-\omega\) is an observation, not a second
+illumination.
+
+**What failed:** there are [exact periodic coherent doublets](soft-pocket-schwarz-examples.md)
+with positive reflection-carrier size which cannot be pockets of a
+single plane wave at the retained eigenvalue. At a Cassini oval the
+size is exactly the capacity of the segment joining the two foci,
+yet keeping the two reflection branches excludes the oval. General
+algebraic walls need not keep every reflected sheet in the fluid.
+After 23 circuits a principal-sheet Hankel calculation missed by
+\(33.17\); with the continued logarithm the error was
+\(1.1\cdot10^{-8}\). The coherent doublet's held-out companion trace
+dropped from \(4.16\cdot10^{-6}\) to \(1.16\cdot10^{-11}\) on refinement;
+neither number is an exact eigenvalue or wall certificate.
 
 ## What is still missing
 
