@@ -6,6 +6,13 @@ specified incident directions separately. A finite set of incident
 directions does not give an open set in the product of spheres, so the
 analytic-continuation remark in the PDF does not give the answer.
 
+**Current focus: sound-soft, one prescribed plane wave.** A
+[pocket-mode test](soft-pocket-outgoing-completion.md) uses a single
+real mode at an exact double Dirichlet eigenvalue to determine the
+missing outgoing quadrature when its standing-wave continuation is
+known. It excludes some detached pockets even after imposing exact
+lossless energy balance. It does not settle unrestricted uniqueness.
+
 **One-wave uniqueness for generic references:** fix any single \(k,d\)
 in advance. In every dimension \(N\ge2\), a residual set of nonempty
 shapes is determined against **every** admissible competitor, for
@@ -155,6 +162,7 @@ Run from the workspace root:
 - Experiments 35-36: `python3 -I scratchpad/capacity_control.py` (NumPy/SciPy). Compares static and dynamic layer potentials and solves a coupled scattering test for a dilute cloud.
 - Experiments 37-38: `python3 -I scratchpad/hard_trace_control.py` (NumPy/SciPy). Tests a synthesized Neumann trace, a divided gradient frame, thin resonant annuli and the approaching Green-function pole.
 - Many-channel test: `python3 -I scratchpad/wall_dipole_control.py` (NumPy/SciPy). Checks wall-dipole flux, reciprocity, exact angular cancellations and the cost of converting far to near fields.
+- Soft pocket test: `python3 -I scratchpad/soft_pocket_completion.py` (NumPy/SciPy). Checks optical normalization on a physical disk, local versus exterior incoming coefficients, a tuned doublet and a nonsymmetric wall variation.
 
 Floating-point results are diagnostics. The conditional proofs do not depend on them.
 
@@ -855,6 +863,26 @@ count alone is insufficient. A sequence of nearly sealed smooth
 dumbbell cells in one fixed enclosure has arbitrarily many divergent
 channels at the very same frequency for loads *inside* the cells.
 This gives no collision for the prescribed incident waves.
+
+### Soft pocket follow-up: reconstruct the missing quadrature
+
+An exact double Dirichlet eigenvalue allows both phases of the physical
+field, but does not make them a traveling-wave solution. If one real
+pocket mode is a standing plane plus a known real Herglotz wave, it
+fixes the possible incidence axis and scattered far field. For a
+regular wave from finitely many real monopole weights, this determines
+the full exterior wave explicitly. [Optical and one-point tests;
+exact doublets with no Euclidean symmetries](soft-pocket-outgoing-completion.md)
+
+**Worked:** strictly convex analytic proposed pockets can retain their
+exact double eigenvalue and pass the lossless optical theorem, yet fail
+the imaginary Dirichlet trace at one point for both possible incidences.
+In the finite-array control the companion error fell to \(2\cdot10^{-10}\)
+while the missing trace stayed 0.06. **What failed:** fitting incoming
+coefficients on a circle surrounding only the pocket can mislabel
+even a pure outgoing field scattered by an actual disk. For arbitrary
+pockets there is not yet a proof that a real mode has the required
+continuation, and a source array is not an impenetrable obstacle.
 
 ## What is still missing
 
