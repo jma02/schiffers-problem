@@ -6,8 +6,12 @@ specified incident directions separately. A finite set of incident
 directions does not give an open set in the product of spheres, so the
 analytic-continuation remark in the PDF does not give the answer.
 
-**Current focus: sound-soft, one prescribed plane wave.** A
-[pocket-mode test](soft-pocket-outgoing-completion.md) uses a single
+**Current focus: sound-soft, one prescribed plane wave.** A hypothetical
+discrepancy cannot be [a solid ellipsoid or a confocal shell](soft-confocal-pocket-operator.md)
+in any dimension, even if it touches the physical obstacle. Two tests
+on a general proposed pocket use [only interior modes](soft-pocket-angular-rank.md)
+or, for a smooth sphere-parametrised wall, [only their normal derivatives](soft-pocket-trace-rigidity.md).
+The earlier [pocket-mode test](soft-pocket-outgoing-completion.md) uses a single
 real mode at an exact double Dirichlet eigenvalue to determine the
 missing outgoing quadrature when its standing-wave continuation is
 known. It excludes some detached pockets even after imposing exact
@@ -163,6 +167,7 @@ Run from the workspace root:
 - Experiments 37-38: `python3 -I scratchpad/hard_trace_control.py` (NumPy/SciPy). Tests a synthesized Neumann trace, a divided gradient frame, thin resonant annuli and the approaching Green-function pole.
 - Many-channel test: `python3 -I scratchpad/wall_dipole_control.py` (NumPy/SciPy). Checks wall-dipole flux, reciprocity, exact angular cancellations and the cost of converting far to near fields.
 - Soft pocket test: `python3 -I scratchpad/soft_pocket_completion.py` (NumPy/SciPy). Checks optical normalization on a physical disk, local versus exterior incoming coefficients, a tuned doublet and a nonsymmetric wall variation.
+- Soft angular tests: `python3 -I scratchpad/soft_confocal_control.py` (NumPy/SciPy). Checks the conormal trace kernel defect, physical rotation jets and two confocal triaxial walls for one coherent illumination.
 
 Floating-point results are diagnostics. The conditional proofs do not depend on them.
 
@@ -883,6 +888,34 @@ coefficients on a circle surrounding only the pocket can mislabel
 even a pure outgoing field scattered by an actual disk. For arbitrary
 pockets there is not yet a proof that a real mode has the required
 continuation, and a source array is not an impenetrable obstacle.
+
+### Sound-soft follow-up: test a pocket without continuing its modes to infinity
+
+A single plane wave forces [two independent families of rotational
+derivatives](soft-pocket-angular-rank.md) on every interior ball of a
+discrepancy. On a smooth wall parametrised by the sphere, the outgoing
+continuation of the modes is not needed even for the [finite conormal
+Gram test](soft-pocket-trace-rigidity.md). Its rank must be at least two.
+Making the full Fourier trace normal would rule out the pocket, but
+the diagonal of its commutator shows this happens only for ellipsoids
+with an appropriate parametrisation.
+
+**Worked:** a global Cartesian operator preserves Dirichlet traces on
+confocal quadrics. Every interior eigenfunction of a solid ellipsoid
+has a smooth Herglotz density. Even for a shell, where entire extension
+can fail, a true returning density must lie in a finite smooth angular
+space: it cannot be a single plane wave. [Proof and spectral bound](soft-confocal-pocket-operator.md)
+
+**What failed:** this reasoning cannot exclude a coherent superposition
+in place of the prescribed plane. In every triaxial pencil there is
+one smooth positive density producing exactly zero scattering from
+infinitely many nested ellipsoids. A direct quadrature at \(k=1\) gave
+two short radii \(2.55044,5.97956\); increasing the angular cut from
+6 to 14 reduced the off-grid wall error from \(9.2\cdot10^{-6}\) to
+\(2.8\cdot10^{-15}\). Exchanging two axes instead gave an error
+of \(0.376\). The numerical check is not the existence proof. For
+arbitrary pockets a full-rank Gram test is consistent with a physical
+field, but does not establish one.
 
 ## What is still missing
 
