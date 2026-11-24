@@ -6,7 +6,16 @@ specified incident directions separately. A finite set of incident
 directions does not give an open set in the product of spheres, so the
 analytic-continuation remark in the PDF does not give the answer.
 
-**Current focus: sound-soft, one prescribed plane wave.** No
+**Current focus: sound-soft, one prescribed plane wave.** In every
+dimension an [arbitrary fixed pocket has at most countably many
+realizing incident directions](soft-pocket-direction-catalogue.md) over
+all backgrounds; at an exact double eigenvalue at most **one oriented
+direction** is possible over convex backgrounds. In the plane,
+[univalent polynomial images of lemniscate lobes](soft-mapped-pocket-angular-type.md)
+would require a returning measure with factorially decaying Fourier
+coefficients in both directions. This excludes a [fixed analytic,
+non-lemniscate doublet with positive cut capacity](soft-mapped-cassini-doublet.md).
+No
 [individual bounded rational lemniscate lobe](soft-lemniscate-pocket-growth.md)
 at a regular level off infinity can be a planar pocket, even if
 the other lobes are blocked by the actual obstacle. For a real
@@ -14,8 +23,7 @@ lemniscate *scatterer*, its [continuation atlas](soft-lemniscate-continuation.md
 restricts all matching rivals, not just nested ones. A [first-contact
 test](soft-characteristic-first-contact.md) also distinguishes a planar
 wall with no analytic arc from [every semialgebraic soft rival](soft-algebraic-wall-blockers.md).
-A fixed
-analytic planar pocket must have [a positive-capacity obstruction
+A fixed analytic planar pocket must have [a positive-capacity obstruction
 to Schwarz reflection](soft-pocket-schwarz-capacity.md). This excludes
 [quadrature domains and isolated essential reflection singularities](soft-pocket-schwarz-examples.md)
 at all frequencies. [Keeping several reflection branches](soft-pocket-lemniscate.md)
@@ -191,6 +199,7 @@ Run from the workspace root:
 - Soft pocket-edge test: `python3 -I scratchpad/soft_pocket_edge_control.py` (NumPy/SciPy). Checks three independent eigenvalue controls against a pullback Ritz solve and tests a two-sided singular chart of a genuine disk.
 - Soft Schwarz-capacity test: `python3 -I scratchpad/soft_schwarz_capacity_control.py` (NumPy/SciPy). Checks atomic growth, Hankel winding, reflected strip area, Cassini branching, the antipodal gap and a coherent periodic doublet.
 - Soft contact and transport tests: `python3 -I scratchpad/soft_first_contact_control.py` (NumPy/SciPy). Checks the missing characteristic edge, noncommuting cubic root permutations, exact anchor-shift order, tail row sizes, a boundary-root cone and a fractional wall germ.
+- Soft mapped-pocket tests: `python3 -I scratchpad/soft_mapped_pocket_control.py` (NumPy/SciPy). Checks dipole splitting in two parity pencils, Schwarz monodromy, the two-stage characteristic inverse and the angular tail tests.
 
 Floating-point results are diagnostics. The conditional proofs do not depend on them.
 
@@ -1055,6 +1064,34 @@ restrictions concern the exact given geometry; no uniform growth
 bounds as rational levels approximate an arbitrary wall have been
 proved, and non-lemniscate discrepancies remain possible by these
 tests.
+
+### Sound-soft follow-up: half-order growth and an unrestricted incidence list
+
+The [mapped-pocket proof](soft-mapped-pocket-angular-type.md) bounds a
+moving characteristic shift by first solving on a triangle and then
+reconstructing the opposite edge on the full square. The cost depends
+on the square root of the product of the two path lengths, rather than
+on either length alone. This yields \(Ce^{C\sqrt{r}}\) on four access
+rays and bounds both signs of the incoming angular Fourier moments by
+\(CB^{|j|}/|j|!\). Even a smooth beam supported on a proper arc fails
+this necessary condition; the disk's uniform returning density does not.
+For a [non-lemniscate image oval](soft-mapped-cassini-doublet.md) the
+quadratic leading control \(s(e)=-e^2+O(e^3)\) keeps the dipole
+exactly double. The upper-triangle and full-square reconstruction
+check reduced its endpoint error from \(2.73\,10^{-5}\) to
+\(1.71\,10^{-6}\) on fourfold mesh refinement.
+
+The [direction catalogue](soft-pocket-direction-catalogue.md) does
+not assume an analytic wall or regular seams. Group physical
+realizations by a common escape passage and count the standing
+incident modes and outgoing columns separately. At multiplicity
+two or three even the background/direction pairs are countable;
+every connected Euclidean symmetry group of such a pocket must fix
+its background. With convex backgrounds, hemisphere packing gives
+a deterministic finite bound in every multiplicity. These tests
+are for a *fixed pocket*. They do not eliminate the one possible
+direction of a nonsymmetric convex-background doublet or make the
+uncountable collection of all possible discrepancies countable.
 
 ## What is still missing
 
