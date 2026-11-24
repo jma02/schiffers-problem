@@ -6,7 +6,12 @@ specified incident directions separately. A finite set of incident
 directions does not give an open set in the product of spheres, so the
 analytic-continuation remark in the PDF does not give the answer.
 
-**Current focus: sound-soft, one prescribed plane wave.** A hypothetical
+**Current focus: sound-soft, one prescribed plane wave.** On the
+[planar exact double-resonance locus](soft-pocket-resonance-locus.md),
+impossible pocket geometries are dense, even keeping inner walls fixed.
+The [escape-path criterion](soft-pocket-shadow.md) handles attached
+as well as detached pockets and needs no shape bound on the background.
+Density does not rule out the limiting geometry. A hypothetical
 discrepancy cannot be [a solid ellipsoid or a confocal shell](soft-confocal-pocket-operator.md)
 in any dimension, even if it touches the physical obstacle. Two tests
 on a general proposed pocket use [only interior modes](soft-pocket-angular-rank.md)
@@ -168,6 +173,8 @@ Run from the workspace root:
 - Many-channel test: `python3 -I scratchpad/wall_dipole_control.py` (NumPy/SciPy). Checks wall-dipole flux, reciprocity, exact angular cancellations and the cost of converting far to near fields.
 - Soft pocket test: `python3 -I scratchpad/soft_pocket_completion.py` (NumPy/SciPy). Checks optical normalization on a physical disk, local versus exterior incoming coefficients, a tuned doublet and a nonsymmetric wall variation.
 - Soft angular tests: `python3 -I scratchpad/soft_confocal_control.py` (NumPy/SciPy). Checks the conormal trace kernel defect, physical rotation jets and two confocal triaxial walls for one coherent illumination.
+- Soft conormal/copy tests: `python3 -I scratchpad/soft_relabel_control.py` (NumPy/SciPy). Compares charts for the same resonant wall and checks rigid-copy far fields and shift multiplicities.
+- Soft pocket-edge test: `python3 -I scratchpad/soft_pocket_edge_control.py` (NumPy/SciPy). Checks three independent eigenvalue controls against a pullback Ritz solve and tests a two-sided singular chart of a genuine disk.
 
 Floating-point results are diagnostics. The conditional proofs do not depend on them.
 
@@ -916,6 +923,42 @@ two short radii \(2.55044,5.97956\); increasing the angular cut from
 of \(0.376\). The numerical check is not the existence proof. For
 arbitrary pockets a full-rank Gram test is consistent with a physical
 field, but does not establish one.
+
+### Sound-soft follow-up: exclude a pocket without splitting its resonance
+
+At every analytic planar Dirichlet pocket with an exactly double
+eigenvalue \(k^2\), there are arbitrarily close analytic pockets
+retaining **the very same double eigenvalue and spectral indices**
+which no physical soft obstacle can carry, even at a different
+frequency. Three outer wall displacements pin the full symmetric
+cluster matrix, independently of zeros of the normal derivatives;
+inner holes can stay fixed. A fourth perturbation introduces a
+one-sided complex natural boundary. Following the physical escape
+path outward while its reflected characteristic stays in the pocket
+rules out a zero wall. Other wall portions may touch the obstacle.
+[Proof on the resonance locus](soft-pocket-resonance-locus.md) and
+[explicit near-disk example and two-sided negative control](soft-pocket-shadow.md).
+
+Two independent checks sharpen the scope. [Transport of a signed
+conormal](soft-adapted-conormal.md) makes the rank test reject a known
+nonelliptical doublet; generic charts of that identical wall have full
+rank. In each fixed chart there are at most four defective origins
+at a doublet. [Translated copies in a single physical field](soft-repeated-pockets.md)
+require multiplicity at least twice their number when the pulled-back
+fluid regions have a common path to infinity; two copies already fail
+at a doublet in any convex background.
+
+**Worked:** a conformal Ritz control changed an unpinned \(0.00914\)
+spectral split to a doublet within \(1.1\cdot10^{-13}\) of the target
+in the 68-mode calculation. The independent Hadamard matrix agreed
+to \(7.1\cdot10^{-9}\). On the other wall, signed transport gave a
+\(2\cdot10^{-16}\) least measured response instead of \(0.0275\) in
+a perturbed chart. Exact pinning and exclusion are proved analytically.
+**What failed:** full conormal rank is not evidence of realizability;
+some of the forbidden domains have full rank for *every* chart.
+A badly continued parametrisation alone proves nothing when its two
+characteristic coordinates are both singular. Density at exact
+resonance is not exclusion of each individual pocket.
 
 ## What is still missing
 
