@@ -6,7 +6,15 @@ specified incident directions separately. A finite set of incident
 directions does not give an open set in the product of spheres, so the
 analytic-continuation remark in the PDF does not give the answer.
 
-**Current focus: sound-soft, one prescribed plane wave.** A fixed
+**Current focus: sound-soft, one prescribed plane wave.** No
+[individual bounded rational lemniscate lobe](soft-lemniscate-pocket-growth.md)
+at a regular level off infinity can be a planar pocket, even if
+the other lobes are blocked by the actual obstacle. For a real
+lemniscate *scatterer*, its [continuation atlas](soft-lemniscate-continuation.md)
+restricts all matching rivals, not just nested ones. A [first-contact
+test](soft-characteristic-first-contact.md) also distinguishes a planar
+wall with no analytic arc from [every semialgebraic soft rival](soft-algebraic-wall-blockers.md).
+A fixed
 analytic planar pocket must have [a positive-capacity obstruction
 to Schwarz reflection](soft-pocket-schwarz-capacity.md). This excludes
 [quadrature domains and isolated essential reflection singularities](soft-pocket-schwarz-examples.md)
@@ -182,6 +190,7 @@ Run from the workspace root:
 - Soft conormal/copy tests: `python3 -I scratchpad/soft_relabel_control.py` (NumPy/SciPy). Compares charts for the same resonant wall and checks rigid-copy far fields and shift multiplicities.
 - Soft pocket-edge test: `python3 -I scratchpad/soft_pocket_edge_control.py` (NumPy/SciPy). Checks three independent eigenvalue controls against a pullback Ritz solve and tests a two-sided singular chart of a genuine disk.
 - Soft Schwarz-capacity test: `python3 -I scratchpad/soft_schwarz_capacity_control.py` (NumPy/SciPy). Checks atomic growth, Hankel winding, reflected strip area, Cassini branching, the antipodal gap and a coherent periodic doublet.
+- Soft contact and transport tests: `python3 -I scratchpad/soft_first_contact_control.py` (NumPy/SciPy). Checks the missing characteristic edge, noncommuting cubic root permutations, exact anchor-shift order, tail row sizes, a boundary-root cone and a fractional wall germ.
 
 Floating-point results are diagnostics. The conditional proofs do not depend on them.
 
@@ -1002,6 +1011,50 @@ After 23 circuits a principal-sheet Hankel calculation missed by
 \(1.1\cdot10^{-8}\). The coherent doublet's held-out companion trace
 dropped from \(4.16\cdot10^{-6}\) to \(1.16\cdot10^{-11}\) on refinement;
 neither number is an exact eigenvalue or wall certificate.
+
+### Sound-soft follow-up: continue through a sheet change or a first wall hit
+
+For one selected bounded lobe of a regular rational lemniscate
+\(\{|R|<1\}\), with \(|R(\infty)|\ne1\), continue the interior
+Dirichlet mode instead of trying to keep both wall coordinates
+clear of the physical material. On every tested path one characteristic
+edge with the other coordinate held fixed grows more slowly than
+\(e^{\eta S}\) for every positive exponential rate (in the sense
+of a \(C_\eta e^{\eta S}\) bound). The prescribed plane has positive
+rate on its own growth ray. This [excludes even one detached or
+attached lobe](soft-lemniscate-pocket-growth.md) against arbitrary
+backgrounds. Different admissible selections of components from
+one fixed level can never match.
+
+For an actual planar scatterer formed by selected polynomial
+sublevel components, any equal-data \(C^2\) rival must have analytic
+walls off a [finite known set](soft-lemniscate-continuation.md).
+If the rival is \(C^\infty\), only the polynomial's own zeros
+can be nonanalytic. This does not require nesting. If the rival is
+strictly inside a single rational sublevel Jordan solid, every
+\(C^\infty\) rival wall must be analytic everywhere; for a polynomial,
+every enclosed zero must actually be in the rival's **open** material,
+not just in its closure. A separate [algebraic-arc theorem](soft-algebraic-wall-blockers.md)
+rules out all semialgebraic rivals of any planar reference with
+nowhere-analytic boundary.
+
+**Worked:** a finite regular contact determines both [physical
+characteristic edges](soft-characteristic-first-contact.md), because
+one real quadrature regenerates its conjugate edge on the correct
+path. Loops can permute the two algebraic root lists differently;
+integral equations retain the old histories instead of relabelling
+the returned values as physical. On a cubic the two tested loop
+orders give opposite three-cycles. The anchor recentering identity
+agreed to \(2.1\cdot10^{-15}\); reversing the operator order missed
+by \(0.58\). These numerical checks are not the exclusion proof.
+
+**What failed / remains:** a local real scalar field can have a
+\(C^2\), non-\(C^3\) wall with an \(x^{5/2}\) half-germ on a
+two-sheet cover. It is not a physical collision. The shape
+restrictions concern the exact given geometry; no uniform growth
+bounds as rational levels approximate an arbitrary wall have been
+proved, and non-lemniscate discrepancies remain possible by these
+tests.
 
 ## What is still missing
 
