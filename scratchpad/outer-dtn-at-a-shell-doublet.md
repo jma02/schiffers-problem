@@ -36,7 +36,7 @@ At \(m=2\) and indefinite \(H\), put \(J_d=R+kM(d)\). Every surviving direction 
   \operatorname{tr}((\operatorname{adj}H)J_d)=0.
  \tag{4}
 \]
-These follow by expanding \(\det(H+iJ_d)=0\). The second equation is affine in \(d\). A nonconstant affine condition leaves at most two points of the incident circle before the determinant check. If \(H=0\), (3) and the independence of \(u,v\) instead force \(R+kM(d)=0\) as a matrix. The matrices in (3) only test the boundary equation against \(Q\). A candidate passing them is tested by the full residual (1).
+These follow by expanding \(\det(H+iJ_d)=0\). The second equation is affine in \(d\). In dimension two a nonconstant affine condition leaves at most two points of the incident circle before the determinant check. In higher dimensions the affine condition can leave an \((n-2)\)-sphere. If \(H=0\), (3) and the independence of \(u,v\) instead force \(R+kM(d)=0\) as a matrix. The matrices in (3) only test the boundary equation against \(Q\). A candidate passing them is tested by the full residual (1).
 
 ## The outer boundary calculation
 
