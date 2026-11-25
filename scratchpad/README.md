@@ -6,6 +6,13 @@ specified incident directions separately. A finite set of incident
 directions does not give an open set in the product of spheres, so the
 analytic-continuation remark in the PDF does not give the answer.
 
+**Latest certified small-reference result (2D sound-soft):** if the
+reference lies in a disk with \(kR<0.92\), one prescribed wave identifies
+it against **all** admissible soft rivals. A sharper trace-energy estimate
+and completed square replace experiment 50's exploratory \(0.37\) bound;
+all infinite tails are included in an exact rational certificate.
+[Proof and reproduction](quantitative-trace.md)
+
 **One-wave uniqueness for generic references:** fix any single \(k,d\)
 in advance. In every dimension \(N\ge2\), a residual set of nonempty
 shapes is determined against **every** admissible competitor, for
@@ -115,7 +122,7 @@ Experiment 33 removes that core entirely throughout \(0<ka\le1\).
 | Planar hard reference whose exterior Neumann arcs (common gradient lines of \(\Re u,\Im u\)) enclose no bounded region; rival arbitrary hard | The rival lies inside the reference. For the disk this plus two interior conditions gives uniqueness; numerically all hold for \(ka\le10\), certified only for \(ka\le1\). [Neumann arcs](neumann-arcs.md) |
 | Hard reference in \(N=2,3\) with no relatively open analytic boundary patch; \(k<k_0(D)\); rival arbitrary hard | **Every** prescribed direction identifies it with one wave. Explicit class, not residual; \(k_0\) depends on \(D\). [Low-frequency identification](low-frequency-identification.md) |
 | 3D soft reference with \(k\,\operatorname{cap}(\bar D)/(4\pi)\le1/6\); rival arbitrary soft | One prescribed wave suffices with no diameter bound, even on the reference. [Capacity proof](capacity-control.md) |
-| 2D soft reference in a disk of radius \(R\) with \(kR\le0.08\); rival arbitrary soft | One prescribed wave suffices; certified in exact arithmetic. [Small planar obstacles](soft-small-2d.md) |
+| 2D soft reference in a disk of radius \(R\) with \(kR<0.92\); rival arbitrary soft | One prescribed wave suffices; certified in exact rational arithmetic. [Trace-energy proof](quantitative-trace.md) (earlier [0.08 bound](soft-small-2d.md)) |
 | The reference is a 2D soft disk, \(0<ka<j_{1,1}=3.8317\); rival arbitrary soft | One prescribed wave identifies it; computer-assisted (no exterior zeros, then \(\lambda_2\) monotonicity). [Soft disk](soft-disk-2d.md) |
 | 3D soft reference in sufficiently dilute balls of radii \(a\), \(ka\le1/10\); rival arbitrary soft | One prescribed wave suffices with no total capacity or component-count restriction. [Coupled estimate](cluster-enclosure.md) |
 | A known regular \(p\)-parameter shape family | Almost every preselected \(2p+1\) incidence/observation pairs distinguish the entire family, for either condition. Not every prescribed list. [Dimension argument](finite-models.md) |
@@ -160,6 +167,7 @@ Run from the workspace root:
 - Experiment 43: `python3 -I scratchpad/ellipse_criterion.py` (NumPy/SciPy, about 10 min; floating point). `scratchpad/ellipse_neumann_arcs.py` holds the MFS solver.
 - Experiment 40: `python3 -I scratchpad/pocket_search.py 16` (NumPy/SciPy, about 1–3 h on 8 cores; floating-point search, not a proof).
 - Experiment 39: `python3 -I scratchpad/disk_allka_probe.py` (NumPy/SciPy, floating-point evidence only, about 12 s).
+- Experiment 51: `python3 -I scratchpad/quantitative_m2_cert.py` (standard library, exact rational certificate, under 1 s); `.venv/bin/python -I scratchpad/quantitative_m2_cert_check.py` (independent NumPy/SciPy checks and negative controls).
 
 Floating-point results are diagnostics. The conditional proofs do not depend on them.
 
@@ -1050,11 +1058,34 @@ best-approximation rate (Bernstein–Walsh) is exactly the continuation rate, so
 comparison is circular. BKKP is also non-effective. **Theorem U (proved):** for
 kR₁ < j₀,₁, every soft D with D̄ ⊂ B_{R₁} has H¹ norm of u and all Hankel
 coefficients β_n bounded independently of D (coercivity with the outgoing DtN map;
-Faber–Krahn makes j₀,₁ the natural threshold). Consequences (float-level,
-20-digit mpmath, **not yet interval-certified**): for kR < j₀,₁, u has no zeros
-on |x| ≥ ρ(kR), so no pockets there; and one wave identifies every 2D soft obstacle
-with **kR < 0.37** among all soft rivals (experiment 44 had 0.08). Open: whether
+Faber–Krahn makes j₀,₁ the natural threshold). The bound implies a uniform
+zero-free region for kR < j₀,₁. Its tabulated radii and proposed **kR < 0.37**
+uniqueness threshold were exploratory 20-digit mpmath calculations: review
+found an omitted forcing tail and an unproved tail-weight estimate.
+Experiment 51 supplies a stronger exact certificate. Open: whether
 sup_D sup_{|x|=R₁}|u^s| is finite for kR ≥ j₀,₁. [Write-up](quantitative-m2.md)
+
+### 51. Exact one-wave uniqueness for every soft reference with kR < 0.92
+
+Minimize the interior Helmholtz energy at fixed outer trace, then complete
+the square in Green's identity. The trace lies in an explicit weighted
+Hilbert-space ball. Its center cancels half of the incident trace, giving
+a sharper obstacle-independent scattered-field estimate than experiment 50.
+[Proof and certificate](quantitative-trace.md)
+
+**Worked:** at \(kR_1=23/25\), mixing parameter \(\lambda=3/2\), and
+\(k\rho=19/5<j_{1,1}\), exact rational intervals prove
+\(\sup_{|x|\ge\rho}|u^s|<999/1000\). This encloses every soft rival in
+\(B_\rho\); two independent real Dirichlet eigenfunctions exclude a
+discrepancy. One prescribed wave therefore identifies every planar soft
+reference with **\(kR<0.92\)**, with no size restriction on its rival.
+The certificate includes all three infinite tails and proves the required
+Bessel-zero inequality without tabulated zeros. Independent derivation,
+rational replication, exact-disk diagnostics and negative controls pass.
+
+**Still open:** the constant is not optimized, and this method does not
+settle unrestricted-size references, hard rivals, or the large-radius
+uniform-bound question from experiment 50.
 
 ## What is still missing
 

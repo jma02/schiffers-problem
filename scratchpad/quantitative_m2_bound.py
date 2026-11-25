@@ -4,7 +4,12 @@ valid for kR < j_{0,1}.  See quantitative-m2.md, Section 3.
 Units k = 1.  x1 = k R1 with R < R1, x1 < j01.  lam >= 0 is the mixing parameter
 (Re a - lam Im a).  Everything is mode-separated on the disk B_{R1}.
 
-Outputs, for given t = kR:
+Exploratory floating-point implementation, not a certificate: the G^2 sum
+omits its infinite tail, and the original tail-weight estimate below was
+not proved.  For a fully certified, sharper small-reference result use
+quantitative_m2_cert.py and quantitative-trace.md (kR < 0.92).
+
+Diagnostic outputs, for given t = kR:
   theta  coercivity constant,  E  bound on (sum_n 2 pi h_n |u_n(R1)|^2)^(1/2),
   P      a radius k*rho such that |u^s| < 1 on |x| >= rho (so u has no zeros there).
 Run:  python -I quantitative_m2_bound.py

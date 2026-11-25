@@ -1,13 +1,23 @@
 # Quantitative M2 and far-zone pockets of the 2D soft one-wave problem
 
+**Continuation:** [the completed-square trace bound](quantitative-trace.md)
+now proves one-wave uniqueness for **\(kR<0.92\)** with an exact rational
+certificate. It supersedes this note's exploratory \(0.37\) calculation.
+Review found that `quantitative_m2_bound.py` omitted the infinite tail of
+\(G^2\) and assumed a tail-weight lower bound without proof. Its numerical
+tables below remain diagnostics, not certified upper bounds. The new
+certificate includes all tails and avoids Robin-root calculations.
+
 **Question.** Target claim (T): for every sound-soft obstacle \(D\subset B_R\subset\mathbb R^2\), the total
 field \(u=e^{ikx\cdot d}+u^s\) has no pocket (a bounded \(W\) with \(u=0\) on \(\partial W\)) inside
 \(\{|x|\ge\rho\}\), for some explicit \(\rho=\rho(R,k)\). The proposed route: truncate the outgoing
 expansion, prove an effective form of Theorem M2 ([theorem-m2d.md](theorem-m2d.md)), and compare
 rates.
 
-**Labels.** [P] proved here. [P mod X] proved with X as the only outside input. [P+F] proved, with
-finitely many Bessel values evaluated in 20-digit mpmath floating point (not interval arithmetic).
+**Labels.** [P] proved here. [P mod X] proved with X as the only outside input.
+[P+F] an analytic estimate evaluated experimentally in 20-digit mpmath floating point;
+the old implementation has the tail gaps noted above, so this label does not
+certify a numerical inequality.
 [H] heuristic. [N] numerical.
 
 Scripts: `quantitative_m2_bound.py` (about 12 min) and `quantitative_m2_check.py` (output `quantitative_m2_check.txt`). Run with python -I and mpmath. Results are in §3.4.
@@ -18,9 +28,9 @@ Scripts: `quantitative_m2_bound.py` (about 12 min) and `quantitative_m2_check.py
 |---|---|
 | BKKP (arXiv:2610.28477) is **non-effective**; no effective Bessel Ax–Schanuel or zero count usable here exists in the literature I checked | literature, §1 |
 | The truncation + effective-M2 route is **circular**. The needed lower bound \(\varepsilon(N)\gg(R/\rho)^N\), uniform in the coefficients, is *equivalent* to (T) itself | [P] (precise form in §2) |
-| **Uniform energy bound** for all soft \(D\subset B_R\) whenever \(kR<j_{0,1}=2.4048\): \(\|u\|_{H^1(B_{R_1}\setminus D)}\) and all \(\beta_n\) bounded independently of \(D\), with explicit constants | **[P]** (§3); explicit constants [P+F] |
-| **(T) for \(kR<j_{0,1}\)**, in the strong form \(u\neq0\) on \(\{|x|\ge\rho(kR)\}\), so no pocket, closed nodal curve, nodal arc or even a single zero there; \(\rho\) explicit (table §3.4) | **[P+F]** |
-| Corollary: one-wave uniqueness for every soft reference with \(kR<0.37\) (soft-small-2d had 0.08) | [P+F] |
+| **Uniform energy bound** for all soft \(D\subset B_R\) whenever \(kR<j_{0,1}=2.4048\): \(\|u\|_{H^1(B_{R_1}\setminus D)}\) and all \(\beta_n\) bounded independently of \(D\), with explicit constants | **[P]** (§3); numerical evaluations exploratory |
+| **(T) for \(kR<j_{0,1}\)**, in the strong form \(u\neq0\) outside some uniform radius | **[P]** from (B) and decay; radii in table §3.4 exploratory |
+| Corollary: one-wave uniqueness for every soft reference with \(kR<0.37\) | Exploratory here; superseded by the [exact 0.92 certificate](quantitative-trace.md) |
 | For \(kR>j_{0,1}\) the \(H^1\) bound fails: near-resonant cavities | [H], standard physics |
 | Uniform bound on \(\sup_{|x|=R_1}|u^s|\) (or on \(\beta_n\)) for \(kR>j_{0,1}\) | **open**. This is the precise block for (T) at large \(kR\) (§4) |
 
@@ -217,7 +227,9 @@ compactness.
 For each \(t=kR\), the script optimizes over \(x_1\in(t,j_{0,1})\) (an 8-point grid) and
 \(\lambda\in\{0,1,4,16,64,256\}\). It then finds the smallest \(P=k\rho\) with (B) \(<1\). Modes
 \(|n|\le40\) are summed explicitly. The tail uses \(c_{n+1}/c_n\le(2n/P+1)/(2n/x_1-1)\) and
-\(|J_n(x_1)|\) monotone; it is negligible.
+\(|J_n(x_1)|\) monotone. **Audit correction:** the script omitted the
+\(G^2\) tail and did not justify its lower bound on the tail weights.
+These evaluations are exploratory even though the observed tails are small.
 
 | \(kR\) | \(P=k\rho\) (zero-free radius) | best \(x_1=kR_1\) | \(\lambda\) | \(\theta\) | \(E\) |
 |---:|---:|---:|---:|---:|---:|
@@ -245,8 +257,8 @@ For each \(t=kR\), the script optimizes over \(x_1\in(t,j_{0,1})\) (an 8-point g
   | \(P\) | 2.437 | 2.824 | 3.252 | **3.723** | 4.242 |
 
   The bound holds for every \(D\) with \(\overline D\subset B_{R_1}\). So for a given \(kR\)
-  one should take \(x_1\downarrow kR\). The main table's \(P\) values are upper bounds
-  from a coarse grid.
+  one should take \(x_1\downarrow kR\). The main table's \(P\) values are candidate
+  radii from a coarse grid, subject to the tail and rounding caveats above.
 * **Consistency check against the exact soft disk** of radius \(R\). The quantity
   \((\sum2\pi\tilde h_n|u_n|^2)^{1/2}\) is
   * 3.32 against \(E=18.2\) at \(ka=0.3\);
@@ -255,15 +267,19 @@ For each \(t=kR\), the script optimizes over \(x_1\in(t,j_{0,1})\) (an 8-point g
 
   So the bound holds, and is loose by a factor of 2–60.
 
-**Consequence: (T) for \(kR<j_{0,1}\) [P+F].** For every soft \(D\subset B_R\) with
-\(kR<j_{0,1}\), we have \(|u^s|<1\) on \(|x|\ge\rho\), with \(k\rho=P(kR)\) as tabulated. So \(u\)
+**Consequence: existence of a uniform zero-free radius [P].** For every soft
+\(D\subset B_R\) with \(kR<j_{0,1}\), the right side of (B) tends to zero
+as \(P\to\infty\): each mode decays, and the sums are dominated by their
+convergent values at any fixed \(P_0>x_1\). Thus \(|u^s|<1\) on
+\(|x|\ge\rho\) for some uniform \(\rho\). The tabulated values of this
+radius are exploratory. The total field \(u\)
 has **no zeros at all** there. In particular there is no pocket, no closed nodal curve and no nodal
 arc meeting \(\{|x|\ge\rho\}\).
 
 * \(P\) blows up as \(kR\uparrow j_{0,1}\), since \(\theta\to0\) forces \(\lambda\to\infty\).
 * This is no accident. Just above \(j_{0,1}\), interior cavity fields are unbounded (§4).
 
-### 3.5 Corollary: one-wave uniqueness for small references [P+F]
+### 3.5 The exploratory 0.37 threshold, now superseded
 
 Step 8 of [soft-small-2d.md](soft-small-2d.md) applies verbatim:
 
@@ -272,18 +288,19 @@ Step 8 of [soft-small-2d.md](soft-small-2d.md) applies verbatim:
   \(\operatorname{Im}u\), so \(k\rho\ge j_{1,1}=3.8317\).
 
 The bound (B) depends only on \((x_1,\lambda,P)\), not on \(R\). It applies to every \(D\) with
-\(\overline D\subset B_{R_1}\), \(x_1=kR_1\). The evaluation \(x_1=0.37\), \(\lambda=1\) gives
-\(P=3.723<j_{1,1}=3.832\). Hence:
+\(\overline D\subset B_{R_1}\), \(x_1=kR_1\). The exploratory evaluation
+\(x_1=0.37\), \(\lambda=1\) gives \(P\approx3.723<j_{1,1}\approx3.832\).
 
-**Corollary.** Every sound-soft obstacle \(D\) with \(\overline D\subset B_R\) and \(kR<0.37\)
-is determined by a single far field among **all** soft obstacles. So \(t_*=0.37\).
+This calculation suggested the threshold \(t_*=0.37\). That conclusion
+now follows rigorously from the stronger [\(kR<0.92\) result](quantitative-trace.md),
+whose certificate does not rely on these floating-point calculations.
 
 Compare \(t_*=0.08\) in
 soft-small-2d.md, which used a cruder capacity–energy bound.
 
-* Caveat: this is [P+F], not interval-certified. An interval version would reuse the Hankel
-  enclosures of `disk_exterior.py`/`soft_disk_cert_ia.py`. The only inputs are \(|H_n|\),
-  \((|H_n|^2)'\) and \(J_n\) at two points, plus two Robin roots.
+* The replacement certificate reuses `disk_exterior.py`'s rational Hankel
+  enclosures, but improves the energy argument so that derivatives and
+  Robin roots are unnecessary. All infinite tails are bounded explicitly.
 
 ## 4. What happens for \(kR\ge j_{0,1}\), and what blocks (T) there
 
@@ -326,8 +343,9 @@ soft-small-2d.md, which used a cruder capacity–energy bound.
 * **Proved [P]:** the uniform energy/coefficient bound (Theorem U) for all soft \(D\subset B_R\)
   with \(kR<j_{0,1}\); the coercivity criterion; the structural circularity of the effective-M2
   route.
-* **Proved [P+F]:** (T), in fact zero-freeness of \(u\) on \(|x|\ge\rho(kR)\), for
-  \(kR<j_{0,1}\); one-wave uniqueness for \(kR<0.37\) (improving 0.08).
+* **Proved [P]:** existence of a uniform zero-free radius for \(kR<j_{0,1}\).
+  The numerical radii here are exploratory. The continuation proves
+  one-wave uniqueness for \(kR<0.92\) with an [exact certificate](quantitative-trace.md).
 * **Not provable by the proposed route:** BKKP is non-effective, and any effective version would
   have to be uniform over coefficient vectors, which is equivalent to (T).
 * **Open block:** a uniform bound \(K(R,R_1,k)\) for \(kR\ge j_{0,1}\) (trapping and cavity

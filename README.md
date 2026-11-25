@@ -9,6 +9,11 @@ obstacle from its far-field patterns?
 
 The notes report partial results, not a general proof or counterexample.
 
+Latest result: [one wave identifies every planar sound-soft reference with
+\(kR<0.92\)](scratchpad/quantitative-trace.md), among all admissible
+sound-soft rivals. Reproduce its exact rational certificate with
+`python3 -I scratchpad/quantitative_m2_cert.py` (standard library only).
+
 For a quick check with no third-party dependencies, run
 `python3 -I scratchpad/experiment.py` from the repository root.
 For the experiments that use NumPy and SciPy, install the pinned
