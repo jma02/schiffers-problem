@@ -1,0 +1,69 @@
+# Every soft rival of a nonaxially illuminated rotational obstacle is contained in it
+
+Let \(N\ge2\) and let \(D\subset\mathbb R^N\) be an admissible bounded closed \(C^2\) solid with connected exterior. Assume \(D\) is invariant under rotations in a fixed two-plane \(P\) about a fixed affine \((N-2)\)-plane. A single traveling wave \(I=e^{ikd\cdot x}\), \(k>0\), has \(h=|\operatorname{proj}_P d|>0\). If a second admissible \(C^2\) sound-soft solid \(E\) has the same full complex sound-soft far field, then
+\[
+ E\subset D.
+\]
+The shapes may have several components. No conditions on the radial sections of \(D\) are needed. If each true boundary component has a point at which its germ is \(C^\infty\) but fails to be real analytic, then \(E=D\). The same specific true obstacle has this guarantee for every \(k>0\) and every direction with \(h>0\), separately.
+
+## 1. Azimuthal estimates in any part of the true exterior
+
+Choose the origin on the fixed affine plane and angular zero in the direction of the projected incidence. Use coordinates \(x=(\rho\cos\theta,\rho\sin\theta,y)\), \(y\in\mathbb R^{N-2}\), write \(d_0\) for the axial projection, and let \(w=e^{i\theta}\), \(b=(w+w^{-1})/2\). The incident phase is \(k(h\rho b+d_0\cdot y)\). Set \(Q=\{(\rho,y):\rho>0,\ (\rho,0,y)\in D^c\}\). It is open and path connected. Indeed \(D^c\) is a connected open set; any compact path can be slightly perturbed within it to avoid the affine codimension-two fixed plane, and projection to the rotational quotient gives a path in \(Q\).
+
+The Fourier projection \(U_m\) of the full physical total field with weight \(m\) is itself a global Helmholtz solution throughout \(D^c\). On every compact exterior set its magnitude is bounded by \(C_K^{|m|+1}/|m|!\). To prove this, the projected incident field is
+\[
+ i^m e^{im\theta}e^{ikd_0\cdot y}J_m(kh\rho).
+\]
+On fixed bounded spatial sets its values and every fixed number of derivatives obey this estimate: expand the entire plane wave or its derivatives in the angular variable and use the exponential Taylor tail. On the known \(C^2\) wall the corresponding projected incoming data therefore have the same \(H^{1/2}\) bound, with constants absorbing any fixed polynomial in \(m\). The bounded linear exterior Dirichlet solution operator at the fixed \(k\), followed by interior estimates, proves the claim for the scattered part. The projected total fields solve an equation with coefficients independent of \(m\) in the full Cartesian coordinates. Local analytic interior estimates on a real ball extend each to a common smaller complex ball with an \(m\)-independent multiple of its real-ball supremum. One explicit justification is to put \(e^{ks}U_m(x)\) in \(N+1\) variables: this is harmonic, and the Poisson formula on a real ball has a holomorphic kernel in a smaller complex neighborhood of its center. Thus the mode estimate persists on compact complex tubes along any fixed real compact path in \(Q\).
+
+For the far estimate use a smooth radial cutoff on the outgoing field that equals one outside a large sphere and zero near the obstacle. Applying \(-\Delta-k^2\) to it gives a compactly supported smooth shell density. Its modes have \(C^{|m|+1}/|m|!\) bounds by the previous estimates, which include the one derivative needed for the commutator. For each mode the outgoing Green representation integrates that mode of the density against the ordinary fundamental solution. At reference azimuth \(\theta=0\) evaluate it at
+\[
+ X=(\rho,0,y),\qquad r=(\rho^2+y\cdot y)^{1/2}.
+\]
+For \(|\rho|\) large in any fixed small sector about the positive real axis and \(y\) in a fixed bounded complex set, choose \(r=\rho+O(1/\rho)\). For the real source points \(a\) in the fixed shell, \(((X-a)\cdot(X-a))^{1/2}=r+O(1)\) uniformly, with the same principal sector. Fixed-order large-argument Hankel asymptotics give an upper bound \(C|r|^{-(N-1)/2}\) for the fundamental solution divided by \(e^{ikr}\). Conjugation gives the incoming analogue. Consequently, after restoring each factor \(w^m\) and summing, the normalized scattered fields satisfy
+\[
+ |e^{\mp ikr} U^s_\pm(\rho,w,y)|\le
+ C |r|^{-(N-1)/2}\exp(C(1+|b|)).
+ \tag{1}
+\]
+Here the signs refer to the physical field and its complex conjugate on real coordinates. Each point over \(b\) satisfies \(\max(|w|,|w|^{-1})\le2|b|+1\). At compact complex meridian points obtained above the exponential bound without the decaying prefactor holds as well. The physical azimuthal fields are holomorphic on \(\mathbb C^*\) by normal convergence.
+
+## 2. An analytic meridian path reaches infinity through any exterior
+
+Pick any \(q_0\in Q\). Choose a continuous real path \(\gamma(t)\), \(t\ge0\), starting there and eventually equal to \((t,y_*)\). This is possible by path connectivity and boundedness of the obstacle. The path has strictly positive clearance from \(Q^c\) on its compact initial piece and then stays far from the obstacle and axis. The functions \(\gamma_\rho(t)-t,\gamma_y(t)\) extend continuously to the compactified interval via \(v=t/(1+t)\). By polynomial approximation choose real polynomials \(P(v),A(v)\) approximating these functions uniformly as closely as desired, interpolating the initial values by a constant correction. Replace the path by
+\[
+ \rho(t)=t+P(t/(1+t)),\qquad y(t)=A(t/(1+t)).
+ \tag{2}
+\]
+It still starts at \(q_0\) and stays in \(Q\) for every \(t\ge0\). It is real analytic and nonconstant on every interval, by its behavior at infinity. Extension a little to the left of zero stays in \(Q\). Along each compact interval its complexification fits within the complex tubes of Experiment 1 after restricting the imaginary width. For complex \(t\) in a far sector, \(\rho=t+O(1)\) and \(y=y_\infty+O(1/t)\). Take the radial complex base to be a connected union of such a finite tube about the initial path and an overlapping far sector. The compact-tube and far Green representations glue by the identity theorem. Any self-intersections of the two real path images are harmless since we work on its parameter domain. We can choose this domain symmetric under complex conjugation. The angular Fourier series for both signs give holomorphic functions of \(t,w\) there. A normalization \(e^{\mp ikr}\) is needed only on the far sector.
+
+Suppose some \(C^1\) hypersurface in the true exterior on which \(U=0\) has a point off the axis where the rotational generator is transverse. Its quotient projection to \((\rho,y)\) is locally a diffeomorphism: its kernel in ambient space is exactly that generator. The hypersurface is consequently a local graph in azimuth. Choose \(q_0\) to be the projection of this point. The graph supplies a common zero of the two signs for every sufficiently small real \(t\) in (2).
+
+Take at each sign the product of the fields at \(w\) and \(1/w\). These products descend to holomorphic functions in \(t,b\), entire in \(b\), including the branch values \(b=\pm1\). Locally on their common-zero locus the continuous real graph just obtained forces a nonvertical complex curve: otherwise the locally finite vertical components and isolated points project onto only finitely many nearby \(t\). Take a closed reduced nonvertical irreducible component in the entire connected base times \(\mathbb C_b\). For completeness the angular trace argument now rules it out, even though \(y(t)\) varies.
+
+On the far strip \(\ell=\log t,\ \Re\ell=x\gg1,\ |\Im\ell|<\beta\), use \(b_0=1/h\). At this anchor the two normalized incident factors are \(e^{\pm ik(d_0\cdot y+\rho-r)}\), bounded above and below uniformly by (2), and the scattered parts tend uniformly to zero by (1). At any common product zero there is a vanishing factor for each sign, possibly from different sheets. Their incident phases coincide over \(b\), so with \(\Phi=kh\rho(b-b_0)\),
+\[
+ e^{|\Im\Phi|}\le C |r|^{-(N-1)/2}e^{C(1+|b|)}.
+\]
+Thus \(|b-b_0|\ge c x\) and \(|\Im\Phi|/|\Phi|\le C e^{-x}\). The normalized outgoing product and its nonzero anchor give at most \(C e^x T\) roots in an angular disk of radius \(T\ge1\), by Jensen. On every compact base neighborhood away from the discrete anchor zeros, the compact exponential bound gives \(O_K(T)\) roots. The [nonproper angular trace lemma](nonproper-angular-trace-audit.md) therefore makes \(\sum(b-b_0)^{-p}\) holomorphic there for each integer \(p\ge2\), with positive multiplicities.
+
+On the far strip the trace \(T_2=\sum\Phi^{-2}\) is \(O(e^{-x}/x)\), by dyadic summation, and each summand has positive real part and argument \(O(e^{-x})\). If this trace is nonzero the harmonic argument and the Cauchy–Riemann equations bound \(|\partial_x\log|T_2||\le Ce^{-x}\) on its centerline. Integration contradicts its decay. Thus every far fiber is empty. By the identity theorem all even moments vanish on the connected base off the discrete unnormalized outgoing anchor zeros. At each such parameter the generating function \(\sum((b-b_0)^2-\tau)^{-1}\) is meromorphic and every pole has a negative-integer residue. Its zero Taylor series proves the entire fiber empty, contradicting the nonconstant projection. This proves that the rotational vector is tangent to every exterior \(C^1\) zero hypersurface, including horizontal wall tangencies. It is zero on the fixed axis.
+
+**What worked.** The direct body symmetry provides factorial angular estimates everywhere in its physical exterior. Taking the quotient before choosing the complex path removes any need to see the relevant point along a straight horizontal ray. The nonzero angular projection of the incidence supplies a far anchor and positive even phase moments along every such path.
+
+## 3. Rotationality of the filled discrepancy
+
+Let \(G\) be the unbounded component of \((D\cup E)^c\) and \(H=\mathbb R^N\setminus G\), a compact set. Outside \(D\), any point of \(\partial H=\partial G\) belongs to \(\partial E\). A small boundary chart disjoint from \(D\) has connected local exterior of \(E\); that exterior meets \(G\), so the whole local exterior belongs to \(G\). Thus \(\partial H\) outside \(D\) is locally exactly a \(C^2\) patch of \(\partial E\). Rellich and continuity show the true field is zero on this patch. By Experiment 2 the generator is tangent. For an orbit outside \(D\), its times of membership in \(\partial H\) are closed and locally open whenever nonempty, by uniqueness for the smooth rotation flow restricted to that local hypersurface. Thus every orbit outside \(D\) lies wholly in \(\partial H\) or misses it. In the latter case its membership in \(H\) cannot change along the orbit. Every orbit inside \(D\) already lies in \(H\). It follows that \(H\) is rotationally invariant, including at seams between the walls.
+
+If \(E\not\subset D\), regular closedness gives a nonempty bounded open set \(W=H^\circ\setminus D\). Its boundary is contained in \(\partial D\) together with \(\partial H\setminus D^\circ\); on both it has zero total field by the Dirichlet conditions and continuity. Each Fourier mode \(U_m\) is zero there too by rotational invariance. The restricted mode lies in \(H^1_0(W)\). Indeed the exterior field has bounded first derivatives near its \(C^2\) Dirichlet wall by boundary regularity, as do its projections. On arbitrary other seams one can approximate the real and imaginary parts separately by their signed truncations above magnitude \(\varepsilon\), supported compactly inside \(W\), then mollify in \(W\). Dominated convergence for their gradients uses the usual Sobolev zero-level property. Testing the Helmholtz equation against the restricted mode gives
+\[
+ k^2\int_W|U_m|^2=\int_W|\nabla U_m|^2
+ \ \ge\ m^2 R^{-2}\int_W |U_m|^2,
+\]
+for any \(R\) bounding \(\rho\) on \(H\), by the angular derivative. Choose \(|m|>kR\). The resulting vanishing on \(W\) would propagate throughout the connected true exterior. This is impossible: \(h>0\), so its projected regular incident wave is a nonzero free Helmholtz solution and cannot equal an outgoing solution in the exterior. This also follows by a regular spherical-wave expansion and its incoming term. Hence \(E\subset D\).
+
+To get equality under the marked-germ hypothesis, apply [nested contact propagation](contact-audit.md) on each true boundary component. A true boundary point meeting the nested rival is a same-sided exposed tangent contact, since the unbounded common exterior is \(D^c\). Contact propagation makes that entire connected true wall component a shared component. A component without contact is wholly in the exterior of \(E\), so the real part of its analytic total field vanishes there. The local real zero set has dimension exactly \(N-1\). Malgrange's theorem makes any \(C^\infty\) germ of the contained hypersurface analytic, contradicting that component's mark. Thus every true wall component is shared. If any open part of \(D\) remained in the connected exterior of \(E\), a path from it to infinity avoiding \(E\) would cross one of those shared components. Regular closedness then gives equality. The argument permits multiple solid components and different marks on different connected boundary components. [Nested marked-component argument](connected-field-review.md)
+
+**What worked.** Only the outer boundary of the filled union is needed, and away from the true wall it is an ordinary rival wall with full local exterior accessibility. Restricting a projected mode to its bounded discrepancy gives a strict coercivity contradiction without any Lipschitz assumption on that discrepancy.
+
+**What remains.** Containment by itself permits smaller smooth rivals for true walls wholly analytic on one or more components. The nonanalytic germ must be smooth in general dimensions for the stated local analytic-set theorem. Exactly axial incidence gives no arbitrarily high incident azimuth modes.

@@ -1,0 +1,90 @@
+# A finite Gaussian bank for all outward additions in a fixed room
+
+Fix a smooth bounded soft solid \(D\) with connected exterior, the one incident plane \(e^{ikd\cdot x}\), and its total solution \(U\). A rival \(E\) contains \(D\); it may have arbitrary curvature, component count and boundary area. The normal velocity of an interpolation is never used below. All measurements are Gaussian-weighted linear functionals of the one complex physical column. Their directions and coefficients may depend on the known reference, guard and frequency.
+
+## 1. A fixed-enclosure positive result
+
+Let \(B\) be a ball with \(\bar D\Subset B\), and assume
+\[
+                  \lambda_1^D(B\setminus\bar D)>k^2.                         \tag{1}
+\]
+Impose the following approximation condition on a closed allowable addition region \(T\subset\bar B\setminus D\). For every \(\eta>0\) there is a finite linear combination \(V\) of reciprocal *total fields for Gaussian Herglotz incidences* such that on \(T\)
+\[
+ V-\bar U=b_1U+b_2\bar U,\qquad
+ \|b_1\|_{W^{1,\infty}(B\setminus D)}
+ +\|b_2\|_{W^{1,\infty}(B\setminus D)}<\eta .                             \tag{2}
+\]
+Only the equality on allowed added points is required. Section 3 gives verifiable sufficient conditions. The Herglotz fields entering \(V\) are adjoints for postprocessing the original column.
+
+**Theorem.** Under (1) and (2) a fixed finite bank of Gaussian receivers distinguishes \(D\) from every admissible \(D\subsetneqq E\Subset B\) with \(E\setminus D\subset T\). There is no positive lower bound on the added volume. In particular, if the native conormal is nowhere zero on the true wall, then at **every** prescribed \(k,d\) a sufficiently small fixed outward collar allows finite-bank separation against **all** enlargements in that collar. For this latter assertion the outer guard is itself a thin smooth collar of \(D\), as permitted by the general-guard argument below. An arbitrary smooth true obstacle can be much larger than a wavelength.
+
+Here is the proof. Set \(X=\{v\in H^1(B):v=0\text{ a.e. on }D\}\); zero extensions across the fixed smooth wall are understood. Use the exact outgoing exterior Dirichlet-to-Neumann map \(T_B\) on the observation boundary and the sesquilinear form
+\[
+ a(u,v)=\int_{B\setminus D}(\nabla u\cdot\nabla\bar v-k^2u\bar v)
+    -\langle T_B\gamma u,\gamma v\rangle_{\partial B}.
+\]
+For \(w=U-U_E\) with \(U_E\) zero-extended into \(E\), the common incident forcing implies
+\[
+ w=U\ {\rm in}\ E\setminus D,\qquad
+ a(w,v)=0\quad(v\in X,\ v=0\ {\rm on}\ E).
+ \tag{3}
+\]
+In particular \(a(w,U)=a(w,w)\). The outgoing extension of \(\gamma w\) has far field \(F_D-F_E\). For a reciprocal total field \(V_g\) on \(D\) with incident field \(\int g(\omega)e^{-ik\omega\cdot x}\,d\omega\),
+\[
+              a(w,\overline{V_g})=c_{n,k}\int (F_D-F_E)(\omega)g(\omega)\,d\omega
+ \tag{4}
+\]
+with a fixed nonzero normalization \(c_{n,k}\). Indeed integrate by parts onto the Helmholtz solution \(V_g\), whose trace on \(D\) vanishes, then move the outer-boundary Wronskian into the far field. Two outgoing solutions have zero bilinear Wronskian, so only the stated incident field of \(V_g\) enters this pairing.
+
+There is a finite bank with the following property for **all** \(v\in X\), testing the outgoing far pattern of \(\gamma v\):
+\[
+  \text{all bank readings zero}\quad\Longrightarrow\quad
+                 \Re a(v,v)\ge c\|v\|_{H^1(B)}^2.                         \tag{5}
+\]
+To see this, use a countable dense list of steering axes at any fixed positive concentration and fixed focus. The whole list determines the far pattern by the strictly positive Gaussian harmonic multipliers, then determines the outer trace by exterior uniqueness. If (5) fails along growing initial banks with normalized \(v_j\), extract a weak limit \(v\). Each output is continuous in the trace, so \(\gamma v=0\). Condition (1) gives \(\Re a(v,v)\ge c_0\|v\|_{H^1}^2\). For \(v_j-v\rightharpoonup0\), \(\liminf\Re a(v_j-v,v_j-v)\ge c_1\liminf\|v_j-v\|_{H^1}^2\) by the Gårding inequality and compact \(L^2\) embedding. The cross terms tend to zero. This contradicts \(\Re a(v_j,v_j)<\tfrac12\min(c_0,c_1)\). The same proof works on any fixed smooth enclosing guard \(G\) with connected exterior and \(\lambda_1^D(G\setminus\bar D)>k^2\), using the Gårding inequality for its exact outgoing DtN map. [Fixed-focus Gaussian harmonic injectivity](finite-focused-gaussian-axes.md)
+
+Add the finitely many Gaussian constituents of \(V\) from (2) to this bank. If every reading vanishes, (4) gives \(a(w,\bar V)=0\). On \(E\setminus D\) we have, by (2) and (3), \(\bar V-U=\bar b_1\bar w+\bar b_2 w\). Both expressions have zero trace on \(D\), hence their difference is an admissible test in (3). It follows that
+\[
+       |a(w,w)|=|a(w,\bar b_1\bar w+\bar b_2w)|
+          \le C\eta\|w\|_{H^1}^2 .
+\]
+Choose \(C\eta<c\). This contradicts (5) unless \(w=0\), impossible because \(U\) would then vanish in the open solid addition. This is an exact endpoint argument for every rival in the fixed room.
+
+### How to construct the coercivity bank
+
+For a spherical guard first select a Robin penalty \(M\) on \(\partial B\) so the lowest eigenvalue \(\lambda_M\) with inner Dirichlet condition and outer Robin coefficient \(M\) exceeds \(k^2\). The Robin eigenvalues increase to the Dirichlet ones, so (1) ensures a finite choice. The eigenfunction Rayleigh quotient implies
+\[
+ \Re a(v,v)\ \ge\ c_M\|v\|_{H^1}^2-M\|\gamma v\|_{L^2(\partial B)}^2 .
+\]
+Indeed \(-\Re T_B\ge0\) for an outgoing ball, since the modulus of each radial outgoing harmonic decreases with radius (the Nicholson integral for \(J_\nu^2+Y_\nu^2\) gives this in every dimension). One can use \(c_M=(1-k^2/\lambda_M)/(1+1/\lambda_M)\). The trace theorem bounds the high-degree spherical harmonic remainder in \(L^2\) by \(C(1+L^2)^{-1/4}\|v\|_{H^1}\). Choose \(L\) so this tail alone costs less than a chosen fraction of \(c_M\). The low trace harmonics are known nonzero Hankel factors times the corresponding outgoing far harmonics. At the center focus, integrating steered Gaussian outputs against the same spherical harmonic extracts that coefficient times its explicit positive Gaussian multiplier. A finite angular Riemann quadrature approximates each integral to an arbitrarily small multiple of \(\|v\|_{H^1}\): the exterior trace-to-far map and all its fixed angular derivatives are bounded, as are the smooth steering kernels. Pick those finitely many nodes fine enough that all low-mode errors plus the high-mode tail cost \(<c_M/2\). If the center is not the coordinate origin, correct its known far phase. This gives (5) using an eigenvalue test, a trace constant and finite cubature. [Spherical Gaussian multipliers and positive quadrature](finite-focused-gaussian-axes.md)
+
+The gap (1) is sharp for *coercivity of the ambient form on an observable kernel*. If \(\lambda_1^D(B\setminus\bar D)\le k^2\), its first Dirichlet eigenfunction has zero trace on the guard, hence produces zero outgoing readout on **every** bank, and nonpositive real quadratic form. It need not be a physical \(w\) for a nested pair. Thus loss of this proof is not an example of obstacle nonuniqueness.
+
+## 2. All-frequency rough collars
+
+For a connected smooth true wall take \(G=D_h\), its outer parallel body at distance \(h\) below the true wall's reach. Then \(G\setminus\bar D\) is one connected collar with first Dirichlet eigenvalue \(\ge c/h^2\), by the one-dimensional normal Poincaré inequality and the bounded Jacobian of normal coordinates. This cost depends on the *reference* wall; the unknown added solid may have no uniform reach. If a separately known outer observation ball is large, the same far-field bank still operates with this smaller collar as the mathematical guard, even if outgoing continuation to that guard would be ill-conditioned. When \(|q_d|>0\) on the fixed wall, put \(U=sA\) in the collar with \(s\) signed distance, \(A\) smooth and bounded away from zero. Under smooth approximation of \(\bar U\) in \(C^2\), its difference with \(V\) is \(sB_0\) with \(B_0\) small in \(C^1\), since both have Dirichlet trace. Then \(b_2=B_0/\bar A\) gives (2). Far larger guards also work if (1) holds and there are no zeros away from the fixed wall.
+
+One may directly see the sign on a thin collar without a first bank: on a larger fixed ball, choose a positive coercive comparison form given by the Yukawa equation and its exterior DtN. The difference from \(a\) is compact, including a DtN difference of order \(-1\). Let \(P_E\) be the orthogonal projection for this real coercive form onto the complement of the subspace vanishing on \(E\). Uniformly for \(D\subset E\subset D_h\), that complement lies in the complement for \(D_h\). The latter projections converge strongly to zero as \(h\downarrow0\), since tests avoiding \(\bar D\) are dense. Compactness makes the operator difference restricted to these complements tend to zero in norm. On the subspaces vanishing on \(E\), the exact Helmholtz inverses stay bounded along \(h\downarrow0\) by the usual weak-limit, recovery and Gårding argument at the unique fixed exterior \(D\). Decomposing \(w=P_EU+(I-P_E)w\) in (3) therefore gives \(\|(I-P_E)w\|=o(\|P_EU\|)\) uniformly. It follows that \(\Re a(w,w)\ge c\|w\|^2\) for all sufficiently small collars. The single synthesized Gaussian combination of (2) then suffices, with no further low-harmonic coercivity bank. This cross-checks the guard argument.
+
+## 3. Approximation, zeros and allowable addition masks
+
+The time-reversed solution \(\bar U\) is an exterior total solution with incident field equal to a plane in direction \(-d\) plus a smooth Herglotz wave. This follows by canceling the incoming amplitude of its conjugated scattered field; the coefficients are determined by the reference far column. At any fixed focus and any positive finite Gaussian concentration, finite linear combinations of the associated reciprocal incident fields approximate this incident field in every \(C^j\) norm on compact sets. For example first replace the plane's angular point mass by a smooth approximate identity. Spherical polynomials approximate the smooth density. Each finite harmonic is a steering integral of Gaussian densities divided by a nonzero harmonic multiplier, approximable by finite quadrature. The smooth exterior Dirichlet solution operator of the **fixed** \(D\) transfers these approximations to total fields in \(C^j\) up to the exterior wall when sufficient boundary regularity is assumed.
+
+For a real-analytic wall suppose the complex \(A=U/s\), extended across the wall, has only finitely many zeros on the compact addition mask including its boundary, and each has a power lower bound \(|A(x)|\ge c|x-x_j|^m\) locally on that mask. An isolated analytic zero on a full neighborhood suffices by the real Łojasiewicz inequality. Away from the wall use \(A=U\). Require sufficiently high jets of \(V-\bar U\), or of \((V-\bar U)/s\) at a wall point, to vanish *exactly* at this finite set. Such jets can be imposed without losing smooth approximation: the jet map on the linear span of allowable Gaussian total fields has a closed finite-dimensional image, and a basis of this image supplies a bounded correction. In a full one-sided neighborhood with the lower bound, order at least \(2m+1\) and small \(C^{2m+2}\) norm make the quotient of the corrected residual by \(\bar A\), as well as its first derivative, bounded by \(C\eta\). It extends Lipschitz across the isolated zeros. Smooth cutoffs combine with ordinary division away from the points. This proves (2) whenever the stated estimates hold on such neighborhoods of the mask. It includes finitely many ordinary planar vortices or wall singularities with the indicated analytic lower bounds. More generally, at a regular codimension-two zero set of \(A\), if the approximant can be made to vanish *along that whole set* then the Hadamard lemma in coordinates \((\Re A,\Im A)\) supplies the two small multipliers in (2). Interpolating an infinite zero set is an additional condition, unless symmetry or a specific receiver representation supplies it.
+
+## 4. A negative test inside the same preassigned region
+
+For a bank of \(m\) specified receivers let \({\bf V}(p)=(V_1(p),\dots,V_m(p))\) collect the corresponding reciprocal total fields of the **fixed** \(D\). In the interior \(O\) of the allowable addition region define \({\bf b}(p)=U(p){\bf V}(p)\in\mathbb C^m\simeq\mathbb R^{2m}\). If
+\[
+        0\in\operatorname{int}_{\mathbb R^{2m}}
+                        \operatorname{conv}\{{\bf b}(p):p\in O\},          \tag{6}
+\]
+that actual bank has exact blind enlargements inside this fixed region. Choose finitely many separated nonzero product sites forming a polytope with zero strictly inside it and positive strength vector \(t^0\) summing them to zero. Its coefficient map has full real rank. Vary \(2m\) independent strengths near \(t^0\), fix the others, and place small soft balls of strengths \(\epsilon t_j\) at the sites. By the small-ball Green expansion the change in the Gaussian outputs divided by \(-c_{n,k}\epsilon\) is \(\sum_jt_j{\bf b}(p_j)+o(1)\) uniformly. A small parameter-ball degree gives exact simultaneous equality. The true time-reversed output, evaluated on the full one-wave difference, has leading real coefficient \(\sum_j t_j|U(p_j)|^2>0\). Thus the complete columns differ. If a global positive normal offset of \(D\) is allowed, insert an extra offset \(o(\epsilon)\) to ensure strictly disjoint original and new walls. Small smooth parameter dependence supplies its \(o(\epsilon)\) output. In \(n\ge3\), if the sites can all be joined to one allowed attachment patch by an embedded tree in the mask, connect them by tubes of vanishing thickness. Uniform convergence on the compact strength set preserves the degree and strict full-column readout. The tubes may be attached to an arbitrarily small outward collar, so the added volume itself is connected. In \(n=2\) points alone still give the multiple-component construction; a planar connecting arc has positive capacity. [Exact small-ball and connecting-tree argument](gaussian-forward-large-clearance.md)
+
+A **vortex test for (6)** does not require placing canceling scatterers far away. Let \(Z\subset O\) be the regular joint zeros of \(U\), i.e. the real differential of \((\Re U,\Im U)\) has rank two. If the complex vectors \(\{{\bf V}(p):p\in Z\}\) span \(\mathbb C^m\), (6) follows. Indeed a real linear functional nonnegative on all products can be written \(\Re[U(p)\ell({\bf V}(p))]\) for complex linear \(\ell\). At each regular vortex \(p\), \(U\) takes all phase directions to first order, forcing \(\ell({\bf V}(p))=0\). Spanning leaves only \(\ell=0\), and finite-dimensional separation yields (6). This test can use finitely many vortices inside a single fixed accessible chamber. For a bank with restrictions or linear dependencies, discard redundant outputs before the full-dimensional test. Without (6) a separating functional is an exact obstruction to this **positive small-ball first-variation** mechanism; it alone does not guarantee nonlinear separation.
+
+If the rival must be the outward normal graph of **one connected collar**, use instead the wall vectors \(q_d(x)(q_1(x),\ldots,q_m(x))\), where \(q_j=\partial_\nu V_j\). If their hull on a single connected allowable wall patch contains zero in its full real interior, approximate finitely many of them by integrals against nonnegative smooth wall bumps. Their weighted integrals still positively span, allowing a strictly positive base speed on the patch to be added and then cancelled in the bank derivative. One can choose this base speed positive on the whole wall if allowed, or positive inside the patch tapering smoothly to zero at its edge. The finite-dimensional implicit function theorem using \(2m\) independent velocity perturbations now gives exact bank equality for arbitrarily small positive normal graphs. In the patch case put the independent velocities on compact subpatches where the base speed has a positive lower bound; the support of the addition remains connected. The time-reversed full-column derivative is proportional to the strictly positive integral of the base speed times \(|q_d|^2\), so these full columns differ. A sufficient local test is that the reciprocal conormal vectors at *wall* zeros of \(q_d\) span \(\mathbb C^m\) and that the tangential differential of \(q_d\) has real rank two there. The same separating-covector argument then proves the strict hull condition on that patch. This last vortex test requires a wall of dimension at least two. The hull criterion itself also works for curves. [Scalar wall-cone calculation and shape derivative](nested-gaussian-pressure.md)
+
+If the convex hull itself is prescribed equal to \(\operatorname{conv}\bar D\), compact strict nesting \(\bar D\Subset E\) is impossible: every supporting height increases by at least \({\rm dist}(\bar D,E^c)>0\). Proper inclusions remain possible for nonconvex \(D\) with shared supporting points. For such inclusions use sites, attaching tree and local offset strictly inside one accessible concavity of the prescribed hull, leaving all supporting points of \(D\) intact. There is then no need for a global offset. The convex hull remains exactly the prescribed one. A convex \(D\) already occupies its hull.
+
+**Outcome.** A bounded, spectrally subcritical available room admits a positive finite-bank theorem under a concrete condition on the measured reference field, including arbitrarily rough enlargements at every frequency inside thin collars. A compact enclosing ball alone supplies neither the coercive spectral gap nor relative control at all zeros. The local product cone, especially its regular-vortex rank test, explains exactly when a particular bank can already be defeated by positive small additions in a single prescribed part of the room. Neither alternative asserts a decision for every bounded room and every possible reference nodal set.

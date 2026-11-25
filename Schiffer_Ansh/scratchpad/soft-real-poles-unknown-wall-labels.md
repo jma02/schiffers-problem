@@ -1,0 +1,66 @@
+# Positive real poles against unknown soft and hard components
+
+Work in three dimensions with the single traveling wave and the norm conventions of the [real-pole reconstruction](soft-physical-real-pole-domains.md). Each rival has compact \(C^2\) walls and connected exterior. Its solid components can independently be sound-soft or sound-hard. The true examples here are all soft. The full complex far pattern is known.
+
+## Experiment 1. A local Gauss test verifies the fixed-module upgrade
+
+Write \(V\) for the globally recovered real quadrature with positive atomic charges \(a_i\):
+\[
+                (\Delta+k^2)V=4\pi\sum_i a_i\delta_{p_i}.
+\]
+It agrees with the appropriate physical real quadrature in every rival exterior, whichever wall labels are proposed. Indeed the equality holds in the far region by Rellich, and continues in that candidate's connected exterior minus the finite point set. Blowup on exterior cones puts all sites strictly inside the rival solid.
+
+On a hard solid component \(H\), continuity up to its wall gives \(\partial_\nu V=0\) in the same outward normal. Since the poles are absent on the wall, distributional integration on \(H\), or excision of small balls around its poles, gives
+\[
+                  4\pi\sum_{p_i\in H}a_i=k^2\int_H V.                     \tag{1}
+\]
+For the fixed low-frequency, fixed-scale charge cluster, the true actual field in its exterior satisfies \(|w|=O(r^{-1})\), \(|\nabla w|=O(k/r+r^{-2})\) at distance \(r\) from a fixed enclosing ball, uniformly for small \(k\), by its bounded layer mass. Select a finite spanning set of support directions \(e\) and their negatives with \(|d\cdot e|\ge c>0\). At a far extreme of the entire candidate union in one of these directions the outward ray is free of both configurations, and the soft trace or hard conormal contradicts \(|w|<1\), \(|\nabla w|<ck\). This bounds the entire candidate inside radius \(C/\sqrt k\). There \(V\le2\) for small \(k\): the nearby atoms have \(\cos(k|x-p_i|)>0\) and the regular correction is \(O(k)\). Consequently the right side in (1) is \(O(\sqrt k)\), too small to pay one of the fixed positive atoms. Every atom must belong to a soft component. Inside this ball the only real zero surface is the true connected wall, so the component is the true solid itself. Any additional soft component would have no available zero wall, and any additional hard component is in its strictly positive real exterior, violating (1) with zero mass. This proves the stated fixed-module result.
+
+**What worked.** Both physical labels satisfy the same volume obstruction after oblique support confinement, using real continuation only for the final flux. **Limit.** Replacing all modules of a spatially extensive array by one large enclosing ball would lose the required volume comparison.
+
+## Experiment 2. Local support confinement for disconnected sparse arrays in three-dimensional position
+
+Use the uniformly separated fixed-scale positive-pole modules of the [sparse array construction](soft-large-real-pole-arrays.md) at a sufficiently small fixed dimensionless \(k\). Write \(x=(y,z)\) with \(y\in d^\perp\), \(z=d\cdot x\). Put the centers \(c_j=(y_j,z_j)\) on a fixed-Lipschitz graph \(z=g(y)\), \(g\) smooth with \(\|\nabla g\|\le S\) independent of the array. An error uniformly bounded in the center heights is harmless. The projections have separation at least \(L\), and the heights are chosen to give the same real incident phase, \(kz_j\in2\pi\mathbb Z\). With \(L\) sufficiently large for the array size \(N\), the true exterior fields at all points at distance at least \(r\) from the centers have bounds
+\[
+ |w|\le C(1/r+N/L),\qquad |\nabla w|\le C(1/r^2+k/r+N/L^2+kN/L)            \tag{2}
+\]
+for \(r\) larger than a fixed module diameter. These follow from bounded masses per separated module, treating the nearest center separately. The known real quadrature has no zero near each module up to distances \(O_S(k^{-1/2})\), except its own true wall. It is negative in that true module and strictly positive outside in that neighborhood. In particular it is uniformly bounded above there (e.g. by 2 after a harmless larger fixed constant), by the local module estimates and exterior separation. Each atomic strength in the fixed module has a uniform positive lower bound.
+
+At a maximum of \(z-g(y)\) over the entire candidate solid, its smooth supporting graph has outward normal with \(d\)-component at least \((1+S^2)^{-1/2}\). Its upward vertical ray is free of the entire candidate. If this maximum exceeded \(T=C_S/\sqrt k\), every point on that ray would stay a distance at least \((T-O(1))/\sqrt{1+S^2}\) from all true modules, by the Lipschitz property. The true exterior field would therefore agree at the support from the accessible outside ray. Taking \(C_S\) large and the interaction small, (2) precludes both the zero soft trace and the zero hard conormal. Use the minimum with a downward vertical ray as well. Thus the whole candidate lies in \(|z-g(y)|\le T\).
+
+For each candidate point \((y_*,z_*)\), maximize on the whole candidate
+\[
+           z-g(y)-\big(\sqrt{1+|y-y_*|^2}-1\big).
+\]
+Its maximizing point has \(|y-y_*|\le2T+1\) because the penalized value at the query point is at least \(-T\). The outward normal at the maximizer has \(d\)-component at least \([1+(S+1)^2]^{-1/2}\). If \(y_*\) were farther than \(2T+1+T'\) from every \(y_j\), with \(T'=C'_S/\sqrt k\), the entire vertical upward ray there would be free of the candidates and the true modules, and the same estimate (2) would exclude either label. Thus every candidate point has \(|y-y_j|\le C''_S/\sqrt k\) for some \(j\). The first bound and the center graph now give \(|z-z_j|\le C'''_S/\sqrt k\). This confines the whole candidate to a union of disjoint ordinary balls of radius \(C''''_S/\sqrt k\) about the individual modules when \(L\) is large enough.
+
+Every hard component is in *one* such ball. Formula (1) costs at most \(C_S\sqrt k\) there, independent of \(N\); it therefore cannot contain any positive atom. The forced soft components equal the corresponding true walls by the local zero geometry, and no remaining hard component can occupy strictly positive fluid. The estimates permit a single sufficiently small dimensionless \(k\) for all \(N\). The center graph need not be a plane. For example the four points \(0,(L,0,0),(0,L,0),(L,L,L)\) lie in this geometry but have smallest enclosing slab width comparable to \(L\); choose \(kL\) a multiple of \(2\pi\). Arbitrarily many separated centers can be used as well; see the graph construction in the sparse-array notes.
+
+**What worked.** Bounded slope confines all labels first between two graph translates and then into individual rooms by the penalized support with an accessible vertical ray. **Limit.** Several centers extremely separated along \(d\) with nearly coincident transverse projections need not satisfy this graph geometry.
+
+## Experiment 3. Unknown labels for connected examples of unbounded diameter and capacity
+
+Use the connected transverse-plane examples from [Experiment 6 of the pole construction](soft-physical-real-pole-domains.md), with \(N\) initially separated fixed unit spheres, centers in \(z=0\), mutual separation \(L\gg N\). Use planar smooth tree arcs to connect them before the final positive-pole approximation. The choices below strengthen the accuracy requirement in that construction, always at fixed \(N,L\). The final true solid remains connected and contains a fixed-radius ball about each original center.
+
+Its total positive atomic weight satisfies \(\sum_i a_i\ge c N\) with \(c>0\) independent of \(N\). Indeed at both observation directions \(d,-d\) the translation multipliers of all the individual sphere columns are one, since \(d\cdot c_j=0\). A unit sound-soft sphere has \(F(\pm d;d)=-1+O(k)\) by its static limit, and the separated interaction estimates give an arbitrarily small pattern error per sphere by increasing \(L/N\). Thus \(|S_1(d)|\ge c' N\) for the original finite array. Its two readings vary continuously under sufficiently thin connecting tubes and then small smooth perturbations, allowing the same strict lower bound with a smaller \(c\). The exact atomic formula \(|S_1(d)|\le\sum_i a_i\) gives the assertion. Individual weight lower bounds are unnecessary.
+
+Write \(T=C/\sqrt k\) as in Experiment 2, choosing constants independent of \(N\). Every possible rival is contained in \(|z|\le T\). Use its global \(z\) extrema and the upward or downward vertical rays: on \(|z|\ge T\) the full complex field of the final true obstacle and its derivative are uniformly close to those of the original array, by polar-tube convergence and subsequent smooth-domain continuity. For the array (2) makes both forbidden traces impossible there. All true modules and bridges are strictly inside this slab. The data-defined quadrature is strictly negative in the true solid, strictly positive in its fluid within \(|z|\le T\), and zero there only on its connected wall, by the positive-pole and central slab arguments. Since \(kT=C\sqrt{k}\), we take \(k\) so small that \(T<b/k\) in that proof.
+
+If a rival has *any* soft component, its compact connected wall in this slab must be that entire regular true wall. It is exactly the true solid by one-sided regularity and connected exterior. Any other hard component now lies in its strictly positive fluid, with zero atomic mass, violating (1); a second soft component has no available zero wall. Hence an unequal rival would have to be entirely hard.
+
+We bound the volume of the **whole** rival. Fix \(N,L\) and the connecting planar tree. There is a footprint radius \(R(N,L)\) independent of all sufficiently thin tube and subsequent perturbation choices. For instance enclose the array and tree in one fixed large ball. The true fields and first derivatives converge uniformly beyond a slightly larger free sphere to the original array's, including the far exterior by outgoing representation. Choose the measuring sphere large enough for both forbidden traces there for all normals in a preassigned finite spanning set with \(|d\cdot e|\ge c_0>0\). Farthest supports in these directions enclose every possible rival in a fixed polytope and hence in a footprint disk of radius \(R(N,L)\).
+
+Choose \(\delta>0\), allowed to depend on this footprint. For any rival point \((y_*,z_*)\) farther horizontally than \(C_1T\) from every module center, one must have \(|z_*|\le\delta\). Indeed if \(z_*>\delta\), maximize \(z-(\sqrt{1+|y-y_*|^2}-1)\). As above the maximizing point is within \(2T+1\) horizontally of \(y_*\), has \(z\ge z_*>\delta\), and its smooth support has normal with \(d\)-component at least \(1/\sqrt2\). Its vertical upward ray misses all true modules and, after choosing the parameters small enough, every actual bridge or final wall perturbation there, since the reference tree is in \(z=0\). The array fields there have both strict smallness estimates (2) for \(C_1\) sufficiently large. True fields and first derivatives converge uniformly on the closed region \(z\ge\delta\) away from a fixed neighborhood of the original modules, using first compact convergence and then the free outer sphere. Thus neither wall label can give this support. The same argument below \(-\delta\) proves the claim. In particular the height conclusion at these distant queries is \(\delta\), even though the nearby supporting points can be displaced horizontally by \(O(T)\).
+
+It follows that
+\[
+                 |K|\le C_2 N T^3+2\pi\delta R(N,L)^2 .
+\]
+First choose \(\delta\) to make the second term at most \(N\); then choose the bridge widths and the final positive-pole approximation small enough for all the strict tests above, including the tube clearance. Within the entire central slab \(V\le C_3\) independently of \(N\). In the solid it is negative. In the fluid compare it to a fixed multiple of \(\cos(kz)>0\): on the wider slab faces \(z=\pm b/k\), estimates (3) of the linked experiment bound the true total uniformly; on the wall the true phase vanishes; at transverse infinity it approaches \(\cos(kz)\). Testing an offending positive part for the comparison by the strict slab spectral gap proves the bound. Consequently an all-hard candidate would have, by summing (1) and using that all atoms are interior to it,
+\[
+             4\pi cN\le k^2\int_K V
+                     \le C_4 N(\sqrt{k}+k^2),
+\]
+impossible for a fixed sufficiently small dimensionless \(k\), independently of \(N\). The connected true examples are therefore unique also among mixed-label competitors. Their diameter and capacity both diverge as in the cited construction, with the same one small transverse width.
+
+**What worked.** The sole compact real zero wall forces any incorrect configuration to be entirely hard. Its summed Gauss identity accounts for the whole atomic mass, which grows with \(N\); shrinking the bridge volume away from the module neighborhoods controls the opposite side uniformly. **Limit.** The tube thickness is chosen after the full finite configuration and footprint radius. These estimates do not give a component-independent lower bound on that thickness.

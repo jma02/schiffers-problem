@@ -68,6 +68,366 @@ For the original *single* plane wave, either boundary condition, every
 hypothetical discrepancy must contain a [loop of nonzero phase
 winding](phase-obstruction.md) at the specified frequency.
 
+## Necessary conditions for prescribed sound-soft illuminations
+
+For a fixed smooth convex obstacle of positive principal curvatures in \(\mathbb R^n\), the \(n+1\) vertex directions of **any regular simplex** force every matching \(C^2\) rival strictly inside the true obstacle unless the two are identical, once \(k\) exceeds a threshold for the true body. A single nonanalytic boundary point excludes this last possibility, even for disconnected rivals. For an analytic true wall, the distance of any surviving rival from that wall grows in units of \(\log(2+k)/k\) as \(k\) increases in fixed length units. One finite enlargement of the simplex also identifies all marked shapes in a smooth compact family of positively curved templates, at all positive scales, poses and frequencies, against unrestricted \(C^2\) rivals. A prescribed antipodal pair confines every protruding part to a shrinking neighborhood of the points where the incident rays graze the wall. [Simplex theorem and a marked example](simplex-illuminations-for-a-positively-curved-wall.md) · [Quantitative interior clearance](simplex-burial-depth-and-frequency-slopes.md) · [Two opposite waves](antipodal-confinement-at-the-true-silhouette.md)
+
+If the true obstacle fits in a ball of radius \(R\), a single preset bank of at most \(C_n(1+kR)^{n^2/(n-1)}\) directions identifies it against all bounded Lipschitz rivals with connected exterior. Only the true obstacle has the radius restriction. Its center is arbitrary, and the count is uniform over all bounded Lipschitz true obstacles with connected exterior, including those that trap rays. The proof removes a limited number of large field combinations before applying derivative tests at a protruding wall. [Size-only polynomial count](polynomial-illumination-count-from-true-radius-alone.md)
+
+For a fixed smooth obstacle, even one that traps rays, a preset angular grid of mesh \(1/(4\lceil\log(2+k)\rceil)\) confines every matching bounded \(C^2\) rival to a ball independent of \(k\ge1\). The grid is independent of the obstacle. The radius depends on the true obstacle. Adding directions up to a total of \(O_K((1+k)^n)\) then identifies it by the enclosing-ball eigenvalue count. Two arbitrary distinct directions already give radius \(O_{K,d_1,d_2}(k^{(n-1)/(n+3)})\). [Logarithmic grid and eigenvalue count](logarithmic-angular-grid-for-all-rivals.md) · [Two-direction bound](two-directions-confine-unrestricted-trapping-rivals.md)
+
+For a fixed pair of distinct obstacles with connected walls, even when they cross, only finitely many frequency-direction pairs can match if both physical conormals grow subexponentially. This includes any two smooth strictly star-shaped obstacles. For a fixed list of \(L\) distinct smooth obstacles with connected walls and arbitrary trapping, a high-frequency match for \(m\) angularly separated directions requires at least \((L-1)m\) exterior resonances across the list within \(e^{-ck}\) of the measured wavenumber, counted with multiplicity. The exponent and threshold depend on the list and angular separation. [Transverse support and the finite set of matches](upstream-support-point-for-arbitrary-fixed-pairs.md) · [Resonance multiplicity proof](exponentially-close-resonances-for-nested-matches.md) · [Exterior growth on fixed plane disks outside the convex hull](exterior-plane-growth-at-fixed-pair-matches.md)
+
+Around each smooth strictly star-shaped obstacle, one neighborhood in the smooth boundary topology is pairwise distinguishable by **every single direction at every positive frequency**. This permits arbitrary smooth normal deformations in the neighborhood. In any dimension \(n\ge2\), for a compact family of strictly star-shaped templates in the smooth topology, one sufficiently fine preset finite grid also distinguishes *all* positive dilates, rotations and translates, at every frequency. For convex templates of positive curvature every sufficiently large collection of distinct incidences works, and a single arbitrary direction suffices once the larger electrical diameter exceeds a family-dependent threshold. [Local result and proof at a curved cap](zero-free-cap-on-a-nonconvex-obstacle.md) · [Uniform result over sizes and placements](scale-and-placement-free-preset-waves.md)
+
+For a true ball of radius \(R\) and any smooth star-shaped rival inside a concentric ball of fixed radius \(b<R\), a single incidence has a positive asymptotic lower bound on the squared far-field discrepancy at high frequency, uniformly as the rival varies. The lower bound in the usual far-field normalization is \(2\omega_{n-1}(R^{n-1}-b^{n-1})\), where \(\omega_{n-1}\) is the volume of the unit \((n-1)\)-ball. [Partial-wave proof and the near-match test for trapping rivals](buried-rivals-ball-partial-wave-gap.md)
+
+For convex obstacles with a common bound on diameter divided by inradius, corners and unbounded curvatures are allowed. For each relative resolution \(\delta>0\), one fixed finite angular net separates every pair at Hausdorff distance at least \(\delta\) times the larger diameter, at every frequency, scale and placement. At large electrical diameter, one prescribed wave already determines the projection perpendicular to incidence to that resolution. [Silhouette and finite-grid proof](convex-silhouettes-without-curvature-bounds.md) · [Fourier estimate on moving boundaries](rough-indicators-for-free-helmholtz-fields.md)
+
+For every compact finite-dimensional model of smooth positive radial graphs about a common center, **one fixed finite set of incident directions identifies the obstacle at every positive frequency**. Every sufficiently fine angular net works, including any rotation of a sufficiently fine equally spaced planar grid. Around every smooth strictly star-shaped obstacle in any dimension \(n\ge2\), one geometry-dependent ball in any fixed finite-dimensional space of smooth normal deformations is pairwise distinguishable by every single wave at every frequency. Both walls may move and cross. On the whole compact radial model the one-wave list has a positive minimum coefficient separation independent of frequency and direction. For strictly nested compact models, including dilations of a nonconvex strictly star-shaped obstacle on a compact positive scale interval, every one-wave list has at most one entry at all sufficiently high frequencies. [Local theorem, compact-model bounds, and proof of the fixed angular grid](finite-dimensional-one-wave-lists-at-all-frequencies.md)
+
+For a fixed smooth obstacle with a polynomial high-frequency bound on its physical conormal, one wave distinguishes all sufficiently thin enclosures of normal height \(h a\), uniformly in \(k,d\), when the positive profiles have a common lower bound and bounded smooth norms. This includes nonconvex strictly star-shaped obstacles. In two and three dimensions the geometry of an enclosure away from a single approaching transverse illuminated patch can be arbitrary when the product of the local thickness profile and the incidence cosine varies there. A fixed **Lipschitz star-shaped inner obstacle and any fixed \(C^1\) strict enclosure** in dimensions two and three have only finitely many matching \((k,d)\) pairs across the whole frequency axis. [Thin enclosures in all dimensions](thin-enclosures-at-all-frequencies.md) · [One close patch](one-close-illuminated-patch.md) · [Transverse support proof for fixed enclosures](transverse-support-gap-for-fixed-enclosures.md) · [Alternative reflected-wave proof for convex enclosures](curved-reflected-ray-at-a-fixed-enclosure.md) · [Support tests for a positively curved inner obstacle](illuminated-support-and-convex-hull-neighborhoods.md)
+
+Even for a trapping planar obstacle, every matching exact parallel shell of sufficiently small width \(h\) must satisfy \(kh>(L/h)^\delta\) for some \(\delta>0\), where \(L\) is wall length. For heights \(h+h^3W_h\) with uniformly smooth \(W_h\) the lower bound is \(c\log(L/h)\). [Growing-frequency bound](growing-transverse-wavenumber-in-parallel-shells.md) · [Bounded bands including transverse thresholds](thin-normal-shells-beyond-the-first-band.md) · [Variable widths with exposed extrema](variable-width-shells-at-exposed-extrema.md) · [First bands and fixed inner geometry](thin-shells-at-a-fixed-nonconvex-obstacle.md)
+
+At arbitrary shell multiplicity a finite matrix of boundary integrals tests the possible matching directions. A deterministic family of nested, individually asymmetric analytic planar ovals has two consecutive exact doublets followed by an exact triple; every individual real plane wave distinguishes each constructed pair at every positive frequency. The circular annulus crossing used in the construction was already recorded by Bobkov. [Matrix test and three-dimensional examples](momentum-at-higher-shell-multiplicities.md) · [Asymmetric planar triple and its circular antecedent](transverse-radiation-and-an-exact-shell-triplet.md) · [Necessary geometry at a planar second eigenvalue of multiplicity three](spherical-map-at-a-first-shell-triple.md)
+
+For every \(M\) there is a fixed pair of strictly nested, individually asymmetric analytic convex ovals whose shell has \(M\) consecutive exact double eigenvalues after the ground state. Each single incident direction distinguishes this pair at every frequency through the last of these doublets. At every one of the doublets, translating the inner oval in any direction moves the two eigenvalues in opposite directions to first order. The bilinear pressure of a matching traveling wave forbids that behavior in the translation perpendicular to incidence. The perturbations compute a condition on the original pair; no second scattering measurement enters. [Construction for \(M\) doublets](asymmetric-annuli-with-indefinite-translation-pencils.md) · [Translation criterion and low angular moments](transverse-translation-at-a-shell-doublet.md)
+
+For a fixed smooth, positively curved planar obstacle and one incident direction, only finitely many strictly enclosing connected rivals can match across the entire positive frequency axis, counting the frequency and rival together. A fixed choice of nonanalytic marks with outward normals positively spanning the plane extends the count to all connected rivals. Convex enclosing rivals have a common minimum clearance from a fixed \(C^2\) true obstacle on each compact frequency band, and their exact frequency and angle locus has finitely many analytic pieces. Near a first-shell match, all smooth exterior zero walls have a common clearance even without convexity or analyticity of the inner obstacle. With a fixed real-analytic *outer* obstacle, one supported nonanalytic mark of a buried rival forces a cap of positive size at every frequency. [All-frequency count and a specified asymmetric oval](all-frequency-list-of-enclosing-obstacles.md) · [Convex enclosures with both wave parameters varying](convex-enclosing-rivals-over-the-wave-parameters.md) · [Local list at an arbitrary first-shell pair](subanalytic-upper-lists-at-nonanalytic-walls.md) · [Fixed outer wall and support gap](nonanalytic-inner-wall-uniform-frequency-gap.md)
+
+Suppose two connected obstacles \(K\Subset D^\circ\) match one prescribed plane wave and their shell \(C=D^\circ\setminus K\) is connected. Let \(r\) count the connected regions of the shell where the inner obstacle's total field is nonzero and \(N\) the Dirichlet eigenvalues of the shell strictly below \(k^2\). In every dimension at most \(r-1\le\lfloor(N-1)/3\rfloor\) other connected matching candidates can both extend outside \(K\) and fail to contain \(D\). Thus four to six lower eigenvalues allow at most one such candidate. Two crossing planar candidates strictly between the endpoints require at least ten lower shell modes. [Assignment to distinct shell interfaces](finite-list-compactified-exterior-separation.md) · [Ordering and symmetry inheritance](first-shell-intersection-and-symmetry.md) · [Crossings and disconnected competitors](finite-list-across-a-nested-shell.md)
+
+For a connected planar obstacle \(K\) whose wall has no open analytic arc, the entire list is determined by the smooth simple closed zero curves of its total field in its exterior. Each choice of curves with disjoint filled interiors and disjoint walls gives exactly one candidate. In particular \(K\) is unique precisely when there are no such curves. A list consisting exactly of \(K\) and one connected enclosing obstacle \(D\) occurs precisely when \(\partial D\) is the only such curve. [Exact two-candidate criterion](zero-curves-and-the-two-candidate-case.md) · [Allowed crossing angles at a given shell index](angles-of-crossing-intermediate-walls.md) · [Spectral cost of a symmetry orbit](symmetry-of-the-finite-shell-list.md)
+
+Fix a smooth planar outer obstacle of strictly positive curvature. At all sufficiently large frequencies it cannot match a strictly smaller obstacle at the first shell resonance, even if both obstacles are asymmetric. Along any sequence of such matches, the number of strictly lower shell modes must grow faster than \(k\ell\log(2+k\ell)\) for any fixed reference length \(\ell\). The estimate is uniform in incident direction and follows from a single connected nonzero region of the smaller obstacle's physical field. [High-frequency shell count](high-frequency-index-of-one-ambiguity-chamber.md) · [Tangent and point-source tests at the first resonance](first-shell-doublet-tangent-at-one-point.md) · [Local deformations preserving the shell doublet](local-deformations-at-an-actual-shell-doublet.md) · [Nonsymmetric neighborhoods of mirror catalogues](nonsymmetric-neighborhoods-of-mirror-shells.md)
+
+In a reflection-symmetric planar enclosure \(\Omega\), a single mirror-symmetric axial far-field column has at most one convex \(C^2\) generator when \(k^2\le\lambda_4^D(\Omega)\). The competing convex obstacles can have arbitrary orientation. Reflection of an asymmetric convex generator would give a nonnested pair and require six enclosure modes. For nested candidates the new step rules out two even real second eigenfunctions on the shell using Kiwan's nodal-line theorem. For shapes sharing a specified axis with interval perpendicular sections, every direction is covered through the fourth eigenvalue and every nonaxial direction through the sixth. [Uniqueness theorem and finite-list extension](mirror-enclosure-single-wave.md) · [Proof on the shell](mirror-even-first-annular-resonance.md)
+
+For a specified strictly nested sound-soft pair in the plane, one scalar equation using the exterior Dirichlet-to-Neumann map of the outer obstacle is necessary and sufficient for a match at the prescribed wave. Compression to a shell eigenspace of dimension \(m\) gives a polynomial of degree at most \(m\) with nonzero constant coefficient. At a doublet there are at most two directions left to test. In every dimension, a semidefinite real matrix with kernel dimension at most one rules out all directions for the pair. This certificate holds at the first doublet of sufficiently thin circular annuli. [Boundary equation, polynomial and sign criterion](outer-dtn-at-a-shell-doublet.md)
+
+For a specified separated nested pair with a two-dimensional shell eigenspace at the measurement frequency, a rank test on the interior single-layer potentials recovers the unique possible matching direction or excludes every direction. For a bounded planar nonzero chamber at any spectral index, peripheral windings bound the number of spatial points with a common phase and stream value, and its number of ends bounds the total multiplicity of current stagnations. [Interior-layer test](finite-list-interior-layer-test.md) · [Phase winding and stream levels](finite-chamber-stream-degree.md) · [Magnetic flux test](zero-free-chamber-stream-and-flux.md)
+
+**The deterministic one-wave list can be counted separately by material components and by exterior nonzero chambers.** Among candidates with at most \(c\) material components and at most \(b\) bounded nonzero chambers for the measured traveling wave, at most \({b+c\choose c}\) reproduce the datum. In particular, if \(L\) connected candidates match, some candidate has at least \(L-1\) bounded nonzero chambers of its own physical field. Its enclosure-fluid spectrum must pay for those chambers. This sharpens the earlier exponential count without requiring the candidates to be nested. Multiple prescribed directions increase the number of eigenfunctions required by every split. [Two-count theorem and spectral test](finite-list-two-counts.md) · [Original spectral-budget and component bound](finite-list-component-and-wall-audit.md) · [Several prescribed columns](finite-list-for-prescribed-columns.md)
+
+Every putative collision produces a strict nested pair at the same wave in the variational class of regular closed solids by filling one bounded nonzero chamber. Its new boundary can have corners, so this passage does not automatically produce two admissible \(C^2\) obstacles. For a smooth nested pair, equality of the single datum is equivalent to matching the measured outer normal derivative to the traces of the shell's eigenfunctions. [One-chamber reduction](one-chamber-nested-reduction.md) · [Conormal test and limits of the angular identities](finite-list-shell-and-overlap-audit.md)
+
+Further deterministic checks concern [transverse planar wall crossings](finite-list-transverse-seam-review.md), [phase monotonicity at a resonance](finite-list-monotonicity-review.md), [cycles of four candidates](finite-list-cycle-review.md), [counting independent fillings of recovered rooms](finite-list-room-count-review.md), [smoothness of a single-chamber filling](finite-list-chamber-regularity-review.md), and [which derivatives reciprocity gives from the original column](finite-list-reciprocity-derivative-review.md).
+
+Around each bounded Lipschitz sound-soft obstacle with connected exterior, an arbitrarily small smooth random deformation is almost surely determined by **each individual plane wave at every positive frequency and incident direction**, against every bounded regular closed sound-soft rival with connected exterior. In a smooth transverse graph chart one compactly supported law works after each deterministic Lipschitz height translation. The probability concerns the deformed true obstacle. Liu's Theorem 2.1 fixes two obstacles and randomizes the wave; the unrestricted deterministic one-wave problem remains open. [All-wave parameter elimination](all-waves-on-lipschitz-shapes.md) · [Fixed-wave proof](prescribed-waves-on-all-lipschitz-graphs.md) · [One regular test patch](one-regular-patch-random-obstacles.md) · [Rough rival comparison](one-wave-rough-closed-rivals.md) · [Liu (2024)](https://arxiv.org/pdf/2408.10132#page=3)
+
+Fix any sequence of distinct incident directions and any finite bound on the wavelength-scaled Sobolev capacity of the **true obstacle alone**. One finite prefix, chosen before seeing the shape or the data, identifies every true obstacle in this class against every admissible rival. Both objects may have arbitrarily large diameter and arbitrarily many components. The proof removes finitely many unbounded scattering responses and counts the independent Dirichlet states that can fit in the region concealed from infinity. [Capacity theorem](uniform-finite-waves-from-true-capacity.md) · [Uniform charge estimates](bounded-capacity-finite-charge-compression.md)
+
+If the true obstacle fits in a ball of electrical radius at most \(A\), the number of directions can be chosen from the dimension and \(A\) alone. **Every** tuple of that many distinct directions works, even with arbitrarily small angular separations. A separate uniform-prefix argument covers a fixed number of wavelength-sized balls at arbitrary separations and gives a rival enclosure for one true support ball. The restriction rank of \(M\) distinct plane waves on any complex hypersurface is at least \(\lceil M/2\rceil\). [Uniform count for all direction lists](finite-waves-uniform-in-angular-collisions.md) · [One-sided enclosure and separated balls](uniform-prefix-from-one-true-enclosure.md) · [Elementary rank proof](plane-wave-restriction-rank.md) · [Exact rank](exact-plane-wave-rank-on-hypersurfaces.md) · [Finite jet bounds](plane-wave-directions-in-a-hypersurface-trace-space.md)
+
+For any fixed true obstacle and frequency, a **single** direction can be drawn from a predetermined compact set of zero logarithmic capacity on any regular real algebraic arc of the direction sphere. Almost every draw for the constructed probability identifies the obstacle against every rival. The same draw works for any specified countable library of obstacles and frequencies. On each algebraic direction curve only finitely many directions permit a protruding rival. [Angular interpolation and the explicit Cantor law](thin-algebraic-incidence-sets.md)
+
+Each single prescribed wave identifies a true solid containing an entire ball, or a fixed-aspect-ratio planar ellipse, with sufficiently small total capacity of its additions. These additions can attach to the primary or be dispersed arbitrarily far away. The electrical radius has any fixed finite upper bound. For an ellipse the main solid can also change on both sides of a thin wall collar while retaining one open wall arc. [Arbitrary additions to a ball](ball-with-diameter-free-small-capacity-additions.md) · [Angular Green estimate](disk-with-small-capacity-additions.md) · [Ellipse proof](ellipse-with-diameter-free-capacity-additions.md) · [Two-sided changes with one intact arc](moving-primary-and-paired-ellipse-arcs.md)
+
+Two **arbitrarily prescribed distinct waves** identify all sufficiently close solid approximations to a closed spherical Dirichlet screen, through its first cavity resonance and below its second eigenfrequency. Three suitably chosen waves do this for any smooth connected closed screen. A finite list covers every cavity resonance in a fixed bounded band, with an eigenvalue count also available for arbitrary compact hard limits. [Two-wave spherical result](two-waves-through-the-first-screen-resonance.md) · [Planar first-resonance interval certificate](disk_first_resonance_far_field.py) · [Three-wave cancellation](three-waves-through-the-first-screen-resonance.md) · [Smooth screen at all resonances](arbitrary-smooth-screen-resonant-illuminations.md) · [Generic counts at compact hard limits](generic-finite-waves-near-arbitrary-hard-limits.md) · [Unchanged filled reference](robust-fixed-solid-illumination-bank.md)
+
+For every finite frequency ceiling and every fixed support ball in dimension at least two, an open dense set of true sound-soft solids in the screened-torsion distance is identified against **every admissible rival** by each individual traveling plane wave throughout the band. Given any bounded nonnegative bulk potential, small perturbations in a single free exterior ball suffice to produce such neighborhoods. On a compact positive band almost every sufficiently small positive amplitude vector in a suitable finite family of disjoint bumps works. The approximation can change the topology of the original solid, and its own uniqueness remains a separate question. [Open dense theorem, independent field variations and finite construction](open-dense-torsion-one-wave.md)
+
+For a connected planar true solid close to a filled disk of radius \(R\) in Hausdorff distance, one wave identifies it against all admissible rivals up to \(kR<j_{1,2}+\epsilon\) for some \(\epsilon>0\). At the endpoint six certified semicircle sign changes for every phase force seven nodal domains, incompatible with the limiting dipole lobe and six Faber–Krahn area bounds. [Endpoint proof](rough-disk-through-second-dipole.md) · [Reproducible all-phase sign test](disk_endpoint_all_phase_signs.py)
+
+Finite-strength particle shells on every ellipsoid in every dimension are identifiable on every fixed bounded band when their capacity density is proportional to the pushforward of angular area. The proof identifies the transmitted core wave at all frequencies. Several confocal shells also admit a sufficient third-eigenvalue test for the actual particles, and the effective confocal layers themselves are distinguished at every frequency. For walls approaching an opaque sphere, a competing obstacle near the first cavity resonance would have to lie within a geometry-dependent shifted frequency window. In the plane, increasing cyclic symmetry removes even that window below the second cavity eigenvalue. [Ellipsoidal shells and multiple layers](finite-confocal-ellipsoidal-shells.md) · [First opaque resonance and cyclic arrays](opaque-sphere-first-resonance.md)
+
+For two disks at axial incidence, every protruding matching rival forces a reflected pair of isolated exterior vortices whose leading harmonic terms in the two real quadratures have equal order and are independent. This implication also holds for a reflection-symmetric planar solid when each component meets the axis. [Vortex and component winding tests](two-disk-exterior-vortex-obstruction.md)
+
+In every dimension \(n\ge2\), each single traveling wave identifies every sound-soft obstacle whose static screened Poisson solution is sufficiently close in \(L^2\) to that of a homogeneous nonnegative bulk potential on a ball. The comparison allows every admissible rival. One neighborhood works for every direction and \(0<k\le k_+\). Consequently a sufficiently fine volume grid of sound-soft particles in any fixed ball is identified at **all capacity strengths per unit volume**, however large the ball is in wavelengths. In \(n\ge3\) sufficiently thin tubes can join the particles into a single smooth ball topologically. A finite-strength closed spherical shell of particles is also covered, including at eigenfrequencies of the enclosed cavity. An array of separated such bulk configurations can have unbounded total diameter and component count. [Bulk theorem, volume grids and connected examples](bulk-potentials-and-one-wave-uniqueness.md) · [Closed spherical shells](finite-spherical-shell-and-bulk.md) · [Many separated configurations](separated-bulk-sound-soft-arrays.md)
+
+For a homogeneous ball filled with a finite repulsive potential, the transmitted field for each plane wave has connected nonzero set throughout space. Below the barrier height the energy inequality suffices. Above it the entire continuation of the interior field has isolated zeros in any real meridian, and rotations of these zeros have codimension at least two. The proof separates the two largest exponentially growing plane waves from the remaining angular spectrum in dimension two, uses Abel inversion in dimension three, and differentiates the meridian fields to reach all dimensions. A bounded radial coating of any profile also produces a one-wave column different from that of every sound-soft obstacle, with the outer surface mass detectable from high angular modes. [Two dimensions](constant-penetrable-disk-zero-set.md) · [Even dimensions](constant-penetrable-even-ball-zero-set.md) · [Three dimensions](three-dimensional-bulk-ball-meridians.md) · [Higher odd dimensions](constant-penetrable-odd-ball-zero-set.md) · [Radial coating and impenetrable obstacle](radial-coatings-versus-sound-soft-obstacles.md)
+
+There is also an explicit pairwise single-wave uniqueness test using just one scalar integral of the screened torsion of each candidate. For every mass budget it covers a uniform neighborhood of **all** finite nonnegative effective measures within that budget, even when the two candidates approximate different measures. [Finite-measure test and different limiting supports](finite-effective-potentials-separate-one-wave.md)
+
+For two separated true disks at any incidence, the convex hull of the radiating material of any rival contains a positive-width neighborhood of the entire segment of centers, uniformly over a compact positive band. For axial incidence, a buried rival changing a disk requires energy strictly above the third even Dirichlet eigenvalue of that disk slit between its center and the first reflected center. Near a single disk at \(kR=j_{1,2}\), all rivals of rough connected perturbations must either be identical or have vanishing area along a sequence converging to the threshold and disk; their capacity can persist only on the rim, a diameter and the first dipole nodal circle. The all-phase argument above subsequently excluded unrestricted rivals across the same threshold. [Two-disk real support and slit bound](two-disk-axial-symmetric-discrepancy.md) · [Single-disk threshold and limiting capacity](rough-disk-endpoint-material.md)
+
+Around **every admissible reference solid in every dimension**, one Mosco neighborhood distinguishes any two of its members from one prescribed wave, uniformly for all directions and \(0<k\le k_+\). In a fixed enclosure the neighborhood can be specified by a single explicit smooth volume integral of each candidate's screened Poisson solution. Both geometries may have disjoint material, arbitrary topology and an unbounded number of components. For an arbitrary compact reference screen, every limiting discrepancy selects whole bounded cavities. A single-wave collision would require a repeated cavity eigenvalue and at least three eigenvalues at or below it. Two distinct directions distinguish all nearby candidates at every frequency in a bounded band around a circular screen. [Local theorem and scalar criterion](mosco-stability-of-nonzero-chambers.md) · [Screen limits, multiplicity and the number of matching waves](mosco-limits-of-hidden-cavities.md)
+
+For **any prescribed polynomial degree** there is a filled-Hausdorff neighborhood of every planar disk or ellipse in which one wave identifies each connected true obstacle having even a short algebraic wall arc of that degree or lower. The same polynomial need only vanish at infinitely many distinct wall points. Every admissible \(C^2\) rival is allowed, including disconnected and transcendental ones. One neighborhood works for every direction and \(0<k\le k_+\). A bounded number of additional components of sufficiently small diameter can be placed anywhere in a fixed enclosing ball. The proof also covers finite-dimensional analytic families of implicit equations, including nonalgebraic ovals with complex branch points tending to the real wall. It transfers a pair of distinct interior continuations from a known reference to nearby true walls, with an asymmetric example around \(k=16\). [Polynomial and disconnected versions](bounded-degree-hausdorff-near-ellipses.md) · [Transcendental wall families and the asymmetric example](holomorphic-wall-equations-near-ellipses.md)
+
+Under Mosco convergence of the Dirichlet energy spaces, the number of bounded exterior components on which the total pressure is nonzero cannot increase in the limit superior. In particular every equal-data rival is contained in the true obstacle near a reference with connected nonzero exterior. At a single \(C^2\) boundary point, nonanalytic signed tangential sections, nonrational angular Taylor coefficients, or failure of a convergent Puiseux expansion on an analytic base curve can also exclude a buried rival. [Chamber compactness](mosco-stability-of-nonzero-chambers.md) · [Single-point wall tests](one-isolated-finite-regularity-mark.md)
+
+For two disjoint disks at any nonaxial incidence, if the meromorphic continuation of a competing wall reaches either center in one characteristic coordinate, that wall is a true circle. At every incidence the two coordinates cannot develop simultaneous poles. In particular a rival having on each component one wall arc meromorphically parametrized on a compact Riemann surface minus a closed countable set agrees with the true disks. Fixed winding and all five characteristic omissions still permit arbitrarily thin analytic collars for nearby obstacles with different data. [Center-attainment theorem and axial exceptions](two-disk-primary-fibers.md) · [Simultaneous poles and compact parameter surfaces](two-disk-joint-infinity.md) · [Marked access cuts](two-disk-marked-access-cuts.md) · [Unilateral monodromy](two-disk-unilateral-monodromy.md) · [Thin conformal collars](two-disk-omissions-and-collar-width.md)
+
+For a nested equal-data pair in a fixed enclosing ball, the zero-extended positive Dirichlet resolvents of the smaller and larger solids differ by at least \(1/(s+k^2)\) on a subspace of dimension three for one wave, with a larger dimension for more measured axes. The same bound applies to a protrusion with connected common fluid. For general common-fluid pockets there are bounds using their volume, their restricted Green operator, or the concentration of discrepancy modes in the rival material. Finite matrices on ordinary enclosing-ball modes suffice for the tests. [Signed resolvent and finite-mode bounds](one-wave-dirichlet-resolvent-gap.md)
+
+Fix a **ball in any dimension \(n\ge2\), or a planar ellipse**, and one fixed open neighborhood crossing its wall. If the filled true solid agrees with the reference in that neighborhood, it may otherwise gain or lose material throughout a sufficiently thin collar of the entire wall. Each single prescribed plane wave then identifies it against all admissible \(C^2\) rivals. The thickness works for every direction and \(0<k\le k_+\), permits arbitrary changes near an additional fixed compact polar set, and requires no uniform bound on curvature or number of components. For a sphere, uniform exponential growth of the reflected physical fields down one clean cone rules out a smaller rival. For a planar ellipse, the two different continuations through the focal segment give a contradiction. [One intact patch and the uniform center estimate](one-intact-arc-and-thin-wall-changes.md) · [Characteristic continuation through an elliptic arc](local-changes-to-balls-and-ellipses.md)
+
+For inward changes to an analytic reference whose exterior nonzero set is connected, a small loss of volume can also suffice, even with deep cuts. A connected modified wall is identified if the retained contact set determines analytic functions on the reference wall. In the plane any infinite contact set suffices. [Inward volume and wall contact](inward-volume-and-wall-contact.md)
+
+For any finite planar disk array, a single algebraic arc on a matching rival component identifies that individual component as a true disk. For two disks, the interior conformal map of a false component would omit both reflection limit points and infinity on its reached exterior branches; it cannot have an entire accessible Jordan arc as a natural boundary. A buried rival changing a disk must exceed its first angular Dirichlet doublet by an explicit positive spectral gap, even if it has many components. [Three omitted values and individual disk recovery](two-disk-exterior-map-omits-three.md) · [Jordan natural boundaries](two-disk-jordan-natural-boundaries.md) · [Explicit spectral gap and emitting components](two-disk-buried-bridge-spectral-gap.md)
+
+Small departures from rotational invariance in a compact shape class force containment of all rivals and identify each marked true component. For certain nonsymmetric three-dimensional star-shaped solids with an indentation on the shadow side of a strictly convex reference, one fixed direction identifies the solid at every positive frequency among connected competitors. [Geometric rotational tests](approximate-rotations-one-wave.md) · [Shadow-side indentations](shadow-indentations-one-wave.md)
+
+Through **every prescribed admissible \(C^2\) obstacle** there is a dense real linear space of smooth graph deformations for which every nonzero admissible displacement is identified by each individual traveling wave, at every positive frequency and direction, against arbitrary \(C^2\) rivals. The undeformed point remains open. In ordinary \(C^2\) graph coordinates the exceptional obstacles are Haar-null. The probability proof gives smooth densities for jointly sampled exterior total fields, including at backgrounds of exactly \(C^2\) regularity. [Dense deformation spaces and the \(C^2\) Hessian proof](random-c2-obstacles-one-wave.md) · [Probability estimates for exterior probes](random-smooth-obstacles-one-wave.md)
+
+A true obstacle invariant under any compact connected group of Euclidean isometries moving the prescribed direction is uniquely identified, without assuming any symmetry of the rival. The proof includes simultaneous rotations of different integral weights. For a four-dimensional solid generated by revolved meridian disks, an axial wave forces every rival to have analytic boundary and identifies the solid whenever each component of the rival meridian has one algebraic arc. [Moving-incidence rotation theorem](weighted-circle-one-wave.md) · [Axial and nonaxial circular meridians](four-dimensional-circular-meridians.md)
+
+On any open arc of a noncircular rational interior oval, an entire planar Helmholtz wave with zero trace must vanish everywhere. For any true obstacle having such an arc or an open circular arc, every equal-data rival must carry a positive amount of radiating material in a fixed enclosing ball, measured by one-dimensional Hausdorff content or logarithmic capacity. The bounds are independent of the frequency, direction and component count. For strictly buried rivals, characteristic loops give integer balance equations for each emitting component; they hold even at interior eigenfrequencies. [Rational ovals and arbitrary rivals](rational-interior-wall-source-balance.md) · [Disk arrays and power ovals](reflected-partial-far-fields.md) · [Algebraic tangent obstructions for entire waves](algebraic-tangent-entire-waves.md) A separate argument at a common pole gives the localized size bound for an open elliptical or finite exterior Laurent arc, at every positive frequency. [Exterior Laurent arcs](exterior-laurent-arc-material-size.md)
+
+For a quadratic power oval, finite spherical area of the continued complex graph of a competing wall arc identifies its entire component. For every power oval, a uniform bound on the number of distinct companion values suffices. For finite-area graphs over exceptional sets of zero length, a nonalgebraic continuation must have a nontrivial connected set of limiting companion values in both coordinate orientations. [Finite-area wall continuation](finite-area-wall-continuation.md) · [Bounded multiplicity](finite-valence-zero-length-products.md) · [Limiting companion values](cantor-cluster-fibers.md) · [An integrability condition for inverse branches](mixed-slope-flux-removability.md)
+
+For **every** single prescribed wave and positive frequency, a matching
+\(C^2\) rival to any finite array of disjoint planar disks contains the
+entire compact set of measured reflection singularities strictly in its
+interior, including all nonperiodic limit points. Every component of the
+rival has real-analytic boundary everywhere. The same strict inclusion
+holds for all polynomial power ovals; the only possible exceptional wall
+point is the cover's branch value in the true exterior. At any fixed
+direction, for both classes, an uncountable set of ambiguous frequencies
+would give an open interval carrying a real-analytic family of actual
+competitors, even when they are disconnected. [Arbitrary disk arrays](disk-array-all-limit-interiors.md) ·
+[Power ovals](power-oval-all-limit-interiors.md) ·
+[Reflection trace estimates](power-oval-invariant-disk-traces.md) ·
+[Exact frequency sets](disconnected-rival-frequency-intervals.md)
+
+For two disks the native field also has inverse-distance gradient growth
+at both isolated-word accumulation points viewed from the gap. At any
+disk-array limit admitting a cone free of other marks, the Dirichlet
+energy of the continued field grows on the order of the logarithm of
+inverse distance on each smaller cone. For a
+power oval, every convex rival contains a band-uniform neighborhood of
+the full convex hull of the measured marks. [Two-disk gradient](two-disk-limit-gradient.md) ·
+[Energy growth](limit-point-cone-energy.md) · [Convex clearance](power-oval-convex-band-clearance.md)
+
+In degree two it suffices for a rival arc's Schwarz graph to continue on
+one angular sector wider than \(\pi/2\) over one isolated mark. This
+forces the true component for an arbitrary meromorphic companion on that
+sector, including for incidence on the symmetry axis. Compact path
+certificates also distinguish all rivals for all but finitely many
+single-wave directions at each fixed frequency. [Wide sector and cut forests](quadratic-oval-wide-projection.md) ·
+[Sector asymptotics](quadratic-oval-sectorial-ends.md) ·
+[Riemann-map singularities](quadratic-oval-riemann-map-natural-boundary.md) ·
+[Finite path certificates](quadratic-oval-finite-nonzero-networks.md)
+
+For the quadratic oval \(f(t)=t+t^2/K,\ K>4\), one prescribed wave at any
+frequency identifies the entire true component if either complex coordinate
+of one rival arc can be continued meromorphically, together with its companion,
+to even one of the isolated measured marks. The sign-even terms of orders
+three, five and six exclude every other pairing of marks, including at
+incidence along the symmetry axis. Thus one wave distinguishes this obstacle
+from all rivals having, on each component, one arc with a meromorphic
+parametrization on a compact Riemann surface minus a closed countable set.
+For polynomial power ovals of degree at least three the omitted limit set
+has positive logarithmic capacity, permitting any closed polar exceptional
+set on the parameter surface. [Attained isolated mark](quadratic-oval-attained-isolated-marks.md) ·
+[Pole expansion](quadratic-oval-local-pole-graph.md) ·
+[Axial sixth-order proof](quadratic-oval-axial-finite-pairs.md) ·
+[Positive-capacity continuation obstruction](power-oval-rival-continuation.md)
+
+At any fixed positive frequency, all but finitely many individual real
+incident directions identify each polynomial power oval, or each finite
+array of disjoint disks, against arbitrary admissible \(C^2\) rivals.
+The exceptional count is bounded on compact positive frequency bands.
+Three generic directions identify every similarity of a fixed such
+reference at every frequency. Four generic directions work simultaneously
+for the entire power-oval family, including unknown degree, shape, pose
+and scale. For arrays of at most \(M\ge2\) disks, \(3M-1\) generic
+directions suffice simultaneously. These claims use the full complex far
+field for each of the selected incident waves separately.
+[Finite single-wave exceptions](power-oval-finite-one-wave-exceptions.md) ·
+[Reflected Green-function pole and fixed angular configurations](power-oval-reflected-source-directions.md)
+
+For a general fixed shape in two or three dimensions, three generic
+directions force any matching rival inside the true solid simultaneously
+at all frequencies and poses. In the plane full identification follows
+when each true boundary component has a nonanalytic germ.
+[Quadratic continuation and connected-rival frequency tests](quadratic-oval-fixed-angular-configurations.md) ·
+[All-pose containment and marked-wall identification](protruding-rivals-angular-configurations.md) ·
+[Uniform material cores and convex rival families](quadratic-oval-band-convex-rivals.md)
+
+For every \(k>0\) and every prescribed direction \(d\), one complex far-field
+column distinguishes the polynomial image of the unit disk under
+\(f(t)=c+a[(b+t)^m-b^m]\), \(a\ne0,\ b>m\ge2\), from every other
+admissible \(C^2\) semialgebraic rival, of any degree or component count.
+Even for an arbitrary rival, one open algebraic boundary arc determines
+its whole component as the true oval. In degree two, every rival also
+contains a measured sequence of singular points and its limit in its
+interior. Several nonalgebraic classes of rival arcs are excluded there.
+[Power ovals and semialgebraic rivals](polynomial-power-ovals.md) ·
+[Single algebraic arc in degree two](quadratic-oval-algebraic-rival-rigidity.md) ·
+[Single algebraic arc in higher degrees](power-ovals-single-algebraic-arc.md) ·
+[Interior singular points](quadratic-oval-unrestricted-rival-marks.md) ·
+[Transcendental rival arcs](quadratic-oval-transcendental-rival-arcs.md)
+
+For a planar Jordan body with a regular finite Laurent exterior map,
+every prescribed \(d\) distinguishes it among all \(C^2\) semialgebraic
+rivals outside a locally finite set of positive frequencies. This includes
+nonconvex obstacles with trapped rays. For any real-analytic, strictly
+positively curved planar body, a quantitative high-frequency conclusion
+also holds against arbitrary \(C^2\) rivals. Along every equal-data sequence
+missing the true component, the distance from each fixed compact illuminated
+arc to the rival, multiplied by \(k/\log(2+k\ell)\), tends to infinity
+for any fixed reference length \(\ell>0\).
+[Locally finite exceptional frequencies](thin-laurent-level-standing-waves.md) ·
+[Logarithmic separation at an illuminated arc](many-wavelength-inward-gap.md)
+
+The strictly convex planar wall with exterior map
+\(F(\zeta)=\zeta+(i/100)(e^{1/\zeta}-1)\) differs in one prescribed
+far-field column from every rival with even one algebraic boundary arc,
+at every positive frequency and with no degree bound. The exclusion also
+covers an arc obtained by multiplying its displacement from any center
+by the exponential of a nonconstant real algebraic function along it.
+One wave also
+recovers the three complex parameters \(a,c,\epsilon\) of the family
+\(a[\zeta+\epsilon(e^{1/\zeta}-1)]+c\), \(0<|\epsilon|<1/50\), among
+its members. [Infinite inverse covering and parameter identification](transcendental-exterior-all-algebraic-arcs.md) ·
+[Exponential deformations at all centers](exponential-rational-wall-arcs.md)
+
+For a finite exterior Laurent map, the measured column supplies a
+nonzero entire equation of finite exponential type containing every
+possible rival wall. A connected real-analytic Jordan rival with an
+algebraic arc must be a nested circle level of the same map. Only
+finitely many radii remain at fixed data. All straight rival arcs are
+excluded. At other rival arcs, continuation and the growth of the
+incident plane exclude every exponential radial deformation of an
+algebraic arc by a nonconstant real algebraic function. The placement
+and degrees of that arc are arbitrary.
+[Entire equation and growth tests](entire-equation-for-rival-walls.md) ·
+[Reduction to circle levels](algebraic-rivals-are-laurent-levels.md) ·
+[Exponential deformations](exponential-rational-wall-arcs.md) ·
+[Transcendental lemniscates and boundary regularity](nonalgebraic-rival-wall-patches.md)
+
+In odd dimensions, a physical one-wave column whose centered spherical
+harmonic norms have limiting lower factorial decay exponent at least
+two determines a ball among arbitrary admissible obstacles. In all
+dimensions an explicit logarithmic correction to the two-factorial
+bound still suffices. For the planar quadratic oval \(z=t+t^2/K\),
+\(|t|=1,\ K>4\), one wave determines the segment \([-1/K,0]\).
+The scattered field continues outside it, and every compact convex set
+outside which the field continues must contain it. Every physical
+rival's convex hull therefore contains this segment. Growth at its
+two endpoints distinguishes them and determines all of \(c,a,K\) for
+an unknown member \(z=c+a(t+t^2/K)\) of the quadratic family. More
+generally, at an accessible pole of a complexified wall graph the
+column determines its principal part. Two matching pole germs with
+the same constant term agree throughout. At a shared accessible pole of
+order greater than one the measured field and its conjugate determine
+the constant term as well.
+[Ball criterion and angular-exponent proofs](one-wave-ball-decay-exponents.md) ·
+[Location constraints for singularities](even-dimensional-wall-monodromy.md) ·
+[Quadratic-oval identification](quadratic-oval-endpoint-growth.md) ·
+[Local pole comparison](measured-schwarz-pole.md)
+
+For a planar obstacle given by a finite exterior Laurent conformal map,
+the finite critical values of that map test an arbitrary rival's
+algebraic wall arcs. A nonlinear algebraic arc of given shape and
+orientation has only finitely many possible translations in any
+equal-pattern rival, over **all** frequencies and incident directions.
+A straight arc must lie on a reflection axis of the critical values.
+At degree five an explicit strictly convex example excludes every rival
+having any line or conic arc, however short, at every positive frequency.
+[Branch values and the finite-placement proof](algebraic-arc-translation-test.md) ·
+[Bounded-degree rivals and explicit coefficients](one-wave-bounded-degree-patches.md) ·
+[Separation from rational interior ovals](laurent-exterior-against-quadrature-patches.md)
+
+For \(m\) prescribed directions on different unoriented axes, at least
+\(m+1\) of the \(2m\) real radiation signatures are independent at every
+obstacle and frequency. The sharper count from parallel chords is
+\(2m-1\) for generic lists, including the explicit meridian angles
+\(3^{-1},\ldots,3^{-m}\) radians. The same proof also bounds the rank
+when both orientations of some axes are measured.
+[Direction-only rank bound and sharp paired example](reflection-count-radiation-rank.md) ·
+[Three-atom exclusion](three-traveling-atoms.md)
+
+After fixing a first pattern, all but finitely many second directions
+on any prescribed great circle still identify the obstacle if it moves
+by an arbitrary unknown translation before the second measurement.
+For a smooth positively curved convex template in the plane or in
+three dimensions, outside a finite set of directions one wave
+distinguishes every pair of positive dilates simultaneously at all
+positive frequencies.
+[Unknown translations](translated-columns-on-algebraic-curves.md) ·
+[Homothetic catalogue at all frequencies](homothetic-single-wave-all-frequencies.md)
+
+In all dimensions, a physical one-wave column has positive \(L^2\)
+distance from the family generated by two real-site monopoles, permitting
+arbitrary strengths and locations. In the plane an explicit analytic
+strictly convex obstacle also gives maximal angular growth at every
+choice of origin, for every frequency and direction.
+[Two-source exclusion](planar-two-monopole-exclusion.md) ·
+[Analytic oval and angular growth](analytic-wall-angular-growth.md)
+
+At a fixed positive frequency, every nonempty soft obstacle has **at most
+one real incident direction** for which the measured far field is
+proportional to its antipodal conjugate. At all other directions both
+real components supply independent radiation signatures. Two distinct
+prescribed directions, including an opposite pair, always supply at
+least three signatures. In a strictly nested collision this forces the
+outer obstacle to have at least four more modes strictly below the
+measured energy than the inner obstacle has at or below it.
+[One-direction theorem](unique-deficient-direction.md) ·
+[Two-direction rank and spectral consequence](two-direction-radiation-rank.md)
+
+The far field of a prescribed plane wave lies outside the range of the
+same obstacle's far-field operator on integrable angular densities,
+including at interior resonances. One prescribed wave therefore
+distinguishes all pairs whose scattering-operator difference is normal.
+[Range theorem and its operator consequences](traveling-atom-range.md) ·
+[Two incident atoms and analytic corrections](two-traveling-atoms.md)
+
+If distinct obstacles share a prescribed column, every rotated Hermitian
+part of the difference of their scattering matrices has both positive
+and negative eigenvalues. Two nonantipodal shared columns require at
+least two of each sign. [Proof and numerical range criterion](collision-numerical-range.md)
+
+For any fixed shape and any dilation center inside its convex hull, only
+finitely many unequal dilations can share a column in even one direction.
+For two fixed connected shapes there is also a finite exceptional set
+of unequal placements on every translation line, simultaneously for
+all directions. In three dimensions one generic real direction
+distinguishes an entire compact connected analytic one-parameter family
+of connected obstacles.
+[Dilation theorem](complex-incidence-shape-projection.md) ·
+[Translation and analytic-family theorems](evanescent-incidence-compactness.md)
+
+An algebraic boundary patch can force rank two even at a multiple
+interior resonance. For planar algebraic arcs with a nonisotropic end
+at infinity, every equal-column rival has a frequency-independent
+positive lower bound on its one-dimensional Hausdorff content.
+Six explicitly prescribed planar waves also identify any translated
+finite selection of the specified periodic ovals against arbitrary rivals.
+[Algebraic patch](algebraic-quadrature.md) ·
+[Rival size bound](algebraic-wall-content.md) ·
+[Six-wave example](six-wave-periodic-ovals.md)
+
+There are constraints on what sources can generate one physical column.
+In odd dimensions at least three, finitely many point multipoles of
+finite order cannot generate it. An entire real quadrature additionally
+imposes a measured cross-section bound.
+[Finite-source obstruction](finite-point-source-exclusion.md) ·
+[Cross-section test](entire-phase-glancing-test.md)
+
+For one traveling wave, each proper nesting with connected outer solid
+increases the number of Dirichlet eigenvalues strictly below the measured
+energy by at least three. For arbitrary pairs, equality requires the
+filled union to have at least three more modes at or below that energy
+than at least one of the individual obstacles.
+[Spectral counts and interface proof](nested-spectral-index.md)
+
+In the plane, any two distinct prescribed directions identify obstacles
+strictly enclosed in a disk of radius $R$ through $kR=j_{0,2}$,
+approximately 5.520078. The proof counts sign domains of a real combination
+of the measured fields. It also gives an area test for long, thin shells.
+[Planar proof and volume gap](planar-prescribed-wave-index.md)
+
+For a fixed pair, complex incident directions of coincidence have finite
+total multiplicity. Near a strictly nested coincidence, finitely many
+one-column readings bound the detuning of two shell eigenvalues under a
+specified analytic family of deformations. In dimensions three and higher,
+strictly nested analytic obstacles can have arbitrarily large multiplicity
+at the second shell eigenvalue while every traveling wave distinguishes them.
+[Complex-direction proof](complex-incidence-collision-ideal.md) ·
+[Moving-wall estimate](moving-shell-double-resonance.md) ·
+[Resonant examples](nested-shell-second-multiplicity.md)
+
+The first column also determines a finite exceptional set for the choice
+of a second direction. In dimensions three and higher, every nonparallel
+direction on a meridian works simultaneously outside finitely many meridian
+planes for those data. [Finite catalogue theorem](../Schiffer_Ansh/two_wave.tex)
+· [Meridian argument](prescribed-meridian-pairs.md)
+
 **Finite measurements at any frequency:** for planar sound-hard data,
 [all but countably many second directions distinguish every realization
 of the first pattern](two-hard-waves-2d.md). An independent

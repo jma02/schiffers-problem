@@ -1,0 +1,128 @@
+# One low-frequency phaseless column for asymmetric planar Laurent ovals
+
+Fix a plane wave $e^{ikd\cdot x}$ with $|d|=1$. Identify planar vectors with complex numbers. The candidates are sound-soft, simply connected analytic solids, with exterior conformal map
+
+\[
+ g(t)=a t+\sum_{m\in I}c_m t^{-m},\qquad a>0,\quad |t|\ge1.
+\]
+
+A constant term is an unobservable translation and can be arbitrary. Work on any fixed compact subset of the finite coefficient domain where $g$ is univalent with nonvanishing boundary derivative. On such a class the conclusions below hold at **every sufficiently small fixed positive** $k$, uniformly in $d$. Only ordinary magnitudes of the single far-field column are measured. The smallness threshold can depend on the compact class.
+
+## 1. Physical charge through the first radiation correction
+
+Set $L=\log(2/k)-\gamma$ in fixed length units and write $\rho=|dt|/(2\pi)$ on the unit circle. This uniform probability pushes forward to the true logarithmic equilibrium probability: by exterior uniformization $G(g(t))=\log|t|$, and the exterior capacity is $a$. Pull back the physical layer charge $\sigma_k=\partial_\nu U\,dS$. Its total mass is $Q=\int\sigma_k$. Then
+
+\[
+ \frac{\sigma_k}{Q}
+ =\rho+k[i(L-\log a)-\pi/2]\,\chi_d\rho
+       + O_{C^1(\mathrm{parameters});H^{-1/2}}(k^2(1+L)^C),
+ \qquad \chi_d(t)=a(\bar d\,t+d/t).
+ \tag{1}
+\]
+
+Here and below $C$ may be any fixed sufficiently large exponent. To derive this use $S_k\sigma_k=e^{ikd\cdot g}$ and the planar outgoing kernel $(i/4)H_0^{(1)}(k|x-y|)$. The pulled-back layer is the static kernel $-\log|g(t)-g(u)|/(2\pi)$ plus the constant $(L+i\pi/2)/(2\pi)$ and a remainder $O(k^2(1+L))$ from $H^{-1/2}$ to $H^{1/2}$, also after a coefficient derivative. This follows by the Bessel power series: the variable singular part of the remainder is $O(k^2|x-y|^2\log|x-y|)$ and differentiating the smooth conformal coefficients preserves its order. The static operator $S$ sends $\rho$ to the constant $-\log a/(2\pi)$. By symmetry it sends zero-mass charges to traces with zero $\rho$-mean. It is an isomorphism on these subspaces, including at $a=1$, by interior/exterior Dirichlet solvability with finite-energy decaying potential and the conormal jump. Its inverse norm and first parameter derivatives are bounded on the compact chart neighborhoods. Thus the leading split inverse has a bounded zero-mode-free block and constant block $2\pi/(L-\log a+i\pi/2)$.
+
+The incident expansion is $1+ik\,d\cdot g+O(k^2)$ with mean-zero linear term. The zero-mass solution of $S\tau=d\cdot g$ is $\tau=2\pi\chi_d\rho$. Indeed the harmonic total field for the uniform linear incident potential equals $\Re(a\bar d\,t-a d/t)$ outside and vanishes at $|t|=1$. Its radial derivative there is $\chi_d$. Dividing by the physical boundary metric and multiplying back by physical arclength gives exactly $\chi_d|dt|$. The corresponding decaying correction and interior linear-potential jump prove the layer identity. Therefore
+
+\[
+ Q=\frac{2\pi}{L-\log a+i\pi/2}(1+O_{C^1}(k^2(1+L)^C)),\qquad
+ \sigma_k=Q\rho+ik\tau+O_{C^1}(k^2(1+L)^C).
+\]
+
+The block estimates after differentiation and division yield (1). The coefficient $-\pi/2$ in the real correction is essential. Keeping only the shape-uniform $O(kL)$ charge error loses this physical information.
+
+Write $F=-\gamma_k Q\,\mathcal P_k(\omega)$, where $\gamma_k$ is the known free far-field factor and $\mathcal P_k(\omega)=\int e^{-ik\omega\cdot g}\sigma_k/Q$. The amplitude never vanishes for these small frequencies. One calibrated log-magnitude yields a processed statistic converging to $\log a$ in $C^1$:
+
+\[
+  L\left[\log(|F(\omega)|/|\gamma_k|)-\log(2\pi/L)\right]
+     =\log a+O_{C^1}(L^{-1}+k(1+L)^C).
+\]
+
+All angular smoothness estimates here use coefficients on fixed bounded chart neighborhoods. Absolute gain is required for this scale coordinate.
+
+## 2. What an even logarithmic harmonic measures
+
+Use $\omega=e^{i\theta}$ and convention $[f]_{-r}=(2\pi)^{-1}\int e^{ir\theta} f(\theta)d\theta$. The complex holomorphic cumulant of $Z=g(t)$ is
+
+\[
+  \kappa_r=r![s^r]\log M(s),\qquad M(s)=\int e^{s g(t)}\rho.
+\]
+
+For even $r\ge2$, put $H_r=[\log|F|]_{-r}\,r!(-ik/2)^{-r}$. The true phaseless data satisfy
+
+\[
+ H_r=\kappa_r-\tfrac{\pi k}{2}\,\kappa'_r[\chi_d\rho]
+          +O_{C^1}(k^2(1+L)^C),\qquad
+ \kappa'_r[\chi_d\rho]=r![s^r]\frac{\int \chi_d e^{s g}\rho}{M(s)}.
+ \tag{2}
+\]
+
+For the proof expand $\log\int\exp[-ik(e^{-i\theta}Z+e^{i\theta}\bar Z)/2]\,\sigma_k/Q$. Use a separate scalar variable for the receiver factor while holding the measure at physical $k$. The logarithm exists in a uniform complex disk about zero, including a parameter derivative, since the normalized measure acts boundedly on these smooth tests and has mass one. A receiver Taylor term of degree $j$ has angular orders at most $j$ of the same parity. At $j=r$, the most negative angular order uses only $Z$ factors. Taking the real part of the log also introduces the conjugate of the positive-order coefficient; for even $r$ the two Fourier signs have the same real prefactor $(-i)^r$. For a real measure perturbation the two cumulants therefore coincide after conjugation, while a purely imaginary measure perturbation cancels to first order. Applying (1) proves (2); the quadratic cumulant remainder is $O(k^2(1+L)^C)$. The next receiver Taylor degree with this angular order is $r+2$.
+
+Only point readings are needed. If $r\le R$, evaluate the logarithmic magnitudes on $N=2R+2$ equispaced receivers and replace each integral by its discrete Fourier coefficient. The Taylor polynomials through degree $r+1$ give the exact target coefficient on this grid, since its first alias has absolute order at least $N-r\ge r+2$. Uniform Taylor bounds control the remaining $O(k^{r+2})$ terms even after a shape derivative. Thus this grid preserves the error in (2). If only the leading limit $\kappa_r+o(1)$ is needed, $2R+1$ receivers suffice. Small arcs can instead be used by fixed trigonometric polynomial interpolation of degree $R+1$ on $2R+3$ distinct points; the full-circle grid gives simpler constants.
+
+## 3. No known marker for odd-fold ovals
+
+Fix any odd $q\ge3$. Let $I$ be an arbitrary finite set of indices $m=jq-1$, $j\ge1$, and allow **all corresponding complex coefficients and the scale** to be unknown. These graphs obey $g(e^{2\pi i/q}t)=e^{2\pi i/q}g(t)$. The family includes shapes without central symmetry, and no boundary feature is supplied as a reference. Put $R=\max_{m\in I}\{m+1\ \text{if $m$ is odd},\ m\ \text{if $m$ is even}\}$. The $2R+1$ prescribed magnitudes determine all these parameters, up to the unavoidable translation, on every compact admissible class.
+
+For odd $m$ use the leading even harmonic $H_{m+1}$. In the ordinary moment $\int Z^r\rho$ the contour condition says that each monomial has weighted degree $r$ on giving $u_j=a^j c_j$ weight $j+1$. At $r=m+1$ the linear term is $(m+1) a^m c_m$. The lower cumulant terms cannot contain this variable. All other terms depend on smaller indices. For even $m$ use $r=m$. Rotation forces $\kappa_m=0$ on the whole class. Therefore $-2H_m/(\pi k)$ measures the limit $\kappa'_m[\chi_d\rho]$ with $o_{C^1}(1)$ error. In $\int \chi_d Z^m\rho$ the term with $t$ uses weighted degree $m+1$, and the one with $t^{-1}$ uses weight $m-1$; the latter vanishes by rotation since $m-1\equiv-2\bmod q$. Only the first can involve $c_m$, giving linear coefficient $m a^m\bar d\,c_m$. Positive-degree coefficients of the denominator in (2) combine with lower numerator coefficients and use strictly smaller indices. All these chosen angular orders are distinct: the first ones are $0\bmod q$, the second ones $-1\bmod q$.
+
+Consequently the static limit of the processed measurement is triangular with everywhere nonzero diagonal on the compact class, and has a smooth explicit recursive inverse. Compactness gives a uniform lower Lipschitz bound for its secants: near each diagonal point use the injective derivative on a small convex chart, and off the diagonal use compactness and injectivity. Uniform $C^1$ convergence gives the same result for the exact positive-frequency map. This argument needs only local smooth extension near the compact parameter set, not convexity of the whole univalence domain. The constants are uniform in incident direction by $|d|=1$ and compactness. Poor conditioning of divisions by $k^r$ or $k^{r+1}$ is explicit in the processed coordinates.
+
+For example $g(t)=a t+c_2 t^{-2}$ already gives
+
+\[
+ [\log|F|]_{-2}=\frac{\pi}{8}k^3 a^2 c_2\bar d
+                   +O_{C^1}(k^4(1+L)^C).
+\]
+
+**Five ordinary magnitudes** suffice globally on a chosen compact admissible class, including $c_2=0$, every orientation and both $c_2$ and $-c_2$. Indeed $\int Z^2\rho=0$ and $\int Z^2\chi_d\rho=2a^2 c_2\bar d$. The two inverse signs that would remain if only equilibrium autocorrelation were measured are physically distinguished by the outgoing logarithmic monopole.
+
+### Arbitrarily many unknown asymmetric coefficients with no marker or geometric symmetry
+
+Choose an odd integer $B\ge3$ and allow **any set of odd weights $w=m+1$ in $B\le w<2B$**, all their complex coefficients freely varying, with unknown $a$ and no other terms. Write $R=\max m$. At every selected even $r=m$, $\kappa_r$ vanishes identically throughout this class: a single allowed weight is odd and the sum of two is at least $2B$. Thus every $-2H_m/(\pi k)$ tends in $C^1$ to $\kappa'_m[\chi_d\rho]$. Its numerator at order $m$ only uses weights $m+1$ from the $\bar d\,t$ factor and $m-1$ from the $d/t$ factor. The coefficient of the new $c_m$ is again $m a^m\bar d$, and all other numerator and denominator terms depend only on smaller indices. This proves global triangular inversion on every compact admissible class with $2R+1$ ordinary magnitudes. Taking $B$ larger admits arbitrarily many fully unknown parameters. No reference shape coefficient or physical reference outside the same wall is present. Two relatively prime allowed weights with generic relative coefficient phases eliminate all nontrivial rotations and mirrors, so the proof imposes no nontrivial group invariance.
+
+The first such asymmetric example is $g=a t+c_2/t^2+c_4/t^4$, with all five real coordinates unknown. The direct limits are
+
+\[
+ \kappa'_2[\chi_d\rho]=2a^2\bar d c_2,\qquad
+ \kappa'_4[\chi_d\rho]=4a^4(\bar d c_4-2d c_2).
+\]
+
+Indeed $\int \chi_d Z\,d\rho=a^2d$, $\int Z^3d\rho=3a^2c_2$, and the fourth cumulant derivative includes $-4(\int\chi_d Z)(\int Z^3)$ in addition to $\int\chi_d Z^4$. Accordingly
+
+\[
+  [\log|F|]_{-4}=-\pi k^5a^4(\bar d c_4-2d c_2)/192
+                         +O_{C^1}(k^6(1+L)^C).
+\]
+
+Nine magnitudes suffice, and the translation is arbitrary. Most shapes in this model have no Euclidean symmetry, since the two weights are $3,5$ and the relative phases can violate every common mirror-axis condition. The conclusion remains valid at a vanishing parameter, including the circle. Univalence is explicit on the convenient full-dimensional domain $2|c_2|+4|c_4|<a$ by the exterior difference quotient; larger compact univalent classes obey the same theorem.
+
+## 4. Fixed marker and charts with no symmetry condition
+
+Allow a known nonzero coefficient of odd weight $w_0=m_0+1\ge3$ and assume it is the smallest odd weight allowed in the Laurent map. Assign effective degree $h$ to an unknown even weight $h$, and $w+w_0$ to an unknown odd weight $w>w_0$. If these degrees are distinct, the **leading even cumulants alone** determine the entire chart globally on any compact admissible set. Indeed at even degree $h$ the new even-weight variable has nonzero coefficient $h$. At even degree $r=w+w_0$ the first appearance of the odd-weight variable is linear, with coefficient
+
+\[
+ [r(r-1)-\tbinom{r}{w}w w_0]u_{m_0},
+ \qquad u_{m_0}=a^{m_0}c_{m_0}\ne0 .
+\]
+
+The first term is the weighted raw moment coefficient from two negative Laurent factors. The only subtracted partition uses the separate two first linear moments. Since $\binom{r}{w}w w_0=r(r-1)\binom{r-2}{w-1}$ and $w,w_0\ge2$, the coefficient is nonzero. All remaining terms use smaller effective degrees: every term containing an odd-weight variable requires odd total weight from the other factors, at least $w_0$. Nonzero known even-weight variables can be incorporated throughout. Triangular inversion and (2) prove fixed positive-frequency recovery with $2R+1$ directions, $R$ the maximum effective degree.
+
+For instance take known $c_2=b\ne0$, and unknown $c_1,c_3,c_5,c_4,c_6,\dots,c_{2P}$ and scale. The shape model admits arbitrarily many independent asymmetric complex coefficients, and its generic members have no nontrivial Euclidean symmetry. With nonzero $c_2,c_4$, any rotation preserving the shape must preserve both weights 3 and 5 after centering, hence is trivial. A mirror would require one common axis aligning the phases of all coefficients in their respective weights; arbitrary relative phases need not satisfy this. Unlike adding an external reference scatterer, the marker here is a coefficient of the same single analytic wall.
+
+An alternative with three consecutive unknown complex modes allows the known marker to have *larger* odd weight. Put $c_4=b\ne0$ and allow precisely $c_1,c_2,c_3$ and $a$ to vary. Then $\kappa_2=2u_1$, $\kappa_4=4u_3-6u_1^2$, $\kappa_6=P_6(u_1,u_3)-75u_2^2$, and $\kappa_8=P_8(u_1,u_3)+C u_1u_2^2-784u_2u_4$, where $P_6,P_8,C$ are computed at once by the power series of $\log M$. Weighted degree excludes other terms, and the mixed coefficient at weights 3 and 5 is $56-56\cdot15=-784$. Thus the polynomial triangular inverse first obtains $u_2^2$, then $u_2$ by division by known nonzero $u_4=a^4 b$, also at $u_2=0$. Seventeen magnitudes suffice on any compact admissible class.
+
+## 5. A local chart of every prescribed Laurent bandwidth
+
+For $M\ge1$ fix an even $P>M$, and take base $a t+b t^{-P}$ with fixed $b\ne0$ and $P|b|<a$. Allow all $c_m$, $1\le m\le M$, and $a$ to vary wherever the univalence persists. At the base the linear derivative of $\log M(s)$ in $c_m$ equals
+
+\[
+ a^m s^{m+1}
+ \frac{\sum_{j\ge0} z^j/((m+Pj)!j!)}
+      {\sum_{j\ge0} z^j/((Pj)!j!)},\qquad z=a^P b\,s^{P+1}.
+\]
+
+Its first even degree is $m+1$ for odd $m$, with nonzero coefficient. For even $m$ it is $m+P+2$, with nonzero coefficient proportional to $[(m+P)!^{-1}-(m!P!)^{-1}]b$. Since $P>M$, these first degrees are all distinct. The limit cumulant Jacobian is lower triangular after ordering by them; capacity adds the scale coordinate. Therefore all $2M+1$ real shape parameters are locally determined, with a uniform lower Lipschitz bound on a compact neighborhood for sufficiently small fixed $k$. This local chart allows consecutive modes of both parities. It does not impose an unknown second obstacle or an extra experiment.
+
+**What worked.** Highest angular Fourier orders isolate individual holomorphic cumulants without measuring phase. The universal real part of the first outgoing planar charge correction detects the missing inversion-odd coefficients on odd-fold shapes, while a known internal Laurent marker gives a separate globally triangular reconstruction on classes with no symmetry restriction. **What failed.** The limiting equilibrium autocorrelation alone is invariant if all odd-weight coefficients change sign. A uniformly small error on individual measured amplitudes would not rule out aliases between close shapes; the differentiated logarithmic layer expansion and near-diagonal argument are needed.

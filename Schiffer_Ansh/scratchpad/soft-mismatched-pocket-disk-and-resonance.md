@@ -1,0 +1,33 @@
+# Two disjoint disks and near-resonant frequencies in the pockets where two fields differ
+
+Let \(K_1,K_2\) be two distinct connected smooth planar sound-soft solids with connected exterior, producing the same exact complex far field for one fixed traveling incident wave. Let \(\delta=d_H(K_1,K_2)\) denote the Hausdorff distance between the filled compact solids. A joint-fluid pocket is called mismatched if the two physical fields \(U_i\) differ there as analytic functions. Write \(P\) for the union of these pockets. The unbounded joint-fluid component is always matched. For an open \(X\), write \(r_2(X)\) for the supremum of the common radius of two disjoint open disks in \(X\), and use zero if \(X\) is empty.
+
+## Experiment 1. Remove every pocket in which both continuations agree
+
+For incomparable solids, let \(M\) be the union of every matched joint-fluid component and define \(\mathcal C_i\) to be the connected components of \(E_i\setminus\bar M\), where \(E_i=\mathbb R^2\setminus K_i\). These collections are both nonempty. Every \(C\in\mathcal C_i\) is a bounded simply connected open set. Its Dirichlet eigenvalue \(k^2\) has at least the two independent real phases of \(U_i\), with a lower ground mode. It contains open material from the other solid.
+
+For simple connectivity work on the sphere. Each bounded matched component has closure touching \(K_i\), since otherwise it is both open and closed in the connected other exterior. The same argument for the unbounded component would imply \(K_i\subset K_{3-i}\) if its closure missed \(K_i\). Thus \(K_i\cup\bar M\) with infinity included is compact and connected, even with infinitely many matched pockets. Every complementary component is simply connected. On \(\partial C\cap E_i\), the field \(U_i\) is zero by taking limits from matched fluid at the opposite wall; continuity and level truncations put both real phases in \(H_0^1(C)\). A vanishing real phase on an open set is impossible for a traveling incidence. For an exposed arc choose \(p\in\partial C\cap E_i\), which exists by connectedness of \(E_i\). There \(p\) belongs to the opposite smooth wall and to \(\bar M\). In a small wall chart in \(E_i\), the exterior half-chart is in a single matched component. The interior half-chart meets and then belongs to \(C\). Thus \(C\) contains a regular arc with a full one-sided collar and opposite open material.
+
+**What worked.** All matched components can be deleted at once, leaving a simply connected discrepancy with genuine physical Dirichlet traces, even when the exterior overlap is disconnected. **Limit.** A strictly nested pair leaves an annulus on the smaller side and requires the separate nested argument.
+
+## Experiment 2. Put two disjoint wavelength-scale disks specifically in the differing fluid
+
+On the exposed boundary arc just obtained, the phase of the conormal of \(U_i\) cannot be constant modulo \(\pi\) wherever it is nonzero. Otherwise one real quadrature has zero Cauchy data on the arc, contrary to traveling incidence. Choose two noncollinear values, then a real projection with opposite strict signs on them. Two distinct sign domains reach the arc from inside \(C\). Each either is simply connected or encloses a Jordan loop that traps another sign domain; the two starting domains reach \(\partial C\) and their enclosing loops have disjoint interiors. Since \(C\) is simply connected, its exterior cannot be enclosed in those loops. Descend through inside sign domains until reaching a simply connected domain on either side. The finite bound on their number follows from the Faber–Krahn area bound at \(k^2\). Each terminal domain has ground eigenvalue \(k^2\). The deterministic drum inequality \(\lambda_1 r^2\ge0.6197\) on simply connected planar domains gives two disjoint disks in \(C\) of a common radius strictly greater than \(c/k\) for \(c=0.787\). The elementary geometric version uses \(c=1/2\). [Nested sign-domain proof and sources](soft-nested-sign-disk-packing.md)
+
+If the disks have common radius \(r>\delta\), shrink each concentrically by \(\delta\). The new disks miss \(K_i\) and \(K_{3-i}\subset\{x:\operatorname{dist}(x,K_i)\le\delta\}\). They lie in \(C\), which misses all matched fluid. Consequently
+\[
+                     \delta+r_2(P)\ >\ 0.787/k.
+\]
+This inequality also holds for nested distinct candidates. Strict nesting gives a single disk of radius \(>0.787/k\) in the difference, so \(\delta>0.787/k\). For nested solids whose walls touch, the smaller solid touches the closed outside of the larger, so every component of their open difference is simply connected. The same exposed-arc proof gives the stronger two disks there. Thus if *all* jointly defined fields match, every distinct pair obeys the direct separation bound \(\delta>0.787/k\). In particular this encompasses convex candidates and pairs with connected joint exterior.
+
+**What worked.** The two needed disks must lie in actually mismatched fluid once the candidate distance is sufficiently small. The estimate implies \(\delta+\sqrt{|P|/(2\pi)}>0.787/k\) without counting pockets. **Limit.** Both disks can belong to the same pocket. The result alone does not exclude a large trapped cavity.
+
+## Experiment 3. Count the frequencies in those same pockets
+
+There is a complementary obstacle-independent near-resonance condition. For \(C\in\mathcal C_i\), let \(P_C=P\cap C\). When \(z=k\delta<1/4\), at least two Dirichlet eigenvalues of \(P_C\), counted with multiplicity, belong to
+\[
+                  \left(k^2,\quad k^2\frac{1+16\sqrt z}{(1-2\sqrt z)^2}\right].
+\]
+The actual local depth of the omitted solid in \(C\) can replace \(\delta\). Ordered eigenvalues strictly increase from \(C\) to \(P_C\), since the omitted opposite material has interior and \(C\) is connected. For the upper bound a Dirichlet trial subspace at energy at most \(l^2\) can be cut off within distance \(\delta\) of the wall of \(C\). The uniform Hardy estimate and Davies's boundary decay on a simply connected planar set bound the Rayleigh loss by the factor displayed, with \(z=l\delta\). The two indices equal to \(k^2\) on \(C\) give the claimed band. A pocket must be counted only once when combining opposite sides. [Complete comparison, endpoint proof and geometric stress test](planar-mismatch-pocket-spectrum.md) · [Davies, sharp boundary estimates](https://arxiv.org/abs/math/9809171)
+
+**What worked.** Even a large mismatched cavity rich in low modes can be excluded if its actual spectrum has too few levels immediately above the measured frequency. **Limit.** Doublets in geometric discrepancies can be built into shrinking C-shaped examples. Their spectral compatibility has not been shown to yield equal physical far fields.

@@ -1,0 +1,56 @@
+# A fourth-eigenvalue uniqueness band for one prescribed plane wave
+
+Let \(\Omega\) be a bounded connected planar open enclosure. All Dirichlet eigenvalues below are counted with multiplicity. Consider the class of connected compactly enclosed \(C^2\) sound-soft solids with connected exterior, symmetric about one fixed line \(L\), whose open interiors have empty or interval intersection with each line perpendicular to \(L\). At one prescribed frequency and incident direction the full complex far field determines the obstacle uniquely within this class under the following conditions:
+
+| Incident direction | Sufficient frequency band |
+| --- | --- |
+| Any direction | \(k^2\le\lambda_4^D(\Omega)\) |
+| Direction not parallel to \(L\), including perpendicular incidence | \(k^2\le\lambda_6^D(\Omega)\) |
+
+For the first line, if the direction is parallel to the symmetry axis, the location of the axis can be unknown and allowed to vary with the candidate. There is a stronger axial conclusion when the enclosure is symmetric about this line. **A mirror-symmetric column identifies its convex generator among all convex competitors in the enclosure**, with no symmetry assumption on the competitors. These conclusions concern the specified single measurement.
+
+For example, in a disk enclosure of radius \(R\), the first line gives \(kR\le j_{2,1}\) (approximately \(5.136\)). The ordinary three-mode shell count gives \(kR\le j_{1,1}\) (approximately \(3.832\)) by itself. This compares the two spectral tests in the same enclosure.
+
+## Nested candidates
+
+Suppose two distinct class members match. Section convexity and connectedness give a single Jordan boundary for each. If they are nested and their walls touch, the exterior of the outer obstacle is the unbounded joint exterior, and the same-side contact theorem identifies the whole connected boundary. The remaining nested possibility has strictly separated walls. [Contact proof](../Schiffer_Ansh/scratchpad/contact-audit.md)
+
+In the connected shell \(C\) the smaller obstacle's total field gives two independent real eigenfunctions at \(k^2\), by exterior continuation, radiation and the traveling incident wave. The shell ground state is simple. A match at \(\lambda_2(C)\) is excluded by the reflection-even eigenspace theorem. Thus at least two shell eigenvalues lie strictly below \(k^2\) and at least two equal it. This gives \(\lambda_4(C)\le k^2\). The axial step uses Kiwan's nodal theorem on a shell between two symmetric, section-convex walls. [Even eigenspace proof](mirror-even-first-annular-resonance.md) · [Kiwan, Theorem 1.3](https://afst.centre-mersenne.org/item/10.5802/afst.1585.pdf)
+
+For a direction off the mirror line, reflection of the suspected equality gives a second, distinct matching incidence at the same frequency, with a constant phase allowed for an affine mirror. The two waves supply four independent real quadratures on every open subset of the connected native exterior. For distinct nonantipodal directions this follows from independence of the four real trigonometric incident functions at infinity. At antipodal directions, a real dependence gives a complex linear combination of totals with identically vanishing real part. Its real incident part vanishes at infinity, hence vanishes identically. The remaining scattered combination has zero real part everywhere and is outgoing, so vanishes by the incoming and outgoing uniqueness argument. The incident combination would then vanish on the whole obstacle boundary. It depends on one longitudinal coordinate. The projection of a Jordan boundary onto that axis contains a nondegenerate interval, which forces both incident coefficients to vanish. Thus in either case the shell has four modes at threshold, besides the two strictly lower ones, and \(\lambda_6(C)\le k^2\).
+
+## Nonnested candidates and the endpoint
+
+The common exterior is connected. In coordinates with horizontal symmetry axis, any common-fluid point on or above the axis can escape vertically upward, and any point below can escape vertically downward. The same holds on the boundaries of horizontal projections: a section of a closed solid is an interval centered on the axis, by closure of the centered open sections. Beyond a common containing disk the two escape regions join.
+
+Each nonnested side contains an open material difference. Take a component of the interior of one solid in the exterior of the other. The native total for the latter obstacle is Dirichlet along the full boundary of this difference. On its own wall this is the physical condition, and on the other wall in its fluid it follows by continuity from the connected joint exterior. Both real quadratures belong to \(H^1_0\) by signed truncation, even if the difference has corners. They are independent by continuation. On each of the two disjoint chosen components there is also a strictly lower ground state. The two spaces together give six independent trial functions of nonpositive shifted energy in \(\Omega\).
+
+In the nonaxial case the two disjoint native components actually support four threshold eigenfunctions apiece. The first two levels on each are strictly lower. Indeed four independent planar eigenfunctions have a real linear combination with an interior zero of order at least two by imposing the value and two first derivatives at an interior point. Its alternating local sectors require at least three nodal domains, hence at least two lower modes by Courant. Nonnested off-axis comparisons therefore already require twelve variational directions. Only six are needed for the stated band. [Planar nodal count](planar-prescribed-wave-index.md)
+
+In all cases zero-extend the resulting trial functions to \(\Omega\). Their support misses an open ball in the enclosure since the solids are compactly contained there. Projection onto the span of enclosure eigenfunctions with eigenvalues strictly below \(k^2\) is injective on any of the constructed nonpositive spaces. A nonzero vector in the kernel would have to be an enclosure eigenfunction at \(k^2\) vanishing on the spare ball. Unique continuation excludes this on connected \(\Omega\). Thus a nested collision forces \(\lambda_4(\Omega)<k^2\), or \(\lambda_6(\Omega)<k^2\) off axis, and a nonnested collision forces \(\lambda_6(\Omega)< k^2\) or \(\lambda_{12}(\Omega)<k^2\), respectively. This proves the inclusive endpoints in the table.
+
+## An unknown location for the axial mirror
+
+For an axial incidence, the incident plane wave is unchanged by reflection in any line parallel to the incident direction. If two matching obstacles have different parallel axes, the common far field is covariant under both affine reflections. Their composition is translation by a nonzero vector \(a\) perpendicular to the incident direction. Translation covariance gives
+\[
+                 F(\hat x,d)=e^{ik(d-\hat x)\cdot a}F(\hat x,d).
+\]
+The continuous far field of a nonempty sound-soft obstacle under a plane wave is nonzero on an open arc, since identically zero scattering would make the nonvanishing plane wave vanish on the obstacle wall. The exponential can equal one on an open arc only for \(a=0\). Thus any two matching axial candidates necessarily have the same mirror line, so the first line of the table still applies.
+
+Its position can also be calculated directly when such a symmetry is present. Write \(L=\{x\cdot n=s\}\), \(n\perp d\) a unit vector, and \(f(\theta)=F(d\cos\theta+n\sin\theta,d)\). The covariance says \(f(-\theta)=e^{2iks\sin\theta}f(\theta)\). Differentiating at zero gives \(s=if'(0)/(kf(0))\). The optical theorem gives a nonzero forward amplitude for nonzero sound-soft scattering. After finding \(s\), test the covariance on the whole measured column. [Far-field identities](finite-list-reciprocity-derivative-review.md)
+
+## A symmetry of the measured column removes a shape assumption
+
+Take an enclosure invariant under an affine reflection \(\sigma x=Qx+a\) whose axis is parallel to \(d\). Say the measured column respects this reflection when
+\[
+          F(\omega,d)=e^{ik(d-\omega)\cdot a} F(Q\omega,d) .
+\]
+This identity is testable on the given receivers. If coordinates are centered on the line it is just \(F(\omega,d)=F(Q\omega,d)\). Every generator \(D\) of this column has \(\sigma D\) as another generator in the enclosure by scattering covariance.
+
+Suppose \(D\) is convex and \(k^2\le\lambda_6(\Omega)\). If \(\sigma D\ne D\), equal areas imply nonnesting. The exterior of their union is connected: intersecting convex solids have a union star-shaped about any common point, and two disjoint compact convex solids also have connected exterior. Thus the two disjoint material differences supply six variational directions as above, an impossibility. **Every convex generator therefore inherits the observed mirror** throughout this sixth-eigenvalue band. For \(k^2\le\lambda_4(\Omega)\) the nested-shell exclusion applies to any two remaining convex generators and proves uniqueness among all convex candidates. In particular this applies to an axial incidence on any mirror-symmetric convex truth without requiring a mirror prior for the rival.
+
+The direct reflection test also works when every closed perpendicular section of \(D\) is empty or an interval and \(D\cap L\) itself is empty or an interval. In the union of \(D\) with its reflection each perpendicular section is a symmetric interval or a pair of reflected intervals. A common-fluid point can therefore escape perpendicularly, or reach a free point on \(L\) through the central gap. On \(L\) at least one ray from that free point misses \(D\cap L=(D\cup\sigma D)\cap L\). Hence the joint exterior is connected in this larger class as well. For a connected smooth solid satisfying these sections, once symmetry is inherited its open interior has interval perpendicular sections: interior points on any one section have small ambient balls in the solid, and taking the sectionwise interval hull of those balls keeps a neighborhood of the joining segment in the solid.
+
+There is also a nonconvex extension using the finite list. In this paragraph suppose \(\Omega\) is a symmetric Jordan enclosure, so that a compact family of enclosed solids, including all its bounded joint-fluid pockets, fits inside a compact enclosure with connected exterior in \(\Omega\). Suppose one generator \(D\) is symmetric and has interval sections perpendicular to its mirror. Take any connected rival \(K\) having interval sections in that same transverse direction, with its sections allowed to be off-center. At \(k^2\le\lambda_4(\Omega)\), the enclosure contains at most three strictly lower eigenvalues. The one-wave binary bound therefore allows at most two smooth generators altogether. If \(K\) breaks the reflection, then \(D,K,\sigma K\) are three distinct generators, all inside \(\Omega\). This forces every such rival to be symmetric, and the established nested and nonnested exclusions finish the proof. [Binary count for one prescribed column](finite-list-for-prescribed-columns.md)
+
+For an unrestricted measured column, for rivals outside the stated classes, and above the proved bands, the general one-wave collision question remains open.

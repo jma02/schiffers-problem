@@ -1,0 +1,299 @@
+% Notation follows problem_setup.pdf, Problem 1 and Remark 2.
+% The appendix develops the argument of scratchpad/finitely-many.md.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sph}{S^{N-1}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cF}{\mathcal F}
+\DeclareMathOperator{\Int}{int}
+\title{Two incident plane waves for a sound-soft obstacle\\at a fixed wave number}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+Fix \(N\ge 2\) and \(k>0\). As in Problem~1, let \(\cO\) be the class
+of bounded open sets \(D\subset\R^N\) with \(C^2\) boundary and connected
+exterior \(E_D=\R^N\setminus\overline D\). The obstacle may have several
+components. For \(d\in\Sph\) the total field is
+\[
+   u_D(x,d)=e^{ikx\cdot d}+u_D^s(x,d),\qquad
+   \Delta u_D+k^2u_D=0\ \text{in }E_D,\qquad u_D=0\ \text{on }\partial D,
+\]
+where \(u_D^s\) is outgoing. Write \(u_\infty^D(\hat x,d)\) for its
+far-field pattern. One measurement at \(d\) gives this complex number
+for every observation direction \(\hat x\in\Sph\).
+
+\begin{theorem}\label{thm:two}
+Prescribe the first incident direction \(d_1\). Let \(F\) be the far-field
+pattern measured at \(d_1\), and set
+\[
+  \cF(F)=\{D\in\cO: u_\infty^D(\hat x,d_1)=F(\hat x)
+                         \text{ for every }\hat x\in\Sph\}.
+\]
+There is a finite set \(S(F)\subset\Sph\) such that, for every
+\(d_2\notin S(F)\), the map
+\[
+             D\longmapsto u_\infty^D(\,\cdot\,,d_2)
+             \quad\text{is injective on }\cF(F).
+\]
+In particular, there exists \(\varepsilon>0\), depending on the first
+measurement at the prescribed \(k,d_1\), such that the measurements
+at \(d_1\) and \(d_2\) uniquely determine the obstacle whenever
+\(0<|d_2-d_1|<\varepsilon\).
+\end{theorem}
+
+\begin{proof}
+Two finiteness statements enter the proof. First, only finitely many
+obstacles \(D_1,\ldots,D_m\) give the measured \(F\)
+(Proposition~\ref{prop:candidates} in the appendix). Second, for each
+pair \(i<j\), the set
+\[
+ S_{ij}=\{d\in\Sph: u_\infty^{D_i}(\hat x,d)=u_\infty^{D_j}(\hat x,d)
+                             \text{ for every }\hat x\in\Sph\}
+\]
+is finite (Lemma~\ref{lem:directions} below). Take
+\(S(F)=\bigcup_{i<j}S_{ij}\). Outside this finite union the predicted
+second patterns are all different. The true obstacle is therefore the
+unique member of the first list whose prediction agrees with the second
+measurement. A sufficiently small ball about \(d_1\) misses every point
+of \(S(F)\setminus\{d_1\}\), which proves the last assertion.
+\end{proof}
+
+The second direction can be specified using the first pattern alone.
+For example, fix distinct directions \(e_j\ne d_1\) tending to \(d_1\)
+in advance. Given \(F\), choose the first \(e_j\) for which the candidates'
+predicted patterns are pairwise distinct. All but finitely many indices
+pass this test. Only the chosen direction is used for the second
+measurement. The choice of its index can depend on \(F\).
+
+\clearpage
+\section*{Directions of agreement for two obstacles}
+
+\begin{lemma}\label{lem:directions}
+For fixed \(k>0\) and distinct \(D_1,D_2\in\cO\), only finitely many
+incident directions give identical far-field patterns.
+\end{lemma}
+
+\begin{proof}
+Write \(E_i=E_{D_i}\), and let \(G\) be the unbounded connected component
+of \(E_1\cap E_2\). After exchanging the indices we can choose a
+nonempty connected component \(\Omega\) of \(E_1\setminus\overline G\).
+Indeed each \(D_i\) is the interior of its closure by its \(C^2\)
+boundary. Since the obstacles differ, after relabeling some open ball
+lies in \(D_2\setminus\overline{D_1}\). It lies in
+\(E_1\setminus\overline G\). The set \(\Omega\) is bounded since \(G\)
+contains the exterior of a large ball. This choice depends only on
+the two obstacles.
+
+Suppose their far-field patterns agree at \(d\). By Rellich's lemma and
+unique continuation, \(u_{D_1}(\cdot,d)=u_{D_2}(\cdot,d)\) in \(G\).
+We claim that \(u_{D_1}(\cdot,d)\) vanishes on \(\partial\Omega\).
+On \(\partial D_1\) this is its own boundary condition. Each remaining
+point of \(\partial\Omega\) lies in \(E_1\cap\partial G\) and must lie
+on \(\partial D_2\). Indeed, an interior point of \(E_1\cap E_2\) has
+a connected ball in the intersection, and such a ball meeting \(G\) lies in \(G\).
+Approaching the point from \(G\) now gives the zero boundary value of
+\(u_{D_2}\).
+
+Thus \(u_{D_1}(\cdot,d)|_\Omega\) is a Dirichlet eigenfunction on
+\(\Omega\) at eigenvalue \(k^2\). Here is the justification even if
+\(\partial\Omega\) is irregular. Each real or imaginary part \(v\) is
+in \(H^1(\Omega)\), is continuous on \(\overline\Omega\), and is zero
+on its boundary. For \(t>0\), the functions \((v-t)_+\) and
+\((-v-t)_+\) have compact support in \(\Omega\) and belong to
+\(H^1_0(\Omega)\). Their difference tends to \(v\) in \(H^1(\Omega)\)
+as \(t\downarrow0\). The Helmholtz equation tested on
+\(C_c^\infty(\Omega)\) then gives the weak Dirichlet eigenvalue equation.
+The eigenspace is finite dimensional because extension by zero into a ball
+containing \(\overline\Omega\) gives the compact embedding
+\(H^1_0(\Omega)\hookrightarrow L^2(\Omega)\).
+
+For distinct directions \(d^{(1)},\ldots,d^{(p)}\) of agreement, these
+eigenfunctions are linearly independent over \(\mathbb C\).
+Indeed, if \(\sum_{j=1}^p c_j u_{D_1}(\cdot,d^{(j)})=0\) in \(\Omega\),
+unique continuation gives the same identity throughout the connected
+set \(E_1\). The scattered parts tend to zero at infinity. Choose a
+unit vector \(e\) such that the real numbers \(e\cdot d^{(j)}\) are all
+distinct, by avoiding finitely many hyperplanes. Along \(x=te\) we obtain
+\(\sum_j c_j e^{ikt e\cdot d^{(j)}}\to0\). Yet
+\[
+ \lim_{T\to\infty}\frac1T\int_0^T
+ \left|\sum_{j=1}^p c_j e^{ikt e\cdot d^{(j)}}\right|^2\,dt
+       =\sum_{j=1}^p |c_j|^2,
+\]
+since each cross term has nonzero frequency. The left side is zero,
+so all \(c_j=0\). It follows that \(p\) cannot exceed the dimension
+of the eigenspace on the fixed set \(\Omega\).
+\end{proof}
+
+\clearpage
+\appendix
+\section{Why the first measurement leaves a finite list}
+
+\begin{proposition}\label{prop:candidates}
+For fixed \(k>0,d_1\in\Sph\) and a measured pattern \(F\), the family
+\(\cF(F)\) is finite.
+\end{proposition}
+
+\begin{lemma}\label{lem:contact}
+Let \(D_i,D_j\in\cF(F)\) and let \(G_{ij}\) be the unbounded component
+of \(E_i\cap E_j\), where \(E_i=E_{D_i}\). Suppose two connected
+boundary components share an open surface patch, and their common
+exterior side there belongs to \(G_{ij}\). Then these two components
+coincide.
+\end{lemma}
+
+\begin{proof}
+Consider a limit point of the set where the two components coincide
+locally with their exterior side in \(G_{ij}\). The two
+boundaries are tangent there with the same exterior normal. In a small
+coordinate box centered there they are graphs \(x_N=f_i(y),f_j(y)\),
+with \(f_i(0)=f_j(0)=0\) and \(\nabla f_i(0)=\nabla f_j(0)=0\).
+The part above both graphs is connected and meets \(G_{ij}\) at the
+points of local agreement. It is therefore in \(G_{ij}\), where the
+total fields agree.
+
+If the graphs differed arbitrarily close to zero, we could interchange
+them and find \(y_l\to0\) such that \(h_l=f_j(y_l)-f_i(y_l)>0\).
+Put \(v(x,s)=e^{ks}\Re u_{D_i}(x,d_1)\). This is harmonic in an
+additional real variable \(s\) together with \(x\), and zero on the
+lower graph for every \(s\). It is nonzero by unique continuation and
+the incident wave at infinity. Extend it by zero below the lower graph.
+For this fixed harmonic function, the boundary estimate of Kenig and
+Zhao\footnote{C.~Kenig and Z.~Zhao,
+\href{https://doi.org/10.4171/RMI/1380}{\emph{Expansion of harmonic
+functions near the boundary of Dini domains}}, Rev. Mat. Iberoam.
+\textbf{38} (2022), 2117--2152, Remark~2.5, equation~(2.8).}
+gives constants \(C\ge1\) and \(r_0>0\)
+such that
+\[
+       \int_{B_{2r}(P)} |v|^2\le C\int_{B_r(P)} |v|^2
+\]
+at all nearby lower boundary points \(P\) and \(0<r<r_0\).
+Their estimate applies since a \(C^2\) boundary has locally Lipschitz
+first derivatives and \(v\) has zero Dirichlet values there.
+
+Translate \(P_l=(y_l,f_i(y_l),0)\) to the origin, rescale lengths by
+\(h_l\), and multiply the rescaled \(v\) by a constant so that its
+squared integral over \(B_1\) is one. Call the result \(v_l\).
+On each fixed ball the two rescaled graphs converge in \(C^1\) to the
+planes \(x_N=0\) and \(x_N=1\), since both original slopes tend to zero.
+In particular, on each fixed ball the upper graph eventually stays
+above the lower graph. The field there is zero on the upper graph as
+well, by equality on \(G_{ij}\) and the boundary condition on \(D_j\).
+
+Iteration of the displayed estimate bounds \(\int_{B_R}|v_l|^2\) by
+\(C^{\lceil\log_2 R\rceil}\) for each \(R\ge1\) and all sufficiently
+large \(l\). Testing the harmonic equation on the lower graph's
+exterior with a cutoff times \(v_l\) gives
+\(\int_{B_R}|\nabla v_l|^2\le C'R^{-2}\int_{B_{2R}}|v_l|^2\)
+for the zero extensions. By compactness, a subsequence converges
+strongly in \(L^2\) on each ball and weakly in \(H^1\) there. Its limit
+has unit squared integral on \(B_1\), vanishes below \(x_N=0\), and
+has zero trace on that plane. It is harmonic above the plane. Interior
+estimates give convergence there uniformly on compact subsets, so it
+also vanishes on \(x_N=1\).
+
+Odd reflection in \(x_N=0\) gives an entire harmonic function with
+polynomial \(L^2\) growth. Interior derivative estimates on expanding
+balls imply that it is a polynomial. Since it vanishes on \(x_N=1\),
+reflection and unique continuation make it odd across that plane as
+well. The two reflections give period \(2\) in \(x_N\). A polynomial
+periodic in \(x_N\) is independent of \(x_N\), and its trace on
+\(x_N=0\) then makes it zero everywhere. This contradicts the unit
+integral. Thus local agreement persists at each limit point.
+The points of local agreement with exterior side in \(G_{ij}\) form
+a nonempty open and closed set on each of the two connected components.
+This proves the lemma.
+\end{proof}
+
+\clearpage
+\begin{proof}[Proof of Proposition~\ref{prop:candidates}]
+\emph{A common enclosing ball.}
+Choose one candidate \(D_0\). Its scattered field tends uniformly to
+zero at infinity. Take \(R\) so large that \(D_0\subset B_{R/2}\) and
+\(|u_{D_0}^s(x,d_1)|<1\) for \(|x|\ge R/2\). If another candidate
+reached \(|x|\ge R\), choose a point of its closure farthest from the
+origin. This is a boundary point, and the outward radial ray from it lies
+in the unbounded common exterior. Equality of the total fields there
+would force \(u_{D_0}=0\) at that point, whereas the incident wave has
+modulus one. Hence every candidate has closure in \(B_R\).
+
+\emph{For fixed \(i\), only a bounded number of sets \(G_{ij}\) are possible.}
+Write \(u_i=u_{D_i}(\cdot,d_1)\). In \(E_i\), the boundary of \(G_{ij}\)
+lies on \(\partial D_j\), where \(u_i=0\) by equality from \(G_{ij}\).
+Consequently each connected component \(A\) of \(\{x\in E_i:u_i(x)\ne0\}\)
+is wholly in \(G_{ij}\) or wholly outside it. Each omitted component
+lies in \(B_R\), since the exterior of that ball belongs to \(G_{ij}\).
+
+Let \(M\) be the number, counted with multiplicity, of Dirichlet
+eigenvalues of \(B_R\) at most \(k^2\). There are at most \(M\) such
+components contained in \(B_R\). Indeed, \(u_i|_A\) is nonzero,
+vanishes on \(\partial A\), and belongs to \(H^1_0(A)\) by the truncation
+argument in Lemma~\ref{lem:directions}. Extend each restriction by zero
+into \(B_R\). On the span of any finite collection of these functions,
+\(\int|\nabla w|^2=k^2\int|w|^2\). Each restriction satisfies the eigenvalue
+equation on its component, and its zero extension and weak gradient vanish
+almost everywhere off that component. The variational characterization of the eigenvalues of \(B_R\)
+bounds the dimension of this span by \(M\).
+
+Knowing which of these components were omitted determines \(G_{ij}\).
+Indeed \(\{u_i\ne0\}\) is dense in \(E_i\), so the closure of the union
+of the included components is \(\overline{G_{ij}}\). Also
+\(G_{ij}=\Int\overline{G_{ij}}\). To see this, the \(C^2\) boundary
+gives \(E_i=\Int\overline E_i\), and likewise for \(E_j\). Every point
+of \(\Int\overline{G_{ij}}\) thus lies in \(E_i\cap E_j\). A small
+connected ball there meets \(G_{ij}\) and hence belongs to it.
+There are therefore at most \(L=2^M\) possible \(G_{ij}\) for any
+fixed \(i\), with the same \(L\) for all \(i\).
+
+\emph{An infinite list would contain infinitely many obstacles with the
+same pairwise common exterior.}
+Starting from an infinite list of distinct candidates, select one,
+then keep an infinite sublist for which its \(G_{ij}\) is constant.
+Repeat. This gives a sequence with \(G_{ij}=H_i\) whenever \(j>i\).
+For each \(j\), the sets \(H_1,\ldots,H_{j-1}\) all occur as common
+exteriors with the \(j\)-th obstacle. Thus at most \(L\) distinct sets
+occur in any such prefix, and hence in the entire sequence.
+Some \(H\) occurs infinitely often. On that subsequence \(G_{ij}=H\)
+for every distinct pair.
+
+\emph{Such a sublist is impossible.}
+Choose two members. Their compact \(C^2\) boundaries have finitely many
+connected components, and these cover \(\partial H\). Choose a minimal
+subcollection \(\Gamma_1,\ldots,\Gamma_q\) that still covers
+\(\partial H\). Each \(\Gamma_l\) has a point of \(\partial H\) on
+none of the other selected components. In a small box there, all of
+\(\partial H\) lies on \(\Gamma_l\). The exterior side of its graph is
+connected, meets \(H\), and contains no point of \(\partial H\).
+It therefore lies in \(H\). This gives a whole open surface patch
+\(P_l\subset\Gamma_l\cap\partial H\) exposed to \(H\).
+
+At most one member of the sublist can fail to have \(\Gamma_l\) as
+a boundary component. In fact, if two members failed, their boundaries
+would still cover \(P_l\), since their common exterior is \(H\).
+Two relatively closed sets covering \(P_l\) cannot both have empty
+interior there. One member must therefore share an open subpatch with
+the obstacle from which \(\Gamma_l\) was selected. The common exterior
+side is in \(H\). Lemma~\ref{lem:contact} forces that member to have
+the entire component \(\Gamma_l\), a contradiction.
+
+There are only \(q\) selected components. Infinitely many members of
+the sublist would therefore have all of them. For each such member
+\(\partial H\subset\partial D_i\), so \(H\) is both open and closed
+relative to its connected exterior \(E_i\). Hence \(H=E_i\).
+Equal exteriors give equal obstacles, since
+\(D_i=\Int\overline{D_i}\). This contradicts the choice of distinct
+members and proves finiteness.
+\end{proof}
+
+\end{document}

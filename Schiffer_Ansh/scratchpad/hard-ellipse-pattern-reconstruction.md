@@ -1,0 +1,54 @@
+# Exact recognition of a planar hard ellipse from its measured pattern
+
+**Theorem.** Fix one incident plane wave \(e^{ikd\cdot x}\) and any \(k>0\). Let \(F\) be the full complex far field of some nonempty bounded admissible \(C^2\) planar sound-hard solid with connected exterior, possibly disconnected. For a trial unordered pair of distinct foci \(c\pm fe\), translate the far pattern to center \(c\), divide by the constant incident phase there, and expand the resulting angular pattern in the orthonormal angular Mathieu basis for \(q=k^2f^2/4\) with major axis \(e\). With \(n\) the ordinary high angular degree, the exact test is
+\[
+ |F_n|\le C^{n+1}/(n!)^2 \quad\text{for some finite \(C\), for every basis member.} \tag{1}
+\]
+It holds exactly when the physical obstacle is a solid ellipse with those foci. There is at most one passing unordered pair. The radius and semiaxes can be read from the unique positive zero of the explicit boundary residual below. This is a noiseless, infinite-order characterization. The distinct-focus test treats noncircular ellipses.
+
+## Experiment 1. Recover both factorials from the two physical Neumann traces
+
+For a true ellipse, let \(\mu=a>0\) be its confocal coordinate and \(\phi_n\) an angular Mathieu eigenfunction, \(L=-\partial_{\theta\theta}+2q\cos2\theta\) with \(\theta\) measured from the major axis. The physical coordinate Neumann datum of the scattered field is
+\[
+ g=-ik\, d\cdot\partial_\mu X(a,\theta)\,e^{ikd\cdot X(a,\theta)} .
+\]
+It is a trigonometric polynomial of degree one times the exponential of another such polynomial. Its \(n\)-th Mathieu coefficient is bounded by \(C^{n+1}/n!\) using the degree-two compression bound [for Mathieu eigenfunctions](mathieu-factorial.md).
+
+Solve the exterior outgoing problem \(v_n\) with coordinate Neumann trace \(\phi_n\). Separation gives wall Dirichlet trace \(t_n\phi_n\) and far pattern \(B_n\phi_n\); the scalar \(t_n\) is polynomially bounded by the fixed-wall Neumann-to-Dirichlet estimate, since the metric converting physical to coordinate Neumann data stays smooth and bounded away from zero. Green's far integral uses \(ds=h\,d\theta\) and \(\partial_\nu=h^{-1}\partial_\mu\). The term containing \(\partial_\nu v_n\) is consequently the pairing of \(\phi_n\) with the observation plane wave \(e^{-ik\hat x\cdot X(a,\theta)}\), and the term with \(v_n\) is \(t_n\) times its pairing with that wave times \(-ik\hat x\cdot\partial_\mu X(a,\theta)\). Both are bounded by \(C^{n+1}/n!\) uniformly in the observation direction. Thus \(|B_n|\le C_1^{n+1}/n!\), by taking the angular \(L^2\) norm. Since \(F_n=B_n g_n\), this proves (1).
+
+**What worked.** Using the coordinate Neumann modes on the confocal wall cancels the surface Jacobian exactly; no growth estimate on a normalizing Hankel ratio is needed.
+
+## Experiment 2. Identify all four genuine trial characteristic lines from the pattern alone
+
+For each trial Mathieu mode let \(h_n^\infty(\mu)\phi_n(\theta)\) be the outgoing solution with unit far pattern \(\phi_n\). This normalization is independent of the obstacle. [The far-normalized separated-mode construction](confocal-far-field-test.md) builds it from the ordinary circular Fourier coefficients of \(\phi_n\), bounding its normalized outgoing size by \(C^{n+1}n!\) on a far sector at real angles and its radial Cauchy data on compact complex \(\mu\)-sets by \(C_K^{n+1}n!\). Consequently (1) leaves one factorial to absorb the exponential-in-degree growth of the complex Mathieu eigenfunctions, exactly as in that construction. The resulting sum
+\[
+ U=e^{ikd\cdot X}+\sum_n F_n h_n^\infty(\mu)\phi_n(\theta) \tag{2}
+\]
+is holomorphic on the full \(\mu\)-plane times the elliptic angular cylinder and equals the measured physical total field in the exterior of a sufficiently large enclosing circle. It has all the compact angular exponential bounds and the uniform normalized far-sector bounds in [the hard ellipse proof](hard-ellipse-all-k.md), including the derivatives by holomorphic Cauchy estimates on wider sectors. At bounded physical angular parameters, every differentiated fixed-order expansion demanded by the forward/backward tests is supplied by the compact source representation on the **actual** unknown obstacle. Its far field is nonzero: if it vanished, then the Neumann condition would force \(d\cdot\nu=0\) at every wall point, impossible at a directional support point.
+
+For precision the branching claim does not presuppose a physical confocal wall. With Cartesian isotropic coordinates \(Z=s+iy,\ W=s-iy\) centered at \(c\) and longitudinal axis \(d\), let \(\gamma\) be the trial major-axis angle relative to \(d\). The entire lift in independent variables
+\[
+ Z=fe^{i\gamma}\cosh\alpha,\quad W=fe^{-i\gamma}\cosh\beta,\qquad V(\alpha,\beta)=U((\alpha+\beta)/2,(\alpha-\beta)/(2i))
+\]
+uses the angle from the major axis. Its angular period is \((2\pi i,-2\pi i)\). All local branches can be continued along every path in the complement of the four lines \(Z=\pm fe^{i\gamma}, W=\pm fe^{-i\gamma}\), because the two entire cosh covers have path lifting there. For any one of these lines, trivial monodromy for all continuations would give two successive reflection invariances in the appropriate cosh variable by analyticity at its two adjacent preimages of this same branch value. Their composition gives period \(4\pi i\) in that variable alone. Angular periodicity then gives period \(4\pi i\) in the other variable, so two simultaneous radial windings would act trivially. This contradicts the nonzero measured scattered pattern: on an ordinary sufficiently large circle the integer-order Hankel outgoing modes after two full radial windings add a nonzero multiple of each regular \(J_m\) mode with its same Fourier coefficient. Fourier orthogonality and at least one nonzero coefficient make that added **germ** nonzero (a radius can be varied if it happens to be a radial zero). The large confocal winding is homotopic to that same circular winding for each compact source kernel, since both isotropic observation coordinates equal their large circular leading terms plus \(O(1/r)\). This proves that each of the four lines genuinely branches on at least one continued sheet. The argument used only the nonzero physical measured pattern and (1).
+
+It follows that a translated transverse reflection symmetry of the measured field forces a real through-center symmetry line parallel to \(d\) and a principal-axis trial direction. Indeed any complex reflection center \(Y\) permutes the branch arrangements and so \(\{\pm fe^{i\gamma}\}=\{2iY\pm fe^{-i\gamma}\}\), implying \(Y=0\). If such a reflected far-field identity arose from either grazing argument, the *actual* continued field is then even in \(y\) by Rellich and conjugation on the physical exterior. This supplies the integrable, odd transverse slope used to identify the branch with the incidence axis. No symmetry of the physical obstacle is assumed to obtain the needed evenness.
+
+**What worked.** The four trial lines are forced to be the complete genuine affine characteristic-line arrangement of the maximal continuation. This also gives a theoretical way to recover the two trial foci from the far field without testing trial pairs, by locating the genuine monodromy lines on all continued sheets.
+
+## Experiment 3. Force a single shell and reconstruct it
+
+Lift each ordinary physical wall segment to the confocal cover from infinity in the connected exterior of the actual obstacle, avoiding the two isolated foci. Its Neumann boundary condition imposes both gradient tangencies on each lifted wall arc. By (2), the nonzero forward optical identity, the genuine branch-line test above, and the far-sector layer estimates, [the hard-ellipse angular proof, Experiments 3–6](hard-ellipse-all-k.md), applies without using an existing trial boundary. It proves that every arc outside the incidence axis has locally constant **signed** confocal \(\mu\), with \(\partial_\mu U=0\) as an identity in the angular variable at that level.
+
+There must exist such an arc at \(\mu\ne0\): the union of the incidence axis, the closed focal segment, and two points cannot contain a compact regular boundary curve. Indeed the two straight lines intersect, if distinct, transversely at the trial center, so a regular \(C^1\) curve cannot switch from one to the other. A curve contained in a line cannot be a compact regular boundary component. Thus there is at least one nondegenerate real level. There is at most one **signed** Neumann level on this continued lift, because two levels, including zero or a negative level, impose Neumann endpoints on every separated radial mode. Integrating the radial Mathieu energy between them forces all sufficiently high angular modes to vanish, contradicting the weakly null, nonvanishing-norm plane-wave traces at real positive infinity and the uniform outgoing decay there. The physical compact component therefore lies in the union of the resulting ellipse, the incidence line and the two foci, by applying the local arc argument to any relatively open wall patch disjoint from that union. Isolated foci cannot support an extra smooth arc. The incidence line passes through the trial center and intersects the ellipse transversely, so a compact \(C^1\) component must lie on the ellipse and hence equal it. One-sided regularity and boundedness identify the solid. The nondegenerate physical ellipsoid's positive confocal level is accessible radially from infinity in its now identified exterior, so the unique signed Neumann level is its positive one. The Euclidean ellipse has a unique unordered focal pair, proving uniqueness of the passing trial.
+
+To compute the level, use the explicit nonnegative real function
+\[
+ \mathcal N(\mu)=
+ \sum_n \left|
+ \partial_\mu\langle e^{ikd\cdot X(\mu,\cdot)},\phi_n\rangle_{L^2(d\theta)}
+       +F_n(h_n^\infty)'(\mu)\right|^2,\qquad \mu>0 .
+\]
+Parseval identifies it with \(\|\partial_\mu U(\mu,\cdot)\|_2^2\). The constructed local normal convergence justifies the derivative and the sum. Its unique zero \(a\) gives semiaxes \(f\cosh a,\ f\sinh a\), center \(c\), major direction \(e\). For an abstract complex angular function of unverified physical origin, (1) constructs the candidate potential; an exact zero of \(\mathcal N\) at positive \(\mu\), together with the outgoing construction and exterior uniqueness, is sufficient to certify it as the hard-ellipse pattern. The physical-data promise in the theorem is what makes that additional check automatic.
+
+**What worked.** Existence of any unknown compact physical hard wall supplies the missing shell, while the radial energy identity fixes even its signed level. **Limitation.** The proof supplies no finite-degree stopping rule or positive stability margin under perturbations of the measured coefficients.
