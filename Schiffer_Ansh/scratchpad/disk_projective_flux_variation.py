@@ -1,0 +1,89 @@
+"""Certified variation of the incoming-plane-wave disk conormal at j_(1,1)."""
+
+from fractions import Fraction
+
+import numpy as np
+
+from disk_flux_signs import (down, minus, orders, plus, reciprocal_positive,
+                             square, times, up)
+from winding_bessel import bessel
+
+
+def coefficient_rectangles():
+    # The endpoints and the grid from 1 to the lower endpoint are dyadic.
+    lo, hi = 16457051829 / 2**32, 16457051830 / 2**32
+    nodes = np.array([1., 2., 3., lo, hi])
+    j1 = bessel(nodes, nodes)[2]
+    assert np.all(j1[0][:-1] > 0) and j1[1][-1] < 0
+    # J_1>0 on (0,1] by its alternating series. Consecutive positive
+    # zeros are at least pi apart by Sturm comparison for sqrt(x) J_1.
+    degree = 24
+    modes = orders(lo, hi, degree)
+    coefficients = []
+    for n, (j, y) in enumerate(modes):
+        inv = reciprocal_positive(plus(square(j), square(y)))
+        re, im = times(j, inv), times(minus(y), inv)
+        for _ in range(n % 4):
+            re, im = minus(im), re
+        weight = (2., 2.) if n else (1., 1.)
+        coefficients.append((times(weight, re), times(weight, im)))
+    # With Y_(N-1),Y_N<0 and |Y_N|>=2|Y_(N-1)|, the recurrence
+    # propagates doubling since 2n/x-1/2>2. Sum 2/|Y_n| for n>N.
+    last_y, prev_y = modes[-1][1], modes[-2][1]
+    assert prev_y[1] < 0 and -last_y[1] >= -2 * prev_y[0]
+    assert 2 * degree / hi - .5 > 2
+    return coefficients, up(2 / -last_y[1])
+
+
+def chebyshev_trace(cosines, coefficients):
+    # Evaluate the two real components of the truncated normalized flux.
+    one = np.ones_like(cosines)
+    t_prev, t = (one, one), (cosines, cosines)
+    twice_cos = (2 * cosines, 2 * cosines)
+    values = [times(c, t_prev) for c in coefficients[0]]
+    for pair in coefficients[1:]:
+        values = [plus(v, times(c, t)) for v, c in zip(values, pair)]
+        t_prev, t = t, plus(times(twice_cos, t), minus(t_prev))
+    return values
+
+
+def norm_bounds(re, im):
+    lo, hi = plus(square(re), square(im))
+    return down(np.sqrt(np.maximum(0, lo))), up(np.sqrt(hi))
+
+
+def check():
+    coefficients, tail = coefficient_rectangles()
+    # Every cosine in [-1,1] is within 1/grid of a mesh point.
+    grid = 4096
+    cosines = np.arange(-grid, grid + 1, 2) / grid
+    polynomial = chebyshev_trace(cosines, coefficients)
+    norm_lo = norm_bounds(*polynomial)[0].min()
+    # |T_n'|<=n^2. Bound the truncated derivative only; the tail bound
+    # itself is uniform on [-1,1], so no tail differentiation is needed.
+    derivative = sum(n*n * sum(max(Fraction(-lower), Fraction(upper))
+                               for lower, upper in pair)
+                     for n, pair in enumerate(coefficients))
+    everywhere = Fraction(norm_lo) - derivative / grid - Fraction(tail)
+    assert everywhere > Fraction(1, 10)
+
+    # Reflection traverses the same projective curve backwards. Use 33
+    # distinct half-circle samples with cos(theta)=-1+j/16, 0<=j<=32.
+    re, im = [plus((a[::grid//32], b[::grid//32]), (-tail, tail))
+              for a, b in polynomial]
+    norms_lo, norms_hi = norm_bounds(re, im)
+    assert np.all(norms_lo > 0)
+    first = lambda x: (x[0][:-1], x[1][:-1])
+    second = lambda x: (x[0][1:], x[1][1:])
+    det = plus(times(first(re), second(im)), minus(times(first(im), second(re))))
+    det_abs_lo = np.maximum(0, np.maximum(det[0], -det[1]))
+    # sin(d) = |det|/(|q_i||q_{i+1}|) <= d for d in [0,pi/2].
+    sin_lo = down(det_abs_lo / up(norms_hi[:-1] * norms_hi[1:]))
+    full_sum = 2 * sum(Fraction(value) for value in sin_lo)
+    assert full_sum > Fraction(2234, 100)
+    print("Global |q| >", f"{int(1000 * everywhere)}/1000")
+    print("Full-circle sum of projective distances >", f"{int(1000 * full_sum)}/1000")
+
+
+if __name__ == "__main__":
+    check()
