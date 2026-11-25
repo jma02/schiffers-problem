@@ -1,0 +1,47 @@
+# When a measured axial reflection can exchange two generators
+
+Fix one traveling plane wave in the plane, a line \(L\) parallel to its incident direction, and reflection \(\sigma\) in \(L\). Assume the measured full complex far field is even in coordinates centered on \(L\). In laboratory coordinates use the affine phase in the reflection test. For any smooth sound-soft generator \(D\), its image \(\sigma D\) is another generator, with total \(U_{\sigma D}=U_D\circ\sigma\). The solids are finite unions of disjoint filled \(C^2\) Jordan domains with connected exterior. [Measured reflection test](mirror-enclosure-single-wave.md)
+
+## A single axial section suffices through the first disk quadrupole
+
+Suppose a generator \(D\) in a closed disk of radius \(R\) centered on \(L\) has empty or connected intersection with \(L\). Then the measured column identifies \(D\) among **all** smooth generators in the disk when \(0<kR\le j_{2,1}\). All other sections are unrestricted. More generally, it suffices that every point of \(L\setminus D\) belongs to the closure of the unbounded common exterior \(O\) of \(D\) and \(\sigma D\).
+
+Indeed, if \(D\ne\sigma D\), equal areas exclude nesting. A component \(C\) of \((\mathbb R^2\setminus D)\setminus\overline O\) therefore exists. Its two independent real quadratures are Dirichlet eigenfunctions at \(k^2\), besides a strictly lower ground state. This follows by continuity from the common exterior, signed truncation for \(H^1_0(C)\), and continuation to the traveling wave for independence. Its image \(\sigma C\) gives three modes for the other obstacle. [Discrepancy lemma](../Schiffer_Ansh/scratchpad/planar-mismatch-pocket-spectrum.md)
+
+Under the accessibility hypothesis \(C\) misses \(L\). Connectedness puts \(C\) and \(\sigma C\) in opposite open half-planes. If \(D\cap L\) is empty or an interval, every free point on \(L\) has a free axial ray to infinity, giving accessibility. The disjoint chambers contribute six nonpositive directions for the disk's shifted Dirichlet form. Its sixth eigenvalue exceeds the first quadrupole. Thus \(D\) inherits the reflection, and the [centered-mirror theorem](axial-mirror-and-detached-disk-chambers.md) gives uniqueness against every smooth rival.
+
+In any bounded connected reflection-invariant enclosure \(\Omega\) containing the pair's filled hull compactly, this accessibility argument forces \(\lambda_6^D(\Omega)<k^2\) for an asymmetric generator. At equality a nonzero vector from the six-dimensional test space orthogonal to all strictly lower modes would be an enclosure eigenfunction vanishing on a spare open ball. Unique continuation excludes it.
+
+## Small axial gaps, including arbitrarily many intervals
+
+Scale to the unit disk \(B\). Let \(I\) be the smallest closed interval of \(L\) containing \(D\cap L\), empty if that section is empty, and put \(G=I\setminus D\). Every point of \(C\cap L\) is in \(G\). Remove the relatively closed screen \((B\cap L)\setminus G\) from \(B\), obtaining \(B_G\). Any exchanged pair must satisfy
+\[
+                            \lambda_3^D(B_G)\le k^2 .
+\]
+Indeed \(C\subset B_G\) and its three trial functions extend by zero. For every fixed \(s<j_{2,1}\) there is a \(\delta(s)>0\) such that **a measured axial column having a generator with total gap length \(|G|\le\delta(s)R\) in a disk of radius \(R\) identifies that generator among all smooth rivals there whenever \(kR\le s\)**.
+
+The fully slit unit disk is two disjoint half-disks. Separation gives first two Dirichlet levels \(j_{1,1}^2,j_{2,1}^2\) on each, so the third level of their union is \(j_{2,1}^2\). Suppose \(|G_j|\to0\) with \(\lambda_3(B_{G_j})\le s^2\). The first three orthonormal modes, extended by zero, are bounded in \(H^1_0(B)\). Subsequences converge weakly there, strongly in \(L^2(B)\), and strongly in \(L^2(B\cap L)\) for their traces by trace compactness on a half-disk. Each trace vanishes almost everywhere outside \(G_j\). Its strong limit vanishes on the full diameter almost everywhere, by absolute continuity of the integral of the squared limit. The limiting functions belong to the zero-boundary spaces of the two Lipschitz half-disks and remain orthonormal. Lower semicontinuity on every linear combination bounds their span's Rayleigh quotients by \(s^2\), contradicting the third limiting level. The centered-mirror theorem completes the proof after inheritance.
+
+## Four smooth choices at any frequency
+
+Suppose **every component of \(D\) meeting \(L\) is individually invariant under \(\sigma\)**, including the case \(D\cap L=\varnothing\). If \(D\ne\sigma D\), at least **four distinct smooth generators** give the same column, at any electrical size. Thus in an exact two-element fiber an exchanged pair must have an asymmetric component meeting the observed mirror.
+
+Write \(S\) for the union of the invariant components meeting \(L\), and \(P_+\), \(P_-\) for the remaining components in the two open half-planes. The components of \(S\) are separated from all other constituents of \(D\cup\sigma D\). Each invariant Jordan boundary meets \(L\) in two points, since its restriction of reflection is an orientation-reversing circle involution. Its filled section is the interval between them. Every free axial point reaches infinity in \(O\) by traveling along \(L\) and detouring around each blocking component of \(S\) in its separated exterior collar. Reflection equality in \(O\) now gives zero normal derivative of \(U_D\) on \(L\setminus D\).
+
+The additional solids are \(S\cup P_+\cup\sigma P_+\) and \(S\cup P_-\cup\sigma P_-\). Each is a disjoint union of original or reflected smooth components. For the first, restrict \(U_D\) to the upper half-plane of its native exterior and extend it evenly across the free axis. Its zero normal trace gives the Helmholtz equation across that axis, and every physical wall retains zero trace. Use the lower half-plane for the second construction. Both incident terms are the original wave, both scattered parts radiate, and the prescribed column is even. Exterior uniqueness proves that both constructions reproduce it. An empty selection would give zero scattering, impossible for the original nonempty soft solid. In common upper-half coordinates the four upper/lower choices are \((P_+,\sigma P_-),(\sigma P_-,P_+),(P_+,P_+),(\sigma P_-,\sigma P_-)\). Asymmetry means \(P_+\ne\sigma P_-\), so all four differ.
+
+## Permitted angles at an exposed axial crossing
+
+Suppose a short open segment of \(L\) terminating at \(p\in\partial D\) lies in \(O\), and the wall tangent makes an acute angle \(\delta\in(0,\pi/2)\) with \(L\). The common-fluid wedge around that axial segment has aperture \(\alpha=2\delta\). At every frequency one must have \(\alpha/\pi=a/b\) in lowest terms with \(a\) odd. An irrational tangent angle or a tangent angle \(\delta/\pi\) in lowest terms with odd denominator excludes this crossing. For a perpendicular tangent, exposed same-side contact with the reflection identifies the whole component. [Contact propagation](../Schiffer_Ansh/scratchpad/contact-audit.md)
+
+Each real quadrature has on its native side at \(p\) a nonzero leading homogeneous harmonic polynomial of positive integral degree \(m\), vanishing on the tangent line. Conformal flattening of the original smooth wall and odd reflection for a bounded potential give this expansion. The chart derivative is a similarity at the point. In physical polar coordinates with angle zero along the outward axial ray, evenness on the common wedge makes the polynomial proportional to \(r^m\cos(m\theta)\). Both rays \(\theta=\pm\alpha/2\) are zeros, so \(m\alpha/\pi\) is odd. Every allowed order is therefore an odd multiple of \(b\). At each order its polynomial spans just one real dimension. The independent quadratures consequently have a basis of distinct orders, with the higher one at least \(3b\). [Boundary expansion, Theorems 2.1–2.3](https://www.numdam.org/item/10.1016/j.anihpc.2007.07.004.pdf)
+
+The adjacent native discrepancy wedge has angle \(\pi-\alpha\). A phase of order \(tb\) has \(t(b-a)\) consecutive alternating sign sectors there, all in one discrepancy component. Fixed short rays inside their limiting sectors suffice. For \(2r\) alternating rays from a boundary point into a planar domain, at least \(r+1\) sign domains occur, by the planar embedded-tree and Euler argument. Courant's theorem, placing this phase first in the threshold eigenbasis, therefore gives at least \(\lfloor t(b-a)/2\rfloor\) lower modes there. Adding the two independent threshold quadratures and projecting their zero extensions and the lower modes onto the enclosure's strictly lower eigenspace gives
+\[
+           N^<_\Omega(k^2)\ \ge\ 2+\left\lfloor3(b-a)/2\right\rfloor .
+\]
+The projection is injective because a threshold enclosure eigenfunction in the test span vanishes on an open piece of the original material. [Planar alternating-sector lemma](angles-of-crossing-intermediate-walls.md)
+
+Through the first disk quadrupole there are at most three strictly lower disk modes. Thus the larger order satisfies \(t(b-a)\le3\), forcing \(t=3,\ b-a=1\), the lower order \(b\), and even \(b\). The only transverse angles left are \(\delta=(b-1)\pi/(2b)\) with \(b=2,4,6,\ldots\), and the two orders must be exactly \(b,3b\).
+
+These results leave open exchanged pairs with hidden axial fluid intervals and permitted oblique contacts. The reflection may also fix both endpoints of a strictly nested pair.

@@ -105,3 +105,5 @@ Indeed the volume-normalized squared \(L^2\) means are log-convex in log radius 
  |U_D((1+Ah)p)|\le (C'/r)\exp[-(c'/h)\exp(-C'h/r)] .
 \]
 Constants from the one-step inequality have a bounded geometric product. If \(g'\ge M h/\log(1/h)\), where \(M\) is a sufficiently large absolute constant, then \(r^{-1}=O(\log(1/h)/h)\) and the inner exponential is at least a constant times \(h^{1/2}\). The upper bound is then \(o(h)\), contradicting the exterior lower bound. Taking the supremum gives the claimed width estimate.
+
+The [detached-component exclusion](strict-disk-enclosure-gap-against-detached-additions.md) now rules out this last configuration throughout a universal positive margin above the first disk dipole.
