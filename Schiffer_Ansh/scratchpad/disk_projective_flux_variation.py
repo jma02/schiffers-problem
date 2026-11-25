@@ -12,9 +12,9 @@ from winding_bessel import bessel
 def coefficient_rectangles():
     # The endpoints and the grid from 1 to the lower endpoint are dyadic.
     lo, hi = 16457051829 / 2**32, 16457051830 / 2**32
-    nodes = np.array([1., 2., 3., lo, hi])
+    nodes = np.array([1., 2., 3., lo, hi - 2**-40, hi])
     j1 = bessel(nodes, nodes)[2]
-    assert np.all(j1[0][:-1] > 0) and j1[1][-1] < 0
+    assert np.all(j1[0][:4] > 0) and np.all(j1[1][4:] < 0)
     # J_1>0 on (0,1] by its alternating series. Consecutive positive
     # zeros are at least pi apart by Sturm comparison for sqrt(x) J_1.
     degree = 24
@@ -52,6 +52,48 @@ def norm_bounds(re, im):
     return down(np.sqrt(np.maximum(0, lo))), up(np.sqrt(hi))
 
 
+def projective_speed_bound(coefficients, tail):
+    """Enclose |Im(Q'/Q)| across the angular circle, with Q' an angular derivative."""
+    degree = len(coefficients) - 1
+    grid = 65536
+    # t=tan(theta/2) covers the first quadrant. Its reflection covers the
+    # second, and Q(-theta)=Q(theta) covers the second half of the circle.
+    t = np.arange(grid + 1) / grid
+    one = (np.ones_like(t), np.ones_like(t))
+    squared_t = square((t, t))
+    inv = reciprocal_positive(plus(one, squared_t))
+    cos_pos = times(plus(one, minus(squared_t)), inv)
+    sin_pos = times((2*t, 2*t), inv)
+    zero = (np.zeros_like(t), np.zeros_like(t))
+    envelopes = [sum(max(Fraction(-lo), Fraction(hi)) for lo, hi in pair)
+                 for pair in coefficients]
+    slope = sum(n * bound for n, bound in enumerate(envelopes))
+    curvature = sum(n*n * bound for n, bound in enumerate(envelopes))
+    # On each angular half-step |delta theta|<=1/grid. The tail is
+    # bounded by a geometric series with ratio 1/2 starting beyond degree,
+    # so the differentiated tail is bounded by (degree+2)*tail.
+    q_error = up(float(slope / grid + Fraction(tail)))
+    dq_error = up(float(curvature / grid + (degree + 2) * Fraction(tail)))
+    maximum = 0.
+    for cosine in (cos_pos, minus(cos_pos)):
+        cos_n, sin_n = one, zero
+        q = [zero, zero]
+        dq = [zero, zero]
+        for n, pair in enumerate(coefficients):
+            derivative = times((-float(n), -float(n)), sin_n)
+            q = [plus(s, times(c, cos_n)) for s, c in zip(q, pair)]
+            dq = [plus(s, times(c, derivative)) for s, c in zip(dq, pair)]
+            cos_n, sin_n = (plus(times(cos_n, cosine), minus(times(sin_n, sin_pos))),
+                            plus(times(sin_n, cosine), times(cos_n, sin_pos)))
+        re, im = [plus(v, (-q_error, q_error)) for v in q]
+        dre, dim = [plus(v, (-dq_error, dq_error)) for v in dq]
+        determinant = plus(times(re, dim), minus(times(im, dre)))
+        speed = times(determinant, reciprocal_positive(plus(square(re), square(im))))
+        maximum = max(maximum, np.max(-speed[0]), np.max(speed[1]))
+    assert maximum < 10
+    return maximum
+
+
 def check():
     coefficients, tail = coefficient_rectangles()
     # Every cosine in [-1,1] is within 1/grid of a mesh point.
@@ -65,7 +107,7 @@ def check():
                                for lower, upper in pair)
                      for n, pair in enumerate(coefficients))
     everywhere = Fraction(norm_lo) - derivative / grid - Fraction(tail)
-    assert everywhere > Fraction(1, 10)
+    assert everywhere > Fraction(113, 1000)
 
     # Reflection traverses the same projective curve backwards. Use 33
     # distinct half-circle samples with cos(theta)=-1+j/16, 0<=j<=32.
@@ -80,9 +122,12 @@ def check():
     # sin(d) = |det|/(|q_i||q_{i+1}|) <= d for d in [0,pi/2].
     sin_lo = down(det_abs_lo / up(norms_hi[:-1] * norms_hi[1:]))
     full_sum = 2 * sum(Fraction(value) for value in sin_lo)
-    assert full_sum > Fraction(2234, 100)
+    assert full_sum > Fraction(22341, 1000)
     print("Global |q| >", f"{int(1000 * everywhere)}/1000")
     print("Full-circle sum of projective distances >", f"{int(1000 * full_sum)}/1000")
+    speed = projective_speed_bound(coefficients, tail)
+    assert speed < 9.848
+    print("Global angular projective speed <", f"{int(1000 * speed) + 1}/1000")
 
 
 if __name__ == "__main__":
