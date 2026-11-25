@@ -5,10 +5,10 @@ Let two bounded planar sound-soft solids with \(C^2\) walls and connected exteri
 | Number of waves | Sufficient condition |
 |---|---|
 | 3 | \(kR\le j_{1,2}+\epsilon_3,\quad j_{1,2}=7.01558667\ldots\) |
-| 4 | \(kR\le j_{2,2}=8.41724414\ldots\) |
+| 4 | \(kR\le j_{2,2}+\epsilon_4,\quad j_{2,2}=8.41724414\ldots\) |
 | 5 | \(kR\le j_{5,1}+\epsilon_5,\quad j_{5,1}=8.77148382\ldots\) |
 
-Here \(j_{\nu,n}\) is the \(n\)-th positive zero of \(J_\nu\). Both positive margins are universal and qualitative. The three-wave margin for all obstacles uses a comparison of the angular modes on a circular interface. For a chamber with connected complement the last section gives an independent, shorter proof. [Three-wave margin on arbitrary chambers](three-prescribed-waves-above-the-second-disk-dipole.md)
+Here \(j_{\nu,n}\) is the \(n\)-th positive zero of \(J_\nu\). All three positive margins are universal and qualitative. The four-wave proof controls a trace on a quarter of the internal nodal circle. [Four-wave margin](four-prescribed-waves-above-the-second-disk-quadrupole.md) The three-wave margin for all obstacles uses a comparison of the angular modes on a circular interface. For a chamber with connected complement the last section gives an independent, shorter proof. [Three-wave margin on arbitrary chambers](three-prescribed-waves-above-the-second-disk-dipole.md)
 
 ## Opposite pairs and the chamber count
 

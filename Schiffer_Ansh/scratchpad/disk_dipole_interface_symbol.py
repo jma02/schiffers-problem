@@ -66,7 +66,8 @@ def initial_data(x):
         regular -= harmonic * term
         regular_derivative += k * harmonic * term
     # Each omitted coefficient is bounded by k^2 times |term_k|.
-    # For k>=75 the ratio of these majorants is <=16/k^2<1/2.
+    # For k>=75 the ratio of these majorants is |u|/k^2.
+    assert absolute_upper(u) / 75**2 < Fraction(1, 2)
     remainder = 2 * 75**2 * absolute_upper(term * u / 75**2)
     error = Interval(-remainder, remainder)
     j0 = value + error

@@ -10,13 +10,13 @@ Indeed a real dependence is zero on the entire connected exterior. Decay at infi
 
 Define
 \[
- t_n(h)=\begin{cases}h+\lfloor h/2\rfloor,&n=2,\\ h+1,&n\ge3.\end{cases}
+ t_n(h)=\begin{cases}h+\lfloor h/2\rfloor+\mathbf1_{\{h\ge4\}},&n=2,\\ h+1,&n\ge3.\end{cases}
 \]
 Then the full candidate list for the prescribed measurements satisfies
 \[
        |\mathcal F|\ \le\ 2^{\lfloor N_\Omega^<(k^2)/t_n(h)\rfloor}.
 \]
-One can replace the exponent by the maximum packing number of disjoint connected open subsets of \(K\) which have a Dirichlet eigenspace of dimension at least \(h\) **at the measured \(k^2\)** and at least \(t_n(h)-h\) eigenvalues strictly below it. A certified common material core can be deleted from \(K\). For \(m=1\) this gives the existing three-mode charge. For each additional nonantipodal direction in two dimensions each remaining branch requires three more modes per split. At a nonresonant enclosure the boundary-form refinements below can reduce the exponent even for one column.
+One can replace the exponent by the maximum packing number of disjoint connected open subsets of \(K\) which have a Dirichlet eigenspace of dimension at least \(h\) **at the measured \(k^2\)**, at least \(t_n(h)\) modes through \(k^2\), and at least \(\lfloor h/2\rfloor\) strictly lower modes in the plane or one in higher dimensions. A certified common material core can be deleted from \(K\). One traveling wave gives the three-mode charge. In the plane any list of \(m=2,3,4,5\) distinct waves gives the charge \(3m+1\) per split, including antipodal pairs. For longer lists the same holds whenever they have at most two antipodal pairs, and the displayed rank-sensitive formula covers all lists. [All-angle rank through five incidences](three-to-five-prescribed-waves-in-a-disk.md)
 
 ## Why all \(h\) quadratures can be charged on the same region
 
@@ -30,7 +30,16 @@ If discarding candidates strictly expands the collective exterior from \(O\) to 
 
 On a bounded component all measured quadratures have zero trace on its entire boundary. On the true wall use physical Dirichlet continuity; in the true fluid use the definition of the vector-nonzero set. Signed truncation gives membership in \(H^1_0\) even when the new boundary is irregular. All \(h\) independent quadratures are eigenfunctions. A connected chamber has simple ground state and hence a strictly lower eigenvalue. In dimension two the planar nodal-order estimate supplies at least \(\lfloor h/2\rfloor\) strictly lower eigenvalues on this same chamber. [Planar multiplicity argument](planar-prescribed-wave-index.md)
 
-Each split charges \(t_n(h)\) nonpositive variational directions for the form \(\int(|\nabla v|^2-k^2|v|^2)\). The spaces for the disjoint charges on a path are linearly independent and mutually orthogonal for this form. Their direct sum projects injectively to the strictly lower enclosure eigenspace: a vector in the kernel would have to be an enclosure eigenfunction vanishing on the spare open ball. Thus every path has length at most the stated exponent. A finite binary tree of this depth has at most the stated number of leaves. The same packing bound holds when the tree is first built on any finite subfamily.
+When \(n=2\) and \(h\ge4\), a chamber with just \(h+\lfloor h/2\rfloor\) modes through \(k^2\) would have exactly \(h\) threshold modes, all spanned by the native fields. Their entire eigenspace then extends to the connected physical exterior with a regular Dirichlet arc. At the first index \(1+\lfloor h/2\rfloor\), the planar multiplicity transfer contradicts dimension \(h\). Thus every such chamber contributes the additional mode in the displayed definition, also for these collective-exterior splits. The extra mode may be strictly lower or exactly at threshold. [Full-eigenspace transfer and chamber count](two-wave-disk-bound-by-native-eigenfunction-products.md)
+
+Each split charges \(t_n(h)\) nonpositive variational directions for the form \(\int(|\nabla v|^2-k^2|v|^2)\). The spaces for the disjoint charges on a path are linearly independent and mutually orthogonal for this form. Their direct sum projects injectively to the strictly lower enclosure eigenspace since a vector in the kernel would have to be an enclosure eigenfunction vanishing on the spare open ball. Thus every path has length at most the stated exponent. A finite binary tree of this depth has at most the stated number of leaves. The same packing bound holds when the tree is first built on any finite subfamily.
+
+For a planar list of \(L\) **connected** candidates there is also the linear bound
+\[
+                 (L-1)t_2(h)+L_0(s)+a\le N_\Omega^<(k^2),
+ \qquad s=2m-h,\quad L_0(s)=s+\lfloor s/2\rfloor+\mathbf1_{\{s\ge4\}} .
+\]
+Here \(a\) is any count of modes through \(k^2\) on an open region certified inside the unbounded joint nonzero component, with a spare open ball in the reporting enclosure outside that test region and the packed chambers. Indeed, successive removal of the sole component owner gives a final candidate with at least \(L-1\) disjoint bounded joint nonzero chambers. Each contains all \(h\) native quadratures. Inside its own material the \(s\) independent transparent real standing waves give an additional disjoint space of \(L_0(s)\) low modes, using the same wall argument when \(s\ge4\). The tests in the certified exterior have disjoint support from both charges. Zero extension and strict projection give the claim. For an arbitrary candidate with \(b\) bounded joint nonzero chambers and \(c\) material components the same argument gives \(b\,t_2(h)+c\,L_0(s)+a\le N_\Omega^<(k^2)\) when these regions are contained in the reporting enclosure with a spare free ball. One can always enlarge the reporting ball to contain them, since one incident traveling wave dominates its scattered field at infinity. [Connected-list ordering and the two-count estimate](finite-list-two-counts.md)
 
 ## Subtracting information already present in the measured columns
 
