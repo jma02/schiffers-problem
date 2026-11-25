@@ -1,5 +1,9 @@
 # Two sound-soft waves, no restriction on the obstacle class
 
+**Stronger follow-up:** the [chamber and boundary-contact argument](finite-soft-fiber.md)
+shows that the first fiber and its exceptional second directions are
+both finite. The countable-witness proof here is independent and simpler.
+
 Fix \(N\ge2,\ k>0\), and **any** first incident direction \(d_0\).
 For each attainable first far-field pattern \(A\), there is an at most
 countable set \(E(A)\subset S^{N-1}\) such that

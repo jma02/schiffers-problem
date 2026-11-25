@@ -6,11 +6,66 @@ specified incident directions separately. A finite set of incident
 directions does not give an open set in the product of spheres, so the
 analytic-continuation remark in the PDF does not give the answer.
 
-**Finite counts without shape restrictions, at any frequency:** for any
-attainable first sound-soft pattern, [all but countably many second
-directions distinguish every realization of that pattern](two-soft-waves.md)
-in any dimension. [The same two-wave count holds for planar sound-hard
-obstacles](two-hard-waves-2d.md), by a different proof. These are
+**One-wave uniqueness for generic references:** fix any single \(k,d\)
+in advance. In every dimension \(N\ge2\), a residual set of nonempty
+shapes is determined against **every** admissible competitor, for
+[Dirichlet](single-soft-generic.md) and [Neumann](single-hard-generic.md).
+Even the constant type (soft or hard) need not be supplied. This holds
+in the \(C^2\) and the smooth embedding topologies. It is genericity of
+the **reference**, not a restriction on the competitor or a uniqueness
+theorem for every reference. No second illumination or derivative is
+measured.
+
+**One prescribed hard wave at low frequency:** if a hard obstacle in
+\(N=2,3\) has no relatively open analytic boundary patch, then at every
+\(k<k_0(D)\) and for every direction one pattern identifies it against
+all hard rivals. Two one-sided results combine: non-analyticity forces
+the reference inside every rival, and low frequency forces every rival
+inside the reference. The 2D low-frequency half is new.
+[Proof and the 2D seeding reduction](low-frequency-identification.md)
+
+**Results for a fixed reference, not a generic shape:** almost every
+single incidence [detects precisely which physical boundary points
+admit analytic continuation](incidence-continuation.md), for either
+condition. For a fixed hard obstacle, \(N\) generically chosen directions
+[preserve every boundary component with even one nonanalytic point](hard-components.md).
+If each component has such a point, those \(N\) waves identify the
+obstacle against every hard rival, without a size bound.
+
+**One prescribed sound-soft wave, no shape restriction:** every attainable
+pattern has [only finitely many possible obstacles](finite-soft-fiber.md)
+at the given \(k,d\), in any dimension. For each such first pattern only
+**finitely many** second directions fail to separate the entire list.
+The proof does not show that the list has only one member or that one
+pair of directions works for every possible pattern.
+
+**Probability versus a prescribed design (sound-soft):**
+
+| Quantifiers | What the bound means |
+| --- | --- |
+| One fixed \(k,d\); every attainable first pattern \(A\) | Its fiber is **finite**, not known to be a singleton. There is no universal numerical fiber-size bound here. |
+| Fix \(A\), then draw one further direction with an absolutely continuous law | **Two waves total** identify every member of that fiber with probability one: its set of bad second directions is finite. The exceptional set depends on \(A\). |
+| Fix any infinite sequence of distinct directions in advance; then fix \(D\) | Some finite prefix identifies \(D\). The proof does not bound that length uniformly over all \(D\). |
+| One fixed \(k,d\) and a 3D reference satisfying [the capacity bound](capacity-control.md) or [the dilute-array bound](cluster-enclosure.md) | **One wave**, no probability qualifier and no restriction on any admissible **soft rival**. These hypotheses on the reference are not necessary conditions for uniqueness. |
+
+The residual-reference result is category-theoretic, not a probability-one
+statement about random shapes. The hard-obstacle results have their own
+quantifiers; a two-wave bound for all fixed first data in every dimension
+is not being claimed for them.
+
+**With the directions prescribed in advance:** in \(N\ge3\), *any two
+nonparallel directions* identify a [residual set of sound-soft
+references against every admissible rival](global-generic.md). This is
+genericity in shape, not a guarantee for a possibly exceptional reference.
+For the original *single* plane wave, either boundary condition, every
+hypothetical discrepancy must contain a [loop of nonzero phase
+winding](phase-obstruction.md) at the specified frequency.
+
+**Finite measurements at any frequency:** for planar sound-hard data,
+[all but countably many second directions distinguish every realization
+of the first pattern](two-hard-waves-2d.md). An independent
+[volume-witness proof](two-soft-waves.md) gives countability for
+sound-soft data before the stronger finiteness result above. These are
 exact-data measurement counts, not assertions for an arbitrary fixed last
 direction, and do not imply uniqueness from that first wave alone.
 
@@ -19,6 +74,14 @@ boundary condition in any dimension, a collision must split
 [to first order when the frequency changes](frequency-crossing.md).
 Knowing the pattern *and its frequency derivative* would give uniqueness;
 the derivative is not part of Problem 1.
+
+**A prescribed one-wave result at an analytic reference:** in 3D a hard
+ball with \(0<ka\le1\) [is uniquely identified against all hard and
+soft rivals](hard-sphere-equator.md), and so is a [2D hard disk with
+\(0<ka\le1\)](disk-equator.md), even strictly inward rivals with
+no core assumption. A separate [multipole obstruction](finite-multipoles.md)
+shows that *every* nonempty sound-soft obstacle, in odd dimension at
+any frequency, scatters a plane wave in infinitely many angular degrees.
 
 **A finite-data distinction:** for every fixed sound-soft obstacle, *some*
 finite prefix of any sequence of distinct incidences identifies it against
@@ -35,13 +98,26 @@ incidence. Separately, one Neumann pattern gives a size bound on arbitrary
 competitors, but shrinking that bound does *not* rule out a multiple
 Neumann eigenvalue. Testing the actual wave instead gives
 [one-sided containment for any fixed 3D hard reference at low frequency](low-frequency.md),
-and [uniqueness for a small hard ball against rivals containing its inner core](hard-ball.md).
+and first gave a [hard-ball test with an inner core](hard-ball.md).
+Experiment 33 removes that core entirely throughout \(0<ka\le1\).
 
 ## What the arguments establish
 
 | Extra information about the candidates | Conclusion |
 | --- | --- |
+| The reference is a body of revolution in \(N\ge3\); rival arbitrary | One axial wave detects the symmetry; one nonparallel wave completes identification. For a ball any two nonparallel waves work, at any size. [Axial data](axial-data.md) |
+| Hard reference in any \(N\), no shape prior | After \(N-1\) independent waves, one more generic direction excludes *all protruding* rivals. In 3D, [nonaxial first-pattern intensity](frobenius-data.md) reduces the count to two. [One-sided result](outer-recovery.md) |
 | Both are single planar ellipses, not necessarily confocal | One wave suffices at any \(k\); even Dirichlet versus Neumann can be distinguished. [Foci and confocal shells](ellipses.md) |
+| The reference is a 3D hard ball, \(0<ka\le1\); rival arbitrary, type unknown | One prescribed wave identifies the ball and its type. [Equatorial disk and sphere flows](hard-sphere-equator.md) |
+| The reference is a 2D hard disk, \(0<ka\le1\); rival arbitrary, type unknown | One prescribed wave identifies the disk and its type. [Planar analogue](disk-equator.md) |
+| Planar hard reference with real-analytic boundary, one wave, rival arbitrary hard | Only finitely many outer hulls; finitely many rivals contain it; all but finitely many second directions exclude every protruding rival. [Analytic hulls](analytic-hulls.md) |
+| Planar hard reference with analytic boundary satisfying the finite nondegeneracy criterion (S1)–(S2); rival arbitrary hard | One wave excludes every protruding rival. All 24 tested hard ellipses pass (floating point). [Ellipse hulls](ellipse-hulls.md) |
+| Planar hard reference whose exterior Neumann arcs (common gradient lines of \(\Re u,\Im u\)) enclose no bounded region; rival arbitrary hard | The rival lies inside the reference. For the disk this plus two interior conditions gives uniqueness; numerically all hold for \(ka\le10\), certified only for \(ka\le1\). [Neumann arcs](neumann-arcs.md) |
+| Hard reference in \(N=2,3\) with no relatively open analytic boundary patch; \(k<k_0(D)\); rival arbitrary hard | **Every** prescribed direction identifies it with one wave. Explicit class, not residual; \(k_0\) depends on \(D\). [Low-frequency identification](low-frequency-identification.md) |
+| 3D soft reference with \(k\,\operatorname{cap}(\bar D)/(4\pi)\le1/6\); rival arbitrary soft | One prescribed wave suffices with no diameter bound, even on the reference. [Capacity proof](capacity-control.md) |
+| 2D soft reference in a disk of radius \(R\) with \(kR\le0.08\); rival arbitrary soft | One prescribed wave suffices; certified in exact arithmetic. [Small planar obstacles](soft-small-2d.md) |
+| The reference is a 2D soft disk, \(0<ka<j_{1,1}=3.8317\); rival arbitrary soft | One prescribed wave identifies it; computer-assisted (no exterior zeros, then \(\lambda_2\) monotonicity). [Soft disk](soft-disk-2d.md) |
+| 3D soft reference in sufficiently dilute balls of radii \(a\), \(ka\le1/10\); rival arbitrary soft | One prescribed wave suffices with no total capacity or component-count restriction. [Coupled estimate](cluster-enclosure.md) |
 | A known regular \(p\)-parameter shape family | Almost every preselected \(2p+1\) incidence/observation pairs distinguish the entire family, for either condition. Not every prescribed list. [Dimension argument](finite-models.md) |
 | Both boundaries have no relatively open real-analytic patch, \(N=2,3\) | One plane wave suffices, Dirichlet or Neumann, at any \(k\). [Exposed-boundary argument](exposed-patch.md) |
 | Both are bodies of revolution about the same axis in 3D | One non-axial plane wave suffices, Dirichlet or Neumann, at any \(k\). Even one discrepancy component with this symmetry is impossible under data equality. [Angular-energy argument](angular-obstruction.md) |
@@ -65,6 +141,25 @@ Run from the workspace root:
 - Experiments 11-14: `python3 -I scratchpad/wall_diagnostics.py` for the quantifier, parallel-line and winding controls (same environment); the compactness arguments are analytic.
 - Experiments 15-17 use proof and exact geometric controls rather than numerical sampling.
 - Experiment 18: `python3 -B scratchpad/radial_crossing.py` (standard library). Experiment 19 is a category argument. Experiment 20: `python3 -I scratchpad/operator_control.py` (NumPy).
+- Experiment 21: `python3 -I scratchpad/axial_trace.py` (NumPy/SciPy). Experiments 22-23: `python3 -B scratchpad/normal_probe.py` (standard library).
+- Experiment 24: `python3 -I scratchpad/bracket_probe.py` (NumPy). Experiment 25 uses a compactness argument and exact counterexamples to the wrong compactness assumption.
+- Experiment 26: `python3 -I scratchpad/phase_current.py` and `python3 -I scratchpad/hard_ball_phase.py` (standard library, including a rational certificate).
+- Experiment 27: `python3 -I scratchpad/pencil_control.py` (standard library).
+- Experiment 28: `python3 -I scratchpad/soft_chamber_control.py` (standard library). The checks exercise an exact multi-plane-wave control and the finite-hull argument; finiteness for one plane wave is proved separately.
+- Experiment 29: `python3 -I scratchpad/shape_wall_control.py` (NumPy/SciPy). This compares mixed shape derivatives with independent deformed-disk solves and tests the subleading planar kernel term.
+- Experiment 30: `python3 -I scratchpad/hard_jet_control.py` (NumPy/SciPy). Tests real control of the compatible second-order field derivatives and compares disjoint Neumann shape variations with direct solves.
+- Experiments 31-32: `python3 -I scratchpad/incidence_barriers.py` (NumPy/SciPy). Compares fixed and moving source singularities and tests tangential rank on an actual hard sphere.
+- Experiment 33: `python3 -I scratchpad/sphere_equator.py` (standard library, exact rational certificate) and `python3 -I scratchpad/sphere_equator_check.py` (independent NumPy/SciPy check).
+- Experiment 34: `python3 -I scratchpad/multipole_obstruction.py` (NumPy/SciPy). Tests angular truncation on a soft wall and the two independent hard-monopole constraints.
+- Experiments 35-36: `python3 -I scratchpad/capacity_control.py` (NumPy/SciPy). Compares static and dynamic layer potentials and solves a coupled scattering test for a dilute cloud.
+- Experiment 37: `python3 -I scratchpad/disk_equator.py` (0 ≤ ka ≤ 0.62, full test), `python3 -I scratchpad/disk_equator.py 1 256 3/5` (interior tests on [0.6,1]) and `python3 -I scratchpad/disk_exterior.py` (exterior on [0.6,1], about one minute on 8 cores). All standard library, exact rational intervals. `scratchpad/disk_equator_probe.py` is a NumPy/SciPy diagnostic.
+- Experiment 38 is a proof combining earlier notes; no new numerics.
+- Experiment 46: proofs in `scratchpad/pocket-shapes.md`; `python3 -I scratchpad/pocket_shapes_check.py` is a floating-point check of the spheroid functions.
+- Experiment 45: `python3 -I scratchpad/soft_disk_cert.py 8` (certificate, NumPy float intervals, about 15 s on 8 cores) and `python3 -I scratchpad/soft_disk_cert_check.py` (SciPy checks).
+- Experiment 44: `python3 -I scratchpad/soft_small_2d_cert.py` (standard library, exact rational, under 1 s); `scratchpad/soft_small_2d.py` is the floating-point threshold search.
+- Experiment 43: `python3 -I scratchpad/ellipse_criterion.py` (NumPy/SciPy, about 10 min; floating point). `scratchpad/ellipse_neumann_arcs.py` holds the MFS solver.
+- Experiment 40: `python3 -I scratchpad/pocket_search.py 16` (NumPy/SciPy, about 1–3 h on 8 cores; floating-point search, not a proof).
+- Experiment 39: `python3 -I scratchpad/disk_allka_probe.py` (NumPy/SciPy, floating-point evidence only, about 12 s).
 
 Floating-point results are diagnostics. The conditional proofs do not depend on them.
 
@@ -442,16 +537,545 @@ differ by 0.1373, and all three tested radial slopes were nonzero.
 alone do not disallow a finite angular collision. The toy operators
 do not realize homogeneous boundary conditions on actual obstacles.
 
+### 21. Can a first pattern enforce rotational symmetry on an arbitrary rival?
+
+An axially invariant pattern for an axial incidence forces the reference
+field in the connected exterior to be axially invariant. A transverse
+boundary patch projects openly onto the meridian plane. In the hard case
+the two real meridian gradients span that plane on a dense part of such a
+patch; its normal would have to be entirely azimuthal. This would propagate
+a straight line along the bounded boundary. [Proof and two-wave conclusion](axial-data.md)
+
+**Worked:** an axial plus a nonparallel wave identifies a body of revolution
+against *arbitrary* rivals at any size or frequency. **What failed:** at
+one point of a deformed radius-7 sphere the reference normal residual
+is below \(2\cdot10^{-15}\) although the test normal's azimuthal component
+is 0.196. Nearby it is 0.106. Transversality must be tested on a patch.
+
+### 22. Defeat countably many hard wall patches without counting obstacles
+
+After \(N-1\) independent incidences an exterior analytic determinant
+detects every exposed Neumann patch. A generic additional incidence
+invalidates one point-normal test in each patch simultaneously: the
+corresponding dipole Green function cannot have identically zero far
+field. [Greatest-element proof and quantifiers](outer-recovery.md)
+
+**Worked:** against any fixed reference all matching hard rivals must be
+contained in it. In the sphere control the scaled finite-distance dipole
+agrees with the plane-wave derivative to \(5.51\cdot10^{-4}\) at radius
+10000, down from 0.0536 at 100. **What failed:** a full great circle of
+incidences still passes one symmetry-plane normal test, and a strictly
+inward rival has no patch in the reference exterior to test.
+
+### 23. Hold both soft directions fixed and rotate the reference
+
+The exceptions for the second wave after the first soft datum are
+*countable*, not just null. In \(N\ge3\) a nonparallel prescribed direction
+has a positive-dimensional orbit under rotations fixing the first.
+[Orbit argument](prescribed-azimuth.md)
+
+**Worked:** for almost every such orientation, including orientations
+arbitrarily close to the given one, the fixed pair identifies the shape
+against every rival. **What failed:** an exceptional orientation can still
+be the one supplied. In the exact azimuth toy at angle \(\pi/3\) the gap
+is quadratic in the rotation, with coefficient 0.5625, not linear.
+
+### 24. Can the 3D Lie bracket be detected from one measurement?
+
+For the normalized real gradients \(X,Y\), the first surviving coefficient
+of \(\det(X,Y,[X,Y])\) at infinity is proportional to the azimuthal
+derivative of the *intensity* \(|A|^2\). Thus one pattern satisfying this
+data test, plus one generic extra wave, excludes all protruding hard
+rivals. [Formula, derivation and controls](frobenius-data.md)
+
+**Worked:** on two separated hard spheres the refined boundary fit gave
+a predicted limit of \(-0.00064257\); independently differentiating the
+field gave \(-0.00064395\) at radius 10000. **What failed:** phase alone
+can vary around a shifted symmetry axis with determinant still zero. Even
+at radius 2500 the small coefficient had a 0.89% pre-asymptotic error.
+
+### 25. Upgrade fixed-design density to generic global identifiability
+
+Cover *all* potential competitors by countably many compact strata of
+regular level sets, permitting \(C^{1,1}\) limits. In each stratum,
+existence of a rival at positive Hausdorff distance is a closed condition.
+The dense references distinguished even against these limit shapes make
+that condition nowhere dense. [Proof, regularity and Neumann variant](global-generic.md)
+
+**Worked:** any two prescribed nonparallel soft waves in \(N\ge3\) globally
+identify a residual set of references; the rivals need not be generic.
+**What failed:** bounded \(C^2\) shape parameters are *not* compact in
+\(C^2\). A high-frequency boundary ripple, or smooth approximations to
+\(x|x|\), demonstrate why passing to \(C^{1,1}\) limits must be justified.
+
+### 26. Test conservation of phase current at the actual fixed \(k,d\)
+
+Each nonzero component of a hypothetical gap field must contain a loop
+of nonzero phase winding. Moreover its phase-energy measure pushes to
+uniform measure on the circle. The proof uses nodal cutoffs and does not
+need a smooth seam. [Proof and certified hard-ball example](phase-obstruction.md)
+
+**Worked:** exact rational bounds show \(|u^s|<0.996421\) everywhere
+outside the \(0.97a\) core of a hard 3D ball at \(ka=1\). No rival can
+protrude; one containing that core equals the ball. In the square control
+the weighted second phase moment tends to zero, unlike the unweighted
+moment \(-0.410\). **What failed:** a plane wave plus an outgoing monopole
+already has a vortex ring; radiation alone does not eliminate winding.
+
+### 27. Replace two measurements by one coherent illumination?
+
+For a fixed soft reference, if two directions jointly identify it,
+almost every **complex weight** in a coherent superposition gives a
+single full pattern identifying it. A countable analytic continuation
+argument removes exceptional cancellations; Sard's theorem forces mixed
+nodal hypersurfaces to be common hypersurfaces. Small-volume witnesses
+then count the possible rivals *across* generic weights.
+[Proof and quantifiers](coherent-pencil.md)
+
+**Worked:** all sizes and topologies are allowed, and unknown rivals need
+not extend through their own walls. **What failed:** two waves of equal
+amplitude can have whole nodal lines for *every* relative phase, and
+one special weight can cancel a source singularity. This result does
+not give the particular weight zero, i.e. a single constituent plane wave.
+
+### 28. Count all soft realizations of one prescribed plane wave
+
+A filled pair hull, viewed from either member, cannot cut a connected
+region where its physical total field is nonzero. Each bounded such
+region uses at least the Faber-Krahn volume. The hard case for the count
+is when many pairs give the *same* hull. Three pairwise-equal hulls force
+a \(C^1\) outer boundary; a smaller soft obstacle cannot partly peel
+away from this boundary, even at a high-order field zero. Each opening
+then uses an entire disjoint enclosed region. An induction on filled
+volume gives [a finite bound on the entire fiber](finite-soft-fiber.md).
+
+**Worked:** the result holds for arbitrary size, topology, and frequency;
+there are now only *finitely* many exceptional second directions per first
+pattern. The control checks all 32,767 subfamilies of 15 unions of actual
+soft nodal ovals for a **six-wave sum**, including five distinct obstacles
+with identical pair hulls. **What failed:** volume growth alone misses
+that configuration, and restricting the value expansion to two nearly
+touching walls loses control when the gap is smaller than the error. A
+gradient estimate up to the physical boundary is essential. Finite does
+not mean one; the ovals are not a counterexample for a single plane wave.
+
+### 29. Can a false soft wall persist when the reference shape changes?
+
+Keep the real plane wave and \(k\) fixed. A false exterior zero
+hypersurface supplies a complex zero at a simple real-part crossing
+of one of countably many rational line segments. If that crossing
+persisted on a shape neighborhood, two independent boundary displacements
+would force a point-source Green function to agree with a multiple of
+the conjugate total field, contradicting its pole. [Derivation, including
+the planar logarithmic term](single-soft-generic.md)
+
+**Worked:** one prescribed wave identifies a residual set of references
+against *all* soft rivals in every dimension. For any smooth reference
+a simple crossing can already be broken by a first- or second-order
+shape variation. Independent centered differences on perturbed disks
+converged to the predicted mixed response, with error
+\(1.73\cdot10^{-7}\) at the finest step. **What failed:** the first
+variation alone leaves a phase ambiguity; in 2D the principal kernel
+term cancels as well. The next, logarithmic term survived, with a
+numerical slope of 4.41003 versus 4.41. None of this excludes a wall
+that exists only at an exceptional, unperturbed reference.
+
+### 30. One prescribed hard plane wave against all rivals, generically
+
+A Neumann wall must be tangent to both real gradients and every
+iterated bracket. [The hard-wall proof](single-hard-generic.md) first
+shows that in every shape neighborhood some smooth base allows real
+normal displacements to control all compatible field derivatives up
+to any specified finite order at a selected exterior point. A mixed
+shape variation and a point-source contradiction prove this density
+without adding incident waves.
+
+**Worked:** one prescribed plane wave identifies a residual set of
+hard references in all dimensions against arbitrary rivals. A common
+residual set even admits recovery of the constant boundary type
+as well as the shape. A hard-disk check resolved all ten real second-jet
+coordinates and matched the predicted mixed variation to
+\(7.09\times10^{-6}\). **What failed:** the first square determinant
+locates a possible wall but provides only one condition; it cannot by
+itself exclude a moving wall. An additional bracket supplies a second
+independent condition. A rank calculation at a disk does not prove
+jet control, let alone uniqueness, at every exceptional reference.
+
+### 31. Can a single physical incidence hide a continuation barrier?
+
+Fix the reference, not the incidence. The incident-angle dependence
+is entire on every continuation ball for all directions, provided a
+positive-measure set of directions reaches that ball. A harmonic
+expansion and a trigonometric Remez estimate give the propagation;
+countably many ball chains and branch comparisons handle loops.
+[Continuation dichotomy and pointwise boundary probes](incidence-continuation.md)
+
+**Worked:** for a conull residual set of single incidences of *each*
+fixed reference, the physical field extends through a wall point exactly
+when the wall is analytic there. Thus even an isolated nonanalytic
+point must remain in every inward rival. **What failed:** continuation
+of the other incidence germs does not impose the other boundary
+conditions on a rival. A bounded common pocket can also carry a
+different branch. In the source control a coefficient of \(10^{-14}\)
+gives an apparent radius of 18.33 at order 10 instead of the true 2;
+real-angle analyticity on a finite strip alone allows genuinely
+moving poles.
+
+### 32. Propagate a single protected point over a whole hard component
+
+For a fixed hard obstacle the real tangential gradients from \(N\)
+generic directions span off a set of dimension at most \(N-3\)
+(empty in 2D). This set cannot separate the boundary component.
+One nonanalytic point forces contact with an inward rival and
+uniqueness of the tangential flows propagates the contact.
+[Fixed-reference theorem and an example analytic except at one point](hard-components.md)
+
+**Worked:** every component containing even one nonanalytic point is
+preserved, without a rival-shape restriction. A strict alternative must
+change a globally analytic component and introduce a new component
+that is not globally analytic. **What failed:** a countable list of
+entire analytic walls does not count all possible \(C^2\) inward walls.
+The sphere control also shows why dropping a direction is not free:
+two hard incident waves in 3D lose rank on a whole equator, whereas
+three coordinate incidences at \(ka=0.8\) have sampled minimum second
+singular value 1.2027.
+
+### 33. Close the inward-rival gap for hard balls with \(0<ka\le1\)
+
+On the punctured inner equator, all even angular orders of the continued
+ball field except the monopole reinforce the negative real radial
+derivative; the odd orders give an independent axial derivative. The
+continued field blows up on approaching the center along this disk.
+An exterior or boundary ray cannot carry that blow-up, so every hard
+rival contains the disk. Its rim is on the sphere, where a meridian
+gradient propagates contact up to both poles.
+[Proof, including the opposite boundary type](hard-sphere-equator.md)
+
+**Worked:** one prescribed wave now identifies the whole ball without
+assuming a known center, symmetry, or an inner core for the rival.
+The exact bounds on 256 closed \(ka\)-intervals give an equatorial
+rank margin above 0.395. **What failed:** exterior meridian rank is
+not everywhere nonzero; the direct calculation gives opposite signs
+at \(kr=1.8\) and 5 for \(ka=1\). The separate exterior phase bound
+must not be replaced by a global rank argument.
+
+### 34. Can a finite set of outgoing multipoles create a false wall?
+
+In odd dimension a finite spherical expansion removes the outgoing
+exponential and leaves a rational amplitude. Its unit-modulus locus
+would force an algebraic patch on any soft wall. The remaining
+plane/spherical phase cannot satisfy the resulting polynomial equation
+on an interval. [All-shape soft obstruction and hard monopole test](finite-multipoles.md)
+
+**Worked:** at any frequency no nonempty soft obstacle in odd dimension
+can have an exactly terminating angular far field about even one center.
+Nor can an arbitrary hard obstacle in 3D produce a pure monopole.
+**What failed:** partial sums of a true soft-ball field give tiny
+but nonzero wall errors. For a hard monopole each pair of axis tests
+can pass at \(R=S=\pi/2\), but that choice violates flux conservation;
+the flux requirement and the forward trace instead force \(R=1\).
+Our proof does not rule out general finite hard multipoles on arbitrary
+nonalgebraic walls.
+
+### 35. Replace the small enclosing ball by a small Newtonian capacity
+
+For any 3D sound-soft reference with \(k\,\operatorname{cap}(\bar D)/(4\pi)
+\le1/6\), **every single incident direction works** against arbitrary
+soft rivals. The static and dynamic source potentials are uniformly
+close in terms of capacity; a superlevel of the reference's equilibrium
+potential confines the whole comparison hull. Its volume is too small
+for an interior eigenfunction. [Diameter-free argument](capacity-control.md)
+
+**Worked:** the same deterministic criterion applies to smooth connected
+spheroids of unbounded diameter and to many tiny components at arbitrary
+separations. The direct sphere calculation at \(kc=1/6\) gives a
+relative energy perturbation 0.1618 versus a proved bound 0.5086.
+**What failed:** small volume allows flat disks of large capacity; and a
+Taylor approximation across the full diameter need not be accurate.
+The Neumann condition does not force a zero on a protruding wall.
+
+### 36. Handle large total capacity one component at a time
+
+A local static-energy estimate controls the actual coupled surface
+charges of a dilute soft scatterer. A small inverse-distance row sum
+keeps all other partial fields small near each piece. Every matching
+soft rival is confined to a union of disjoint balls, each individually
+too small to contain a discrepancy. [Cloud theorem](cluster-enclosure.md)
+
+**Worked:** the resulting one-wave guarantee is uniform in component
+count even for a sequence of references whose **total capacity tends
+to infinity**. A seven-ball control gave a coupled wall error below
+\(5\cdot10^{-14}\). **What failed:** pretending the same seven
+scatterers act independently left a wall error of 0.0162. Small nearest
+neighbor interaction by itself does not bound a sum of many interactions.
+
+### 37. Transfer the hard-ball proof to the plane
+
+Only the coefficient algebra of experiment 33 depends on the dimension.
+In 2D the monopole is logarithmic. A \(\ln^2\) lower bound on the
+degree-two field replaces the \(r^{-3}\) blow-up, and the monopole ratio
+tends to \(1/2\). [Proof and two certificates](disk-equator.md)
+
+**Worked:** one prescribed wave identifies a hard disk with
+\(0<ka\le1\) against arbitrary hard and soft rivals. The inner rank margin
+is at least 0.468 and the circle slope over \(ka\) at least 0.362.
+Treating orders 0–2 exactly in \(\cos\theta\) gives \(|u^s|\le0.9747\) on the
+whole exterior, on 64 exact ka-bins. **What failed:** the plain triangle
+bound only reaches \(ka=0.62\). A first version of the certificate had
+the wrong initial value \(\tilde y_2=\tilde y_1+P_0\) (it should be
+\(+P_0/2\)). It produced an enclosure 3% *below* the true \(\gamma\) at
+\(z=0.2\), and only the pointwise SciPy comparison caught it. Beyond
+\(ka=1\) the monotonicity of \(w_1\) fails, so the interior argument
+itself must change.
+
+### 38. Combine the two one-sided containments
+
+Experiment 19 puts a reference with no analytic patch inside every hard
+rival, at any \(k,d\). The [low-frequency note](low-frequency.md) puts
+every rival inside a fixed 3D reference at small \(k\), for any \(d\).
+Together they give equality. A planar version of the low-frequency layer
+estimate extends this to 2D: the \(\ln k\) constant of the 2D kernel
+multiplies only the \(O(k^2)\) density mean.
+[Theorem, planar estimate and seeding reduction](low-frequency-identification.md)
+
+**Worked:** one prescribed wave identifies every hard obstacle without an
+analytic patch in \(N=2,3\) at sufficiently low frequency, for every
+direction, against all hard rivals. In 2D, uniqueness for an arbitrary
+hard reference then reduces to seeding each arc of \(\partial D\) between
+zeros of \(\partial_s u\). The disk proof of experiment 37 is exactly this,
+with two arcs, the two semicircles. **What failed:** \(k_0(D)\) is not uniform over
+the class. Globally analytic references gain nothing unless blow-up seeds
+are found on every arc. In 3D one wave gives two real tangent fields that
+can lose rank on separating curves, so the seeding reduction does not
+transfer.
+
+### 39. Replace the exterior phase bound by exterior Neumann arcs
+
+A rival's exposed hard wall must be a common gradient line of \(\Re u\)
+and \(\Im u\) for the reference field. In 2D: if these exterior Neumann
+arcs do not enclose a bounded region, every hard rival lies inside the
+reference. This holds for any planar hard reference.
+For the disk the only such arc should be the symmetry axis. That
+reduces the one-wave disk theorem at **any** \(ka\) to three explicit
+Bessel-series conditions. [Criterion, conditional theorem, evidence](neumann-arcs.md)
+
+**Worked:** in floating point all three conditions hold with wide margins
+for \(0.5\le ka\le10\). Off the axis, \(Z_H\) meets the gradient direction
+only at isolated points, which stay put under grid refinement. The inner
+determinant never changes sign, and \(\min|\partial_\theta u|/\sin\theta\) is
+at least 0.95. **What failed / remains:** nothing beyond experiment 37's
+\(ka\le1\) is certified. A certificate of "no exterior Neumann arc" needs
+interval root isolation for \((H,e\cdot\nabla H)\) plus an asymptotic tail.
+Soft rivals at large \(ka\) are not handled.
+
+### 40. Attack the unconditional soft problem through pockets
+
+A soft one-wave collision needs a nodal pocket of the reference field: a
+bounded region in its exterior on whose boundary both \(\Re u\) and
+\(\Im u\) vanish. [Dead ends, barriers and leads](unconditional-leads.md)
+
+**Worked:** pockets whose eigenfunction extends to an entire solution
+are impossible, because the scattered field would be entire and
+radiating. This excludes disk and ellipse pockets (Bessel and Mathieu
+eigenfunctions). The Schwarz-function reflection principle points to
+quadrature-domain pockets next. Lossy potentials have invisible pockets
+trivially; whether lossless potentials with \(q\ge0\) do is open, and a
+yes would rule out every proof based on uniform estimates, via
+homogenized soft clouds. A normalized search (`pocket_search.py`,
+validated Nyström solver) found residual at least 0.287 over 16 local
+optima at moderate size. **What failed:** linear orthogonality,
+reciprocity and degree counting all reduce to the known
+eigenvalue or winding facts. A first search without scale normalization
+"succeeded" only by sending the pocket's area to \(10^7\).
+
+### 42. Analytic hard references: finitely many hulls after one wave
+
+Exposed hard walls lie in the analytic set \(\{H=0\}\),
+\(H=\det(\nabla\Re u,\nabla\Im u)\). For a reference with analytic boundary this
+set continues across \(\partial D\). Its complement in the enclosing ball
+has finitely many cells, and every rival's protrusion is a union of
+cells. [Theorem and proof](analytic-hulls.md)
+
+**Worked:** for a planar hard reference with real-analytic boundary, one
+wave allows only **finitely many** filled pair hulls over all hard rivals,
+so only finitely many rivals contain \(D\). With one more wave, all but
+**finitely many** second directions exclude every protruding rival. A
+Runge/point-source blow-up argument rules out a wall that is Neumann for
+every incidence. In 3D the same holds when
+\(\det(X,Y,[X,Y])\not\equiv0\), with a proper analytic exceptional set in
+\(S^2\). **What failed:** the cell count is not explicit. Non-analytic
+references fall outside the argument (\(H\) is only Hölder at the
+boundary). Inward rivals, and choosing among the finitely many hulls with
+a single wave, remain open.
+
+### 43. Exclude the protruding hulls with the single wave
+
+The cells of experiment 42 are bounded by common gradient lines of
+\(\Re u\) and \(\Im u\). Such an arc can leave \(\partial D\) only where
+\(\partial_su=0\). A closed one must pass through an interior critical point
+\(p\) of \(\Re u\), where it is the gradient line of \(\Im u\); that line is a
+Neumann arc only if \(\tau(p)=n^T\mathrm{Hess}(\Re u)(p)\,t=0\).
+[Criterion and ellipse verification](ellipse-hulls.md)
+
+**Proved:** protruding hulls are excluded by the single wave for every
+planar hard reference at \(k<k_0(D)\) (Theorem B, via experiment 38). They
+are also excluded for every obstacle \(C^2\)-close to a disk with \(ka\le1\),
+including near-circular ellipses, at any incidence (Theorem C,
+from the certified margin \(|u^s|\le0.975\) and domain continuity).
+**Worked:** one wave excludes every protruding hard rival of an analytic
+planar reference whenever \(\partial_su\neq0\) on \(\partial D\) and
+\(\tau\neq0\), \(\nabla\Im u\neq0\) at the finitely many interior critical points
+of \(\Re u\). For incidence along a symmetry axis there is an amended
+version, which adds a Morse condition at the two axis points. All 24 hard
+ellipses tested pass (\(a\in\{1,2,3\}\), \(b/a\in\{0.5,0.8\}\), angles
+0°/30°/60°/90°, \(k=1\)), using a validated MFS solver.
+**What failed:** an apparent wave of failures (\(\tau\approx10^{-17}\)) came from
+critical points *on* \(\partial D\), where \(\tau=0\) is forced; the reduction
+already covers them. The verification is floating point, not a
+certificate. Inward rivals remain open.
+
+### 44. One soft wave identifies every small planar obstacle
+
+The 2D analogue of experiments 4 and 35. Split the physical charge into
+a zero-mass part and an exact monopole \(Q\mu_{\rm eq}\), and use the
+positive-definite log-energy. Bound the dynamic-minus-static kernel on a
+Green-function cutoff, then bound every Hankel coefficient of \(u^s\).
+[Theorem, proof and certificate](soft-small-2d.md)
+
+**Worked:** if a planar soft obstacle lies in a disk of radius \(R\) with
+\(kR\le0.08\), one wave identifies it against **all** soft rivals. The rival
+can have any size or topology; no common ball is assumed. The bound
+\(\sup_{k|x|\ge3.8}|u^s|\le0.928\) is certified in exact rational
+arithmetic. A farthest-point argument puts every rival in that disk, and
+the two independent real Dirichlet eigenfunctions force
+\(k\rho\ge j_{1,1}\), which is a contradiction. **What failed:** a
+diameter-free, capacity-only version. Unlike 3D, the 2D kernel
+difference grows like \(\log(kr)\), so remote components with opposite
+incident phases defeat the global static comparison; a cluster argument
+would be needed.
+
+### 45. The 2D soft disk for every ka < j_{1,1}, computer-assisted
+
+Certify that the exterior total field has no zeros. Then every soft rival
+lies inside the disk, by an open-closed argument in the exterior. An
+inward rival would give two independent real Dirichlet eigenfunctions
+at \(k^2\) on \(D\setminus\overline{D'}\), so \(\lambda_2(D)\le k^2\), i.e.
+\(ka\ge j_{1,1}\). [Theorem, proof, certificate](soft-disk-2d.md)
+
+**Worked:** one plane wave identifies a sound-soft disk among **all** soft
+obstacles for every \(0<ka<j_{1,1}=3.8317\). Float interval arithmetic
+with outward rounding certifies \(u\neq0\) on the exterior for
+\(2^{-7}\le ka\le3.875\) (835,637 boxes, about 15 s on 8 cores). An analytic
+lemma covers \(ka\le0.01\). The outward step alone is certified up to
+\(ka=6\). Independent SciPy checks and a negative control pass.
+**What failed:** nothing in the range. Beyond \(j_{1,1}\) the obstacle is the
+inward step, not the numerics. An earlier floating-point "vortex"
+finding (experiment 39 §4) was a series-truncation artifact.
+
+### 46. Pocket shapes that no soft obstacle can carry
+
+A soft one-wave collision needs a discrepancy component (attached or
+disjoint) on whose boundary the reference field vanishes. If every
+Dirichlet eigenfunction of that shape extends to an entire Helmholtz
+solution, the scattered field would be entire and radiating, which is
+impossible. [Theorems and proofs](pocket-shapes.md)
+
+**Worked:**
+* **Theorem A (any dimension).** No pocket can be a ball, a prolate or
+  oblate spheroid, an ellipse (2D), a compact Euclidean Coxeter polytope,
+  or any product or reflection chamber of these (cylinders, half-balls,
+  wedges, boxes). Spheroids get a self-contained proof via an
+  invariant-theory argument, with a floating-point Helmholtz check.
+* **Theorem M (3D, any number of centres).** The plane wave plus finitely
+  many finite-order outgoing multipoles vanishes on no surface patch.
+  This extends experiment 34. The proof is via Ax's theorem
+  (power-series Schanuel). As a corollary, pocket fields whose
+  continuation has finitely many finite-order point singularities are
+  impossible, so spherical-shell pockets are excluded.
+  **Independently reviewed (`pocket-shapes-review.md`): correct; one
+  irreducibility remark added, other fixes are wording.**
+
+**What failed / open:** general algebraic or quadrature-domain pockets
+(singularities on focal curves); infinite-order singularities; the 2D
+analogue of Theorem M (Hankel functions are not exponential times
+algebraic).
+
+### 47. Triaxial ellipsoids cannot be pockets
+
+Exact sympy identities give the ellipsoidal Stäckel operators as commuting
+global polynomial operators. Hence every Dirichlet eigenfunction of a triaxial
+ellipsoid is a sum of separated products of one Lamé-type ODE solution that
+is analytic at all three finite singular points, so the eigenfunction extends
+to an entire Helmholtz solution. With Theorem A, no ellipsoid (or half-,
+quarter-, octant-ellipsoid) is a pocket in R^3. Identities rerun and confirmed;
+proof read by me but not by a separate reviewer.
+[Proof and checks](pocket-curves.md)
+
+### 48. Complexified nodal curves (negative result)
+
+A pocket wall and an analytic \(\partial D\) complexify to common components of
+\(Z(u)\) and \(Z(u^*)\) in \(\mathbb C^2\), on which \(u^s u^{s*}=1\) exactly (the only
+place the plane wave enters). Proved: on the principal sheet such a curve cannot
+reach complex infinity outside thin characteristic cusps. Failed: the cusps,
+the other sheets of \(\zeta\eta=0\) (where the problem becomes one with a
+non-plane-wave entire incident field, which does have pockets), and any link
+between the pocket's curve and \(\partial D\)'s (the disk and \(J_0\) models show
+they are distinct components). **The lead gives no shape-independent constraint.**
+Side result (proved, checked by me): in 2D no soft obstacle has an annulus
+pocket, or any pocket whose eigenfunction has finitely many Fourier modes about a
+point. [Write-up](complex-nodal-curves.md)
+
+### 49. Theorem M in 2D (via a Bessel Ax–Schanuel theorem)
+
+Theorem M2: in 2D, a plane wave plus finitely many finite-order Hankel
+multipoles at finitely many centres vanishes on no arc (unless the multipoles are
+all zero). Corollaries: no 2D soft obstacle has a scattered field equal to a finite
+multipole sum, and no 2D pocket eigenfunction continues single-valued with
+finitely many finite-order point singularities. **Status: proved modulo**
+Binyamini–Kiro–Kozma–Pila, *Counting Bessel zeros and applications*,
+arXiv:2610.28477v1, Theorem 1.4 (an Ax–Schanuel theorem for Bessel functions
+and exponentials; unrefereed v1). That theorem rests on Blázquez-Sanz–Casale–Freitag–Nagloo,
+arXiv:2102.03384, Theorem A. Algebraic arcs (lines, circles, conics) need only
+the Kolchin-based Theorem 3.2 of the same preprint; one-distance cases need only
+Kolchin 1968. Both papers were confirmed to exist; the hypothesis check was
+done by the agent and has not been reviewed independently.
+[Proof](theorem-m2d.md), checks: `theorem_m2d_checks.py`.
+
+### 50. Quantitative Theorem M2 (negative) and a uniform bound below j₀,₁
+
+Truncation + effective M2 cannot prove "no pockets outside the circumscribed
+disk": on a nodal arc the truncated sum equals minus the tail on a complex
+neighbourhood, so Remez/Bernstein/zero-count bounds are vacuous, and the
+best-approximation rate (Bernstein–Walsh) is exactly the continuation rate, so the
+comparison is circular. BKKP is also non-effective. **Theorem U (proved):** for
+kR₁ < j₀,₁, every soft D with D̄ ⊂ B_{R₁} has H¹ norm of u and all Hankel
+coefficients β_n bounded independently of D (coercivity with the outgoing DtN map;
+Faber–Krahn makes j₀,₁ the natural threshold). Consequences (float-level,
+20-digit mpmath, **not yet interval-certified**): for kR < j₀,₁, u has no zeros
+on |x| ≥ ρ(kR), so no pockets there; and one wave identifies every 2D soft obstacle
+with **kR < 0.37** among all soft rivals (experiment 44 had 0.08). Open: whether
+sup_D sup_{|x|=R₁}|u^s| is finite for kR ≥ j₀,₁. [Write-up](quantitative-m2.md)
+
 ## What is still missing
 
 The missing condition is still compatibility with the **specified plane
 wave plus an outgoing field**, not the existence of two interior
-eigenfunctions. For hard obstacles one specific remaining target is a
-strictly inward rival reaching the region where the sign proof fails.
-An independent route is to test for a closed surface tangent to both
-real gradients of a 3D field, without assuming separability or a finite
-shape model. For soft data and planar hard data the residual obstacle
-is sharper: a countable one-pattern fiber and a countable set of bad
-second directions per fiber still allow an individual pair sharing a
-prescribed direction. There is no proof that all these fibers are
-singletons or that every prescribed finite experiment is injective.
+eigenfunctions. The one-wave inward question is now settled for 3D
+hard balls and 2D hard disks through \(ka=1\), but remains for larger
+ones and for general nonball references.
+At low frequency the remaining hard case is references *with* analytic
+arcs, for example globally analytic ones other than balls.
+For the generic \(N\)-direction hard experiment, any such strict rival
+would have to alter a globally analytic component of the reference.
+The 3D bracket now gives a data-dependent test against larger hard
+rivals, but it need not exclude a closed tangent surface or a strictly
+inward one. Even a **finite** fiber and finitely many bad second
+directions for each soft first pattern still allow a distinct pair
+matching a prescribed direction. Experiments 29-30 confine all members
+of any nontrivial fiber to an exceptional set of shapes, but do not show
+that this set contains no collisions. The deterministic capacity and
+dilution tests do not cover arbitrary dense high-capacity soft obstacles.
+For arbitrary planar hard data
+the fiber bound remains countable. There is no proof that all these
+fibers are singletons or that every prescribed finite experiment is
+injective.

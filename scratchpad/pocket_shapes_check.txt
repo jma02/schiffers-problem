@@ -1,0 +1,10 @@
+prolate  m=0 n-index=0 lambda=  1.12773  max rel Helmholtz residual=1.51e-06  xi0=1.791154  max|U| on spheroid / max|U| nearby = 1.26e-12
+prolate  m=0 n-index=1 lambda=  4.28713  max rel Helmholtz residual=7.38e-07  xi0=2.343815  max|U| on spheroid / max|U| nearby = 2.96e-13
+prolate  m=1 n-index=0 lambda=  2.73411  max rel Helmholtz residual=9.55e-07  xi0=2.423650  max|U| on spheroid / max|U| nearby = 1.47e-11
+prolate  m=2 n-index=1 lambda= 13.29825  max rel Helmholtz residual=7.65e-08  xi0=3.590327  max|U| on spheroid / max|U| nearby = 5.40e-13
+prolate  m=3 n-index=2 lambda= 31.39329  max rel Helmholtz residual=1.53e-06  xi0=4.747461  max|U| on spheroid / max|U| nearby = 7.71e-14
+oblate   m=0 n-index=0 lambda= -1.59449  max rel Helmholtz residual=7.57e-08  xi0=1.377008  max|U| on spheroid / max|U| nearby = 8.02e-14
+oblate   m=0 n-index=1 lambda= -0.50524  max rel Helmholtz residual=1.52e-06  xi0=2.165663  max|U| on spheroid / max|U| nearby = 2.10e-14
+oblate   m=1 n-index=0 lambda=  1.11855  max rel Helmholtz residual=2.28e-07  xi0=2.069049  max|U| on spheroid / max|U| nearby = 5.49e-16
+oblate   m=2 n-index=1 lambda= 10.62995  max rel Helmholtz residual=1.39e-07  xi0=3.399703  max|U| on spheroid / max|U| nearby = 6.15e-16
+oblate   m=3 n-index=2 lambda= 28.59106  max rel Helmholtz residual=3.38e-06  xi0=4.608573  max|U| on spheroid / max|U| nearby = 1.37e-15

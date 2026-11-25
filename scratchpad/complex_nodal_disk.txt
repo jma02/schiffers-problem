@@ -1,0 +1,46 @@
+T1  real points: u* == conj(u), and u* formula == definition
+   x=(1.7,0.3)  |u*-conj u|=2.47e-32
+   x=(-2.0,1.1)  |u*-conj u|=2.2e-31
+   x=(0.2,-3.0)  |u*-conj u|=4.93e-32
+   complex pt: |u*_formula - u*_def| = 1.23e-32
+   complex pt: |u*_formula - u*_def| = 3.16e-30
+T2  complexified boundary zeta*eta = a^2: u = u* = 0, Pi = us*us* = 1
+   zeta=  (3.0 + 2.0j)  |u|=2.53e-31  |u*|=4.47e-31  |Pi-1|=4.39e-31  |us|=0.397
+   zeta= (-0.5 + 7.0j)  |u|=3.62e-31  |u*|=6.36e-30  |Pi-1|=1.12e-29  |us|=0.0324
+   zeta= (20.0 - 1.0j)  |u|=1.89e-12  |u*|=1.86e-12  |Pi-1|=3.96e-12  |us|=1.65
+   zeta=(0.05 + 0.02j)  |u|=6.31e-14  |u*|=5.47e-14  |Pi-1|=1.7e-12  |us|=31.1
+T3  far cone on principal sheet: |Pi| * |r| vs |F F*(phi)| (2/pi), threshold |Pi|<1
+   T=0 |r|=   20: |Pi|=   0.08273  |Pi r|=    1.6545  |FF*|=    1.6954  |zeta|=20.0 |eta|=20.0
+   T=0 |r|=  200: |Pi|=  0.008456  |Pi r|=    1.6913  |FF*|=    1.6954  |zeta|=200.0 |eta|=200.0
+   T=0 |r|= 2000: |Pi|=       0.0  |Pi r|=       0.0  |FF*|=    1.6954  |zeta|=2.0e+3 |eta|=2.0e+3
+   T=1 |r|=   20: |Pi|=    0.1657  |Pi r|=    3.3138  |FF*|=    3.4739  |zeta|=54.4 |eta|=7.36
+   T=1 |r|=  200: |Pi|=   0.01729  |Pi r|=    3.4578  |FF*|=    3.4739  |zeta|=544.0 |eta|=73.6
+   T=1 |r|= 2000: |Pi|=       0.0  |Pi r|=       0.0  |FF*|=    3.4739  |zeta|=5.44e+3 |eta|=736.0
+   T=2 |r|=   20: |Pi|=     2.142  |Pi r|=    42.847  |FF*|=     45.15  |zeta|=148.0 |eta|=2.71
+   T=2 |r|=  200: |Pi|=    0.2246  |Pi r|=     44.93  |FF*|=     45.15  |zeta|=1.48e+3 |eta|=27.1
+   T=2 |r|= 2000: |Pi|=       0.0  |Pi r|=       0.0  |FF*|=     45.15  |zeta|=1.48e+4 |eta|=271.0
+   T=3 |r|=   20: |Pi|=     163.3  |Pi r|=    3266.3  |FF*|=    3410.1  |zeta|=402.0 |eta|=0.996
+   T=3 |r|=  200: |Pi|=      17.0  |Pi r|=    3400.0  |FF*|=    3410.1  |zeta|=4.02e+3 |eta|=9.96
+   T=3 |r|= 2000: |Pi|=       0.0  |Pi r|=       0.0  |FF*|=    3410.1  |zeta|=4.02e+4 |eta|=99.6
+/Users/johnma/farfield-problem/scratchpad/complex_nodal_disk.py:132: RuntimeWarning: invalid value encountered in divide
+  step = np.where(np.abs(step) > 2, 2 * step / np.abs(step), step)
+T4  sheet 0, slice eta=2+i: 6 zeros of u_0(.,eta0) with |zeta|<25
+   zeta=0.40000000-0.20000000j  |u*_0|/scale=4.02e-16
+   zeta=0.90129017-0.48594211j  |u*_0|/scale=1.23e-01
+   zeta=1.74282930+5.09655009j  |u*_0|/scale=4.22e-01
+   zeta=-11.45791800+13.72869275j  |u*_0|/scale=6.03e-01
+   median |u*|/scale over zeros = 5.12e-01
+T6  sheet 1, slice eta=2+i: 8 zeros of u_1(.,eta0) with |zeta|<25
+   zeta=0.91191348-0.24429390j  |u*_1|/scale=1.52e-01
+   zeta=-0.04929665+0.45405258j  |u*_1|/scale=3.26e-01
+   zeta=7.81409765-0.50645558j  |u*_1|/scale=4.92e-01
+   zeta=0.04982305+0.00860089j  |u*_1|/scale=6.07e-01
+   median |u*|/scale over zeros = 7.82e-01
+   boundary-curve point a^2/eta0 = 0.40000000-0.20000000j
+T5  sheet 1 (us -> us - 2V): Pi_1 = us_1 us*_1 in the far cone (no decay)
+   |r|=  20 arg r=0.05: |Pi_0|=   0.08263  |Pi_1|=    0.7129
+   |r|=  60 arg r=0.05: |Pi_0|=   0.02802  |Pi_1|=      13.5
+   |r|= 200 arg r=0.05: |Pi_0|=  0.008456  |Pi_1|=   4.87e+6
+T7  J_0 model (incident J_0, soft disk radius j01, us = 0): v v* = J0^2 vanishes on zeta*eta = j0n^2
+   zeta*eta = 5.78319: |v|=|v*|=2.37e-32  (|zeta|=5.83, |eta|=0.992)
+   zeta*eta = 30.4713: |v|=|v*|=9.72e-32  (|zeta|=5.83, |eta|=5.23)

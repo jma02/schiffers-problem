@@ -1,5 +1,8 @@
 # Test the actual Neumann field, not just its eigenvalue
 
+**Follow-up:** the [equatorial disk argument](hard-sphere-equator.md) removes
+the inner-core hypothesis and reaches \(0<ka\le1\) against arbitrary rivals.
+
 **One-wave result in 3D.** Let the data be those of a sound-hard ball
 \(B_a(0)\) at \(0<ka\le 1/10\). Every matching sound-hard obstacle of
 the class in the PDF is contained in \(B_a(0)\). If it also contains the

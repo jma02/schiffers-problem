@@ -1,5 +1,10 @@
 # A single prescribed wave on a residual full-dimensional shape class
 
+**Dirichlet follow-up:** [experiment 29](single-soft-generic.md) supplies
+the missing containment by varying the reference, and obtains uniqueness
+against *every* admissible soft rival on a residual set of references.
+The one-sided categorization here is still needed for its proof.
+
 This experiment keeps **both \(k\) and \(d\) exactly as in the question**.
 In the \(C^2\) topology of embedded boundaries, a residual set of admissible
 shapes has no relatively open \(C^3\) boundary patch. On this set a single
