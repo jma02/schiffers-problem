@@ -1,0 +1,47 @@
+# Characteristic trace bounds on the invariant parameter disk
+
+For the power oval let \(f(t)=a[(b+t)^m-b^m]+c\), \(b>m\ge2\). The unit circles about \(u_i=-b+b\omega_i\), \(\omega_i^m=1\), meet the circle \(\partial\Delta=\{|t+b|=\sqrt{b^2-1}\}\) orthogonally. Reflection \(S_i(t)=u_i+1/\overline{t-u_i}\) preserves its interior \(\Delta\). Fix positive frequency and one traveling plane wave. We use the total field, so its native Dirichlet graph relation has zero right side. Everything below applies to either signed field. [Power-oval geometry and continuation](polynomial-power-ovals.md)
+
+Use physical parameter representatives \(q\) in both copies. The first characteristic \(F(q)\) depends holomorphically on \(q\), the second \(G(q)\) antiholomorphically, with independent physical coordinates \(z=f(q),w=\overline{f(q')}\). Take both anchors at \(q_0=-b\) in their respective copies. The physical point \(f(-b)\) is ordinary in the genuine exterior, since all its parameter preimages are outside every closed disk. The other anchor values can later be fixed arbitrarily by the exact Goursat formula. Every finite parameter mark belongs outside \(\overline\Delta\), because \(|p_g+b|^2=b^2-1+\lambda_g\), and their limit set \(\Lambda\) lies on the boundary. Thus the two traces and their product solution are single-valued on the two copies of \(\Delta\). For each circle \(i\) the Dirichlet identity holds on the **same** product determination for \(q'=S_i(q)\), all \(q\in\Delta\). Indeed an open piece of each physical parameter circle lies inside \(\Delta\). The root part of \(\Delta\), the intersection of the finitely many exterior hyperbolic half-planes, is geodesically convex, connects \(q_0\) to that piece on the ordinary physical exterior, and yields its zero trace. Holomorphic continuation on the graph gives the identity throughout \(\Delta\).
+
+## A summable bound for successive reflection histories
+
+For a reduced word \(g=S_{i_1}\cdots S_{i_n}\), write \(g_j=S_{i_1}\cdots S_{i_j}\), \(g_0=1\), \(p_g=g(\infty)\). There are constants \(C<\infty,\ 0<\rho<1\) such that \(\lambda_g\le C\rho^{n}\) for all nonempty reduced \(g\). This follows from the unit-radius first reflection and the derivative bound \(<1\) on every distinct next-letter disk. The pole of \(g\) is \(p_{g^{-1}}\). On any fixed compact set \(K\) avoiding the closed exceptional set \(\Sigma=\Lambda\cup\{p_g\}\cup\{\infty\}\) the exact derivative formula
+\[
+                 |Dg(t)|=\lambda_g/|t-p_{g^{-1}}|^2
+\]
+gives \(\sup_K |Dg|\le C_K\rho^n\), also for antiholomorphic words. The images of \(K\) under all words lie in one bounded physical parameter region, by the corresponding difference formula \( |g(t)-p_g|=\lambda_g/|t-p_{g^{-1}}|\). Hence \(f\) and its derivative are bounded on the union of these images.
+
+Choose for each \(i\) a fixed rectifiable connector \(b_i\) in \(\Delta\) from \(q_0\) to \(S_i(q_0)\), consisting of an access from \(q_0\) to its circle in the root tile and the reflected reverse access. Then \(S_i b_i\) is the reverse of \(b_i\). One can use a segment of the hyperbolic geodesic through \(q_0\) perpendicular to that circle, or any regular access in the root part of \(\Delta\). For a terminal access path \(P\) from \(q_0\) to \(t\), set
+\[
+             P(g,t)= b_{i_1}*(g_1 b_{i_2})*\cdots*
+                         (g_{n-1}b_{i_n})*(g P).
+\]
+Here the terminal access and its sheet are part of the notation. For \(g=1\) take \(P\). Use a collection of terminal paths of uniformly bounded length, whose images lie in one compact set disjoint from \(\Sigma\), with all their prefixes included. Require bounded root trace values on this collection. Examples are finitely many fixed ordinary paths with all prefixes, or the geodesics in the closed root part of \(\overline\Delta\) to all its endpoints. For the latter, the closed root part is compact and misses \(\Sigma\): all parameter limits and finite marks in each primary disk stay in fixed compact subsets of its interior. Its native traces have bounded ordinary continuations across it, and the Euclidean lengths of the disk-geodesic segments are uniformly bounded. For instance these are straight segments or circular subarcs of angle at most \(\pi\) and chord bounded by the disk diameter. Enlarge the collection with all prefixes of the finitely many \(b_i\). Distinct choices of access to the same endpoint may be retained separately.
+
+There is a constant \(C_K\) depending on the chosen paths and data such that for every reduced word
+\[
+ |F_{P(g,t)}(g t)|+|G_{P(g,t)}(g t)|\le C_K(1+|g|).                 \tag{1}
+\]
+In addition the integrals of the absolute trace values in physical arclength along the full two characteristic histories \(P(g,t)\) are bounded uniformly in \(g,t\). The bounds apply on paths through \(\Delta\) and also on the specified compact continued paths outside it.
+
+To prove this, for \(i=i_1\) and \(g'=S_i g\) use the measured Dirichlet identity at \((g t,g't)\). On the paths just assigned this is the correct zero determination. At the paired initial positions \((S_iq_0,q_0)\) the first access is \(b_i\) and the second is constant. This product lift is native in \(\Delta\), where the graph is known to vanish. Continuing the second copy along \(P(g',t)\) and the first along its \(S_i\)-image gives exactly \(P(g,t)\) in the first copy. This argument also gives the identity after interchanging the two characteristic copies. It permits arbitrary terminal continuation \(P\) if specified, without assuming that the measured graph vanishes on an unrelated lift.
+
+The total-field Goursat formula at these two endpoints reads \(F(g t)+G(g't)\) plus a bounded anchor term and two path integrals of the corresponding individual traces against entire Riemann kernels. For example the kernel is a first derivative of \(\sum_{j\ge0}(-k^2 zw/4)^j/(j!)^2\) at bounded physical arguments. The kernels are uniformly bounded here. Put \(A_j\) equal to the largest individual trace modulus, for both copies, on the specified path set and all reduced word images of lengths at most \(j\) with these exact accesses. On each side a connector after a prefix of length \(s\) has physical length at most \(C_K\rho^s\) and along that connector the trace has modulus at most \(A_s\). The last path contributes at most \(C_K\rho^n A_n\) on the first side, and similarly on the other side with length \(n-1\). The standalone opposite trace is bounded by \(A_{n-1}\) with coefficient one. Thus
+\[
+       A_n\le A_{n-1}+ C_K\Big(1+\sum_{s=0}^{n}\rho^s A_s\Big).
+\]
+The finite initial \(A_j\) exist by compact continuation; on the root geodesic family this also follows from finite ordinary charts around its closed region. Sum this inequality from \(1\) to \(n\) and divide by \(1+n\). For \(B_n=A_n/(n+1)\) it gives \(B_n\le C'_K+C_K\sum_{s\le n}(1+s)\rho^s B_s\). For sufficiently large \(n\) absorb the last term, and apply discrete Grönwall with the summable weights \((1+s)\rho^s\), equivalently iterate the finite products \(\prod_s[1+2C_K(1+s)\rho^s]\). This proves (1). The integrals against physical arclength are now bounded by \(C\sum_{s\ge0}(1+s)\rho^s\), including every compact terminal prefix. No growth estimate on a changing sheet was assumed.
+
+As a consequence throughout \(\Delta\) the two traces grow at most \(C[1+\log^+(1/\operatorname{dist}(q,\partial\Delta))]\). Indeed \(q=g t\) with \(t\) in the closed fundamental region of \(\overline\Delta\). The identity for a disk-preserving Möbius or anti-Möbius map gives \(R^2-|g t+b|^2=|Dg(t)|(R^2-|t+b|^2)\) with \(R=\sqrt{b^2-1}\). Hence \(\operatorname{dist}(q,\partial\Delta)\le C\rho^{|g|}\) and (1) applies. This also gives bounded native radial history integrals uniformly over the entire disk. The linear-in-word bound on specified external compact paths is stronger than this interior estimate.
+
+## Comparing changes at two terminal points
+
+For a fixed compact family of continuations from a common terminal point \(t_0\), let
+\(\delta F_g(t)=F(g t)-F(g t_0)\), with sheet determined by first going to \(g t_0\) and then following the \(g\)-image of the terminal path. Define \(\delta G\) likewise. All path pieces and prefixes under discussion can be added to the compact path collection above. Subtract the two exact circle identities for \(g,g'=S_{i_1}g\), at \(t,t_0\). The endpoint shifts in physical coordinates are \(O_K(\rho^{n-1})\) on both sides. Changes of the anchor term and of the kernels multiplying the old histories are \(O_K(\rho^{n-1})\), because the derivatives of the entire kernels are bounded on the compact range and the old absolute trace integrals are bounded. The added terminal paths have length \(O_K(\rho^{n-1})\) and their trace suprema are \(O_K(n+1)\). Thus, uniformly on such compact path families,
+\[
+ \left|\delta F_g(t)+\delta G_{g'}(t)\right|
+       +\left|\delta G_g(t)+\delta F_{g'}(t)\right|
+         \le C_K(1+n)\rho^{n-1}.                                     \tag{2}
+\]
+The estimate also holds if the compact family includes finitely many tails from \(t_0\) to a small complex neighborhood with straight final segments there. In particular the differences telescope with summable errors along successively longer reduced words formed by prepending letters, giving locally uniform analytic limits after tracking the parity and characteristic copy. The estimate by itself supplies no nonzero value for such a limit.

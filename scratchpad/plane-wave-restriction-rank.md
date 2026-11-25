@@ -1,0 +1,20 @@
+# Restriction rank of plane waves on a complex hypersurface
+
+Let \(d_1,\ldots,d_M\) be distinct real unit vectors in \(\mathbb R^n\), \(n\ge2\), let \(k>0\), and let \(W\) be any complex analytic hypersurface germ in \(\mathbb C^n\). On any irreducible component of \(W\) the restrictions of the \(M\) waves \(e^{ikd_j\cdot z}\) span a complex space of dimension at least \(\lceil M/2\rceil\). If the component is everywhere characteristic for the complex Laplacian on its regular locus, all \(M\) restrictions are independent. The factor two is sharp on a flat noncharacteristic wall, by pairing distinct real directions reflected across it.
+
+Take a connected smooth patch on the component. Write \(v(z)=(e^{ikd_j\cdot z})_{j=1}^M\) and let \(H\) be the linear span of its values there. Its dimension is the restriction rank by duality. At a noncharacteristic regular point, select a constant vector \(a\) transverse to the wall and shrink the patch so it remains transverse. The vector of directional derivatives at each point is \(Dv(z)\), where \(D\) is the fixed diagonal matrix with entries \(ikd_j\cdot a\). If \(\dim(H+DH)<M\), a nonzero complex coefficient vector annihilates both spaces. The resulting plane-wave combination and its \(a\)-derivative vanish on the patch. The Helmholtz equation has unique holomorphic Cauchy continuation off a noncharacteristic hypersurface, so the combination vanishes identically. For completeness, flatten the analytic wall; both its zeroth and first transverse Taylor coefficients vanish. The transformed equation, whose second transverse coefficient is nonzero, then successively gives zero for all higher transverse coefficients. Distinct plane waves are independent on an open set, as one sees by restricting to a generic straight line. Thus \(M\le \dim(H+DH)\le 2\dim H\).
+
+It remains to consider a patch all of whose normals are null for the complex bilinear Euclidean product. Choose a holomorphic defining function \(f\) with nonzero normal \(\nu=\nabla f\). On the patch \(\nu\cdot\nu=0\), so \(\nu\) is itself tangent. Tangential differentiation of this identity gives
+\[
+                \tau\cdot(\operatorname{Hess} f)\nu=0
+                    \quad\text{for every }\tau\in T_zW.
+\]
+Consequently \((\operatorname{Hess} f)\nu\) is proportional to \(\nu\). The holomorphic flow of \(\nu\) stays in \(W\), and along the flow its velocity derivative is proportional to the velocity. Its direction is therefore constant, and \(W\) contains the local affine line \(z+t\nu(z)\) at each point.
+
+On a smaller open patch, the equality groups of the numbers \(d_j\cdot\nu(z)\) are independent of \(z\). Indeed for each pair the difference is identically zero or nonzero away from a proper analytic subset, and there are finitely many pairs. If \(\sum c_j e^{ikd_j\cdot z}=0\) on this patch, restriction to the affine line above and one-variable exponential independence give
+\[
+                \sum_{j\in G}c_j e^{ikd_j\cdot z}=0
+\]
+throughout the patch for each equality group \(G\). Every real constant vector \(d_i-d_j\), \(i,j\in G\), is tangent to the patch everywhere because its pairing with \(\nu\) is zero. Its local translations therefore preserve \(W\), as do those of all real vectors in the span of these differences. Select one vector \(a_G\) in that span for which the numbers \(d_j\cdot a_G\), \(j\in G\), are distinct. Each forbidden equality excludes only a proper hyperplane, since \((d_i-d_j)\cdot(d_i-d_j)>0\) for distinct **real** directions. For a singleton group no choice is needed. Restrict the group identity to \(z+t a_G\) and use one-variable independence again. Each \(c_j\) vanishes, proving the characteristic assertion.
+
+In particular, for any \(2h+1\) distinct real directions, no complex \(h\)-plane can contain all evaluation vectors on a hypersurface. Multiplying individual waves by arbitrary nonzero constants preserves the bound. The result is independent of their angular separation, the frequency and the shape or singularities of the analytic hypersurface.
