@@ -5,7 +5,7 @@ There is an \(\epsilon>0\) such that every two distinct planar sound-soft \(C^2\
 * Their filled joint hull is connected.
 * They share no entire connected component.
 
-The numbers of components and the incidence direction are unrestricted. The joint fluid can have bounded pockets with incompatible continuations. The margin is existential. Connected pairs also admit the shorter proof using eight scalar signs. [Connected-pair proof](strict-disk-enclosure-gap-for-connected-pairs.md)
+The numbers of components and the incidence direction are unrestricted. The joint fluid can have bounded pockets with incompatible continuations. The proof below establishes strictness by compactness. A quantitative proof permits \(\epsilon=10^{-22}\). [Explicit margin](explicit-single-wave-margin-above-the-disk-dipole.md) Connected pairs also admit the shorter proof using eight scalar signs. [Connected-pair proof](strict-disk-enclosure-gap-for-connected-pairs.md)
 
 ## The active part of the outer boundary
 

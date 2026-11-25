@@ -19,6 +19,9 @@ def coefficient_rectangles():
     # zeros are at least pi apart by Sturm comparison for sqrt(x) J_1.
     degree = 24
     modes = orders(lo, hi, degree)
+    h0_abs2 = plus(square(modes[0][0]), square(modes[0][1]))
+    h1_abs2 = plus(square(modes[1][0]), square(modes[1][1]))
+    assert Fraction(hi)**2 * Fraction(h1_abs2[1]) < 25 * Fraction(h0_abs2[0])
     coefficients = []
     for n, (j, y) in enumerate(modes):
         inv = reciprocal_positive(plus(square(j), square(y)))
@@ -69,6 +72,13 @@ def projective_speed_bound(coefficients, tail):
                  for pair in coefficients]
     slope = sum(n * bound for n, bound in enumerate(envelopes))
     curvature = sum(n*n * bound for n, bound in enumerate(envelopes))
+    # Uniform magnitude and chord-Lipschitz constant for Q. Each mode
+    # cos(n*theta) changes by at most n times the original chord distance.
+    assert sum(envelopes) + Fraction(tail) < 28
+    assert slope + (degree + 2) * Fraction(tail) < 76
+    # Sum of n² against the geometric tail weights, with mean excess 2
+    # and mean squared excess 6 under weights 2**(-j), j>=1.
+    assert curvature + (degree**2 + 4*degree + 6) * Fraction(tail) < 400
     # On each angular half-step |delta theta|<=1/grid. The tail is
     # bounded by a geometric series with ratio 1/2 starting beyond degree,
     # so the differentiated tail is bounded by (degree+2)*tail.

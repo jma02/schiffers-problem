@@ -4,7 +4,7 @@ There is a universal \(\epsilon>0\) such that one prescribed traveling plane wav
 \[
                          0<kR\le j_{1,1}+\epsilon .
 \]
-Each solid has connected exterior. The joint exterior may have trapped fluid pockets, including pockets where the two continuations of the measured field differ. Both solids and the incident direction can vary. The measurement is the full complex far field. The proof gives an existential margin.
+Each solid has connected exterior. The joint exterior may have trapped fluid pockets, including pockets where the two continuations of the measured field differ. Both solids and the incident direction can vary. The measurement is the full complex far field. The compactness argument below gives a positive margin. A separate quantitative proof permits \(\epsilon=10^{-22}\) for connected pairs. [Explicit margin](explicit-single-wave-margin-above-the-disk-dipole.md)
 
 ## The two visible parts of the joint boundary
 
