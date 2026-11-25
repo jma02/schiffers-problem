@@ -1,0 +1,99 @@
+# A single plane wave forces a full Dirichlet screen at the first ball dipole
+
+Let \(n\ge2\), \(B=B_R(c)\), \(Q=B_{2R}(c)\), and \(a_n=j_{n/2,1}\), where \(j_{\nu,1}\) is the first positive zero of \(J_\nu\). Candidates are compact regular closed solids with connected exteriors, with the variational sound-soft condition. They can have arbitrarily many components. All comparisons use the full complex far field at one frequency and one prescribed traveling plane wave.
+
+**Theorem 1.** For every \(\eta>0\) there is \(\epsilon(n,\eta)>0\) with the following property. If the true solid \(K\subset\bar B\) satisfies
+\[
+             {\rm cap}_Q(K)\le(1-\eta){\rm cap}_Q(\bar B),
+\]
+then the one wave identifies \(K\) among **all** such solids in \(\bar B\) for \(0<kR\le a_n+\epsilon(n,\eta)\). In \(n\ge3\) the same conclusion holds with ordinary whole-space Newtonian capacity in both places (possibly with a different \(\epsilon\)).
+
+Here \({\rm cap}_Q(F)\) is the infimum of \(\int_Q|\nabla u|^2\) over \(u\in H^1_0(Q)\) with \(u\ge1\) quasi-everywhere on \(F\). The outer radius ratio is fixed, including in dimension two. The rival needs no capacity bound. The interval is existential. The common enclosing ball is part of the hypothesis.
+
+**Theorem 2.** At unit scale, for each \(A<\infty\) there are \(\rho(n,A)>0\) and \(\epsilon(n,A)>0\) such that the same identification holds through \(k\le a_n+\epsilon\) if \(K\) can be covered by finitely many compact \(F_i\subset\bar B\) with
+\[
+             \max_i{\rm diam}(F_i)\le\rho,\qquad
+             \sum_i{\rm cap}_Q(F_i)\le A .
+\]
+The pieces can overlap, cluster, or occur in unbounded numbers across a family. In dimension \(n>2\), rescaling back divides the sum of dimensional capacities by \(R^{n-2}\).
+
+## What one physical field implies about all Sobolev test functions
+
+Let \(D\Subset Q\) be a bounded domain with a connected compact real-analytic boundary \(S\) and connected exterior. Here \(Q\) can be any larger ball. Put \(V_F=H^1_0(Q\setminus F)\), extended by zero. Suppose \(K_j\Subset Q\) are compact sound-soft scatterers contained in shrinking neighborhoods of \(\bar D\), and the following hold.
+
+1. \({\rm cap}_Q(K_j\cap L)\to0\) on every compact \(L\Subset Q\setminus S\).
+2. The native zero-extended total fields \(U_j\) for \(k_j\to k>0,\ d_j\to d\) converge locally in \(C^1\) in the exterior of \(\bar D\) to the hard obstacle total \(U_D\) for \((k,d)\).
+
+Then \(V_{K_j}\) converges to \(V_S\) in the sense of Mosco in \(H^1_0(Q)\). In particular all weak limits of energy-bounded admissible tests have zero trace on the entire \(S\), and all zero-trace tests, including the ones inside \(D\), have strong recovery sequences. The result permits an interior Dirichlet eigenfrequency.
+
+For the strong recovery property first take a smooth test compactly supported away from \(S\). Multiply it by \(1-\theta_j\), where \(0\le\theta_j\le1\) is a capacitary cutoff of vanishing \(H^1_0(Q)\) norm, equal to one quasi-everywhere on the portion of \(K_j\) in that support. Approximation and diagonalization give recovery for every element of \(V_S\).
+
+For the weak property start with an arbitrary subsequence and \(z_j\in V_{K_j}\) converging weakly in \(H^1_0(Q)\) to \(z\). Choose a real smooth cutoff \(\chi\) compactly supported in \(Q\), equal to one on a neighborhood of \(\bar D\). Set \(t_j=1/\max(1,\|\chi U_j\|_{L^2(Q)})\), \(w_j=t_j\chi U_j\). After taking a subsequence \(t_j\to t\in[0,1]\). Against the full test space \(V_{K_j}\) these fields satisfy
+\[
+   (-\Delta+1)w_j=f_j,\qquad
+   f_j=(1+k_j^2)w_j-t_j(2\nabla\chi\cdot\nabla U_j+U_j\Delta\chi).
+\]
+The commutator lies in a fixed compact exterior set. The right side is bounded in \(L^2\). The energy identity bounds \(w_j\) in \(H^1_0(Q)\). Passing to a subsequence gives weak convergence to \(w\), strong \(L^2\) convergence, and strong \(L^2\) convergence of \(f_j\) to some \(f\).
+
+Outside \(\bar D\), \(w=t\chi U_D\), hence \(w\) has zero trace on \(S\). Inside \(D\), \(v=w|_D\) satisfies \((\Delta+k^2)v=0\) by the strong recovery already proved for interior tests. The trace characterization for the smooth wall gives \(w\in V_S\). Take its strong recovery \(r_j\in V_{K_j}\). Testing the last equation with \(w_j-r_j\) shows \(\|w_j\|_{H^1}^2\to\|w\|_{H^1}^2\), so \(w_j\to w\) strongly in \(H^1\).
+
+For any smooth \(\psi\) supported in the collar where \(\chi=1\), test with \(\psi z_j\in V_{K_j}\). Strong convergence of the first factor and weak convergence of the second allow passage to the limit. Integrating by parts on the two sides gives
+\[
+   \int_S (\partial_\nu v-t\partial_\nu U_D)\,
+                        \overline{\psi\,{\rm Tr}_S z}\,dS=0 ,
+\]
+where both derivatives point out of \(D\). Both conormals are real analytic as functions of the wall coordinates by analytic boundary regularity for the homogeneous Dirichlet condition. If they agreed identically, glue \(v\) inside to \(tU_D\) outside. This gives a global Helmholtz solution with outgoing difference from \(t e^{ikd\cdot x}\), so it equals that plane wave. Its zero trace forces \(t=0\), then \(w=0\). But \(t_j\to0\) implies \(\|w_j\|_{L^2}=1\) eventually, a contradiction. Thus the analytic complex jump is nonzero surface-almost-everywhere on the connected \(S\). Varying \(\psi\) forces \({\rm Tr}_S z=0\), proving the weak property. [Analytic elliptic regularity, Morrey and Nirenberg](https://doi.org/10.1002/cpa.3160100204)
+
+## Why a near-endpoint collision has this exterior field
+
+Rescale \(B\) to the unit ball. For a distinct matched pair, orient the names so \(D_j\) has a material ball in the native exterior \(E_{K_j}\). Let \(G_j\) be the unbounded joint exterior and \(C_j\) a connected component of \(E_{K_j}\setminus\bar G_j\) containing such a ball. A cutoff of either real quadrature of the native total, restricted to \(C_j\), belongs to \(H^1_0(C_j)\). The two quadratures are independent by continuation to infinity and the traveling incident wave, and both have eigenvalue \(k_j^2\). The connected chamber has a simple strictly lower first eigenvalue. Consequently \(H^1_0(C_j)\), extended by zero to \(B\), has a three-dimensional subspace of Rayleigh quotients at most \(k_j^2\). These assertions require no boundary smoothness. [Variational discrepancy for regular closed solids](finite-waves-for-arbitrary-regular-closed-solids.md) · [Two real quadratures](few-prescribed-waves-for-planar-regular-closed-solids.md)
+
+The first excited ball eigenvalue \(a_n^2\) has multiplicity \(n\). Orthogonalizing the trial space against the ball ground state gives two orthonormal vectors of energy at most \(k_j^2\). This rules out \(k_j<a_n\). Equality would make both vectors actual dipoles vanishing on the open material of \(K_j\), which is impossible. An empty native obstacle cannot match a nonempty one since its plane wave never vanishes. If \(k_j\to a_n\), compactness and the spectral gap give, after extraction, strong \(H^1_0(B)\) convergence of these vectors to two orthonormal real ball dipoles. Inside \(B\) the radial factor has no zero away from the origin. The common zero set of the two dipoles lies on the codimension-two linear plane orthogonal to their two axes. Its compact subsets are polar, including a point in dimension two.
+
+On an interior compact away from this plane the sum of the absolute dipoles is bounded below. The differences between them and their zero-extended chamber approximants, localized and divided by that lower bound, therefore give capacitary cutoffs of vanishing norm for the portion outside \(C_j\). Remove a neighborhood of arbitrarily small capacity of the compact nodal plane before applying this argument. This proves \({\rm cap}_Q(L\setminus C_j)\to0\) on each interior compact and in particular \(|B\setminus C_j|\to0\). Since \(K_j\) misses \(C_j\), hypothesis 1 holds. [Ball dipole projection and interior capacity](../Schiffer_Ansh/scratchpad/soft-bare-ball-endpoint-shapes.md)
+
+For hypothesis 2 take \(H_j=\mathbb R^n\setminus G_j\), the filled union. The original field in \(G_j\) is the physical field of \(H_j\). Indeed its cutoff zero extension from \(G_j\) is admissible: the native field has zero relative frontier values on \(\partial G_j\cap E_{K_j}\), and the positive and negative truncation argument on exterior compact cutoffs works for the component \(G_j\) just as for \(C_j\). Tests supported in \(G_j\) satisfy Helmholtz there; density gives the variational equation and the radiation condition is inherited. [Truncation at a rough relative frontier](finite-waves-for-arbitrary-regular-closed-solids.md)
+
+We have \(C_j\subset H_j\subset\bar B\). At a fixed larger truncation ball, the Dirichlet spaces for \(H_j\) Mosco converge to those for \(\bar B\): strong recovery uses inclusion, and any energy-bounded weak limit vanishes almost everywhere in \(B\), by compact \(L^2\) convergence and \(|B\setminus H_j|\to0\). It has zero trace on \(\partial B\) and belongs to the limiting space. This argument also works with unrestricted outer trace. The truncated exterior variational equation uses the outgoing Dirichlet-to-Neumann map on the fixed outer sphere. Its real-part Gårding inequality is uniform for \(k_j\) in a compact positive band, by the fixed spherical map and the trace interpolation bound. If normalized physical solutions were unbounded in \(H^1\), divide by that norm. Every weak limit then solves the homogeneous limiting hard-ball problem by strong test recovery, and equals zero by outgoing uniqueness. Compact \(L^2\) convergence and the Gårding estimate contradict unit norm. The bounded solutions therefore converge weakly to the hard-ball total, and interior Helmholtz estimates give local smooth convergence throughout its exterior (enlarge the truncation as needed). Hypothesis 2 follows. [Exterior variational well-posedness](https://arxiv.org/html/2601.19456v1#S1) · [Fixed outer sphere estimates](../Schiffer_Ansh/scratchpad/soft-angular-threshold-margin.md)
+
+## From the limiting screen to measurable capacity conditions
+
+For the unit ball write \(S=\partial B\) and define
+\[
+ T(K)=\sup_{u\in V_K,\ \|\nabla u\|_{L^2(Q)}\le1}
+                                      \|{\rm Tr}_S u\|_{L^2(S)} .
+\]
+The weak Mosco property and compactness of \(H^1(Q)\to L^2(S)\) imply \(T(K_j)\to0\) along every near-endpoint collision for the native member on which the other protrudes. For nonnested pairs this applies to both members separately. For nested pairs it applies to the smaller, and inclusion gives \(T(\text{larger})\le T(\text{smaller})\). Thus it holds for either choice of the truth along any sequence of distinct matching pairs. The larger member of a nested pair need not have a free interior limit.
+
+Write \(p_K,p_B\) for the equilibrium potentials in \(Q\) of \(K,\bar B\), respectively. Then \(p_B-p_K\in V_K\), and orthogonality to \(p_K\) gives
+\[
+ \|\nabla(p_B-p_K)\|_2^2={\rm cap}_Q(\bar B)-{\rm cap}_Q(K)=:\Delta .
+\]
+The spherical equilibrium charge of \(p_B\) is uniform of total mass \({\rm cap}_Q(\bar B)\). Testing it against \(p_B-p_K\) gives \(\int_S(1-p_K)\,dS=|S|\Delta/{\rm cap}_Q(\bar B)\). Consequently
+\[
+                    T(K)\ \ge\ \frac{\sqrt{|S|\Delta}}{{\rm cap}_Q(\bar B)} .
+\]
+Thus both members of every near-endpoint collision have capacity tending to the full ball capacity. Sequential contradiction proves Theorem 1. The same argument works with \(Q=B_L\) for every fixed \(L>1\). In \(n\ge3\) the Newtonian equilibrium potential of \(K\) is bounded outside the unit ball by \(|x|^{2-n}\). Its positive part above \(L^{2-n}\), divided by \(1-L^{2-n}\), is an admissible condenser potential in \(B_L\). Therefore
+\[
+        {\rm cap}_{\infty}(K)\ \ge\
+              (1-L^{2-n})^2{\rm cap}_{B_L}(K).
+\]
+Take the lower limit along the colliding sequence, then send \(L\to\infty\), using the ball formula and monotonicity in \(K\).
+
+For Theorem 2 suppose the diameter bounds \(\rho_j\to0\) and the sums of capacities are bounded by \(A\). For each nonempty \(F_i\) choose \(b_i\in F_i\). Its equilibrium potential \(p_i\) in \(Q\) is bounded by that of \(\bar B_{\rho_j}(b_i)\) in \(B_4(b_i)\) by comparison. The latter radial potential is at most \(1/2\) at \(s_j=\sqrt{4\rho_j}\), by the logarithmic formula in dimension two and the power formula in higher dimensions. Hence \(h_i=(2p_i-1)_+\) is supported in \(\bar B_{s_j}(b_i)\), equals one quasi-everywhere on \(F_i\), has squared gradient norm at most \(4{\rm cap}_Q(F_i)\), and squared \(L^2\) norm at most \(C_n s_j^2{\rm cap}_Q(F_i)\) by Poincaré after zero extension. For the finite maximum \(h=\max_i h_i\) these estimates sum. Thus \(h\rightharpoonup0\) in \(H^1_0(Q)\). Take a smooth \(\zeta\) compactly supported in \(Q\) and equal to one around \(\bar B\). The uniformly energy-bounded \(\zeta(1-h)\in V_K\) converge weakly to \(\zeta\) and have traces converging strongly to one on \(S\). This contradicts \(T(K_j)\to0\) for either member of a collision. Taking simultaneously \(\rho_j,\epsilon_j\downarrow0\) proves the existence of the two constants.
+
+The general screen argument also has an all-frequency consequence for a fixed analytic reference \(D\). On any compact positive frequency band, \(D\) is distinguished from all sufficiently fine arrays of bounded total piece capacity contained in a sufficiently thin two-sided collar of \(S\). Otherwise a sequence with both the mesh and collar width tending to zero would have the physical exterior field of \(D\) on every exterior compact by equality in the unbounded common exterior (use the exterior of the thin tubular neighborhood). Its limiting space would force zero trace on \(S\), contradicting the same maximum-of-cutoffs test. This applies at an interior resonance as well. It leaves open two general smooth obstacles of comparable capacity at a prescribed frequency.
+
+## A numerical upper bound on the array capacity
+
+There is also a purely electrostatic estimate. Put \(E={\rm cap}_Q(\bar B)\). For arrays as in Theorem 2 with maximal diameter tending to zero and \(\limsup_j\sum_i{\rm cap}_Q(F_{ij})\le A\), one has
+\[
+                 \limsup_j{\rm cap}_Q(K_j)\ \le\ \frac{EA}{E+A}.
+\]
+For this estimate improve the cutoffs in the preceding proof. Choose \(s_j=4\exp(-\sqrt{\log(4/\rho_j)})\). The radial potential of \(\bar B_{\rho_j}(b_i)\) in \(B_4(b_i)\) has value \(\delta_j\to0\) at \(s_j\). For example it equals \(1/\sqrt{\log(4/\rho_j)}\) in dimension two. Put \(h_i=(p_i-\delta_j)_+/(1-\delta_j)\) and take their maximum \(h_j\). Now \(\limsup\|\nabla h_j\|_2^2\le A\) while \(h_j\rightharpoonup0\) in \(H^1_0(Q)\). The functions \(z_j=p_B-h_j\) vanish quasi-everywhere on \(K_j\). In the gradient inner product,
+\[
+ \langle p_B-p_{K_j},z_j\rangle
+     =\langle p_B,z_j\rangle\to E,\qquad
+ \limsup\|\nabla z_j\|_2^2\le E+A .
+\]
+Cauchy–Schwarz gives \(\liminf\Delta_j\ge E^2/(E+A)\), as claimed. The bound applies for arbitrarily large finite \(A\), including when the elementary sum bound exceeds the capacity of the entire enclosure.
