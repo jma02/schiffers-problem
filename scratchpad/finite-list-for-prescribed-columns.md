@@ -20,6 +20,8 @@ One can replace the exponent by the maximum packing number of disjoint connected
 
 ## Why all \(h\) quadratures can be charged on the same region
 
+For \(n\ge3\), a real quadrature relation would require a nonzero transparent standing wave supported on the antipodal pairs. Such a wave requires at least \(n+1\) paired axes on any smooth bounded candidate. Thus \(h=2m\) and each split costs \(2m+1\) enclosure modes whenever at most \(n\) pairs occur. This includes every list of length at most \(2n+1\). For \(r>n\) paired axes, prescribing both real coefficients on any \(r-n\) of them is injective on the transparent subspace, since a difference with those coefficients zero uses at most \(n\) axes. Hence its dimension is at most \(2(r-n)\), giving \(h\ge 2m-2(r-n)\) also for longer lists. The same elementary support argument applies in the plane, with the stronger planar curved-factor bound for \(r\ge3\). [Minimum support on a closed hypersurface](minimum-wave-count-on-a-closed-hypersurface.md) · [Sharpened planar rank](antipodal-rank-from-a-curved-nodal-factor.md)
+
 The one-column binary proof charges each edge of a path to a different connected chamber. It is important to change its definition when there are multiple prescribed columns. A chamber of the first column alone need not have zero trace for the others. For candidate \(i\) use the components of the open subset
 \[
        \{x\in E_i:\ \textstyle\sum_{j=1}^m |U_{ij}(x)|^2>0\}.
