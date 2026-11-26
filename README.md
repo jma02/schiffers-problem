@@ -10,16 +10,18 @@ obstacle from its far-field patterns?
 The notes report partial results, not a general proof or counterexample.
 
 In the plane, one prescribed traveling wave at any positive frequency
-identifies a convex sound-soft obstacle bounded by finitely many circular
-arcs within that class. The arcs may have different radii and may meet
-at corners or tangentially. The class can also include straight sides
-joined tangentially at their endpoints and all convex polygons.
-[Proof for circular walls](scratchpad/one-wave-for-intersections-of-planar-disks.md) · [Straight sides and polygons](scratchpad/one-wave-for-convex-walls-with-tangent-straight-sides.md)
+identifies a convex sound-soft obstacle known to be bounded by finitely
+many straight segments and circular arcs. Any mixture and any joins are
+allowed. The number of pieces, their radii, and the obstacle's position
+are all unknown.
+[Proof for arbitrary line and circle walls](scratchpad/one-wave-for-all-convex-line-and-circle-walls.md)
 
 For each fixed planar convex body, an open dense set of convex rivals
 is separated from it by every single wave. This persists under small
-Hausdorff perturbations of both bodies. Each strictly nested convex pair,
-including pairs with corners, has only finitely many possible matching
+Hausdorff perturbations of both bodies. For any fixed finite list of
+distinct planar \(C^1\) convex bodies, one finite set of exceptional
+directions suffices for all positive frequencies. A strictly nested
+convex pair with corners also has only finitely many possible matching
 frequency-direction pairs.
 [Uniform separation and fixed-body theorem](scratchpad/hausdorff-neighborhoods-separated-by-one-wave-at-all-frequencies.md)
 
