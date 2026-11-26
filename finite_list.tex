@@ -32,6 +32,9 @@ quadratures. Each bounded chamber requires opposite extrema at least
 half a wavelength apart. In the plane the same bounds hold for Lipschitz walls with a tangent at
 every point. Finiteness still holds when each wall has finitely many
 points without a tangent, with no uniform bound on their number.
+In every dimension, for a fixed enclosure and fixed Lipschitz chart
+radius and slope, the logarithm of the list length is
+\(O((1+k)^{n-1})\), uniformly in the measured pattern.
 \end{abstract}
 
 \section{The finite-list theorem}
@@ -102,7 +105,10 @@ curved sides and corners of unknown angles. A tangent line here means
 that a local Lipschitz graph representing the boundary is differentiable
 at the point. We give
 a numerical bound in the everywhere-tangent case and a separate
-finiteness argument for the larger family.
+finiteness argument for the larger family. With a common lower bound on
+chart radius and upper bound on slope, Theorem~\ref{thm:lip-metric}
+gives a quantitative result for arbitrary Lipschitz walls in every
+dimension. Its exponent grows like a boundary covering number.
 
 The counting argument compares a finite subfamily on the boundary of its
 unbounded common exterior. At an exposed patch, some candidates have a
@@ -125,7 +131,12 @@ of obstacles before varying the wave \cite[Theorem 2.1]{Liu}.
 Here the wave and the measured pattern are both fixed. The additional step
 is to count all compatible obstacles, including families in which
 different pairs enclose different bounded regions. Local uniqueness alone
-would require a separate compactness argument to give such a conclusion.
+requires additional control to give finiteness over an entire class.
+The comparison tree supplies this without a uniform chart radius.
+With uniform charts an alternative proof gives an explicit distance
+between any two distinct candidates. It applies the local Dirichlet
+eigenvalue argument of \cite{SU,Gintides} to the thin region between
+nearby walls.
 
 Global single-wave uniqueness has also been claimed for connected
 boundaries in dimension three \cite{Ramm16,Ramm24}. The far-source step
@@ -486,6 +497,9 @@ exterior. Regular openness makes every exterior the interior of the
 closure of that common chamber.
 \end{proof}
 
+For a related estimate for the distance from a single maximum to a
+mean-convex boundary, see \cite[Theorem~1.2]{MP}. Here the two
+sign domains may both have nonsmooth and nonconvex boundary.
 These criteria concern exact data. An upper bound using extrema of
 analytic continuations must account for every possible physical branch
 at the points under consideration.
@@ -738,8 +752,182 @@ actual candidates. Their number need not be bounded across the class,
 so this argument gives no numerical analogue of Corollary~\ref{cor:bound}
 for that class.
 
+\section{Counting Lipschitz obstacles with a common chart radius}
+
+Let \(B'_r\) be the radius-\(r\) ball in \(\R^{n-1}\). A solid has
+chart parameters \((r,M)\) if, in orthonormal coordinates centered at
+each boundary point, its intersection with \(B'_r\times(-r,r)\)
+is \(\{(z,t):t\le f(z)\}\) in that cylinder, where \(f(0)=0\)
+and \(\operatorname{Lip}(f)\le M\). Put \(a=1+M\).
+
+\begin{theorem}\label{thm:lip-metric}
+In every dimension \(n\ge2\), distinct equal-data Lipschitz solids with
+connected exterior and chart parameters \((r,M)\) have Hausdorff distance
+strictly greater than
+\[
+ \delta_* = \min\left\{\frac{r}{32a^2},\frac{1}{2^n a k}\right\}.
+\]
+Their boundaries also have Hausdorff distance greater than \(\delta_*\).
+If all candidates lie in \(B_R\) and \(L\) of them realize the datum,
+then for a constant \(C_n\) depending only on dimension,
+\[
+       \log_2 L\le C_n a(1+R/r)^n(r/\delta_*)^{n-1}\qquad(L\ge1).
+\]
+In particular, for fixed \(r,M,R\) the logarithm of the list length has
+order at most \(k^{n-1}\) as \(k\to\infty\), uniformly over the data.
+\end{theorem}
+
+\begin{proof}
+Write \(D_\epsilon=\{x:\operatorname{dist}(x,D)\le\epsilon\}\).
+First we show that its exterior is connected for
+\(0<\epsilon\le r/(32a^2)\).
+Join any point outside \(D_\epsilon\) to the far exterior by a path in
+\(E_D\). Sample the path at successive points \(x_i\) of spacing at
+most \(\epsilon\), including its endpoints. Keep \(y_i=x_i\) if
+\(\operatorname{dist}(x_i,D)>\epsilon\). Otherwise choose a nearest wall
+point and move \(x_i\) vertically into the fluid of its chart by
+\(2a\epsilon\) to obtain \(y_i\). The closed \(\epsilon\)-ball about
+\(y_i\) lies in that chart and above its graph because a displacement of length
+at most \(\epsilon\) changes \(t-f(z)\) by at most
+\(\sqrt{1+M^2}\,\epsilon\). Thus every \(y_i\) is outside
+\(D_\epsilon\), and the endpoints are unchanged.
+
+If \(\operatorname{dist}(x_i,D)>5a\epsilon\), the segment between
+\(y_i,y_{i+1}\) stays within \((2a+1)\epsilon\) of \(x_i\) and hence
+avoids \(D_\epsilon\). Otherwise center a chart at a wall point nearest
+to \(x_i\). Both \(y_i,y_{i+1}\) have norm at most \(8a\epsilon\) in
+this chart. In the box
+\(\{|z|\le8a\epsilon,\ |t|\le10a^2\epsilon\}\), membership of
+\((z,t)\) in \(D_\epsilon\) is equivalent to \(t\le f_\epsilon(z)\), where
+\[
+ f_\epsilon(z)=\max_{|h|\le\epsilon}
+    \bigl(f(z-h)+\sqrt{\epsilon^2-|h|^2}\bigr)
+      \le f(z)+\sqrt{1+M^2}\,\epsilon\le 9a^2\epsilon .
+\]
+Indeed the closed \(\epsilon\)-ball of any point in the box lies in the
+chart, and the displayed formula tests exactly whether that ball meets
+the hypograph. Move each endpoint vertically up to height
+\(10a^2\epsilon\) and join the lifted points horizontally. The resulting
+path stays in the box above \(f_\epsilon\). Concatenation connects every
+exterior point of \(D_\epsilon\) to infinity.
+
+
+Next put \(\delta=\delta_*\). For every open \(A\subset D_\delta\setminus D\)
+and \(u\in H^1_0(A)\) we claim that
+\[
+ \int_A |u|^2\le \frac{4^n}{2}a^2\delta^2\int_A|\nabla u|^2 .
+\]
+Extend \(u\) by zero, and first take \(u\in C_c^\infty(A)\).
+Choose a maximal \(r/2\)-separated set of points \(p_j\in\partial D\).
+The balls \(B_\rho(p_j)\), \(\rho=r/2+\delta\), cover \(A\), by taking a
+nearest wall point. Fix \(j\) and write the exterior in its chart as
+\(t>f(s)\). For \(x=(s,t)\in A\cap B_\rho(p_j)\), a nearest wall point
+\((s_0,f(s_0))\) lies in \(B_{\rho+\delta}(p_j)\subset B_r(p_j)\). Hence
+\[
+  0<t-f(s)\leq |t-f(s_0)|+M|s-s_0|\leq a\delta=:H .
+\]
+The vertical segment from \(x\) to \((s,f(s))\) is in \(B_{\rho+H}(p_j)\),
+where the lower endpoint belongs to the wall. Integrating from it and
+applying Cauchy--Schwarz gives
+\[
+  |u(s,t)|^2\leq (t-f(s))
+            \int_{f(s)}^t|\partial_tu(s,z)|^2\,dz .
+\]
+For each fixed \(s\), bound the last integral by the integral over
+the vertical section of \(B_{\rho+H}(p_j)\) and integrate \(t-f(s)\)
+over the allowed heights, all in \((0,H]\). Fubini's theorem gives
+\[
+  \int_{A\cap B_\rho(p_j)} |u|^2
+    \leq \frac{H^2}{2}\int_{B_{\rho+H}(p_j)}|\nabla u|^2 .
+\]
+The enlarged balls have multiplicity at most \(4^n\). Indeed, if they
+contain \(z\), the disjoint balls \(B_{r/4}(p_j)\) for those indices
+are contained in \(B_{\rho+H+r/4}(z)\subset B_r(z)\). Summing and using
+density in \(H^1_0(A)\) proves the claim.
+
+If two candidates have solid Hausdorff distance at most \(\delta\), then
+the connected exterior of each \((D_i)_\delta\) is contained in their
+unbounded joint exterior \(G\). If the solids are distinct, then
+\(G\subsetneq E_{D_i}\) for at least one \(i\). By regular openness and
+Lemma~\ref{lem:common}, a bounded chamber of that candidate lies in
+\(E_{D_i}\setminus\overline G\), hence in \((D_i)_\delta\setminus D_i\).
+A nontrivial real quadrature there has Dirichlet Rayleigh quotient \(k^2\)
+by Lemma~\ref{lem:cost}. The strip estimate and the choice of \(\delta\)
+give \(\|u\|_2^2\le\tfrac12\|u\|_2^2\), a contradiction.
+If only the boundary Hausdorff distance is at most \(\delta\), the
+connected exterior of each \((D_i)_\delta\) still misses the other
+wall and meets infinity. It therefore misses the other solid, giving
+the required solid Hausdorff bound.
+
+Take closed dyadic cubes of sides \(h_j=2^{-j}r/(8\sqrt n)\), stopping at the first \(m\)
+with \(\sqrt n h_m\leq\delta_*\). Mark precisely those cubes meeting
+\(\partial D\). Two solids with the same finest grid code have walls at
+Hausdorff distance at most \(\sqrt n h_m\), so the code identifies any
+candidate in the list.
+
+At level \(j\) put \(d=\sqrt n h_j\leq r/8\). The marked cubes lie in
+the two-sided \(d\)-neighborhood of the wall. Their union is covered by balls
+about the centers used in the strip estimate, of the form
+\(B_{r/2+d}(p_i)\). Every point of the wall neighborhood in such a ball
+has \(|t-f(s)|\leq ad\), by comparison with its nearest wall point in
+\(B_{r/2+2d}(p_i)\). The disjoint \(r/4\)-balls about the net points
+lie in \(B_{R+r/4}\). Fubini's theorem and the disjoint interiors of the
+grid cubes give the following bound for the number of marked cubes
+\[
+ M_j \leq (1+4R/r)^n\,2a\sqrt n\,\omega_{n-1}
+                         (5r/8)^{n-1}h_j^{1-n}=:B_j ,
+\]
+where \(\omega_{n-1}\) is the unit ball volume in \(\mathbb R^{n-1}\).
+Use one bit per level-zero cube meeting \(B_R\), at most
+\((2R/h_0+3)^n\) bits. At each subsequent level record the \(2^n\)
+child bits for each marked parent in grid order. The parent marks
+determine the length of the next block, and one can pad each block to
+\(2^n\lfloor B_j\rfloor\) bits. The total length is bounded by
+\[
+  (2R/h_0+3)^n+2^n\sum_{j=0}^{m-1}B_j .
+\]
+Since \(n\geq2\), the geometric sum is at most
+\(B_m/(2^{n-1}-1)\), and \(h_m>\delta_*/(2\sqrt n)\).
+This proves the asserted count.
+
+\end{proof}
+
+For a fixed attainable pattern all candidates lie in the compact set
+\(H_F\). Each individual compact one-sided Lipschitz wall has some
+positive uniform chart radius and finite slope by a finite subcover.
+A countable union over the choices \(r=1/j\), \(M=j\) now shows that
+the family of all Lipschitz candidates in every dimension is at most
+countable. Without a common chart radius this argument gives no
+finite bound on that union.
+
+One can say what any infinite list would require. For any fixed
+Lipschitz candidate \(D\), every sufficiently close distinct rival in
+solid Hausdorff distance is a proper subset of \(D\) of volume at most
+\(|D|-W_{n,k}\). Indeed, the chamber marking argument in the proof of
+Theorem~\ref{thm:planar} gives finitely many possible joint exteriors
+with \(D\) in every dimension. For each proper one \(G\subsetneq E_D\),
+join a point of \(\partial G\cap E_D\) to the far exterior by a compact
+path in \(E_D\). A sufficiently close rival misses all these paths,
+excluding every proper choice of \(G\). The joint exterior must then
+be \(E_D\). Strict containment opens a bounded chamber inside the
+material difference, giving the stated loss.
+
+More generally, let distinct candidates converge in Hausdorff distance
+to an arbitrary compact \(K\), with their volumes tending to \(V\).
+Let \(\widehat K\) include all bounded complementary components of
+\(K\). Then \(|\widehat K|-V\ge W_{n,k}\). To see this, enclose any
+two sufficiently late members in the filled \(\epsilon\)-neighborhood
+\(Q=\widehat{K_\epsilon}\). Their joint exterior contains the complement
+of \(Q\), so at least one has a bounded chamber in \(Q\) outside its
+material. Passing to the volume limit gives \(|Q|-V\ge W_{n,k}\).
+The sets \(Q\) decrease to \(\widehat K\) as \(\epsilon\downarrow0\),
+since any path from a point of the unbounded exterior to the far field
+has a compact initial part of positive clearance. Every infinite list
+has such a subsequence by compactness of the nonempty compact subsets
+of \(H_F\) in Hausdorff distance and boundedness of their volumes.
+
 \paragraph{A consequence for a second incident direction.}
-This consequence applies to each finite family in Theorems~\ref{thm:main} and~\ref{thm:planar}. For each pair of distinct candidates only finitely many directions can
+This consequence applies to each finite family in Theorems~\ref{thm:main}, \ref{thm:planar}, and~\ref{thm:lip-metric}. For each pair of distinct candidates only finitely many directions can
 give equal patterns at \(k\). Indeed, let \(G\) be their unbounded common
 exterior. After relabeling, \(E_{D_1}\setminus\overline G\) has a bounded
 component containing a ball of the second solid's interior. The
@@ -754,7 +942,9 @@ independence. This is the classical fixed-pair argument \cite{CS,SU}.
 Taking the finite union over pairs proves that every second direction
 outside a finite set separates the full first list. In particular every
 sufficiently close direction distinct from \(d\) works, with a neighborhood
-that may depend on the measured \(F\).
+that may depend on the measured \(F\). For the full Lipschitz class
+the union over its at most countably many pairs gives a countable
+exceptional set of second directions.
 
 \begin{thebibliography}{99}
 \bibitem{AN} G. Alessandrini and V. Nesi,
@@ -790,6 +980,9 @@ that may depend on the measured \(F\).
 \bibitem{Liu} H. Liu,
 \href{https://doi.org/10.3934/cac.2024014}{Solving Schiffer's problem in inverse scattering theory almost surely},
 \emph{Commun. Anal. Comput.} \textbf{2} (2024), 294--299.
+\bibitem{MP} R. Magnanini and G. Poggesi,
+\href{https://doi.org/10.1007/s00208-021-02290-8}{The location of hot spots and other extremal points},
+\emph{Math. Ann.} \textbf{384} (2022), 1--39.
 \bibitem{Ramm16} A. G. Ramm,
 \href{https://doi.org/10.1016/j.aml.2016.02.006}{Uniqueness of the solution to inverse obstacle scattering with non-over-determined data},
 \emph{Appl. Math. Lett.} \textbf{58} (2016), 81--86.
