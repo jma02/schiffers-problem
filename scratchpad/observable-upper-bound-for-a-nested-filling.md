@@ -1,0 +1,74 @@
+# An upper bound on the hidden field from one measured continuation
+
+Fix one unit-amplitude incident wave at \(t=k^2>0\) and a verified smooth sound-soft candidate. Let \(B\) be the connected interior of one of its material components. A **proper filling** of this component replaces \(\overline B\) by a strictly smaller closed solid \(K\) there and preserves the original far field. The empty local filling is allowed. Other material components can be kept fixed. For a smooth nested rival a changed component has a free outside and inside collar for the rival, by same-side contact. Its total field there must continue the verified exterior field. In the fluid \(B\setminus K\) the continued field has zero trace on both the outer wall and the inserted material. [Reduction to one changed component](independent-disagreements-of-a-finite-list-pair.md)
+
+Suppose that finitely many disjoint smooth regions \(J_j\Subset B\) have been identified such that **every proper filling under consideration** lies strictly inside their union. Suppose also that the continued field \(u\) on \(T=B\setminus\bigcup_j\overline J_j\) and on collars of the test boundaries is the same for all these fillings. One can check this before knowing a filling. For example, continue the measured germ through the changed wall, and reach a dense subset of \(T\) and neighborhoods of the test boundaries along nonzero continuation paths starting on its free inner side. A path cannot first hit the rival wall with nonzero value. Regular closedness rules out material even at the remaining points of the open region if such points are approached by certified fluid. The common-field assertion there follows by continuity. For this test the germ at the start of each path must be accessible across the outer wall for a proper filling, as can be ensured by a local nonzero normal derivative and a short inward normal segment. A continuation through an assumed buried obstacle does not certify access.
+
+## A measurable upper bound when the remaining regions are subcritical
+
+Suppose \(\lambda_1^D(J_j)>t\) for each \(j\). On \(\partial J_j\) write \(f=u\), \(g=\partial_\nu u\), with the normal pointing **out of \(J_j\)**. Solve the empty regular Helmholtz problem in \(J_j\) with trace \(f\), obtaining \(h_j\). Compute
+\[
+ m_j=\operatorname{Re}\int_{\partial J_j}\bar f\,(g-\partial_\nu h_j),\qquad
+ s_j=\sqrt{\frac{m_j}{\lambda_1(J_j)-t}}.
+\]
+A negative \(m_j\) excludes every such filling. Otherwise, for each possible physical total write \(v\) for its zero extension through its material in \(B\). It equals \(u\) on \(T\), while in \(J_j\)
+\[
+                         \|v-h_j\|_{L^2(J_j)}\le s_j .                 \tag{1}
+\]
+Indeed \(e_j=v-h_j\in H^1_0(J_j)\). With \(Q(v)=\int(|\nabla v|^2-t|v|^2)\), Green's formula on the true fluid gives \(Q_{J_j}(v)=\operatorname{Re}\int_{\partial J_j}\bar f g\). The zero trace kills every inner boundary term. Since \(h_j\) is a regular Helmholtz lift, \(Q_{J_j}(e_j)=m_j\) exactly. The spectral theorem gives (1). The sign of \(m_j\) is the earlier inward-work obstruction. Its magnitude here gives an upper bound on the error of the empty lift throughout the unobserved region. [Boundary-work identity](../Schiffer_Ansh/scratchpad/soft-inward-boundary-energy.md)
+
+Here is a test that can eliminate the smaller rival without knowing its shape or its energy. Choose \(a\ne0\) complex, a unit vector \(\xi\), and an amplitude threshold \(0\le c<1\). Put \(p_\xi=e^{ik\xi\cdot x}\), \(F_c(z)=(|z|^2-c^2)_+\), \(G_j=h_j/a-p_\xi\), and \(d_j=s_j/|a|\). Form entirely from the continued data and regular solves
+\[
+ {\cal U}=\int_T F_c(u/a-p_\xi)
+    +\sum_j\left[\int_{J_j} F_c(G_j)+2d_j\|G_j\|_{L^2(J_j)}+d_j^2\right]. \tag{2}
+\]
+For example at \(c=0\) the summand is \((\|G_j\|_2+d_j)^2\). Writing \(q(0)=1/2\), \(q(1/\sqrt2)=1/72\), one may use \(q(c)=(1-c)^3/256\) at all other thresholds. Every proper filling must satisfy
+\[
+          {\cal U}\ \ge\ q(c)|B|+\big(1-c^2-q(c)\big)|K|.          \tag{3}
+\]
+Consequently **\({\cal U}<q(c)|B|\) rules out the entire branch**, including an empty replacement. No measured frequency derivative or field behind the unknown material is used.
+
+To prove (3), bound the integral of \(F_c(v/a-p_\xi)\) over each \(J_j\) using (1), Cauchy–Schwarz and \(F_c(x+y)\le F_c(x)+2|x||y|+|y|^2\). On \(K\) its integrand is the known \(1-c^2\). In \(B\setminus K\), \(v/a\) is a zero-trace Dirichlet Helmholtz solution, so its integral costs at least \(q(c)(|B|-|K|)\). This last statement applies to the whole fluid regardless of any internal complex zeros. It follows from the [uniform excess theorem](uniform-excess-at-every-subunit-intensity.md), the [half-intensity theorem](a-universal-half-intensity-gap-for-one-wave.md), and the directional estimate for \(c=0\). Thus all three comparisons are valid for synthetic \((a,\xi)\) at the original \(k\).
+
+The same upper bound also limits the number \(b_{\rm in}\) of bounded nonzero chambers inside the replaced component. Each has volume at least \(W_{n,k}=k^{-n}\Lambda_{3,n}^{n/2}\), and costs at least \(q(c)\) times its volume. Hence \(b_{\rm in}\le {\cal U}/(q(c)W_{n,k})\). If the guards cover every admissible proper filling and (3) fails for all of them, this component can be removed from the count of possible whole-component replacements used to bound a leaf depth. A certified lower bound for material volume inside this component can be inserted for \(|K|\) in (3). [Material-volume tests](separating-continuation-sheets-by-material-volume.md) [Third-eigenvalue charge](third-dirichlet-eigenvalue-finite-list.md) · [Leaf counts](finite-list-leaf-lengths.md)
+
+## Two extensions beyond subcriticality
+
+**A spectral gap at any index.** Suppose all putative fillings in a guard \(J\) obey \(K_0\subset K\cap J\subset P\Subset J\) for known closed subregions. \(K_0\) may be empty. If \(J\setminus K_0\) and \(J\setminus P\) have the same count \(r\) below \(t\) and neither has a Dirichlet pole there, then
+\[
+ \delta=\min\{t-\lambda_r(J\setminus P),\
+                    \lambda_{r+1}(J\setminus K_0)-t\}>0
+\]
+is a uniform lower bound on the distance from \(t\) to the Dirichlet spectrum of every intermediate fluid. Omit the first term for \(r=0\). This follows by domain monotonicity at the two endpoints. Choose a known \(H^2(J)\) lift \(h\) of the measured trace which vanishes near \(P\), for example a smooth cutoff of the known collar solution. The true solution minus \(h\) has zero trace on \(J\setminus K\) and solves the inhomogeneous equation there with source \(-(-\Delta-t)h\). Its zero extension therefore obeys
+\[
+                 \|v-h\|_{L^2(J)}
+                       \le \delta^{-1}\|(-\Delta-t)h\|_{L^2(J)}.
+\]
+Use this known error in (2), independently for each such guard. The estimate works even in a large guard with many modes below the experimental frequency. It needs enclosure information on every unknown piece of material. [Related equal-index comparison of boundary operators](../Schiffer_Ansh/scratchpad/buried-soft-operator-guards.md)
+
+**One uncontrolled real mode.** There is a single-wave test even if one low mode remains and no spectral gap for the unknown fluids has been certified. Assume for simplicity one guard \(J\), nonresonant as an empty region, with \(\lambda_1(J)<t<\lambda_2(J)\). For every real unit vector \(\alpha\in\mathbb R^2\) use the measured scalar phase \(u_\alpha=\alpha_1\Re u+\alpha_2\Im u\), form its empty lift \(h_\alpha\) and its scalar \(m_\alpha\). For any true filling the map \(\alpha\mapsto\langle v_\alpha-h_\alpha,\phi_1(J)\rangle\) is a real linear functional, so it vanishes at some unit \(\alpha\). For that phase \(m_\alpha\ge0\) and (1) holds with \(s_\alpha=\sqrt{m_\alpha/(\lambda_2(J)-t)}\). In particular there **must exist** a unit \(\alpha\) with nonnegative work for which (3), computed with \(u_\alpha,h_\alpha,s_\alpha\), passes for every trial \((a,\xi,c)\). The estimates on a Dirichlet solution used in (3) are also valid for a single real eigenfunction. Ruling out every such \(\alpha\) excludes the branch. One bounded phase does not bound the full complex field. If several guards are used, this argument allows one low mode in total with all other guards subcritical.
+
+## How many proper fillings can the guards contain?
+
+Take connected guards with pairwise disjoint closures and the common fluid collars specified above. **Two proper fillings can differ in a guard \(J\) only if \(\lambda_3^D(J)<t\).** Thus if \(\lambda_3^D(J_j)\ge t\) for every guard, there is at most one proper filling in the branch. This includes equality and requires no smallness of the measured work. One geometric sufficient condition is \(|J_j|\le W_{n,k}\) for every guard, by the third-eigenvalue volume bound. Counting the original solid as well gives at most two candidates for this branch. [Third-eigenvalue volume bound](third-dirichlet-eigenvalue-finite-list.md)
+
+To see this, let \(K_1,K_2\) be two fillings with different restrictions to \(J\). Let \(O\) be the union of the components of \(J\setminus(K_1\cup K_2)\) on which their physical fields agree. This contains a full inner collar of \(\partial J\). At each point of \(\partial O\cap J\), at least one solid is present. Both continuous zero-extended fields vanish there by agreement from \(O\). After exchanging the fillings if necessary, regular closedness gives an open ball in \(J\cap\operatorname{int}(K_2)\setminus K_1\). Let \(C\) be the component of \(J\setminus(\overline O\cup K_1)\) containing the ball. Its closure misses a smaller collar of \(\partial J\), and the first field vanishes on \(\partial C\).
+
+Its two real quadratures on \(C\) belong to \(H^1_0(C)\), even if the frontier is irregular. For each real quadrature \(w\), the truncations \(\operatorname{sgn}(w)(|w|-\epsilon)_+\) have compact support in \(C\) and converge to \(w\) in \(H^1(C)\). Both solve the Dirichlet equation at \(t\). They are independent because a real combination vanishing on the ball would vanish throughout the connected physical exterior. Its incident standing wave cannot decay at infinity. Add the strictly lower ground state of connected \(C\). The three zero extensions to \(J\) span a space of Rayleigh quotient at most \(t\), all vanishing on the smaller collar. Projection onto the Dirichlet modes of \(J\) strictly below \(t\) is injective on this space. A nonzero kernel vector would be a \(t\)-eigenfunction on connected \(J\) vanishing on the collar. This proves the strict inequality.
+
+The same argument counts only the modes lost to a material enclosure. Suppose \(K_0\subset K_i\cap J\subset P\Subset J\) for both fillings, with \(J\setminus K_0\) connected. Require the two fields to agree throughout \(J\setminus P\), as follows when each component there meets the common collar. If they differ in \(J\), then
+\[
+ N^<_{J\setminus K_0}(t)-N^<_{J\setminus P}(t)\ \ge\ 3 .
+\]
+Indeed \(J\setminus P\subset O\). Approximate a basis of its strictly lower Dirichlet eigenspace in \(H^1_0\) by compactly supported tests whose shifted energy is still negative definite. They have disjoint support from the three chamber trials. The combined space in \(H^1_0(J\setminus K_0)\) vanishes on a spare collar ball, so the same projection is injective. A difference of at most two therefore gives at most one local choice, including at an endpoint eigenvalue. This applies to large guards when many modes survive outside \(P\).
+
+For a nonempty **full family of proper fillings** with the fixed outside material, specified enclosure and common field, let \(L_j\) be the number of distinct material restrictions actually realized in \(J_j\). Its cardinality is exactly \(\prod_j L_j\). To realize a tuple, take its chosen material and physical solution inside each guard and the common solution outside the guards. The fields agree on overlapping collars, so they glue to a Helmholtz solution with the required Dirichlet walls and far field. The selected material consists of disjoint whole components of smooth solids with connected exteriors. It too has connected exterior by the component-selection lemma. If the original solid consists only of \(\overline B\), an all-empty tuple would give an entire physical field, forcing the original nonempty sound-soft obstacle to have zero scattering. Thus in this case some particular guard is occupied in every proper filling whenever the branch is nonempty. Different tuples give distinct solids. An additional global restriction on the family, such as connectedness of the solid itself, requires verifying that the selected tuples satisfy it. [Connected exterior after selecting whole components](independent-disagreements-of-a-finite-list-pair.md)
+
+There is a quantitative product bound for guards whose closures have connected exteriors, for example balls. In each such guard assume the common enclosure \(K_{0,j}\subset K\cap J_j\subset P_j\Subset J_j\) and connectedness of both \(J_j\setminus K_{0,j}\) and \(J_j\setminus P_j\). Write \(\Delta_j=N^<_{J_j\setminus K_{0,j}}(t)-N^<_{J_j\setminus P_j}(t)\). Then
+\[
+             L_j\le 2^{\lfloor \Delta_j/3\rfloor},\qquad
+             \prod_j L_j\le 2^{\sum_j\lfloor \Delta_j/3\rfloor}.
+\]
+Fix the choices outside \(J_j\) and build the binary comparison tree of the resulting family. Its initial unbounded common exterior includes the fluid outside \(\overline J_j\), since the guard and the fixed material there form a disjoint selection with connected exterior. It also includes the guard collar and connected \(J_j\setminus P_j\). For a path of length \(h\), the path-carrier theorem gives one matching solid with \(h\) disjoint bounded nonzero chambers. Growth chambers miss the initial common exterior. The other chambers lie inside switched material components, all in \(J_j\) since the outside choices are fixed. All \(h\) chambers therefore lie in \(P_j\) and miss the common collar. The path carrier retains \(K_{0,j}\), since each component replacement retains every point occupied by all original choices. Each chamber supplies its ground state and two independent physical quadratures. Their disjoint supports give \(3h\) trials. Adding the compactly supported lower-mode tests in \(J_j\setminus P_j\) as above gives \(3h\le\Delta_j\). A binary tree of this depth has at most the stated number of leaves. Without an inner or outer material comparison, the same proof with just the chamber trials gives \(L_j\le 2^{\lfloor N^<_{J_j}(t)/3\rfloor}\). [Location of all chambers on a comparison path](one-candidate-carries-a-finite-list-path.md)
+
+The tests above apply to a proposed component of any admissible shape. Their conclusions depend on what the original datum certifies about the inward continuation and remaining uncertainty. When the accessible branch leaves a large region with uncontrolled resonances, they do not settle the last pair.
