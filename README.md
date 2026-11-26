@@ -9,6 +9,18 @@ obstacle from its far-field patterns?
 
 The notes report partial results, not a general proof or counterexample.
 
+In the plane, one prescribed traveling wave at every positive frequency
+determines each analytic wall in the following class among **all** bounded
+sound-soft \(C^2\) rivals with connected exterior, including disconnected
+rivals. Surround a filled analytic Jordan region by a bounded Jordan curve
+whose annular conformal map has a natural boundary at every point of its
+outer circle. Use as the wall the curve on which the harmonic measure of
+the outer boundary is \(1/2\). The inner and outer curves may both be
+unknown. This includes strictly nested walls with the same continuation
+barrier and explicit families approximating any smooth planar Jordan wall
+in any prescribed finite smoothness norm.
+[Proof against unrestricted rivals](scratchpad/a-natural-core-excludes-unrestricted-zero-arcs.md) · [Explicit perturbations](scratchpad/physical-natural-boundary-determines-the-analytic-wall.md#explicit-examples-and-finite-arrays)
+
 Fix any ellipsoid and any finite frequency ceiling \(M\). If a \(C^2\)
 wall is a sufficiently small normal displacement of the ellipsoid and
 has even one nonanalytic point, **each single prescribed plane wave**
