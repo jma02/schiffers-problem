@@ -9,6 +9,14 @@ obstacle from its far-field patterns?
 
 The notes report partial results, not a general proof or counterexample.
 
+There are smooth planar sound-soft walls with **any prescribed finite set
+of nonanalytic points** that one prescribed wave determines at every
+positive frequency, even against disconnected rivals. Such walls can
+approximate any smooth Jordan wall while keeping all its derivatives at
+the marked points. The proof handles curves where the true wall and the
+continuation barrier touch.
+[Tangent-circle construction and interpolation](scratchpad/tangent-circles-and-a-single-nonanalytic-wall-point.md)
+
 **One prescribed wave determines every planar sound-soft Lipschitz Jordan
 obstacle whose boundary contains no real-analytic open arc.**
 This holds at every positive frequency and every
