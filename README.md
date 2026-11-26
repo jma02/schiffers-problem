@@ -9,6 +9,8 @@ obstacle from its far-field patterns?
 
 The notes report partial results, not a general proof or counterexample.
 
+**For an arbitrary bounded \(C^2\) sound-soft obstacle with connected exterior, one prescribed plane wave leaves a finite list of candidates.** This holds in every dimension \(n\ge2\) at any fixed positive frequency and direction. If the list has \(L\) members, at least one inclusion-minimal candidate has \(\lceil\log_2 L\rceil\) distinct bounded regions of its own exterior in which the complex total field is nonzero and from which no nonzero path reaches infinity. This holds regardless of the number of material components. Whether two distinct admissible obstacles can produce the same single-wave data remains open. [Finite-list proof](scratchpad/finite-soft-fiber.md) · [One candidate carries an entire comparison path](scratchpad/one-candidate-carries-a-finite-list-path.md) · [Bounds on the number of candidates](scratchpad/finite-list-private-material-on-every-path.md)
+
 There are smooth planar sound-soft walls with **any prescribed finite set
 of nonanalytic points** that one prescribed wave determines at every
 positive frequency, even against disconnected rivals. Such walls can

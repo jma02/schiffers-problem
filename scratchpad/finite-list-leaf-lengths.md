@@ -1,0 +1,34 @@
+# How much of the one-wave list can a proposed candidate occupy?
+
+Fix \(k>0\), one incident direction, and an attainable full complex sound-soft far field in \(\mathbb R^n\), \(n\ge2\). Write \(\mathcal F\) for all matching nonempty bounded \(C^2\) solids with connected exterior. For \(D\in\mathcal F\), let \(b(D)\) count the bounded connected components of the nonzero set of its complex total field \(U_D\) in its exterior. For a material component with connected interior \(B\), let \(\nu\) point from \(B\) into the exterior. Count \(B\) in \(r(D)\) if at least one of the following holds.
+
+1. The third Dirichlet eigenvalue of \(B\), counted with multiplicity, is strictly below \(k^2\).
+2. Both \(\partial_\nu\Re U_D\) and \(\partial_\nu\Im U_D\), taken on the exterior side of \(\partial B\) in the direction \(\nu\), belong to the space of outward normal traces of Dirichlet eigenfunctions at \(k^2\) in \(B\).
+
+These numbers give the following necessary condition on any proposed list \(\mathcal L\subseteq\mathcal F\):
+\[
+                  \sum_{D\in\mathcal L} 2^{-b(D)-r(D)}\ \le\ 1.
+\]
+If the sum is one, the proposed list is complete. A certified upper bound on either integer can be used in its place, including for this completeness test. For example, two verified matches with \(b(D)+r(D)\le1\) each exhaust the full list, regardless of the complexity of a proposed third obstacle. This is an implication about possible data. Existence of two distinct matching obstacles remains open.
+
+## A bound on each leaf depth
+
+Build the [binary tree](../Schiffer_Ansh/scratchpad/soft-fiber-binary-bound.md) on the full finite fiber. On the path to a fixed \(D\), each strict expansion of the collective exterior contains a distinct bounded nonzero chamber of \(U_D\). This gives at most \(b(D)\) such steps. At each remaining step the path keeps an entire material component \(\overline B\) of \(D\). That component has a full free outer collar on which a discarded nonowner's field agrees with \(U_D\). Different such steps select different material components. Replacing \(\overline B\) with the discarded nonowner's material inside it produces a strictly smaller matching solid. The nonowner is fluid on an open patch of the original wall, so the replacement is proper. [Component replacement and connectedness of the new exterior](one-candidate-carries-a-finite-list-path.md)
+
+If the replacement in \(B\) contains material, it contains an open ball inside \(B\). The nonowner supplies a bounded nonzero chamber in \(B\) disjoint from that ball. The chamber has two independent real Dirichlet eigenfunctions at \(k^2\) and a strictly lower ground state. Extend the three by zero to \(B\). Their span has Rayleigh quotient at most \(k^2\) and vanishes on the material ball. Its projection to the strictly lower eigenspace in \(B\) is injective. Indeed, a kernel vector would be an eigenfunction of the connected \(B\) at \(k^2\) vanishing on an open ball. This proves the first test, including when \(k^2\) is itself an eigenvalue of \(B\).
+
+If the replacement is empty, the nonowner is fluid in a neighborhood of \(\overline B\). Its two quadratures give the eigenfunctions and the conormal traces in the second test by agreement throughout the outside collar. Conversely, that test certifies that one can remove this entire component. Glue the complex combination of the two interior solutions to \(U_D\) by the matching Dirichlet and normal traces. The resulting field solves Helmholtz through the whole wall, preserves the exterior radiation condition, and has the original Dirichlet trace on all other components. Deletion preserves connected exterior. Deleting the sole component would yield an entire outgoing scattered field and hence zero scattering, impossible for the original nonempty sound-soft solid.
+
+Thus the leaf depth \(\ell(D)\) is at most \(b(D)+r(D)\). In a finite full binary tree the leaves satisfy \(\sum_D2^{-\ell(D)}=1\), by halving the weight at each split. Applying the depth bound leaf by leaf gives the inequality for \(\mathcal F\). Every omitted member has strictly positive weight, proving the assertion about exhausting the list. The fraction in this calculation is a counting identity about a finite tree. The incidence is fixed in advance.
+
+One can use the same test on an inclusion-minimal member of the **full** fiber with \(r(D)\) replaced by zero. Any step without exterior growth would construct a strictly smaller matching solid. More generally the number of such steps is at most \(\lfloor\log_2|\{H\in\mathcal F:H\subseteq D\}|\rfloor\), since each subset of the distinct replacements gives a different matching solid below \(D\).
+
+There is a whole interval of deterministic inequalities. For \(0<x\le1/2\), multiply the incoming weight by \(x\) along an edge with growth, and by \(1-x\) along an edge without growth. At least one child of every split has growth, so the total outgoing weight is at most the incoming weight. The preceding separate bounds on the two types of steps now give
+\[
+             \sum_{D\in\mathcal L}x^{b(D)}(1-x)^{r(D)}\le1.
+\]
+Saturation for any such \(x\) proves completeness. If \(b(D)\le b\) and \(r(D)\le r\) on the specified subfamily, its size is also at most \(\sum_{j=0}^{b}\binom{b+r}{j}\). Build the tree on that subfamily, assign a fixed right label at each split to a growing child, and pad each terminal word with left labels to length \(b+r\). These padded words are distinct by the prefix property and have at most \(b\) right labels. For example \(b=1,r=2\) permits at most four members regardless of their individual material component counts.
+
+For a sublist known to lie inside one matching \(D_0\), the growth exponent in the inequalities can be reduced to \(b(D)-b(D_0)\). Build the tree on all matching members contained in \(D_0\). Its initial common exterior is \(E_{D_0}\). All \(b(D_0)\) chambers persist for every member and miss every subsequent growth region. The resulting saturation test certifies completeness among the matching members contained in \(D_0\).
+
+To use only the geometry of a proposed candidate for the first term, take a sufficiently large reporting ball \(\Omega\) and an independently certified part \(T\) of the accessible exterior leaving a spare accessible ball. Then \(b(D)\) is bounded above by \(\lfloor(N^<_{\Omega\setminus D}(k^2)-N^\le_T(k^2))/3\rfloor\). When conormal traces are unavailable, the number of material components with \(\lambda_3(B)\le k^2\) also bounds \(r(D)\) above. For the second test the two continued eigenfunctions must be independent, by matching Cauchy data and continuation to the incident traveling wave at infinity. The connected ground state is then strictly lower. These estimates allow candidates of different sizes and component counts to enter the same calculation. [Derivation of the fluid eigenvalue bound](finite-list-two-counts.md)

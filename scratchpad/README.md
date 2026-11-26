@@ -6,6 +6,10 @@ specified incident directions separately. A finite set of incident
 directions does not give an open set in the product of spheres, so the
 analytic-continuation remark in the PDF does not give the answer.
 
+**Unrestricted sound-soft finite list.** One fixed traveling plane wave gives a [finite candidate list](finite-soft-fiber.md). A list of length \(L\) requires one inclusion-minimal member with at least \(\lceil\log_2 L\rceil\) distinct bounded nonzero chambers of its own total field. A comparison tree can use this one member for all the splits along its longest branch, even if members have multiple material components. [Proof and scattered-energy cost](one-candidate-carries-a-finite-list-path.md) · [Measured spectral bound at every depth](finite-list-private-material-on-every-path.md) · [Testing whether a sublist exhausts the full list](finite-list-leaf-lengths.md) · [Volume required for each split](third-dirichlet-eigenvalue-finite-list.md)
+
+For any proposed matching pair, groups of differing material components that can be changed independently give actual additional candidates. Every obstacle with a rival has one for which all the differences belong to a single connected group. Under the all-path spectral hypotheses, a measured residual count \(N_\Omega^<(k^2)-a-n_{\le0}(M)\le5\) leaves at most two candidates. If they are incomparable by inclusion, their fields must differ in a bounded component of the fluid outside both. [Pair reduction](independent-disagreements-of-a-finite-list-pair.md) · [Two-sided spectral test](finite-list-spectral-budget-review.md)
+
 **Latest certified small-reference result (2D sound-soft):** if the
 reference lies in a disk with \(kR<0.92\), one prescribed wave identifies
 it against **all** admissible soft rivals. A sharper trace-energy estimate
