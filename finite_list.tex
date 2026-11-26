@@ -27,6 +27,11 @@ candidates the corresponding lower bound is \(L_c-1\). Each such component
 supports two independent Dirichlet eigenfunctions at the measurement
 frequency squared. This gives an upper bound on list length in terms of the
 volume hidden from the unbounded nonzero component of the measured field.
+A further bound uses the locations of possible extrema of its real
+quadratures. Each bounded chamber requires opposite extrema at least
+half a wavelength apart. In the plane the same bounds hold for Lipschitz walls with a tangent at
+every point. Finiteness still holds when each wall has finitely many
+points without a tangent, with no uniform bound on their number.
 \end{abstract}
 
 \section{The finite-list theorem}
@@ -82,6 +87,22 @@ open set containing \(H_F\), the integer
 \(N_\Omega^{<}\) counts Dirichlet eigenvalues strictly below its argument
 with multiplicity.
 \end{corollary}
+
+\begin{theorem}\label{thm:planar}
+In dimension two, consider all compact solids as above with one-sided
+Lipschitz boundary. If each candidate wall has a tangent line everywhere,
+Theorem~\ref{thm:main} and Corollary~\ref{cor:bound} hold for this family.
+If each wall has a tangent line except at finitely many points, the family
+realizing \(F\) is still finite. The exceptional points can vary freely
+in location and number with the candidate.
+\end{theorem}
+
+The second assertion includes piecewise \(C^1\) Lipschitz walls with
+curved sides and corners of unknown angles. A tangent line here means
+that a local Lipschitz graph representing the boundary is differentiable
+at the point. We give
+a numerical bound in the everywhere-tangent case and a separate
+finiteness argument for the larger family.
 
 The counting argument compares a finite subfamily on the boundary of its
 unbounded common exterior. At an exposed patch, some candidates have a
@@ -187,6 +208,31 @@ extend a ground state and the two quadratures of each chamber by zero to
 the threshold and be a \(k^2\)-eigenfunction vanishing on the open material
 interior of \(D\). This contradicts unique continuation in connected \(\Omega\).
 \end{proof}
+
+One can sharpen the volume threshold uniformly. Let \(\Lambda_{3,n}\)
+be the least third Dirichlet eigenvalue on a quasi-open set of unit
+volume and put \(W_{n,k}=k^{-n}\Lambda_{3,n}^{n/2}\). Scaling
+Lemma~\ref{lem:cost} gives
+\[
+ b(D)<|H_F|/W_{n,k},\qquad
+ L\le 2^{\lceil |H_F|/W_{n,k}\rceil-1}.
+\]
+Indeed \(W_{n,k}>2v_k\). A third-eigenvalue minimizer exists
+\cite{Bucur}. Equality would also make it a second-eigenvalue
+minimizer. To apply the two-ball characterization to a quasi-open
+minimizer, approximate it from outside by open sets of vanishing
+excess capacity. Their volumes tend to one, and their normalized
+second eigenvalues approach the minimum by domain monotonicity and the
+Krahn--Szeg\H{o} inequality. Its stability estimate \cite{BP} then
+gives convergence in measure to pairs of disjoint equal balls.
+The minimizer is bounded, so the centers stay bounded and one may
+take a limiting pair. Each zero-extended Sobolev test function
+of the minimizer vanishes almost everywhere outside these balls. Its
+two restrictions have zero trace on the spheres, since any tangency is
+a single point. Min--max therefore bounds the minimizer's third
+eigenvalue below by that of the two balls. This exceeds their common
+first eigenvalue, a contradiction. In particular \(|H_F|\le W_{n,k}\)
+certifies uniqueness.
 
 \section{Propagation of an exposed boundary patch}
 
@@ -354,8 +400,346 @@ chambers belong to that last connected candidate itself. The volume and
 spectral bounds follow in both cases from Lemma~\ref{lem:cost}.
 \end{proof}
 
+\section{Separation of the extrema of a measured quadrature}
+
+Write \(G=\interior H_F\), and fix any real phase \(\alpha\). Let
+\(Z_+,Z_-\subset G\) contain, respectively, the positive local maxima of
+\(\Re(e^{-i\alpha}U)\) and of \(-\Re(e^{-i\alpha}U)\) on all real
+spatial analytic continuations of the measured total-field germ into \(G\).
+Continuation paths here may cross zeros. It suffices to use any certified
+supersets of the possible physical extrema. Define \(p_\alpha\) as the
+largest \(p\) for which one can choose \(p\) points of each sign, all
+\(2p\) spatial points at pairwise distances at least \(\pi/k\).
+This integer is finite since \(G\) is bounded.
+
+\begin{corollary}\label{cor:extrema}
+For the families with quantitative bounds in Theorems~\ref{thm:main}
+and~\ref{thm:planar}, the full list satisfies \(L\le 2^{p_\alpha}\) and its connected members
+satisfy \(L_c\le 1+p_\alpha\). In particular the list is a singleton if
+every pair of opposite-sign possible extrema has distance less than
+\(\pi/k\). If \(Z_+\cup Z_-\) is covered by \(q\) sets of diameter
+less than \(\pi/k\), one may use \(\lfloor q/2\rfloor\) for \(p_\alpha\).
+If \(q\) such sets contain the possible positive maxima for \emph{all}
+phase rotations, then \(L\le 2^{\lfloor q/3\rfloor}\) and
+\(L_c\le 1+\lfloor q/3\rfloor\).
+The singleton conclusions, including the case \(q\le2\) for all phases,
+apply to all one-sided Lipschitz candidates in every dimension \(n\ge2\).
+\end{corollary}
+
+\begin{proof}
+We first prove a comparison for two disjoint bounded open sets \(P,Q\).
+Let \(u,v\) be positive Helmholtz solutions at \(k\) on the respective
+sets, continuous with zero boundary values and each of maximum one. Then
+\[
+  u(x)v(y)\le \sin^2\!\big(k|x-y|/2\big)
+  \qquad (x\in P,\ y\in Q,\ |x-y|\le\pi/k).
+\]
+To see this, put \(r=|x-y|\), \(e=(x-y)/r\), \(S=I-2ee^\mathsf T\) and
+\(\mathcal L=\Delta_x+\Delta_y+2\sum_{ij}S_{ij}\partial_{x_i y_j}\).
+Its coefficient matrix is positive semidefinite, and
+\(\mathcal L f(r)=4f''(r)\). For \(\kappa>k\),
+\(0<\epsilon<\pi/\kappa\), put
+\(R=\pi/\kappa-\epsilon\) and
+\(f(r)=\sin^2(\kappa(r+\epsilon)/2)\). On the boundary of
+\(\{(x,y)\in P\times Q:r<R\}\), either \(uv=0\) or \(f=1\), and
+\(f(0)>0\). A maximum \(c>1\) of \(uv/f\) would occur in the interior.
+There \(\nabla\log u=(f'/f)e\) and \(\nabla\log v=-(f'/f)e\), so
+\[
+ \mathcal L(uv-cf)
+ = c\bigl(-2k^2 f+2(f')^2/f-4f''\bigr)
+ = 2c(\kappa^2-k^2)f>0 .
+\]
+The Hessian at this maximum is negative semidefinite, a contradiction.
+Letting \(\epsilon\downarrow0\) and \(\kappa\downarrow k\) proves the
+comparison, with the endpoint immediate. In particular, maximum points
+of \(u\) and \(v\) are at least \(\pi/k\) apart.
+
+On each bounded chamber of a candidate the chosen quadrature changes
+sign by Lemma~\ref{lem:cost}. Its positive maximum and negative minimum
+are attained in the chamber, since the quadrature extends continuously
+by zero to its frontier. The connected sign domains containing the
+two points carry positive solutions after taking the indicated sign and
+normalizing by their respective maxima. They vanish on their entire
+frontiers. Over all bounded chambers these sign domains are pairwise
+disjoint, so the comparison separates every two of the selected points.
+Each native germ is obtainable along a path in the candidate's connected
+exterior from infinity. Thus \(b(D)\le p_\alpha\) for every candidate,
+and Theorem~\ref{thm:main} gives both bounds.
+
+For the all-phase assertion take closures of the covering sets, which
+preserves their diameters. Maxima belonging to different chambers have
+distance at least \(\pi/k\) even when the phases differ, since their
+positive sign domains are still disjoint. Thus a covering set can serve
+at most one chamber. For a given chamber \(A\), its support function
+\(h(\theta)=\max_{\overline A}\Re(e^{-i\theta}U_D)\) is continuous
+and strictly positive. Directions attaining their maximum in a fixed
+closed covering set form a closed subset of the circle by compactness
+of \(\overline A\). It contains no antipodal pair, by the separation
+for opposite signs. Two closed antipode-free sets cannot cover the
+circle. A point in their intersection would leave its antipode uncovered,
+and a disjoint cover by two nonempty closed sets would disconnect the
+circle. Each chamber therefore requires at least three covering sets.
+
+For the Lipschitz singleton assertion it suffices that every candidate
+has zero bounded chambers. The unbounded chamber is then dense in each
+exterior. Regular openness makes every exterior the interior of the
+closure of that common chamber.
+\end{proof}
+
+These criteria concern exact data. An upper bound using extrema of
+analytic continuations must account for every possible physical branch
+at the points under consideration.
+
+
+There is a weighted version. On a convex neighborhood of \(H_F\), let
+\(\phi>0\) be a \(C^2\) log-concave solution of
+\(-\Delta\phi=\mu\phi\) with \(\mu<k^2\). Use extrema of
+\(\Re(e^{-i\alpha}U)/\phi\) and replace \(\pi/k\) in the tests by
+\(\pi/\sqrt{k^2-\mu}\). Indeed the normalized sign-domain ratios
+\(u/\phi\) satisfy the same equation with squared frequency
+\(k^2-\mu\) and first-order drift \(2\nabla\log\phi\).
+For the product comparison add these two drifts to \(\mathcal L\).
+On the increasing barrier \(f(r)\) they contribute
+\[
+ 2 f'(r)\big(\nabla\log\phi(x)-\nabla\log\phi(y)\big)\cdot e\le0
+\]
+by concavity. The same interior maximum contradiction follows, and
+the phase-cover argument uses positivity of \(\phi\). For a hidden
+set in the strip \(|x_n|<W/2\) one may take
+\(\phi(x)=\cos(\pi x_n/W)\) when \(\pi/W<k\).
+
+\section{Planar wall contacts}
+
+We work in the physical plane and use the real part \(v_D=\Re U_D\).
+It is nontrivial on every open subset of \(E_D\) by unique continuation
+and the incident traveling wave. A point of a Lipschitz wall is called
+regular for \(v_D\) if a neighborhood of it in \(E_D\) is free of zeros
+of \(v_D\).
+
+\begin{lemma}\label{lem:planar-separation}
+On a compact planar Lipschitz wall all but finitely many points are
+regular for \(v_D\). At every point \(p\) of the wall there are
+\(c,r_0>0\) such that each zero \(x\in E_D\cap B_{r_0}(p)\) of \(v_D\)
+satisfies
+\[
+  \operatorname{dist}(x,\partial D)\geq c|x-p|.
+\]
+At this same point put \(M(r)=\sup_{E_D\cap B_r(p)}|v_D|\).
+Then \(M(2r)\leq C M(r)\) for all sufficiently small \(r>0\).
+The constants may depend on the field and the point.
+\end{lemma}
+
+Gallegos establishes the finiteness of boundary sign-change points for
+planar divergence-form solutions \cite[Sec.~6.3]{Gallegos}. The local
+coordinate argument below also gives separation and doubling.
+
+\begin{proof}
+On a ball about \(p\), choose the positive Helmholtz solution
+\(\psi(x)=\cos(k(x_1-p_1))\). Then \(v_D/\psi\) has zero trace
+on the wall and solves
+\(\operatorname{div}(\psi^2\nabla(v_D/\psi))=0\).
+A bi-Lipschitz graph shear takes the physical side locally to an upper
+half-disk. The transformed function \(w\) solves
+\(\operatorname{div}(A\nabla w)=0\), where \(A\) is bounded,
+symmetric and uniformly elliptic. Extend \(w\) oddly across the
+diameter, and for \(t<0\) put
+\(A(s,t)=R A(s,-t) R\), where \(R=\operatorname{diag}(1,-1)\).
+The extension is a weak solution on the full disk. Indeed a test
+\(\eta\) there gives the test \(\eta-\eta\circ R\) on its upper half,
+with zero trace on the diameter.
+
+The stream function \(h\) on the disk satisfies
+\(\nabla h=JA\nabla w\), where \(J\) is counterclockwise rotation by
+\(\pi/2\). The Jacobian of \(w+ih\) is \(\nabla w\cdot A\nabla w\)
+and controls its squared derivative norm. Thus \(w+ih\) is nonconstant
+quasiregular. Normalize the continuous representative of \(h\) to be
+zero at the image of \(p\). By Sto\"ilow factorization, followed by a
+holomorphic change of variable taking a root of the nonvanishing factor,
+the reflected \(w\) equals \(\Re(\zeta^m)\) for some \(m\geq1\)
+in a local quasiconformal coordinate \(\zeta\) centered at that image.
+Composing with the shear gives a quasiconformal coordinate in physical
+space, still denoted by \(\zeta\), with \(\zeta(p)=0\).
+For the stream construction and factorization see
+\cite[eqs.~(2.5)--(2.10)]{AN} and \cite[Sec.~1]{LP}.
+
+Each punctured wall half maps into one of the \(2m\) rays of
+\(\Re z^m=0\), filling an initial segment by connectedness. These two
+rays are distinct by injectivity. In a smaller coordinate disk the
+physical side is one sector bounded by the two wall rays. Each nonzero
+point of either wall ray has a neighborhood meeting no other ray.
+Consequently sufficiently near \(p\), every wall point other than
+\(p\) is regular. Compactness gives finiteness of the exceptional set.
+If the separation estimate failed, there would be exterior zeros
+\(x_j\to p\) and nearest wall points \(y_j\) with
+\(|x_j-y_j|/|x_j-p|\to0\). Local quasisymmetry gives
+\(|\zeta(x_j)-\zeta(y_j)|/|\zeta(x_j)|\to0\), whereas the other
+nodal rays have positive angular separation from both wall rays.
+For local quasisymmetry see
+\cite[Sec.~6]{HK}.
+
+Write \(\ell(r)\) and \(L(r)\) for the minimum and maximum of
+\(|\zeta|\) on \(\partial B_r(p)\). The coordinate image of \(B_r(p)\)
+contains \(B_{\ell(r)}(0)\) and lies in \(B_{L(r)}(0)\).
+The physical sector contains a radius on which
+\(|\Re z^m|=|z|^m\). Since \(\psi\) is bounded above and below by
+positive constants, \(M(r)\geq c_1\ell(r)^m\) and
+\(M(2r)\leq c_2 L(2r)^m\). Local quasisymmetry bounds
+\(L(2r)/\ell(r)\), proving doubling.
+\end{proof}
+
+\begin{lemma}\label{lem:planar-one-regular}
+Suppose two planar Lipschitz obstacles have the same far field, with
+unbounded joint exterior \(G\). If \(p\in\partial G\) is on both walls
+and the first wall is differentiable and regular for its real phase at
+\(p\), then the two walls coincide on a neighborhood of \(p\), with
+the same physical side in \(G\).
+\end{lemma}
+
+\begin{proof}
+Shrink a graph box at \(p\) so that the first phase \(v_1\) has a
+strict fixed sign on its connected fluid side. No point of \(\partial G\)
+can lie in this side, since it would be a zero of \(v_1\) by
+Lemma~\ref{lem:common}. The whole side meets \(G\) and thus lies in
+\(G\). There \(v_2=v_1\).
+
+For any \(r_j\downarrow0\), rescale the second obstacle about \(p\) by
+\(r_j^{-1}\), and its real phase by \(M_2(r_j)^{-1}\) as in
+Lemma~\ref{lem:planar-separation}. The wall graphs in the second
+obstacle's fixed coordinates are equi-Lipschitz on expanding
+intervals. A subsequence converges locally uniformly to an entire
+Lipschitz graph with exterior epigraph \(E_*\). The rescaled phases,
+extended by zero to material, converge along a further subsequence
+locally uniformly to a continuous \(V\). To justify compactness, the
+doubling estimate bounds the normalized phases on each fixed ball
+\(B_R\) by \(C(1+R)^a\), with \(C,a\) independent of \(R\), for all
+sufficiently large \(j\) depending on \(R\). The rescaled graph shears
+are uniformly bi-Lipschitz. In shear coordinates the oddly reflected
+normalized quotients by \(\psi\) have the same local supremum bounds
+on slightly larger balls, up to fixed constants, and solve uniformly
+elliptic divergence equations on the full balls. The interior
+H\"older estimate therefore gives uniform local equicontinuity.
+Multiplication by the rescaled smooth \(\psi\) preserves it, as does
+zero extension across the zero wall.
+
+The limit is harmonic on \(E_*\) because the rescaled potential is
+\(r_j^2 k^2\). It vanishes on the limiting graph and its material side,
+and it is nontrivial since its absolute supremum on the closed unit
+ball is one. The first wall has a tangent line through zero with fluid
+half-plane \(P\). Compact subsets of \(P\) lie in the rescaled common
+fluid for all large \(j\), at positive distance from the rescaled second
+wall because the whole first fluid side belongs to \(G\). Hence
+\(P\subset E_*\) and \(V\) has one sign there. It vanishes on
+\(\partial P\): every nearby first-wall point is a limit of common-fluid
+points where the two fields agree, so the continuous zero extension of
+the second phase vanishes there as well. The rescaled first wall tends
+locally to the entire line \(\partial P\).
+
+Odd reflection of \(V|_P\) gives an entire harmonic function with the
+polynomial growth just proved, hence a harmonic polynomial. Its
+restriction to \(P\) is nonzero by unique continuation on the connected
+\(E_*\). A homogeneous planar harmonic polynomial of degree \(m\geq2\)
+changes sign inside any half-plane through the origin. The leading term
+and the fixed sign therefore force the polynomial to be a nonzero
+multiple of the linear coordinate normal to \(\partial P\). Unique
+continuation gives the same linear function throughout \(E_*\).
+The entire limiting graph is contained in its zero line, so it equals
+\(\partial P\). This conclusion applies to every subsequential limit.
+
+Both walls now converge to the same line under every sequence of
+rescalings at \(p\). The distance of a point \(x\) on one to the other
+is \(o(|x-p|)\) as \(x\to p\). Any sequence of frontier points on just
+one wall would consist, on some subsequence, of exterior zeros of the
+other field, contradicting Lemma~\ref{lem:planar-separation}.
+Thus the frontier near \(p\) belongs to both walls. In each graph box
+the connected fluid side meets \(G\) and misses \(\partial G\), so it
+lies in \(G\). On a smaller common neighborhood the two exterior sides
+coincide with \(G\).
+\end{proof}
+
+The same last paragraph proves a two-sided variant without regularity
+of either phase. Suppose that at every point of each wall every local
+Hausdorff limit of its rescalings is a straight line. Follow a connected
+arc of local exposed coincidence to a putative endpoint \(p\). Its
+closure meets every sufficiently small circle about \(p\). Along any
+sequence of radii extract simultaneous local Hausdorff limits of both
+rescaled Lipschitz graphs and a limit on the unit circle of points from
+that common arc. The two limit lines pass through the origin and that
+same unit point, hence agree. This gives the bilateral
+\(o(|x-p|)\) estimate used above, even if the common limit line changes
+with the subsequence. The exposed coincidence extends across \(p\),
+and consequently along the whole Jordan component.
+
+
+\begin{proof}[Proof of Theorem~\ref{thm:planar}]
+For the everywhere-tangent assertion, the preceding propagation
+argument gives Lemma~\ref{lem:patch} on each compact Lipschitz Jordan
+component. The Jordan--Schoenflies theorem supplies the outside collar
+used in Lemma~\ref{lem:witness} by taking a thin annulus in a
+homeomorphic circular coordinate. Replacements there preserve the
+boundary assumption because they use whole components. All other
+steps of the comparison-tree proof apply unchanged.
+
+For the second assertion, fix a candidate \(D\). For any rival \(D'\),
+write \(G(D,D')\) for their unbounded joint exterior. Each chamber of
+\(D\) lies wholly inside or wholly outside \(G(D,D')\) by
+Lemma~\ref{lem:common}. Its unbounded chamber always lies inside.
+The nonzero points are dense in \(G(D,D')\), and this set is regular
+open. It is therefore determined by the chambers it contains, by taking
+the interior of the closure of their union. Lemma~\ref{lem:cost} still
+applies to Lipschitz walls. Consequently at most \(2^{m_F}\) distinct
+open sets \(G(D,D')\) occur for fixed \(D\).
+
+Suppose there were infinitely many distinct candidates. Choose one, keep
+an infinite set of rivals giving the same joint exterior with it, and
+repeat inside that set. This gives a sequence \(D_i\) with
+\(G(D_i,D_j)=H_i\) whenever \(i<j\). Every finite prefix of the
+\(H_i\)'s occurs among the joint exteriors of a single later candidate.
+The preceding uniform bound implies there are only finitely many values
+of \(H_i\) altogether. An infinite subsequence therefore has
+\emph{one and the same open set} \(G\) as the joint exterior of every pair.
+
+Fix two members of this subsequence. On each boundary mark the finitely
+many points where a tangent is missing or where its real phase is
+nonregular by Lemma~\ref{lem:planar-separation}. Add marks as needed so
+that every Jordan component has at least two. The closed arcs between
+successive marks on these two walls form a finite cover of \(\partial G\).
+Delete redundant arcs until the cover is minimal. Each remaining arc
+\(I\) has a relatively open nonempty part of \(\partial G\) missed by
+all the others. We can choose a point of this part away from all marks:
+the boundary of a regular open planar set has no isolated point, since
+a punctured disk is connected. In a graph box at this point the local
+frontier is contained in \(I\). The fluid side of the owner of \(I\)
+meets \(G\) and misses its frontier, so lies wholly in \(G\).
+Thus the interior of \(I\) contains an exposed open subarc \(J\) of
+\(\partial G\).
+
+Take any two distinct members of the subsequence. Their closed walls
+cover \(J\), so at least one contains an open subarc. On that subarc the
+walls of this member and the owner of \(I\) coincide locally, with the
+same exterior side exposed to \(G\). Indeed both are locally embedded
+arcs, and the owner has \(G\) on its whole fluid side there. Follow the
+interval of exposed coincidence in the interior of \(I\). At an endpoint
+there, closedness puts the point on both walls and on \(\partial G\);
+the owner has a tangent and a regular real phase. If the member differs
+from the owner, Lemma~\ref{lem:planar-one-regular} extends coincidence
+past that point, since this pair also has joint exterior \(G\).
+Hence the member's wall contains all of \(I\), including its endpoints
+by closedness. The conclusion is immediate for the owner itself.
+
+It follows that at most one member of the subsequence can miss each
+covering arc. All but finitely many members have walls containing
+\(\partial G\). For any such member \(D\), the nonempty set \(G\) is
+both open and relatively closed in the connected \(E_D\), hence
+\(E_D=G\). This identifies at most one obstacle, a contradiction.
+\end{proof}
+
+The proof for finitely many exceptional points uses arcs from two
+actual candidates. Their number need not be bounded across the class,
+so this argument gives no numerical analogue of Corollary~\ref{cor:bound}
+for that class.
+
 \paragraph{A consequence for a second incident direction.}
-For each pair of distinct candidates only finitely many directions can
+This consequence applies to each finite family in Theorems~\ref{thm:main} and~\ref{thm:planar}. For each pair of distinct candidates only finitely many directions can
 give equal patterns at \(k\). Indeed, let \(G\) be their unbounded common
 exterior. After relabeling, \(E_{D_1}\setminus\overline G\) has a bounded
 component containing a ball of the second solid's interior. The
@@ -372,7 +756,16 @@ outside a finite set separates the full first list. In particular every
 sufficiently close direction distinct from \(d\) works, with a neighborhood
 that may depend on the measured \(F\).
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+\bibitem{AN} G. Alessandrini and V. Nesi,
+\href{https://lematematiche.dmi.unict.it/index.php/lematematiche/article/download/1964/1089/5941}{Breaking through borders with \(\sigma\)-harmonic mappings},
+\emph{Le Matematiche} \textbf{75} (2020), 57--66.
+\bibitem{BP} L. Brasco and A. Pratelli,
+\href{https://cvgmt.sns.it/media/doc/paper/1034/brascopratelli_SI_revised.pdf}{Sharp stability of some spectral inequalities},
+\emph{Geom. Funct. Anal.} \textbf{22} (2012), 107--135.
+\bibitem{Bucur} D. Bucur,
+\href{https://cvgmt.sns.it/media/doc/paper/1792/lbk-bucur.pdf}{Minimization of the \(k\)-th eigenvalue of the Dirichlet Laplacian},
+\emph{Arch. Ration. Mech. Anal.} \textbf{206} (2012), 1073--1083.
 \bibitem{CK} D. Colton and R. Kress,
 \href{https://doi.org/10.1137/17M1144763}{Looking back on inverse scattering theory},
 \emph{SIAM Rev.} \textbf{60} (2018), 779--807.
@@ -382,9 +775,18 @@ that may depend on the measured \(F\).
 \bibitem{Gintides} D. Gintides,
 \href{https://doi.org/10.1088/0266-5611/21/4/001}{Local uniqueness for the inverse scattering problem in acoustics via the Faber--Krahn inequality},
 \emph{Inverse Problems} \textbf{21} (2005), 1195--1205.
+\bibitem{Gallegos} J. M. Gallegos,
+\href{https://doi.org/10.1007/s00526-022-02426-x}{Size of the zero set of solutions of elliptic PDEs near the boundary of Lipschitz domains with small Lipschitz constant},
+\emph{Calc. Var. Partial Differential Equations} \textbf{62} (2023), 113.
+\bibitem{HK} J. Heinonen and P. Koskela,
+\href{https://msp.org/pjm/1994/165-1/pjm-v165-n1-p06-s.pdf}{The boundary distortion of a quasiconformal mapping},
+\emph{Pacific J. Math.} \textbf{165} (1994), 93--114.
 \bibitem{KZ} C. Kenig and Z. Zhao,
 \href{https://doi.org/10.4171/RMI/1380}{Expansion of harmonic functions near the boundary of Dini domains},
 \emph{Rev. Mat. Iberoam.} \textbf{38} (2022), 2117--2152.
+\bibitem{LP} R. Luisto and P. Pankka,
+\href{https://doi.org/10.1016/j.exmath.2019.04.002}{Sto\"ilow's theorem revisited},
+\emph{Expo. Math.} \textbf{38} (2020), 303--318.
 \bibitem{Liu} H. Liu,
 \href{https://doi.org/10.3934/cac.2024014}{Solving Schiffer's problem in inverse scattering theory almost surely},
 \emph{Commun. Anal. Comput.} \textbf{2} (2024), 294--299.
