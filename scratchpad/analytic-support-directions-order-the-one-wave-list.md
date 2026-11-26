@@ -1,0 +1,49 @@
+# Analytic support directions and a majority rule for the one-wave list
+
+Fix a traveling plane wave at any \(k>0\) and use its complex far field in all observation directions. The objects are finite unions of disjoint compact sound-soft solid components with connected exterior. In the plane assume embedded \(C^1\) walls. In dimensions \(n\ge3\) assume \(C^{1,\mathrm{Dini}}\) walls, meaning that the first derivatives of the local graphs have a Dini modulus of continuity. This includes \(C^{1,\alpha}\) for every \(\alpha>0\).
+
+For one component \(C\), let \(h_C(e)=\max_{p\in C}e\cdot p\) and define
+\[
+ A(C)=\{e\in S^{n-1}:\ \text{every maximizing point has a real-analytic wall germ}\}.
+\]
+An analytic germ means that the wall agrees with an analytic embedded hypersurface on a neighborhood of the point. For an entire obstacle set \(A(D)=\bigcup_{C\subset D} A(C)\), taking the union over its material components. These sets are open. Indeed the nonanalytic locus of a compact wall is closed, and incidence with maximizing directions is a closed condition on a compact product. Write \(a(D)\) for the normalized spherical measure of \(A(D)\).
+
+**Every single prescribed wave distinguishes any two members of the class \(a(D)\le1/2\), including at equality.** Orientations, sizes, locations and numbers of components are unrestricted. For a true member there is also a deterministic selection rule against the entire admissible list. Sort the component support heights of each candidate in decreasing order, comparing the resulting vectors lexicographically with a missing final entry below every real number. Against each different equal-data rival, the true member's vector is smaller on **strictly more than half of all directions**. Hence the true member is the unique candidate winning every such pairwise comparison. These are directions for computing supports of the candidate geometries. The scattering uses its original illumination alone.
+
+More generally a list of distinct equal-data candidates \(D_1,\ldots,D_L\) satisfies
+\[
+                      \sum_{i=1}^L(1-a(D_i))\le1.                  \tag{1}
+\]
+The inequality is strict if at least two summands are positive. For example any number of unrelated analytic wall patches is allowed, including curved positively convex patches. Their contribution is measured in directions of support, so wall surface area alone does not give \(a(D)\). For fully analytic solid components \(a(D)=1\) and (1) supplies no pruning.
+
+## Covering the sphere at the original measurement
+
+Take two different candidates and delete material components identical in both, leaving residual unions \(D',K'\). This only changes the geometric comparison. The fields in the proof always include the scattering of all the original components. Give the empty residual support height \(-\infty\).
+
+Fix a direction \(e\) with \(h_{D'}(e)\ge h_{K'}(e)\), and a residual component \(C\) attaining the larger or equal height. At every maximizing point \(p\) of \(C\) the local outer side reaches the open half-space above the support plane. Any deleted common components can be bypassed in disjoint thin connected exterior collars away from the residual geometry. A compact embedded \(C^1\) wall admits such collars by the flow of a smooth transverse vector field. Thus the exposed side reaches the unbounded common exterior. If \(p\) belonged to \(K'\), both walls there would have the same supporting tangent plane and the same exposed exterior side. The sound-soft contact theorem gives a common complete component, contrary to its deletion. Consequently \(p\) is in the physical exterior of \(K\). Rellich's lemma and continuation show that the opposite total field \(U_K\) vanishes on the local wall of \(C\). Its real part is a nonzero analytic Helmholtz solution there, by continuation to the traveling incident wave at infinity. [Component removal and exposure](ordering-the-finite-list-by-component-supports.md) · [Planar rough-wall contact](../Schiffer_Ansh/scratchpad/exposed-contact-and-rough-walls.md) · [Dini contact and singular normal sets](singular-normals-of-a-supported-helmholtz-wall.md)
+
+In the plane a \(C^1\) wall carried by such a zero set is analytic even at a singular zero. Its first nonzero Taylor polynomial is homogeneous harmonic. Its angular zeros are simple, so signed-radius continuation gives exactly one analytic branch for each tangent line, which the wall must follow locally. In all dimensions a \(C^\infty\) hypersurface germ carried by a nontrivial analytic zero set of hypersurface dimension is analytic by Malgrange's smooth graph theorem. Therefore in the plane or for smooth walls in any dimension,
+\[
+                  h_{D'}(e)\ge h_{K'}(e)\quad\Longrightarrow\quad
+                  e\in A(C)\subset A(D)
+\]
+for **every** such \(e\). In particular \(A(D)\cup A(K)=S^{n-1}\). [Planar analytic branches](zero-curves-and-the-two-candidate-case.md) · [Malgrange, Chapter VI](https://mathweb.tifr.res.in/Documents/Publications/Studies/SM_03-Ideals-of-Differentiable-Functions.pdf)
+
+For the stated finite regularity in dimension \(n\ge3\) the implication holds off a closed subanalytic set \(E\) of dimension at most \(n-3\), depending on the pair and the experiment. Briefly, all highest residual support sites are compactly contained in the opposite physical fluids. In finitely many free boxes stratify the singular zero set of the opposite real Helmholtz field by order of vanishing. On every codimension-two stratum its leading harmonic polynomial lives on the two-dimensional normal plane. The simple angular roots give transverse analytic sheets through the stratum, and a \(C^1\) wall selects one sheet. At the remaining singular sites, of dimension at most \(n-3\), its tangent plane must divide the first nonzero harmonic polynomial. There are only finitely many possible plane factors per point. Their normal directions project into a subanalytic set of dimension at most \(n-3\), including after closure. The accompanying proof treats exceptional strata and compactness before projecting. The complement of \(E\) in the sphere is connected and has full spherical measure. [Singular-normal proof](singular-normals-of-a-supported-helmholtz-wall.md)
+
+## Majority and list size
+
+Write \(G_D=S^{n-1}\setminus A(D)\) and \(O=\{e:h_{K'}(e)>h_{D'}(e)\}\). The latter is open. The proof gives \(G_D\setminus E\subset O\), and throughout \(O\) the support vector of \(K\) exceeds that of \(D\). Indeed the top residual height is strictly higher on the rival, and reinserting their common component heights preserves that strict lexicographic ordering. If \(0<|G_D|<1\) in normalized measure, then \(|O|>|G_D|\). Otherwise the open set \(O\setminus G_D\) would be null and hence empty. Then \(G_D\setminus E=O\setminus E\) would be both open and closed in the connected sphere minus \(E\), which contradicts its intermediate measure. If \(|G_D|=1\) then \(|O|=1\). This proves the strict majority rule, including the half-measure endpoint. A pairwise comparison still yields a winner when two support vectors coincide on some other directions.
+
+For a finite list take the union of the exceptions for all its pairs, retaining the same dimension bound; use \(E=\varnothing\) in the exact-cover cases. On the sphere minus \(E\) the closed sets \(G_{D_i}\) are pairwise disjoint. This proves (1). If two have positive measure and the sum were one, their finite closed union would be the entire sphere, since its open complement would be null. On the connected sphere minus \(E\) this would be a disjoint finite closed cover with at least two nonempty members, which is impossible. The proof applies to every finite sublist without a uniform bound on component count or electrical size.
+
+## Curved analytic caps at the endpoint
+
+Here is a smooth positively curved example with \(a(D)=1/2\) in every dimension. Choose a fixed unit \(v\) and a positive smooth function \(g\) on the sphere that is real analytic on no open patch. Such functions exist: in a countable analytic atlas, the functions obeying one fixed system of factorial derivative bounds on one fixed compact subball form a closed set of empty interior in \(C^\infty\). An arbitrarily small smooth bump in finitely many seminorms can violate a higher derivative bound there. Countably many choices of bounds and subballs cover the functions analytic somewhere. Add a constant to a function in the complement to make it positive. Put
+\[
+ h(e)=1+\epsilon\,g(e)\,\chi(e\cdot v),\qquad
+ \chi(t)=\begin{cases}\exp(-1/t^2)&t>0,\\0&t\le0.\end{cases}
+\]
+For small positive \(\epsilon\), \(\nabla^2_Sh+hI\) is positive definite, so \(h\) is the support function of a smooth strictly convex body. Its wall is the unit spherical cap on \(e\cdot v<0\). On \(e\cdot v>0\) local analyticity of \(h\) would imply analyticity of \(g\). The positive curvature makes local wall analyticity equivalent to analyticity of \(h\) in Gauss coordinates, and continuation excludes an analytic wall germ on the equator. Thus \(A(D)=\{e:e\cdot v<0\}\). Allowing \(g\), \(v\), size and position to vary gives a class with no single preassigned direction of nonanalytic support shared by all its members.
+
+For much smaller nonanalytic sets, the pointwise cover also gives deterministic classes with analytic support in almost every direction. In the smooth case it suffices that some geometric direction belongs to both closed complements. A finite collection of planar components can each carry an independently rotated zero-length Cantor set of exceptional support directions. In higher dimensions connected sets of nonanalytic contacts can instead force the order of the volumes of minimum enclosing ellipsoids. [Independently oriented planar components](cantor-support-directions-for-independently-placed-components.md) · [Independent affine arrays](one-wave-for-independent-affine-arrays-with-marked-contact-curves.md)
