@@ -10,6 +10,8 @@ analytic-continuation remark in the PDF does not give the answer.
 
 For any proposed matching pair, groups of differing material components that can be changed independently give actual additional candidates. Every obstacle with a rival has one for which all the differences belong to a single connected group. Under the all-path spectral hypotheses, a measured residual count \(N_\Omega^<(k^2)-a-n_{\le0}(M)\le5\) leaves at most two candidates. If they are incomparable by inclusion, their fields must differ in a bounded component of the fluid outside both. [Pair reduction](independent-disagreements-of-a-finite-list-pair.md) · [Two-sided spectral test](finite-list-spectral-budget-review.md)
 
+Every bounded chamber needed by the finite-list argument requires scattered intensity above any fixed fraction of the incident intensity. At half intensity the integrated excess exceeds \(|C|/72\), uniformly over all chambers \(C\). A proposed pair can also be tested by matching its normal derivative across every exposed patch, allowing different physical continuations in trapped pockets. [Uniform intensity bound and best plane fit](uniform-excess-at-every-subunit-intensity.md) · [Half-intensity proof](a-universal-half-intensity-gap-for-one-wave.md) · [Exact test for a proposed rival](one-wave-conormal-test-on-every-exposed-patch.md) · [Planar contour count](winding-on-small-level-contours-and-the-finite-list.md)
+
 **Latest certified small-reference result (2D sound-soft):** if the
 reference lies in a disk with \(kR<0.92\), one prescribed wave identifies
 it against **all** admissible soft rivals. A sharper trace-energy estimate

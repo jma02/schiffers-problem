@@ -1,5 +1,7 @@
 # Scattered-field energy required by a single-wave ambiguity
 
+The original mean-energy estimate below also leads to a bound at every subunit intensity threshold. In particular every bounded chamber \(C\) satisfies \(\int_C (|w|^2-1/2)_+>|C|/72\). These estimates can be applied to all chambers on a comparison path through one matching candidate. [All thresholds and list bound](uniform-excess-at-every-subunit-intensity.md) · [Half-intensity estimate](a-universal-half-intensity-gap-for-one-wave.md)
+
 Fix \(k>0\), a unit direction \(d\), and \(p(x)=e^{ikd\cdot x}\). Write \(U_K=p+w_K\) in the connected exterior \(E_K\) of a planar or higher-dimensional sound-soft solid \(K\). Suppose \(C\subset E_K\) is a nonempty bounded connected region on which the physical total belongs to \(H^1_0(C)\). This includes a discrepancy cut off by a second obstacle with the same column and each bounded component of the nonzero set of \(U_K\). Then
 \[
                  \int_C |w_K|^2>\tfrac12|C|.
