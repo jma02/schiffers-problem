@@ -29,7 +29,9 @@ frequency squared. This gives an upper bound on list length in terms of the
 volume hidden from the unbounded nonzero component of the measured field.
 A further bound uses the locations of possible extrema of its real
 quadratures. Each bounded chamber requires opposite extrema at least
-half a wavelength apart. In the plane the same bounds hold for Lipschitz walls with a tangent at
+half a wavelength apart. Any ambiguity also forces a positive volume
+where the scattered amplitude exceeds the incident amplitude. Every
+planar ambiguity chamber has diameter greater than \(7.47/k\). In the plane the same bounds hold for Lipschitz walls with a tangent at
 every point. Finiteness still holds when each wall has finitely many
 points without a tangent, with no uniform bound on their number.
 In every dimension, for a fixed enclosure and fixed Lipschitz chart
@@ -244,6 +246,77 @@ a single point. Min--max therefore bounds the minimizer's third
 eigenvalue below by that of the two balls. This exceeds their common
 first eigenvalue, a contradiction. In particular \(|H_F|\le W_{n,k}\)
 certifies uniqueness.
+
+\begin{corollary}\label{cor:diameter}
+Every bounded chamber \(A\) satisfies
+\[
+ k\operatorname{diam}(A)>\sqrt{4j_{n/2-1,1}^2+3\pi^2}.
+\]
+In dimension two one may use the stronger bound
+\(k\operatorname{diam}(A)>7.47\). In particular, a planar datum has
+a unique Lipschitz candidate if every component of \(\interior H_F\)
+has diameter at most \(7.47/k\).
+\end{corollary}
+\begin{proof}
+The interior of the convex hull of \(\overline A\) contains \(A\)
+and has the same diameter \(d_A\). Its second eigenvalue is at most
+\(\lambda_3(A)\le k^2\). The strict fundamental gap inequality for
+a full-dimensional convex body \cite{AC,ABF} bounds its second
+eigenvalue below by its first plus \(3\pi^2/d_A^2\). By
+Faber--Krahn and the isodiametric inequality its first eigenvalue is
+at least \(4j_{n/2-1,1}^2/d_A^2\).
+
+For the planar refinement scale the diameter to one. Three unit
+directions at successive angles \(\pi/3\) have a linear relation with
+coefficients \(1,-1,1\). As they rotate through \(\pi/3\) the same
+combination of the midpoints of the projection intervals changes sign.
+At one orientation the midpoints are therefore the projections of a
+single center. Width at most one in each direction encloses the set
+in a regular hexagon of inradius \(1/2\). From each opposite pair
+of the six vertex directions one can also cut at support \(1/2\)
+on at least one side. Up to symmetry the three chosen cuts point in
+directions \(5,0,1\) or \(0,2,4\), numbered at multiples of \(\pi/3\).
+Each resulting polygon is symmetric about the horizontal axis.
+
+The even subspace of either polygon has at most two eigenvalues below
+or equal to \(7.47^2\) by zero extension into the even subspace of the
+circumdisk of radius \(1/\sqrt3\), whose third eigenvalue exceeds 75.
+It suffices to bound the first odd eigenvalue, the ground energy of
+the upper half-polygon. The
+\href{https://github.com/jma02/schiffers-problem/blob/main/scratchpad/verify_chamber_diameter.py}{accompanying
+integer certificate} verifies the following lower bound for both halves.
+Use an equilateral mesh of side \(h=1/(112\sqrt3)\) on the upper
+half-hexagon. Retain every triangle with at least one retained vertex
+for each of the three cuts. This gives an outer approximation.
+For the Crouzeix--Raviart discretization, dividing stiffness by the
+diagonal mass gives \(12\cdot112^2(4I-B)\), where \(B\) joins interior
+edges sharing a triangle. For each of the two meshes the verifier
+constructs a positive integer vector \(w\) on 54,218 interior edges
+and checks
+\[
+    1000\cdot12\cdot112^2(4I-B)w-55808w>0
+\]
+entry by entry. Diagonal scaling by \(w\) now proves strict positive
+definiteness of the shifted matrix by diagonal dominance. The
+guaranteed interpolation correction \cite{CR} and monotonicity give
+\[
+ \lambda_1(\text{upper half-polygon})
+ \ge \frac{\lambda_{1,h}}{1+(0.1893h)^2\lambda_{1,h}}
+ >\frac{55.808}{1+(0.1893h)^2\,55.808}>7.47^2 .
+\]
+Consequently the third eigenvalue of any planar open set of diameter
+one exceeds \(7.47^2\). Every bounded chamber lies in one component of
+\(\interior H_F\). If these components all fail the necessary diameter
+test then every candidate has zero bounded chambers and its exterior is
+the interior of the closure of the common unbounded chamber.
+\end{proof}
+
+For comparison, the punctured disk of radius \(j_{1,1}/k\) carries
+the zero-free pair \(J_1(kr)e^{i\theta}\) with zero Dirichlet trace.
+The puncture has zero Sobolev capacity, and the dimensionless diameter
+is \(2j_{1,1}\simeq7.6634\). This gives an upper limit on a diameter
+bound from the local chamber hypotheses alone. The traveling-wave
+condition at infinity imposes an additional restriction.
 
 \section{Propagation of an exposed boundary patch}
 
@@ -521,6 +594,197 @@ by concavity. The same interior maximum contradiction follows, and
 the phase-cover argument uses positivity of \(\phi\). For a hidden
 set in the strip \(|x_n|<W/2\) one may take
 \(\phi(x)=\cos(\pi x_n/W)\) when \(\pi/W<k\).
+
+\paragraph{Separation near the first possible resonance.}
+Suppose the weight \(\phi\) is the positive ground state of a bounded
+smooth strictly convex enclosure \(K\) containing \(H_F\) in its interior.
+Put \(D=\operatorname{diam}K\), \(a=\pi/D\), \(\mu=\lambda_1(K)\)
+and \(\sigma^2=k^2-\mu\). A chamber is impossible if
+\(\sigma^2\le3a^2\). Indeed its two sign domains give two threshold
+trials compactly supported in \(K\) after zero extension. A linear
+combination orthogonal to the ground state gives
+\(\lambda_2(K)<k^2\), with strictness by unique continuation in the
+equality case. The fundamental gap bound gives
+\(\lambda_2(K)\ge\mu+3a^2\) \cite{AC}.
+
+For \(\sigma^2>3a^2\) let \(\tau=\sqrt{\sigma^2+a^2}\) and let
+\(t_*\) maximize \(h(t)=\sin(\tau t)/\cos(at)\) on \([0,\pi/\tau]\).
+All the preceding weighted peak tests hold with separation
+\[
+                      2t_*>\pi/\sigma .
+\]
+In fact the numerator of \(h'\), after multiplication by \(\cos^2(at)\),
+decreases strictly between opposite signs, since its derivative is
+\(-\sigma^2\sin(\tau t)\cos(at)\). The maximum is therefore unique.
+
+For the comparison take \(s>\tau\) close to \(\tau\), and
+\(h_\epsilon(t)=\sin(s(t+\epsilon))/\cos(at)\) for small \(\epsilon>0\).
+Up to its first positive maximum it satisfies
+\[
+ h_\epsilon''-2a\tan(at)h_\epsilon'+(s^2-a^2)h_\epsilon=0 .
+\]
+Put \(Q(r)=2\log(h_\epsilon(r/2)/\max h_\epsilon)\), using the
+maximum on this initial interval. The modulus of log concavity
+\cite[Theorem~1.5]{AC} shows that the drift from the two weights satisfies
+\(b\cdot\nabla Q\le-4a\tan(ar/2)Q'\), with
+\(b=(2\nabla\log\phi(x),2\nabla\log\phi(y))\).
+It follows from the ODE that
+\[
+  (\mathcal L+b\cdot\nabla)Q+|\nabla Q|^2\le-2(s^2-a^2).
+\]
+For the logarithm of the product of the normalized ratios on two
+disjoint sign domains the left-hand side equals \(-2\sigma^2\).
+Their log difference cannot have a positive interior maximum, since
+the gradients agree there and \(s^2-a^2>\sigma^2\). At a physical
+frontier the product vanishes, and at the radial cap the barrier is
+one. Passing to \(\epsilon\downarrow0\) and \(s\downarrow\tau\)
+gives a product strictly below one for \(r<2t_*\).
+Finally \(h''+\sigma^2 h=2a\tan(at)h'\). The derivative of
+\(h'\sin(\sigma t)-\sigma h\cos(\sigma t)\) is positive until the
+earlier of \(t_*\) and \(\pi/(2\sigma)\). Its value starts at zero,
+which rules out \(t_*\le\pi/(2\sigma)\).
+
+For example, in a unit disk enclosure at \(k^2=14.7\) there are three
+Dirichlet eigenvalues strictly below \(k^2\). The earlier weighted
+separation is about \(1.052\), and \(2t_*\) is about \(1.333\).
+Thus a certified maximum opposite-sign distance of \(1.2\) for the
+weighted extrema excludes the last pair at a frequency where the
+enclosure count allows two candidates. This compares the thresholds
+under a stated localization of the extrema.
+
+\section{Volume where the scattered field exceeds the incident amplitude}
+\label{sec:opposition}
+
+A bounded chamber requires a positive volume on which the scattered
+wave is stronger than the incident wave. The following estimate depends
+only on the chamber volume and the frequency. Write
+\[
+ H_n=(e/(2\pi n))^{n/2},\quad \beta_n=24/(n-1),\qquad
+ c_n=H_n^{-1}\,86436^{-4}
+       \big[(n-1)n^{-n/(n-1)}\big]^{12}.
+\]
+
+\begin{theorem}\label{thm:opposed}
+Let \(A\) be any bounded open set in dimension \(n\ge2\) and
+\(U\ne0\) a complex Dirichlet eigenfunction there at \(k^2\). For
+every traveling plane wave \(p=e^{i(kd\cdot x+\alpha)}\) of unit amplitude,
+\[
+  |\{x\in A:\Re(\bar pU)<0\}|
+    \ \ge\ c_n k^{-n}(v_k/|A|)^{\beta_n}.
+\]
+The same bound holds with the sign reversed. In particular, taking the prescribed incident wave as \(p\), every
+physical chamber has at least this volume where the scattered amplitude
+exceeds one.
+\end{theorem}
+
+\begin{proof}
+Normalize \(\|U\|_2=1\), put \(W=\bar p U=f+ig\) and
+\(\delta=\|f_-\|_2\), so \(0\le\delta\le1\).
+The energy identity gives \(\|\nabla U\|_2=k\) and
+\(\|\nabla W\|_2\le2k\). The weak equations are
+\(\Delta f=2k\partial_d g\), \(\Delta g=-2k\partial_d f\).
+Testing the first with \(-f_-\) gives
+\(\|\nabla f_-\|_2^2\le4k^2\delta\). In the second test with
+\(g\) clipped to \([-f_-,f_-]\). On \(S=\{|g|<f_-\}\) the test
+equals \(g\), and elsewhere its gradient has magnitude at most
+\(|\nabla f_-|\) almost everywhere. Thus
+\[
+ \int_S|\nabla g|^2\le4k^2(\delta+\sqrt\delta),\qquad
+ \int_S |U|^2\le2\delta^2,\qquad
+ \int_S |\nabla U|^2\le28k^2\sqrt\delta .
+\]
+
+Write \(\rho=|U|\), \(J=\operatorname{Im}(\bar U\nabla U)\),
+\(T=\int_{\rho>0}|J|^2/\rho^2\), and use \(\theta=\arg U\) locally.
+The current of the zero extension is divergence free, by testing the
+Dirichlet equation with a real smooth multiplier times \(U\). Choose
+a bounded continuous piecewise linear function of angle \(b\) on the
+circle with derivative \(-3\) on the sector
+\(\{|\Im z|<-\Re z\}\) and \(1\) on its complement. Such a function
+is periodic since the sector length is \(\pi/2\).
+Test current conservation with \(kd\cdot x+b(\arg W)\). Its gradient
+is \(\nabla\theta\) off \(S\) and \(4kd-3\nabla\theta\) on \(S\).
+To justify the test multiply it by a cutoff that increases from zero
+to one on \(\epsilon<\rho<2\epsilon\), and a spatial cutoff equal to
+one on \(\overline A\). The current is in \(L^2\) by the Dirichlet
+heat bound below, and the error is bounded by a fixed multiple of
+\(\int_{0<\rho<2\epsilon}|\nabla U|^2\to0\). On angular break rays the
+gradient of the demodulated angle vanishes almost everywhere on its
+level set. Consequently
+\[
+ T=4\int_S (|J|^2/\rho^2-kJ\cdot d)\le144 k^2\sqrt\delta .
+\]
+
+Put \(z=(v_k/|A|)^{2/n}\le1\) by Faber--Krahn, and define
+\[
+ \eta=(z/n)^{n/(n-1)},\qquad \gamma=(n-1)\eta,\qquad
+ N=\lceil48/\gamma\rceil,\quad t=2\pi/N,\quad M=(\pi/(2t))^2.
+\]
+At the equally spaced angles \(\alpha_j=jt\), take angular cutoffs
+\(h_j\) supported at circular distance at most \(t\) from \(\alpha_j\).
+On each interval between successive centers use the pair
+\(\cos(\pi s/(2t)),\sin(\pi s/(2t))\), where \(s\in[0,t]\) is distance
+from its left endpoint. Thus \(\sum h_j^2=1\), and \(\sum|h'_j|^2=M\)
+away from the breakpoints. Set \(w_j=\rho h_j(\theta)\).
+These functions belong to \(H^1_0(A)\) by Lipschitz composition vanishing
+at zero. The polar energy identity gives
+\[
+ \sum_j\|w_j\|_2^2=1,\qquad
+ \sum_j\|\nabla w_j\|_2^2\le k^2+M T .
+\]
+
+Let \(s_j(x)\) be the circular distance of \(kd\cdot x+\alpha\) from
+\(\alpha_j\). Wherever \(w_j\ne0\) and \(s_j>\pi/2+2t\), one has
+\(f_-\ge\rho\sin t\). Hence the sum of the squared masses of \(w_j\)
+in their respective such regions is at most
+\(E=\delta^2/\sin^2t\le M\delta^2\). Let \(b_j\) grow linearly from
+zero to \(\pi/2\) for \(\pi/2+2t<s_j<\pi/2+3t\), staying constant
+on either side. The product rule applied to the pair
+\((\cos b_j)w_j,(\sin b_j)w_j\) gives, for \(q_j=(\cos b_j)w_j\),
+\[
+ \sum_j\|q_j\|_2^2\ge1-E,\qquad
+ \sum_j\|\nabla q_j\|_2^2\le k^2+MT+ k^2ME .
+\]
+Each \(q_j\) vanishes outside parallel slabs of width
+\((\pi+6t)/k\). The one-dimensional Dirichlet inequality on their
+axial sections bounds \(\|\partial_d q_j\|_2^2\) below by
+\(k^2(1+6t/\pi)^{-2}\|q_j\|_2^2\). Stretching the \(d\) coordinate by
+\(1/\sqrt\eta\) and applying Faber--Krahn on the stretched set yields
+\[
+ \eta\|\partial_d q_j\|_2^2+\|\nabla_\perp q_j\|_2^2
+       \ge \eta^{1/n} k^2 z\,\|q_j\|_2^2 .
+\]
+Using the unused fraction \(1-\eta\) of the axial derivative, the total
+Rayleigh quotient is at least \(k^2(1+\gamma/2)\) because
+\(z\eta^{1/n}-\eta=\gamma\) and \(12t/\pi\le\gamma/2\).
+The last two estimates and the bound for \(T\) imply
+\[
+ \gamma/2\le144M\sqrt\delta+(1+\gamma/2+M)M\delta^2 .
+\]
+At least one summand reaches \(\gamma/4\). As \(M\ge1\) and
+\(0<\gamma\le1\), either alternative gives
+\(\delta^2\ge(\gamma/(576M))^4\ge\gamma^{12}/86436^4\),
+where \(M=N^2/16\le49^2/(16\gamma^2)\).
+Finally, domination of the Dirichlet heat semigroup by the free Gaussian
+\cite{Vogt} gives \(\|U\|_\infty\le e^{sk^2}(8\pi s)^{-n/4}\) for every \(s>0\). Taking \(s=n/(4k^2)\) gives \(\|U\|_\infty^2\le H_n k^n\).
+Divide the bound for \(\|f_-\|_2^2\) by this squared supremum bound.
+Changing \(\alpha\) by \(\pi\) gives the other sign, and
+\(\Re(\bar p U)<0\) implies \(|U-p|>1\) at any positive normalization
+of the original field.
+\end{proof}
+
+For a fixed measured pattern suppose \(P\) bounds the volume inside
+\(H_F\) where the scattered amplitude can exceed one on any one
+candidate's physical branch. An upper bound on the volume of the union
+over all analytic continuations suffices. For \(b>0\) bounded chambers
+of one candidate, apply Theorem~\ref{thm:opposed} on each chamber and
+sum. Convexity of \(s^{-\beta_n}\) and disjointness give
+\[
+  k^n P\ge c_n b^{1+\beta_n}(v_k/|H_F|)^{\beta_n}.
+\]
+This bounds \(b\) in the comparison tree. In particular,
+\(k^n P<c_n(v_k/|H_F|)^{\beta_n}\) forces a singleton even for
+arbitrary Lipschitz candidates, by the zero-chamber argument above.
 
 \section{Planar wall contacts}
 
@@ -947,6 +1211,19 @@ the union over its at most countably many pairs gives a countable
 exceptional set of second directions.
 
 \begin{thebibliography}{99}
+\small\raggedright
+\bibitem{AC} B. Andrews and J. Clutterbuck,
+\href{https://arxiv.org/abs/1006.1686}{Proof of the fundamental gap conjecture},
+\emph{J. Amer. Math. Soc.} \textbf{24} (2011), 899--916.
+\bibitem{ABF} V. Amato, D. Bucur and I. Fragalà,
+\href{https://arxiv.org/abs/2407.01341}{The geometric size of the fundamental gap},
+arXiv:2407.01341, revised March 2025.
+\bibitem{CR} R. Endo and X. Liu,
+\href{https://doi.org/10.1016/j.jde.2023.09.016}{Shape optimization for the Laplacian eigenvalue over triangles and its application to interpolation error analysis},
+\emph{J. Differential Equations} \textbf{376} (2023), 750--772.
+\bibitem{Vogt} H. Vogt,
+\href{https://doi.org/10.1007/s00028-015-0285-3}{\(L_1\)-estimates for eigenfunctions and heat kernel estimates for semigroups dominated by the free heat semigroup},
+arXiv:1410.1816.
 \bibitem{AN} G. Alessandrini and V. Nesi,
 \href{https://lematematiche.dmi.unict.it/index.php/lematematiche/article/download/1964/1089/5941}{Breaking through borders with \(\sigma\)-harmonic mappings},
 \emph{Le Matematiche} \textbf{75} (2020), 57--66.
