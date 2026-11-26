@@ -499,8 +499,9 @@ Write \(y_l=(h_l-j_l)/i\). Then
    and Johnsson theory; for an ellipsoid with general data, the focal conics).
    So Corollary B, which only covers **isolated finite-order** points, does not
    reach them. Open cases:
-   * singularities on curves (for example confocal spheroidal shells, where the
-     second-kind radial functions are singular on the focal segment or disk);
+   * singularities on curves in general. Full confocal ellipsoidal shells
+     themselves are now [excluded as pockets](quadratic-wall-symmetries.md)
+     without classifying continuation across their focal sets;
    * isolated singularities of **infinite** order (\(u^s\) analytic on
      \(\mathbb R^3\setminus P\) but not a finite multipole sum). Ax's theorem then
      no longer applies, because \(P_p\) is not algebraic.

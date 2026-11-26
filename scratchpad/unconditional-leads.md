@@ -215,3 +215,15 @@ construction.
 **Assessment.** The exact barrier is a genuine construction problem in
 the same family as constructing non-scattering penetrable media for a
 single plane wave, which is open in the literature as far as I know.
+
+## Follow-up: can a differential symmetry couple the pocket to infinity?
+
+A [boundary trace calculation](quadratic-wall-symmetries.md) excludes solid
+ellipsoids and full confocal ellipsoidal shells as pockets in every dimension,
+including attachment, without continuing through the focal set. It also
+explains why picking an order-two symmetry to fit an unknown planar pocket
+does not furnish a general proof: no nontrivial real such symmetry can take
+the one physical field to another Dirichlet field on the whole smooth pocket.
+The weaker integral tests all admit analytic collar data on every positively
+curved analytic oval. Those data need not have the prescribed incoming wave
+or even extend across the interior.
