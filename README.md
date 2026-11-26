@@ -10,15 +10,18 @@ obstacle from its far-field patterns?
 The notes report partial results, not a general proof or counterexample.
 
 In the plane, one prescribed traveling wave at any positive frequency
-identifies a sound-soft obstacle known to be a finite intersection of
-disks. The centers, radii and number of disks are all unknown.
-[Proof for arbitrary disk intersections](scratchpad/one-wave-for-intersections-of-planar-disks.md)
+identifies a convex sound-soft obstacle bounded by finitely many circular
+arcs within that class. The arcs may have different radii and may meet
+at corners or tangentially. The class can also include straight sides
+joined tangentially at their endpoints and all convex polygons.
+[Proof for circular walls](scratchpad/one-wave-for-intersections-of-planar-disks.md) · [Straight sides and polygons](scratchpad/one-wave-for-convex-walls-with-tangent-straight-sides.md)
 
-For an open dense set of finite lists of planar convex obstacles, the
-same pairwise distinction holds even if each entry varies throughout
-a small Hausdorff neighborhood. All frequencies and incident directions
-share the same neighborhoods, and the perturbed obstacles may have corners.
-[Uniform finite-list separation](scratchpad/hausdorff-neighborhoods-separated-by-one-wave-at-all-frequencies.md)
+For each fixed planar convex body, an open dense set of convex rivals
+is separated from it by every single wave. This persists under small
+Hausdorff perturbations of both bodies. Each strictly nested convex pair,
+including pairs with corners, has only finitely many possible matching
+frequency-direction pairs.
+[Uniform separation and fixed-body theorem](scratchpad/hausdorff-neighborhoods-separated-by-one-wave-at-all-frequencies.md)
 
 Finitely many isolated nonanalytic wall points suffice for a deterministic
 selection rule on the full sound-soft one-wave list. The proof allows
