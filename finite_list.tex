@@ -164,6 +164,13 @@ condition of Corollary~\ref{cor:source-prefix}, the only possible
 ambiguity is one detached component added to an otherwise identical
 obstacle. The native field of either member then supplies finitely
 many possible insertions and deletions to check.
+Corollary~\ref{cor:one-terminal} locates the first material
+component of every candidate using a single path fixed from the
+measured field. At its endpoint even a vanishing normal derivative
+leaves at most one possible whole component. Inside a maximal
+continuation ball without a common zero hypersurface, this proves
+uniqueness among connected candidates. The test can be repeated
+in the exterior of components already identified.
 
 Global single-wave uniqueness has also been claimed for connected
 boundaries in dimension three \cite{Ramm16,Ramm24}. The far-source step
@@ -2078,6 +2085,528 @@ same bound gives
 The claim follows because the final survivor was among the \(j\)
 smallest scores.
 \end{proof}
+
+\paragraph{Counting each bounded chamber source once.}
+For a finite family identify two bounded chambers only when both
+their open sets and their complex fields agree. Let \(S\) be the
+sum of \(\|\sigma_A\|_{\rm TV}\) over the resulting distinct chambers.
+Set \(a_F=\max_{|e|=1}|\Lambda_F(e^{-ik e\cdot x})|\ge Q>0\) and
+write \(m(D)=\sum_{B\subset D}M_D(B)\).
+
+\begin{theorem}\label{thm:distinct-sources}
+For \(L\ge2\) matching candidates with pairwise disjoint lists of
+material components,
+\[
+       S\ge\sum_{i=1}^L m(D_i)+(L-2)a_F\ge 2(L-1)a_F .
+\]
+This applies in particular to all distinct connected candidates.
+\end{theorem}
+\begin{proof}
+Write \(\beta_i\) for the full native wall source and
+\(\mu_i=\mu_\infty|_{\partial D_i}\). The restrictions \(\mu_i\)
+are mutually singular by the wall intersection result preceding
+Corollary~\ref{cor:source-prefix}. Each \(\beta_i-\mu_i\) is a
+sum of restrictions of its bounded chamber sources away from
+\(\partial\A_F\). Indeed at a regular native wall point the whole
+local fluid side is a single chamber. If bounded it misses the
+closure of \(\A_F\) in a smaller box. The native conormal gives
+no mass to its zero set. For any one chamber source, the wall
+portions so used by different candidates are disjoint up to null
+sets. Otherwise their local fluid sides would coincide with that
+chamber at a regular point, giving a shared whole component.
+Here Lemma~\ref{lem:patch} applies in the joint fluid component
+containing the chamber: the two fields agree there by continuation
+from their identical chamber fields. The local propagation proof
+on the boundary uses only this agreement.
+
+At \(|\mu_\infty|\)-almost every point of \(\partial\A_F\) some
+candidate is fluid, since no such point is in material interior
+and two different walls have null intersection for this measure.
+Partition these points into disjoint Borel sets \(P_i\subset E_{D_i}\).
+On \(P_i\) the bounded sources native to \(D_i\) sum to
+\(-\mu_\infty|_{P_i}\) by the native source equation. Set aside
+these restrictions as well. They use at least \(M\) in total
+variation, are on the frontier, and use each portion of a chamber
+source at most once. Write \(\nu=\sum_A\sigma_A\), summing the
+distinct bounded sources. The remaining portions then sum to
+\[
+    R=\nu-\sum_i(\beta_i-\mu_i)+\mu_\infty,\qquad
+    \|R\|_{\rm TV}\le S-\sum_i(m(D_i)-\|\mu_i\|_{\rm TV})-M .
+\]
+Add the unused exterior source \(\mu_\infty-\sum_i\mu_i\), of
+variation \(M-\sum_i\|\mu_i\|_{\rm TV}\). The resulting measure
+has variation at most \(S-\sum_i m(D_i)\). Its angular moments are
+\((2-L)\Lambda_F\), because the bounded chamber sources have zero
+angular moments and each native source has the measured moments.
+Also \(m(D_i)\ge a_F\) for each \(i\). This proves both inequalities.
+\end{proof}
+
+For a bound using only the datum one may sum over all the retained
+single-valued bounded continuations of Section~\ref{sec:rough-count},
+keeping their exact complex fields and counting each once. If their
+total source variation is less than \(2a_F\), the connected list has
+at most one member. The sum over these possible chambers may be infinite.
+
+\paragraph{Walls that strictly enclose a verified candidate.}
+Fix any admissible member \(K\), possibly disconnected. Write
+\(U_K\) for its native field. Consider
+all the connected members \(W\) with \(K\subset\interior W\), and let
+\(r\) be their number. They need not be mutually nested.
+
+\begin{corollary}\label{cor:enclosing-walls}
+If \(r>0\), the bounded chambers of the single field \(U_K\) satisfy
+\[
+  b_K^*\ \ge\ m(K)+\sum_W\bigl(2m(W)-x(W)\bigr).
+\]
+In particular
+\[
+ r c_K\le b_K^*-m(K),\qquad
+ 2r c_K\le b_K^*-m(K)+M .
+\]
+If \(K_0=K\) and \(K_{j-1}\subset\interior K_j\) for
+\(1\le j\le r\), with each \(K_j\) connected for \(j\ge1\), then
+\[
+ b_K^*\ge m(K)+2\sum_{j=1}^{r-1}m(K_j)+m(K_r).
+\]
+\end{corollary}
+\begin{proof}
+The unbounded chamber misses a neighborhood of \(K\) since it lies
+outside every \(W\). At each regular point of the native wall of
+\(K\), the adjacent fluid belongs locally to one bounded chamber,
+whose source there is the native conormal. This accounts for \(m(K)\).
+Each \(\partial W\) lies in \(E_K\). The field \(U_K\) agrees with
+\(U_W\) in \(E_W\) and is analytic across that wall. At a point with
+nonzero conormal the two open sides are nonzero and belong to
+different chambers, since any joining path crosses the closed zero
+wall. Each side contributes the same absolute conormal density.
+Both contributions belong to bounded chambers except for the
+portion of the exterior side charged to \(\mu_\infty\), of mass
+\(x(W)\). The zero-conormal part contributes zero to \(m(W)\).
+
+Two distinct enclosing walls have null intersection for these wall
+masses. At a common regular point they would both be open pieces of
+the unique zero hypersurface of a quadrature of \(U_K\) with
+nonzero gradient there. Local coincidence propagates on the two
+compact connected walls: the proof of Lemma~\ref{lem:patch} uses
+the same analytic field on either graph side here, throughout \(E_K\).
+Thus the mass assigned to each bounded chamber is counted only
+once in its source variation. This proves the first inequality.
+The source of \(W\) is feasible for \(c_K\), since its potential
+equals the incident plane wave inside \(W\). Use \(x(W)\le m(W)\)
+and \(\sum_W x(W)\le M\) for the two counts. In a chain every
+intermediate wall misses \(\overline{\A_F}\), which gives the last
+inequality.
+\end{proof}
+
+\paragraph{Counting by the first wall on continued paths.}
+There is also a count that uses only continuations of the measured
+field and can include incomparable candidates. Consider a piecewise
+smooth path from \(\A_F\), along which the measured field has an
+analytic continuation through a neighborhood of each successive
+point. Use paths whose endpoints have nonzero continued values.
+Require each encounter with the complex zero set either to lie
+off every local \(C^1\) zero hypersurface or to be a transverse
+crossing of a smooth zero hypersurface where some real quadrature
+has nonzero gradient. Call the latter times marked, and require
+finitely many of them. A regular zero of a single quadrature can
+be discarded if its zero sheet fails to carry the other quadrature.
+For finitely many continued germs the path can be put in this
+position by a small perturbation fixing its ends inside the original
+continuation charts. Indeed the critical zero set of a nontrivial
+real quadrature has no hypersurface stratum, by analytic Cauchy
+uniqueness on such a stratum. Stratify the analytic zero set as
+in Section~\ref{sec:rough-count}. A transverse path avoids the
+strata of codimension at least two. On a hypersurface the quadrature
+is regular after discarding the smaller strata. Compactness and
+transversality give finitely many crossings. One may choose the
+quadrature nonzero at the finitely many endpoints where needed.
+
+If a candidate meets the path, its \emph{first} contact is marked.
+Indeed the incoming segment lies in its physical exterior and
+carries its native field. In a sufficiently small ball at the
+contact, continuation therefore agrees with the field on the
+connected local fluid side. The wall is a hypersurface of zeros
+of the continued germ. Furthermore, if two candidates have the
+same first contact, the regular quadrature specifies their common
+wall patch by the implicit function theorem. The incoming segment
+belongs to their unbounded common exterior and fixes the fluid
+side. Lemma~\ref{lem:patch} identifies the entire material component.
+
+\begin{theorem}\label{thm:path-hits}
+Take finitely many paths as above ending at the same point \(z\). Index them by
+\(j\), write \(n_j\) for their marked counts, and group their
+terminal germs by equality. Give the paths nonnegative weights
+\(w_j\), put \(w=\sum_j w_j\), and let \(v\) be the greatest total
+weight in a single group. For every family of \(L\) matching
+obstacles with pairwise disjoint lists of material components,
+\[
+                (w-v)L\le\sum_j w_j n_j .
+\]
+In particular this bounds the entire connected list whenever
+\(w>v\). Three distinct terminal germs reached through at most
+one mark each imply at most one connected candidate.
+\end{theorem}
+\begin{proof}
+If a candidate misses a path, it has that path's terminal germ
+at \(z\), by continuation through its own exterior. Thus it can
+miss paths in at most one group. If \(z\) belongs to the solid,
+it misses none. Its hit paths have total weight at least \(w-v\).
+On a single path each mark can be a first contact for at most one
+member of the family, by the whole-component identification above.
+Summing over paths proves the inequality.
+\end{proof}
+
+For a path between two points of \(\A_F\) admitting continuation
+all the way from each end, suppose those two determinations disagree.
+Let \(P\) and \(R\) be their respective sets of marked times, both
+in the original parameter \(0\le t\le1\), under the same crossing
+hypotheses. Every candidate meets the path. Its first entry \(a\in P\)
+and last exit \(b\in R\) satisfy \(a<b\) by transversality.
+In any family as in Theorem~\ref{thm:path-hits} the entries are
+distinct and the exits are distinct. Hence its size is bounded by
+the maximum number of pairs \((a,b)\in P\times R\) with \(a<b\)
+and no repeated entry or exit. Before any pairs are removed, this
+number equals \(\min_s(\#\{a\in P:a<s\}+\#\{b\in R:b>s\})\).
+Indeed each threshold gives a vertex cover of the bipartite graph.
+In any cover omitting a left vertex, its earliest omitted left
+vertex \(s\) forces every right vertex after \(s\) into the cover.
+The cover of all left vertices is included by taking \(s>1\).
+The bipartite matching theorem now gives the formula.
+These tests use different continuations of one measured field.
+The datum need not exhibit different germs on a chosen path.
+
+There is a further restriction on the allowable pairs \((a,b)\).
+Continue every nonzero germ along the incoming prefix before \(a\)
+and the reverse prefix after \(b\) along all paths of nonzero
+values. For a realizing candidate these continuations must give
+its native chambers, by Section~\ref{sec:rough-count}. Overlapping
+ones must agree, and neither wall contact can belong to any of
+them. Moreover the material interior of a connected candidate
+is connected by its one-sided charts. It lies in one component of
+the interior of the complement of the union of these chambers.
+Both short segments immediately inside the proposed entry and
+exit must be in that same component. Pairs failing any one of
+these checks can be removed before finding the maximum matching.
+
+A one-ended path can also supply a bound. Suppose its continuation
+exists up to, but has no extending germ at, a terminal point.
+Every candidate avoiding earlier contact has the terminal point
+on its wall: a fluid neighborhood would give the missing extension.
+If the continued values fail to tend to zero, continuity rules out
+all such candidates. If the incoming gradients have a nonzero
+limit, the candidates with first contact at the terminal point
+share a whole component. Indeed the incoming path puts the point
+on their common exterior frontier, and the nonzero limiting
+gradient gives a single owner component there by the local
+argument of Theorem~\ref{thm:optical-list}. Thus a finite number of
+earlier marks bounds the connected list, with one additional slot
+in the latter case if the values tend to zero.
+
+For strict enclosures one can instead use a path in \(E_K\) from
+\(\A_F\) to a regular point of the native wall of \(K\), approached
+from its fluid side. Count only its interior marked times for \(U_K\),
+under the same local crossing hypotheses. Every enclosing wall
+separates the two ends and has its first entry at a different mark.
+Thus the minimum such count also bounds \(r\) in
+Corollary~\ref{cor:enclosing-walls}. In particular, a path reaching
+the native wall without crossing a complex zero hypersurface
+excludes all strict connected enclosures, regardless of the number
+of bounded chambers elsewhere.
+
+\paragraph{A finite set of possible first contacts for every datum.}
+The measured germ need not have multiple determinations for the
+following construction. Fix a far-fluid point \(c\in\A_F\) and the
+largest centered ball \(B=B_R(c)\) on which its germ extends to a
+single Helmholtz solution \(V\). Its radius is finite: an entire
+extension would have an entire outgoing scattered part and force
+\(F=0\). At some \(p\in\partial B\) the germ from \(B\) has no
+extension to a full neighborhood. Otherwise extensions on balls
+centered on the sphere glue and enlarge \(B\). Indeed two such
+overlapping balls have a connected overlap which meets \(B\),
+as is seen on the chord joining their centers.
+
+Choose an oriented straight segment from a far-fluid seed near
+\(c\) to \(p\), with open segment in \(B\), for which the interior
+crossings meet the hypotheses above on every proper compact
+subsegment. Write \(u\) for its direction pointing back from \(p\)
+and \(v=(c-p)/R\). Such segments with \(u\cdot v>0\) exist.
+Radial projection about \(p\) maps the strata of codimension at
+least two to a set of spherical measure zero. On each smooth
+hypersurface stratum avoid the critical values of that projection.
+Countably many compact charts suffice, and the permitted seed
+directions contain an open cap. The seed lies in a small nonzero
+ball about \(c\), so the continuation there is the prescribed one.
+Infinitely many interior crossings can accumulate at \(p\).
+
+Two nonzero germs along the segment have the same label if one
+continues to the other along a spatial path on which all values
+are nonzero. Use germs of the exact complex field throughout.
+The ball argument of Section~\ref{sec:rough-count} shows that for
+a native germ this equivalence class projects one-to-one onto
+precisely its native nonzero chamber. Start with the label of
+\(\A_F\). Record a mark only when the germ immediately beyond it
+has a previously unvisited label. Stop recording after \(b+1\)
+such introductions, where \(b\) bounds the number of bounded
+chambers of a candidate, for example \(b=m_F\). If two previous
+distinct labels have overlapping spatial projections, or one
+fails the native chamber conditions of Section~\ref{sec:rough-count},
+discard the current and all subsequent marks. A mark that first
+enters such a label is still retained. Write \(J\)
+for the number retained. Thus \(J\le b+1\).
+
+To treat a first contact at \(p\) itself, choose finitely many
+open spherical caps \(C_j\) with closures in \(\{w:w\cdot v>0\}\)
+so that for every unit \(n\) with \(n\cdot u\ge0\) some cap satisfies
+\(\min_{w\in\overline C_j}n\cdot w>0\). Indeed \(n\ne-v\), so
+one can center such a cap at \((n+v)/|n+v|\), and then use
+compactness in \(n\). Fix one nontrivial real quadrature \(f\)
+of \(V\). On the cone over each cap ask whether there are an
+integer \(h\ge1\) and a nonzero homogeneous harmonic polynomial
+\(P_j\) of degree \(h\) with
+\[
+       s^{-h} f(p+sy)\longrightarrow P_j(y)\qquad(s\downarrow0)
+\]
+locally uniformly on the open cone. If they exist, both are
+unique. From such a cap retain the oriented normals \(n\) with
+\(n\cdot u\ge0\), \(\min_{\overline C_j}n\cdot w>0\), and
+\(n\cdot y\) dividing \(P_j(y)\). Write \(N\) for the number of
+distinct retained normals across the caps. Each cap gives at
+most \(\deg P_j\) orientations, as positivity on that cap fixes
+the sign of its normal.
+
+\begin{theorem}\label{thm:terminal-contacts}
+For every attainable datum the interior marks and terminal
+normals just described account for every possible first material
+component along this segment. Each retained interior mark and
+each retained terminal orientation accounts for at most one
+distinct first component. In particular the complete connected
+list has length at most \(J+N\). If \(J+N=1\), every admissible
+realization, including a disconnected one, has the same first
+material component.
+\end{theorem}
+\begin{proof}
+For a first contact in the open segment, all preceding nonzero
+labels are native. Immediately beyond the transverse crossing
+are points in the interior of the first material component.
+Their germ cannot have any preceding label, since its projection
+would then belong to a native fluid chamber of that candidate.
+There are at most \(b\) distinct bounded native labels before
+the first hit, which proves the stopping rule even with infinitely
+many later crossings. The whole-component conclusion at an
+interior mark was proved above.
+
+Any candidate that reaches \(p\) without an earlier contact must
+have \(p\) on its wall, by nonextendibility and closedness. Its
+normal \(n\) pointing into the fluid satisfies \(n\cdot u\ge0\).
+Take a cap selected for \(n\). Its compactly contained angular
+subcones lie on the fluid side and inside the ball near \(p\).
+The fields on them agree: in a direction interior to both tangent
+half-spaces the ball and the fluid have local graph descriptions,
+and their intersection is a connected epigraph meeting the
+incoming segment. Apply the boundary expansion used in
+Lemma~\ref{lem:patch} to the harmonic lift of the chosen
+quadrature. Its leading polynomial is independent of the lift
+coordinate, since \(e^{ks\tau}\to1\) at scaled points
+\((p+sy,s\tau)\) on an open cone. It is therefore a nonzero
+spatial homogeneous harmonic polynomial. It vanishes on the
+tangent plane by the zero wall trace. On the selected cap it
+must be exactly the measured \(P_j\), so \(n\) is retained.
+
+Two terminal owners with the same oriented normal have the same
+leading polynomial \(P_j\) on this common cap. Write both walls
+as graphs with that normal vertical and tangent plane \(y_n=0\)
+at the origin \(p\). Their common epigraph is in their unbounded
+joint exterior, by the incoming path. The polynomial
+\(\partial_{y_n}P_j(y',0)\) is nonzero somewhere; otherwise both
+Cauchy traces on the tangent plane would vanish. On a small
+open cone of tangential directions it has strict fixed sign
+on the unit sphere. Both graph heights are \(o(|y'|)\).
+The gradient expansion of Lemma~\ref{lem:patch} shows that over
+this cone, at sufficiently small radii, the vertical derivative
+of the field quadrature of whichever graph is lower has that
+same sign throughout the segment between the heights. This
+quadrature vanishes at both heights, at the upper one by
+continuity from the common epigraph. Hence the walls coincide
+on an open patch. Lemma~\ref{lem:patch} identifies the whole
+material component, as required.
+\end{proof}
+
+The bound uses an exact continuation and its limits at \(p\).
+For instance, if no cap has a nonzero homogeneous limit of the
+specified kind, every candidate meets the open segment. The
+incoming derivative alone can vanish at \(p\) even when there
+are admissible terminal orientations of higher order.
+
+\begin{corollary}\label{cor:one-terminal}
+For every attainable datum one can choose a single path in the
+continuation ball whose terminal point accounts for at most one
+whole material component. Along that path the complete list of
+possible first components has length at most \(b+1\), also for
+disconnected obstacles.
+\end{corollary}
+\begin{proof}
+Approach \(p\) along a path for which every direction
+\(w\cdot v>0\) is a limit of directions \((x-p)/|x-p|\).
+For example choose a sequence dense in that hemisphere with every
+tail dense, and points \(p+s_j w_j\in B\) with \(s_j\downarrow0\).
+Perturb these points by \(o(s_j)\) within the ball, keeping the
+vertices nonzero and joining successive vertices by straight
+segments. From each preceding vertex, the radial projection
+argument above permits a choice in every prescribed open
+perturbation ball for which the intervening segment has only
+the allowed crossings. Start at \(c\). The resulting path tends
+to \(p\) and has finitely many crossings on each proper compact
+prefix. The new-label first-contact rule applies unchanged.
+
+If a candidate avoids all earlier contacts, its fluid normal
+\(n\) at \(p\) satisfies \(n\cdot w\ge0\) on the entire inward
+hemisphere, since the path was in its fluid. Thus \(n=v\).
+The field of any such owner agrees with \(V\) on an inward
+cone at \(p\): the local intersection of the ball and the fluid
+is a connected epigraph meeting the path. The same proof as in
+Theorem~\ref{thm:terminal-contacts} identifies one whole component
+for this orientation, whatever the vanishing order. Its leading
+quadrature polynomial must vanish on \(v^\perp\) and agree with
+the measured limit on every compact subcone of \(w\cdot v>0\).
+Failure of this condition deletes the terminal possibility.
+If a \((b+1)\)-st new label is encountered, a candidate reaching
+the endpoint would have traversed too many distinct chambers, or
+one inadmissible chamber. Thus at most \(b\) earlier marks count
+when a terminal component is possible.
+\end{proof}
+
+\begin{corollary}\label{cor:first-conflicts}
+Choose finitely many regular crossings out of \(\A_F\), with the
+unbounded chamber on the incoming side and a different nonzero
+label on the other side. The measured continuation must exist across
+each selected wall patch and have a nonzero conormal there.
+Identify repeated outgoing labels. For \(L\) candidates with
+pairwise disjoint lists of material components, each selected
+label must be native to at least \(L-1\) of them.
+
+If one outgoing label fails a necessary condition for a bounded
+native chamber, the connected list has at most one member. The
+same conclusion holds if the graph of incompatible outgoing
+labels contains an odd cycle. Here an edge requires a certificate
+that one physical field cannot realize both labels as native
+chambers. In particular distinct labels whose spatial projections
+overlap are incompatible. A single such edge already gives at most
+two connected members and excludes \emph{every} strictly nested
+pair \(K\subset\interior W\), including disconnected obstacles.
+\end{corollary}
+\begin{proof}
+At a selected crossing a candidate is either fluid, in which case
+it realizes the outgoing germ and its whole nonzero chamber, or
+it owns the wall. All owners at that crossing share one whole
+material component by the first-contact argument. Thus at most
+one member of the given family can omit a label.
+For any two such candidates, assign each label to one of the two
+which realizes it. Incompatible labels must receive different
+assignments. An odd cycle makes this impossible. For three
+candidates, any two labels are both native to at least one
+candidate, so even a single edge is impossible. In a strictly
+nested pair every point of \(\partial\A_F\) lies outside
+\(\interior W\), hence in \(E_K\). The smaller candidate must
+realize every outgoing label simultaneously. This last argument
+does not require a bound on either member's number of components.
+\end{proof}
+
+For example, three distinct outgoing labels whose spatial
+projections meet pairwise suffice for the odd-cycle test, even
+when each passes the individual chamber tests. With just one
+incompatible pair, every connected candidate must own at least
+one of its two marked patches. If two candidates remain, each
+owns exactly one patch and realizes the other's outgoing chamber.
+More generally two members with disjoint component lists must be
+incomparable even under non-strict spatial inclusion: if the
+smaller candidate owns a regular crossing, the larger
+contains that point, which is approached from the common unbounded
+chamber. Both then own the same whole component there.
+If the two labels have overlapping spatial projections \(A,B\),
+their whole overlap must lie in bounded components of the common
+fluid of the two finalists. Indeed at every point of the overlap
+both native fields are nonzero. Agreement of their germs there
+would identify the labels. The two native fields agree throughout
+the unbounded joint exterior by Rellich's lemma, so at least
+\(|A\cap B|\) of joint fluid is cut off from infinity.
+Another single edge certificate is a sum of two disjoint chamber volumes
+exceeding the available fluid volume. If \(h\) distinct first
+labels have passed the separate tests, then \(h(L-1)\le bL\):
+count their native occurrences and use the bound \(b\) on each
+candidate. All these tests concern actual continuations of the
+same prescribed wave; existence of a conflicting collection for
+arbitrary data has not been established.
+
+The continuation ball also gives the bound
+\(\operatorname{dist}(c,D)\le R\). At most one connected candidate
+attains equality: all candidates avoiding \(B\) own the same whole
+component at each nonextendible \(p\in\partial B\), by the terminal
+argument with normal \(v\). If the common zero set of the two
+quadratures in \(B\) contains no open hypersurface patch, no
+interior first contact is possible. Then the complete connected
+list has at most one member, with no chamber or volume hypothesis
+elsewhere. This uses the field on the full open continuation ball.
+
+This gives a test for further components after a common one has
+been specified. Let \(C\) be the union of any specified whole
+components of at least one realizing candidate, and consider just
+the family containing all of them as whole components. Its
+complement \(X\) is connected, since reopening any other whole
+component joins its interior to its free collar. If \(C\) itself
+has the measured pattern, the remaining members of this family
+are exactly the admissible detached additions to \(C\) obtained
+from subsets of its finitely many native bounded chambers, as in
+the selection argument following Theorem~\ref{thm:wall-mass}.
+
+Otherwise there is a path in \(X\) giving at most \(b+1\) first
+components in addition to those in \(C\), one of which belongs
+to each remaining member. Indeed, if continuation in \(X\) is
+possible along every path and always independent of path, it
+gives a single solution on \(X\). This solution agrees with a
+realizing member on its connected exterior, including a fluid
+collar at each component of \(C\). It has the zero trace on \(C\)
+and the measured incident and outgoing parts. This contradicts
+the assumed forward test for \(C\). In the path-dependent case
+with continuation everywhere, take a loop in \(X\) returning
+to the far seed with a different germ. Every remaining member
+hits that loop. The first-contact and new-label rules apply after
+a transverse perturbation inside its continuation charts.
+If continuation fails along a path in \(X\), take a center on
+that path shortly before the first failure. A closed ball about
+this center can enclose the remaining arc to the failure in its
+interior while still missing \(C\), by compactness of the path
+and its positive clearance from \(C\). The maximal continuation
+ball of the germ at the center has no larger radius. Proceed
+along a regularized prefix in \(X\) to this ball and then use
+Corollary~\ref{cor:one-terminal} inside it. The same label count
+starts at the original far seed. One may choose the ball center
+at a nonzero germ by a small move inside an earlier continuation
+chart. Every first component obtained in this way misses \(C\).
+
+In particular, if each nonmatching union reached in this way has
+only one possible next component, all compatible candidates share
+the successive components. Each step takes a different component
+of any one fixed realizing obstacle, so after finitely many steps
+the common union itself matches. The whole list then consists
+exactly of that union and its admissible detached additions.
+Absence of a nonempty such selection proves uniqueness in the
+full smooth class. This last check is necessary even if every
+earlier contact was uniquely determined.
+
+For two candidates whose common whole components are exactly \(C\),
+the odd-cycle test also applies to direct crossings out of \(\A_F\)
+whose patches miss \(C\). If both owned one patch they would share
+another component. If \(C\) already gives the datum, its physical
+field realizes every such outgoing label and the detached-addition
+test applies. A continuation that passes through earlier, unverified
+fluid cannot be treated as a direct crossing in this argument.
+
+The tests identify a component uniquely among realizations at
+each retained contact. They do not assert that a smooth closed
+wall exists at every contact. The continued germ classes and
+the absence of a later new class on an infinite path are
+exact-data conditions; a finite numerical stopping rule would
+require additional information.
 
 \section{Planar wall contacts}
 
