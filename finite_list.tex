@@ -145,6 +145,10 @@ is to count all compatible obstacles, including families in which
 different pairs enclose different bounded regions. Local uniqueness alone
 requires additional control to give finiteness over an entire class.
 The comparison tree supplies this without a uniform chart radius.
+Theorem~\ref{thm:normal-descent} recovers the list from its greatest
+variational match. Theorem~\ref{thm:joint-hemisphere} shows that
+the unbounded common exterior of any finite family on the list is
+Lipschitz, including at contacts where the full gradient vanishes.
 With uniform charts an alternative proof gives an explicit distance
 between any two distinct candidates. It applies the local Dirichlet
 eigenvalue argument of \cite{SU,Gintides} to the thin region between
@@ -3820,6 +3824,200 @@ tangent rays is a rational multiple of \(\pi\). An irrational angle
 rules out every admissible lower match, at any remaining chamber count.
 This proves the two-point rule. The plane construction still uses
 exact continuation and local geometry in its individual point tests.
+
+\section{Geometry of the common exterior of a finite list}
+\label{sec:joint-frontier}
+
+Let \(S\) be a nonempty finite family of admissible matches. At
+\(p\in\partial O(S)\) call a member with \(p\) on its wall an
+owner, and orient each owner's unit normal into its fluid. No member
+contains \(p\) in its material interior. The local geometry of
+\(O(S)\) is restricted even when every native conormal at \(p\)
+vanishes.
+
+\begin{theorem}\label{thm:joint-hemisphere}
+At each \(p\in\partial O(S)\) all the owner normals lie in a common
+open hemisphere. Taking a direction with positive inner product
+with all these normals as vertical, \(O(S)\) is the epigraph of the
+maximum of the owners' \(C^{1,\mathrm{Dini}}\) wall functions.
+In particular \(O(S)^c\), the least matching upper bound of the
+family, is a one-sided Lipschitz solid.
+\end{theorem}
+
+\begin{proof}
+Translate \(p\) to zero. If there is no vector having positive
+inner product with every normal, their convex hull contains zero.
+Choose an inclusion-minimal subset \(n_1,\ldots,n_s\) with this
+property. In its linear span \(V\), zero lies in the relative
+interior of their simplex. In particular for some \(a>0\),
+\[
+       \min_i n_i\cdot z\le -a|z|\qquad(z\in V).
+\]
+Use just these owners. Their unbounded joint exterior still contains
+\(O(S)\). Choose local \(C^1\) defining functions \(h_i\) positive
+in the corresponding fluids, with \(h_i(0)=0\) and
+\(\nabla h_i(0)=n_i\).
+
+Approach zero by points of \(O(S)\), writing each as \(z_j+w_j\)
+in \(V\oplus V^\perp\). On its affine slice \(V+w_j\), take the
+component of \(\{\min_i h_i>0\}\) containing this point inside a
+fixed small chart. It stays away from the edge of the chart and
+shrinks to zero. Indeed Taylor's formula bounds \(\min_i h_i(z+w_j)\)
+above by \(-a|z|+\epsilon(|z|+|w_j|)\), with \(\epsilon<a/2\)
+in that chart. The component belongs to the unbounded joint
+exterior of the selected owners by a path from its incoming point.
+At an interior maximizer \(c_j\) of \(\min_i h_i\) in this slice
+component put \(r_j=\min_i h_i(c_j)>0\). At the maximizer, zero
+is in the convex hull of the active gradients projected onto \(V\):
+a separating direction would increase all active constraints.
+No proper subset of the original normals has zero in its convex
+hull, and there are only finitely many subsets. Thus for all large
+\(j\) every constraint is active. We have \(c_j\to0\), \(r_j\to0\),
+and on bounded sets, in \(C^1\),
+\[
+       r_j^{-1}h_i(c_j+r_j x)\longrightarrow 1+n_i\cdot x.
+\]
+The limiting common fluid is the cylinder \(\Delta\times V^\perp\),
+where \(\Delta=\{z\in V:1+n_i\cdot z>0\ \forall i\}\)
+is a bounded open simplex containing zero.
+
+Take the harmonic lift \(e^{kt}\Re U_1(x)\) of the first owner's
+native field, extended by zero through its wall. Rescale about
+\((c_j,0)\) by \(r_j\), normalizing the rescaled function to have
+unit \(L^2\) norm on \(B_4(0)\) in the lifted space. The first wall
+has a point at scaled distance \(1+o(1)\) from the origin along
+the direction \(-n_1\). The uniform boundary doubling estimate in
+\cite[Remark~2.5, (2.8)]{KZ}, applied at this wall point and lift
+coordinate zero, gives
+\(\|u_j\|_{L^2(B_R)}\le C(1+R)^A\) for each fixed \(R\ge4\)
+and all sufficiently large \(j\), with \(C,A\) independent of \(R\).
+Indeed a fixed unit ball at the rescaled wall point is contained
+in the normalization ball, and at most \(O(\log(2+R))\) doublings
+cover \(B_R\). Caccioppoli's inequality up to the zero wall gives
+local \(H^1\) bounds for the zero extensions. A subsequence converges
+strongly in local \(L^2\) to a function of unit norm on \(B_4\),
+harmonic in \(1+n_1\cdot x>0\) and zero on the other half-space.
+Its \(H^1\) trace on the plane is zero. Odd reflection gives an
+entire harmonic function of polynomial \(L^2\) growth, hence a
+nonzero harmonic polynomial by the interior derivative estimates.
+
+This polynomial vanishes on every lateral face of the cylinder,
+at all lift coordinates. For a relative interior point of a face
+other than the first, its open segment from zero is strictly in the
+limiting common fluid. Along that ray the corresponding rescaled
+wall is met at a point converging to the given endpoint. Indeed
+its defining function crosses transversely there and the other
+constraints stay strictly positive. The segment up to that wall
+lies in the same joint exterior as \(c_j\). The first native field
+vanishes at the endpoint by continuation from this exterior.
+Convergence is locally uniform there by interior harmonic estimates
+in the first half-space. On the first face vanishing follows by
+reflection. Expand the polynomial in the free variables in
+\(V^\perp\) and the lift coordinate. Each coefficient of highest
+total free degree is harmonic on \(V\), by the harmonic equation,
+and vanishes on \(\partial\Delta\). The maximum principle on the
+bounded simplex forces each of these coefficients to be zero.
+This contradiction proves the hemisphere assertion.
+
+Choosing the common direction as vertical now gives the graph
+description. In a small graph box the joint epigraph is connected
+and meets \(O(S)\), so all of it belongs to \(O(S)\).
+\end{proof}
+
+The tangent planes are restricted as well. More generally, let a
+variational upper solid \(W\) contain even one admissible match \(K\).
+At every \(p\in\partial W\) the cone of limiting directions of
+\(\partial W\) lies in the zeros of a nonzero homogeneous spatial
+harmonic polynomial. If \(p\in E_K\) use the first nonzero Taylor
+term of \(\Re U_K\). The field vanishes on \(\partial W\cap E_K\)
+by the zero-extension argument of Section~\ref{sec:exposed-wall}.
+At contact use the one-sided expansion of \(K\), including its own
+zero wall trace. The leading polynomial is spatial by the lift
+argument above. Evaluation on sequences of wall points proves the
+claim in both cases. If the cone contains relatively open pieces of
+hyperplanes, the polynomial vanishes on each full plane and is odd
+under reflection in it by harmonic Cauchy uniqueness. These
+reflections must generate a finite group: they permute the finite
+set of all real hyperplane factors, and a transformation fixing
+each normal line acts by signs on a spanning set of the normals
+and trivially on their common perpendicular. Thus even one irrational
+dihedral angle between tangent facets excludes every admissible
+lower match. In particular if the data-determined greatest match
+\(D_0\) is connected and admissible, and the wall of its greatest
+strict predecessor has such an irrational angle, then \(D_0\) is
+the only admissible realization, including disconnected rivals.
+
+\begin{corollary}\label{cor:join-defect}
+If a variational upper solid \(W\) with admissible submatches fails
+to have a one-sided Lipschitz graph at a point, a single proper
+variational submatch contains \emph{all} its admissible submatches.
+The same holds if \(|N(p)|>h(W)+1\) anywhere on its boundary. In
+either case there are at most \(2^{h(W)-1}\) admissible matches
+inside \(W\), and at most \(h(W)\) connected ones.
+\end{corollary}
+\begin{proof}
+Take the join \(J\) of all admissible submatches; the list is finite.
+Starting at any one member, adjoin a member outside the current
+join until this gives \(J\). Each enlargement decreases the chamber
+count by at least one, so at most \(h(W)+1\) members generate \(J\).
+It is Lipschitz by Theorem~\ref{thm:joint-hemisphere}. If \(J=W\),
+every exterior ball contact of \(W\) belongs to a generating member
+by the frontier formula of Lemma~\ref{lem:matching-join}. The
+direction of the ball is its native normal. Passing to a subsequence
+with the same owner bounds \(|N(p)|\) by the number of generators.
+Either stated defect therefore gives \(J\subsetneq W\).
+Apply the rank decrease of Theorem~\ref{thm:normal-descent} and
+Corollary~\ref{cor:buried-list} at \(J\).
+\end{proof}
+
+\paragraph{What two candidates can leave on a common wall.}
+For the join of just two admissible matches the nonsmooth part of
+its wall consists of finitely many compact transverse
+\(C^{1,\mathrm{Dini}}\) edges of codimension two, without boundary.
+Along each connected edge the fluid opening angle is a constant
+rational multiple of \(\pi\) strictly between zero and \(\pi\).
+The wall away from the edges is one-sided \(C^{1,\mathrm{Dini}}\).
+
+Indeed if both owners at a point have the same oriented normal,
+their fields agree on their connected common epigraph. The
+tangent-plane derivative argument in Theorem~\ref{thm:terminal-contacts}
+gives a shared open patch even at a critical point, and
+Lemma~\ref{lem:patch} identifies the whole component. Opposite
+normals are excluded by Theorem~\ref{thm:joint-hemisphere}.
+At any other two-owner point the intersection of the two graphs
+is transverse, and its local fluid quadrant is precisely the joint
+exterior. The two tangent facets give rationality by the reflection
+argument. Continuity then makes the angle constant on each connected
+edge. The transverse locus is closed: any limit on the frontier
+belongs, after subselection, to the same two distinct compact wall
+components and can be neither a shared component nor a contact with
+opposite normals. It is consequently a compact embedded manifold,
+with finitely many components. Each connected smooth face adjacent
+to an edge has a unique owner, locally constant there. Ownership
+switches across each edge. Thus the graph whose vertices are these
+faces and whose edges record adjacency is bipartite. For either
+candidate the bounded difference between its exterior and the
+closure of the common exterior is a finite union of Lipschitz
+domains. Along a transverse edge its local fluid portion inside the
+join is the intersection of that owner's fluid with the other
+owner's material interior, giving the supplementary wedge. Elsewhere
+its nonempty boundary charts are single walls. For a larger finite
+family, every nonsmooth frontier point lies on the exposed transverse
+edge of at least one of its pairs, since owners with equal oriented
+normal share their whole component.
+
+In particular, if \(h(W)=1\) and two distinct admissible matches
+lie strictly below \(W\), their join must equal \(W\) by strict
+rank descent. All these conclusions then apply to the verified
+wall itself. A reentrant fluid corner, an edge ending in a junction,
+or an odd cycle of adjacent faces leaves at most one admissible
+lower candidate. At a transverse edge with the two indicated open
+smooth faces, a mark on each local face also gives two direct
+point tests in every dimension. Contact with a lower wall propagates
+across the connected face patch by Lemma~\ref{lem:upper-inherits};
+owning both patches would give two tangent planes to that wall at
+the edge. At rank one, each defined point test therefore supplies
+at most its own solid to check for admissibility.
 
 \section{Planar wall contacts}
 
