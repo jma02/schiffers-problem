@@ -9,6 +9,14 @@ obstacle from its far-field patterns?
 
 The notes report partial results, not a general proof or counterexample.
 
+**One prescribed wave determines every planar sound-soft Jordan obstacle
+whose \(C^{1,\alpha}\) boundary contains no real-analytic open arc**
+for \(0<\alpha<1\). This holds at every positive frequency and every
+incidence, against every bounded regular closed sound-soft rival with
+connected exterior, including disconnected and fully analytic rivals.
+The proof excludes all exterior zero arcs of the measured complex field.
+[Theorem and literature comparison](scratchpad/one-wave-determines-a-planar-wall-with-no-analytic-arc.md) · [Physical-edge proof](scratchpad/mixed-characteristic-zeros-force-an-analytic-physical-edge.md)
+
 In the plane, one prescribed traveling wave at every positive frequency
 determines each analytic wall in the following class among **all** bounded
 sound-soft \(C^2\) rivals with connected exterior, including disconnected
@@ -42,14 +50,13 @@ as a component. With one nonanalytic point anywhere on the wall, the
 even among disconnected rivals.
 [Near-ellipsoid theorem](scratchpad/one-prescribed-wave-near-any-ellipsoid.md) · [Finite differentiability and explicit examples in every dimension](scratchpad/finite-regularity-near-ellipsoids.md) · [Explicit planar examples](scratchpad/three-marked-normals-near-a-disk.md)
 
-For a fixed planar sound-soft obstacle whose \(C^2\) boundary contains
-no real-analytic arc, one prescribed wave at any positive frequency
-rules out every rival with even one wall arc satisfying a nonzero
-entire equation in the two spatial coordinates. This includes every
-algebraic arc and transcendental examples such as \(y=\sin x\).
-A distinct connected matching rival would have to strictly enclose
-a connected reference and have an analytic wall that passes this test.
-[Proof for the original, unperturbed obstacle](scratchpad/measured-cores-of-mixed-smooth-and-analytic-arrays.md)
+For a planar array with \(s\) separated components, each may have a
+\(C^{1,\alpha}\) boundary with no analytic arc or an analytic midpoint
+wall of the class above. At a fixed frequency any
+\(\lfloor s/2\rfloor+1\) waves on distinct unoriented axes determine
+the array among all admissible rivals. The analytic components have
+disjoint closed outer collars, also disjoint from the other components.
+[Wave count and proof](scratchpad/prescribed-waves-determine-separated-natural-core-arrays.md) · [Mixed arrays](scratchpad/one-wave-determines-a-planar-wall-with-no-analytic-arc.md#separated-components-of-either-type)
 
 The same data identify a class of planar arrays mixing such smooth
 components with analytic components described by conformal disk maps.
