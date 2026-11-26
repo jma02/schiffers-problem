@@ -9,6 +9,16 @@ obstacle from its far-field patterns?
 
 The notes report partial results, not a general proof or counterexample.
 
+Fix any ellipsoid and any finite frequency ceiling \(M\). If a \(C^2\)
+wall is a sufficiently small normal displacement of the ellipsoid and
+has even one nonanalytic point, **each single prescribed plane wave**
+at any \(0<k\le M\) identifies it among all admissible sound-soft rivals,
+including disconnected ones. Only the maximum displacement must be
+small. The true obstacle can be nonconvex, with arbitrarily large slopes
+and curvature. The displacement tolerance depends on the ellipsoid and
+\(M\) and is not quantified.
+[Bounded-band proof](scratchpad/finite-regularity-near-ellipsoids.md#bounded-band-uniqueness-with-only-a-bound-on-wall-displacement)
+
 Near any fixed ellipsoid in any dimension, one prescribed plane wave
 identifies a smooth sound-soft obstacle among all connected \(C^2\)
 rivals at every positive frequency if it has a nonanalytic wall point
@@ -18,7 +28,7 @@ Every matching disconnected rival must keep the entire original obstacle
 as a component. With one nonanalytic point anywhere on the wall, the
 \(n+1\) prescribed directions of a regular simplex identify the obstacle
 even among disconnected rivals.
-[Near-ellipsoid theorem](scratchpad/one-prescribed-wave-near-any-ellipsoid.md) · [Explicit planar examples](scratchpad/three-marked-normals-near-a-disk.md)
+[Near-ellipsoid theorem](scratchpad/one-prescribed-wave-near-any-ellipsoid.md) · [Finite differentiability and explicit examples in every dimension](scratchpad/finite-regularity-near-ellipsoids.md) · [Explicit planar examples](scratchpad/three-marked-normals-near-a-disk.md)
 
 For a fixed planar sound-soft obstacle whose \(C^2\) boundary contains
 no real-analytic arc, one prescribed wave at any positive frequency
