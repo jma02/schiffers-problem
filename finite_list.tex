@@ -157,6 +157,13 @@ The fields in the regions
 hidden from their common exterior must account for \(L-s\) copies
 of the measured scattered power. For connected candidates this
 gives a uniqueness criterion even when their walls cross.
+Theorem~\ref{thm:wall-mass} counts the absolute normal derivative
+on each whole wall that differs between two candidates, including a
+wall whose individual far field is zero. Under the source-mass
+condition of Corollary~\ref{cor:source-prefix}, the only possible
+ambiguity is one detached component added to an otherwise identical
+obstacle. The native field of either member then supplies finitely
+many possible insertions and deletions to check.
 
 Global single-wave uniqueness has also been claimed for connected
 boundaries in dimension three \cite{Ramm16,Ramm24}. The far-source step
@@ -1725,6 +1732,352 @@ Keeping also the linear term of \eqref{eq:entrance-excess} adds
 to the same lower bound. At step \(r\) that term is at least
 \(2AB/(\sqrt{H_n k^n}\, r v_r^{\beta+1/2})\), and the same
 H\"older argument applies.
+
+\section{Which material components can differ?}
+\label{sec:wall-mass}
+
+The conormal source of a nonzero interior Dirichlet eigenfunction
+on a smooth domain has zero far field and positive total variation.
+The comparison below retains that mass if such a source occurs on
+a material component. We first give the estimate on arbitrary open sets.
+Write \(\mathcal L=\Delta+k^2\) and use a tilde for zero extension.
+
+\begin{lemma}\label{lem:conormal-variation}
+If \(u\in H^1_0(C;\mathbb C)\) is a Dirichlet eigenfunction at
+\(k^2\) on a bounded open set \(C\), its source
+\(\sigma_C=\mathcal L\widetilde u\) is a finite complex measure
+on \(\partial C\). Its total variation satisfies
+\[
+ \|\sigma_C\|_{\rm TV}\le k^2\int_C |u|\,dx-
+  \int_{\{u\ne0\}}\frac{|\operatorname{Im}(\bar u\nabla u)|^2}{|u|^3}\,dx .
+\]
+\end{lemma}
+
+\begin{proof}
+For a real Dirichlet eigenfunction \(f\), the distributions
+\(\mathcal L\widetilde{f_+}\) and \(\mathcal L\widetilde{f_-}\)
+are positive measures. For the first assertion test the eigenfunction
+equation with \(\eta\min(f_+/\epsilon,1)\), for smooth nonnegative
+\(\eta\), and discard the nonnegative term from the derivative of the
+truncation before taking the limit. Apply this also to \(-f\).
+Thus \(|\mathcal L\widetilde f|\le\mathcal L|\widetilde f|\)
+as measures. The real and imaginary parts show that \(\sigma_C\)
+is a measure, supported on \(\partial C\) by the equation in \(C\).
+Apply the same inequality to \(f=\Re(e^{-i\alpha}u)\) and average
+over \(\alpha\). The mean of \(|\Re(e^{-i\alpha}z)|\) is
+\(2|z|/\pi\), also for the polar density of a complex measure.
+Consequently \(|\sigma_C|\le\mathcal L|\widetilde u|\).
+The right side has mass \(k^2\int_C|u|\), by testing with a cutoff
+equal to one near \(\overline C\). On \(\{u\ne0\}\) it has density
+\(|\operatorname{Im}(\bar u\nabla u)|^2/|u|^3\), by differentiating
+the modulus and using the equation. This open set is disjoint from
+the support of \(\sigma_C\), proving the estimate.
+\end{proof}
+
+For an admissible candidate \(D\) and a material component \(B\),
+let
+\[
+ \beta_D^B=(\partial_\nu U_D)\,dS|_{\partial B},\qquad
+ M_D(B)=\|\beta_D^B\|_{\rm TV},\qquad
+ m_D=\min_{B} M_D(B),
+\]
+with normal into the fluid. Each component has positive mass by
+Cauchy uniqueness, so \(m_D>0\). For each bounded nonzero chamber
+\(A\) of \(D\), form the source \(\sigma_A\) of its native field.
+Put \(b_D^*=\sum_A\|\sigma_A\|_{\rm TV}\). This sum is finite and
+Lemma~\ref{lem:conormal-variation} supplies an upper bound by integrals
+of the native field. These quantities refer to \(D\) alone.
+
+\begin{theorem}\label{thm:wall-mass}
+Let \(D_1,D_2\) realize the same pattern. In the notation of
+Theorem~\ref{thm:optical-list}, set \(\sigma_i=\mathcal L
+(\mathbf1_{C_i}U_i)\). Let \(\mathcal J\) consist of the material
+components shared by both whose exterior collars lie in \(O\).
+Then
+\begin{equation}\label{eq:wall-mass}
+ \sum_{i=1}^2\ \sum_{B\text{ component of }D_i,\ B\notin\mathcal J}
+    M_{D_i}(B)
+     =\|\sigma_1\|_{\rm TV}+\|\sigma_2\|_{\rm TV}
+     \le b_{D_1}^*+b_{D_2}^* .
+\end{equation}
+If \(b_D^*<m_D\) for every member of the smooth list, the list has
+at most two members. In a two-member list satisfying this condition
+the larger obstacle is obtained from the smaller by adding one
+disjoint material component. That component has zero individual
+far field and is the unique component of least conormal mass in
+the larger obstacle.
+\end{theorem}
+
+\begin{proof}
+Put \(\beta_i=\sum_B\beta_{D_i}^B\). With the common exterior source
+\(\mu\) of Theorem~\ref{thm:optical-list}, one has
+\(\sigma_i=\beta_i-\mu\). On the regular frontier of \(O\), each
+owner's native measure equals \(\mu\), and each nonowner's native
+measure vanishes. On the critical frontier the native measures
+also vanish by the common zero gradient. A shared component meeting
+the regular frontier has a connected free exterior collar meeting
+\(O\), so its entire collar is in \(O\). On its wall both differences
+vanish. If exactly one candidate owns a regular patch, its native
+mass occurs in the other candidate's \(\sigma_i\) with sign reversed.
+Off the frontier each \(\sigma_i\) simply equals its native measure,
+including on buried shared walls. These disjoint restrictions give
+the equality. Each \(C_i\) consists, up to an interior zero set of
+measure zero, of whole bounded native chambers since a nonzero path
+cannot cross \(\partial O\). Summing their zero extensions and taking
+total variation gives the inequality.
+
+If \(b_{D_i}^*<m_{D_i}\) holds for both members, they cannot each have
+a component outside \(\mathcal J\). Thus one consists entirely of
+exposed whole components of the other. If every member passes the
+test, the finite family is ordered by inclusion of component sets.
+Take its smallest and largest members. The smaller member's field
+is defined through every added component and vanishes on that
+component's wall by agreement from the larger exterior. Any subset
+of the additions can therefore be adjoined to the smallest member
+and gives the same pattern. The exterior stays connected since
+reopening a whole component joins its interior to its free collar.
+Two different additions would give two incomparable single additions.
+Thus there is at most one. In that case the smaller member's chamber
+sources have total variation at least the added wall mass by
+\eqref{eq:wall-mass}, since the larger member has empty discrepancy.
+The strict hypothesis on the smaller member makes every one of its
+wall masses larger than the added mass. They retain these masses
+after the insertion by exterior agreement. Finally the added wall
+source is the signed source of a compactly supported Dirichlet
+field, so its Fourier transform vanishes on the frequency sphere.
+\end{proof}
+
+For a single verified \(D\), \eqref{eq:wall-mass} forces every
+component with \(M_D(B)>b_D^*+b_{D'}^*\) to be retained whole and
+exposed by any proposed rival \(D'\). The angular pattern computed
+from a collection of its wall sources gives a sharper test. For a
+set \(\mathcal T\) of components of \(D\), put \(\beta_{\mathcal T}=\sum_{B\in\mathcal T}
+\beta_D^B\) and \(P_{\mathcal T}(e)=\int e^{-ik e\cdot x}\,d\beta_{\mathcal T}\).
+If none of \(\mathcal T\) is exposed and shared, then
+\[
+     \|\beta_{\mathcal T}\|_{\rm TV}+\|P_{\mathcal T}\|_\infty
+           \le b_D^*+b_{D'}^* .
+\]
+Indeed the buried portion of \(\beta_{\mathcal T}\) is a restriction
+of \(\sigma_D\), and the negative of its singly exposed portion
+is a restriction of \(\sigma_{D'}\). The Fourier transform of each
+whole discrepancy source is zero on the frequency sphere. Thus its
+remaining variation pays for the supremum of its restricted angular
+moment. The triangle inequality gives the stated extra term.
+
+In particular, if \(2b_D^*<m_D\), all list members \(D'\) with
+\(b_{D'}^*<m_D-b_D^*\) are determined by the bounded chambers of
+this one native field. Select a subset of those chambers whose
+union has closure disjoint from \(D\). Adjoin that closure to \(D\)
+whenever the resulting solid is admissible with connected exterior,
+including the empty selection. These choices give exactly the indicated
+members. In one direction, all components of \(D\) must be retained
+by \eqref{eq:wall-mass}. The extra material is the closure of the
+native nonzero chambers it contains: the nonzero set of the analytic
+field is dense in each added interior and the field vanishes on
+each new wall. Conversely
+each selected union has zero trace on its frontier, so the restriction
+of the native field gives the same far field. Its remaining nonzero
+chambers are a subset of the original ones, hence \(b_{D'}^*\le b_D^*\).
+
+\paragraph{A source determined by the datum.}
+There is a version of the component test using only the common
+unbounded chamber and the locations of the proposed walls. Put
+\[
+ \mu_\infty=\mathcal L(\mathbf1_{\A_F}U_\infty),\qquad
+ M=\|\mu_\infty\|_{\rm TV},\qquad
+ x(B)=|\mu_\infty|(\partial B),\qquad
+ e_D=|\mu_\infty|(E_D).
+\]
+This is a finite measure: the zero-extended native total is almost
+everywhere the sum of the common unbounded field and the finitely
+many bounded chamber fields. Thus
+\(\mu_\infty=\sum_{B\subset D}\beta_D^B-\sum_A\sigma_A\), where here
+and below \(B\) ranges over material components. Its far field
+agrees, up to the fixed source normalization, with the nonzero
+measured pattern, so \(M>0\).
+
+For any admissible \(D\), at a wall point with nonzero native
+conormal, some real quadrature has a transverse derivative of
+one strict sign in a graph box. Its entire local fluid side is
+nonzero and connected. If it meets \(\A_F\), it all belongs to
+\(\A_F\) and the local source is the native conormal; otherwise the
+source vanishes in a smaller box. The wall points of zero conormal
+carry no \(|\mu_\infty|\) mass: excise their compact set with the
+same \(O(\epsilon)\)-volume tube as in Theorem~\ref{thm:optical-list},
+using \(\nabla(\mathbf1_{\A_F}U_\infty)=\mathbf1_{\A_F}\nabla U_D\)
+locally and finiteness of the measure. The gradient identity follows
+by the same zero-trace truncation on the chamber. Two distinct
+material components from any candidates therefore have
+\(|\mu_\infty|\)-null wall intersection. Indeed at a common point
+regular for both that carries this source, the fluid side of each
+wall locally equals \(\A_F\); Lemma~\ref{lem:patch} then identifies
+the full components. It follows that
+\[
+ e_D=M-\sum_{B\subset D}x(B),\qquad
+ \left\|\sum_{B\subset D}\beta_D^B-\mu_\infty\right\|_{\rm TV}
+     = e_D+\sum_{B\subset D}\bigl(M_D(B)-x(B)\bigr)
+     \le b_D^* .
+\]
+In particular \(e_D=0\) exactly when \(D\) has no bounded nonzero
+chamber. If \(e_D=0\) the zero extension from \(\A_F\) solves
+Helmholtz in the connected exterior \(E_D\) and hence agrees there
+with \(U_D\). The reverse implication follows from zero extension.
+
+\begin{corollary}\label{cor:source-prefix}
+Fix a verified candidate \(D\) with
+\(e_D<t_D=\min_{B\subset D}x(B)\). Among all smooth realizations,
+the following three families coincide:
+\[
+       \{D':e_{D'}<t_D\}
+       =\{D':e_{D'}\le e_D\}
+       =\{D':D'\supseteq D\}.
+\]
+All such \(D'\) consist of whole-component additions to \(D\) and
+are given by the finite native chamber selection above. If every
+member satisfies \(e_D<t_D\), there are at most two; if two exist
+they differ by a single detached insertion. Among connected
+candidates at most one can account for more than half of \(M\)
+on its wall.
+\end{corollary}
+
+\begin{proof}
+Omitting any component \(B\) of \(D\) from the component list of
+\(D'\) leaves its entire mass \(x(B)\) in \(e_{D'}\), by the null
+intersection just proved. Conversely if \(D'\supseteq D\), each
+\(\partial B\) has positive measured mass in \(D'\) and the source
+misses \(\interior D'\). Some wall of \(D'\) must then have positive
+overlap with \(\partial B\) and coincide with it. Thus all components
+are retained and \(e_{D'}\le e_D\). Two members satisfying the
+hypothesis are componentwise comparable: if each omitted a component
+of the other, their two missed masses would each strictly exceed
+the other. The independent insertions in Theorem~\ref{thm:wall-mass}
+give the two-member bound. For connected candidates the wall masses
+of distinct members occupy disjoint portions of \(M\).
+\end{proof}
+
+In fact one verified \(D\) with \(e_D<t_D\) determines the entire
+subfamily satisfying this strict inequality. Any other such member
+is componentwise comparable with \(D\). For the larger members,
+test its finite native chamber selections as above and retain the
+ones satisfying their own inequality. For the smaller members,
+order its material components by decreasing \(x(B)\). The retained
+components must form an initial segment, keeping equal weights
+together: any omitted component contributes its weight to the
+missed mass. Each omitted \(B\) must have
+\(\int e^{-ik e\cdot x}\,d\beta_D^B=0\) for all observation
+directions \(e\). Indeed the smaller member's field is a Dirichlet
+eigenfunction on each omitted interior, with the indicated conormal.
+Conversely a component with zero angular pattern can be removed:
+its outgoing layer vanishes in the connected exterior of that
+component by Rellich's lemma. Subtracting its source from the native
+source therefore leaves the total unchanged in \(E_D\) and extends
+it across the removed wall. This works for every subset of individually
+removable components. Test the nonempty initial segments by this
+criterion and their own missed masses.
+
+When all candidates satisfy the inequality, this gives two direct
+checks for a rival from a verified member. A smaller rival
+can remove only the unique component of least \(x(B)\), and its
+angular pattern must vanish. A larger rival can add only one
+detached component \(B\), and it must carry \(x(B)>e_D/2\):
+its new missed mass is \(e_D-x(B)\). Each admissible single-component
+insertion from the native chamber selections above with this property
+satisfies the inequality. Both checks
+use the original wave.
+
+The hypothesis \(b_D^*<m_D\) implies \(e_D<t_D\) by the variation
+formula above. A connected candidate with \(D\subset\interior D'\)
+for another realization has \(x(D)=0\) because the unbounded chamber misses its
+wall. Such a candidate has \(e_D=M\) and remains a possible rival.
+
+\paragraph{Successive comparisons of connected candidates.}
+For any candidate \(D\), let \(c_D\) be the infimum of the total
+variation of a complex measure \(\lambda\) supported in
+\(H_F\setminus\interior D\) that satisfies both of the following
+conditions. Its plane-wave moments are
+\(\int e^{-ik e\cdot x}\,d\lambda=\Lambda_F(e^{-ik e\cdot x})\)
+for every unit \(e\), and \(\Phi_k*\lambda=p\) in \(\interior D\),
+where \(-\mathcal L\Phi_k=\delta_0\) for the outgoing fundamental
+solution. The native source is feasible, and \(c_D\ge Q>0\).
+More generally the source \(\mu_S\) of the joint exterior \(O(S)\)
+of any subfamily containing \(D\) is feasible, since
+\(\Phi_k*\mu_S=p-\mathbf1_{O(S)}U_S\) by outgoing uniqueness.
+
+The interior condition retains information even for a weak far
+field. In dimension three \(c_D\) is at least the Newtonian
+capacity of \(D^\circ\) with kernel \(N(x)=1/(4\pi|x|)\).
+Indeed for every positive measure \(\eta\) compactly supported in
+\(\interior D\) with \(N*\eta\le1\) throughout space, an admissible
+\(\lambda\) satisfies
+\[
+ \eta(\interior D)=\int|\Phi_k*\lambda|\,d\eta
+           \le\int(N*\eta)\,d|\lambda|\le\|\lambda\|_{\rm TV}.
+\]
+Taking the supremum gives the capacity in its potential definition.
+In particular an inscribed ball of radius \(r\) gives \(c_D\ge4\pi r\).
+There is also a frequency-dependent bound \(c_D\ge k|P|\) for
+every convex planar patch \(P\subset\interior D\) perpendicular to
+the prescribed \(d\), with \(|P|\) its area. The plane wave is
+constant on \(P\). For any source point \(z\), use polar coordinates
+on its plane about the projection of \(z\). Along each ray the
+patch occupies at most one interval. With \(a\) the height of \(z\),
+an antiderivative of
+\(r\exp(ik\sqrt{r^2+a^2})/\sqrt{r^2+a^2}\) is
+\(\exp(ik\sqrt{r^2+a^2})/(ik)\). The endpoint difference and the
+factor \(1/(4\pi)\) give
+\(\big|\int_P\Phi_k(x-z)\,dS_x\big|\le1/k\). Integrating the
+interior condition over \(P\) proves the claim.
+
+\begin{corollary}\label{cor:wall-path}
+For connected candidates order the scores
+\((b_D^*-m_D)/c_D\) increasingly. For \(j\ge2\), put
+\(h=\lfloor j/2\rfloor\). The score of the \(j\)-th candidate is
+at least
+\[
+       2(H_h-1)+\frac{j-2h}{h+1}.
+\]
+Thus a second connected candidate requires \(b_D^*\ge m_D\);
+a third requires \(b_D^*\ge m_D+c_D/2\), and a fourth requires
+\(b_D^*\ge m_D+c_D\), with the respective candidates ordered as above.
+\end{corollary}
+
+\begin{proof}
+Start with the \(j\) smallest scores. At a stage with \(m\ge2\)
+members let \(t_m=\|\mu_S\|_{\rm TV}\). Almost every frontier point
+for this measure has a unique owner, since the candidates are
+connected and distinct. Remove the owner carrying the largest mass,
+leaving \(T\) of size \(m-1\). The new exterior contains a
+neighborhood of all the regular points of that owner's patch.
+Thus \(a=|\mu_S|(O(T))\ge t_m/m\). The growth region
+\(A=O(T)\setminus\overline{O(S)}\) has source \(\mu_T-\mu_S\).
+Its variation \(K_m\) is at least \(a\) in \(O(T)\), where
+\(\mu_T=0\). The triangle inequality on the complement gives
+\(t_{m-1}\le K_m-a+t_m-a\). Consequently
+\[
+ K_m\ge t_m/m,\qquad
+ K_m\ge t_{m-1}-(1-2/m)t_m .
+\]
+All growth regions are disjoint unions of whole native chambers up
+to null sets, so \(b_D^*\ge\sum_{m=2}^jK_m\) for the final survivor
+\(D\). Also \(t_1=m_D\) and all \(t_m\ge c_D\).
+
+To sum the inequalities put \(P_m=\sum_{r=m+1}^jK_r\). Starting
+from \(P_j=0\), while \(m\ge(j+2)/2\) one has
+\(P_m\ge\alpha t_m\) with \(\alpha=(j-m)/m\).
+Indeed \(P_{m-1}\) is at least the maximum of
+\((\alpha+1/m)t_m\) and \(t_{m-1}+(\alpha-1+2/m)t_m\).
+The first is increasing in \(t_m\) and the second is nonincreasing,
+so their common value at \(t_m=m t_{m-1}/(m-1)\) gives
+\(P_{m-1}\ge(j-m+1)t_{m-1}/(m-1)\). For \(j=2h\) this reaches
+\(P_h\ge t_h\). For \(j=2h+1\) it reaches
+\(P_{h+1}\ge h t_{h+1}/(h+1)\); using the second bound on \(K_{h+1}\)
+gives \(P_h\ge t_h+c_D/(h+1)\). From \(m=h\) down to two the
+same bound gives
+\(P_{m-1}-t_{m-1}\ge P_m-t_m+2c_D/m\).
+The claim follows because the final survivor was among the \(j\)
+smallest scores.
+\end{proof}
 
 \section{Planar wall contacts}
 
