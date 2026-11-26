@@ -17,6 +17,10 @@ The envelope need not have \(C^2\) boundary or be in the admissible
 class. In particular we have not deduced there are only finitely many
 realizations.
 
+**Follow-up:** [experiment 28](finite-soft-fiber.md) does prove that
+finiteness. It uses the nodal chambers of the actual field and a
+boundary-contact argument in addition to the volume cost studied here.
+
 ## Adding any protruding candidate costs at least \(v_k\) in volume
 
 Start with any \(D_1\) in the fiber. For a finite list \(I\) containing

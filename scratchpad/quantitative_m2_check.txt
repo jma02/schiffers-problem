@@ -1,0 +1,9 @@
+kR=0.13: k rho=2.43715 (x1=0.28, lam=1)  < j11=3.83171: True
+kR=0.16: k rho=2.82385 (x1=0.31, lam=1)  < j11=3.83171: True
+kR=0.19: k rho=3.2516 (x1=0.34, lam=1)  < j11=3.83171: True
+kR=0.22: k rho=3.72339 (x1=0.37, lam=1)  < j11=3.83171: True
+kR=0.25: k rho=4.24233 (x1=0.4, lam=1)  < j11=3.83171: False
+disk ka=0.3, x1=1.352, lam=1: sqrt(sum 2pi h|u_n|^2)=3.322 <= E=18.167
+disk ka=0.3, x1=1.352, lam=16: sqrt(sum 2pi h|u_n|^2)=10.991 <= E=28.558
+disk ka=1.0, x1=1.702, lam=16: sqrt(sum 2pi h|u_n|^2)=9.0605 <= E=43.73
+disk ka=2.0, x1=2.202, lam=16: sqrt(sum 2pi h|u_n|^2)=3.1847 <= E=194.13

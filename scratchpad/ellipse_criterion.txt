@@ -1,0 +1,50 @@
+ a    b   angle |  R0   | #crit(Re u) | min|grad Im u| at crit | min|tau| | (S1) quantity | verdict
+1.0  0.5    0 |   2.1 |     0 | inf | inf | min |grad u| on axis rays 2.571e-03 | excluded
+1.0  0.5   30 |   2.2 |     1 | 1.043e+00 | 4.476e-01 | min |d_s u| on dD 3.208e-02 | excluded
+1.0  0.5   60 |   2.4 |     1 | 1.292e+00 | 8.799e-01 | min |d_s u| on dD 4.149e-02 | excluded
+1.0  0.5   90 |   3.1 |     1 | 9.182e-01 | 5.631e-18 | min |grad u| on axis rays 3.278e-04 | INCONCLUSIVE
+1.0  0.8    0 |   2.2 |     0 | inf | inf | min |grad u| on axis rays 1.304e-03 | excluded
+1.0  0.8   30 |   2.3 |     1 | 9.857e-01 | 5.164e-01 | min |d_s u| on dD 2.041e-02 | excluded
+1.0  0.8   60 |   2.4 |     1 | 9.741e-01 | 4.260e-01 | min |d_s u| on dD 2.152e-02 | excluded
+1.0  0.8   90 |   2.5 |     2 | 9.246e-01 | 3.918e-01 | min |grad u| on axis rays 7.198e-04 | excluded
+2.0  1.0    0 |   3.2 |     4 | 7.105e-01 | 1.341e-17 | min |grad u| on axis rays 3.070e-03 | INCONCLUSIVE
+2.0  1.0   30 |   3.6 |     7 | 6.278e-01 | 6.739e-02 | min |d_s u| on dD 7.285e-02 | excluded
+2.0  1.0   60 |   6.8 |    13 | 4.366e-01 | 6.592e-03 | min |d_s u| on dD 7.750e-02 | excluded
+2.0  1.0   90 |   8.6 |    16 | 3.195e-01 | 1.332e-17 | min |grad u| on axis rays 3.133e-04 | INCONCLUSIVE
+2.0  1.6    0 |   4.8 |     8 | 1.077e-01 | 6.572e-15 | min |grad u| on axis rays 1.378e-03 | INCONCLUSIVE
+2.0  1.6   30 |   5.5 |     8 | 6.401e-02 | 1.271e-01 | min |d_s u| on dD 2.522e-02 | excluded
+2.0  1.6   60 |   6.8 |    17 | 7.539e-01 | 3.010e-03 | min |d_s u| on dD 2.309e-02 | excluded
+2.0  1.6   90 |   7.5 |    19 | 6.885e-01 | 3.774e-16 | min |grad u| on axis rays 6.495e-04 | INCONCLUSIVE
+3.0  1.5    0 |   4.9 |     4 | 1.130e+00 | 1.370e-03 | min |grad u| on axis rays 3.019e-03 | excluded
+3.0  1.5   30 |   7.4 |    12 | 6.745e-01 | 1.630e-02 | min |d_s u| on dD 7.372e-02 | excluded
+3.0  1.5   60 |  15.0 |    53 | 5.582e-01 | 1.263e-03 | min |d_s u| on dD 3.690e-02 | excluded
+3.0  1.5   90 |  18.0 |    69 | 5.395e-01 | 2.828e-19 | min |grad u| on axis rays 2.844e-04 | INCONCLUSIVE
+3.0  2.4    0 |  10.6 |    26 | 5.631e-01 | 9.218e-17 | min |grad u| on axis rays 1.305e-03 | INCONCLUSIVE
+3.0  2.4   30 |  12.4 |    36 | 5.459e-01 | 6.261e-04 | min |d_s u| on dD 1.781e-02 | excluded
+3.0  2.4   60 |  15.6 |    58 | 5.270e-01 | 2.852e-04 | min |d_s u| on dD 1.272e-02 | excluded
+3.0  2.4   90 |  17.4 |    73 | 5.364e-01 | 9.953e-18 | min |grad u| on axis rays 5.966e-04 | INCONCLUSIVE
+1 0.5 90 R0 3.1 crit 1 off-axis 0 min|gradIm| inf min|tau| inf min |grad u| on axis rays 3.278e-04 excluded
+2 1 0 R0 3.2 crit 4 off-axis 2 min|gradIm| 1.099e+00 min|tau| 1.565e-01 min |grad u| on axis rays 3.070e-03 excluded
+2 1 90 R0 8.6 crit 16 off-axis 12 min|gradIm| 6.497e-01 min|tau| 9.724e-02 min |grad u| on axis rays 3.133e-04 excluded
+2 1.6 0 R0 4.8 crit 8 off-axis 6 min|gradIm| 8.335e-01 min|tau| 1.325e-01 min |grad u| on axis rays 1.378e-03 excluded
+2 1.6 90 R0 7.5 crit 19 off-axis 16 min|gradIm| 6.885e-01 min|tau| 1.006e-01 min |grad u| on axis rays 6.495e-04 excluded
+3 1.5 90 R0 18.0 crit 69 off-axis 60 min|gradIm| 5.395e-01 min|tau| 2.141e-02 min |grad u| on axis rays 2.844e-04 excluded
+3 2.4 0 R0 10.6 crit 26 off-axis 22 min|gradIm| 6.751e-01 min|tau| 5.475e-02 min |grad u| on axis rays 1.305e-03 excluded
+3 2.4 90 R0 17.4 crit 73 off-axis 65 min|gradIm| 5.682e-01 min|tau| 2.293e-02 min |grad u| on axis rays 5.966e-04 excluded
+--- refinement check (h=0.025) ---
+1 0.5 0 min|d_s u| away from axis pts 2.512e-01  relative Morse coeff at p+,p-: 3.581e-01 5.988e-01  (off-diagonal Hess, should be ~0: 5.5e-15)
+1 0.5 90 min|d_s u| away from axis pts 3.332e-02  relative Morse coeff at p+,p-: 8.520e-01 9.953e-01  (off-diagonal Hess, should be ~0: 9.4e-15)
+1 0.8 0 min|d_s u| away from axis pts 1.138e-01  relative Morse coeff at p+,p-: 9.133e-01 1.340e+00  (off-diagonal Hess, should be ~0: 7.3e-15)
+1 0.8 90 min|d_s u| away from axis pts 5.205e-02  relative Morse coeff at p+,p-: 1.077e+00 1.245e+00  (off-diagonal Hess, should be ~0: 6.4e-15)
+2 1 0 min|d_s u| away from axis pts 3.011e-01  relative Morse coeff at p+,p-: 4.035e-01 6.346e-01  (off-diagonal Hess, should be ~0: 1.4e-14)
+2 1 90 min|d_s u| away from axis pts 2.187e-02  relative Morse coeff at p+,p-: 8.107e-01 4.515e-01  (off-diagonal Hess, should be ~0: 5.3e-15)
+2 1.6 0 min|d_s u| away from axis pts 1.290e-01  relative Morse coeff at p+,p-: 8.177e-01 9.753e-01  (off-diagonal Hess, should be ~0: 4.2e-15)
+2 1.6 90 min|d_s u| away from axis pts 5.485e-02  relative Morse coeff at p+,p-: 8.482e-01 1.010e+00  (off-diagonal Hess, should be ~0: 8.1e-15)
+3 1.5 0 min|d_s u| away from axis pts 3.283e-01  relative Morse coeff at p+,p-: 5.419e-01 9.733e-01  (off-diagonal Hess, should be ~0: 3.0e-15)
+3 1.5 90 min|d_s u| away from axis pts 1.656e-02  relative Morse coeff at p+,p-: 8.929e-01 6.909e-01  (off-diagonal Hess, should be ~0: 4.5e-15)
+3 2.4 0 min|d_s u| away from axis pts 1.409e-01  relative Morse coeff at p+,p-: 7.469e-01 1.046e+00  (off-diagonal Hess, should be ~0: 2.8e-15)
+3 2.4 90 min|d_s u| away from axis pts 6.125e-02  relative Morse coeff at p+,p-: 7.227e-01 5.280e-01  (off-diagonal Hess, should be ~0: 8.6e-15)
+2 1.6 60 crit h=0.05: 17  h=0.025: 17  min|tau| 3.010e-03  min|gradIm| 7.539e-01
+3 2.4 60 crit h=0.05: 58  h=0.025: 58  min|tau| 2.852e-04  min|gradIm| 5.270e-01
+3 1.5 60 crit h=0.05: 53  h=0.025: 53  min|tau| 1.263e-03  min|gradIm| 5.582e-01
+3 1.5 90 crit h=0.05: 60  h=0.025: 60  min|tau| 2.141e-02  min|gradIm| 5.395e-01
