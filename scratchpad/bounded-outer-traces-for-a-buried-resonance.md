@@ -1,0 +1,69 @@
+# Which bounded outer-wall probes can suppress a buried wall?
+
+Let \(K\Subset O\) be bounded smooth sound-soft domains in \(\mathbb R^n\), \(n\ge2\), with connected exteriors and connected \(O\). The inner material can have several components \(K_i\). Write \(\Gamma=\partial O,\ \Sigma=\partial K\), and fix \(k>0\). For a Herglotz wave \(H_g(x)=\int e^{ik\omega\cdot x}g(\omega)\,d\omega\), use the ordinary \(H^{1/2}\) wall trace norms. The angular density can be arbitrarily large and may be supported in any fixed nonempty open aperture.
+
+Suppose the inner traces tend to zero while the complete outer traces stay bounded. Their possible weak limits are **exactly** the finite-dimensional space
+\[
+ Z=\{\gamma_\Gamma w:\ w\in H^1(O),\ (\Delta+k^2)w=0,\ \gamma_\Sigma w=0\}.
+ \tag{1}
+\]
+Every such limit can also be reached in norm. In particular a local Helmholtz probe that suppresses the buried wall and has a nonzero limiting reading against the verified outer candidate's measured conormal exists precisely when that conormal does not annihilate \(Z\). Each such reading excludes the buried candidate for the original single plane at the original frequency. The proof below constructs strictly convex analytic pairs where this test works for **every** single incidence, the shell has an exact first excited Dirichlet eigenspace of dimension \(n\), and no nonzero entire Helmholtz wave vanishes on the inner wall. One exterior point and two angular averages evaluate the exclusion directly.
+
+## Both filled spectra constrain approximation of the incident plane trace
+
+Write \(E(V)=\ker(-\Delta^D_V-k^2)\) over the complex numbers. A solution \(w\) used in (1) restricts injectively to \(E(K_i)\) on each inner component by unique continuation in \(O\). Thus \(\dim Z\le\min_i\dim E(K_i)\). More precisely set \(X=\{w\text{ as in (1)}\}\) and \(J=X\cap E(O)\). Then \(\dim Z=\dim X-\dim J\). The quotient subtracts the modes invisible on both walls even when both filled solids resonate.
+
+For the specific target \(P_d=e^{ikd\cdot x}\), simultaneous approximation
+\[
+ H_{g_j}|_\Gamma\longrightarrow P_d|_\Gamma,\qquad
+ H_{g_j}|_\Sigma\longrightarrow0
+\]
+is possible exactly when some \(v\in E(O)\) has \(v|_\Sigma=-P_d|_\Sigma\). This follows by writing \(w=P_d+v\) in (1). The same condition applies if convergence on \(\Gamma\) is only weak. Both \(E(O)\) and every \(E(K_i)\) must then have dimension at least two. A real phase relation between the quadratures of \(v\) would force a real standing quadrature of \(P_d\) to vanish on a whole inner wall. For \(w\), a real phase relation in \(K_i\) would continue to \(O\) and force such vanishing on the whole outer wall. A compact smooth wall component cannot lie in the parallel zero hyperplanes of a standing plane wave. In particular even unlimited angular norm cannot achieve this localization at a simple filled resonance. These multiplicities concern the proposed probe; a physical scattering match itself requires no such resonance of the filled solids.
+
+There are at most \(2\min(\dim Z,\dim E(O))\) possible directions for this plane-trace approximation. Indeed, if \(M\) distinct plane waves have their traces in an \(h\)-dimensional space on one smooth wall, take their \(M\)-dimensional ambient span. A constant derivative transverse to a wall patch preserves that span. Taking both the trace and the trace of this derivative gives rank at most \(2h\), and its kernel vanishes by Cauchy uniqueness on the patch. Apply this on \(\Gamma\) to \(Z\), and on any \(\partial K_i\) to the restricted \(E(O)\).
+
+## Proof of the closure and the measured test
+
+On the solution space in \(H^1(O)\), let \(T w=(\gamma_\Gamma w,\gamma_\Sigma w)\). There is a constant \(C\) for which
+\[
+ \operatorname{dist}_{H^1(O)}(w,J)
+ \ \le C\big(\|\gamma_\Gamma w\|_{H^{1/2}}+
+                 \|\gamma_\Sigma w\|_{H^{1/2}}\big).
+ \tag{2}
+\]
+In fact the projection of \(w\) off \(E(O)\) in \(L^2(O)\) has \(H^1\) norm bounded by the first trace norm. Lift the trace by a bounded \(H^1\) lifting and invert the zero-Dirichlet variational operator on the orthogonal complement of its finite kernel, using the spectral gap. For the remaining component in \(E(O)\), its distance to \(J\) is bounded by its trace norm on \(\Sigma\), by finite dimensionality. The already bounded complementary component contributes at most a constant times the first trace norm to this estimate. This proves (2). Subtracting a suitable element of \(J\) leaves both traces unchanged. The adjusted probes therefore have a weakly convergent subsequence in \(H^1(O)\), proving that every weak limit in the assertion belongs to \(Z\).
+
+For the converse, Herglotz waves from the aperture are dense in the Helmholtz solution space in \(H^1(O)\). Here is the duality proof in all dimensions. An annihilating continuous functional on \(H^1(O)\) defines an \(H^{-1}(\mathbb R^n)\) source supported in \(\bar O\) by restriction. Its outgoing potential has zero far field first on the corresponding aperture by the plane-wave pairing, then everywhere by angular analyticity. Rellich and connected exterior make the potential zero outside \(\bar O\), so its restriction lies in \(H^1_0(O)\). Testing its distributional equation against an \(H^1\) extension of any interior solution, and then the interior equation against this zero-trace potential, gives a zero pairing. Complex conjugations can equivalently be placed in the test functional. Hahn–Banach gives the density. Continuous trace maps on both surfaces now give strong approximation of each pair in \(T(H^1(O)\cap\ker(\Delta+k^2))\). Together with (2), this also identifies the **entire closed space of pairs of traces**, including data nonzero on both walls. [Colton and Sleeman, Sobolev approximation theorem](https://doi.org/10.1017/S0013091500000626)
+
+For a verified outer candidate let \(q_O=\partial_{\nu_O}U_O\), the material-outward conormal of its total field under the prescribed plane. Use bilinear duality in the following formulas. In the normalization \(Q_O(e)=\int_\Gamma e^{-ike\cdot y}q_O(y)\,dS_y\), the experimentally given far field differs from \(Q_O\) by a known nonzero factor. Thus \(\int_\Gamma q_O H_g=\int g(e) Q_O(-e)\,de\) is a reading of that same column. If \(K\) matches, each such reading also equals \(\int_\Sigma q_K H_g\) and tends to zero whenever \(\gamma_\Sigma H_g\to0\). Conversely, a normalized nonzero limiting reading with bounded complete outer traces yields a member of \(Z\) with a nonzero pairing by weak compactness. A member of \(Z\) having such a pairing supplies a sequence by density. If \(Z=0\), every sequence with a fixed nonzero reading and vanishing inner trace must have **divergent outer trace norm**, even if normalization of the angular densities is unrestricted. With unbounded outer traces, further exclusions are possible through the range of the inner far-field operator. [Unrestricted receiver range and angular-norm costs](../Schiffer_Ansh/scratchpad/soft-herglotz-inner-wall-beams.md)
+
+## A resonant soft pair with an exterior point certificate in every dimension
+
+Scale first to \(k=1\). Let \(p(r)\) be the regular radial Helmholtz solution with \(p(0)=1\) and \(a\) its first positive zero. Start with \(K_0=B_a\). Let \(b\) be the first zero after \(a\) of the nontrivial order-one radial solution vanishing at \(a\). In \(a<r<b\) the first excited Dirichlet eigenvalue is exactly one, of multiplicity \(n\), and \(p(b)\ne0\).
+
+To verify the indexing, denote the next two zeros of \(p\) after \(a\) by \(a_1,a_2\). The order-one radial operator is the radial order-zero operator plus \((n-1)/r^2\). Its lowest Dirichlet eigenvalue on \((a,a_1)\) therefore exceeds one. The derivative \(p'\) solves the order-one equation and has one zero in each of \((a,a_1)\) and \((a_1,a_2)\). Indeed \((r^{n-1}p')'=-r^{n-1}p\) has strict sign in each interval, and Rolle gives the zero. The two order-one solutions are independent because \(p'(a)\ne0\). Sturm separation gives a zero of the one vanishing at \(a\) between these two derivative zeros. Consequently \(a_1<b<a_2\). At \(b\) only the radial ground state lies below one, by Sturm oscillation for the order-zero solution starting at \(a\). Higher angular orders add a strictly larger centrifugal potential than order one. The order-one harmonics \(\omega_1,\ldots,\omega_n\) give the complete eigenspace at one. [Bessel zeros and separation](https://dlmf.nist.gov/10.21)
+
+Choose \(z\) outside \(\overline B_{b+2}\). Write \(\Phi^+(x-z)\) for the outgoing fundamental solution of \(-\Delta-1\), and put
+\[
+ v_\epsilon(x)=p(|x|)+\epsilon\operatorname{Re}\Phi^+(x-z).
+ \tag{3}
+\]
+The real part has the static fundamental singularity at \(z\). For small real \(\epsilon\), the zero hypersurface close to \(r=a\) is a strictly convex analytic graph by the simple radial zero. Denote its filled interior by \(K_\epsilon\). The mode \(v_\epsilon\) is positive there: on a fixed inner compact ball use uniform positivity and in the remaining collar use its strictly negative radial derivative. It is the simple first eigenfunction. For \(\epsilon\ne0\) any entire Helmholtz solution vanishing on its wall restricts to a multiple of \(v_\epsilon\) inside. Continuation in \(\mathbb R^n\setminus\{z\}\) and the singularity at \(z\) force that multiple and the entire solution to be zero.
+
+Keep the shell's full first excited cluster at one by varying the outer radial graph near \(b\) with the \(n(n+1)/2\) independent quadratic heights \(\omega_i\omega_j,\ i\le j\). In the radial shell the outer conormals of an orthonormal basis of that cluster are a common nonzero multiple of the \(\omega_i\). The outer Hadamard derivative in height \(h\) is thus \(-c\int h\,\omega\omega^t\,d\omega,\ c>0\), which is an isomorphism from these quadratic heights onto the real symmetric matrices. A quadratic form vanishing on the sphere vanishes by homogeneity. In a real analytic orthonormal frame of the isolated spectral projection on the pulled-back shell, its cluster matrix is real analytic in \(\epsilon\) and the outer coefficients. Its baseline value is \(I_n\). The implicit function theorem fixes unique small outer coefficients giving the same \(I_n\) for every small \(\epsilon\). The separated spectral gaps persist. The resulting outer \(O_\epsilon\) stays strictly convex, analytic and strictly enclosing. [Analytic cluster matrix and localized Hadamard controls](local-deformations-at-an-actual-shell-doublet.md)
+
+For the unit incident plane of **any** direction \(d\),
+\[
+ B_\epsilon(d)=\int_{\partial O_\epsilon} v_\epsilon\,q_{O_\epsilon,d}\,dS
+\]
+is bounded away from zero uniformly in \(d\) for small \(\epsilon\). At zero it is \(p(b)\int_{\partial B_b}q_{B_b,d}\,dS\). The angular average of the incident plane is \(p(r)\); the average of the total outside the sphere is \(p(r)-p(b)h(r)/h(b)\), with \(h\) the outgoing radial solution. Its derivative at \(b\) is nonzero by the radial Wronskian. This value is direction independent, and \(p(b)\ne0\). Continuity of the pulled-back exterior conormal in the smooth deformations and the incident direction, and compactness of the sphere, give the uniform bound. The perturbed \(v_\epsilon\) belongs to the space in (1). Hence the original single-wave data separate the two obstacles in every direction, at the exact shell doublet in the plane and its full \(n\)-mode counterpart in higher dimensions. Dilation gives the pairs at each prescribed positive frequency. [Bessel–Hankel Wronskian](https://dlmf.nist.gov/10.5)
+
+The certificate has a direct exterior evaluation. Let \(A_s\) denote the reading of the measured column against the regular radial probe \(p(|x-s|)\), an angular average with a known phase. Write \(\operatorname{Im}\Phi^+(x-z)=c_n p(|x-z|)\) at \(k=1\), where \(c_n\) is the value of the imaginary part at the origin. This identity follows from the regular radial Bessel factor of the outgoing kernel. In the sign convention \(u^s(z)=-\int_{\partial O_\epsilon}\Phi^+(z-y)q_{O_\epsilon,d}(y)\,dS_y\), (3) gives
+\[
+                  B_\epsilon(d)=A_0-\epsilon u^s(z)-i\epsilon c_n A_z.
+\]
+The value at \(z\) is determined by the same far field in the common free exterior. A matching inner solid would give zero for exactly this expression, because (3) is zero on its wall. In fact one nonzero reading excludes *all* trial solids with walls in the zero set of (3) for which \(z\) belongs to the unbounded common exterior with the verified candidate. No nesting assumption is needed for that inference. For a planar numerical check, \(a=2.40482556\), \(a_1=5.52007811\), \(b=5.62740290\), \(a_2=8.65372791\); in the stated conormal normalization \(B_0=0.42762415-0.04625038i\).
+
+Alternatively approximate \(v_\epsilon\) throughout \(O_\epsilon\) by the Herglotz probes above. The same approximants work for every direction \(d\), with uniform convergence of their readings by the uniform conormal bound. Every sequence with vanishing inner traces and a nonzero limiting reading must have divergent angular \(L^2\) norm for \(\epsilon\ne0\). A bounded subsequence would have a weakly convergent angular density, whose limit gives a wave with zero inner trace and the same nonzero reading, contradicting the entire-solution exclusion. When the measured conormal annihilates \(Z\), other tests or further information about the geometry are needed for the unrestricted last pair.
+
+Liimatainen, Lin and Ola study a related planar interior Schrödinger problem. For each pair of configurations with different obstacles they construct an applied boundary datum that separates their Neumann measurements. Here the applied exterior plane is prescribed before the pair is tested. The probe changes the linear functional evaluated on that plane's receiver column. [Liimatainen, Lin and Ola, October 2026 preprint](https://arxiv.org/abs/2610.12206)
