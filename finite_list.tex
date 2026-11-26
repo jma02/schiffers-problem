@@ -37,6 +37,12 @@ points without a tangent, with no uniform bound on their number.
 In every dimension, for a fixed enclosure and fixed Lipschitz chart
 radius and slope, the logarithm of the list length is
 \(O((1+k)^{n-1})\), uniformly in the measured pattern.
+For compact solids equal to the closure of their interiors, with no
+boundary regularity, the list is at most countable. An infinite list
+would require infinitely many distinct continuations of the measured
+field on a set of volume at least that of one bounded chamber. In the
+variational class, ambiguity is equivalent to a compatibility condition
+between the unbounded chamber and a single adjacent bounded chamber.
 \end{abstract}
 
 \section{The finite-list theorem}
@@ -483,6 +489,296 @@ gives \(L_c-1\) strict increases of the exterior. All the corresponding
 chambers belong to that last connected candidate itself. The volume and
 spectral bounds follow in both cases from Lemma~\ref{lem:cost}.
 \end{proof}
+
+\section{Counting by continuation with no boundary regularity}
+\label{sec:rough-count}
+
+Consider all nonempty compact solids \(D=\overline{\interior D}\)
+with connected exterior. Use the variational sound-soft condition:
+each smooth compactly supported cutoff of the zero-extended physical
+total belongs to \(H^1_0(E_D)\). The total solves Helmholtz in \(E_D\)
+and its scattered part is outgoing. For this formulation on compact
+obstacles see \cite{CWS}. Wall values in this section are understood
+quasi-everywhere for local \(H^1\) capacity.
+
+A germ at \(x\) specifies an analytic solution in a neighborhood of
+\(x\), up to equality on a smaller neighborhood. Continue the measured
+exterior field along real paths, allowing zeros along the way. For each
+terminal germ \(V\) with \(V(x)\ne0\) form the real vector space of germs
+\(\operatorname{span}_{\R}\{\Re V,\Im V\}\). It has dimension two by
+continuation back to the traveling incidence. Write \(m(x)\) for the
+number of distinct such spaces. In particular, a change of real basis
+of the two quadratures contributes no additional count. Put
+\(G_F=\interior H_F\). Let \(W=W_{n,k}\) be the third-eigenvalue volume from
+Section~2. The elementary value \(2v_k\) also works throughout.
+
+\begin{theorem}\label{thm:rough-count}
+At a fixed \(k,d,F\) the list of variational solids above is at most
+countable. If the list is infinite, then
+\[
+       |\{x\in G_F:m(x)=\infty\}|\ \ge W .
+\]
+More quantitatively, if an integer \(q\ge1\) satisfies
+\begin{equation}\label{eq:germ-packing}
+       \int_{G_F}\min\{q,m(x)\}\,dx <qW ,
+\end{equation}
+then the entire list uses at most \(q-1\) geometrically distinct
+bounded chambers. Its length is at most
+\[
+       \sum_{j=0}^{\min(b,q-1)}\binom{q-1}{j},
+       \qquad b=\lceil |G_F|/W\rceil-1 .
+\]
+\end{theorem}
+
+\begin{proof}
+First consider a ball \(B\) carrying a nonvanishing analytic
+continuation \(V\). Suppose it agrees with \(U_D\) on an open subset
+of a component \(P\) of \(B\cap E_D\). By unique continuation it
+agrees throughout \(P\). On multiplying \(U_D\) by a cutoff supported
+in \(B\), one obtains an element of \(H^1_0(B\cap E_D)\) by cutting
+off its smooth exterior approximants. Restriction to \(P\) followed
+by zero extension is a contraction of this Sobolev space: it has this
+property on compact smooth tests and hence on their closure.
+Consequently \(\mathbf1_P U_D\in H^1_{\rm loc}(B)\) after zero
+extension. Division by \(V\) gives
+\(\mathbf1_P\in H^1_{\rm loc}(B)\). Its weak gradient is zero almost
+everywhere, so \(P\) has full measure in \(B\). A point of \(D\)
+inside \(B\) would put an open material subset there by regular
+closedness. Therefore \(B\subset E_D\) and \(U_D=V\) throughout \(B\).
+
+It follows by a chain of such balls that starting at a native
+nonzero germ, continuation along all paths of nonzero values recovers
+exactly its physical chamber and its single-valued field. The
+converse inclusion uses paths in the chamber itself. In particular
+two native chambers that share one germ are the very same chamber
+with the same field. Applied at infinity this also proves that
+\(\A_F\) and its compact complement \(H_F\) are common to all the
+rough candidates.
+
+More generally suppose the germs of two native fields span the same
+real two-plane at a common nonzero point. A fixed invertible real
+matrix transforms the quadratures of the second into those of the
+first near that point. The transformed field still solves Helmholtz,
+has variational zero trace, and has exactly the same nonzero set as
+the second field. The ball argument therefore identifies the two
+spatial chambers, even if the native fields on them differ.
+
+On a bounded native chamber \(A\), both real quadratures belong to
+\(H^1_0(A)\). Indeed take a compact spatial cutoff equal to one near
+\(H_F\). Each cutoff quadrature vanishes quasi-everywhere outside
+the open nonzero set in \(E_D\), by the variational condition on
+\(D\) and interior analyticity. The zero-set characterization of
+\(H^1_0\) and component restriction give the assertion. Independence
+and the simple ground state give \(\lambda_3^D(A)\le k^2\) as in
+Lemma~\ref{lem:cost}. Thus \(|A|\ge W\), and a candidate has at most
+\(b\) bounded chambers since they and the nonempty material interior
+are disjoint open subsets of \(G_F\).
+
+There are only countably many native chamber labels. Choose a
+rational point inside a chamber and continue the measured solution
+to it along an exterior path, allowing zeros along this path. Cover
+the path by a finite chain of overlapping balls of rational centers
+and radii contained in that exterior. One can start in a fixed
+far-field ball since \(H_F\) is compact. A chain and a rational
+endpoint specify at most one terminal germ: consecutive balls have
+connected overlap, and analytic extension on each is unique.
+Each candidate is determined by its finite set of bounded chamber
+labels. Indeed its exterior is the interior of the closure of their
+union with \(\A_F\), because its nonzero set is dense in its exterior
+and that exterior is regular open. The family of finite subsets of a
+countable set is countable.
+
+Each candidate is determined even by the spatial chambers alone. Choose
+one native field per distinct spatial chamber. Where these chambers
+overlap their two-planes must be distinct. The sets \(\{m\ge j\}\)
+are open: on a common ball a constant change of basis valid on any
+open subball would extend throughout by unique continuation. Shrink
+the ball to keep each of the finitely many fields nonzero.
+For any \(q\) distinct bounded spatial chambers \(A_i\),
+\[
+ qW\le\sum_{i=1}^{q}|A_i|
+    =\int_{G_F}\sum_{i=1}^{q}\mathbf1_{A_i}
+    \le\int_{G_F}\min\{q,m(x)\}\,dx .
+\]
+This proves the finite bound. If there are infinitely many candidates
+there are infinitely many spatial chambers. For any sequence of distinct
+ones each tail union has volume at least \(W\) in the bounded \(G_F\).
+Their decreasing intersection still has volume at least \(W\), and
+each of its points carries infinitely many distinct two-planes.
+\end{proof}
+
+In particular, finitely many quadrature two-planes almost everywhere in
+\(G_F\) suffice for a finite list, without a uniform bound on their
+number. This also follows from dominated convergence applied to
+\(\min\{q,m\}/q\). One can discard impossible germs before applying
+\eqref{eq:germ-packing}. Starting at a nonzero germ, continue it along
+all paths of nonzero values. To represent a bounded physical chamber
+the result must be single-valued, occupy a bounded set \(A\subset H_F\),
+and have both quadratures in \(H^1_0(A)\). Keeping only the germs
+that pass these tests preserves the proof. The retained count is
+measurable since a retained germ supplies the same chamber throughout
+its open nonzero continuation. In particular if the union of these
+possible chambers has volume less than \(W\), the datum determines
+the solid uniquely even in the rough class.
+
+In fact the packing inequality holds for all the retained chambers
+themselves. If two retained fields span the same real two-plane of
+germs at one common point, their invertible change of real basis
+continues in both directions along exactly the same nonzero paths.
+Thus they give the same chamber and the same plane on it. Every
+retained field has two independent Dirichlet quadratures, so each
+distinct pair of a chamber and a quadrature plane costs at least \(W\)
+in the same integral. This conclusion does not require knowing which
+retained chambers are realized.
+
+The case \(q=2\) gives a test for the last two smooth candidates.
+If
+\[
+ |\{m\ge1\}\cap G_F|+|\{m\ge2\}\cap G_F|<2W ,
+\]
+there is at most one possible spatial chamber occurring in addition
+to \(\A_F\) among all realizations. Thus if there are two distinct
+solids, exactly one has a bounded chamber, and the other must be
+\[
+       D_0=\R^n\setminus\interior\overline{\A_F}.
+\]
+They are nested since the two possible nonzero sets are ordered by
+inclusion. In particular, for data attained in the
+\(C^{1,\mathrm{Dini}}\) class, failure of \(D_0\) to have the required
+boundary regularity certifies uniqueness in that class under the
+displayed inequality. The same test works with the retained count.
+
+\paragraph{An exact test at the first crossing.}
+Write \(U_\infty\) for the measured total on \(\A_F\) and
+\(T_\infty=\mathbf1_{\A_F}U_\infty\) for its zero extension. At a
+regular first crossing the exterior germ continues across an open
+smooth zero hypersurface, with \(\A_F\) on one side and nonzero values
+on the other. Continue the latter germ along all nonzero paths.
+Consider each resulting single-valued bounded chamber \(A\subset G_F\)
+with field \(V\in H^1_0(A)\), and form
+\[
+ E=\interior\overline{\A_F\cup A},\qquad
+ T=T_\infty+\mathbf1_A V .
+\]
+\begin{corollary}\label{cor:first-crossing}
+The variational list contains two or more solids if and only if at
+least one such crossing satisfies
+\begin{equation}\label{eq:seam}
+  (\Delta+k^2)T_\infty+(\Delta+k^2)(\mathbf1_A V)=0
+                    \quad\hbox{as distributions in }E .
+\end{equation}
+Then \(D_0\) and \(\R^n\setminus E\) are distinct realizations.
+Under \eqref{eq:germ-packing} with \(q=2\), two smooth realizations
+exist exactly when such a crossing exists and both resulting solids
+have the required boundary regularity.
+\end{corollary}
+\begin{proof}
+For any realizing \(D\), regular openness gives
+\(\interior\overline{\A_F}\subset E_D\). The native field agrees
+there almost everywhere with \(T_\infty\), since every other open
+chamber misses \(\overline{\A_F}\). Compact cutoffs of \(T_\infty\)
+belong to \(H^1_0(\A_F)\) by the component restriction used above.
+Thus \(D_0\) always realizes the datum. Its exterior is connected
+by density of the connected \(\A_F\).
+
+A different realization has a bounded chamber. A path in its connected
+exterior from the unbounded chamber to a bounded one can be perturbed
+to cross the analytic zero set along its regular hypersurface pieces.
+Indeed a locally finite stratification of the real analytic zero set
+\cite[Corollary~2.11]{BM}
+has strata of codimension at least two off the open hypersurface
+pieces. Inside the exterior one can avoid these smaller strata and
+cross the others transversely on a compact path. At the first crossing
+into a different chamber the nonzero continuation recovers that entire
+bounded chamber \(A\) by the ball argument. Regular openness again
+gives \(E\subset E_D\), and the native field equals \(T\) almost
+everywhere there. This proves \eqref{eq:seam}.
+
+Conversely \(E\) is connected: the crossing ball joins its two
+chambers and their union is dense in \(E\). Each compact cutoff of
+\(T\) belongs to \(H^1_0(E)\) by zero extension from the two chambers.
+Equation~\eqref{eq:seam} makes \(T\) a weak Helmholtz solution in
+\(E\). It has the prescribed incident and outgoing parts near infinity.
+The complementary solid is compact and regular closed. It is
+nonempty, since an entire outgoing scattered field would vanish,
+whereas a nonempty regular closed solid cannot produce zero far field.
+Indeed in that case its exterior total would be the nonvanishing plane
+wave, and the ball argument would continue it through the solid.
+The two exteriors differ on the open set \(A\). The \(q=2\) conclusion
+follows from the bound of two on the total number of solids.
+\end{proof}
+
+The terms in \eqref{eq:seam} are determined by the continued fields.
+Their supports lie on the two chamber frontiers. On a smooth internal
+interface the equation asks that the two outward normal derivatives
+sum to zero. Continuation through the chosen entrance supplies this
+equality there.
+
+For a uniqueness test one can count only the retained chambers entered
+directly from \(\A_F\). Let \(m_1(x)\) count their distinct quadrature
+planes at \(x\). If
+\[
+          \int_{G_F}\min\{2,m_1(x)\}\,dx<2W ,
+\]
+the packing argument permits at most one such chamber. Once one
+retained first crossing has been found, it suffices to exhibit a
+single \(\phi\in C^\infty_c(E)\) with
+\[
+       \int_{\A_F}U_\infty(\Delta+k^2)\phi\,dx
+           +\int_A V(\Delta+k^2)\phi\,dx\ne0 .
+\]
+to certify uniqueness for the whole rough list. Indeed every ambiguity
+would give a two-chamber realization by Corollary~\ref{cor:first-crossing}.
+No other first chamber is possible, so that realization must have \(E\)
+as its exterior and contain this particular entrance ball in its fluid.
+Continuation from \(\A_F\) there fixes \(V\) on all of \(A\), including
+its choice of real basis.
+Conversely, if every such test vanishes, the two displayed solids
+really do produce the same datum. In particular two regular entrances
+into this same \(A\) giving different germs inside it would already
+certify a singleton. The count and the continued germs in these
+criteria refer to the exact datum.
+
+For any finite collection of retained chambers there is also a linear
+test for a proposed list member. Select pairwise disjoint spatial
+chambers \(A_1,\ldots,A_s\), one retained quadrature plane on each,
+and form \(E=\interior\overline{\A_F\cup\bigcup_i A_i}\). Require
+that \(E\) be connected. For a field \(f\) on one chamber let
+\(B_E f=(\Delta+k^2)\widetilde f|_E\), where \(\widetilde f\) is
+its zero extension. Choose real bases \(v_{i1},v_{i2}\) of the
+selected planes. The \(2s\) distributions \(B_E v_{ij}\) are
+linearly independent over \(\R\): a combination with zero image
+would solve Helmholtz on \(E\) and vanish in \(\A_F\), and then
+independence follows on each of the disjoint chambers. Append the
+two distributions \(B_E\Re U_\infty,B_E\Im U_\infty\).
+The selected chambers and planes realize the datum precisely when
+the joint rank is \(2s\). Indeed the rank condition cancels the
+exterior source terms by real linear combinations of the selected
+fields. Their sum gives the two quadratures of a weak solution on
+\(E\), with zero Dirichlet trace and the prescribed field near
+infinity. On each \(A_i\) the resulting two quadratures are
+independent by continuation to the traveling incidence. Conversely
+the two native quadratures provide these cancellations. Thus when
+\eqref{eq:germ-packing} gives a finite retained collection, the test
+characterizes all members using only that collection and the exterior
+field. At \(s=1\), a nonzero determinant of order three obtained by
+evaluating three of the four distributions on three real compact
+smooth tests witnesses failure of the rank condition.
+
+A failure of current conservation gives a further exclusion at the
+same prescribed wave. For a native bounded chamber the current
+\(\mathbf1_A\operatorname{Im}(\overline U\nabla U)\) extended by zero
+has zero distributional divergence in \(\R^n\). This follows by taking
+the imaginary part of the weak eigenfunction equation tested against
+\(\phi U\), for each real compact smooth \(\phi\). If the continued
+germ gives nonzero flux through a smooth closed reporting surface
+on which this extended current is continuous in a collar, the chamber
+is impossible. The conclusion also holds if the surface is wholly
+inside a nonzero continuation from the proposed entrance. At a regular
+entrance from the common exterior, a free neighborhood would realize
+that particular germ, so this test forces the entrance point to belong
+to every candidate. For a general datum it remains possible that a
+bounded continuation passes the tests.
 
 \section{Separation of the extrema of a measured quadrature}
 
@@ -1230,6 +1526,9 @@ arXiv:1410.1816.
 \bibitem{BP} L. Brasco and A. Pratelli,
 \href{https://cvgmt.sns.it/media/doc/paper/1034/brascopratelli_SI_revised.pdf}{Sharp stability of some spectral inequalities},
 \emph{Geom. Funct. Anal.} \textbf{22} (2012), 107--135.
+\bibitem{BM} E. Bierstone and P. D. Milman,
+\href{https://doi.org/10.1007/BF02699126}{Semianalytic and subanalytic sets},
+\emph{Publ. Math. IH\'ES} \textbf{67} (1988), 5--42.
 \bibitem{Bucur} D. Bucur,
 \href{https://cvgmt.sns.it/media/doc/paper/1792/lbk-bucur.pdf}{Minimization of the \(k\)-th eigenvalue of the Dirichlet Laplacian},
 \emph{Arch. Ration. Mech. Anal.} \textbf{206} (2012), 1073--1083.
@@ -1239,6 +1538,10 @@ arXiv:1410.1816.
 \bibitem{CS} D. Colton and B. D. Sleeman,
 \href{https://doi.org/10.1093/imamat/31.3.253}{Uniqueness theorems for the inverse problem of acoustic scattering},
 \emph{IMA J. Appl. Math.} \textbf{31} (1983), 253--259.
+\bibitem{CWS} S. N. Chandler-Wilde and S. Sadeghi,
+\href{https://arxiv.org/abs/2601.19456}{Integral equation methods for
+scattering by general compact obstacles: wavenumber-explicit estimates},
+arXiv:2601.19456.
 \bibitem{Gintides} D. Gintides,
 \href{https://doi.org/10.1088/0266-5611/21/4/001}{Local uniqueness for the inverse scattering problem in acoustics via the Faber--Krahn inequality},
 \emph{Inverse Problems} \textbf{21} (2005), 1195--1205.
