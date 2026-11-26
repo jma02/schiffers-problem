@@ -27,20 +27,24 @@ candidates the corresponding lower bound is \(L_c-1\). Each such component
 supports two independent Dirichlet eigenfunctions at the measurement
 frequency squared. This gives an upper bound on list length in terms of the
 volume hidden from the unbounded nonzero component of the measured field.
+A second list bound compares the measured scattered power with the
+total-field energy in the regions hidden from the common exterior.
 A further bound uses the locations of possible extrema of its real
 quadratures. Each bounded chamber requires opposite extrema at least
 half a wavelength apart. Any ambiguity also forces a positive volume
 where the scattered amplitude exceeds the incident amplitude. Every
-planar ambiguity chamber has diameter greater than \(7.47/k\). In the plane the same bounds hold for Lipschitz walls with a tangent at
-every point. Finiteness still holds when each wall has finitely many
+planar ambiguity chamber has diameter greater than \(7.47/k\). In the plane
+the chamber-count and volume bounds hold for Lipschitz walls with a
+tangent at every point. Finiteness still holds when each wall has finitely many
 points without a tangent, with no uniform bound on their number.
 In every dimension, for a fixed enclosure and fixed Lipschitz chart
 radius and slope, the logarithm of the list length is
 \(O((1+k)^{n-1})\), uniformly in the measured pattern.
 For compact solids equal to the closure of their interiors, with no
 boundary regularity, the list is at most countable. An infinite list
-would require infinitely many distinct continuations of the measured
-field on a set of volume at least that of one bounded chamber. In the
+would require infinitely many distinct real spans of the two continued
+quadratures on a set whose volume reaches the universal lower bound for
+a chamber. In the
 variational class, ambiguity is equivalent to a compatibility condition
 between the unbounded chamber and a single adjacent bounded chamber.
 \end{abstract}
@@ -145,6 +149,14 @@ With uniform charts an alternative proof gives an explicit distance
 between any two distinct candidates. It applies the local Dirichlet
 eigenvalue argument of \cite{SU,Gintides} to the thin region between
 nearby walls.
+
+Theorem~\ref{thm:optical-list} gives a different count using the
+amplitude of the measured wave. In any family of \(L\) candidates,
+let \(s\) be the largest number that share a material component.
+The fields in the regions
+hidden from their common exterior must account for \(L-s\) copies
+of the measured scattered power. For connected candidates this
+gives a uniqueness criterion even when their walls cross.
 
 Global single-wave uniqueness has also been claimed for connected
 boundaries in dimension three \cite{Ramm16,Ramm24}. The far-source step
@@ -630,6 +642,159 @@ retained field has two independent Dirichlet quadratures, so each
 distinct pair of a chamber and a quadrature plane costs at least \(W\)
 in the same integral. This conclusion does not require knowing which
 retained chambers are realized.
+
+\paragraph{Counting smooth choices of chambers.}
+Wall regularity imposes simultaneous equations on the entire list.
+Let \(A_1,\ldots,A_M\) be distinct retained spatial chambers covering
+all bounded chambers of all admissible realizations. For example,
+\eqref{eq:germ-packing} applied to the retained count supplies a finite
+collection. A realization selects a vector \(x\in\{0,1\}^M\) with at
+most \(b\) ones, where \(b\) is as in Theorem~\ref{thm:rough-count}.
+Its selected chambers are disjoint. Interior analyticity gives
+\begin{equation}\label{eq:chamber-indicators}
+  \mathbf1_{E_D}=\mathbf1_{\A_F}+\sum_{j=1}^M x_j\mathbf1_{A_j}
+  \quad\text{almost everywhere}.
+\end{equation}
+The vector determines \(D\) by regular openness. Unselected chambers
+may overlap any of the selected ones.
+
+At a point \(p\in\R^n\) choose any bounded even function \(g\) of
+integral zero on the unit ball. For an open set \(A\) observe the
+function of scale
+\[
+  T_{p,g}(A)(s)=\int_{B_1}g(y)\mathbf1_A(p+sy)\,dy,\qquad 0<s<1.
+\]
+Identify two such functions if their difference tends to zero as
+\(s\downarrow0\). For \(C^{1,\mathrm{Dini}}\) candidates we may instead
+require that the difference also be integrable in absolute value for
+the measure \(ds/s\). For any collection of choices of \(p,g\), write
+\(T(A)\) for the vector of the resulting equivalence classes.
+
+\begin{corollary}\label{cor:smooth-chamber-rank}
+Write \(r=\dim\operatorname{span}\{T(A_1),\ldots,T(A_M)\}\).
+The number of matching smooth candidates is at most
+\[
+             \sum_{j=0}^{\min(b,M-r)}\binom{M-r}{j}.
+\]
+More generally, even for a countable covering collection, two
+distinct smooth realizations require disjoint finite index sets
+\(I,J\), at least one nonempty, with \(|I|,|J|\le b\) and
+\(\sum_{i\in I}T(A_i)=\sum_{j\in J}T(A_j)\).
+\end{corollary}
+
+\begin{proof}
+In the interior of the fluid or the material the integral for \(E_D\)
+is zero at all sufficiently small scales. At a wall its tangent
+half-space takes half of the integral of an even function, hence
+also zero. The rescaled graph differs from this half-space in a set
+of volume \(o(1)\). For a Dini wall this volume is at most
+\(C\omega(Cs)\) in a fixed local chart, by integrating the gradient
+modulus along segments from the point of tangency. This proves
+\(T(E_D)=0\) with either specified equivalence. Applying \(T\)
+to \eqref{eq:chamber-indicators} yields
+\(\sum_j x_j T(A_j)=-T(\A_F)\). Choose \(r\) independent columns.
+The choices on the other \(M-r\) chambers determine the coefficients
+on these \(r\) columns, and at most \(b\) of the free choices can be
+one. For a countable collection, subtract the two finite selections
+and cancel their common chambers.
+\end{proof}
+
+Thus even a one-dimensional kernel certifies a singleton if its
+generator has two nonzero coordinates of different absolute values.
+At the other extreme a region bounded entirely by smooth disjoint
+walls has zero column in the ordinary tangent test. In particular
+this test alone leaves room for a smooth nested pair.
+
+One can check the half-space condition more precisely for each
+surviving selection of pairwise disjoint chambers. Let \(d_s,m_s\)
+be the mean of the right side
+of \eqref{eq:chamber-indicators} and its first vector moment on the
+rescaled unit ball, both normalized by \(|B_1|\). At each point
+their limits must be \((0,0),(1,0)\), or
+\((1/2,c\nu)\) for a unit vector \(\nu\), where
+\(c=|B_1|^{-1}\int_{B_1}(y_1)_+\,dy\). The last condition
+recovers the inward fluid normal. Indeed for an indicator \(f\)
+on \(B_1\) with moment \(m\),
+\[
+ c-m\cdot\nu=\frac1{|B_1|}\int_{B_1}|y\cdot\nu|\,
+            |f(y)-\mathbf1_{\{y\cdot\nu>0\}}|\,dy .
+\]
+If the left side tends to zero, removing a slab of arbitrarily small
+width around the tangent plane gives convergence in \(L^1(B_1)\)
+to the half-space. For instance, at a planar vertex three alternating
+sectors of opening \(\pi/3\) give zero for every even mean-zero
+integral. Their density is \(1/2\) and their first moment is zero,
+which rules out a smooth wall there.
+
+The shapes of the tangent half-spaces also improve the count before
+individual selections are known. Fix points \(p_1,\ldots,p_s\) and,
+at each point, a sequence of scales decreasing to zero. Pass to a
+subsequence so that the rescaled indicators of \(\A_F,A_1,\ldots,A_M\)
+have simultaneous weak-* limits in \(L^\infty(B_1)\), denoted by
+\(f_{i0},f_{i1},\ldots,f_{iM}\) at \(p_i\). Start with the kernel
+\(K_0\subset\R^M\) of the equations in Corollary~\ref{cor:smooth-chamber-rank}
+(or take \(K_0=\R^M\)). Set
+\[
+ K_i=\bigl\{v\in K_{i-1}:\ \textstyle\sum_j v_j f_{ij}=0\bigr\},
+ \qquad t_i=\dim K_{i-1}-\dim K_i .
+\]
+
+\begin{corollary}\label{cor:tangent-list}
+If \(\int_{B_1} f_{i0}>0\) at every selected point, the smooth list
+has length at most
+\[
+    \left(\prod_{i=1}^s (t_i+1)\right)
+      \sum_{j=0}^{\min(b,\dim K_s)}\binom{\dim K_s}{j}.
+\]
+At a point where \(\int f_{i0}=0\) the factor
+\(\max(t_i+1,2t_i)\) always suffices.
+\end{corollary}
+
+\begin{proof}
+Group the surviving selections by their fluid tangents at the first
+\(i-1\) points. Within each group their differences belong to \(K_{i-1}\).
+Their limiting fluid profiles \(f_{i0}+\sum_j x_j f_{ij}\) at \(p_i\)
+therefore lie in an affine space of dimension at most \(t_i\).
+By smoothness each profile \(f\) is zero, one, or the indicator of a
+centered half-space. The signed profiles \(2f-1\) lie on the axes
+given by the constant function and the functions
+\(\operatorname{sgn}(y\cdot\nu)\), one axis for each unoriented tangent
+plane. Any finite choice of these axes is linearly independent.
+Indeed each sign function has a jump across a patch of its own plane
+away from all the others, which forces its coefficient in a relation
+to vanish. If \(\int f_{i0}>0\), all the fluid profiles dominate the
+same nonzero nonnegative function \(f_{i0}\). Hence their signed
+profiles contain no opposite pair. They are then affinely independent,
+so there are at most \(t_i+1\). Without that common fluid, an opposite
+pair puts zero in the affine space of signed profiles, which can then
+contain at most \(t_i\) axes and \(2t_i\) signed profiles. Multiply
+the numbers of possible successive choices. Within each final group,
+a coordinate projection onto \(\dim K_s\) coordinates is injective,
+giving the remaining binomial factor.
+\end{proof}
+
+For example, if the last two free coordinates are both distinguished
+at one point of positive common fluid density, their contribution
+to the bound is at most three. Two independent binary choices would
+give four. If a single signed difference \(z\) of selections is left,
+one can test it directly at any point \(p\). Set
+\(g_s(y)=\sum_j z_j\mathbf1_{A_j}(p+sy)\), and write
+\(\langle\cdot\rangle\) for the mean on \(B_1\).
+A necessary condition for ambiguity is
+\[
+ (2\langle g_s\rangle)^2+c^{-2}|\langle y g_s\rangle|^2
+       -4\sin^2\!\left(\tfrac{\pi}{2}\langle|g_s|\rangle\right)
+       \longrightarrow 0 .
+\]
+Indeed encode a fluid tangent \(f\) by the unit vector
+\((2\langle f\rangle-1,c^{-1}\langle yf\rangle)\). The empty and full
+tangents give the two poles, and a half-space gives \((0,\nu)\).
+For any two tangents, the fraction of \(B_1\) on which they differ
+is the angle between their vectors divided by \(\pi\). For half-spaces
+this follows by rotational invariance, and for a constant tangent it
+follows by counting the occupied volume. The formula is the squared
+chord length, using convergence of both exterior indicators in \(L^1\).
+One failure at one point eliminates every pair with that difference.
 
 The case \(q=2\) gives a test for the last two smooth candidates.
 If
@@ -1226,6 +1391,340 @@ sum. Convexity of \(s^{-\beta_n}\) and disjointness give
 This bounds \(b\) in the comparison tree. In particular,
 \(k^n P<c_n(v_k/|H_F|)^{\beta_n}\) forces a singleton even for
 arbitrary Lipschitz candidates, by the zero-chamber argument above.
+
+\paragraph{The amount of excess forced by a measured entrance.}
+The field on an entrance patch fixes an absolute scale for the
+preceding estimate. Let \(A\) be a possible bounded chamber of volume
+\(V\), let \(U\in H^1_0(A)\) be its nonzero complex Dirichlet field at
+\(k^2\), and put \(p=e^{ikd\cdot x}\), \(w=U-p\). Given a real smooth
+cutoff \(\chi\), let \(h\) be harmonic in \(A\) with
+\(h-\chi\in H^1_0(A)\). Define the complex conormal moment
+\[
+ J_\chi=\int_A
+    \bigl(\nabla U\cdot\nabla(\bar p\chi)-k^2U\bar p\chi\bigr)\,dx .
+\]
+For \(\chi\) supported in a ball meeting only a smooth entrance patch,
+this is the integral of \(\chi\bar p\,\partial_{\nu_A}U\) over that
+patch, with normal outward from the chamber. Continuation from
+\(\A_F\) fixes it at a first entrance. Some such moment is nonzero
+on every open regular entrance by Cauchy uniqueness.
+
+For any cutoff with \(J_\chi\ne0\), set
+\[
+ t=\frac{|J_\chi|}{2k\|\partial_dh\|_{L^2(A)}},\qquad
+ \alpha(V)=H_nc_n(v_k/V)^{\beta_n}.
+\]
+Every match requires the following lower bound at the original wave:
+\begin{equation}\label{eq:entrance-excess}
+ \int_A (|w|^2-1)_+\,dx
+ \ \ge\ \alpha(V)\left(t^2+\frac{2t}{\sqrt{H_nk^n}}\right).
+\end{equation}
+Indeed the eigenfunction equation permits replacing \(\chi\) by
+\(h\) in \(J_\chi\). Write \(v=\bar p U\in H^1_0(A)\).
+Expanding the gradients, using \(\int_A\nabla v\cdot\nabla h=0\)
+and integrating \(h\partial_d v\) by parts gives
+\[
+             J_\chi=2ik\int_A v\,\partial_dh,\qquad
+             \|U\|_{L^2(A)}\ge t.
+\]
+The proof of Theorem~\ref{thm:opposed}, before its last division by
+the heat bound, gives
+\(\|(\Re v)_-\|_2^2\ge\alpha(V)\|U\|_2^2\). On \(\{\Re v<0\}\),
+\(|w|^2-1=|U|^2+2(\Re v)_-\). Since
+\(\|U\|_\infty\le\sqrt{H_nk^n}\|U\|_2\), integration gives
+\eqref{eq:entrance-excess}. The weaker denominator
+\(2k\|\nabla\chi\|_{L^2(\R^n)}\) also works for compactly supported
+cutoffs, by the Dirichlet principle. This version uses only an
+entrance moment and an upper bound on the chamber volume. The lower
+bounds add over disjoint selected chambers.
+
+There is also a bound independent of the gradients of the cutoff.
+Normalize \(0\le\chi\le1\). On every component where \(h\) is
+nonconstant, \(s=\sin(\pi h)>0\) is a positive solution of
+\(-\Delta s=\pi^2|\nabla h|^2s\). For a compact smooth test \(u\),
+expanding \(\int s^2|\nabla(u/s)|^2\ge0\) gives
+\(\pi^2\int|u|^2|\nabla h|^2\le\int|\nabla u|^2\).
+Density and Fatou give the inequality for \(U\); on components where
+\(h\) is constant the left side vanishes. Since
+\(\|\nabla U\|_2=k\|U\|_2\), the moment identity above gives
+\[
+ |J_\chi|\le 2k\sqrt V\,\|U\nabla h\|_2
+       \le \frac{2k^2}{\pi}\sqrt V\,\|U\|_2 .
+\]
+Thus \(\pi|J_\chi|/(2k^2\sqrt V)\) can always be used for \(t\).
+
+In particular consider a strictly nested matching pair \(K\subset
+\interior D\) with smooth walls, and use \(A=\interior D\setminus K\).
+The Dirichlet estimate and the calculation apply to this whole
+difference even if it has several components or interior zeros.
+Take \(\chi=1\) near \(\partial D\) and zero near \(K\). With the
+far-field normalization of Section~1 the outgoing flux is
+\[
+   Q=k\int_{\sphere}|F|^2
+     =\operatorname{Im}\int_{\partial D}\bar w\,\partial_\nu w
+     =-\operatorname{Im}J_\chi>0 .
+\]
+Here \(w=-p\) on \(\partial D\) and the incident plane has zero net
+flux through the closed wall. Consequently \eqref{eq:entrance-excess}
+holds with \(t=\pi Q/(2k^2\sqrt V)\). Replacing \(V\) throughout
+by \(|G_F|\) gives a positive lower bound determined by the original
+datum for every strictly nested pair, even when both selections
+survive the smooth tangent tests.
+
+More generally, let \(K_0,\ldots,K_m\) be a chain in this list with
+\(K_{j-1}\subset\interior K_j\), and write \(S=\interior K_m\setminus
+K_0\). The innermost physical field \(U_0=p+w_0\) agrees on each
+layer with the smaller member's field there. Each layer of volume
+\(V_j\) carries the same flux \(Q\) and hence has squared total-field
+norm at least \((\pi Q/(2k^2))^2/V_j\). Summing and using
+\(\sum_j V_j^{-1}\ge m^2/|S|\) gives
+\[
+   m^2\le \frac{4k^4 |S|}{\pi^2 Q^2\,\alpha(|S|)}
+               \int_S (|w_0|^2-1)_+\,dx .
+\]
+This bounds the length of a strict inclusion chain at the prescribed
+wave. The comparison tree also counts incomparable members.
+
+\paragraph{An optical bound for a whole list.}
+The same estimate applies to incomparable members. Let
+\(D_1,\ldots,D_L\) be distinct admissible realizations of the given
+pattern, with exterior fields \(U_i\). Let \(O\) be the unbounded
+component of \(\bigcap_i E_{D_i}\), and set
+\[
+ C_i=E_{D_i}\setminus\overline O,\qquad V_i=|C_i|.
+\]
+Let \(s\) be the largest number of members sharing any one material
+component. For distinct connected members \(s=1\).
+
+\begin{theorem}\label{thm:optical-list}
+With \(Q=k\int_{\sphere}|F|^2>0\), one has
+\begin{equation}\label{eq:optical-list}
+ (L-s)Q\ \le\ \frac{2k^2}{\pi}
+                    \sum_{i=1}^L\sqrt{V_i}\,\|U_i\|_{L^2(C_i)} .
+\end{equation}
+In particular set \(G=G_F\) and, for each candidate, put
+\[
+   a_D=\frac{2k^2}{\pi Q}\sqrt{|G\cap E_D|}\,
+                   \|U_D\|_{L^2(G\cap E_D)}.
+\]
+Over the entire connected list,
+\(\sum_D (1-a_D)_+\le1\). Consequently, if \(a<1\) bounds all
+the \(a_D\), the connected list has at most
+\(\lfloor1/(1-a)\rfloor\) members. A bound \(a<1/2\) forces at
+most one. An upper envelope of the amplitudes of the reachable
+germs in \(G\) may be used to bound all the norms.
+\end{theorem}
+
+\begin{proof}
+Write \(U\) for the common field on \(O\), \(T=\mathbf1_O U\), and
+\(\mu=(\Delta+k^2)T\). Every point of \(\partial O\) is on a native
+wall, so \(U\) extends there by zero. The gradient on \(O\) extends
+continuously to the frontier using any native field, by the Dini
+boundary regularity used in Lemma~\ref{lem:patch}. Denote the common
+gradient by \(g\). The zero extension of \(U_i|_{C_i}\) has compact
+support and belongs to \(H^1_0(C_i)\) upon restriction. Indeed the
+field is continuous and zero on \(\partial C_i\); truncating the real
+and imaginary parts away from zero approximates them in \(H^1(C_i)\)
+by functions compactly supported in \(C_i\). The same local argument
+on \(O\) justifies \(\nabla T=\mathbf1_O\nabla U\). Its frontier
+has Lebesgue measure zero since it lies in finitely many walls.
+
+We identify the support of \(\mu\) that carries flux. At \(p\in
+\partial O\) call \(D_i\) an owner if \(p\in D_i\). Every owner
+has \(p\) on its wall. If \(g(p)\ne0\), fix a real quadrature with
+nonzero gradient. Each owner's normal is parallel to that gradient
+by the zero trace. Two opposite fluid normals are impossible. In
+coordinates over their common tangent plane, their joint fluid lies
+between two graphs. A vertical interval through a nearby point of
+\(O\) joins these graphs in their unbounded pair exterior. The chosen
+quadrature of the lower-wall field vanishes at both ends by agreement
+in the interval, although its vertical derivative has one strict
+sign near \(p\). For aligned fluid normals the common epigraph of
+the two graphs is connected and meets \(O\), so it lies in their
+unbounded pair exterior. If the graphs differ, the lower-wall field
+again vanishes at both heights along a vertical segment in its fluid
+closure, with the same contradiction. Thus the owners share a wall
+patch and, by Lemma~\ref{lem:patch}, a whole material component.
+In a smaller box \(O\) occupies exactly the common fluid side of
+this patch, since all nonowners have fluid neighborhoods of \(p\).
+
+On these regular patches integration by parts identifies \(\mu\)
+with the inward fluid derivative times surface measure. It gives no
+additional source on the compact set \(Z=\{p\in\partial O:g(p)=0\}\).
+Indeed the \(2\epsilon\)-neighborhood of \(Z\) has volume
+\(O(\epsilon)\), since it lies in the corresponding neighborhood
+of finitely many compact \(C^1\) walls. Excise \(Z\) with a smooth
+cutoff changing across this neighborhood with gradient at most
+\(C/\epsilon\). In the weak formula for \(\mu\) the term from this
+gradient tends to zero, since \(\sup_{O\cap\{\operatorname{dist}
+(\cdot,Z)<2\epsilon\}}|\nabla U|\to0\). The undifferentiated terms
+there tend to zero by boundedness. Away from \(Z\) the surface
+density is bounded and its total area finite. Passing to the limit
+therefore gives a finite complex measure carried by the regular
+patches.
+
+Put \(W_i=\mathbf1_{C_i}U_i\). Almost everywhere the globally
+zero-extended native total equals \(T+W_i\). The distribution
+\((\Delta+k^2)W_i\) pairs to zero with \(\bar p\) because \(W_i\)
+is compactly supported and \(p\) solves Helmholtz. Thus
+\(\int\bar p\,d\mu=\int_{\partial D_i}\bar p\,\partial_\nu U_i\)
+for the outward material normal, whose negative imaginary part is
+\(Q\) by the scattered flux identity. For any smooth
+\(0\le\chi\le1\) compactly supported in \(E_{D_i}\), the native
+equation gives
+\[
+ \int \chi\bar p\,d\mu
+     =-\langle(\Delta+k^2)W_i,\chi\bar p\rangle
+     =J_\chi(U_i|_{C_i}).
+\]
+The preceding harmonic estimate bounds its modulus by
+\(2k^2\sqrt{V_i}\|U_i\|_{L^2(C_i)}/\pi\). By approximation in
+\(L^1(|\mu|)\) this holds for every measurable \(0\le\chi\le1\)
+vanishing outside \(E_{D_i}\).
+
+The case \(s=L\) is immediate. Otherwise at each regular frontier
+point let \(m\le s\) be the number of owners. Give each nonowner
+weight \((L-s)/(L-m)\) and each owner weight zero. These are
+admissible cutoffs for the preceding estimate and sum to \(L-s\)
+almost everywhere for \(|\mu|\). Sum the moments and take the
+absolute value to obtain \eqref{eq:optical-list}. Finally each open
+\(C_i\) lies in \(G\cap E_{D_i}\). Apply the inequality to the
+subfamily of connected candidates with \(a_D<1\). If it is nonempty
+it has \(s=1\), giving the asserted sum.
+\end{proof}
+
+The same calculation uses the complete angular pattern. For an entire
+Helmholtz solution \(v\), let
+\[
+ \Lambda_F(v)=\int_{\partial B_R}(v\partial_\nu U-U\partial_\nu v)
+\]
+on any sphere enclosing the hidden set. This moment is determined
+by \(F\) and equals \(\int v\,d\mu\). With \(v\) in place of \(\bar p\)
+the harmonic cutoff identity becomes
+\(-2\int_{C_i}U_i\nabla h\cdot\nabla v\), by harmonicity of \(h\)
+and the Helmholtz equation for \(v\). The same bounded approximations
+to the ownership weights therefore give
+\[
+ (L-s)|\Lambda_F(v)|\le\frac{2k}{\pi}
+     \sum_i\|U_i\|_{L^2(C_i)}\|\nabla v\|_{L^2(C_i)} .
+\]
+In particular, throughout Theorem~\ref{thm:optical-list} one can
+replace \(Q\) by
+\[
+ \sup_{(e_1,\ldots,e_n)}
+  \left(\sum_{j=1}^n|\Lambda_F(e^{-ik e_j\cdot x})|^2\right)^{1/2},
+\]
+where the supremum is over orthonormal frames of observation
+directions. Use the same cutoff for the \(n\) moments: their squared
+sum on \(C_i\) is at most \(4k^2 V_i\int_{C_i}|U_i|^2|\nabla h|^2\)
+because \(\sum_j|\partial_{e_j}h|^2=|\nabla h|^2\).
+A frame containing \(d\) gives at least \(Q\).
+
+For disconnected candidates the sharing constraint also has a weighted
+form. Give the \(D_i\) nonnegative weights \(\lambda_i\), let
+\(\ell=\sum_i\lambda_i\), and put
+\(s_\lambda=\max_B\sum_{i:\,B\ {\rm is\ a\ component\ of}\ D_i}\lambda_i\).
+On the regular frontier set \(m_\lambda\) equal to the total weight
+of the owners. In the proof give nonowner \(i\) weight
+\(\lambda_i(\ell-s_\lambda)/(\ell-m_\lambda)\), bounded by
+\(\lambda_i\), treating \(\ell=s_\lambda\) separately. The resulting
+inequality, applied to the indices with \(a_{D_i}<1\), is
+\[
+            \sum_i\lambda_i(1-a_{D_i})_+\le s_\lambda .
+\]
+In particular one can assign nonnegative weights summing to one to
+the distinct material components so that those of each \(D_i\) have
+total weight at least \((1-a_{D_i})_+\). Indeed the convex hull of
+their incidence vectors in \(\R^L\), minus the nonnegative orthant,
+contains this vector of lower bounds: otherwise a separating
+functional has nonnegative coefficients \(\lambda_i\) and violates
+the displayed inequality.
+
+There is a corresponding bound using an upper estimate \(P_D\) on
+\(\int_{G\cap E_D}(|w_D|^2-1)_+\). In the connected-list sum one may
+replace \(a_D\) by \(2k^2\sqrt{|G|P_D/\alpha(|G|)}/(\pi Q)\):
+the opposed-phase bound on \(C_i\) gives
+\(\alpha(|G|)\|U_i\|_{L^2(C_i)}^2\le P_{D_i}\).
+Thus the common pattern fixes the power against which the hidden
+intensities are compared. When every member shares a component,
+\eqref{eq:optical-list} allows that component to carry all the power.
+
+\begin{corollary}\label{cor:optical-path}
+Write \(H_j=\sum_{r=1}^j 1/r\). Order the connected candidates by
+increasing \(a_D\). The \(j\)-th one satisfies
+\[
+                        a_{(j)}\ \ge\ H_j-1 .
+\]
+In particular if \(a_D\le a\) for all connected candidates, their
+number is at most the largest integer \(j\) with \(H_j\le1+a\).
+More generally, let \(s\) be the maximal component multiplicity in
+a family of \(L\) members as in Theorem~\ref{thm:optical-list}.
+For any prescribed integers \(L=m_0>m_1>\cdots>m_h\ge1\)
+with \(m_{i+1}\le m_i-s\), some member \(D\) satisfies
+\[
+             a_D\ \ge\ \sum_{i=0}^{h-1}
+                    \frac{\binom{m_i-s}{m_{i+1}}}{\binom{m_i}{m_{i+1}}}.
+\]
+\end{corollary}
+
+\begin{proof}
+In a current subfamily \(S\) of \(m\) members consider every choice
+of \(t\le m-s\) survivors \(T\). Denote their joint unbounded
+exteriors by \(O(S),O(T)\), and their common fields there by
+\(U_S,U_T\), respectively. On the bounded growth region
+\(A_T=O(T)\setminus\overline{O(S)}\), \(U_T\) has zero Dirichlet
+trace by the same truncation argument as above. Its zero extension
+agrees with \(\mathbf1_{O(T)}U_T-\mathbf1_{O(S)}U_S\) almost everywhere.
+Consequently the harmonic moment bound on \(A_T\) holds for tests
+against the source of \(O(S)\) supported in \(O(T)\).
+
+At a regular frontier point with \(u\) owners, the point belongs to
+\(O(T)\) whenever \(T\) avoids those owners: a common fluid
+neighborhood meets \(O(S)\). There are \(\binom{m-u}{t}\) such
+choices. Give each of them weight
+\(\binom{m-s}{t}/\binom{m-u}{t}\) and the other choices zero.
+These cutoffs are bounded by one and their sum is constant on the
+part of the frontier carrying the source measure. The sum of their
+complex moments is therefore \(\binom{m-s}{t}\) times the full moment,
+whose modulus is at least \(Q\). Averaging the bounds on the
+\(\binom{m}{t}\) choices gives at least one \(T\) with
+\[
+   \frac{2k^2}{\pi Q}\sqrt{|A_T|}\,\|U_T\|_{L^2(A_T)}
+                  \ \ge\ \frac{\binom{m-s}{t}}{\binom{m}{t}} .
+\]
+Retain this \(T\) and repeat. Its unbounded exterior contains all
+previous ones, so the successive growth regions are disjoint. The
+field on every one is the physical field of any final survivor \(D\).
+Cauchy--Schwarz on the disjoint regions, all contained in \(G\cap
+E_D\), bounds the sum of the left sides by \(a_D\). For \(j\)
+connected members take \(s=1\) and remove one at each step. The
+successive fractions are \(1/j,1/(j-1),\ldots,1/2\). Apply the
+result to the \(j\) smallest values to obtain the ordered bound.
+\end{proof}
+
+The same path gives a bound in terms of integrated excess intensity
+on a single connected candidate, with explicit dependence on list
+length. Put \(B=\pi Q/(2k^2)\), \(\beta=\beta_n\) and
+\(A=H_n c_n v_k^\beta\). For \(L\ge2\) connected candidates the
+survivor satisfies
+\[
+  \int_{G\cap E_D}(|w_D|^2-1)_+\,dx
+     \ \ge\ \frac{A B^2}{|G|^{\beta+1}}
+              \left(\sum_{r=2}^L r^{-2/(\beta+2)}\right)^{\beta+2}.
+\]
+Indeed the growth region of volume \(v_r\) at step \(r\) has
+\(\sqrt{v_r}\,\|U_D\|_2\ge B/r\) there. Its positive excess is at
+least \(A B^2/(r^2 v_r^{\beta+1})\) by the opposed-phase estimate.
+Sum over the path and apply H\"older's inequality with
+\(\sum v_r\le|G|\).
+Keeping also the linear term of \eqref{eq:entrance-excess} adds
+\[
+ \frac{2AB}{\sqrt{H_n k^n}\,|G|^{\beta+1/2}}
+   \left(\sum_{r=2}^L r^{-1/(\beta+3/2)}\right)^{\beta+3/2}
+\]
+to the same lower bound. At step \(r\) that term is at least
+\(2AB/(\sqrt{H_n k^n}\, r v_r^{\beta+1/2})\), and the same
+H\"older argument applies.
 
 \section{Planar wall contacts}
 
