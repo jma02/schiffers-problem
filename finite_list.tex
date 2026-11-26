@@ -157,6 +157,11 @@ The fields in the regions
 hidden from their common exterior must account for \(L-s\) copies
 of the measured scattered power. For connected candidates this
 gives a uniqueness criterion even when their walls cross.
+Theorem~\ref{thm:quadratic-charge} charges all pairs of connected
+candidates to bounded chambers, giving a quadratic lower bound on
+their combined source variation. For a strictly nested pair,
+\eqref{eq:shell-radial-charge} bounds the total-field amplitude on
+spherical slices of the intervening shell.
 Theorem~\ref{thm:wall-mass} counts the absolute normal derivative
 on each whole wall that differs between two candidates, including a
 wall whose individual far field is zero. Under the source-mass
@@ -3227,6 +3232,377 @@ regular crossing to a bounded chamber along a path from \(\A_F\),
 as in Corollary~\ref{cor:first-crossing}. An exterior with only
 the unbounded nonzero chamber equals
 \(\interior\overline{\A_F}\).
+
+\section{Charging every pair to bounded chamber walls}
+\label{sec:pair-charge}
+
+Consider \(L\ge2\) admissible candidates whose lists of whole material
+components are pairwise disjoint. In particular one may take the entire
+list of distinct connected candidates. Write \(O_{ij}=O(\{D_i,D_j\})\)
+and let \(\mu_{ij}=\mathcal L(\mathbf1_{O_{ij}}U)\) be its exterior
+source. For each \(i\), let \(\mathcal C_i\) consist of the bounded
+native chambers of \(D_i\) disjoint from \(O_{ij}\) for at least one
+\(j\ne i\). A chamber occurs at most once in \(\mathcal C_i\).
+
+For a compact set \(H\) define \(a_F(H)\) as the least total variation
+of a complex measure supported on \(H\) with the prescribed plane-wave
+moments \(\Lambda_F(e^{-ik e\cdot x})\) for all \(e\in\sphere\).
+Take the value \(+\infty\) when there is no such measure. When the
+infimum is finite it is attained by weak-star compactness. Equivalently,
+\(a_F(H)\) is the norm of the measured moment functional on finite
+linear combinations of these waves with the supremum norm on \(H\).
+This follows by Hahn--Banach extension to \(C(H)\) and the Riesz
+representation theorem, with the same infinite convention for an
+unbounded or ill-defined functional. In particular
+\(a_F(H_F)\ge a_F\ge Q>0\), with finiteness supplied by
+\(\mu_\infty\).
+
+\begin{theorem}\label{thm:quadratic-charge}
+Put \(P=\binom L2\). The chamber source variations satisfy
+\[
+ \sum_{i=1}^L\sum_{C\in\mathcal C_i}\|\sigma_C\|_{\rm TV}
+ \ \ge\ \sum_{i<j}\|\mu_{ij}\|_{\rm TV}+P\,a_F(H_F)
+ \ \ge\ 2P\,a_F(H_F).
+\]
+The first bound still holds with \(a_F(H_F)\) in its first right-hand
+side replaced by \(a_F(H')\), where \(H'\) is the closed union of
+the supports of the unassigned chamber measures in the proof.
+\end{theorem}
+
+\begin{proof}
+The frontier description in Theorem~\ref{thm:optical-list} applies
+separately to each pair. At \(|\mu_{ij}|\)-almost every point the
+common gradient is nonzero and exactly one member owns the wall.
+Indeed two owners at such a point share a whole material component.
+Suppose the owner is \(D_j\). The survivor \(D_i\) has a fluid
+neighborhood of the point, its field agrees with \(U_j\) on the
+exterior side, and its trace on the patch is zero. A real quadrature
+of \(U_i\) has nonzero transverse derivative. The two sides of the
+wall are locally nonzero. Let \(C\) be the native chamber of \(D_i\)
+on the material side of \(D_j\).
+
+This chamber misses \(O_{ij}\). Otherwise a point of \(C\cap O_{ij}\)
+would have the same nonzero germ in both native fields. Continuation
+along nonzero paths in \(C\) would put all of \(C\) in \(E_{D_j}\),
+although it contains points of \(\interior D_j\). Thus \(C\) is
+bounded and in \(\mathcal C_i\). The other local side belongs to
+\(O_{ij}\), so locally \(C\) occupies just one side. With the
+convention \(\sigma_C=\mathcal L(\mathbf1_C U_i)\), its restriction
+to the patch is \(-\mu_{ij}\). Assign that portion of \(\sigma_C\)
+to the pair \(\{i,j\}\).
+
+For fixed \(i,C\) these assignments are disjoint across partners.
+At a common charged point for partners \(j,l\), their walls would
+both be the unique regular zero sheet of the same quadrature of
+\(U_i\) there. Their material sides would both contain the local
+side occupied by \(C\), so their orientations agree. On the other
+side both exterior fields agree with \(U_i\). They therefore agree
+throughout the connected component of \(E_{D_j}\cap E_{D_l}\)
+containing that side. The open-and-closed proof of
+Lemma~\ref{lem:patch} applies with this component in place of the
+unbounded joint exterior: its only use there is agreement on the
+connected common epigraph meeting the coincidence patch. This
+identifies a whole component of \(D_j\) and \(D_l\), contrary to
+the hypothesis. All restrictions can be made on the relatively open
+regular patches, discarding the null frontier sets described above.
+
+The assigned restrictions sum as complex measures to
+\(-\sum_{i<j}\mu_{ij}\). Their variations sum to
+\(\sum_{i<j}\|\mu_{ij}\|_{\rm TV}\). Remove them separately from
+each chamber measure and add the remainders to obtain \(\gamma\).
+Every full chamber measure has zero plane-wave moments by
+distributional integration by parts. Each \(\mu_{ij}\) has the
+measured moments by Green's identity on an enclosing sphere.
+Hence \(\gamma/P\) represents the measured moments on \(H'\subset H_F\).
+The sum of the remaining variations is at least
+\(\|\gamma\|_{\rm TV}\ge P a_F(H')\). Each \(\mu_{ij}\) itself is
+a representative on \(H_F\), proving the second inequality as well.
+\end{proof}
+
+For example, if \(B\) bounds \(\int |U_D|\) over the union of
+bounded chambers of each connected candidate, then
+Lemma~\ref{lem:conormal-variation} and the theorem give
+\[
+       L_c\le 1+\left\lfloor k^2 B/a_F(H_F)\right\rfloor .
+\]
+In particular \(k^2 B<a_F(H_F)\) excludes a second connected
+candidate. The integral of the phase term in
+Lemma~\ref{lem:conormal-variation} can be subtracted before forming
+the bound. More locally, if \(t_1\le\cdots\le t_{L_c}\) are the
+ordered values of \(b_D^*\), then for each \(h\ge2\)
+\[
+        \sum_{j=1}^h t_j\ge h(h-1)a_F(H_F),
+        \qquad t_h\ge(h-1)a_F(H_F).
+\]
+Apply the theorem to the \(h\) smallest values. The earlier
+Theorem~\ref{thm:distinct-sources} counts a shared chamber once across
+the whole family. The present count uses each native chamber once per
+candidate and charges all pairs. For a strictly nested pair the
+joint exterior is the exterior of the larger member. The only charged
+chambers belong to the smaller member in the intervening shell.
+
+\paragraph{How much field a nested pair requires on each parallel slice family.}
+The same assignment can be integrated against a spatial weight.
+For any finite superposition \(v\) of plane waves, the assigned
+pieces contribute \(\sum_{i<j}\int|v|\,d|\mu_{ij}|\). The remainder
+satisfies \(\int v\,d\gamma=P\Lambda_F(v)\). Consequently
+\begin{equation}\label{eq:weighted-charges}
+ \sum_{i,C}\int |v|\,d|\sigma_C|
+ \ \ge\ \sum_{i<j}\int|v|\,d|\mu_{ij}|+P|\Lambda_F(v)|
+ \ \ge\ 2P|\Lambda_F(v)|.
+\end{equation}
+In particular choose \(v(x)=\cos(k e\cdot x-t)\) for any unit
+\(e\) and real \(t\). Write \(\Pi_{e,t}\) for the union of planes
+\(k e\cdot x=t+\pi/2+m\pi\), \(m\in\mathbb Z\).
+Then
+\[
+       k\sum_{i,C}\int_{C\cap\Pi_{e,t}} |U_i|\,dS
+                    \ \ge\ P|\Lambda_F(v)|.
+\]
+Only two observation directions, \(e\) and \(-e\), enter the moment
+on the right. This conclusion holds for every translation \(t\)
+with the original incident wave fixed.
+
+Indeed the proof of Lemma~\ref{lem:conormal-variation} gives
+\(|\sigma_C|\le\mathcal L|\widetilde U_C|\), with
+\(\widetilde U_C=\mathbf1_C U_i\). The zero extension is
+continuous and compactly supported. The distributional identity
+\(\mathcal L|v|=2k\,dS|_{\Pi_{e,t}}\) follows from the derivative
+jump of the absolute cosine at a simple zero. Testing the first
+measure against a smooth even mollification of \(|v|\), moving
+\(\mathcal L\) to the test and passing to the limit gives
+\[
+       \int |v|\,d|\sigma_C|
+            \le 2k\int_{C\cap\Pi_{e,t}} |U_i|\,dS .
+\]
+Uniform convergence on compact sets justifies both limits, after
+moving the mollifier to \(|\widetilde U_C|\) on the right.
+Summing and using \eqref{eq:weighted-charges} proves the assertion.
+
+For a single strictly nested pair \(K\subset\interior W\), put
+\(S=\interior W\setminus K\). Applying the same argument to
+\(\mathbf1_S U_K\), whose source is \(\beta_K-\beta_W\), gives the
+sharper necessary condition
+\begin{equation}\label{eq:shell-plane-charge}
+  2k\int_{S\cap\Pi_{e,t}} |U_K|\,dS
+   \ \ge\ \int_{\partial W}|v|\,|\partial_\nu U_W|\,dS
+             +\int_{\partial K}|v|\,|\partial_\nu U_K|\,dS
+   \ \ge\ 2|\Lambda_F(v)|.
+\end{equation}
+The two wall measures are mutually singular and have the same
+plane-wave moments. The first wall integral can be evaluated from
+the verified outer field, even before an inner candidate is chosen.
+For every proposed match both wall contributions must be supplied
+by the field on these parallel slices of the intervening shell.
+
+\begin{corollary}\label{cor:shielded-pairs}
+Fix any center \(y\in\R^n\) and phase \(\alpha\in\R\). Let \(v_1,v_2\)
+be the real and imaginary parts of \(e^{-i\alpha}\Phi_k(x-y)\),
+and let \(Z_j(y)=\{x\ne y:v_j(x)=0\}\). For a collection of
+indexed chambers \(\mathcal C\), write
+\[
+  I_y(\mathcal C)=\sum_{(i,C)\in\mathcal C}\ \sum_{j=1}^2
+          \int_{C\cap Z_j(y)} |U_i|\,|\nabla v_j|\,dS .
+\]
+With the candidates of Theorem~\ref{thm:quadratic-charge},
+\begin{equation}\label{eq:shell-radial-charge}
+     I_y\bigl(\{(i,C):C\in\mathcal C_i\}\bigr)
+              \ \ge\ \#\{\{i,l\}:i<l,\ y\notin O_{il}\}.
+\end{equation}
+The inequality is strict whenever its right side is positive.
+In particular every pair containing a candidate that covers \(y\)
+contributes one on the right. For a single strict pair
+\(K\subset\interior W\), the left side uses only the intervening
+shell \(S=\interior W\setminus K\), and is strictly greater than one for
+\emph{every} center \(y\in W\). In dimension three it is
+\[
+     \frac{k}{4\pi}
+       \sum_{\substack{r>0\\ kr-\alpha\in (\pi/2)\mathbb Z}}
+       \frac1r\int_{S\cap\partial B_r(y)} |U_K|\,dS .
+\]
+\end{corollary}
+
+\begin{proof}
+Select any subset \(E\) of the pairs. Apply the assignments in
+Theorem~\ref{thm:quadratic-charge} only for those pairs. Denote by
+\(\gamma\) the sum of the unused chamber measures, and by
+\(\eta=\sum_{i,C}|\sigma_C|\) their total variation before making
+any assignments. As measures,
+\[
+      \eta\ \ge\ \sum_{\{i,l\}\in E}|\mu_{il}|+|\gamma|,\qquad
+      \gamma=\sum_{i,C}\sigma_C+\sum_{\{i,l\}\in E}\mu_{il}.
+\]
+Write \(u_{i,C}=\mathbf1_C U_i\). The potential of \(\sigma_C\)
+is \(-u_{i,C}\), by outgoing uniqueness. The potential of
+\(\mu_{il}\) is \(g_{il}=p-\mathbf1_{O_{il}}U\), continuous
+everywhere by the zero trace. First take \(y\) away from the finitely
+many chamber and pair frontiers. The nonnegative function
+\(V=|v_1|+|v_2|\) majorizes \(|\Phi_k(x-y)|\), and
+\[
+   \mathcal L V=2\sum_{j=1}^2 |\nabla v_j|\,dS|_{Z_j(y)}
+                  -c\,\delta_y,\qquad
+                  c=|\cos\alpha|+|\sin\alpha|\ge1 .
+\]
+Indeed the real part of \(\Phi_k\) has the fundamental singularity
+for \(-\mathcal L\), and its imaginary part is regular at the
+origin. Each singular quadrature has constant sign near the pole.
+Its radial zeros at positive distance are simple by uniqueness
+for the radial Helmholtz equation. The formula follows from the
+normal derivative jump of the modulus there.
+
+Use \(|\sigma_C|\le\mathcal L|u_{i,C}|\) as in
+\eqref{eq:weighted-charges}, testing against a nonnegative smooth
+mollification of \(V\). Moving the mollifier to the continuous
+compactly supported \(|u_{i,C}|\) on the right and taking limits
+gives
+\[
+  2 I_y\ \ge\ \int V\,d\eta+c\sum_{i,C}|u_{i,C}(y)|
+  \ \ge\ \sum_{\{i,l\}\in E}|g_{il}(y)|
+                 +\left|\sum_{\{i,l\}\in E}g_{il}(y)\right| .
+\]
+For the last step integrate the measure inequality against \(V\),
+bound potential values by variation, and use
+\(\Phi_k*\gamma=\sum_E g_{il}-\sum_{i,C}u_{i,C}\).
+All integrals in \(I_y\) are continuous in the center: the spherical
+radii and weights are fixed, only finitely many spheres meet the
+compact supports locally in \(y\), and the zero extensions are
+continuous. Thus the last inequality extends to every center by
+density. At the given \(y\) select the pairs for which
+\(y\notin O_{il}\). All their \(g_{il}(y)=p(y)\) have modulus one
+and the same phase. This proves \eqref{eq:shell-radial-charge}.
+For strictness, a positive count requires a nonempty charged chamber.
+In any such chamber the two native quadratures are linearly
+independent, as in Section~2. Thus
+\(f=|\operatorname{Im}(\overline U\nabla U)|^2/|U|^3\)
+is positive on an interior ball: if it vanished throughout the
+connected nonzero chamber, the phase would be constant there.
+The proof of Lemma~\ref{lem:conormal-variation} adds
+\(\int V f\) on this ball to the lower bound for \(2I_y\).
+One may take a smaller closed ball away from the prescribed center.
+There \(V\ge|\Phi_k|>0\) by the Bessel Wronskian, so a strictly
+positive contribution persists also in the density limit in \(y\).
+The three-dimensional weights follow from
+\(\Phi_k(r)=e^{ikr}/(4\pi r)\).
+\end{proof}
+
+For a verified candidate \(K\) there is a list bound using only
+its own field. Let \(r\) be the number of distinct connected
+matching solids strictly enclosing \(K\). For any \(y\in K\)
+and any phase,
+\[
+       r\ \le\ I_y\bigl(\{(K,C):C\text{ a bounded chamber of }K\}\bigr).
+\]
+Indeed take all pairs consisting of \(K\) and one such enclosure.
+Each pair source is the outer wall source, and its entire assignment
+goes to a chamber of \(K\). Two different enclosures have disjoint
+assignments on each chamber, by the oriented patch argument above.
+The same remainder proof using only these chamber measures gives
+the bound, strictly if \(r>0\), also for disconnected \(K\).
+Thus one value at most one excludes every strict enclosure, including
+disconnected enclosures by the single-pair test. If only enclosures inside
+a specified matching upper bound are sought, one may use just the
+chambers of \(K\) inside that upper bound by
+Lemma~\ref{lem:matching-join}.
+
+The absolute threshold uses the normalization of the incident wave.
+To see the limitation of a purely spectral argument, take any nonzero
+Dirichlet eigenfunction \(z\) at \(k^2\) on a smooth shell in \(W\).
+Then \(\mathcal L|\widetilde z|\) is positive, with total mass
+\(k^2\int|z|\). For all centers in \(W\) and all phases, the same
+test \(V\) is bounded below on the shell by
+\(m=\inf_{0<s\le\operatorname{diam} W}|\Phi_k(s)|>0\). Hence
+\(2I_y(z)\ge m k^2\int |z|\), writing \(I_y(z)\) for the same
+spherical integrals with \(|z|\) in the shell. Scaling \(z\) makes
+all these lower bounds exceed one simultaneously. A uniqueness proof
+using the threshold must therefore control the amplitude of the
+particular continuation fixed by the exterior wave.
+
+\paragraph{A finite-time test for a strictly inner wall.}
+Let \(W\) be a verified admissible match. A match compactly contained in
+\(\interior W\) would analytically continue the known exterior field
+across every point of \(\partial W\). If one of those germs fails
+to extend, this already excludes every such match. Otherwise glue
+these unique extensions in a collar of the wall. Choose any entire
+Helmholtz test \(v\) with \(M=|\Lambda_F(v)|>0\) and \(|\alpha|=1\)
+such that \(\alpha\Lambda_F(v)=M\). In the collar and wherever the
+field continues, form the real vector field
+\[
+       X=\Re\bigl(\alpha(v\nabla U-U\nabla v)\bigr).
+\]
+Its divergence vanishes, and at a zero wall it equals
+\(\Re(\alpha v\partial_\nu U)\nu\), with \(\nu\) pointing into the
+exterior. On \(\partial W\) let
+\(d\phi=(X\cdot\nu)_+\,dS\) and \(N=\int_{\partial W}(X\cdot\nu)_-\,dS\).
+Green's identity gives \(\phi(\partial W)-N=M\).
+
+From a positive-flux point \(y\) follow \(\dot x=-X(x)\) into
+\(W\), continuing the same field germ along the path. Fix \(T>0\).
+Count transverse crossings of regular complex zero hypersurfaces
+after launch and up to time \(T\), stopping on the first return to
+\(\partial W\). A regular sheet here has nonzero gradient of some real
+quadrature and zero trace of the complex field. Include a possible
+last contact if continuation ends in finite time up to \(T\) with a
+limiting point and zero limiting total. Denote the count by \(n_T(y)\).
+An unclassified termination or an infinite count may conservatively be
+assigned \(+\infty\). A contact at the outer return is excluded.
+One may use any measurable upper bound for this count, including in
+the following statement.
+
+\begin{corollary}\label{cor:shell-flux}
+If \(W\) contains a strictly nested chain of \(m\ge1\) admissible
+matches, each compactly contained in the interior of the preceding
+one, then
+\[
+       \phi^*\{y:n_T(y)\ge m\}
+                 \ >\ M- |\interior W|/T .
+\]
+Here \(\phi^*\) denotes outer measure. In particular if the positive
+launch flux admitting even one possible further contact is at most
+the right side, no admissible match is strictly inside \(W\).
+This applies also to disconnected inner matches.
+\end{corollary}
+
+\begin{proof}
+Take the native field of the innermost member \(K\). In the shell
+\(\interior W\setminus K\) it supplies a single-valued smooth
+continuation and a bounded current continuous up to both walls.
+Follow its backwards flow from the positive launch set until it first
+meets either wall. Before stopping, the map from launch point and
+elapsed time to position is injective, since the forward orbit first
+leaves the shell at its launch point. Liouville's formula gives its
+volume element \(d\phi\,dt\). The launches still in the shell at
+time \(T\) therefore have flux at most \(|\interior W\setminus K|/T\).
+A finite terminal time gives a limiting point since the speed is
+bounded. Transverse returns to the outer wall use at most \(N\) by
+the same section change of variables, with an injective return map.
+
+At either wall a tangential contact requires \(X=0\), by the zero
+trace. Such endpoints carry zero launch flux. Indeed let \(Z\) be
+the compact zero-speed set on that wall. Its \(2\epsilon\)-neighborhood
+has volume \(O(\epsilon)\) by the compact \(C^1\) graph charts.
+For launches a fixed positive distance from \(Z\), use a Lipschitz
+cutoff equal to one on \(Z\), zero outside this neighborhood, with
+gradient \(O(1/\epsilon)\). A trajectory reaching \(Z\) spends at
+least one unit of total cutoff variation. Integrating the variation
+in the injective tube bounds the flux by
+\(O(1)\sup_{\operatorname{dist}(x,Z)<2\epsilon}|X(x)|=o(1)\)
+in the shell. Exhaust the positive launches by those at positive
+distance from \(Z\).
+
+Thus launches of flux at least
+\(M-|\interior W\setminus K|/T\) reach \(K\) by time \(T\) before
+return. Each crosses the preceding \(m-1\) walls. In the fluid of
+\(K\) its current is smooth and agrees at each such wall with the
+current of the enclosing member from the exterior. A nonstationary
+orbit cannot reach a zero of this smooth vector field in finite
+time. Each intermediate first crossing is therefore transverse and
+lies on a regular zero sheet, by the implicit function theorem for a
+quadrature with nonzero normal derivative. The transverse endpoint on
+\(\partial K\) contributes another contact, including the case where
+the germ first fails to extend there. All these times are distinct
+by strict inclusion. Finally \(|K|>0\), so the bound obtained with
+the shell volume strictly exceeds the stated threshold.
+\end{proof}
 
 \section{Planar wall contacts}
 
