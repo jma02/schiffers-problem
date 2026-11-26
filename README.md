@@ -9,13 +9,13 @@ obstacle from its far-field patterns?
 
 The notes report partial results, not a general proof or counterexample.
 
-**One prescribed wave determines every planar sound-soft Jordan obstacle
-whose \(C^{1,\alpha}\) boundary contains no real-analytic open arc**
-for \(0<\alpha<1\). This holds at every positive frequency and every
+**One prescribed wave determines every planar sound-soft Lipschitz Jordan
+obstacle whose boundary contains no real-analytic open arc.**
+This holds at every positive frequency and every
 incidence, against every bounded regular closed sound-soft rival with
 connected exterior, including disconnected and fully analytic rivals.
 The proof excludes all exterior zero arcs of the measured complex field.
-[Theorem and literature comparison](scratchpad/one-wave-determines-a-planar-wall-with-no-analytic-arc.md) · [Physical-edge proof](scratchpad/mixed-characteristic-zeros-force-an-analytic-physical-edge.md)
+[Lipschitz theorem](scratchpad/one-wave-for-lipschitz-jordan-walls-without-analytic-arcs.md) · [Global proof and literature comparison](scratchpad/one-wave-determines-a-planar-wall-with-no-analytic-arc.md) · [Physical-edge proof for differentiable walls](scratchpad/mixed-characteristic-zeros-force-an-analytic-physical-edge.md)
 
 In the plane, one prescribed traveling wave at every positive frequency
 determines each analytic wall in the following class among **all** bounded
@@ -51,12 +51,13 @@ even among disconnected rivals.
 [Near-ellipsoid theorem](scratchpad/one-prescribed-wave-near-any-ellipsoid.md) · [Finite differentiability and explicit examples in every dimension](scratchpad/finite-regularity-near-ellipsoids.md) · [Explicit planar examples](scratchpad/three-marked-normals-near-a-disk.md)
 
 For a planar array with \(s\) separated components, each may have a
-\(C^{1,\alpha}\) boundary with no analytic arc or an analytic midpoint
+Lipschitz boundary with no analytic arc or an analytic midpoint
 wall of the class above. At a fixed frequency any
-\(\lfloor s/2\rfloor+1\) waves on distinct unoriented axes determine
-the array among all admissible rivals. The analytic components have
+\(\lceil s/2\rceil\) waves on distinct unoriented axes determine
+the array among all admissible rivals. In particular one prescribed wave
+works for two components. The analytic components have
 disjoint closed outer collars, also disjoint from the other components.
-[Wave count and proof](scratchpad/prescribed-waves-determine-separated-natural-core-arrays.md) · [Mixed arrays](scratchpad/one-wave-determines-a-planar-wall-with-no-analytic-arc.md#separated-components-of-either-type)
+[Wave count and proof](scratchpad/a-square-monodromy-matrix-for-natural-core-arrays.md) · [Lipschitz extension](scratchpad/one-wave-for-lipschitz-jordan-walls-without-analytic-arcs.md)
 
 The same data identify a class of planar arrays mixing such smooth
 components with analytic components described by conformal disk maps.
