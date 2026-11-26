@@ -2933,6 +2933,301 @@ each candidate omits some label of that collection. Failure already
 for two colors gives a singleton bound even when the obstructions
 involve more than two labels.
 
+\section{Two-point tests for the finite list}
+\label{sec:pairwise-lower}
+
+The bound \(b-b(W)+1\) in Theorem~\ref{thm:free-wall} counts marks
+needed to hit every \emph{variational} match inside \(W\). Two marks
+suffice to hit all the admissible ones whenever no variational match
+avoids the prescribed part of the wall. The points can be chosen
+from that part itself. We first prove the intersection property
+behind this bound. As above, a match means a variational match, and
+an admissible match has \(C^{1,\mathrm{Dini}}\) walls.
+
+\begin{lemma}\label{lem:pair-seams}
+Select finitely many distinct exact nonzero chamber labels, including
+the unbounded chamber. Assume that each label is native to some
+admissible match, and that for any two labels some match realizes
+both. The witnesses for different pairs can be different and their
+boundaries can be rough. If
+\[
+        E=\interior\overline{\bigcup_i A_i}
+\]
+is connected, \(E^c\) is a match with exactly the selected native
+chambers.
+\end{lemma}
+\begin{proof}
+Distinct selected chambers are disjoint, since each pair occurs in
+one field. Let \(T\) be the sum of their zero-extended fields. Each
+compact cutoff belongs to \(H^1_0(E)\) by
+Section~\ref{sec:rough-count}. Let \(Z\) be the union of all triple
+intersections \(\overline A_i\cap\overline A_j\cap\overline A_l\)
+for distinct indices. We claim \(Z\) has locally zero \(H^1\)
+capacity.
+
+For each \(A_i\) choose its own admissible witness and write
+\(v_i=\Re U_i\) for that witness's nontrivial real quadrature.
+At a point of \(\overline A_i\) outside the zero-critical set
+\(\{v_i=0,\ \nabla v_i=0\}\) in the closed fluid, \(A_i\) has
+lower volume density at least \(1/2\). Indeed at a nonzero field
+point of the fluid its density is one. At a regular scalar zero in
+the fluid the two local strict-sign sides of \(v_i\) are connected.
+The incident open chamber meets at least one and contains that
+entire local side. At a point on the witness's wall with nonzero
+normal derivative, integration in a transverse graph direction
+gives one strict sign throughout the local fluid side. Each of
+these smooth sides has density \(1/2\). Three disjoint chambers
+cannot all have that lower density at the same point.
+
+The interior zero-critical set is locally polar by analytic
+stratification and Cauchy uniqueness. At the wall apply the
+boundary singular-set estimate of Kenig and Zhao
+\cite[Theorem~1.1]{KZsing} to the harmonic lift \(e^{kt}v_i(x)\).
+Its zero-critical set in the product cylinder is the product of
+the spatial zero-critical set with the lifting interval. Taking
+a smaller fixed interval in the tubular-volume estimate gives a
+spatial \(O(r^2)\) bound on the volume within distance \(r\) of
+that set on compact subcharts. This implies local zero capacity:
+a cutoff equal to one within distance \(\epsilon^2\) and vanishing
+outside distance \(\epsilon\), linear in the logarithm of distance
+between them, has Dirichlet integral \(O(1/|\log\epsilon|)\) by
+summing dyadic annuli. Thus the finite union of the witnesses'
+zero-critical sets is locally polar and contains \(Z\).
+
+Each point of \(E\setminus Z\) has a ball in \(E\) meeting the
+closures of at most two selected chambers. Their open union is
+dense there. The witness for that pair, or for the single chamber
+present, contains this ball in its fluid by regular openness.
+On the ball its field equals \(T\) almost everywhere. Indeed any
+nonzero point has a nonzero subball meeting a selected chamber by
+density, and the whole subball belongs to that native chamber.
+It follows that \((\Delta+k^2)T\in H^{-1}_{\rm loc}(E)\) is
+supported on the relatively closed polar set \(Z\cap E\). Density
+of tests avoiding that set makes the distribution zero. The field
+at infinity and the zero trace now give the claimed match, as in
+Corollary~\ref{cor:first-crossing}. A nonzero ball for its field
+meets a selected chamber and lies wholly in it by nonzero
+continuation, so the constructed field has no extra chambers.
+\end{proof}
+
+In the plane the same gluing conclusion holds when the individual
+witnesses only have Lipschitz walls. By
+Lemma~\ref{lem:planar-separation}, away from finitely many wall
+points the real quadrature has one strict sign on the whole local
+fluid side. An incident chamber can then reach the point by an arc
+in this side. At an interior scalar zero, the finitely many local
+nodal sectors also supply such an arc from every incident chamber.
+Three disjoint planar chambers can have at most two common frontier
+points accessible from all three. Otherwise each chamber contains a
+tree joining three distinct common points with only its three ends
+on the frontier. To obtain one, take disjoint terminal portions of
+three access arcs, join them by paths in the chamber, and trim to
+a triod. The three triods embed the nonplanar graph \(K_{3,3}\)
+in the sphere. Thus outside the finite wall exceptions each triple
+contributes at most two points. This again gives the polar set
+needed in the proof.
+
+\begin{theorem}\label{thm:pairwise-lower}
+Let \(\{R_i\}_{i\in I}\) be a nonempty family of matches for the
+same datum. Suppose each \(R_i\) contains an admissible match.
+If every two contain a common match, the entire family contains
+a common match. Its greatest common match is
+\[
+                 M=\overline{\interior\bigcap_{i\in I}R_i}.
+\]
+The common match in the conclusion is variational.
+\end{theorem}
+\begin{proof}
+First take finitely many \(R_i\). Select all native chamber labels
+of all their fields. Each label is native to an admissible witness
+inside the corresponding \(R_i\), by Lemma~\ref{lem:matching-join}.
+Two labels from different members are both native to their common
+lower match, and labels from one member already occur together.
+The open union of the exteriors \(E_{R_i}\) is connected since
+they all contain the far exterior. The selected chambers are dense
+in this union, so the interior of their closed union is connected
+and equals \(\interior\overline{\bigcup_i E_{R_i}}\). Its complement
+is \(M\). Lemma~\ref{lem:pair-seams} makes it a match. Regular
+closedness puts every common lower match inside \(M\).
+
+For an arbitrary family there can be at most \(b\) distinct
+bounded labels in the combined collection: any \(b+1\) would
+already occur in a finite subfamily and hence in its single
+common lower match just constructed. A finite subfamily therefore
+supplies all labels, with the same regularized exterior as the
+whole family. In fact start with a member maximizing \(b(R_i)\)
+and add a member only when it contributes a new label. At most
+\(1+b(M)-\max_i b(R_i)\) members suffice to give the same \(M\).
+\end{proof}
+
+The pair hypothesis itself has an exact test. For two members test
+their regularized material intersection as a variational match.
+If any common lower match exists, it supplies a single native
+field on the regularized union of their exteriors. On that open
+set the field equals the sum of their distinct chamber restrictions
+almost everywhere, so the regularized intersection is a match.
+Conversely a successful test exhibits a common lower match directly.
+
+In particular, if the smooth list has no common variational match
+inside its members, two of its members already witness this
+failure. In the other case all the smooth choices can be obtained
+by adjoining closures of chambers of the one field of \(M\)
+and testing the resulting solids, by
+Lemma~\ref{lem:matching-join}.
+
+There is a count for any family of \(m\) distinct connected
+admissible members satisfying the pair hypothesis. Let \(W\)
+be their filled union. The connected comparison path in Section~4
+gives one member \(D\) with \(b(D)-b(W)\ge m-1\): its growing
+edges start from \(E_W\). Thus \(m\le 1+b(M)-b(W)\).
+If \(M\) is absent from the family, then \(D\) properly contains
+\(M\) and the bound improves to \(m\le b(M)-b(W)\).
+In particular the latter applies to pairwise incomparable members
+as soon as \(m\ge2\). Equality in the former bound forces \(M\)
+itself to be a connected admissible member lying strictly inside
+each of the other members, by the nested-contact argument in
+Corollary~\ref{cor:buried-list}.
+
+\begin{corollary}\label{cor:two-wall-marks}
+Let \(W\) be a match and \(P\subseteq\partial W\). If no match
+inside \(W\) avoids \(P\), at most two points of \(P\) together
+meet every admissible match inside \(W\). More precisely, either
+one point meets them all, or two points together meet every
+\emph{variational} match inside \(W\).
+\end{corollary}
+\begin{proof}
+Suppose that each \(p\in P\) can be avoided by some admissible
+match inside \(W\). The greatest opener \(R_{\{p\}}\) from
+Theorem~\ref{thm:free-wall} then contains an admissible match.
+If each pair of points could be avoided by a match inside \(W\),
+every two of the corresponding openers would contain a common
+match. Theorem~\ref{thm:pairwise-lower} would give one match
+inside all of them, avoiding all of \(P\).
+\end{proof}
+
+For \(P=\partial W\), the absence of a strictly buried variational
+match therefore puts one of at most two boundary points on every
+admissible match inside \(W\). Arbitrary wall points can have
+several possible owners. In the two-point alternative where each
+point can be avoided individually, their number admits the following
+bound from \(U_W\). At each mark \(p\) the single-point test gives
+an analytic extension \(Q\) to a ball. Let \(s(p)\) be the number
+of distinct real hyperplane factors of the first nonzero homogeneous
+Taylor polynomial of \(\Re Q\) at \(p\). Every admissible owner
+has one of these tangent planes: its field agrees with \(Q\)
+in the connected local fluid side by agreement on \(E_W\), and
+\(\Re Q\) vanishes on its graph.
+
+Only one whole component can own \(p\) per unoriented plane. To see
+this, two \(C^1\) zero graphs of \(\Re Q\) tangent at \(p\) must
+agree near \(p\). Otherwise choose points \(p_j\to p\) on the first
+graph where their vertical separation is \(\delta_j>0\).
+Recenter at \(p_j\) and scale by \(\delta_j\); on compact sets
+the graphs tend, on a subsequence, to two distinct parallel planes.
+If the Taylor order at \(p\) is \(m\), divide the rescaled function
+by the maximum absolute coefficient of its Taylor polynomial through
+order \(m\) in the scaled variables. This maximum is at least
+\(c\delta_j^m\), since some derivative of order \(m\) stays nonzero.
+The Taylor remainder tends uniformly to zero after normalization on
+compact sets. The rescaled Helmholtz equation therefore yields a
+nonzero harmonic polynomial limit vanishing on both planes. Odd
+reflection across the planes gives a period in their common normal
+direction; a periodic polynomial is constant in that direction and
+then vanishes identically. Thus the graphs agree. Their fluid sides
+must have the same orientation since both contain points of \(E_W\)
+arbitrarily near \(p\); Lemma~\ref{lem:patch} identifies the component.
+Consequently two individually avoidable marks \(p,q\) hitting the
+list give at most \(s(p)+s(q)\) connected admissible members inside
+\(W\). The bound is two at two regular marks, even when \(b\) is
+large.
+
+If \(W\) itself is admissible, there is also a statement entirely
+within the admissible class, including disconnected \(W\). Whenever
+no admissible submatch of \(W\) avoids \(P\), one whole component of
+\(W\) meeting \(P\) occurs in every admissible submatch. Indeed an
+admissible submatch that touches the boundary of a component \(C\)
+of \(W\) contains that entire component by nested contact. A
+submatch omitting \(C\) therefore leaves positive clearance inside
+\(C\) from \(\partial C\). If every component meeting \(P\) could
+be omitted, choose one witnessing submatch per such component.
+Replace the filling of each \(C\) by its own witness's material
+there, using \(W\) elsewhere. Disjoint exterior collars of the
+components belong to \(E_W\), where all witness fields agree.
+The collar gluing and path-to-infinity argument of
+Lemma~\ref{lem:witness} give a smooth match, which is nonempty
+since \(F\ne0\). Its positive clearances make it disjoint from
+\(P\), a contradiction. This one-point conclusion also applies
+when a rough submatch avoids \(P\).
+
+\begin{corollary}\label{cor:pairwise-first}
+For an admissibly attained datum select a nonempty family of
+distinct outgoing labels at the regular first crossings of
+Corollary~\ref{cor:first-conflicts}. Suppose no variational match
+realizes all the labels. There are then at most two fixed material
+components such that every admissible match contains at least one
+as a whole component. In particular there are at most two connected
+admissible matches. Under the same joint failure, if every pair
+of labels is variationally realizable together, some one marked
+crossing belongs to the same whole material component of
+\emph{every} admissible match. There is at most one connected
+admissible match in this case.
+\end{corollary}
+\begin{proof}
+If each singleton is native to an admissible match and every pair
+has a variational witness, Lemma~\ref{lem:pair-seams} realizes
+any finite selection together with \(\A_F\): its regularized
+exterior is connected by the direct entrance balls. As at most
+\(b\) bounded chambers can occur in one field, the same holds for
+the whole selection, even if originally arbitrary. Thus failure
+of joint realization gives either a singleton absent from every
+admissible match or a pair that cannot be realized together.
+In the first case every admissible match owns the marked component
+by Corollary~\ref{cor:first-conflicts}. In the second case every
+admissible match must own at least one marked crossing of the pair.
+At each crossing having any owner, all its owners share one
+whole component by the same corollary.
+\end{proof}
+
+For example \(b+1\) distinct direct first labels already give the
+two-member bound. Among any \(h>b\) labels whose pairs all pass,
+at least \(h-b\) fixed marks must be owned by every admissible
+member: the subcollection having any admissible witnesses glues
+into a single match and therefore has size at most \(b\).
+Several marks can specify the same component. More generally, in a finite
+pairwise-passing selection whose joint weak equation fails, one
+can locate an individual obstruction from the chamber geometry.
+Write \(\underline\Theta(A,p)\) for lower volume density. At
+every triple point some incident chamber has lower density at
+most \(1/3\). The proof of Lemma~\ref{lem:pair-seams} off \(Z\)
+used only the pair witnesses. Failure of the equation therefore
+requires \(Z\cap E\) to have positive capacity. For at least one
+selected chamber the set
+\[
+      \{p\in\overline A\cap E:\underline\Theta(A,p)\le 1/3\}
+\]
+has positive capacity. Such a chamber cannot be native to any
+admissible match by the single-witness density estimate. For an
+admissibly attained datum the unbounded chamber always has a
+smooth witness, so the excluded label is one of the marked bounded
+ones. These tests refer to realizability of the joint fields.
+Failure solely of a connected-material requirement does not imply
+failure of the weak equation.
+
+The density test itself needs no pair witnesses. If three spatially
+disjoint first chambers have a common frontier of positive local
+\(H^1\) capacity, at least one of them lacks an admissible witness.
+Every admissible candidate then owns the same marked component.
+In the plane infinitely many common frontier points of three such
+chambers already suffice, by the finite triple-point conclusion.
+If every possible bounded first label can be excluded individually,
+the entire admissible list, including disconnected candidates, is
+the single solid \(D_0\) for an admissibly attained datum. Indeed
+a bounded chamber of any admissible candidate would supply a first
+regular crossing to a bounded chamber along a path from \(\A_F\),
+as in Corollary~\ref{cor:first-crossing}. An exterior with only
+the unbounded nonzero chamber equals
+\(\interior\overline{\A_F}\).
+
 \section{Planar wall contacts}
 
 We work in the physical plane and use the real part \(v_D=\Re U_D\).
@@ -3415,6 +3710,9 @@ arXiv:2601.19456.
 \bibitem{KZ} C. Kenig and Z. Zhao,
 \href{https://doi.org/10.4171/RMI/1380}{Expansion of harmonic functions near the boundary of Dini domains},
 \emph{Rev. Mat. Iberoam.} \textbf{38} (2022), 2117--2152.
+\bibitem{KZsing} C. Kenig and Z. Zhao,
+\href{https://doi.org/10.1007/s00205-022-01771-7}{Boundary unique continuation on \(C^1\)-Dini domains and the size of the singular set},
+\emph{Arch. Ration. Mech. Anal.} \textbf{245} (2022), 1--88.
 \bibitem{LP} R. Luisto and P. Pankka,
 \href{https://doi.org/10.1016/j.exmath.2019.04.002}{Sto\"ilow's theorem revisited},
 \emph{Expo. Math.} \textbf{38} (2020), 303--318.
