@@ -725,7 +725,7 @@ retained first crossing has been found, it suffices to exhibit a
 single \(\phi\in C^\infty_c(E)\) with
 \[
        \int_{\A_F}U_\infty(\Delta+k^2)\phi\,dx
-           +\int_A V(\Delta+k^2)\phi\,dx\ne0 .
+           +\int_A V(\Delta+k^2)\phi\,dx\ne0
 \]
 to certify uniqueness for the whole rough list. Indeed every ambiguity
 would give a two-chamber realization by Corollary~\ref{cor:first-crossing}.
@@ -779,6 +779,151 @@ entrance from the common exterior, a free neighborhood would realize
 that particular germ, so this test forces the entrance point to belong
 to every candidate. For a general datum it remains possible that a
 bounded continuation passes the tests.
+
+\paragraph{When one entrance already gives a match.}
+For a retained first crossing let \(Z=E\setminus(\A_F\cup A)\).
+Write \(\Sigma\) for the points of \(Z\) where \(Z\) is locally an
+embedded real-analytic hypersurface. Equation~\eqref{eq:seam} is
+equivalent to the following two requirements.
+\begin{enumerate}
+\item \(Z\setminus\Sigma\) has locally zero \(H^1\) capacity in \(E\).
+\item On one nonempty relatively open patch of each connected
+component of \(\Sigma\), the two outward normal derivatives sum to
+zero. Use both local sides even when they belong to the same chamber.
+\end{enumerate}
+Indeed on either side of a regular patch the zero-trace solution
+extends analytically through the hypersurface by analytic boundary
+regularity \cite[Theorem~5.7.1$'$]{Morrey}. The sum of normal derivatives
+is analytic along that component and independent of the labeling of
+the two sides. If it vanishes on the patch it vanishes throughout the
+component. Integration by parts then leaves the distribution
+\((\Delta+k^2)T\in H^{-1}_{\rm loc}(E)\) supported on the locally
+polar remainder. It vanishes there as well by density of tests
+avoiding sets of zero \(H^1\) capacity. Conversely, a match makes
+\(T\) analytic on \(E\). Its zero set is exactly \(Z\). A nonzero
+point has a nonzero ball about it, which meets a chamber by density
+and lies in that chamber by maximal nonzero continuation.
+Analytic stratification leaves off \(\Sigma\) only strata of
+codimension at least two, which are locally polar
+\cite[Corollary~2.11]{BM}. The normal derivatives cancel on both
+sides of every regular patch.
+
+In particular, if \(\Sigma\) is connected and the remainder locally
+polar, the given entrance supplies the only matching condition.
+If the entire \(Z\) is a connected embedded \(C^\infty\)
+hypersurface, the crossing realizes a second variational solid
+exactly when \(Z\) is real analytic throughout. Necessity here
+uses the fact that a smooth hypersurface contained in an analytic
+set germ of the same dimension is analytic
+\cite[Ch.~VI, Prop.~3.11]{Malgrange}.
+
+\paragraph{An obstruction from the outgoing field.}
+Fix a point \(x\) and a continued germ of the complex total field
+there. Let \(a\) be the supremum of the radii of centered open balls
+to which that germ extends as one regular Helmholtz solution.
+Independently, let \(b\) be the infimum of the radii \(t\) for which
+the measured exterior germ extends throughout \(\{|y-x|>t\}\).
+The regular and outgoing spherical expansions give the respective
+radii. The second uses the prescribed incident field and the full
+outgoing column at infinity. Exterior continuation tests from far
+fields also occur in \cite{PSK}.
+
+Every solid realizing the germ at \(x\) meets both terminal spheres
+\(\partial B_a(x)\) and \(\partial B_b(x)\), regardless of their
+ordering. For the first, suppose the entire sphere were fluid. A
+fluid path from the center to infinity gives agreement of the inner
+continuation with the native field at its first arrival, on the
+inner side. The sphere has a connected fluid collar by compactness,
+so agreement extends throughout its inner half. The native field
+then continues the solution to a larger ball. The reverse argument,
+approaching the second sphere from infinity, would continue the
+exterior total to a smaller radius. Finiteness of \(a\) and
+positivity of \(b\) for a native center are verified below. Thus a
+proposed first-chamber opening can be rejected whenever its residual
+solid misses a terminal sphere, including when it has components on
+both sides of that sphere.
+
+\begin{theorem}\label{thm:radial-passage}
+Suppose a variational solid \(D\) realizes the germ at \(x\in E_D\)
+and \(b<a\). Every path in \(E_D\) from \(x\) to infinity must reach
+distance \(a\) from \(x\), subsequently return to distance at most
+\(b\), and then escape. For every \(b<r<a\) the sphere
+\(\partial B_r(x)\setminus D\) has at least three connected components.
+Near some fluid point on each such sphere there are three distinct
+real two-planes of continued quadrature germs. If \(n=2\) and the
+wall is \(C^1\), then
+\[
+  \mathcal H^1\bigl(\partial D\cap\{b<|y-x|<a\}\bigr)\ \ge\ 6(a-b).
+\]
+\end{theorem}
+\begin{proof}
+Let \(V\) denote the interior continuation and \(W\) the exterior
+total. They exist on the respective open limiting domains by
+uniqueness on nested balls and nested exterior regions. The inner
+radius is finite since an entire extension would agree throughout
+the native exterior, making its scattered part entire and outgoing.
+This contradicts the nonzero far field of a nonempty solid.
+On the connected overlap the quadrature planes of \(V,W\) differ
+on every open ball. An invertible real change of basis identifying
+them there would extend to the whole annulus, allowing the transformed
+inner field and the outer field to glue to an entire solution with
+the same prohibited outgoing scattered part.
+
+Along a fluid path the native field agrees with \(V\) up to the first
+arrival at radius \(a\), and with \(W\) after the last visit to the
+closed radius-\(b\) ball. If the latter visit preceded the former
+arrival, the two fields would agree near a point in the overlap.
+Here \(b>0\) for a native fluid center. If \(b=0\), the exterior total
+agrees with the native field in the connected \(E_D\setminus\{x\}\),
+so the puncture is removable and the scattered field is entire.
+This proves the path assertion.
+
+Fix an intermediate radius \(r\). Take a polygonal fluid path from
+the center to the far exterior, perturbed within the open fluid to
+cross the sphere transversely finitely many times. Label a crossing
+by \(V\) or \(W\) if the native quadrature plane there equals the
+indicated plane as germs. The two labels are exclusive. Each label
+propagates throughout a connected free spherical component by local
+continuation in fluid neighborhoods. The first crossing is labeled
+\(V\), the last \(W\). The first crossing labeled \(W\) has a
+predecessor. The intervening path is inside the sphere, since
+otherwise \(W\) would propagate backwards along it to the predecessor.
+That predecessor cannot be labeled \(V\), since \(V\) would propagate
+forward to the \(W\) crossing. Thus the predecessor supplies a third
+quadrature plane and lies on a third free component. These are
+identities of germs on open neighborhoods, including at a zero of
+one of the fields.
+
+For almost every intermediate \(r\), the planar \(C^1\) wall meets
+the circle transversely. The three free arcs then have at least six
+distinct wall endpoints. The tangential derivative of the distance
+function has absolute value at most one, so the coarea formula on
+the wall gives the length bound.
+\end{proof}
+
+For the first-chamber test take \(x\in A\) and the proposed fluid
+\(E=\interior\overline{\A_F\cup A}\). A single intermediate sphere
+with at most two free components excludes that crossing. A proposed
+fluid path to a sufficiently distant point \(y\) with length less
+than \(|y-x|+2(a-b)\) also excludes it. For a realization the forced
+return adds at least \(2(a-b)\) to the total radial variation. Choose
+\(y\) beyond an enclosing ball centered at \(x\), of radius greater
+than \(a\), so its outward ray can be adjoined in the far fluid.
+When the first-chamber packing bound permits only one trial chamber,
+either exclusion proves uniqueness. A general datum need not have
+\(b<a\).
+
+The check needs only certified bounds on the radii. Any inner ball of
+regular continuation and outer region of outgoing continuation with
+overlapping radii give the conclusions on that smaller overlap.
+The three-component test also applies to a connected smooth closed
+hypersurface bounding a domain containing \(x\). It suffices that
+the inner germ extend over the bounded side and a collar, and the
+measured exterior germ over the unbounded side and the same collar.
+Equality of their planes in the connected collar would again give
+an entire extension, and the transverse-crossing proof applies to this
+hypersurface. This version allows the interior continuation to be
+tested in a domain fitted to the proposed chamber.
 
 \section{Separation of the extrema of a measured quadrature}
 
@@ -1508,6 +1653,16 @@ exceptional set of second directions.
 
 \begin{thebibliography}{99}
 \small\raggedright
+\bibitem{Morrey} C. B. Morrey, Jr.,
+\href{https://www.math.sci.hokudai.ac.jp/~jimbo/morrey.pdf}{Multiple
+Integrals in the Calculus of Variations}, Springer, 1966.
+\bibitem{Malgrange} B. Malgrange,
+\href{https://mathweb.tifr.res.in/Documents/Publications/Studies/SM_03-Ideals-of-Differentiable-Functions.pdf}{Ideals of Differentiable Functions},
+Tata Institute of Fundamental Research, 1966.
+\bibitem{PSK} R. Potthast, J. Sylvester and S. Kusiak,
+\href{https://sites.math.washington.edu/~sylvest/papers/rangetest.pdf}{A
+range test for determining scatterers with unknown physical properties},
+\emph{Inverse Problems} \textbf{19} (2003), 533--547.
 \bibitem{AC} B. Andrews and J. Clutterbuck,
 \href{https://arxiv.org/abs/1006.1686}{Proof of the fundamental gap conjecture},
 \emph{J. Amer. Math. Soc.} \textbf{24} (2011), 899--916.
