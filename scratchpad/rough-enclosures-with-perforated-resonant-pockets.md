@@ -1,6 +1,6 @@
 # Rough enclosing walls and perforated pockets with an exact double eigenvalue
 
-Write \(B_s=\{|x|<s\}\). Fix a sufficiently large radial index \(b\) and let \(k_*=j_{1,b}\), the \(b\)-th positive zero of \(J_1\). The construction below gives smooth planar Jordan solids \(D_j\) and smooth strictly buried sound-soft solids \(K_j\) with connected exteriors. For all sufficiently large \(j\) they have the following properties.
+Write \(B_s=\{|x|<s\}\). Take \(b=2\), or fix any sufficiently large radial index \(b\) and let \(k_*=j_{1,b}\), the \(b\)-th positive zero of \(J_1\). The construction below gives smooth planar Jordan solids \(D_j\) and smooth strictly buried sound-soft solids \(K_j\) with connected exteriors. For all sufficiently large \(j\) they have the following properties.
 
 - The chamber \(L_j=D_j^\circ\setminus K_j\) has an **exact double Dirichlet eigenvalue at the prescribed value** \(k_*^2\). The pair has trivial common Euclidean symmetry.
 - Every fixed concentric circle of radius \(0<s<1\) meets material infinitely often. Every open ball compactly inside \(B_1\) meets material for all sufficiently large \(j\). The chamber fluid in \(B_2\setminus B_1\) has area bounded below independently of \(j\).
@@ -57,6 +57,44 @@ On a compact strictly illuminated arc of the radius-two disk where \(d\cdot x\) 
                =e^{ikd\cdot x}\big(2i\,d\cdot\nu(x)+o(1)\big).
 \]
 Take one arc and rotate it with \(d\). Its projected width is positive and fixed. At sufficiently large \(k\), for every real phase \(\alpha\) four consecutive half periods can be sampled at the extrema of \(\Re(i e^{ikd\cdot x-i\alpha})\) in the arc. The leading term has a uniform sign margin at the samples. Rotation invariance gives the same threshold for every direction. Since \(j_{1,b}\to\infty\), this applies to every sufficiently large fixed radial index \(b\). [Melrose and Taylor, corrected Kirchhoff approximation](https://www.sciencedirect.com/science/article/pii/0001870885900933) · [Illuminated boundary-current expansion](https://arxiv.org/abs/1609.02216)
+
+Two finite parameter choices can be checked without a high-frequency threshold. In the second row replace the limiting radius \(2\) in the outer radial graph and the exterior solve by \(R=13/8\), start at sufficiently large \(j\), and use \(1.2<|x|<1.3\) for the positive fluid area. The same ellipse fits strictly inside this reference circle, and all three rim controls stay inside \(1.1\).
+
+| Outer radius \(R\) | Radial index \(b\) | \(m\) bracketing \(k_*\) in \([m,m+1]/2^{26}\) | Fourier degree | Minimum strict changes on the outer semicircle, over all phases |
+|---|---|---|---|---|
+| \(2\) | \(2\) | \(470808051\) | \(27\) | \(12\) |
+| \(13/8\) | \(3\) | \(682729889\) | \(30\) | \(14\) |
+
+Here the exterior disk parameter is \(Rk_*\), while the pocket disk has radius one. At the indicated endpoints the validated signs of \(J_1\) are respectively \((-,+)\) and \((+,-)\). The existing zero count identifies the second root near \(7.0156\). The root in the bracket near \(10.1735\) is the third, since successive positive zeros of \(J_1\) are more than \(\pi\) apart. This follows by applying the interval Dirichlet Poincaré inequality to \(\sqrt{x}J_1(x)\), whose one-dimensional Schrödinger potential is \(3/(4x^2)>0\). [Zero count and outward-rounded modal enclosures](../Schiffer_Ansh/scratchpad/disk_flux_signs.py)
+
+The first row also lies within reach of a Courant index test for this particular chamber limit. Only eight disk eigenvalues are strictly below \(j_{1,2}^2\), whereas the measured \(24\) cyclic alternations force at least thirteen incident chamber nodal domains. The two-alternation bound proved here applies for arbitrary fixed radial index \(b\), even as that lower spectral count grows. [Nodal index from wall alternations](../Schiffer_Ansh/scratchpad/planar-sign-changes-and-angular-leakage.md)
+
+The table uses 513 ordered samples at dyadic cosines and both projective phase charts \((1,t),(t,1)\), \(-1\le t\le1\), each cut into four intervals of length \(1/2\). At each sample an interval receives a sign only when its two endpoint projections have that same strict sign after subtracting the error allowance. Affine dependence secures that sign throughout the interval. The total projection error bounds were below \(0.000333\) and \(0.000429\), respectively. Reflection in the incident axis doubles the semicircle count on the full circle, and rotation gives the result for all directions. The following reproduces the check with the existing outward-rounded routines, from the scratchpad directory. [Projection sign calculation](disk_endpoint_all_phase_signs.py)
+
+~~~python
+import numpy as np
+from disk_endpoint_all_phase_signs import (
+    changes_for_both_endpoints, chebyshev_samples, coefficients, orders,
+)
+
+cases = [(2, 470808051, 27, 12), (13/8, 682729889, 30, 14)]
+for radius, m, degree, minimum in cases:
+    lo, hi = np.array([[m], [m+1]]) / 2**26
+    left_j, right_j = orders(lo, lo, 1)[1][0], orders(hi, hi, 1)[1][0]
+    assert (left_j[1][0] < 0 < right_j[0][0]
+            or right_j[1][0] < 0 < left_j[0][0])
+    real, imag, radii = coefficients(radius*lo, radius*hi, degree)
+    samples = chebyshev_samples(degree)
+    re, im = (real @ samples)[0], (imag @ samples)[0]
+    error = float(radii[0]) + 1e-8
+    counts = [
+        changes_for_both_endpoints(base + (i/2)*slope,
+                                   base + ((i+1)/2)*slope, error)
+        for base, slope in ((re, im), (im, re))
+        for i in range(-2, 2)
+    ]
+    assert min(counts) == minimum
+~~~
 
 For the rough graphs ordinary smooth tests in fixed angular sectors suffice. If \(d_j\to d\), \(k_j\to k_*\), the true \(D_j\) totals extended by zero converge weakly in \(H^1(B_3)\) and strongly in \(L^2(B_3)\) to the extended \(B_2\) total. Indeed the exterior Dirichlet spaces in \(B_3\) converge by squeezing between concentric disks of radii \(2-3/j\) and \(2\). Use the exact outgoing Dirichlet-to-Neumann condition on \(\partial B_3\). A normalized unbounded sequence would have a homogeneous outgoing limiting solution by Mosco test recovery. Exterior uniqueness, compact \(L^2\) embedding and the fixed-circle Gårding bound contradict its unit norm. Bounded solutions pass to the physical limit by the same variational test. [Exterior compactness on a fixed reporting ball](mosco-stability-of-nonzero-chambers.md)
 
