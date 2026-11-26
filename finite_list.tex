@@ -2608,6 +2608,331 @@ the absence of a later new class on an infinite path are
 exact-data conditions; a finite numerical stopping rule would
 require additional information.
 
+\section{The largest candidate that leaves part of a wall exposed}
+\label{sec:exposed-wall}
+
+Throughout this section a match is a variational solid in the sense
+of Section~\ref{sec:rough-count}, for the same fixed \(k,d,F\).
+Write \(T_D=\mathbf1_{E_D}U_D\) and let \(b\) bound \(b(D)\) for
+all matches. The constructions start with any verified match \(W\).
+In particular one can start with the data-determined greatest match
+\(D_0=\R^n\setminus\interior\overline{\A_F}\).
+
+\begin{lemma}\label{lem:matching-join}
+If \(K\subseteq W\) are matches, their exterior fields agree on
+\(E_W\), and exactly \(b(K)-b(W)\) chambers of \(K\) lie in
+\(\interior W\). The union of their closures with \(K\) is \(W\).
+In particular proper inclusion strictly increases the chamber count
+in the smaller solid's exterior. Two matches \(K,L\) have a least
+matching upper bound \(K\vee L\), obtained by adjoining the bounded
+complementary components to \(K\cup L\). If \(K,L\subseteq W\), then
+\[
+ (K\vee L)\cap\partial W=(K\cup L)\cap\partial W .
+\]
+\end{lemma}
+\begin{proof}
+Rellich's lemma and connectedness give the agreement in \(E_W\).
+Every chamber meeting \(E_W\) is a whole chamber of both fields by
+the nonzero continuation argument of Section~\ref{sec:rough-count}.
+The other chambers are open, miss \(E_W\), and hence lie in
+\(\interior W\). Their union is dense in \(\interior W\setminus K\)
+by analyticity there. Regular closedness of \(W\) and finiteness of
+the chambers give the asserted closed union.
+
+Let \(O\) be the unbounded component of \(E_K\cap E_L\). It is
+regular open, as in Section~4. The fields agree in \(O\). Each
+nonzero chamber meeting \(O\) is common to the two matches and
+lies entirely in \(O\) by connectedness and nonzero continuation.
+On \(O\) those finitely many chamber restrictions sum almost
+everywhere to the common field. Their zero extensions have compact
+cutoffs in \(H^1_0(O)\) by Section~\ref{sec:rough-count}. Thus
+\(O^c\) is a match. Every matching upper bound has its connected
+exterior in \(O\), which gives leastness. For \(K,L\subseteq W\),
+a ball about any point of \(\partial W\setminus(K\cup L)\) can be
+chosen disjoint from both solids. It meets \(E_W\subseteq O\) and
+therefore lies in \(O\).
+\end{proof}
+
+\begin{theorem}\label{thm:free-wall}
+Fix any \(P\subseteq\partial W\). If there is a match \(K\subseteq W\)
+disjoint from \(P\), there is a greatest such match \(R_P\).
+The entire family consists of the matches contained in \(R_P\).
+There is a subset of at most \(b(R_P)-b(W)\) points of \(P\)
+whose avoidance specifies exactly this same family. If no match
+inside \(W\) avoids \(P\), at most \(b-b(W)+1\) points of \(P\)
+together meet every match inside \(W\).
+\end{theorem}
+\begin{proof}
+Among the matches avoiding \(P\), take one with the least chamber
+count. Its join with any other such match still avoids \(P\) by
+Lemma~\ref{lem:matching-join}. Strict enlargement would decrease
+its chamber count. It therefore contains every other such match.
+
+Start with \(W'=W\). If \(W'\) still meets \(P\), choose
+\(p\in W'\cap P\). This is a boundary point of \(W'\), since
+\(E_W\subseteq E_{W'}\). Replace \(W'\) by the greatest match
+inside it avoiding \(p\), if one exists. After each replacement the
+matches in \(W'\) are exactly the original matches inside \(W\)
+avoiding all the marks so far. Each replacement increases \(b(W')\)
+by at least one. Reaching a solid disjoint from \(P\) gives \(R_P\).
+An unsuccessful replacement gives the asserted hitting set, including
+the last point.
+\end{proof}
+
+In fact a minimal hitting set of \(m\) points requires at least
+\(2^m-1\) distinct variational matches inside \(W\). For each
+proper subset \(S\) of the marks take \(R_S\). For any omitted
+mark \(p\), minimality supplies a match avoiding all marks except
+\(p\). It must contain \(p\) and lie inside \(R_S\). Thus the marks
+avoided by \(R_S\) are exactly \(S\), distinguishing all these
+matches. This count takes place in the variational class even when
+one ultimately wants smooth obstacles.
+
+There is a single-point test using just the field of the current
+solid \(W\). At \(p\in\partial W\) require an analytic Helmholtz
+extension \(Q\) on a ball about \(p\) agreeing with \(U_W\) on its
+whole intersection with \(E_W\). A match missing \(p\) supplies this
+extension on a sufficiently small ball. Its germ is unique. On the
+ball \(Q\) vanishes on \(\partial W\): otherwise division of \(T_W\)
+by \(Q\) near a nonzero wall point gives a binary \(H^1\) function
+with both open material and open fluid in the same small ball, as
+in Section~\ref{sec:rough-count}.
+
+Take a smaller concentric ball with closure in the extension ball.
+In it retain every component of \(\{Q\ne0\}\) on the material side
+whose closure contains \(p\). There are finitely many, by local
+finiteness of components of relatively compact semianalytic sets
+\cite[Corollary~2.7]{BM}. Include even a component meeting the wall only at a
+singular point. From a germ in each retained component continue
+along all nonzero paths, identifying repeated labels. Require
+single-valued fields \(V_i\in H^1_0(A_i)\) on disjoint bounded
+chambers \(A_i\subset\interior W\). Set
+\[
+ E=\interior\overline{E_W\cup\bigcup_i A_i},\qquad
+ T=T_W+\sum_i\mathbf1_{A_i}V_i .
+\]
+The point can be freed precisely when these tests pass, \(p\in E\),
+\(E\) is connected, and \((\Delta+k^2)T=0\) in \(E\). Then
+\(E^c=R_{\{p\}}\).
+
+Indeed any match \(K\subseteq W\) missing \(p\) supplies the same
+germs near \(p\). Even if the chosen ball extends beyond its free
+neighborhood, each retained component meets that neighborhood and
+all its nonzero germs have the same label. Conversely a native
+inner chamber approaching \(p\) meets one of these components
+arbitrarily close to \(p\), by their local finiteness. Thus the
+selected \(A_i\) are exactly the inner chambers of \(K\) whose
+closures contain \(p\). The other finitely many inner chamber
+closures and \(K\) all miss a ball about \(p\). This ball lies in
+\(E\) by density of the native nonzero set there. It meets \(E_W\)
+and every selected \(A_i\), proving connectedness of \(E\) by
+density of their union. Regular openness gives \(E\subseteq E_K\),
+and \(T=U_K\) almost everywhere in \(E\), since omitted open
+chambers miss it. This proves necessity. Conversely compact cutoffs
+of \(T\) belong to \(H^1_0(E)\) by component restriction and zero
+extension. The weak equation and the field at infinity give a
+match \(E^c\) missing \(p\), as in Corollary~\ref{cor:first-crossing}.
+Necessity puts every other such match inside it. These are tests on
+exact continuations and distributions.
+
+\begin{corollary}\label{cor:buried-list}
+If \(W\) admits a match contained in \(\interior W\), it has a
+greatest such match \(W^\dagger=R_{\partial W}\). The distance
+from a buried match to \(\partial W\) has a positive, attained
+minimum. Iterating this operation gives the exact maximum number
+of links \(K_j\subset\interior K_{j-1}\) in a chain starting at
+\(K_0=W\).
+
+If \(W\) is connected and admissible, every other admissible match
+contained in \(W\) lies in \(W^\dagger\), or there are none if
+\(W^\dagger\) does not exist. For any match \(R\) put
+\[
+ h(R)=\min\left\{b-b(R),\
+    \left\lceil\frac{|\interior R|}{W_{n,k}}\right\rceil-1,\
+    \left\lfloor\frac{N_D(\interior R;k^2)}{3}\right\rfloor\right\},
+\]
+where \(N_D\) counts Dirichlet eigenvalues at or below its threshold
+with multiplicity. Inside \(R\) there are at most \(2^{h(R)}\)
+admissible matches and at most \(1+h(R)\) connected admissible
+matches. In particular, if \(W^\dagger\) exists and \(h(W^\dagger)=0\),
+the full admissible list inside connected admissible \(W\) consists
+of \(W\) and, exactly when admissible, \(W^\dagger\).
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:free-wall} gives attainment by the compact
+\(W^\dagger\). For any proposed chain write \(W_0=W\),
+\(W_j=W_{j-1}^\dagger\). Inductively \(K_{j-1}\subseteq W_{j-1}\)
+implies \(K_j\subset\interior W_{j-1}\), so \(W_j\) exists and
+contains \(K_j\). The canonical chain itself attains this length,
+which is finite by Lemma~\ref{lem:matching-join}.
+
+At a contact of nested admissible solids their graphs have the same
+oriented tangent plane and the common epigraph lies in \(E_W\).
+The normal derivative argument in Theorem~\ref{thm:terminal-contacts}
+therefore gives a shared open patch even at a critical point.
+Lemma~\ref{lem:patch} identifies the whole component. As \(W\)
+is connected, equality follows.
+
+For a match \(K\subseteq R\), put \(s=b(K)-b(R)\).
+Its \(s\) extra chambers and its nonempty material interior lie
+disjointly in \(\interior R\). Each chamber has volume at least
+\(W_{n,k}\) and supports a three-dimensional Dirichlet trial space
+with Rayleigh quotient at most \(k^2\) by Lemma~\ref{lem:cost}.
+Zero extension and disjoint supports give \(3s\) trial dimensions
+in \(\interior R\). Thus \(s\le h(R)\) by volume and min--max.
+In the comparison tree of Section~4 for matches inside \(R\), every
+joint exterior contains \(E_R\). Each growing edge therefore counts
+a chamber outside \(E_R\); the chambers assigned to the other edges
+in Lemma~\ref{lem:witness} lie inside a leaf's material and likewise
+miss \(E_R\). The witness is a smooth match inside that leaf and
+hence inside \(R\). The tree depth is bounded by \(h(R)\), and the
+connected-member path again has one growing edge per eliminated
+candidate. Finally \(h(R)=0\) forbids every proper submatch, even
+in the variational class.
+\end{proof}
+
+\paragraph{Wall contacts when a buried match exists.}
+Even matches that touch \(\partial W\) can be compared with
+\(W^\dagger\). For every match \(K\subseteq W\), the join
+\(J=K\vee W^\dagger\) has exactly the same contact set on
+\(\partial W\) as \(K\). If \(K\ne W\), then \(J\ne W\):
+otherwise \(\partial W\subseteq K\), and a path in the connected
+\(E_K\) from \(\interior W\setminus K\) to \(E_W\) would cross
+\(K\). There are at most \(2^{b(W^\dagger)-b(W)}\) possibilities
+for \(J\). By Lemma~\ref{lem:matching-join} each is obtained by
+adjoining to \(W^\dagger\) closures from its fixed collection of
+inner chambers in \(W\). Thus one buried match reduces every
+proper lower match, including those with wall contact, to containment
+in one of finitely many verified proper upper bounds. If the
+chamber difference is one, every proper match lies in \(W^\dagger\).
+
+\section{Counting required material components}
+\label{sec:required-components}
+
+Fix a match \(R\). For a finite set of points \(Z\subseteq R\),
+ask how few connected material components a match \(K\subseteq R\)
+can have while containing \(Z\). The empty set of marks is allowed.
+Use the distribution \(\beta_R=(\Delta+k^2)T_R\), supported on
+\(\partial R\). If \(R\) has finitely many connected components
+\(C_1,\ldots,C_q\), choose smooth compact cutoffs \(\chi_j=1\)
+near \(C_j\) and zero near the other components. Define their
+angular patterns of their sources in the full configuration \(R\),
+with the same normalization for all,
+by
+\[
+ f_j(e)=\langle\chi_j\beta_R,e^{-ik e\cdot x}\rangle,
+ \qquad e\in\sphere .
+\]
+
+\begin{theorem}\label{thm:required-components}
+If \(q<\infty\), the minimum number of connected components among
+matching \(K\subseteq R\) containing \(Z\) is exactly
+\[
+       \#\{j:f_j\not\equiv0\ \text{or}\ C_j\cap Z\ne\varnothing\}.
+\]
+The union of the indicated components of \(R\) is the greatest
+match attaining that minimum. If \(R\) has infinitely many
+components, every matching \(K\subseteq R\) has infinitely many.
+\end{theorem}
+\begin{proof}
+For any lower match \(K\), the distribution \(T_R-T_K\) is
+supported in \(R\) by exterior agreement. Since \(\chi_j\) is
+locally constant near \(R\),
+\[
+ \chi_j(\beta_R-\beta_K)=(\Delta+k^2)\bigl[\chi_j(T_R-T_K)\bigr].
+\]
+The right side has zero pairing with every plane wave. Thus
+\(f_j\not\equiv0\) forces \(K\) to meet \(C_j\). The same holds
+for \(C_j\) containing a mark, and a connected component of \(K\)
+can meet only one of the disjoint \(C_j\).
+
+Each union of the \(C_j\) is regular closed and has connected
+complement. Indeed the components are relatively open in \(R\)
+and separated by positive distances. The complement of a subunion
+contains \(E_R\); any other open component would lie in the
+discarded compact subunion, while its nonempty boundary would
+lie in the retained subunion. This contradicts their separation.
+In particular the outgoing field
+\(\Phi_k*(\chi_j\beta_R)\) vanishes off \(C_j\) if \(f_j\equiv0\),
+by Rellich's lemma and connectedness. Keep the components in the
+displayed count, whose union we call \(H\), and on the complement
+use the total
+\[
+ e^{ikd\cdot x}-\Phi_k*\sum_{C_j\subset H}\chi_j\beta_R .
+\]
+Outgoing uniqueness gives \(T_R=e^{ikd\cdot x}-\Phi_k*\beta_R\).
+The displayed total solves Helmholtz off \(H\), equals \(T_R\) on \(E_R\), and agrees
+with \(T_R\) in a neighborhood of \(H\), since the deleted
+potentials vanish there. Hence it has the variational zero trace
+on \(H\) and the measured far field. At least one \(f_j\) is nonzero,
+as their sum gives the nonzero measured pattern up to normalization.
+Every minimizer occupies only mandatory components, so is contained
+in \(H\). For the infinite case use Lemma~\ref{lem:matching-join}:
+adjoining finitely many connected chamber closures to a finite
+union of connected compact components still leaves finitely many
+components.
+\end{proof}
+
+If a compulsory \(C_j\) has connected interior \(\Omega_j\), there
+is a strict spectral bound on how much of it can be reopened. Any
+lower match \(K\) containing the marks has a material ball in
+\(\Omega_j\), by regular closedness and separation from the other
+components. If \(s_j\) extra chambers of \(K\) lie in \(\Omega_j\),
+their three-dimensional trial spaces give
+\[
+             3s_j\le N_D(\Omega_j;k^2-),
+\]
+where the count is now strictly below \(k^2\). Indeed on their
+direct sum the orthogonal projection onto those lower eigenspaces
+is injective. A nonzero kernel vector would have Rayleigh quotient
+at most \(k^2\) and belong to the spectral subspace at or above
+\(k^2\). It would therefore be a threshold eigenfunction vanishing
+on the material ball, contrary to unique continuation. In
+particular \(\lambda_3^D(\Omega_j)\ge k^2\) forces the whole of
+\(C_j\) into every such \(K\): any omission would leave an open
+fluid subset in \(\Omega_j\) and supply an extra chamber there.
+Even equality at the measured frequency suffices. The same strict
+count can be used in \(h(R)\) when \(\interior R\) is connected.
+
+For instance a connected candidate strictly inside \(W\) must lie
+in \(R=W^\dagger\). Two nonzero component patterns of \(R\)
+exclude every such candidate. With exactly one and finitely many
+components, the emitting component itself is the greatest connected
+variational match inside \(R\); its smooth submatches can be counted
+using Corollary~\ref{cor:buried-list}.
+
+The same count tests several marked crossings of
+Corollary~\ref{cor:first-conflicts} together. Prescribe outgoing
+chambers \(A_i\) that must be fluid and crossing points \(Z\)
+that must be material. For the fluid labels form the connected
+regularized exterior from \(\A_F\) and the selected chambers.
+Require the native chamber tests, disjointness, and the weak seam
+equation for the sum of their zero-extended fields. As in
+Corollary~\ref{cor:first-crossing}, a realizing field implies
+this equation, and conversely a successful sum gives a match
+\(R\) containing every realization of those fluid labels.
+Every lower match inside \(R\) retains them by exterior agreement.
+If any point of \(Z\) lies outside \(R\), this assignment fails.
+Otherwise Theorem~\ref{thm:required-components} decides whether
+the assignment admits a variational match with any given finite
+component limit.
+
+This also gives a bound on the full connected admissible list.
+For \(t\) distinct selected first labels, at most \(t\) connected
+candidates can omit one or more of them, since any omitted label
+identifies a whole material component at its marked crossing.
+If their joint test excludes a connected realizer, the full list
+therefore has at most \(t\) connected members. Otherwise, writing
+\(H\) for the greatest connected variational match realizing all
+\(t\) labels, the bound is \(t+1+h(H)\). More generally suppose
+one has \(m\) distinct connected admissible candidates. Color
+each first label by the candidate omitting it, assigning an arbitrary
+color if all realize it. Every collection of labels that cannot be
+jointly fluid in a connected match must contain all \(m\) colors:
+each candidate omits some label of that collection. Failure already
+for two colors gives a singleton bound even when the obstructions
+involve more than two labels.
+
 \section{Planar wall contacts}
 
 We work in the physical plane and use the real part \(v_D=\Re U_D\).
