@@ -9,6 +9,23 @@ obstacle from its far-field patterns?
 
 The notes report partial results, not a general proof or counterexample.
 
+For a fixed planar sound-soft obstacle whose \(C^2\) boundary contains
+no real-analytic arc, one prescribed wave at any positive frequency
+rules out every rival with even one wall arc satisfying a nonzero
+entire equation in the two spatial coordinates. This includes every
+algebraic arc and transcendental examples such as \(y=\sin x\).
+A distinct connected matching rival would have to strictly enclose
+a connected reference and have an analytic wall that passes this test.
+[Proof for the original, unperturbed obstacle](scratchpad/measured-cores-of-mixed-smooth-and-analytic-arrays.md)
+
+The same data identify a class of planar arrays mixing such smooth
+components with analytic components described by conformal disk maps.
+The far field determines where the physical field first fails to
+continue. Within this class that set recovers each wall. Outside the
+class, strictly nested analytic obstacles can have exactly the same set
+at every wave.
+[Analytic wall reconstruction](scratchpad/physical-natural-boundary-determines-the-analytic-wall.md) · [Nested examples with identical continuation sets](scratchpad/distinct-analytic-walls-with-the-same-physical-core.md)
+
 In the plane, one prescribed traveling wave at any positive frequency
 identifies a convex sound-soft obstacle known to be bounded by finitely
 many straight segments and circular arcs. Any mixture and any joins are
