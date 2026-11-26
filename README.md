@@ -44,8 +44,18 @@ components with analytic components described by conformal disk maps.
 The far field determines where the physical field first fails to
 continue. Within this class that set recovers each wall. Outside the
 class, strictly nested analytic obstacles can have exactly the same set
-at every wave.
-[Analytic wall reconstruction](scratchpad/physical-natural-boundary-determines-the-analytic-wall.md) · [Nested examples with identical continuation sets](scratchpad/distinct-analytic-walls-with-the-same-physical-core.md)
+at every wave. For walls obtained as harmonic-measure midpoints of
+annuli with a natural outer boundary, the real and imaginary parts
+of one complex measurement distinguish even walls sharing exactly the
+same set.
+[Analytic wall reconstruction](scratchpad/physical-natural-boundary-determines-the-analytic-wall.md) · [Nested examples with identical continuation sets](scratchpad/distinct-analytic-walls-with-the-same-physical-core.md) · [One-wave separation of annular midpoint walls](scratchpad/two-schwarz-graphs-at-a-shared-physical-core.md)
+
+Adding a disjoint planar component to any obstacle can preserve a
+prescribed wave only if the interior Riemann map of the added component
+admits two different analytic continuations at the same point of its
+unit circle. This excludes maps with a full circular natural boundary
+as well as single-valued meromorphic maps.
+[Proof using the physical field inside the detached component](scratchpad/a-detached-zero-wall-forces-monodromy-of-its-riemann-map.md)
 
 In the plane, one prescribed traveling wave at any positive frequency
 identifies a convex sound-soft obstacle known to be bounded by finitely
