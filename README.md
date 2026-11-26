@@ -9,9 +9,14 @@ obstacle from its far-field patterns?
 
 The notes report partial results, not a general proof or counterexample.
 
-Latest result: [one wave identifies every planar sound-soft reference with
-\(kR<0.92\)](scratchpad/quantitative-trace.md), among all admissible
-sound-soft rivals. Reproduce its exact rational certificate with
+Finitely many isolated nonanalytic wall points suffice for a deterministic
+selection rule on the full sound-soft one-wave list. The proof allows
+disconnected and nonconvex obstacles of arbitrary size.
+[Geometric selection rules](scratchpad/finite-ellipsoid-contacts-order-connected-candidates.md)
+
+In the plane, one wave identifies every sound-soft reference contained in
+a disk with \(kR<0.92\) among all admissible sound-soft rivals.
+[Small-reference proof](scratchpad/quantitative-trace.md). Reproduce its exact rational certificate with
 `python3 -I scratchpad/quantitative_m2_cert.py` (standard library only).
 
 For a quick check with no third-party dependencies, run
