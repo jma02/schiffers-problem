@@ -9,6 +9,17 @@ obstacle from its far-field patterns?
 
 The notes report partial results, not a general proof or counterexample.
 
+In the plane, one prescribed traveling wave at any positive frequency
+identifies a sound-soft obstacle known to be a finite intersection of
+disks. The centers, radii and number of disks are all unknown.
+[Proof for arbitrary disk intersections](scratchpad/one-wave-for-intersections-of-planar-disks.md)
+
+For an open dense set of finite lists of planar convex obstacles, the
+same pairwise distinction holds even if each entry varies throughout
+a small Hausdorff neighborhood. All frequencies and incident directions
+share the same neighborhoods, and the perturbed obstacles may have corners.
+[Uniform finite-list separation](scratchpad/hausdorff-neighborhoods-separated-by-one-wave-at-all-frequencies.md)
+
 Finitely many isolated nonanalytic wall points suffice for a deterministic
 selection rule on the full sound-soft one-wave list. The proof allows
 disconnected and nonconvex obstacles of arbitrary size.
