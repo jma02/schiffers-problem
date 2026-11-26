@@ -9,6 +9,17 @@ obstacle from its far-field patterns?
 
 The notes report partial results, not a general proof or counterexample.
 
+Near any fixed ellipsoid in any dimension, one prescribed plane wave
+identifies a smooth sound-soft obstacle among all connected \(C^2\)
+rivals at every positive frequency if it has a nonanalytic wall point
+strictly facing the incident wave by a fixed margin. In the plane, three
+such marks with normals \(120^\circ\) apart cover all incidence directions.
+Every matching disconnected rival must keep the entire original obstacle
+as a component. With one nonanalytic point anywhere on the wall, the
+\(n+1\) prescribed directions of a regular simplex identify the obstacle
+even among disconnected rivals.
+[Near-ellipsoid theorem](scratchpad/one-prescribed-wave-near-any-ellipsoid.md) · [Explicit planar examples](scratchpad/three-marked-normals-near-a-disk.md)
+
 For a fixed planar sound-soft obstacle whose \(C^2\) boundary contains
 no real-analytic arc, one prescribed wave at any positive frequency
 rules out every rival with even one wall arc satisfying a nonzero
