@@ -3604,6 +3604,223 @@ by strict inclusion. Finally \(|K|>0\), so the bound obtained with
 the shell volume strictly exceeds the stated threshold.
 \end{proof}
 
+\section{Recovering the finite list from its greatest variational match}
+\label{sec:normal-descent}
+
+Start with \(D_0=\R^n\setminus\interior\overline{\A_F}\), which is
+a variational match and contains every candidate. We give a descending
+construction whose outputs are exactly the admissible candidates.
+An intermediate upper bound \(W\) may have a nonsmooth boundary.
+For \(x\in\partial W\) write \(R_x\) for the greatest matching
+subsolid avoiding \(x\), when it exists. Section~\ref{sec:exposed-wall}
+tests for and constructs this solid using the field of \(W\).
+Every defined \(R_x\) is a proper submatch of \(W\).
+
+\begin{lemma}\label{lem:upper-inherits}
+If a variational match \(W\) with one-sided \(C^1\) boundary contains
+an admissible match \(K\), then \(W\) is admissible. Each wall
+component of \(W\) meeting \(K\) is an entire wall component of
+\(K\). Locally off \(K\), the wall of \(W\) is \(C^{1,\alpha}\)
+for some \(\alpha>0\).
+\end{lemma}
+\begin{proof}
+The fields agree on \(E_W\). At every point of \(\partial W\) in
+\(E_K\) the analytic field \(U_K\) vanishes. This follows from its
+equality on the exterior side with the zero-trace field of \(W\).
+At contact the native field of \(K\) also has zero trace. In a common
+graph chart about a contact, orient the fluid above the graphs.
+Nesting gives \(f_K\le f_W\), and the two graphs have the same tangent
+wherever they touch.
+
+We show local coincidence. Otherwise choose points \(a\) of strict
+inequality arbitrarily close to the base contact, with a nearest base
+point \(z\) of equality in the chart. The ball \(B_{|a-z|}(a)\) is
+entirely in the strict gap. At \(z\) apply the harmonic boundary
+expansion of Lemma~\ref{lem:patch} to the lifted real quadrature of
+\(K\). Its nonzero leading polynomial \(P\) vanishes on the tangent
+hyperplane. For every tangential base direction \(v\) with
+\(v\cdot(a-z)>0\), the base point \(z+sv\) lies in the strict gap
+for all small \(s>0\). The lifted quadrature of \(K\) vanishes at
+both graph heights there, at every lift coordinate \(s\tau\).
+Its mean vertical derivative between the heights is zero. The
+gradient expansion, divided by \(s^{\deg P-1}\), gives zero vertical
+derivative of \(P\) on an open subset of the tangent hyperplane,
+hence everywhere on it. The two zero Cauchy traces contradict
+harmonicity and \(P\ne0\). Only the lower wall required the Dini
+expansion. Local coincidence and closedness now identify the two
+whole components.
+
+In a closed ball inside \(E_K\) the field \(U_K\) is analytic.
+The nonzero set in the open ball has finitely many connected
+semianalytic components, each lying wholly on one side of \(\partial W\).
+They are dense on the corresponding open sides. In a smaller ball
+their closures therefore recover \(W\) and its wall as subanalytic
+sets \cite[Corollaries~2.7--2.8]{BM}. For a local \(C^1\) graph
+function \(g\) of this wall, its derivative graph is subanalytic:
+each partial derivative is the limit at step size zero of the
+locally bounded difference quotients. On a smaller compact chart
+apply the subanalytic \L ojasiewicz inequality to
+\(|Dg(x)-Dg(y)|\) and \(|x-y|\) on pairs of base points
+\cite[Theorem~6.4]{BM}. It gives a H\"older modulus for \(Dg\).
+Together with the coincident admissible charts, this proves the
+lemma.
+\end{proof}
+
+Call \((x,n)\) an exterior ball contact of \(W\) if \(x\in\partial W\)
+and some open ball in \(E_W\) touches \(x\) with direction \(n\)
+from \(x\) to its center. Multiple directions at the same point are
+allowed. At \(p\in\partial W\) let \(N(p)\) be all limits of these
+directions along contacts whose points tend to \(p\), including
+constant sequences. This is a nonempty compact set: approach \(p\)
+from \(E_W\) and use nearest points of \(W\).
+
+If every \(N(p)\) is a singleton, the boundary is one-sided \(C^1\).
+Here is a distance-function proof. Put \(\delta=\operatorname{dist}
+(\cdot,W)\) and write \(n(p)\) for the unique limiting direction.
+For any \(\epsilon>0\), all exterior nearest-point directions near
+\(p\) are within \(\epsilon\) of \(n(p)\). At differentiability
+points of \(\delta\) in the exterior its gradient is the nearest-point
+direction, and it is zero almost everywhere on \(W\). Thus
+\(\partial_v\delta\ge0\) locally for every \(v\) with
+\(v\cdot n(p)>\epsilon|v|\). Mollification gives monotonicity of
+\(\delta\) on every such oriented segment in a smaller ball.
+From any boundary point there the open lower cone lies in the
+material interior. The open upper cone lies in the exterior by
+starting the segments at exterior points approaching that boundary
+point. These cones give a one-sided Lipschitz graph by intersecting
+lines parallel to \(n(p)\) with a small cylinder. At each point \(q\)
+repeat this argument with arbitrarily small \(\epsilon\) and axis
+\(n(q)\). The sharpened cones give tangent plane \(n(q)^\perp\).
+The cluster definition gives continuous \(n(q)\) by diagonal
+selection of contacts as \(q\to p\). The graph is consequently \(C^1\).
+
+\begin{theorem}\label{thm:normal-descent}
+The following construction returns exactly the admissible matches
+inside a variational match \(W\).
+\begin{enumerate}
+\item If \(W\) is admissible, record it. Choose one point of the wall
+of each material component and continue the construction at each
+defined \(R_x\) for these points. For a connected \(W\) one may
+instead take the single child \(W^\dagger\) when it exists.
+\item If \(W\) is one-sided \(C^1\) and fails the Dini condition,
+discard it together with its descendants.
+\item Otherwise choose a point \(p\) and two distinct directions in
+\(N(p)\). For each direction choose exterior ball contacts
+\((x_j,n_j)\) with \(x_j\to p\) and \(n_j\) tending to that
+direction. In the resulting sequence of point tests \(R_{x_j}\),
+choose any one defined solid occurring infinitely often, if there
+is one. Continue at the chosen solid for each of the two sequences.
+\end{enumerate}
+Identify repetitions among the recorded solids. The tree has finite
+branching and depth at most \(h(W)\) from its starting solid.
+\end{theorem}
+\begin{proof}
+For a proper matching inclusion \(K\subset W\), the number
+\(s=b(K)-b(W)\) is positive. The \(s\) intervening chambers give
+\(h(K)\le h(W)-s\) for the function in
+Corollary~\ref{cor:buried-list}. For the volume bound they are disjoint
+from \(\interior K\) and each has volume at least \(W_{n,k}\).
+For the spectral bound adjoin their \(3s\) trial dimensions to the
+Dirichlet subspace of \(\interior K\) at or below \(k^2\).
+All these functions extend by zero into \(\interior W\) with disjoint
+supports between the subspaces. The chamber-count bound decreases
+by exactly \(s\).
+
+An admissible \(K\subseteq W\) meeting every marked component at
+step 1 contains those components whole by Lemma~\ref{lem:upper-inherits},
+and equals \(W\). Every other admissible \(K\) lies under a defined
+child by Theorem~\ref{thm:free-wall}. The same lemma disposes of
+step 2. The distance argument supplies the two directions at step 3.
+
+At any selected contact owned by \(K\), the ball is also exterior
+to \(K\) and its direction is the outward normal of \(K\). If
+\(K\) owned infinitely many points of both sequences, it would
+contain \(p\) on its wall, and continuity of its normal would give
+the same limit on both. Thus \(K\) avoids every point of a tail of
+at least one sequence. On that tail the solids \(R_{x_j}\) exist
+and contain \(K\). There are only finitely many matches between
+\(K\) and \(W\): their fluid regions are determined by subsets
+of the finitely many extra chambers of \(K\) in \(W\), by
+Lemma~\ref{lem:matching-join}. Hence some solid repeats infinitely
+often, and every infinitely recurring solid on that sequence contains
+\(K\). The chosen child covers it. Conversely every recorded solid
+is a verified admissible match inside the starting one. Rank descent
+now proves the assertion, including termination of the tree.
+\end{proof}
+
+This is a finite tree of tests on the exact datum. In general dimension
+recognition of an infinitely recurring point-test result can use the
+whole prescribed sequence. A long finite run of identical results
+alone does not certify that recurrence.
+
+More directions can shorten the list. If \(t\ge2\) distinct directions
+are used at one point in step 3, write \(L_i\) for the number of
+admissible matches below the selected child of sequence \(i\), with
+zero for an absent child. Each admissible match is counted in at
+least \(t-1\) of the \(L_i\), counting repeated children by their
+indices. Thus the list there has size at most
+\(\lfloor\sum_i L_i/(t-1)\rfloor\), also when counting only
+connected matches. In particular, at a nonsmooth \(W\) with
+\(h(W)=1\), each defined child is its only possible lower match.
+Three different limiting ball normals at one point therefore leave
+at most one admissible candidate inside \(W\), including disconnected
+ones. Below a connected admissible outer solid these tests can be
+applied directly to the greatest strict predecessor \(W^\dagger\).
+
+\paragraph{Two individual point tests in the plane.}
+In dimension two, step 3 requires at most two individual point
+tests at each node, with no recurrence test. Choose a point \(p\)
+where the wall is not locally a one-sided \(C^1\) graph. For an
+admissible lower match to exist, the wall in some disk about
+\(p\) must consist of finitely many simple arms from \(p\), smooth
+in the sense of one-sided \(C^1\) wall graphs away from \(p\).
+Each arm must have a tangent direction and continuous tangent line
+up to \(p\), and the outgoing tangent rays of the arms must be
+distinct. If this condition fails, discard the node. Otherwise choose
+two arms with noncollinear tangent rays at \(p\) and test one point
+\(x\ne p\) on each. Their defined \(R_x\) cover all admissible
+submatches.
+
+Indeed suppose \(K\) is such a submatch. At \(p\in E_K\) the ordinary
+analytic planar nodal expansion of \(u=\Re U_K\) gives a finite star
+of zero arcs. At \(p\in\partial K\) apply the harmonic expansion
+used in Lemma~\ref{lem:patch} to \(e^{ks}u(x)\). Its nonzero
+homogeneous leading polynomial is independent of the lift variable,
+by comparing the scaled values at different lift coordinates above
+an open fluid cone. It is a planar homogeneous harmonic polynomial
+vanishing on the tangent line. In polar coordinates based at \(p\)
+and measured from that line it is a multiple of \(r^m\sin(m\theta)\).
+On each narrow cone about an interior zero ray the angular derivative
+of \(u/r^m\) has fixed sign bounded away from zero, and its values
+on the two cone edges have opposite signs, by the value and gradient
+expansions. Each small circle therefore has a single zero there,
+at \(\theta(r)\) tending to the ray angle. Implicit differentiation
+gives \(r\theta'(r)\to0\), since \(r^{1-m}\partial_r u\to0\)
+along that zero. In narrow cones about the two tangent rays the
+derivative normal to the tangent line has strict fixed sign after
+scaling by \(r^{1-m}\). Integration from the physical graph excludes
+any further interior zeros there. The remaining closed subcones
+are free of zeros by the value expansion. This gives the finite
+star on the fluid side together with the two physical half-arcs.
+
+The sectors cut out by these arcs cannot cross \(\partial W\),
+since \(U_K\) vanishes on its fluid portions. The material side
+of \(K\) already lies in \(W\). Regular closedness leaves precisely
+the edges between sectors with different material and fluid choices
+on \(\partial W\), with at least two such edges at a boundary point.
+If there were only two opposite rays, the two corresponding arms
+would form a one-sided \(C^1\) wall locally. Thus the selected
+noncollinear rays exist. Contact with \(K\) on an open arm is
+both closed and relatively open along it by the ordered-graph
+argument of Lemma~\ref{lem:upper-inherits}. Owning one mark forces
+ownership of its entire arm up to \(p\). Two noncollinear terminal
+directions would contradict the unique tangent line of \(K\).
+The same expansion shows that the opening between any two observed
+tangent rays is a rational multiple of \(\pi\). An irrational angle
+rules out every admissible lower match, at any remaining chamber count.
+This proves the two-point rule. The plane construction still uses
+exact continuation and local geometry in its individual point tests.
+
 \section{Planar wall contacts}
 
 We work in the physical plane and use the real part \(v_D=\Re U_D\).
