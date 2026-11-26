@@ -1,0 +1,46 @@
+# A homogeneous rational wall germ excludes every buried scatterer
+
+Let a bounded connected sound-soft solid \(D\subset\mathbb R^n\), \(n\ge3\), have a \(C^2\) wall and connected exterior. Suppose that in real-analytic local coordinates \((y,z)\in\mathbb R^{n-1}\times\mathbb R\) about one boundary point its wall contains the graph
+\[
+              z=p(y)/q(y)
+\]
+for \(y\) in an open cone of directions and all sufficiently small positive radii there. Here \(p,q\) are relatively prime real homogeneous polynomials, \(s=\deg p-\deg q\) is an integer at least two, and \(q\) has a nonconstant homogeneous factor of fixed sign. Take the cone inside \(q\ne0\). At every \(k>0\), every traveling plane wave distinguishes \(D\) from every proper contained admissible sound-soft rival, irrespective of its shape or number of components. In particular, no bound on the shell's spectrum or diameter is needed. The strict burial case permits even an arbitrary compact variational Dirichlet solid with connected exterior.
+
+## Local obstruction
+
+No nonzero real analytic Helmholtz germ can vanish on the indicated sector of the wall. To prove this, pull a hypothetical germ back by the analytic coordinate map \(X=\Phi(y,z)\), writing \(V=v\circ\Phi\). Translate \(\Phi(0)=0\). Give every coordinate of \(y\) weight one and \(z\) weight \(s\), and write \(V=\sum_{j\ge0}V_j\) in weighted-homogeneous Taylor polynomials. On every fixed ray in the cone, expansion in \(t\) of \(V(ty,t^s p(y)/q(y))=0\) gives
+\[
+                         V_j(y,p(y)/q(y))=0
+\]
+for each \(j\). Clearing denominators extends this polynomial identity from the cone to all \(y\). Therefore \(qz-p\) divides \(V_j\) in \(\mathbb R[y,z]\). Indeed the factor theorem gives divisibility over \(\mathbb R(y)\), and \(qz-p\) is primitive over \(\mathbb R[y]\) by relative primality. The quotients are themselves weighted homogeneous, since the divisor has weight \(\deg p\). Summing them gives \(V=(qz-p)B\) as a *formal* Taylor series. There are finitely many monomials at every weight, and the positive weights give the ordinary formal power series topology.
+
+The first ordinary homogeneous term of \(V\) consequently contains the factor \(zq(y)\), since \(\deg p>1+\deg q\). If \(H_m\) is the leading Taylor term of the physical \(v\), then this same polynomial is \(H_m(D\Phi(0)(y,z))\). The Helmholtz equation makes \(H_m\) harmonic. In the physical coordinates it thus has a nonconstant homogeneous fixed-sign factor \(Q\), obtained by composing the given factor of \(q\) with the inverse linear coordinate map and projecting to \(y\). Choose its sign so \(Q\ge0\), and write \(H_m=QL\). On the physical unit sphere a spherical harmonic of degree \(m\) is orthogonal to the restriction of every polynomial of lower degree. Hence
+\[
+              0=\int_{S^{n-1}}H_m L\,d\sigma
+                =\int_{S^{n-1}}Q L^2\,d\sigma>0.
+\]
+The strict inequality follows on a nonempty open set by polynomial nontriviality and homogeneity. This is the Brelot–Choquet argument. The weighted calculation proves local divisibility from just one real sector, even though the initial equation has several factors. An entire-field extension is unnecessary. [Brelot–Choquet theorem and original reference, in Agranovsky](https://ems.press/content/serial-article-files/33630?nt=1) · [Related tangent-polynomial test for entire waves](algebraic-tangent-entire-waves.md)
+
+The same reasoning applies when on each fixed ray the actual graph differs from the displayed one by \(o(t^j)\) for every \(j\), since substitution into the analytic germ preserves this agreement at every order. An exact homogeneous rational graph has analytic signed restrictions along every good ray, with homogeneous rational Taylor coefficients. Thus it passes the previous ray test. Its *leading* rational coefficient alone does not suffice for the present obstruction. A scalar Helmholtz nodal graph with leading term \(-\Re(y_1+i y_2)^M/|y|^2\) and further terms is constructed in the earlier regularity note. [Rational ray and Puiseux tests](one-isolated-finite-regularity-mark.md) · [Scalar example, Experiment 3](../Schiffer_Ansh/scratchpad/nodal-marker-regularity.md)
+
+If a strictly buried rival had the same column, its total would be analytic on a full ball about the mark and would vanish on the true wall by Rellich's lemma, continuation in the true exterior, and the Dirichlet trace. The real part supplies a nonzero germ by the incident cosine and outgoing decay at infinity. This contradicts the local result. If a contained \(C^2\) rival touches the outer wall anywhere, same-side contact and propagation give the entire connected boundary of \(D\) as a common component. Connectedness of the rival exterior then makes it equal to \(D\). More generally, for a crossing comparison the same full-ball argument rules out a rival which leaves the mark in its fluid and exposes it from the unbounded joint exterior. [Same-side contact theorem](../Schiffer_Ansh/scratchpad/contact-audit.md)
+
+## An explicit asymmetric strictly convex example
+
+On the unit sphere write \(\omega=(y,\omega_n)\), let \(e_n\) be its north pole, and put \(p(y)=\sum_{i=1}^{n-1}i\,y_i^5\). Define the radial function
+\[
+ R_\epsilon(\omega)=1+\epsilon\frac{p(y)}{1-\omega_n}
+       \quad(\omega\ne e_n),\qquad R_\epsilon(e_n)=1.
+\]
+For all sufficiently small real \(\epsilon\ne0\) the filled radial body is strictly convex, semialgebraic, and has trivial Euclidean symmetry group. Only the north pole fails to be analytic. In a north chart \(p(y)/(1-\omega_n)=(1+\omega_n)p(y)/|y|^2\). The homogeneous degree-three ratio is \(C^2\) with vanishing 2-jet at zero. Differentiation away from zero bounds its derivatives of order \(j\le2\) by \(C|y|^{3-j}\), with the asserted derivatives at zero following inductively. The ratio is not a cubic polynomial, since substituting \(y_1=1,y_2=i,y_j=0\) for \(j>2\) in the complexified polynomials gives \(q=|y|^2=0\) and \(p=1+2i\ne0\). This positive definite quadratic is irreducible over the reals. A homogeneous degree-three function that is \(C^3\) at the origin must be its cubic Taylor polynomial, so the radial function fails to be \(C^3\) there. Radial projection is locally an analytic diffeomorphism on any analytic wall transverse to the radius, showing that the wall itself is nonanalytic at that point. All other points are analytic. Strict convexity follows by \(C^2\) closeness to the unit sphere. In local coordinates the analytic map
+\[
+    (y,z)\longmapsto[1+\epsilon(1+\sqrt{1-|y|^2})z]
+                   (y,\sqrt{1-|y|^2})
+\]
+has invertible derivative for \(\epsilon\ne0\) and takes \(z=p(y)/|y|^2\) to the actual wall. The theorem applies at all frequencies. Arbitrary dilations are allowed.
+
+Every preserving Euclidean isometry fixes the unique nonanalytic point and its oriented normal \(e_n\). It therefore fixes the origin and acts on the first \(n-1\) coordinates by an orthogonal matrix preserving \(p\). Such a matrix fixes \(a=(1,2,\ldots,n-1)\), since \(\nabla\Delta^2p=120a\). It commutes with the Hessian of \(\Delta p\) at \(a\), which is diagonal with distinct entries \(120i^2\). It preserves every coordinate line and fixes \(a\), so it is the identity.
+
+Using \(p(y)=\sum_{i=1}^{n-1}i\,y_i^{2m+1}\) for any \(m\ge2\) gives walls of class \(C^{2m-2}\) failing to be \(C^{2m-1}\) only at the mark. The same complex test gives \(1\pm2i\ne0\), and the symmetry calculation uses \(\nabla\Delta^m p\) and the Hessian of \(\Delta^{m-1}p\). Thus the family includes every prescribed finite smoothness requirement.
+
+On each prescribed compact positive frequency band these examples also exclude **every** admissible \(C^2\) rival, uniformly in incident direction, once \(0<|\epsilon|\) is sufficiently small for that band. For completeness, suppose \(\epsilon_j\to0\), \(k_j\to k>0\) and \(d_j\to d\). The native physical totals converge on compact sets of the ball exterior and have uniform outgoing decay outside a common ball by continuous dependence of the truncated scattering problem. The ball's exterior complex zero set has codimension at least two by the angular-fiber result, so its nonzero set is connected. Every point of that set lies on a compact nonzero path to the common far exterior which persists for sufficiently large \(j\). Points in the ball interior eventually belong to the perturbed solids. Discarding the zero-measure sphere and exterior nodal set, the volume of all bounded perturbed nonzero components therefore tends to zero by dominated convergence. Any such component has a real Dirichlet mode at \(k_j^2\), giving a fixed positive volume lower bound by Faber–Krahn on the band. Hence eventually there are none. A matching rival cannot meet the unbounded native nonzero component, by first exit and its zero wall trace. If there are no other nonzero components, the rival is contained in the true solid by density and regular closedness, so the mark excludes every distinct rival. Compactness of the band and sphere of directions gives the stated uniformity. The threshold for \(\epsilon\) in this last conclusion can depend on the band. [Sphere angular fibers](../Schiffer_Ansh/scratchpad/soft-disk-angular-fibers.md) · [Path and volume argument](../Schiffer_Ansh/scratchpad/connected-field.md)
