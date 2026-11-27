@@ -7535,6 +7535,407 @@ so only the infinity side of the arc can be exposed. This gives at
 most one connected owner per edge.
 \end{proof}
 
+\section{Recovering a planar candidate from one marked wall arc}
+
+The marks in Theorem~\ref{thm:reference-marks} need not be checked
+against an already known rival. In the plane each mark gives a
+search for its connected owner with only one child at each step.
+We continue to use exact analytic continuation and the single-point
+test \(R_x\) of Theorem~\ref{thm:free-wall}.
+
+\begin{theorem}\label{thm:seed-wall}
+Let \(W\) be a planar variational match. Mark a point \(y\) in an
+open one-sided \(C^1\) wall arc of \(W\). Among the admissible
+matches contained in \(W\) and containing \(y\), the material
+component through \(y\) has at most one possible shape. It can be
+recovered or the search rejected by a single descending chain of
+length at most \(h(W)\). At a successful geometric termination
+the recovered component \(B\) is an isolated whole component of
+the terminal upper solid. There is a connected admissible owner
+precisely when \(B\) is admissible and its own far field is \(F\).
+\end{theorem}
+\begin{proof}
+Keep the original marked arc germ through \(y\). At each current
+upper solid, reject if its wall and material side fail to agree
+locally with that germ. Every admissible owner must share the germ
+by the local nested-graph proof of Lemma~\ref{lem:upper-inherits}.
+Indeed it lies in the current upper solid inside the initial one,
+so its local coincidence with the initial solid also forces the
+current one to agree there.
+
+Let \(P\) be the connected component through \(y\) of the relatively
+open locus where the current wall is a one-sided \(C^1\) graph.
+For any owner the coincidence set on \(P\) is relatively closed by
+closedness and relatively open by the same nested-graph proof.
+Consequently \(P\) lies on its wall with the given orientation.
+If \(P\) is compact, it is an embedded \(C^1\) circle. The connected
+exterior of the current solid is on its unbounded side. Therefore
+the entire closed bounded side \(B\) is material, and the exterior
+collar along the compact regular face separates it from any other
+material. The same argument applies to an owner. Thus a connected
+owner must equal \(B\), and the direct test in the statement is
+sufficient since \(B\) lies in the current solid and owns \(y\).
+For disconnected owners the conclusion here only fixes their
+component through \(y\).
+
+Otherwise choose \(p\in\overline P\setminus P\). It belongs to the
+wall. It is not a one-sided \(C^1\) point, since a regular arc
+neighborhood meeting \(P\) would belong to \(P\). Apply the local
+planar star test in the proof of Theorem~\ref{thm:normal-descent}.
+Any admissible owner contains \(p\) on its wall, and the finite-order
+boundary expansion there requires that the current wall near \(p\)
+consist of finitely many arms, regular off \(p\), with distinct
+outgoing tangent rays and continuous tangent lines up to \(p\).
+Reject if this test fails. Some incident arm is in \(P\), since
+there are finitely many and \(p\in\overline P\). There must be an
+arm with tangent line different from that of the chosen incident
+arm. With only collinear rays there could be at most two arms.
+A single ray cannot separate material and fluid locally, and two
+opposite rays with the stated regularity give a one-sided \(C^1\)
+wall at \(p\).
+
+Mark any regular point \(x\) of the arm with the different tangent.
+An owner containing \(x\) would inherit that arm up to \(p\), by
+local nested contact at its regular points. Its \(C^1\) wall would
+then have two tangent lines at \(p\). Hence every seed owner avoids
+\(x\). Replace the current solid by \(R_x\) or reject if it does
+not exist. This one child retains exactly the same seed owners.
+Every defined step decreases \(h\) by at least one, as in
+Theorem~\ref{thm:normal-descent}. This proves termination and the
+claimed test, including when no owner exists.
+\end{proof}
+
+For a fixed planar reference \(D\) this gives at most \(b(D)\)
+single chains to find \emph{all} connected admissible rivals
+extending outside \(D\). Order the edges of its chamber tree so
+that each parent precedes its children. Just before edge \(i\),
+let \(W_i\) be the complement of the interior of the closure of
+the chambers already visited in union, starting with \(\A_F\).
+These are matching upper solids for \(D\). Indeed the crossing
+balls connect the retained chambers, the native field agrees
+almost everywhere in their regularized union with the sum of their
+zero extensions, and this restriction has the variational Dirichlet
+condition by chamber restriction as in Corollary~\ref{cor:first-crossing}.
+Equivalently, one obtains \(W_i\) by filling the closures of all
+unvisited chambers of \(D\). Its bounded chamber count is \(i-1\).
+
+A matching \(K\) avoids all earlier marks exactly when
+\(K\subseteq W_i\). One direction follows by induction across the
+earlier marks as in Theorem~\ref{thm:reference-marks} and regular
+openness of \(E_K\). For the converse each earlier crossing has
+a fluid ball in \(E_{W_i}\). The mark for edge \(i\) lies on a
+one-sided analytic wall of \(W_i\), since precisely its parent
+side has been visited. Theorem~\ref{thm:seed-wall} on that arc
+therefore gives exactly the possible connected owner whose first
+hit is edge \(i\). The answers from different first hits are
+disjoint. If \(D\) is chosen inclusion-minimal among variational
+matches, these tests and the check of \(D\) itself give the entire
+connected admissible list. Such a reference exists by choosing a
+match of maximal bounded chamber count. Given a reference, this
+construction requires at most \(\sum_i h(W_i)\) successful point
+openings. It gives no finite-precision stopping criterion for the
+analytic continuation tests.
+
+\begin{corollary}\label{cor:planar-connected-search}
+Starting with the measured greatest variational match \(W=D_0\) in
+the plane, put \(H=h(W)\). One can recover the entire connected
+admissible list with at most \(H+1\) tests for a connected owner
+and at most \(H(H+3)/2\) evaluations of the single-point operation
+\(R_x\). The same bounds apply inside any specified matching upper
+solid, with its own \(H\). No initial admissible candidate is needed.
+\end{corollary}
+\begin{proof}
+At the current solid of positive rank choose any point \(y\) on a
+one-sided \(C^1\) boundary arc. If there is no such arc, there is no
+admissible submatch. Indeed, given an admissible submatch the finite
+star description in the planar proof of Theorem~\ref{thm:normal-descent}
+gives regular wall arcs near each nonregular boundary point.
+Run Theorem~\ref{thm:seed-wall} at \(y\) and record its connected
+answer, if any. Every remaining connected submatch misses \(y\);
+these are exactly the connected submatches of \(R_y\). Continue
+there if it exists. Solid containment makes the two cases disjoint.
+At rank zero the current solid itself is the only possible submatch
+and its admissibility, connectedness and any prescribed seed are
+tested directly.
+
+A seed test at rank \(h>0\) uses at most \(h\) point operations
+including a possible failed one, since every successful opening
+lowers the rank and the rank-zero check costs no point operation.
+One further operation gives the greatest submatch missing the seed.
+The positive ranks along this latter descent are distinct and at
+most \(H\). Summing \(h+1\) over \(1\le h\le H\) proves the bound.
+This counts exact point operations. It gives no bound on the
+cost of determining a continuation or the local wall geometry
+within an operation.
+\end{proof}
+
+\paragraph{The same search with disconnected candidates.}
+Keep a list of isolated whole admissible components of the current
+upper solid which an answer must contain as whole components. Start
+with no required components. With an allowance of \(c\) material
+components in the answer, this search inside the original \(W\)
+uses at most
+\[
+                  \binom{H+c+1}{c+1}+\binom{H+c}{c}-H-2
+\]
+single-point operations. The unrestricted search also terminates
+without a common component bound.
+
+Indeed reject any upper solid with infinitely many components by
+Theorem~\ref{thm:required-components}. If rank zero is reached,
+test the current solid. If the remaining component allowance is
+zero or every component of the current solid is required, test the
+union of the required components. At each terminal test check the
+original far field, admissibility and all the stipulated component
+conditions.
+
+Otherwise choose a regular wall arc on a component outside the
+required list and a point \(y\) on it. Absence of such an arc
+excludes admissible submatches by the same finite-star argument,
+since the other finitely many components are separated. For an
+answer missing \(y\), continue at \(R_y\). For an answer owning
+\(y\), run the geometric part of Theorem~\ref{thm:seed-wall}.
+If it returns an admissible component \(B\), continue inside
+its terminal solid with \(B\) added to the required list. A new
+upper solid on either path must still contain every old required
+component. Those it contains are unchanged as isolated components
+by nesting. On the owner path \(B\) contains \(y\) on its wall,
+so it is distinct from all old required components. Conversely each
+submatch meeting the new requirements owns \(y\) and meets the old
+ones. Thus the two searches partition the answers, also when a
+component on its own has a different far field.
+
+At remaining rank \(h\) and remaining allowance \(r\), a split
+uses at most \(h+1\) point operations. Its two successors have
+budgets at most \((h-1,r)\) and \((h,r-1)\), respectively.
+At rank zero during the geometric search one tests the current
+solid for admissibility and ownership of the seed, which gives
+the required component whenever an owner is possible. With zero
+cost on the axes, the recurrence
+\(T(h,r)=T(h-1,r)+T(h,r-1)+h+1\) gives the stated operation
+bound by Pascal's identity. The same branching gives at most
+\(\binom{H+c}{c}\) terminal cases, counting absent branches as terminal.
+Without an allowance, along every path the rank drops at each
+strict change of upper solid. While that solid stays fixed, each
+step requires a new one of its finitely many components. There is
+no infinite path, so the finitely branching search is finite.
+
+\section{Algebraic relations between two continued fields}
+
+If two candidates have a bounded pocket of common fluid, their fields
+there may be different continuations of the one measured germ. The
+incident plane and outgoing radiation impose a restriction on those
+two local solutions in every dimension. All fields and relations
+below are germs on nonempty open sets. Algebraic over a field means
+satisfying a nonzero polynomial with coefficients in that field.
+
+\begin{theorem}\label{thm:algebraic-helmholtz}
+Let \(U\) be any analytic continuation of the physical total field
+of an admissible obstacle for the prescribed incident plane wave.
+If a local complex solution \(V\) of \((\Delta+k^2)V=0\) is algebraic
+over \(\mathbb C(\Re U,\Im U)\), then
+\[
+                          V=A U+B\overline U
+                       \qquad (A,B\in\mathbb C).
+\]
+\end{theorem}
+\begin{proof}
+Put \(z=U\), \(h=U\overline U-1\). These generate the indicated
+field and are algebraically independent, by
+Theorem~\ref{thm:quadrature-algebra} and continuation back to the
+physical exterior. Complex conjugates are continued along real
+spatial paths. Take the irreducible polynomial of \(V\) over
+\(\mathbb C(z,h)\). Off its discriminant and poles its roots are
+locally analytic functions \(f_i(z,h)\). Such points occur on the
+original patch by algebraic independence. The product over all its
+roots of the residuals
+\[
+                 (\Delta+k^2)f_i(z(x),h(x))
+\]
+is rational in \(z,h\) and polynomial in their first and second
+spatial derivatives, with rational coefficients in \(z,h\).
+Indeed implicit differentiation of the polynomial expresses the
+first and second derivatives of a simple root rationally in that
+root and in \(z,h\), and the product is symmetric in the roots.
+One residual vanishes on the original patch. Clearing denominators
+therefore transports a zero identity in the jets of \(U,\overline U\)
+back to the full physical exterior. Wherever the roots are regular
+in that exterior, their residual product vanishes. This step uses
+no continuation of \(V\) to infinity.
+
+Choose a small complex disk about a generic point \(z_0\) on
+\(|z|=1\). In its product with a punctured disk \(0<|h|<\epsilon\),
+all roots are simple and finite. To see this, factor the highest
+power of \(h\) from the discriminant and the numerator and
+denominator polynomials of the nonzero coefficients, and avoid
+the finitely many roots in \(z\) of the remaining factors at \(h=0\).
+The covering of this product by the finitely many roots becomes
+single-valued on setting \(h=\xi^q\) for a common positive integer
+\(q\), since the only monodromy generator is a circle about \(h=0\).
+The polynomial root bound is uniform on smaller \(z\)-disks and
+grows at most as a fixed inverse power of \(|\xi|\). Multiplication
+by that power and the removable singularity theorem give convergent
+Laurent series in \(\xi\) with holomorphic coefficients in \(z\).
+This follows also by taking the coefficients on a fixed \(\xi\)-circle
+by Cauchy's formula. Along \(h>0\), the leading term on each nonzero
+sheet is consequently
+\[
+                       h^{\alpha_i}a_i(z),
+                 \qquad \alpha_i\in q^{-1}\mathbb Z .
+\]
+Shrink the arc of the unit circle so the finitely many leading
+coefficients do not vanish there.
+
+In what follows write \(a_i(s)=a_i(e^{is})\) on this arc, with
+primes denoting differentiation in the real variable \(s\).
+If \(\alpha_i=0\) and \(a_i''+a_i=0\) identically, its leading
+term is \(A_i z+B_i/z\). Subtract
+\(A_i z+B_i(1+h)/z\) from this sheet. On the physical field that
+subtraction solves Helmholtz, so its residual is unchanged. If the
+remainder vanishes identically, the irreducible polynomial has the
+indicated rational root, proving the theorem. Otherwise the new
+leading power is strictly positive. Perform this on each such sheet,
+shrinking the arc again as necessary. An initially zero sheet also
+proves the result by irreducibility.
+
+Write \(\eta=(n-1)/2\). Choose a unit direction \(\theta\) with
+\(F(\theta)\ne0\) and \(\delta=d\cdot\theta\) irrational. Such a
+direction exists by the nonzero analytic far field and \(n\ge2\).
+On \(x=r\theta\), put \(s=kd\cdot x\) and
+\(\ell=k(|x|-d\cdot x)+\arg F(\theta)\). The incident and outgoing
+asymptotics give
+\[
+        z=e^{is}+O(r^{-\eta}),\qquad
+        h=2|F(\theta)|r^{-\eta}\cos\ell+o(r^{-\eta}).
+\]
+The second expansion holds after up to two spatial derivatives
+with its leading phases differentiated, since differentiating the
+outgoing layer expansion gives leading factors \(ik\theta_j\) and
+differentiating its angular amplitudes costs \(O(r^{-1})\).
+The first expansion and its differentiated forms follow in the
+same way. The two phases modulo \(2\pi\) on this ray are dense in
+the torus since \(\delta/(1-\delta)\) is irrational. Choose sequences
+with \(s\) tending modulo \(2\pi\) to any point of the chosen arc
+and \(\ell\) to any value in \((-\pi/3,\pi/3)\). Then \(h>0\) and
+is comparable to \(r^{-\eta}\).
+
+On such sequences divide the residual on sheet \(i\) by
+\(k^2 h^{\alpha_i}\). Its limit, with \(s,\ell\) now denoting the
+limiting angles, is
+\[
+ a_i''+a_i+
+ 2(1-\delta)\big[
+  \alpha_i a_i'\tan\ell+
+  a_i\{\alpha_i(\alpha_i-1)\tan^2\ell-\alpha_i\}\big].
+\]
+Indeed the leading expression to differentiate is proportional to
+\(r^{-\eta\alpha_i}a_i(s)\cos^{\alpha_i}\ell\). The phase gradients
+are \(kd\) and \(k(\theta-d)\) to leading order. Equivalently the
+chain rule and the convergent root series give the same limit:
+each derivative of \(h\) through order two is \(O(h)\) on these
+sequences, so higher powers in the series contribute \(o(1)\) after
+normalization, also for negative leading powers.
+
+The product of these limits is zero on the whole open rectangle
+of angles. Some factor vanishes identically by real analyticity.
+Its coefficient of \(\tan^2\ell\) forces \(\alpha_i=0\) or \(1\).
+At zero the required identity \(a_i''+a_i=0\) has already been
+removed. At one the \(\tan\ell\) coefficient gives \(a_i'=0\)
+and the remaining equation is \((2\delta-1)a_i=0\). This contradicts
+the irrationality of \(\delta\) and the nonzero leading coefficient.
+\end{proof}
+
+In a bounded component \(P\) of the joint fluid of two admissible
+matches let \(S_1,S_2\) be the real spans of their two physical
+quadratures. The real solutions in \(S_2\) algebraic over the two
+quadratures of the first field are exactly \(S_1\cap S_2\), by the
+theorem and real-linear independence. Each common element belongs
+to \(H^1_0(P)\): it has a continuous zero trace since at least one
+candidate owns each boundary point, and signed truncations away from
+zero have compact support in \(P\). It is a Dirichlet mode at \(k^2\).
+Thus if \(k^2\) is not a Dirichlet eigenvalue of \(P\), every nonzero
+real projection of the second field is transcendental over the first
+pair. If both projections are algebraic, the two real spans coincide
+and \(\lambda_3(P)\le k^2\), by independence and the simple ground
+state. On an overlap of two geometrically distinct nonzero chambers,
+algebraicity of both rival projections is impossible at any frequency:
+an invertible real change of the two quadratures identifies the
+entire spatial chambers by Section~\ref{sec:rough-count}.
+
+This gives a volume test on the full list including variational
+solids. Use \(G_F,W_{n,k}\) from Section~\ref{sec:rough-count}.
+Suppose \(T\subseteq G_F\) is measurable and, at each point outside
+\(T\) in \(G_F\), the field over \(\mathbb C\) generated by the
+quadratures of all nonzero continuations there has transcendence
+degree at most two. If \(|T|<W_{n,k}\), the entire variational list
+uses at most
+\[
+                 \left\lfloor
+                  \frac{|G_F|-|T|}{W_{n,k}-|T|}
+                 \right\rfloor
+\]
+geometrically distinct bounded chambers. Indeed at each such point
+the two quadratures of any one continuation are algebraically
+independent. Every other quadrature there is algebraic over them,
+so Theorem~\ref{thm:algebraic-helmholtz} places it in their real
+span. Two distinct spatial chambers therefore overlap only in \(T\).
+For any \(m\) distinct chambers their total volume counted with
+multiplicity is at least \(mW_{n,k}\) and at most
+\(|G_F|-|T|+m|T|\). This proves the bound. A matching solid is
+determined by its choice of spatial chambers, as in
+Theorem~\ref{thm:rough-count}. In particular
+\(|G_F|+|T|<2W_{n,k}\) under these assumptions leaves at most
+one bounded chamber across the entire list and at most two solids.
+If the datum is attained in the admissible class and the greatest
+variational solid fails its wall condition, this last bound gives
+uniqueness in the admissible class.
+
+The independence requirement can hold for two local resonances
+in an enclosure with only three strictly lower modes. Take unit disks
+with centers \((0,0)\) and \((a,0)\), where \(a>0\) is small, and set
+\(k=j_{1,1}\). A disk of radius \(1+a\) enclosing both has exactly
+three Dirichlet eigenvalues below \(k^2\), by the disk spectrum.
+With \(c_1=0,c_2=a\), put \(s_i=(x-c_i)^2+y^2\) and
+\(g(s)=J_1(k\sqrt{s})/\sqrt{s}\), using its entire power series.
+The dipole pair on disk \(i\) is
+\(((x-c_i)g(s_i),y g(s_i))\). All four functions on the overlap
+are algebraically independent over \(\mathbb C\). Indeed their
+ratios recover \(x/y\) and \((x-a)/y\), hence \(x,y\) and
+\(g(s_1),g(s_2)\) on a generic ball. The coordinates \(s_1,s_2\)
+are locally independent off \(y=0\).
+The function \(g\) is transcendental over \(\mathbb C(s)\), since its
+infinitely many zeros would force the constant term of its irreducible
+polynomial to vanish identically. Thus the monomials in \(s,g(s)\)
+are linearly independent. Applying this in each of the two independent
+variables gives algebraic independence of \(s_1,g(s_1),s_2,g(s_2)\).
+Each dipole pair extends to its own entire Helmholtz field. The two
+different entire fields cannot be continuations of the same measured
+germ. This identifies a global requirement still to be enforced even
+when the mutual independence test and the three-mode count both pass.
+
+There is also a test on a single proposed chamber using ordinary
+plane waves. Over the field of fractions of the finite exponential
+sums \(\sum_\xi c_\xi e^{i\xi\cdot x}\), \(\xi\in\R^n\), the two
+quadratures of the physical field are algebraically independent.
+In fact, after clearing denominators and subtracting the incident
+parts, any relation would give a nonzero linear combination of
+\[
+                  e^{i\xi\cdot x}w^a\overline w^{\,b},
+             \qquad a,b\ge0,\quad w=U-e^{ikd\cdot x},
+\]
+vanishing identically throughout the exterior.
+The translation of the two polynomial variables by the incident
+terms is invertible over the coefficient ring. Retain terms of the
+lowest total degree \(a+b=m\). On a ray \(r\theta\) multiply by
+\(r^{m\eta}\) and use the outgoing expansion. The resulting finite
+sum has frequencies \(\xi\cdot\theta+k(a-b)\) and nonzero leading
+coefficients whenever \(F(\theta)\ne0\). For fixed \(m\), equal
+\(\xi,a-b\) give the same triple. A generic \(\theta\) therefore
+makes all remaining frequencies distinct. Their finite sum cannot
+tend to zero, by taking the mean square on successively longer
+intervals. This contradiction applies on any continuation patch
+by returning the assumed identity to infinity.
+
 \begin{thebibliography}{99}
 \small\raggedright
 \bibitem{Bollobas} B. Bollob\'as,
