@@ -7936,6 +7936,331 @@ tend to zero, by taking the mean square on successively longer
 intervals. This contradiction applies on any continuation patch
 by returning the assumed identity to infinity.
 
+\section{Independent chamber choices in the finite-list bound}
+\label{sec:sheet-rank}
+
+Fix a variational match \(D\). Label its native chambers
+\(A_0=\A_F,A_1,\ldots,A_b\), with \(b=b(D)\). Choose a chamber tree
+as in Theorem~\ref{thm:reference-marks}, indexing each parent before
+its children. Choose the mark \(x_i\) on the edge entering \(A_i\)
+where \(u=\Re U_D\) has nonzero gradient. Such points exist in every
+open joint interface by analytic Cauchy uniqueness. For an admissible
+rival \(K\), the join \(J=D\vee K\) assigns a bit \(v_i(K)\) to each
+chamber. The bit is one if \(A_i\subset\interior J\) and zero if
+\(A_i\subset E_J\). The root bit is always zero. By
+Lemma~\ref{lem:matching-join},
+\[
+                  J=D\cup\bigcup_{v_i(K)=1}\overline{A_i}.
+\]
+We give linear equations on these bits from \(U_D\) alone.
+
+\paragraph{Continuing a tangent plane.}
+In \(E_D\), the scalar zero set \(\{u=0\}\) is, outside a relatively
+closed set \(Z\) of dimension at most \(n-3\), locally a union of
+embedded analytic hypersurfaces with mutually distinct tangent
+planes at intersections. To see this, take a locally finite analytic
+stratification of the critical zero set compatible with the order
+of vanishing and with the frontier condition
+\cite[Corollary~2.11]{BM}. The order is locally bounded.
+On a stratum of constant order \(m\ge2\) the degree-\(m\) leading
+term is homogeneous harmonic and depends only on the normal
+variables. Indeed, differentiating each vanishing derivative of
+order \(m-1\) tangentially proves the latter assertion. A harmonic
+polynomial of this degree requires at least two normal variables.
+Take \(Z\) to be the union of the critical strata of dimension at
+most \(n-3\). At a point of a remaining critical stratum, write
+\(a(s)\) for an analytic parametrization and \(e(s,\theta)\) for
+the unit vectors in an analytic orthonormal normal frame. The
+function \(r^{-m}u(a(s)+re(s,\theta))\) extends analytically through
+signed \(r=0\). Its angular restriction there is a nonzero planar
+homogeneous harmonic polynomial on the unit circle, with \(2m\)
+simple angular roots. The implicit function theorem follows each
+root for small signed \(r\), and opposite roots parametrize the same
+surface. Compactness of the circle excludes additional branches.
+The resulting \(m\) sheets have distinct tangents. A \(C^1\) wall
+contained in their union coincides locally with one sheet. Its
+tangent is continuous, the off-stratum part of the wall is dense,
+and projection to its tangent plane gives equality of the germs.
+
+Over \(E_D\setminus Z\), lift this zero set by recording the
+tangent hyperplane of each sheet. The local sheet charts give an
+analytic manifold in the bundle of hyperplanes. Choosing a unit
+normal gives its orientation double cover. At a scalar regular point
+\(x\) with chosen unit normal \(N\), each open local side belongs to
+one native chamber, since \(u\ne0\) there. Write
+\[
+     \ell_{x,N}(v)=v_{i_+}-v_{i_-},\qquad v_0=0,
+\]
+where the sides are ordered by \(N\). Define \(V_D\subseteq\R^b\)
+by requiring this jump to have the same value at all regular points
+in one connected component of the oriented lift. On any unoriented
+component that projects to two distinct hyperplanes at the same
+point, require its jumps to be zero. Put \(r_D=\dim V_D\).
+These conditions use only finitely many distinct linear forms
+even when determining sheet connectivity requires exact continuation.
+Any verified subset of the equations gives an upper bound on \(r_D\).
+
+\begin{theorem}\label{thm:sheet-rank}
+Every vector \(v(K)\) of an admissible rival belongs to \(V_D\).
+At most \(2^{r_D}\) different joins \(D\vee K\) occur. A fixed
+subset of at most \(r_D\) tree marks meets every admissible rival
+extending outside \(D\), and at most \(r_D\) whole material
+components suffice to meet those rivals as components. In particular,
+at most \(r_D\) connected admissible rivals extend outside \(D\).
+
+For the full admissible family of length \(L\), some inclusion-minimal
+member \(M\) satisfies
+\[
+             \lceil\log_2 L\rceil\le r_M\le b(M).
+\]
+If the family has \(L_c>0\) connected members, every inclusion-minimal
+member of the connected subfamily has rank at least \(L_c-1\).
+An inclusion-minimal member of the full family with rank zero
+certifies \(L=1\).
+\end{theorem}
+
+\begin{proof}
+Inside \(E_D\), every point of \(\partial J\) lies on \(\partial K\).
+In a sufficiently small graph box there, the fluid side of \(K\)
+is connected and meets \(E_J\), hence belongs to \(E_J\).
+The other side is material. The fields agree on the fluid side,
+so \(U_D\) vanishes on this wall patch. The oriented sheet points
+where the lifted boundary agrees with a sheet, with its normal
+pointing into material, form an open and relatively closed set in
+the oriented lift. Openness follows from the local wall description
+above. At a limit point in the lift, closedness of \(\partial J\)
+and continuity of the local owner's tangent and inward normal give
+the same sheet and orientation. Reversing orientation gives the
+corresponding statement with sign reversed. At a regular point
+outside the lifted boundary both chamber bits agree. Thus the
+signed jump is constant on each oriented component. A nonzero
+jump on a self-intersecting unoriented component would give the
+wall two tangents at the same point. This proves \(v(K)\in V_D\).
+
+Projection on a suitable set of \(r_D\) coordinates is injective
+on \(V_D\), so this space contains at most \(2^{r_D}\) binary
+vectors. For each \(1\le i\le b\) consider the subspace of \(V_D\)
+where the first \(i-1\) coordinates vanish. Keep index \(i\) when
+imposing \(v_i=0\) reduces its dimension. Exactly \(r_D\) indices
+are kept. The first nonzero coordinate of every nonzero vector in
+\(V_D\) occurs among them. For \(v(K)\) with first one at \(i\), the parent
+of \(A_i\) lies in \(E_J\), the child lies inside \(J\), and their
+mark lies on \(\partial J\cap E_D\), hence in \(K\).
+Every preceding mark has fluid on both sides and misses \(K\):
+regular openness of \(E_J\) supplies a whole fluid neighborhood.
+The first-hit component argument of Theorem~\ref{thm:reference-marks}
+gives at most one whole component for each retained mark with an
+owner. A contained rival misses every mark. For a minimal connected
+member all other connected members extend outside it, proving the
+connected assertion. For a minimal admissible member of rank zero
+all rivals are contained in it, giving the singleton assertion.
+
+For the full list take a longest path in the comparison tree of
+Section~4, ending at \(D_*\). Let \(H\subseteq D_*\) be the witness
+constructed in Lemma~\ref{lem:witness}, and take an inclusion-minimal
+admissible \(M\subseteq H\). At each edge we exhibit one chamber of
+\(M\) whose bit in the joins with \(M\) has the same value for all
+survivors and the opposite value for one discarded member \(K_t\).
+
+For a strict increase \(O\subsetneq O'\) of the unbounded joint exterior,
+take \(p\in\partial O\cap O'\), which exists by connectedness of
+\(O'\). Some discarded member \(K_t\) has a wall there. Choose a
+point in \(O'\cap\interior K_t\) where \(U_M\ne0\). Its chamber has
+bit one for \(K_t\). For every survivor \(K\), the connected
+unbounded \(O'\subset E_{D_*}\subset E_M\) also lies in \(E_K\),
+so that chamber has bit zero. If the exterior remains fixed, use
+the component \(\overline B\) replaced in constructing \(H\) at
+this edge, and its discarded donor \(K_t\). Near the split point
+\(q\), take a nonzero point just inside \(B\) in the donor's fluid.
+The replacement makes a ball about \(q\) free in both \(E_H\) and
+\(E_{K_t}\). That ball meets \(O\), which connects it to infinity
+in \(E_M\cap E_{K_t}\). The chosen chamber has bit zero for \(K_t\).
+Every survivor owns \(\overline B\), giving bit one.
+
+For edge \(t\) take the difference of the two vectors at reference
+\(M\) belonging to \(K_t\) and \(D_*\). Its coordinate just chosen
+is \(\pm1\). Its coordinates chosen at all earlier edges vanish,
+since both candidates survived those splits. These differences
+belong to \(V_M\) and are linearly independent by triangularity.
+The path length is at least \(\lceil\log_2 L\rceil\), as required.
+\end{proof}
+
+At an ordinary crossing with chamber labels \(a,b,c,d\) in cyclic
+order in the transverse plane, transport of a normal gives
+\(v_a+v_c=v_b+v_d\). Three or four distinct chamber labels thus
+force a rank loss of at least one. More generally, one may discard
+binary vectors having nonzero jumps on two different sheets with
+distinct tangents at the same point. A wall carrying both would
+have two tangents there. The span of the remaining binary vectors
+can replace \(V_D\) throughout the theorem, including the
+comparison-tree argument. The proof uses no premise that these
+local configurations occur for some physical scattering datum.
+
+The component labels also give the following bound for any antichain
+\(\mathcal M\) of admissible matches with component counts \(c(D)\):
+\[
+          \sum_{D\in\mathcal M}
+                \binom{c(D)+r_D}{c(D)}^{-1}\le1 .
+\]
+This follows by the same ordering argument as in
+Theorem~\ref{thm:reference-marks} and its antichain consequence.
+
+\begin{corollary}\label{cor:nested-sheet-recovery}
+Fix an admissible match \(D\) in any dimension \(n\ge2\). Take a
+rooted spanning tree of its native chambers as in
+Theorem~\ref{thm:reference-marks}. Choose each edge mark on the open
+joint-zero interface where \(u=\Re U_D\) has nonzero gradient.
+Group the marks whose lifts belong to the same connected sheet of
+the real zero set in Theorem~\ref{thm:sheet-rank}, forgetting the
+orientation of the normal.
+
+Keep only groups containing a mark at one of the retained indices in
+Theorem~\ref{thm:sheet-rank}. For each such group \(C\), assign to
+every native chamber \(A\) the parity \(\epsilon_C(A)\) of the number of edges marked in \(C\)
+on the tree path from the root to \(A\). Form
+\[
+       W_C=D\ \cup\!
+         \bigcup_{\epsilon_C(A)=1}\overline A .
+\]
+Retain \(W_C\) if it is admissible and exactly one of its material
+components \(B\) is not a whole component of \(D\). Record that \(B\).
+These at most \(r_D\) tests recover exactly the connected filled
+solids bounded by compact admissible zero walls of \(U_D\) wholly
+in \(E_D\). All admissible matches containing \(D\) are precisely
+\[
+                 D\cup\bigcup_{B\in I} B ,
+\]
+where \(I\) runs over the sets of pairwise disjoint recorded solids,
+including the empty set. The recorded solids containing all of
+\(D\) are precisely its connected proper enclosures. The tests use
+the one reference field.
+\end{corollary}
+\begin{proof}
+Every open joint interface contains an allowed mark. Otherwise
+\(u\) and its gradient would both vanish on the interface, in
+contradiction with analytic Cauchy uniqueness and the incident wave.
+Each trial \(W_C\) is compact and regular closed since it adds only
+closures of bounded open chambers. Every wall point of \(W_C\) in
+\(E_D\) is a zero of \(U_D\). Indeed a nonzero point has a ball in
+one chamber. The ball lies in \(W_C\) for an odd chamber and misses
+\(W_C\) for an even one. Wall points in \(D\) belong to
+\(\partial D\). Consequently whenever \(W_C\) is admissible,
+\(U_D|_{E_{W_C}}\) solves its connected exterior Dirichlet problem
+with the original incidence and far field. No new scattering solve
+is needed.
+
+Let \(\Gamma\subset E_D\) be a compact connected embedded admissible
+wall on which \(U_D=0\), and let \(B\) be the closure of its bounded
+side. Jordan--Brouwer separation places each connected component of
+\(D\) either in the interior of \(B\) or outside \(B\). Thus
+\(D\cup B\) consists of \(B\) and the old components outside it.
+These are finitely many disjoint filled solids with connected
+exterior collars. Their common exterior is connected because a path to
+infinity can be diverted around each solid in its own such collar,
+disjoint from all the others. Restricting \(U_D\) there proves that
+\(D\cup B\) is a strict admissible enlargement.
+
+Every chamber lies on one side of \(\Gamma\), and the root is on
+the unbounded side. A nonzero point near \(\Gamma\) on its bounded
+side belongs to a chamber there. The tree therefore has an edge
+whose two chambers are on different sides. This occurs exactly when
+the edge mark lies on \(\Gamma\). A ball at a mark missing \(\Gamma\)
+stays on one side, while at a mark on \(\Gamma\) the regular scalar
+zero sheet agrees locally with \(\Gamma\), and its two sides are
+the edge chambers.
+
+The marks on \(\Gamma\) form exactly one group. Indeed, remove the
+exceptional strata of dimension at most \(n-3\) used in
+Theorem~\ref{thm:sheet-rank}. Their removal leaves the connected
+\((n-1)\)-manifold \(\Gamma\) path connected. In a local graph chart
+a set of Hausdorff dimension at most \(n-3\) can be avoided by
+polygonal paths, and overlapping charts join these paths. The
+unoriented tangent lift of the remaining wall is open in the
+resolved real hypersurface by the local sheet description. It is
+also relatively closed there by compactness of \(\Gamma\) and
+continuity of its tangent planes. It is therefore one entire
+connected sheet. All marks are regular points. The parity for
+this group is now the indicator of the bounded side on each
+chamber. It belongs to \(V_D\) by applying Theorem~\ref{thm:sheet-rank}
+to the admissible enlargement \(D\cup B\). At its first one, the tree
+edge crosses \(\Gamma\), so its group has a retained mark. Nonzero points are
+dense in \(B^\circ\setminus D\), so finiteness of the chambers gives \(W_C=D\cup B\).
+
+Conversely, for a retained trial the preceding field restriction
+makes \(D\subseteq W_C\) a matching inclusion.
+Lemma~\ref{lem:upper-inherits} says that any wall component of
+\(W_C\) meeting \(D\) is a whole wall component of \(D\).
+For an admissible solid with connected exterior, each wall component
+bounds precisely one material component, its entire closed bounded
+side, as proved in Section~4. The new component \(B\) therefore has its entire
+wall in \(E_D\), where \(U_D=0\). The same nested contact argument
+applied to any admissible match containing \(D\) shows that all its
+new components appear among the recorded solids. Its other
+components are precisely the old ones outside those solids.
+Conversely any pairwise disjoint selection can be installed
+together by the disjoint collar argument and restriction of \(U_D\).
+The resulting material components recover the selected solids,
+which proves the assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:planar-cycle-rank}
+Let \(o\) count the closed zero curves and \(\beta\) be the cycle rank
+of the arc graph in Theorem~\ref{thm:reference-crosscuts}. At most
+\(o+\beta\) connected admissible rivals extend outside any admissible
+planar reference \(D\), including a disconnected reference. All
+admissible rivals together give at most \(2^{o+\beta}\) distinct
+joins \(D\vee K\). For a planar list of size \(L\), some inclusion-minimal
+member satisfies \(o+\beta\ge\lceil\log_2 L\rceil\).
+\end{corollary}
+\begin{proof}
+
+For each such join \(J\) let \(v_J\) be its material indicator on
+the native chambers of \(D\), with value zero on the root. Regard it
+also as the locally integrable function \(\mathbf 1_J\) on \(E_D\) since
+the omitted analytic zero set has area zero. Fix an orientation on
+each recorded oval and arc of Theorem~\ref{thm:reference-crosscuts}.
+In the open set \(E_D\), the boundary of \(J\) consists of whole
+recorded ovals and whole open recorded arcs. Indeed, a join boundary
+circle that meets both \(D\) and \(E_D\) has finitely many transverse
+switches, and each maximal exposed rival piece between consecutive
+switches is a recorded arc, as in that theorem. The two endpoints
+are distinct even when they lie on the same material component.
+Different records cannot share an open subarc. In \(E_D\) they
+continue along the same tangent at every crossing, and an open arc
+continues to its endpoints on \(\partial D\).
+
+On the span of these indicators take, for each record, the value on
+its left minus the value on its right at an ordinary interior point
+away from the other records. Such a point exists by finiteness and
+the distinct analytic germs. For each \(v_J\) this is \(+1\) or
+\(-1\) on a record used by \(\partial J\), according to its
+orientation with material on the left, and zero on every unused
+record. The arc coordinates form a circulation on \(G_D\).
+In fact orient each mixed join boundary circle with material to the
+left and collapse its intervening reference-wall pieces to their
+component vertices. The resulting directed closed trail has equal
+incoming and outgoing counts at each vertex, also for a loop. Sum
+over the boundary circles. Thus the coordinate map takes values in
+\(\mathbb R^o\oplus\ker\partial_1(G_D;\mathbb R)\).
+
+The map is injective. The distributional gradient of each indicator
+in \(E_D\) is the sum of its signed coordinates times the fixed
+left unit normals integrated against arclength on the corresponding
+records. This follows from Green's formula on the join's Lipschitz
+Jordan boundary. The endpoints on \(\partial D\) are outside the test
+domain. A linear combination with zero coordinates is therefore
+constant on the connected \(E_D\), and its root value is zero.
+The span has dimension at most \(o+\beta\). The first-hit
+independence from Theorem~\ref{thm:sheet-rank} gives the connected
+rival bound. A projection onto at most \(o+\beta\) native chamber
+coordinates is injective on the span, so its binary indicators
+number at most \(2^{o+\beta}\). Each determines its join by regular
+closedness, since the join contains \(D\).
+The triangular comparison-tree argument of Theorem~\ref{thm:sheet-rank}
+applies to the span of the actual indicators at its minimal witness.
+It gives the full-list inequality.
+\end{proof}
+
 \begin{thebibliography}{99}
 \small\raggedright
 \bibitem{Bollobas} B. Bollob\'as,
