@@ -5925,6 +5925,158 @@ Theorem~\ref{thm:full-source-product}. The marked conormals are
 preserved as well. An empty marked union cannot have zero
 remainder, since $F\ne0$.
 
+\section{Counting components by the curvature of measured zero surfaces}
+
+Let \(C_F\) be the convex scattering support of the pattern, in the
+sense of Kusiak and Sylvester \cite{KSsupport}. We use its description
+as the least compact convex set outside which the scattered germ has a
+single-valued outgoing continuation. For clarity, intersect the closed
+balls outside which such a continuation exists. The continuations agree
+on pairwise overlaps. Indeed the complement of two closed balls is
+connected in dimension at least two, and the fields agree near infinity.
+They therefore give one field outside the intersection. Every compact
+convex carrier is the intersection of the closed balls containing it, so
+the resulting set is least among such carriers. It is nonempty since
+an entire outgoing scattered field would vanish. In particular
+\(C_F\subset\operatorname{conv} D\) for every matching obstacle \(D\).
+Write \(U\) for the continued total field on \(\R^n\setminus C_F\)
+and \(h_A(e)=\max_{x\in A}e\cdot x\).
+
+Fix the quadrature \(u=\Re U\). Retain points \(x\) with
+\(\nabla u(x)\ne0\) at which the whole local hypersurface \(u=0\)
+also has \(\Im U=0\). On its strictly elliptic part choose the unique
+unit normal \(e(x)\) for which \(e(x)\cdot y\) has a nondegenerate
+local maximum at \(y=x\). For \(\delta\ge0\) let \(M_\delta\) consist
+of the points so retained with
+\[
+       x\cdot e(x)>h_{C_F}(e(x))+\delta .
+\]
+These are tests on the single exterior continuation. Let
+\(N_\delta(e)=\#\{x\in M_\delta:e(x)=e\}\), and let \(\mathcal K(x)\)
+be the absolute product of the principal curvatures there. All sheets
+are counted spatially once. They admit a countable analytic atlas,
+and the joint-vanishing germ condition is open in the regular
+hypersurface. In particular the area formula applies to their normal
+map.
+
+For each fixed \(\delta>0\) the integral is finite. The relevant
+zeros stay in a bounded ball since \(|U|\to1\) at infinity, and the
+gap puts them at distance at least \(\delta\) from \(C_F\). Cover this
+compact region by finitely many compact boxes in the continuation
+domain. On each box the regular real zero hypersurface and both its
+normal maps are globally subanalytic, by analyticity on a larger box.
+The fibers on the elliptic locus are discrete, hence uniformly finite
+by subanalytic finiteness \cite{BM}. Restricting to the joint zeros
+and the support inequality preserves this upper bound on multiplicity.
+
+\begin{theorem}\label{thm:convex-support-curvature}
+For a nonempty subfamily of the admissible list let \(\tau\) be the
+smallest number of distinct whole material components needed to include
+at least one component of each member. For some \(\delta>0\),
+simultaneously for almost every geometric direction \(e\),
+\[
+  \tau-1\le N_\delta(e),\qquad
+  (\tau-1)|\sphere|
+      \le \int_{M_\delta}\mathcal K\,d\mathcal H^{n-1}.
+\]
+For a family of distinct connected candidates \(\tau\) is its length.
+The same prescribed incident wave supplies the field in every direction
+of this count.
+\end{theorem}
+\begin{proof}
+For any \(e\) put \(a=h_{C_F}(e)\). The germ on the half-space
+\(e\cdot x>a\) fails to extend through at least one point of its
+boundary plane. Otherwise compatible extensions in balls centered on
+the plane provide a uniform extra strip over its compact intersection
+with a large ball. Overlapping such balls meet the upper half-space,
+so these extensions agree. Near infinity the native field already
+exists. This extends the field to \(e\cdot x>a-\eta\) for some
+\(\eta>0\). It agrees with the continuation outside \(C_F\) wherever
+the two domains overlap. Indeed a half-space minus a compact convex
+set is path-connected: in the slice through a point outside that
+set, one can go laterally away from the convex slice and then above
+the whole set. This gives the smaller convex carrier
+\(C_F\cap\{e\cdot x\le a-\eta\}\), a contradiction.
+
+Every candidate with \(h_D(e)=a\) contains that nonextendible point
+on its wall, since a fluid neighborhood would give the missing
+extension from the upper half-space. All have exterior normal \(e\)
+there. Their joint fluid epigraph contains points of the upper
+half-space and lies locally in their unbounded joint exterior. The
+same-normal contact argument of Theorem~\ref{thm:terminal-contacts}
+and Lemma~\ref{lem:patch} identifies one whole component common to
+all those candidates.
+
+Write \(g_D(e)=h_D(e)-h_{C_F}(e)\ge0\). Each \(g_D\) is continuous.
+At every direction the candidates of zero gap share one component
+when there are any. All other candidates have a strictly positive
+minimum gap there, by finiteness. This persists with half that gap
+on a neighborhood of the direction. If there are no other candidates,
+use any positive threshold on that neighborhood. A finite cover of
+the sphere therefore gives a single \(\delta>0\) such that, in any
+direction, all candidates with \(g_D(e)\le\delta\), when present, can
+be covered by one component. The component may vary with the direction.
+
+If \(g_D(e)>\delta\), take any maximizer \(x\) on \(D\).
+It lies strictly beyond the supporting plane of \(C_F\). The ray
+\(x+te\), \(t>0\), puts the local fluid side in the branch from
+infinity, so the measured field vanishes on the local candidate wall.
+For almost every \(e\), every such contact is regular for \(u\).
+To see this without any second derivative assumption on the wall,
+stratify the singular zeros of \(u\) by vanishing order and analytic
+strata on relatively compact charts \cite{BM}. At a point of order
+\(j\ge2\) the leading homogeneous harmonic polynomial \(P_x\) depends
+only on variables normal to the stratum: differentiate the vanishing
+derivatives of order \(j-1\) along the stratum. It needs at least two
+variables, so the stratum has dimension at most \(n-2\).
+A \(C^1\) zero wall with normal \(e\) forces \(P_x|_{e^\perp}=0\).
+There are only finitely many such oriented linear factors at each
+point. Their incidence over each stratum is locally subanalytic,
+by the polynomial coefficient equations for
+\(P_x((I-ee^{\mathsf T})y)\equiv0\). Finite fibers give dimension at
+most \(n-2\), so the projected directions are null. Countably many
+charts suffice. On the regular zero hypersurface omit also the
+critical values of its two smooth normal maps, a null set by Sard's
+theorem. At a remaining supporting maximum the semidefinite second
+form is definite. The local wall is open in that hypersurface by its
+graph representation, so \(x\in M_\delta\) and \(e(x)=e\).
+
+Candidates attaining a maximum at the same retained point have the
+same material component there, by the joint upper half-space and
+the contact argument above. The visible maxima thus supply a cover
+of the remaining candidates by at most \(N_\delta(e)\) components.
+Integration and the area formula for \(x\mapsto e(x)\) give the
+curvature inequality.
+\end{proof}
+
+There is a strict version for \(r\) candidates with pairwise disjoint
+component lists. If none has convex hull \(C_F\), then for some
+\(\delta>0\)
+\[
+          (r-1)|\sphere| <
+              \int_{M_\delta}\mathcal K\,d\mathcal H^{n-1}.
+\]
+Indeed the closed sets \(\{e:g_D(e)=0\}\) are pairwise disjoint by
+the terminal contact argument. None is the entire sphere, so their
+finite union cannot cover the connected sphere. On a small open
+cap all \(r\) gaps have a common positive lower bound. Decreasing
+\(\delta\) gives at least \(r\) visible maxima throughout that cap
+apart from null directions, while preserving \(r-1\) almost everywhere
+else. If instead one candidate has hull \(C_F\), every other member
+of this subfamily has strictly positive gap in every direction.
+Consequently its convex hull contains a positive-radius neighborhood
+of \(C_F\), by compactness and the support inequalities.
+
+In particular, if the measured integral on \(M_\delta\) is strictly
+less than \(|\sphere|\) for every \(\delta>0\), the entire admissible
+list has a common material component and contains at most one
+connected candidate. If \(C_F\) has empty interior, the weak upper bound
+\(\int_{M_\delta}\mathcal K\,d\mathcal H^{n-1}\le|\sphere|\) for every
+\(\delta>0\) already implies at most one connected candidate, since
+no solid can have that convex hull. In the plane the threshold is \(2\pi\) of
+absolute curvature. An explicit choice of the positive margin for
+an arbitrary datum is not supplied by the compactness argument.
+
 \section{Planar wall contacts}
 
 We work in the physical plane and use the real part \(v_D=\Re U_D\).
@@ -6361,6 +6513,10 @@ Tata Institute of Fundamental Research, 1966.
 \href{https://sites.math.washington.edu/~sylvest/papers/rangetest.pdf}{A
 range test for determining scatterers with unknown physical properties},
 \emph{Inverse Problems} \textbf{19} (2003), 533--547.
+\bibitem{KSsupport} S. Kusiak and J. Sylvester,
+\href{https://sites.math.washington.edu/~sylvest/papers/cscattsupp.pdf}{The
+scattering support}, \emph{Comm. Pure Appl. Math.} \textbf{56}
+(2003), 1525--1548.
 \bibitem{AC} B. Andrews and J. Clutterbuck,
 \href{https://arxiv.org/abs/1006.1686}{Proof of the fundamental gap conjecture},
 \emph{J. Amer. Math. Soc.} \textbf{24} (2011), 899--916.
