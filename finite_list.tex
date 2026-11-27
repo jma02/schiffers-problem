@@ -4654,6 +4654,385 @@ the analytic branch selected by its tangent. This excludes an inner
 rival when \(\partial D\) has a nonanalytic germ.
 \end{proof}
 
+\section{Counting all candidates strictly inside a measured planar wall}
+\label{sec:outer-sign-list}
+
+Let \(W\) be a verified connected admissible planar obstacle.
+On its boundary let \(q=\partial_\nu U_W\) be the complex exterior
+normal derivative, with \(\nu\) pointing out of the solid.
+Choose a real phase \(\Re(e^{-i\alpha}q)\) and \(2s\ge2\) points
+in cyclic order where its signs strictly alternate. Any such choice
+can be used below. The baseline \(s=1\) always applies, even without
+marked points. Write \(M=N_{\interior W}^<(k^2)\).
+All quantities on the left of the following bounds use only the
+verified outer geometry and this prescribed illumination.
+
+\begin{theorem}\label{thm:outer-sign-list}
+If there are \(L\ge1\) proper admissible matches contained in \(W\),
+then with \(h=\lceil\log_2 L\rceil\),
+\begin{align}
+ M &\ge s+2+3h,\label{eq:outer-sign-index}\\
+ |\interior W| &>
+ (s+1+\epsilon_{2,s+1})v_k+hW_{2,k},\label{eq:outer-sign-volume}
+\end{align}
+where \(\epsilon_{n,m}>0\) depends only on \(n,m\).
+For the subfamily of \(L_c\ge1\) connected proper matches,
+both bounds hold with \(h=L_c-1\).
+\end{theorem}
+
+In particular \(M<s+2\) excludes every proper admissible match
+inside \(W\). Otherwise their number is at most
+\(2^{\lfloor(M-s-2)/3\rfloor}\). If a real projection alternates
+at eight wall points, one proper match requires \(M\ge6\), and two
+require \(M\ge9\). If \(b(W)=0\), all matching candidates are
+contained in \(W\) by Lemma~\ref{lem:matching-join} applied to their
+join with \(W\). The exclusion then gives uniqueness for the full
+admissible list.
+
+\begin{lemma}\label{lem:partition-volume}
+For each \(n\ge2\) and integer \(m\ge1\) there is
+\(\epsilon_{n,m}>0\) with the following property. Suppose that
+a bounded open set \(G\subset\R^n\) contains \(m\) pairwise
+disjoint open sets of first Dirichlet eigenvalue at most \(k^2\),
+and \(G\) has at least \(m+1\) Dirichlet eigenvalues at or below
+\(k^2\). Then \(|G|\ge(m+\epsilon_{n,m})v_k\).
+\end{lemma}
+\begin{proof}
+Scale to \(k=1\), writing \(v=v_1\). If the assertion failed, there
+would be a sequence \(G_j\) with volume tending to \(mv\) and
+qualifying disjoint sets \(A_{j,1},\ldots,A_{j,m}\).
+Faber--Krahn gives \(|A_{j,i}|\ge v\), so each volume tends to
+\(v\) and its first eigenvalue tends to one. The quantitative
+Faber--Krahn inequality of
+\href{https://arxiv.org/abs/1306.0392}{Brasco, De Philippis and
+Velichkov} gives balls \(B_{j,i}\) of volume \(v\) with
+\(|A_{j,i}\mathbin\triangle B_{j,i}|\to0\); the volume adjustment
+to their common radius changes the symmetric differences by \(o(1)\).
+Thus the union of the balls differs from \(G_j\) by \(o(1)\) in
+measure, and distinct balls overlap in volume \(o(1)\).
+
+Pass to a subsequence and group the centers into finitely many
+clusters with bounded relative displacements inside a cluster
+and distances tending to infinity between clusters. Translate each
+cluster by one of its centers so its balls converge to balls with
+disjoint interiors. Take \(m+1\) real orthonormal Dirichlet
+eigenfunctions of \(G_j\) at or below one, extended by zero.
+Their whole-space \(H^1\) norms are uniformly bounded. Sobolev
+embedding in some \(L^p\) with \(p>2\) gives vanishing \(L^2\)
+mass outside the balls. After translation by each cluster center
+and extraction, every eigenfunction has a weak \(H^1\) and strong
+local \(L^2\) limit. Each such limit is supported in the union
+of the closed balls in that cluster. The resulting \(m+1\)
+vectors, taken in the direct sum over clusters, are orthonormal:
+fixed-radius neighborhoods covering the respective balls are
+eventually disjoint, and the remaining mass tends to zero.
+
+Each limit restricts to \(H^1_0\) on every constituent ball:
+away from the finitely many ball tangencies the exterior trace is
+zero, and the omitted points have zero surface measure. For any
+linear combination of the limit vectors, weak lower semicontinuity
+on disjoint translated cluster neighborhoods bounds the sum of
+its Dirichlet energies by its squared norm. Indeed the approximating
+combination has Rayleigh quotient at most one and its norm is
+preserved in the limit. This would give \(m+1\) trial dimensions
+of quotient at most one on the disjoint union of \(m\) balls,
+each with simple first eigenvalue one and second eigenvalue
+strictly larger. The contradiction proves the uniform gap.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:outer-sign-list}]
+Use either of the two finite subfamilies under consideration. Every
+member is compactly contained in \(\interior W\) by
+Corollary~\ref{cor:buried-list}. Their filled union \(R\) is a
+match. It too has positive clearance from the outer wall, since a
+whole collar of that wall connects to infinity outside the finite
+union. Put \(C=\interior W\setminus R\). This is connected:
+in \(E_R\) one can go from each point of \(C\) toward infinity
+until reaching the connected inner collar of \(\partial W\).
+The two quadratures of \(U_R\) are independent Dirichlet modes
+at \(k^2\) on \(C\). Indeed \(R\) is Lipschitz by
+Theorem~\ref{thm:joint-hemisphere}, and the field agrees with
+\(U_W\) outside \(W\) and vanishes on its wall.
+
+For the marked real phase \(u=\Re(e^{-i\alpha}U_R)\), the
+alternation of its outer conormal supplies \(s\) positive and
+\(s\) negative inward germs in alternating order. They belong
+to at least \(s+1\) different sign domains in \(C\). Here is the
+planar counting argument. If the positive germs belong to \(a\)
+distinct domains, in each of those domains join its germs by an
+embedded finite tree ending at the corresponding marks. This is
+possible by paths in that open domain and the short normal segments
+at the marks. Trees from different domains are disjoint. In the
+Jordan disk bounded by \(\partial W\) their union cuts out
+\(1+s-a\) faces: a tree with \(l\) marked ends adds \(l-1\) faces,
+by successive crosscuts. Every face has a boundary interval
+between consecutive positive marks, since the trees contain no
+cycle and only meet the boundary at those marks. That interval
+has a negative mark. Negative germs in different faces cannot
+belong to the same sign domain in \(C\). This gives at least
+\(a+(1+s-a)\) domains. For the unmarked baseline either real
+quadrature changes sign since the first eigenfunction is positive
+and the threshold eigenspace has dimension at least two.
+
+The restrictions of \(u\) to \(s+1\) such sign domains, extended
+by zero, have disjoint supports up to their zero sets and Rayleigh
+quotient exactly \(k^2\). Each domain has first eigenvalue \(k^2\)
+by positivity. The restrictions belong to \(H^1_0\) by truncation
+as in Lemma~\ref{lem:cost}. Adjoin an independent physical
+quadrature on \(C\). Its shifted-form pairing with every restriction
+is zero by its weak eigenfunction equation. It is independent
+from their span by unique continuation on any one sign domain.
+This gives \(s+2\) nonpositive trial dimensions on \(C\), and
+Lemma~\ref{lem:partition-volume} gives
+\(|C|\ge(s+1+\epsilon_{2,s+1})v_k\).
+
+Run the comparison tree of Section~4 on the chosen subfamily
+inside \(R\). Its witness \(H\) has at least \(h\) further chambers
+in \(\interior R\), as in the proof of Corollary~\ref{cor:buried-list}.
+Their trial triples are disjoint from \(C\) and from one another.
+The entire space of \(s+2+3h\) trials in \(\interior W\) has
+nonpositive shifted form and vanishes on the open material of
+\(H\). Projection onto the strict eigenspaces of \(\interior W\)
+is injective, by unique continuation as in Lemma~\ref{lem:cost}.
+Adding the volumes of \(C\), the witness chambers and the
+positive-volume witness material gives the strict area bound.
+\end{proof}
+
+\subsection{Independent choices inside the material components}
+\label{sec:component-reserve}
+
+Now let \(W\) be any admissible match in dimension \(n\ge2\), with
+material components \(B_1,\ldots,B_l\); here each \(B_j\) is a
+closed solid. For a fixed \(j\), keep all other components unchanged.
+Let \(p_j\) count the different proper replacements of \(B_j\)
+that yield an admissible match inside \(W\). Count an empty
+replacement if deleting \(B_j\) yields a match. In the plane use
+any outer-wall alternation count \(s_j\) from
+Theorem~\ref{thm:outer-sign-list} on \(\partial B_j\).
+In all dimensions one may take \(s_j=1\).
+
+\begin{corollary}\label{cor:component-reserve}
+The number of admissible matches contained in \(W\), including
+\(W\) itself, equals \(\prod_{j=1}^l(1+p_j)\).
+Whenever \(p_j\ge1\), put \(h_j=\lceil\log_2 p_j\rceil\) and
+\(G_j=\interior B_j\). Then
+\begin{align*}
+ N_{G_j}^{\le}(k^2)&\ge s_j+2+3h_j,&
+ N_{G_j}^{<}(k^2)&\ge s_j+3h_j,\\
+ |G_j|&\ge(s_j+1+\epsilon_{n,s_j+1})v_k+h_j W_{n,k}.
+\end{align*}
+If \(B_j\) cannot be deleted, the first inequality holds also
+with the strict eigenvalue count, and the volume inequality is
+strict. In particular a component whose nonstrict count is below
+\(s_j+2\) is retained whole by every matching subobstacle.
+\end{corollary}
+\begin{proof}
+Each \(B_j\) has connected interior and connected boundary as in
+Section~4. An admissible submatch either keeps this component or
+has positive clearance from its wall, by nested contact propagation.
+Choose pairwise disjoint collars around the \(B_j\), clear of
+the other components. In the free outside collar the field of
+each submatch agrees with \(U_W\). Consequently any selection of
+local fillings from actual matches can be glued, using the selected
+field on each component and its collar and \(U_W\) outside \(W\).
+Each selected filling consists of whole components of the source
+match. From a newly opened point a path in that source exterior
+reaches the free collar at the first exit and can then follow
+\(E_W\) toward infinity. This gives an admissible match for
+each selection. An all-empty selection would give an entire
+outgoing scattered field and zero far field, impossible for the
+nonempty \(W\). Taking unchanged choices at every other component
+shows that the options counted in \(1+p_j\) are precisely the local
+restrictions of all submatches. Distinct tuples give distinct
+solids.
+
+Run the tree on the \(p_j\) proper replacements at a single
+component, keeping the other components fixed. Take the filled
+union \(R\) of just the local replacements; it stays strictly
+inside \(G_j\). Here \(R\) can be empty. At each node the full
+matching join is the local filled union together with the fixed
+components. Indeed in the exterior of the local filled union any
+path to infinity can be detoured past the fixed components along
+their disjoint exterior collars, which miss \(B_j\).
+Thus all growing comparison regions are inside the original
+\(R\). A fixed-exterior edge selects a component present in only
+part of the subfamily and so also lies inside \(R\).
+The witness construction of Lemma~\ref{lem:witness} supplies
+\(h_j\) chambers there, retaining every fixed component. Its
+local filling is itself a proper option.
+
+The full initial join supplies the native field in the connected
+region \(C=G_j\setminus R\) between the variable fillings and
+the observed wall. Its quadratures are independent Dirichlet
+modes on \(C\), including when \(R\) is empty. In the plane
+the wall marks give \(s_j+1\) sign domains as above; in general
+dimension the baseline uses the two signs of either phase.
+The \(s_j+2\) trials on \(C\) together with the \(h_j\) triples
+inside \(R\) prove the nonstrict count and the volume inequality.
+On their direct sum the kernel of projection onto the strict
+modes of \(G_j\) consists of threshold eigenfunctions there. On
+one of the selected sign domains each is a combination of the two
+physical quadratures. Restriction there is injective by unique
+continuation, so that kernel has dimension at most two. When the
+empty option is absent, every trial also vanishes on an open ball
+of the witness's local material. Then the kernel is zero and this
+material adds strictly positive volume.
+\end{proof}
+
+The deletion condition in this count has a direct test. Form the
+outgoing single layer of the measured native wall source on
+\(\partial B_j\) alone. Deletion is possible precisely when its
+far field vanishes. Indeed this layer then vanishes throughout
+the exterior of \(B_j\) by Rellich's lemma. Dropping it from the
+full source representation leaves the exterior total unchanged
+and extends the total through \(B_j\), with its usual zero trace
+on the retained components. Conversely a successful deletion
+gives the same field near all retained walls and hence the same
+sources there; the omitted component must contribute zero far
+field. This is the whole-component test used in
+Section~\ref{sec:exposed-wall}.
+
+For a formula using just the outer solid and its datum, put
+\[
+ d_j=N_{G_j}^{<}(k^2)-s_j
+       -2\mathbf1_{\{B_j\text{ cannot be deleted}\}} .
+\]
+Then \(p_j=0\) if \(d_j<0\); otherwise
+\(p_j\le2^{\lfloor d_j/3\rfloor}\). In particular, suppose
+each nondeletable component has strict count at most \(s_j+1\),
+and each deletable one has strict count at most \(s_j+2\).
+The lower list is then exactly the \(2^a\) choices obtained by
+independently keeping or deleting the \(a\) deletable components.
+Indeed every deletable component already has the empty proper
+option, and the count leaves room for at most that one.
+If \(b(W)=0\), this describes the entire admissible list.
+
+The local choices also bound the total list against a single
+candidate's chamber count. Assemble the tree witnesses at every
+component with \(p_j>0\) and keep all other components full.
+For this admissible \(H\), each of the corresponding regions
+\(G_j\setminus R\) supplies at least one chamber, in addition
+to the \(h_j\) witness chambers in the local filled union.
+Indeed the assembled field equals the local witness field there.
+The old outer wall and the local join wall, wherever in its fluid,
+are zero walls by agreement with the respective outer fields.
+All these chambers are distinct and lie inside \(W\). Hence
+\[
+ b(H)-b(W)\ \ge\sum_{j:p_j>0}(1+h_j).
+\]
+Let \(t\) count components admitting at least two different
+proper replacements, and let \(b\) bound the chamber counts of
+all admissible matches. Since
+\((1+p)/2^{1+\lceil\log_2 p\rceil}\le3/4\) for every integer
+\(p\ge2\), the lower list has at most
+\[
+                   (3/4)^t\,2^{b-b(W)}
+\]
+members. In particular a lower list larger than
+\(3\cdot2^{b-b(W)}/4\) consists entirely of independent
+two-way choices, one alternative per variable material component.
+
+For a deletable \(B_j\) one can count the individual material
+components that occur in proper local fillings. Let \(v\) be their
+number, counting distinct connected solids once, and join two by
+an edge when their closed solids intersect. Then \(p_j\) equals the
+number of independent vertex sets, including the empty set. In the
+bounds of Corollary~\ref{cor:component-reserve} one can replace
+\(h_j\) by \(v\); in the plane one can use the number of bounded
+faces of the union of the \(v\) Jordan walls in \(\R^2\).
+
+To see this, the matched field after deletion is analytic throughout
+\(G_j\). It vanishes on every component wall that occurs in a local
+filling: the corresponding exterior is connected and the two
+fields agree there. Consequently each of these connected solids
+can be inserted individually, and every collection of pairwise
+disjoint ones can be inserted together, using this same field.
+Disjoint collars keep the exterior connected. Conversely the
+components of any proper filling are just such an independent
+set, uniquely determined by their union.
+
+The walls all lie strictly inside \(G_j\). No two distinct walls
+share an open patch, by the common analytic field and the
+propagation argument of Corollary~\ref{cor:enclosing-walls}.
+Inserting the walls one by one splits at least one old open
+region each time: use a patch of the new wall clear of all
+previous ones, and note that its two sides are separated by the
+new closed wall. Thus there are at least \(v\) regions in addition
+to the one touching the outer collar. In the plane these other
+regions are exactly the bounded faces of the Jordan walls.
+All have zero field on their frontiers, so each supports two
+independent Dirichlet modes and a strictly lower ground state.
+The outer collar region has the \(s_j+2\) trials from the proof
+above. Adding these disjoint spaces gives the strengthened counts
+and area or volume estimate, including the kernel bound of two
+by restriction to a collar-region sign domain.
+
+\subsection{A volume test for two incomparable candidates}
+\label{sec:volume-joint-signs}
+
+The same volume gap constrains the other possible last pair, in
+every dimension. Let \(D_1,D_2\) be incomparable admissible
+matches. Write \(M\) for the union of the components of
+\(E_{D_1}\cap E_{D_2}\) where the two total fields agree, and
+\(P\) for the union of the remaining components. In particular
+\(M\) contains the unbounded joint exterior. The fields on \(P\)
+are the two distinct continuations of the measured wave.
+
+\begin{corollary}\label{cor:raw-volume-signs}
+There is \(\eta_n>0\), depending only on dimension, such that
+if \(|H_F|\le(3+\eta_n)v_k\), then zero is in the interior in
+\(\R^4\) of the convex hull of
+\[
+  \bigl\{(\Re U_{D_1},\Im U_{D_1},\Re U_{D_2},\Im U_{D_2})(x):
+                     x\in P\bigr\}.
+\]
+In particular \(P\) is nonempty. A closed half-space through
+zero containing all these joint values excludes the proposed pair.
+\end{corollary}
+\begin{proof}
+Take \(0<\eta_n<\min\{\epsilon_{n,3},W_{n,k}/v_k-2\}\);
+the ratio is independent of \(k\). Write
+\(C_i=E_{D_i}\setminus\overline M\) and
+\(A_i=C_i\cap\interior D_j\) for \(j\ne i\).
+Incomparability supplies a ball in each \(A_i\).
+Every component of \(C_i\) is a bounded subset of \(H_F\) and
+carries both independent physical quadratures as Dirichlet modes.
+Indeed its frontier is either on the native wall or on the other
+wall approached through \(M\), so the two continuous traces are
+zero. Truncation gives the variational condition as in
+Lemma~\ref{lem:cost}. Each component therefore has volume at
+least \(W_{n,k}\). The volume hypothesis gives
+\(|H_F|<W_{n,k}+v_k<2W_{n,k}\), so \(C_i\) is connected.
+Also \(A_i\) is disjoint from \(C_j\), whence
+\(|A_i|<v_k\) and \(\lambda_1(A_i)>k^2\).
+
+Every nonzero real phase on \(C_i\) has exactly two nodal
+domains. It changes sign by orthogonality to the ground state.
+Three nodal domains would give three disjoint sets of first
+eigenvalue \(k^2\); their restrictions together with the second
+independent phase give four nonpositive trial dimensions as above.
+Lemma~\ref{lem:partition-volume} rules this out.
+
+Suppose some nonzero joint real projection \(a_1+a_2\) were
+nonnegative on \(P\), with \(a_i\) a real phase from side \(i\).
+At each interface in \(C_i\) with the opposite wall, approach
+through \(P\): the opposite phase is zero on that wall, so
+\(a_i\ge0\) there. Thus any negative nodal domain of \(a_i\)
+is wholly in \(P\) or wholly in \(A_i\). The latter cannot occur
+by its first eigenvalue. This argument also excludes the case
+of just one nonzero \(a_i\). Both phases are therefore nonzero,
+both are nonnegative on their respective private regions \(A_i\),
+and each is positive on some ball there by unique continuation.
+Let \(N\subset P\) be the negative nodal domain of \(a_2\).
+The inequality forces \(N\) into the unique positive nodal domain
+\(D\) of \(a_1\). Both have ground energy \(k^2\). Extending
+\(-a_2|_N\) by zero to \(D\) would attain the ground energy of
+\(D\) and vanish on its open positive ball in \(A_1\). This
+contradicts strict positivity of a ground state on a connected
+domain. Separation by a real hyperplane gives the convex-hull
+assertion.
+\end{proof}
+
 \section{Planar wall contacts}
 
 We work in the physical plane and use the real part \(v_D=\Re U_D\).
