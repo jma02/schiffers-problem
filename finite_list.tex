@@ -8822,6 +8822,557 @@ computed from the Gram matrix of the \(b_j\). Including the value
 \(\mu^2\) on the orthogonal complement gives the stated min--max value
 by finite linear algebra. Both truncation errors tend to zero.
 
+\section{The rivals sharing the last crossing}
+\label{sec:last-crossing-list}
+
+\begin{theorem}\label{thm:hidden-rival-branch}
+Let \(D\) be an inclusion-minimal admissible match in the nonsmooth
+case of Theorem~\ref{thm:last-join}, and suppose there is an actual
+rival. Write \(N=L-1\) and \(h=\lceil\log_2 N\rceil\).
+Exactly one material component \(P\) of \(W\) differs from the
+material of \(D\) there. Outside \(P\) every admissible match equals \(D\).
+Inside \(P\), let \(S\) be the union of the whole rival components
+owning regular faces of \(\partial W\setminus D\). This union is
+the same for every rival. All their other material components in
+\(P\) are compactly contained in \(P^\circ\setminus S\).
+
+Choose regular marks as in Lemma~\ref{lem:opposite-chamber} on
+open reference faces adjacent to exposed switches, using at least
+one mark. Let \(a\) count their distinct inward chambers. Some
+inclusion-minimal rival \(M\) satisfies
+\[
+ r_M\ge 1+h,\qquad b(M)\ge b(W)+a+h .
+\]
+The active component itself satisfies
+\[
+ N^{<}_{P^\circ}(k^2)\ge 3(a+h),\qquad
+ |P|>(a+h)W_{n,k}.
+\]
+If \(N\ge2\), every inclusion-minimal rival has rank at least two.
+\end{theorem}
+
+\begin{proof}
+Write \(P_j\) for the finitely many components of \(W\).
+Theorem~\ref{thm:full-source-product} permits replacement of
+\(D\cap P_j\) by \(K\cap P_j\) for any rival \(K\), keeping \(D\)
+elsewhere. Denote this match by \(H_j\). Its join with \(D\)
+agrees with \(D\) off \(P_j\). Indeed their union lies in
+\(P_j\cup(D\setminus P_j)\), whose complement is connected.
+The complement of \(P_j\) is connected as in the product theorem.
+The components of \(D\setminus P_j\) are finitely many smooth
+solids with disjoint connected exterior collars clear of \(P_j\).
+A path to infinity missing \(P_j\) can be diverted around each
+of these solids in its collar. Filling the bounded complementary
+components of \(D\cup H_j\) therefore adds nothing outside
+\(P_j\cup(D\setminus P_j)\).
+
+Minimality and \(K\ne D\) give \(K\setminus D\ne\varnothing\).
+For an index \(j\) where this protrusion occurs, \(H_j\) also
+protrudes, so the unique nonzero join gives \(D\vee H_j=W\).
+It follows that \(W=D\) off this one component \(P=P_j\), which
+is consequently independent of \(K\). For each other index \(i\)
+the corresponding \(H_i\) is contained in \(D\), hence equals
+\(D\) by minimality. All admissible matches thus retain \(W\setminus P\).
+As a component of a one-sided Lipschitz solid, \(P\) has connected
+interior: every boundary graph box meets just one local material
+interior, so closures of distinct interior components would
+separate \(P\).
+
+At an open face outside \(D\) each rival agrees with \(W\)
+locally. Its field agrees with the common field on the exterior
+side, so Lemma~\ref{lem:patch} identifies the whole component for
+all rivals. This gives \(S\). If a rival component meets
+\(\partial P\) at a point in \(D\), the pair-frontier description
+of Section~\ref{sec:joint-frontier} gives either a transverse
+switch with an exposed face of that component outside \(D\), or
+a component shared with \(D\). In the latter case a connected
+exterior collar misses both candidates and meets \(E_W\).
+The entire collar is in \(E_W\), making the shared component an
+isolated component of \(W\). It cannot be \(P\), which has a
+switch. This proves the asserted clearance of all other components.
+It also shows that \(W\) is obtained by filling the bounded
+complementary components of \(D\cup S\): that union lies in
+\(W\) and contains \(\partial W\).
+
+Let \(J\) be the join of all \(N\) rivals. Each component of
+\(S\) has a connected outside collar missing the material of all
+rivals, by finiteness. The collar meets \(E_W\) on its exposed
+face and hence lies entirely in \(E_J\). Thus these are isolated
+whole components of \(J\). Every point of \(J\cap\partial P\)
+belongs to a rival by the frontier formula in
+Lemma~\ref{lem:matching-join} and therefore lies in \(S\).
+The remaining components of \(J\) inside \(P\) are compactly
+contained in \(P^\circ\setminus S\). The product theorem on \(J\)
+describes the independent choices on these remaining components:
+every admissible submatch of \(J\) is a rival, since \(D\not\subseteq J\), as the marked points show below.
+
+At each marked point all rivals are fluid by
+Theorem~\ref{thm:last-join}. A ball about it misses their finite
+union and meets \(E_W\), so it lies in \(E_J\). The mark belongs to \(D\setminus J\). The inward nonzero
+germ therefore belongs to a chamber of \(J\). By
+Lemma~\ref{lem:matching-join} it is the same whole native chamber
+for every rival. Starting in \(P^\circ\), it lies in
+\(P^\circ\cap E_J\) by that lemma applied to \(J\subset W\).
+Thus all \(a\) chambers are simultaneously present and disjoint
+from \(J^\circ\).
+
+Run the comparison tree of Section~4 on the rivals only. A longest
+path has length at least \(h\). Its witness \(H\) from
+Lemma~\ref{lem:witness} lies inside its terminal rival and hence
+inside \(J\). Take a globally inclusion-minimal admissible
+\(M\subseteq H\). Both \(H\) and \(M\) are rivals because
+\(D\not\subseteq J\). The confined-tree proof of
+Corollary~\ref{cor:buried-list} gives at least \(h\) distinct
+chambers of \(H\) inside \(J^\circ\), which persist as chambers
+of \(M\). They lie in \(P^\circ\) because \(H\) retains all
+other components of \(W\). In addition to these and the \(a\)
+exterior chambers, the \(b(W)\) bounded chambers of \(W\)
+persist outside \(W\). This proves the count for \(b(M)\).
+
+The proof of Theorem~\ref{thm:sheet-rank} on this same path gives
+\(h\) independent differences of join indicators at \(M\), all
+using rivals from the tree. Every rival indicator is zero on
+each of the \(a\) chambers in \(E_J\), since its join with \(M\)
+is contained in \(J\). The indicator of \(M\vee D=W\) is one on
+them, supplying a further independent vector in \(V_M\).
+For any inclusion-minimal rival and \(N\ge2\), any other rival
+already gives a nonzero indicator vanishing on these chambers.
+This proves the remaining rank assertion.
+
+Each of the \(a+h\) chambers in \(P^\circ\) gives three
+nonpositive Dirichlet trial directions for the form shifted by
+\(k^2\), by Lemma~\ref{lem:cost}. Its third eigenvalue bound
+gives volume at least \(W_{n,k}\) by the definition of that constant.
+They miss the open material of a compulsory component in \(P\).
+If a vector in their disjointly supported trial sum has zero
+projection on the strict lower eigenspaces of \(P^\circ\), its
+Rayleigh form forces it to be a threshold eigenfunction or zero.
+Unique continuation from the omitted open material, using
+connectedness of \(P^\circ\), forces zero. This proves the strict
+spectral count. The omitted material has positive volume, proving
+the strict volume bound as well.
+\end{proof}
+
+There is a local obstruction to obtaining a smaller match by
+gluing the available native fields. At a switch \(p\) between a
+reference component \(C\) and a compulsory rival component
+\(B\subseteq S\), the open set \(C^\circ\cap B^\circ\)
+accumulates at \(p\) by transversality. It is material for every
+member of the list. If the exterior of a proposed admissible
+submatch \(H\subseteq D\) is covered, even up to measure zero,
+by open sets in the native exteriors, \(H\) must contain this
+open overlap and therefore \(p\). Nested contact gives
+\(C\subseteq H\) by Lemma~\ref{lem:upper-inherits}. Hence a
+construction using those exterior restrictions must retain every
+switching component of \(D\). A strict reduction of such a
+component requires field information inside the common material.
+
+In particular, fix one marked inward chamber. If the entire active
+component has at most five Dirichlet eigenvalues strictly below
+\(k^2\), the list has at most two members. If it has at most two,
+the proposed crossing is impossible. More generally, with
+\(m=\lfloor N_{P^\circ}^{<}(k^2)/3\rfloor-a\), there are at
+most \(2^m\) rivals when \(m\ge0\), and none when \(m<0\).
+One can restrict the count further when the compulsory components
+\(S\) have been identified. Every one of the \(a+h\) chambers in
+the proof lies in a connected component \(G\) of \(P^\circ\setminus S\).
+Trials supported in each \(G\) and the volume bound give
+\[
+ a+h\le \sum_G\min\left\{
+       \left\lfloor N^{\le}_G(k^2)/3\right\rfloor,
+       \left\lfloor |G|/W_{n,k}\right\rfloor\right\}.
+\]
+
+\begin{theorem}\label{thm:last-crossing-residual}
+In the setting of Theorem~\ref{thm:hidden-rival-branch}, put
+\(C=S\cup(W\setminus P)\). On each component \(B\) of \(C\), use
+the common exterior collar germ to form the outgoing component
+potential \(w_B\) of Section~\ref{sec:full-source-product}, and set
+\[
+                 G=F-\sum_{B\subseteq C}w_B^\infty ,
+\]
+where the sum runs over the material components of \(C\).
+Every such component has a nonzero partial far field. The local
+scattering problem on \(B\) has exactly one admissible filling,
+namely \(B\) itself.
+
+If \(G=0\), the solid \(C\) matches. All rivals are exactly \(C\)
+together with pairwise disjoint connected admissible solids in
+\(E_C\) on whose walls \(U_C\) vanishes, including the empty
+selection. Conversely, \(C\) matching implies \(G=0\).
+
+If \(G\ne0\), every rival has a further component with nonzero
+partial far field, compactly contained in \(P^\circ\setminus S\).
+Its remaining components with nonzero partial far fields, taken
+together, support a source for \(G\). In particular the convex
+scattering support of \(G\) is compactly contained in the interior
+of \(\operatorname{conv}P\). With \(h_P(\omega)=
+\max_{x\in P}\omega\cdot x\), for some \(\delta>0\) and \(A<\infty\)
+one necessarily has, for all \(t\ge0\) and orthogonal unit vectors
+\(\omega,\theta\),
+\[
+ \left| G\left(\sqrt{1+t^2}\,\theta+it\omega\right)\right|
+       \le A\exp\big(kt(h_P(\omega)-\delta)\big).
+\]
+Here the argument uses analytic continuation of the observation
+direction for the original incidence.
+\end{theorem}
+
+\begin{proof}
+Fix a rival \(K\). For each component of \(C\) an open exterior
+face meets \(E_W\). A connected outer collar free of all rivals
+exists by finiteness and separation of their components. Its
+native fields agree by continuation from this face. Thus the
+surface sources from zero extension and the potentials \(w_B\)
+are independent of the rival. The incident field for the local
+problem on \(B\) equals the collar total field minus \(w_B\)
+outside, and equals \(-w_B\) inside \(B^\circ\). Indeed subtracting
+the component potential from the zero-extended total field cancels
+the entire distributional source on that wall. Hence the local
+problem is determined on a neighborhood of \(B\) by the collar
+and the wall.
+
+Any passing local filling in \(B\) replaces just that component
+of \(K\) by Theorem~\ref{thm:full-source-product} applied to
+\(K\). The resulting admissible match lies inside \(K\subseteq J\).
+It must be a rival because a marked point of \(D\) lies outside
+\(J\). Every rival has \(B\) as a whole component. This forces the
+filling to be \(B\). In particular the empty filling fails, giving
+\(w_B^\infty\ne0\).
+
+Let \(H\) be the union of the remaining components of \(K\).
+The sum of their outgoing potentials has far field \(G\). When
+\(G=0\), Rellich's lemma and connectedness of \(E_H\) make this
+sum zero there. The incident wave plus \(\sum_Bw_B\) now supplies
+the physical solution for \(C\), since it has zero trace on
+each retained wall. It agrees with \(U_K\) on \(E_K\). The
+description by detached zero walls follows by taking traces there
+and, in the converse direction, restricting \(U_C\) to the exterior
+of any finite disjoint selection. Each individual insertion gives
+a different admissible match, so there are only finitely many
+possible walls. All these matches contain a compulsory component
+extending outside \(D\). If \(C\) already matches, agreement of
+the two total fields on \(E_K\) identifies the conormals on \(C\),
+which gives \(G=0\).
+
+For \(G\ne0\), discard the components of \(H\) with zero partial
+far field. The union \(H'\) of the remaining components is nonempty
+and compactly contained in \(P^\circ\setminus S\) by
+Theorem~\ref{thm:hidden-rival-branch}. Choose \(\delta>0\) such that
+\(H'+\overline B_\delta(0)\subset P\). The convex scattering
+support is contained in \(\operatorname{conv} H'\) by the carrier
+property of \cite{KSsupport}. For the growth estimate, the
+far-field integral of each smooth component source is a fixed
+constant times its integral against \(\exp(-ikz\cdot x)\).
+The conormal measures have finite total variation. This integral
+extends to \(z\cdot z=1\), where it gives the continuation of
+the measured far field. At the displayed complex arguments its
+integrand has modulus \(\exp(kt\omega\cdot x)\), and
+\(h_{H'}(\omega)\le h_P(\omega)-\delta\). Summing proves the bound.
+\end{proof}
+
+For a proposed complete collection of compulsory walls with germs
+continued around their outer collars, these are necessary tests for
+a rival realizing that collection. A residual whose convex scattering
+support touches a supporting plane of \(P\) excludes the collection.
+The support estimate uses the full complex pattern of the fixed wave.
+
+\subsection{The two measured phases on a crossing component}
+Keep the planar notation of Theorem~\ref{thm:cut-component-overlap},
+put $t=k^2$ and $h=N_{B^\circ}^{<}(t)$, and suppose
+$B^\circ\cap K^\circ\ne\varnothing$. For each connected component
+$C$ of $B^\circ\setminus K$ let $J_C$ be the union of its incident
+free wall intervals on $\partial B$. Identify complex numbers with
+$\mathbb R^2$ and set
+\[
+ r_C=\dim_{\mathbb R}\operatorname{span}\{U_K(y):y\in J_C\},\qquad
+ d_C=2-r_C.
+\]
+An empty set has zero span. Agreement on the outside of an interval
+makes $U_K$ zero there. A nonzero value at a free wall point therefore
+faces a bounded joint-fluid component with distinct determinations.
+
+\begin{theorem}\label{prop:cut-trace-rank}
+One has
+\[
+             \sum_C\bigl(d_C+\mathbf1_{\{d_C=2\}}\bigr)\le h.
+\]
+In particular, when $h=0$ each $C$ has two real-linearly independent
+nonzero free wall values. If all its nonzero free wall values face a
+single joint-fluid component $P$, the four native real quadratures
+are then linearly independent on $P$, and every nonzero real
+quadrature of $U_K$ there is transcendental over
+$\mathbb C(\Re U_D,\Im U_D)$. More generally, if $h=0$, each $C$
+must have either such a pocket with disjoint native phase spaces
+among the pockets carrying its nonzero traces, or two pockets whose
+one-dimensional spaces of shared $K$-phase coefficients are distinct.
+\end{theorem}
+\begin{proof}
+Exactly $d_C$ independent real combinations of the $K$ quadratures
+vanish on $J_C$. Each vanishes on $\partial C$: the remaining boundary
+points are on $K$, since at a free point of $\partial B$ the inside
+half-neighborhood belongs to its incident component. Positive and
+negative truncations away from zero give the restrictions in
+$H^1_0(C)$; their gradients are square integrable by native boundary
+regularity. They are independent by interior continuation to the
+traveling incidence. They are Dirichlet eigenfunctions at $t$.
+When $d_C=2$ the simple ground state of the connected $C$ has lower
+eigenvalue. These tests, extended by zero over different components,
+give independent nonpositive directions. Their projection onto the
+strict lower space of $B^\circ$ is injective: a vector in its kernel
+would be a threshold mode vanishing on an open ball in the common
+material. Apply this to each finite selection of components.
+
+On a joint-fluid component $P$ let $L_P\subset\mathbb R^2$ consist
+of the coefficient vectors of $K$ quadratures equal there to a real
+$D$ quadrature, allowing different coefficients for $D$. Every such
+vector annihilates the $K$ trace on \emph{all} free intervals facing
+$P$: take limits from $P$, using $U_D=0$ on $\partial B$. In
+particular a pocket carrying a nonzero trace has $\dim L_P\le1$.
+A common nonzero vector in all the $L_P$ for the trace-carrying pockets
+would annihilate all of $J_C$. This contradicts $r_C=2$. Finally
+Theorem~\ref{thm:algebraic-helmholtz} puts any algebraic real rival
+quadrature in the real native span, giving the transcendence assertion.
+\end{proof}
+
+
+There is a stronger bound when the same missing component \(C\) meets
+several exposed switches. Whenever \(d_C>0\), choose any nonzero real
+phase \(f\) of \(U_K\) vanishing on \(J_C\), and let \(q_C\) be its
+number of nodal domains in \(C\). In the preceding estimate one may
+charge \(q_C+d_C-1\) dimensions for each such \(C\). Indeed the
+restrictions of \(f\) to these domains, extended by zero, lie in
+\(H^1_0(C)\) by signed truncation. Their span has identically zero
+threshold form. The \(d_C\) eigenfunctions pair to zero with this
+whole span in that form by the weak equation. The intersection
+has dimension one, since a linear combination of the restrictions
+that is an eigenfunction equals a fixed multiple of \(f\) on one
+open nodal domain and then throughout \(C\). The strict projection
+argument in the theorem applies to this larger sum. In particular
+\(q_C\) is finite by the bound on every finite selection.
+
+At each of \(s\ge1\) distinct exposed switches of \(\partial B\)
+incident to this same \(C\), write the exterior wedge angle as
+\(a_j\pi/b_j\) in lowest terms. By equality on the common wedge,
+the order \(m_j\) of \(f\) equals the order of the corresponding
+measured reference phase. Its leading homogeneous harmonic polynomial
+vanishes on both tangent lines, so \(m_j=\ell_j b_j\) for some
+integer \(\ell_j\ge1\), as in Theorem~\ref{thm:sector-wall}.
+Then
+\[
+ q_C\ \ge\ 1+
+ \left\lceil \frac12\sum_{j=1}^s
+       \big(\ell_j(b_j-a_j)-1\big)\right\rceil .
+\]
+To see this, choose one interior ray from each successive sign lobe
+in the supplementary wedge \(B^\circ\cap E_K\) at each switch. The
+leading polynomial is a multiple of \(r^{m_j}\sin(m_j\theta)\)
+in coordinates on the rival tangent, so there are
+\(M_j=\ell_j(b_j-a_j)\) rays of alternating signs there. For each
+nodal domain represented on these finitely many rays, join its
+marked ray points by paths compactly contained in that domain.
+Remove disjoint round caps around the switches, small enough to
+miss the chosen paths, and extend each marked ray back to its cap.
+The remainder of \(\overline B\) is a closed Jordan disk: the
+two \(C^1\) arms at each switch meet every sufficiently small
+circle exactly once and transversely. The connected paths for
+different domains are disjoint. Thus the partition of the
+\(M=\sum_jM_j\) boundary marks by nodal domain is noncrossing.
+Join the cyclically consecutive occurrences of each label except
+its last-to-first pair to draw a noncrossing forest. If \(Q\)
+labels occur it has \(M-Q\) edges and divides the disk into
+\(M-Q+1\) faces. Each face uses at least one circular-order gap
+between marks, since the chords form a forest. A face using a
+single gap has equally labeled endpoints, hence the same sign at
+its two ends. Such gaps can occur only between caps, so there
+are at most \(s\). Counting the \(M\) gaps once each gives
+\(M\ge 2(M-Q+1)-s\), proving the bound since \(q_C\ge Q\).
+With a single mark the bound is immediate. In particular, if a
+switch has \(b_j-a_j\ge2\) and \(N_{B^\circ}^{<}(k^2)\le1\),
+the free wall values on its incident \(C\) must span both real
+phases. Otherwise a vanishing phase would already require two
+strict lower modes.
+
+When \(K\cap B\) is connected, the inside component at an exposed
+switch has only its agreeing free interval. A crosscut joining two
+distinct incident free intervals would leave material on both sides
+and disconnect \(K\cap B\), as in Theorem~\ref{thm:cut-component-overlap}.
+Thus \(d_C=2\). Among two independent real phases at this switch
+one can select a phase with \(\ell_j\ge2\): if their lowest orders
+are equal, their leading polynomials are proportional because both
+vanish on the same tangent line, and cancellation raises the order.
+The count for this one cap, using the integer parity in its proof,
+gives \(q_C\ge 1+\lfloor M_j/2\rfloor\). Consequently
+\[
+                 N_{B^\circ}^{<}(k^2)\ge b_j-a_j+2 .
+\]
+
+\subsection{A positive far-field gap for nested candidates}
+
+\begin{theorem}\label{thm:bracket-far-gap}
+Under the hypotheses of Theorem~\ref{thm:nested-conormal-bracket}, suppose
+that $\rho>\epsilon$. Then
+\[
+ \inf_{K_-\subseteq K\subseteq K_+}
+       \|F_K-F_W\|_{L^2(\sphere)}>0,
+\]
+where the infimum is over all admissible intermediate solids. More strongly,
+no sequence of these columns converges weakly in $L^2(\sphere)$ to $F_W$.
+There are a finite spherical harmonic degree $N$ and $\eta>0$ such that
+every intermediate solid satisfies
+\[
+ |F_K(d)-F_W(d)|+\|\Pi_{\le N}(F_K-F_W)\|_{L^2(\sphere)}\ge\eta .
+\]
+All readings use the original incidence. No common bound on the boundary
+charts or on the interior field energies of the intermediate walls is required.
+\end{theorem}
+
+\begin{proof}
+Suppose that $F_j=F_{K_j}\rightharpoonup F_W$. In particular the $F_j$ are
+bounded in $L^2(\sphere)$. Write $U_j=p+s_j$, with $p=e^{ikd\cdot x}$ and
+$s_j$ outgoing. Real quadratures are extended by zero inside $K_j$.
+In the real Hilbert space $L^2(W^\circ;\mathbb R)\oplus\mathbb C$, choose
+an orthonormal basis of the two-plane
+\[
+ \{(\Re(aU_j)|_{W^\circ},a):a\in\mathbb C\}.
+\]
+For either basis sequence write $(v_j,a_j)$ and pass to a subsequence with
+$a_j\to a$. We have $|a_j|,\|v_j\|_{L^2(W^\circ)}\le1$. The auxiliary
+coefficient in the norm allows the two phases to grow at different rates.
+
+We first obtain compactness across the fixed outer wall $\Gamma$.
+Choose a real smooth cutoff $\chi$ equal to zero on a neighborhood of $K_+$
+and to one outside a compact subset of $W^\circ$, with its transition in
+$W^\circ\setminus K_+$. Put $L=-\Delta-k^2$ and
+$h_j=L(\chi s_j)$ on all of space. Let $R^\pm$ be the free outgoing and
+incoming resolvents at $k^2$. Then $\chi s_j=R^+h_j$,
+$\chi\overline{s_j}=R^-\overline{h_j}$ and
+\[
+ \chi\Re(a_js_j)=R^+ f_j+
+            \tfrac12\overline{a_j}(R^- -R^+)\overline{h_j},
+ \qquad f_j=L\big(\chi\Re(a_js_j)\big).
+\]
+Although $h_j$ need not be bounded, $f_j=[L,\chi](v_j-\Re(a_jp))$
+is bounded in $L^2$ with fixed compact support. Indeed interior Caccioppoli
+on a slightly larger free transition region bounds $\nabla v_j$ there.
+The jump of the free resolvent is convolution with a constant multiple of
+$\int_{\sphere}e^{ik\omega\cdot x}\,d\omega$. Its last term in the display
+is therefore a Herglotz wave with density a fixed constant times
+$\overline{a_j}\,\overline{F_j(-\omega)}$, by the free far-field formula
+for $R^+h_j$. These densities are bounded in $L^2$, so the Herglotz waves
+are bounded with every derivative on compact sets. The fixed-support free
+resolvent maps $L^2$ boundedly to $H^2_{\mathrm{loc}}$. Thus the $v_j$ are
+locally uniformly bounded in $L^2$ on the fixed outer collar and exterior.
+Interior estimates give smooth subsequential convergence on compact subsets
+of that free region. Inside $W^\circ$ away from a smaller outer collar,
+Dirichlet Caccioppoli with compact cutoffs bounds the $H^1$ norms of the
+zero extensions uniformly, since $v_j$ has zero trace on $K_j$.
+Together these estimates give strong subsequential convergence in
+$L^2(W^\circ)$ for both basis sequences.
+
+Call a limit $v$. Outside a sphere enclosing $W$, every fixed real spherical
+harmonic coefficient of $v_j-\Re(a_jU_W)$ tends to zero on every fixed
+sphere. Indeed the coefficient of the outgoing difference $s_j-s_W$ there
+is the corresponding coefficient of $F_j-F_W$ times the fixed outgoing
+radial Hankel multiplier. Completeness and unique continuation in the
+connected exterior of $W$ give $v=\Re(aU_W)$ there. Thus $v=0$ on $\Gamma$
+and $\partial_\nu v\in Q$. The two limits remain orthonormal in the product
+space. Their restrictions to $W^\circ$ are independent. If a real linear
+combination vanishes there, it vanishes in the free collar, hence throughout
+the exterior of $W$. The same combination of limiting coefficients must be
+zero because no nonzero real quadrature of $U_W$ vanishes in its exterior.
+The product-space combination is then zero, as asserted.
+
+For each collar lift $w$ of Theorem~\ref{thm:nested-conormal-bracket},
+Green's formula and convergence in the free collar give
+\[
+ (v,Lw)_{W^\circ}=
+ \lim_j\int_\Gamma(w\partial_\nu v_j-v_j\partial_\nu w)\,dS=0 .
+\]
+Both limits therefore belong to $X$. On $\Gamma$ the traces of $v_j$
+tend to zero in $H^{1/2}$ by their smooth convergence in a full spatial
+neighborhood. Subtract lifts $e_j$ of these traces supported in a fixed
+free inner collar and tending to zero in $H^1(W^\circ)$. Then
+$z_j=v_j-e_j\in H^1_0(W^\circ\setminus K_j)$ on the shell and, after
+zero extension, $z_j\to v$ in $L^2(W^\circ)$. With $s>0$ as in
+Theorem~\ref{thm:nested-conormal-bracket}, test the equation for $v_j$
+against functions in this Dirichlet form space. The coercive variational
+resolvent identity gives
+\[
+ \|(R_{K_j}-\mu I)z_j\|_{L^2(W^\circ)}
+          \le C_{k,s}\|e_j\|_{H^1(W^\circ)}\longrightarrow0.
+\]
+In fact the residual equation for $(k^2+s)R_{K_j}z_j-z_j$ has form
+right-hand side $\int(\nabla e_j\cdot\nabla\phi-k^2 e_j\phi)$.
+This estimate applies to every fixed real linear combination of the two
+sequences. Since $\|R_{K_j}-R_{K_0}\|\le\epsilon$, it follows that
+$\|(R_{K_0}-\mu I)v\|\le\epsilon\|v\|$ on the entire two-plane of
+limits in $X$, contrary to $\rho>\epsilon$.
+
+For the finite-degree conclusion, the optical theorem in the normalization
+of Section~1 gives
+\[
+ \|F\|_2^2=-2\Re\big(\overline{c_+}F(d)\big),\qquad
+ c_+=(2\pi/k)^{(n-1)/2}e^{-i\pi(n-1)/4}.
+\]
+Indeed the outgoing stationary-phase coefficient for a Herglotz density
+$g$ is $c_+g$, so the normalized scattering operator is
+$I+c_+^{-1}\mathcal F$, where $\mathcal F$ has kernel $F(\theta,d)$.
+Its unitarity gives the displayed diagonal kernel identity. If the finite
+margin failed for every $N$, choose columns with forward error and
+projected error through degree $j$ tending to zero. Their norms are then
+bounded and every fixed harmonic coefficient tends to its reference value.
+Density gives the weak convergence just excluded.
+\end{proof}
+
+The full norm gap can also be read as one calibrated real linear
+discrepancy. With $\langle f,g\rangle=\int f\overline g$, the same optical
+identity gives, on physical columns at this incidence,
+\[
+ \|F-F_W\|_2^2=-2\Re\big(\overline{c_+}(F-F_W)(d)
+                         +\langle F-F_W,F_W\rangle\big).
+\]
+The proof establishes existence of a positive far-field margin and a finite
+harmonic degree. It does not evaluate either constant from $\rho-\epsilon$.
+
+\paragraph{An obstruction using only the uncertain layer.}
+Let $K_-\Subset K_+^\circ\Subset W^\circ$ be fixed smooth solids as above
+and put $B=K_+^\circ\setminus K_-$, the region of uncertain occupancy.
+Define $r$ to be the real dimension of the space of coefficients $a\in
+\mathbb C$ for which $\Re(aU_W)$ on $E_W$ extends as a single-valued real
+Helmholtz solution throughout $E_{K_+}$. This depends on the verified
+outer field and the upper bound on material. If any sequence of columns of
+intermediate solids converges weakly to $F_W$, then
+\begin{equation}\label{eq:uncertain-layer-and-continuation}
+               N^{\le}_{B}(k^2)+r\ge2.
+\end{equation}
+Consequently failure of this inequality gives the positive full-column and
+finite-receiver margins of Theorem~\ref{thm:bracket-far-gap}, independently
+of its resolvent margin. For instance, if $\lambda_1(B)>k^2$, both measured
+quadratures must extend. If $\lambda_2(B)>k^2$, at least one nonzero real
+quadrature must extend. At a $C^\infty$ outer wall with a nonanalytic germ
+no nonzero quadrature can extend, since a smooth hypersurface contained
+in the zeros of a nontrivial real analytic germ is analytic
+\cite[Ch.~VI, Prop.~3.11 and Ex.~3.11.2]{Malgrange}.
+
+Indeed the compactness and independence in the preceding proof precede
+any use of $X,\rho,\epsilon$. Each limiting $v$ is a single-valued
+solution on $E_{K_+}$. For its part in $W^\circ$ this follows by interior
+elliptic compactness on all compact subsets of the fixed fluid, and the
+outer-collar compactness joins it to $\Re(aU_W)$ on $E_W$. In the real
+two-plane of limits the coefficient map thus has rank at most $r$. Its
+kernel has dimension at least $2-r$. Every $v$ in this kernel vanishes on
+$E_{K_+}$ by unique continuation from $E_W$, and on $K_-$ by zero
+extension. Its zero trace on the two smooth separated walls gives
+$v\in H^1_0(B)$. In the notation of the proof, $z_j$ is uniformly bounded
+in $H^1_0(W^\circ)$ by zero extension and converges strongly in $L^2$ to
+$v$. Testing the residual form equation against $z_j$ gives
+$\|\nabla z_j\|_2^2-k^2\|z_j\|_2^2=o(1)$, since
+$\|e_j\|_{H^1}=o(1)$. Thus $\|\nabla v\|_2^2\le k^2\|v\|_2^2$ by weak
+lower semicontinuity, for every real combination in the kernel. Its
+restriction to $B$ is injective, giving
+\eqref{eq:uncertain-layer-and-continuation} by Dirichlet min--max.
+
 \begin{thebibliography}{99}
 \small\raggedright
 \bibitem{Bollobas} B. Bollob\'as,
