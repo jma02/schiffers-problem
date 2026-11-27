@@ -5033,6 +5033,391 @@ domain. Separation by a real hyperplane gives the convex-hull
 assertion.
 \end{proof}
 
+\section{Independent local scattering problems for the full list}
+\label{sec:full-source-product}
+
+Use the greatest variational match
+\(R=D_0=\R^n\setminus\interior\overline{\A_F}\). Its connected
+material components \(P_1,\ldots,P_q\) are finite in number for
+admissibly attainable data, by Theorem~\ref{thm:required-components}.
+In particular they are separated compact sets. The construction also
+works on any finite-component variational upper match \(R\) containing
+an admissible submatch if one seeks only the list inside \(R\).
+No smoothness of \(\partial R\) is
+required. Take \(\beta_R=(\Delta+k^2)T_R\) and cutoffs \(\chi_j\)
+as in Section~\ref{sec:required-components}. Using the outgoing
+fundamental solution, set
+\[
+ w_j=-\Phi_k*(\chi_j\beta_R),\qquad F_j=w_j^\infty,\qquad
+ I_j(x)=e^{ikd\cdot x}+\sum_{i\ne j} w_i(x).
+\]
+Then \(I_j\) solves Helmholtz on a neighborhood of \(P_j\) and
+\(\sum_j F_j=F\). The \(F_j\) are the component contributions in
+the full configuration. The splitting of far fields from spatially
+separated sources has also been studied for numerical reconstruction
+by \href{https://doi.org/10.1137/120891381}{Griesmaier, Hanke and
+Sylvester}. Here the regions and local fields are specified by
+the exact measured continuation.
+
+\begin{theorem}\label{thm:full-source-product}
+For each \(j\), test admissible solids \(A\subseteq P_j\), including
+disconnected ones, and also the empty set. For nonempty \(A\), solve
+the exterior outgoing Dirichlet problem for \(v_A\) with boundary
+value \(-I_j\) on \(\partial A\); take \(v_\varnothing=0\).
+Let \(\mathcal L_j\) consist precisely of choices passing
+\[
+                           v_A^\infty=F_j.
+\]
+The map \((A_1,\ldots,A_q)\mapsto\bigcup_j A_j\) is a bijection
+from \(\prod_j\mathcal L_j\) onto the admissible matches inside
+\(R\). In particular, for \(R=D_0\) it describes the entire
+finite list. Writing \(c(A)\) for the number of material components
+and \(c(\varnothing)=0\), its counting polynomial is
+\[
+ \sum_{\substack{D\in\F(F)\\D\subseteq R}}z^{c(D)}
+             =\prod_{j=1}^q\left(\sum_{A\in\mathcal L_j}z^{c(A)}\right).
+\]
+\end{theorem}
+\begin{proof}
+For a matching \(D\subseteq R\) let \(A_j=D\cap P_j\).
+Each nonempty \(A_j\) consists of whole components of \(D\). Its
+exterior is connected by the subunion argument in
+Theorem~\ref{thm:required-components}. Replacing \(\beta_R\) by
+\(\beta_D\) in the definition of \(w_j\) gives a potential
+\(w_{D,j}\) with far field \(F_j\): indeed the localized source
+difference is \((\Delta+k^2)[\chi_j(T_D-T_R)]\), which has zero
+plane-wave moments by compact support. The complement of \(P_j\)
+is connected by the same subunion argument. Rellich's lemma
+therefore gives \(w_{D,j}=w_j\) throughout that complement.
+Near \(A_j\) every other component potential is consequently
+unchanged. The physical zero trace of \(D\) shows that the
+outgoing \(w_{D,j}\) on \(E_{A_j}\) has boundary value
+\(-I_j\). Thus \(A_j\) passes the local test.
+
+Conversely, each passing correction \(v_{A_j}\) agrees with
+\(w_j\) off \(P_j\) by Rellich's lemma. On the complement of
+\(\bigcup A_j\) use \(e^{ikd\cdot x}+\sum_j v_{A_j}\). It is a
+solution with zero trace on every nonempty selected wall, outgoing
+correction, and far field \(F\). From a point of \(P_j\setminus A_j\),
+take a path to infinity in the connected \(E_{A_j}\) until it
+first leaves a small isolating neighborhood of \(P_j\). It crosses
+into \(E_R\) while still clear of all other components, and can
+then reach infinity in \(E_R\). This proves connectedness of
+the assembled exterior. The all-empty tuple is impossible since
+\(F\ne0\). Each choice is recovered by intersection with \(P_j\);
+component counts add since the carriers are separated.
+\end{proof}
+
+\paragraph{Components with zero partial far field.}
+If \(F_j=0\), the complete local list and its polynomial can be
+described using just the analytic field \(I_j\). Form a graph whose
+vertices are all connected admissible solids \(B\subseteq P_j\)
+on which \(I_j|_{\partial B}=0\). Join vertices when their closed
+solids intersect. Then \(\mathcal L_j\) consists of the unions of
+independent vertex sets, including the empty set. Indeed a passing
+correction vanishes in its exterior by Rellich's lemma. Conversely
+any finite disjoint collection of the indicated solids has connected
+exterior and passes with zero correction. Each vertex supplies a
+different local filling, so the graph is finite by the theorem
+and the finiteness of the admissible list. Its factor in the
+formula above is its independence polynomial, with the coefficient
+of \(z^m\) counting independent sets of size \(m\).
+
+In the plane the vertices can be selected from a single finite
+nodal graph. Choose a bounded neighborhood of \(P_j\) compactly
+contained in the region of analyticity of \(I_j\), with smooth
+boundary transverse to the regular zero arcs of \(\Re I_j\)
+and avoiding its singular zeros. Such a neighborhood can be
+obtained by a regular level of a smooth cutoff equal to one near
+\(P_j\), using Sard's theorem also on the nodal arcs.
+The real quadrature is nontrivial there: its continuation outside
+the other carriers has the incident standing wave plus a decaying
+correction at infinity. The local analytic nodal expansion,
+as in Theorem~\ref{thm:planar-chamber-vortex}, gives finitely
+many arcs in the closed neighborhood, with distinct tangent
+lines for distinct branches at each vertex. At each singular
+vertex pair the half-arcs with opposite tangent rays. Following
+those pairings gives paths ending on the neighborhood boundary
+and closed paths. Retain the simple closed paths whose bounded
+solids lie in \(P_j\) and on which \(\Im I_j\) vanishes throughout.
+Their filled Jordan regions are exactly the graph vertices:
+a \(C^1\) wall in the real zero set must follow the branch selected
+by its tangent. Closed regular nodal components without vertices
+are included among the closed paths. This test permits different retained curves to
+intersect one another.
+
+At least one \(F_j\) is nonzero, and every realization occupies
+each component with nonzero \(F_j\). Two such components exclude
+all connected realizations. If just one, say \(P_a\), has
+nonzero \(F_a\), then \(F_a=F\) and \(I_a=e^{ikd\cdot x}\)
+near \(P_a\). Its local problem is the original plane-wave
+problem confined to this one measured region. Every connected
+realization lies there; the full list adds independent choices
+on the components with zero partial far field. A component of
+\(D_0\) with zero partial far field may admit only the empty
+admissible option.
+
+There is a related description starting from any one verified
+admissible \(D\). Remove all its whole material components whose
+individual sources have zero far field and write \(D_*\) for the
+remainder. It is admissible, still matches, and repeating the
+operation removes nothing: each omitted potential vanishes off
+its own solid and the conormals on the retained walls stay the
+same. The candidates giving this particular \(D_*\) are exactly
+\(D_*\) together with an independent selection from the connected
+admissible solids compactly contained in \(E_{D_*}\) on whose
+walls \(U_{D_*}\) vanishes. For each insertion its individual
+source has zero far field, since the original native field solves
+Helmholtz throughout that solid and has zero trace there (Green's
+identity against plane waves). The original emitting sources
+retain their wall traces. Conversely any component removed in
+forming \(D_*\) has this zero trace of \(U_{D_*}\) by exterior
+agreement. Thus ambiguity requires either two distinct matches
+each of whose material components emits, or a single insertable
+connected zero wall in the exterior of such a match. If the
+entire list has two members, its only alternatives are two such
+emitting matches with no insertions, or one emitting match with
+exactly one possible insertion.
+
+\section{Minimum volume shared by distinct inner chambers}
+\label{sec:spectral-overlap}
+
+The sixth Dirichlet eigenvalue of a fixed enclosure gives a positive
+lower bound on the volume where an incomparable pair disagrees. This
+bound uses the enclosure alone and holds for the variational solids of
+Section~\ref{sec:rough-count}. It can also exclude every proper member
+but one below a verified outer match.
+
+Let \(t=k^2\). For a bounded open \(\Omega\) write \(\lambda_j\) for
+its Dirichlet eigenvalues with multiplicity. Suppose \(\lambda_3\le t\).
+Choose real orthonormal eigenfunctions and let \(\Phi_N(x)\) be the row
+of their first \(N\) values, with \(\Lambda_N=\operatorname{diag}
+(\lambda_1,\ldots,\lambda_N)\). For \(N\ge3\) with
+\(e_N=\sqrt{t/\lambda_{N+1}}<1\), minimize
+\[
+ m_N=\min_{B,C}\int_\Omega |\Phi_N(x)B|\,|\Phi_N(x)C|\,dx
+\]
+over real \(N\)-by-\(3\) matrices satisfying, for \(A=B,C\),
+\[
+   (1-e_N^2)I\le A^{\mathsf T}A\le I,
+   \qquad A^{\mathsf T}\Lambda_N A\le tI .
+\]
+The norms in the integral are Euclidean. This is a continuous minimum
+on a nonempty compact set. With \(H_n=(e/(2\pi n))^{n/2}\), put
+\[
+        d_N=\frac{(m_N-6e_N)_+}{H_n k^n}.
+\]
+
+\begin{theorem}\label{thm:spectral-overlap}
+For any two open sets \(V_1,V_2\subseteq\Omega\) with
+\(\lambda_3^D(V_i)\le t\), one has \(|V_1\cap V_2|\ge d_N\).
+If \(\lambda_6>t\), then \(\liminf_{N\to\infty}d_N>0\).
+
+In particular, suppose \(D_1,D_2\) are incomparable variational
+matches inside a matching solid \(W\) with \(\interior W\subseteq
+\Omega\). Let \(P\) be the union of the joint-fluid components on which
+the fields differ. For the measured count \(m(x)\) of distinct real
+two-planes of germs in Theorem~\ref{thm:rough-count},
+\[
+       |P\cap\interior W\cap\{m\ge2\}|\ \ge\ d_N .
+\]
+\end{theorem}
+\begin{proof}
+On each \(V_i\) take three real orthonormal Dirichlet eigenfunctions
+of eigenvalues at most \(t\), extended by zero to \(\Omega\). Denote
+their row by \(f_i\). The Dirichlet heat kernel domination by the free
+Gaussian \cite{Vogt} bounds the squared row norm almost everywhere by
+\[
+ |f_i(x)|^2\le e^{s t}(4\pi s)^{-n/2}\quad(s>0).
+\]
+Indeed the three weighted squares are terms in the diagonal heat kernel
+expansion. At \(s=n/(2t)\) this gives \(|f_i|^2\le H_n k^n\). Thus
+\(\int |f_1||f_2|\le H_n k^n |V_1\cap V_2|\).
+
+Project each entry onto the first \(N\) enclosure modes, giving the
+rows \(g_i\). For each coefficient vector \(a\in\R^3\), the omitted
+squared norm of \(f_i a\) is at most \(e_N^2|a|^2\) by its energy
+bound. Projection also decreases the Dirichlet energy, so the two
+coefficient matrices of \(g_i\) are feasible. Each row has original
+\(L^2\) norm \(\sqrt3\) and projection error at most \(\sqrt3 e_N\).
+Cauchy--Schwarz therefore gives
+\[
+ m_N\le\int_\Omega |g_1||g_2|
+     \le\int_\Omega |f_1||f_2|+6e_N .
+\]
+This proves the first bound.
+
+If \(\lambda_6>t\) and a subsequence had \(m_N\to0\), take minimizing
+rows on that subsequence. Their six entries are bounded in
+\(H^1_0(\Omega)\). After extraction they converge weakly there and
+strongly in \(L^2\). In each limiting triple the entries are
+orthonormal since \(e_N\to0\), and its span still has Rayleigh quotient
+at most \(t\) by weak lower semicontinuity. The two limiting row norms
+have product zero almost everywhere by strong convergence. The spans
+are therefore orthogonal in mass and in energy: Sobolev gradients
+vanish almost everywhere on the zero set of the corresponding function.
+Their direct sum would give six trial dimensions at or below \(t\) in
+\(\Omega\), a contradiction.
+
+For the scattering assertion, choose a nonzero point of \(U_{D_i}\)
+in \(E_{D_i}\cap\interior D_j\) for each \(j\ne i\). Incomparability,
+regular closedness and analyticity give these points. Their native
+chambers \(V_i\) are spatially distinct since each contains material
+of the other solid. Neither chamber can meet \(E_W\): it would then
+be a whole chamber of \(W\) by Lemma~\ref{lem:matching-join}.
+They therefore lie in \(\interior W\), with third eigenvalue at most
+\(t\) by Theorem~\ref{thm:rough-count} and its proof. At every point
+of their intersection their quadrature planes differ, since coincident
+planes identify the two spatial chambers by that same proof. The two
+physical fields consequently disagree as germs there. This gives
+\(V_1\cap V_2\subseteq P\cap\interior W\cap\{m\ge2\}\).
+\end{proof}
+
+For a list consequence, if every pair in a family inside \(W\) has
+mismatched volume less than some \(d_N>0\), the family is an inclusion
+chain. When \(\lambda_6>t\) there cannot be two successive strict
+inclusions inside \(W\): by Lemma~\ref{lem:matching-join} the smallest
+member would supply two disjoint additional chambers in \(\interior W\).
+Their two triples would give \(\lambda_6\le t\). Thus such a chain
+has at most two members counting \(W\), which can always be adjoined.
+
+More generally, fix \(N\) with \(d_N>0\). Each proper variational
+submatch adds exactly one bounded chamber, since two chambers of
+the same field are disjoint. Its spatial chamber determines its
+exterior by regular openness. For any \(p\) different proper
+submatches we consequently have
+\[
+  \binom p2 d_N \ \le\
+  \int_{\interior W}\binom{\min\{p,m(x)\}}{2}\,dx .
+\]
+Indeed their spatial chambers are distinct. Each pair overlaps by
+at least \(d_N\), and the number occupying a point is at most the
+number of distinct quadrature planes there. Summing pairwise
+intersection volumes gives the inequality.
+
+There is also a test using only the continued datum and \(W\). If
+\[
+            |\interior W\cap\{m\ge2\}|<d_N
+\]
+for any \(N\), at most one proper variational submatch of \(W\) exists.
+Indeed any two geometrically distinct bounded native chambers inside
+\(\interior W\) would have their entire intersection in \(\{m\ge2\}\)
+and would contradict the first bound. Thus at most one such spatial
+chamber is available. Every proper submatch adds at least one and its
+exterior is determined by the added spatial chambers together with
+\(E_W\), by Lemma~\ref{lem:matching-join}. This argument also works
+with the retained two-plane count of Section~\ref{sec:rough-count}.
+For a nonsmooth \(W\) failing the admissibility condition it leaves
+at most one admissible descendant. If \(\lambda_3(\Omega)>t\), even
+one additional chamber is impossible by domain monotonicity.
+The volume test has a geometric limit: if \(\Omega\) contains two
+disjoint balls each with third eigenvalue at most \(t\), the first
+assertion of Theorem~\ref{thm:spectral-overlap} forces every
+\(d_N\) to vanish, independently of the measured pattern.
+
+\section{Counting compatible wall choices}
+\label{sec:wall-choice-counts}
+
+Let \(W\) be a variational match. Choose finitely many connected,
+relatively open one-sided \(C^1\) face patches \(S_i\) of its wall
+and one mark \(x_i\) on each. Form a graph \(G\) on these patches.
+An edge may be inserted if their closures meet at a point where
+their limiting tangent planes are distinct. A smooth match inside
+\(W\) which contains \(x_i\) contains all of \(S_i\) on its wall:
+the contact set is relatively closed and is open by the local
+ordered-graph proof of Lemma~\ref{lem:upper-inherits}. Continuity
+of its tangent plane therefore precludes its containing both marks
+of an edge. The argument also applies when the two patches approach
+the contact along specified sequences with different tangent limits.
+
+\begin{corollary}\label{cor:weighted-faces}
+Write \(L(W)\) for the number of admissible matches inside \(W\),
+allowing disconnected matches. Put \(M_i=2^{h(R_{x_i})}\) if
+the greatest match avoiding \(x_i\) exists, and put \(M_i=0\)
+otherwise. For nonnegative weights \(w_i\) with sum \(T\), let
+\(\alpha_w(G)\) be the largest total weight of an independent
+set of vertices. Whenever \(T>\alpha_w(G)\),
+\[
+  L(W)\le
+    \left\lfloor\frac{\sum_i w_i M_i}{T-\alpha_w(G)}\right\rfloor .
+\]
+For a cycle of \(2s+1\) pairwise adjacent successive patches,
+\(s\ge1\), this gives
+\[
+  L(W)\le
+  \left\lfloor\frac{2s+1}{s+1}\,2^{h(W)-1}\right\rfloor .
+\]
+\end{corollary}
+\begin{proof}
+Each candidate contains marks forming an independent set and
+misses marks of total weight at least \(T-\alpha_w(G)\).
+Each missed mark is charged by at most \(M_i\) candidates by
+Theorem~\ref{thm:free-wall} and Corollary~\ref{cor:buried-list}.
+Sum the weights over incidences in these two orders. For the odd
+cycle take unit weights on the cycle and zero elsewhere. At most
+\(s\) cycle vertices are independent, and strict descent in
+Theorem~\ref{thm:normal-descent} gives \(M_i\le 2^{h(W)-1}\).
+\end{proof}
+
+In particular, at \(h(W)=2\) any odd cycle leaves at most three
+admissible matches. The contacts defining different edges of the
+cycle can be at different points of the outer wall.
+
+\paragraph{A common lower match at a transverse contact.}
+Let \(J\) be the matching join of a finite family \(\mathcal S\) of
+admissible matches, and let \(M\) be a variational match contained
+in every member. Fix a material component \(C\) of \(J\). Let \(q\)
+be the number of distinct fillings \(D\cap C\), \(D\in\mathcal S\),
+and let \(s\) count the chambers of \(M\) inside \(\interior C\).
+Suppose \(p\in\partial C\) belongs to the walls of two members with
+distinct tangent planes. Then
+\[
+ \begin{array}{c|cc}
+     &\text{necessary chamber count}&\text{number of fillings}\\ \hline
+ p\in M    &s\ge2&q\le 2^{s-1}\\
+ p\notin M &s\ge3&q\le 3\,2^{s-3}.
+ \end{array}
+\]
+In particular \(q\le 2^{s-1}\) whenever \(C\) is not admissible.
+Indeed Theorem~\ref{thm:joint-hemisphere} represents the frontier
+locally by the maximum of its owners' graphs. If all owners at a
+point have the same oriented normal, their walls coincide there by
+the equal-normal contact argument of Section~\ref{sec:joint-frontier}.
+The frontier is then one admissible graph there. Opposite normals
+are excluded by the hemisphere theorem. Thus any failure of local
+admissibility furnishes two transverse owner walls at that point.
+
+To prove the count, assign a bit to each of the \(s\) chambers:
+one if \(D\) fills it and zero if it stays in \(E_D\).
+Lemma~\ref{lem:matching-join} gives this dichotomy and recovers
+\(D\) from \(M\) and the closures of its filled chambers.
+The components of the compact Lipschitz solid \(J\) are finitely
+many and separated, so the \(s\) local bits determine \(D\cap C\).
+Write \(D_1,D_2\) for the two transverse owners. Choose a direction
+\(v\) strictly on the material side of the tangent plane of \(D_1\)
+and the fluid side of that of \(D_2\), avoiding the tangent planes
+of all members touching \(p\). There are only finitely many.
+For sufficiently small \(t>0\), the points \(p\pm tv\) have open
+neighborhoods on opposite sides of every wall through \(p\), and
+both neighborhoods miss every member avoiding \(p\). The plus
+neighborhood is in \(\interior D_1\cap E_{D_2}\), the minus one
+in \(\interior D_2\cap E_{D_1}\). Both therefore lie in
+\(\interior C\cap E_M\). Choose a nonzero point of \(U_M\) in
+each by analyticity. Their chambers are distinct, since \(D_1\)
+fills the first and leaves the second fluid. Every member touching
+\(p\) fills exactly one of these two chambers, while a member
+avoiding \(p\) fills neither. If \(p\in M\), all members touch it,
+leaving just two possibilities on these two bits.
+
+If \(p\notin M\), the hemisphere theorem gives a direction pointing
+strictly into the material of every owner at \(p\). A sufficiently
+short step in this direction has an open neighborhood inside
+\(\interior C\cap E_M\) which every owner fills and every member
+avoiding \(p\) misses. Take a nonzero point there. Its chamber is
+distinct from the first two, as seen by testing \(D_1\) and \(D_2\).
+The three bits, in the indicated order, can only be \(000,101,011\).
+Counting the free remaining coordinates proves the second bound.
+
 \section{Planar wall contacts}
 
 We work in the physical plane and use the real part \(v_D=\Re U_D\).
