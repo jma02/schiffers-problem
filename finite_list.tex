@@ -4019,6 +4019,641 @@ owning both patches would give two tangent planes to that wall at
 the edge. At rank one, each defined point test therefore supplies
 at most its own solid to check for admissibility.
 
+\section{Counting crossing enclosures of one candidate}
+\label{sec:crossing-enclosures}
+
+Fix an admissible \(K\) and distinct connected admissible matches
+\(W_1,\ldots,W_r\), \(r\ge1\), each containing \(K\) in its
+interior. Write \(J\) for their filled union. Join two indices by
+an edge when neither obstacle contains the other, and let \(c\) be
+the number of connected components of this graph, counting isolated
+vertices. Set \(s=b(K)-b(J)\), the number of bounded chambers of
+the single field \(U_K\) inside \(J\).
+
+\begin{theorem}\label{thm:crossing-enclosures}
+In every dimension, \(s\ge 2r-c\). In the plane, if \(m_p\)
+walls meet at a crossing point \(p\), then
+\[
+            s\ \ge\ c+\sum_p(m_p-1).
+\]
+In particular, if no three walls meet in the plane and \(e\) pairs
+are incomparable, then \(s\ge c+2e\).
+\end{theorem}
+\begin{proof}
+Each wall is connected and lies wholly in \(E_K\), where \(U_K\)
+vanishes on it. Two distinct walls share no relatively open patch
+by the common-field propagation used in
+Corollary~\ref{cor:enclosing-walls}. For an incomparable pair
+\(W_i,W_j\), the wall of \(W_i\) meets both \(\interior W_j\) and
+\(E_{W_j}\) in relatively open patches. For the first patch join a
+point in their common interior to a point in \(\interior W_j\setminus W_i\)
+by an arc in \(\interior W_j\). For the second join a point in
+\(\interior W_i\setminus W_j\) to infinity in \(E_{W_j}\).
+
+Off the walls and \(K\), record the material membership bits for
+the walls already inserted. Every realized word occupies an open
+set. On insertion of a wall, a patch avoiding all earlier walls
+splits one old word into two. If an earlier incomparable neighbor
+exists, choose a patch on each side of that neighbor, missing all
+earlier walls. This is possible by finite nowhere denseness on the
+new wall. Two different old words then split. Traverse a spanning
+tree of each graph component starting at its root. Starting from
+one empty word, at least \(1+2r-c\) words are realized. Every word
+except the all-exterior word has a nonzero point of \(U_K\) inside
+\(J\). Its chamber cannot change any bit, because that would
+require crossing a zero wall. Distinct words thus give distinct
+chambers in \(\interior J\). Lemma~\ref{lem:matching-join} gives
+the first bound.
+
+In the plane distinct walls meet transversely wherever they meet.
+Indeed the analytic planar nodal arcs of \(\Re U_K\) have distinct
+tangent lines at each point; a \(C^1\) wall follows the arc
+selected by its tangent. Coincidence on an arc would identify the
+whole walls. Compactness therefore makes the crossing set finite.
+Walls in comparable pairs are disjoint by transversality, and walls
+in incomparable pairs meet by the patch argument and connectedness.
+Hence the union of the Jordan walls is a planar graph with \(c\)
+connected components. Its vertices have degrees \(2m_p\), adding
+one vertex of degree two on each isolated circle. Euler's formula
+gives exactly \(c+\sum_p(m_p-1)\) bounded faces. Each is contained
+in \(\interior J\), including a bounded face outside every obstacle,
+which is filled in forming \(J\). A face meets \(E_K\) near its
+frontier since every wall has positive clearance from \(K\).
+Analyticity supplies a nonzero point there, and its chamber stays
+in that face. Finally two transversely meeting Jordan curves cross
+at least twice, so without triple contacts the sum counts at least
+\(2e\) crossings.
+\end{proof}
+
+If the allowance is at most two chambers, all the connected
+enclosures are linearly ordered. At any allowance, equality
+\(r=s\) also forces a chain. A planar family of \(r\) pairwise
+incomparable enclosures without triple contacts needs at least
+\(r(r-1)+1\) chambers. For example, three such enclosures require
+seven chambers in the same inner field.
+
+There is a count even when the common lower match touches some of
+the walls. Let \(W_1,\ldots,W_r\) now be distinct connected admissible
+candidates containing a single variational match \(M\). With the same
+incomparability graph and filled union \(J\),
+\begin{equation}\label{eq:word-count-common-lower}
+ b(M)-b(J)\ \ge\ 2r-c-1+
+ \mathbf1_{\{(\bigcap_i\interior W_i)\setminus M\ne\varnothing\}} .
+\end{equation}
+By Theorem~\ref{thm:pairwise-lower} it suffices that every pair
+have a common lower match to apply the bound with their greatest
+common lower match.
+
+To prove it, consider the membership words on open sets off all
+walls, now including the interior of \(M\). Distinct walls cannot
+have the same oriented tangent plane at a common point. Indeed
+their native fields agree on all common fluid, by continuation from
+\(U_M\) on each connected exterior. In the local common epigraph
+at a same-normal contact, the tangent-plane argument of
+Theorem~\ref{thm:terminal-contacts} therefore gives a shared patch,
+and the propagation proof of Lemma~\ref{lem:patch} identifies the
+two connected walls. The propagation only uses agreement in their
+local common epigraphs.
+
+Call the number of ones the rank of a word. A path may be perturbed
+within any prescribed open corridor, fixing endpoints off the walls,
+to be transverse to every wall and miss every transverse pair
+intersection. This follows locally by transversality to the
+\(C^1\) wall charts and to the codimension-two charts of the transverse
+intersections, or by generic polygonal segments in the corridor.
+There are only finitely many wall hits on the resulting compact
+path. At a remaining simultaneous contact there are just two
+walls, with opposite normals. The path changes one bit in each
+direction there, so its rank has jumps of size at most one. From
+the common interior to the far exterior such a path realizes every
+rank from \(r\) to zero.
+
+If a rank \(k\), \(0<k<r\), has only one word, let \(S\) be its
+set of ones. For \(i\in S\), \(j\notin S\) one must have
+\(W_j\subset W_i\). Otherwise take a point in \(\interior W_j\cap
+E_{W_i}\) off all walls. Join the common interior to it inside
+\(\interior W_j\), and it to infinity inside \(E_{W_i}\), using
+the perturbation just described. On the first path \(j\) is present,
+on the second \(i\) is absent, so the supposedly unique word of
+rank \(k\) never occurs. This is impossible. Thus each such
+\(S\) is a union of incomparability components. These subsets are
+nested, since two mutually nonnested ones would give strict
+containment in both directions for two distinct solids. At most
+\(c-1\) intermediate ranks have only one word. Counting two at
+each remaining intermediate rank and the two extreme words gives
+at least \(1+2r-c\) words in total. Every mixed word contains a
+fluid open subset of \(M\) inside \(J\); so does the all-ones word
+precisely under the condition displayed in
+\eqref{eq:word-count-common-lower}. On each wall in \(E_M\) the
+field \(U_M\) vanishes by agreement with the native field on that
+wall's exterior. The chamber containing a nonzero representative
+therefore stays in the same word. This proves the count.
+
+\subsection{Counting arcs exposed by each removal in the plane}
+\label{sec:arc-removal}
+
+The plane admits a bound for the whole connected list without a
+common lower match. Start with any finite family of \(L\) distinct
+connected admissible candidates. At each stage remove one member
+owning an open outer boundary patch clear of all other members, as
+in the comparison tree of Section~4. Let \(J_i\) be the filled
+union after \(i\) removals, starting at \(J_0\) and ending at the
+remaining candidate \(J_{L-1}\). Write
+\[
+   m_i=\#\pi_0(\partial J_i\setminus J_{i+1}),\qquad 0\le i<L-1 .
+\]
+This counts open intervals of the old outer wall cleared by a
+single removal, taking the count to be one if the whole circle
+is cleared.
+
+\begin{theorem}\label{thm:arc-removal}
+For every such removal order,
+\[
+ L-1+\sum_{i=0}^{L-2}(m_i-1)
+   =\sum_{i=0}^{L-2}m_i
+   \ \le\ b(J_{L-1})-b(J_0).
+\]
+In particular, two connected candidates whose common outer boundary
+switches owners at \(2q>0\) crossing points each have at least
+\(q\) bounded chambers inside their filled union.
+\end{theorem}
+\begin{proof}
+Two disjoint compact Jordan solids cannot match. The exterior of
+their union is connected (use their disjoint exterior collars);
+their two exterior fields therefore agree on the entire overlap
+and glue to an entire total field. The entire outgoing part is zero,
+contrary to the zero trace of the incident plane wave on either wall.
+Thus each union in question is connected. Filling preserves
+connectedness, and Theorem~\ref{thm:joint-hemisphere} gives a
+one-sided Lipschitz boundary. Since the exterior is connected, each
+filled union is a closed Jordan disk. At every removal the new
+disk is a proper matching subdisk, and \(m_i\ge1\) by the cleared
+patch. The comparison split always provides a removable member:
+two connected owners of the same exposed patch would coincide.
+
+Consider nested disks \(J'\subsetneq J\) at one step. If at most
+one component of \(\partial J\setminus J'\) occurs, strict
+inclusion already costs one chamber by Lemma~\ref{lem:matching-join}.
+Otherwise each component \(I\) is an open arc with distinct ends
+on \(\partial J'\). In the Jordan domain
+\(\mathbb S^2\setminus J'\) this arc is a crosscut. Call its
+complementary component away from infinity \(P_I\). The connected
+exterior of \(J\) is on the infinity side. Every other cleared
+arc lies on that side too, since all its points are approached
+from the exterior of \(J\). Thus \(P_I\subset\interior J\).
+These open sets are pairwise disjoint. Indeed \(P_I\) avoids any
+other crosscut \(I'\), and points in \(P_I\) arbitrarily close
+to an interior point of \(I\) lie on the infinity side of \(I'\).
+On \(I\) the field of \(J'\) vanishes by agreement with the field
+of \(J\) from outside. A nonzero point of \(P_I\) therefore belongs
+to a chamber that cannot leave \(P_I\). This works for any finite
+selection of the cleared arcs, so their count is finite and
+\(m_i\le b(J_{i+1})-b(J_i)\). Sum over the removals. For a pair
+with \(2q\) switches the exposed owner arcs alternate. Removing
+either member clears exactly \(q\) arcs.
+\end{proof}
+
+For instance, if the available chamber count is attained by
+\(L-1\), every member removable at any stage of any such ordering
+clears a single connected portion of the outer wall. For a pair
+with one available chamber per side, exactly two exposed switches
+are possible if their walls cross on the common outer boundary.
+
+There is also a bound directly on the corners of the initial
+filled union \(J\). At each multiple-owner point \(p\) of its
+boundary let \(t_p\) be the number of owners. The set of such
+points is finite by the two-owner frontier result in
+Section~\ref{sec:joint-frontier}, applied to all pairs. For
+\(H_t=\sum_{j=1}^t1/j\),
+\begin{equation}\label{eq:corner-owner-average}
+ \sum_p (H_{t_p}-1)
+      \ \le\ \frac{1}{L}\sum_D b(D)-b(J).
+\end{equation}
+In particular the number of corners is at most twice the
+available chamber count \(b-b(J)\) for any uniform bound \(b\)
+on the native counts.
+
+To see this, average over all deletion orders, allowing a deletion
+that leaves the filled union fixed and clears zero arcs. The
+crosscut bound applies at each proper deletion. While at least two
+of the original owners at \(p\) remain, \(p\) stays on the frontier:
+it is reached by the original exterior and still belongs to a
+remaining solid. In a common graph coordinate the owners have
+distinct slopes, by the equal-normal contact argument of
+Section~\ref{sec:joint-frontier}. The two extreme slopes own the
+two sides of the local maximum. Deleting either of those owners
+while another remains makes \(p\) an endpoint of a cleared arc.
+With \(s\ge2\) owners left, exactly two of their \(s\) possible
+next deletions do this. Over all orders the mean number of such
+events at \(p\) is \(\sum_{s=2}^{t_p}2/s\). Each cleared arc has
+at most two endpoints, and the number of cleared arcs summed over
+one ordering is at most the chamber increase to its final member.
+Each member is final equally often. Division by two gives
+\eqref{eq:corner-owner-average}. This finite average uses the
+same fixed incident wave and measured pattern throughout.
+
+In fact every original multiple-owner point is an endpoint at least
+once in every ordering: consider deletion of its penultimate local
+owner. Choosing any specified member last gives the pointwise bound
+\[
+ \#\{p:t_p\ge2\}\ \le\ 2\min_D \bigl(b(D)-b(J)\bigr),
+\]
+where only points on \(\partial J\) are counted.
+
+\paragraph{Counting cleared portions in higher dimensions.}
+For one deletion let \(J'\subsetneq J\) be the new and old
+matching solids, with \(J\) one-sided Lipschitz. Put
+\(X=\mathbb S^n\setminus J'\), \(X_0=\mathbb S^n\setminus J\),
+and \(Y=X\cap\partial J\). With rational homology,
+\[
+ \#\pi_0(Y)\ \le\ b(J')-b(J)
+        +\dim\bigl(H_1(X)/\operatorname{im} H_1(X_0)\bigr).
+\]
+No connected-material assumption is needed. Indeed \(Y\) is
+relatively closed in \(X\) and has a two-sided collar there:
+restrict a bicollar of the Lipschitz wall to widths sufficiently
+small to miss \(J'\). The two collars exist by
+\href{https://www.maths.gla.ac.uk/~mpowell/Brown%20collars.pdf}{Brown's collar theorem}.
+By excision and the product collar,
+\(H_1(X,X\setminus Y)\cong H_0(Y)\). The complement of \(Y\)
+in \(X\) consists of \(X_0\) and the components of
+\(\interior J\setminus J'\), each of the latter containing a
+different intervening chamber. The connecting map from that relative
+group has rank equal to the number of these components, by
+exactness and connectedness of \(X\). Its kernel is the image of
+\(H_1(X)\), and \(H_1(X_0)\) maps to zero in the relative group.
+This proves the bound. When \(H_1(X_0)\to H_1(X)\) is surjective,
+each connected portion cleared by the deletion again costs one
+chamber, in every dimension.
+
+\section{The strict spectral count between nested candidates}
+\label{sec:native-strict-count}
+
+Let \(K\subsetneq W\) be matches with \(K\) admissible and
+\(\interior W\) connected. Write \(N_G^<(k^2)\) for the strict
+Dirichlet count of a bounded open set \(G\). Let \(\mathcal C\)
+denote the \(b(K)-b(W)\) chambers of \(U_K\) inside \(W\).
+The number of eigenvalues available for these chambers satisfies
+\begin{equation}\label{eq:relative-native-count}
+ N_{\interior W}^<(k^2)-N_{\interior K}^<(k^2)
+ \ \ge\ \sum_{A\in\mathcal C}\bigl(2+N_A^<(k^2)\bigr).
+\end{equation}
+Indeed, in \(H^1_0(\interior W)\) take the strict eigenspaces of
+\(\interior K\), those of each \(A\), and the two independent
+threshold quadratures on each \(A\), all extended by zero. Their
+direct sum has nonpositive shifted Dirichlet form
+\(Q(v)=\int (|\nabla v|^2-k^2|v|^2)\).
+Projection onto the strict eigenspaces of \(\interior W\) is
+injective on this sum. A kernel vector would be a threshold
+eigenfunction on \(\interior W\). Its restriction to
+\(\interior K\) is a combination of strict Dirichlet modes there
+and solves the threshold equation, so is zero. Unique continuation
+from that open set proves injectivity.
+
+The charge in \eqref{eq:relative-native-count} is at least three
+per chamber. The measured wave on an individual chamber can force
+a larger charge. For \(A\in\mathcal C\) set \(U=U_K\),
+\(\rho=|U|\), \(J=\operatorname{Im}(\bar U\nabla U)\), and
+\[
+ d\mu=\frac{|J|^2}{\rho^2}\,dx,\qquad
+ B_A(f,g)=\int_A\rho^2\nabla f\cdot\nabla g\,dx
+                  -\int_A fg\,d\mu .
+\]
+All integrals are finite for polynomial multipliers since the
+chamber is bounded and \(|J|/\rho\le |\nabla U|\).
+In particular \(\mu(A)>0\): if \(J\) vanished throughout \(A\),
+the phase would be locally constant, contradicting linear
+independence of the quadratures there.
+
+\begin{theorem}\label{thm:native-strict-count}
+On every finite-dimensional space of real polynomials the number of
+nonpositive eigenvalues of the matrix of \(B_A\), counted with
+multiplicity, is at most \(N_A^<(k^2)\). On the spaces of
+polynomials of degrees at most \(m\) these numbers equal
+\(N_A^<(k^2)\) for all sufficiently large \(m\).
+\end{theorem}
+\begin{proof}
+The restrictions of the quadratures belong to \(H^1_0(A)\), hence
+so does \(\rho\). Testing their equations with the respective
+quadrature times \(fg\) and adding gives
+\(B_A(f,g)=Q(\rho f,\rho g)\), by polarization and the identity
+\(|\nabla U|^2=|\nabla\rho|^2+|J|^2/\rho^2\) in \(A\).
+
+No nonzero polynomial \(f\) can make \(\rho f\) a threshold
+eigenfunction on \(A\). Indeed its equation would imply
+\[
+ |U|^4\Delta f+|U|^2\nabla |U|^2\cdot\nabla f+|J|^2 f=0.
+\]
+This analytic identity extends throughout \(E_K\), including the
+zeros of \(U\). Along a ray to infinity,
+\(|U|^2\to1\), \(\nabla |U|^2\to0\) and \(J\to kd\) by the
+plane wave and the differentiated outgoing asymptotics.
+Choose the ray direction where the leading homogeneous part of \(f\)
+is nonzero. After division by the corresponding power of the radius,
+only the last term has a nonzero limit. Projection onto the strict
+eigenspaces of \(A\) is therefore injective on the image under
+\(f\mapsto\rho f\) of every nonpositive polynomial subspace.
+
+Finally \(\rho\) is smooth and positive in \(A\). For a smooth test
+function compactly supported in \(A\), divide by \(\rho\), extend
+the quotient by zero, and approximate it in \(C^1\) by polynomials
+on a containing box. Multiplication by \(\rho\) gives approximation
+in \(H^1_0(A)\). Approximate a basis of the finite strict spectral
+subspace in this way, first by compactly supported smooth functions.
+Strict negativity persists for sufficiently close approximations.
+\end{proof}
+
+Already affine functions give an explicit bound. Put
+\(M=\int_A\rho^2\,dx\), \(y=\int_A x\,d\mu/\mu(A)\), and
+\(C=\int_A(x-y)(x-y)^{\mathsf T}\,d\mu\). In the basis
+\(1,x_1-y_1,\ldots,x_n-y_n\) the matrix is block diagonal with
+blocks \(-\mu(A)\) and \(MI-C\). Thus
+\[
+ N_A^<(k^2)\ \ge\ 1+\#\{j:\lambda_j(C)\ge M\}.
+\]
+For example, if the relative count on the left of
+\eqref{eq:relative-native-count} is three, any intervening chamber
+with \(\lambda_{\max}(C)\ge M\) excludes the proposed nested pair.
+This test uses the native field on the proposed chamber and includes
+equality in its exclusion criterion.
+
+\subsection{Polynomial relations between the two quadratures}
+
+\begin{theorem}\label{thm:quadrature-algebra}
+For every admissible \(D\), the functions \(u=\Re U_D\) and
+\(v=\Im U_D\) are algebraically independent over
+\(\mathbb C(x_1,\ldots,x_n)\) on every nonempty open subset of \(E_D\).
+Moreover, suppose \(x_0\in\partial D\) and \(x_0+r\theta\in E_D\) for
+all \(r>0\). On every open interval of this ray, \(u,v\) satisfy no
+nonzero polynomial relation with constant complex coefficients.
+\end{theorem}
+
+\begin{proof}
+Write \(U=U_D\), \(a=(n-1)/2\) and \(Z=U\overline U-1\).
+The far field \(F_D\) is nonzero since otherwise Rellich's lemma and
+continuation give \(U=e^{ikd\cdot x}\) up to the zero wall.
+Clear denominators in a proposed relation and change variables from
+\((u,v)\) to \((U,\overline U)\). Analytic continuation gives a
+nonzero polynomial \(P(x,X,Y)\) with \(P(x,U,\overline U)=0\) on \(E_D\).
+The substitution \(Y=(1+Z)/X\) yields a nonzero Laurent polynomial
+\[
+             \sum_{m\in\mathbb Z,\,j\ge0} b_{mj}(x)X^m Z^j .
+\]
+Indeed \(Z=XY-1\) inverts this change after adjoining \(X^{-1}\).
+For each nonzero \(b_{mj}\), denote its highest homogeneous part by
+\(b_{mj}^*\). Choose \(\theta\in\sphere\) with \(F_D(\theta)\ne0\),
+all \(b_{mj}^*(\theta)\ne0\), and \(c=d\cdot\theta\) irrational.
+The far field is real analytic, each nonzero homogeneous polynomial
+is nonzero on a dense open subset of the sphere, and the excluded
+rational level sets have empty interior.
+
+On \(x=r\theta\) put \(s=e^{ikcr}\), \(t=e^{ik(1-c)r}\), and
+\(A=F_D(\theta)\). Then \(U=s+o(1)\) and
+\(r^a Z=At+\overline{At}+o(1)\). Let \(h\) be the largest of
+\(\deg b_{mj}-aj\). Divide the identity by \(r^h\) to obtain
+\[
+ \sum_{\deg b_{mj}-aj=h} b_{mj}^*(\theta)s^m
+                 (At+\overline{At})^j=o(1).
+\]
+Every tail of \((s,t)\) is dense in the two-torus since \(c/(1-c)\)
+is irrational. The Laurent polynomial in the first variable and
+ordinary polynomial in the second therefore vanishes on
+\(\mathbb S^1\times[-2|A|,2|A|]\). Its coefficients must all vanish,
+contrary to the choice of \(\theta\).
+
+For the ray assertion any relation extends from its interval to
+\(r>0\) by real analyticity. First let \(d\cdot\theta\ne0\). Every
+point of the unit circle is a limit of \(U(x_0+r\theta)\) as
+\(r\to\infty\). A polynomial \(P(X,Y)\) vanishing at
+\((U,\overline U)\) must thus vanish at \((s,s^{-1})\) for every
+\(|s|=1\), so \(XY-1\) divides \(P\). The real-analytic function
+\(Z\) is nonzero near \(r=0\), where it tends to \(-1\).
+The quotient is therefore another relation on the ray. Repetition
+excludes a nonzero \(P\).
+
+For \(d\cdot\theta=0\) the incident value on the ray is a constant
+\(p\). We show that for some integer \(j\ge0\) and some \(B\ne0\),
+\[
+       w_D(x_0+r\theta)=r^{-a-j}e^{ikr}\bigl(B+O(r^{-1})\bigr).
+\]
+Center polar coordinates at \(x_0\) and average \(w_D\) over all
+orthogonal transformations fixing \(\theta\), outside a sphere
+enclosing \(D\). This outgoing solution agrees with \(w_D\) on
+the ray. Its far field is \(g(t)\), \(t=\theta\cdot\xi\) in
+observation direction \(\xi\). It is analytic at \(t=1\) because on a
+meridian the angular profile is even and analytic in the polar
+angle, whose square is analytic in \(1-t\) there.
+To each finite order the averaged field has an expansion
+\(e^{ikr}r^{-a}\sum_{\ell\ge0}r^{-\ell}g_\ell(t)\), with \(g_0=g\).
+This follows by expanding the outgoing Hankel kernel in Green's
+formula on a fixed enclosing sphere. Its large-argument expansion
+and differentiated expansions (see \href{https://dlmf.nist.gov/10.17}{DLMF, \S10.17}) have uniform finite-order remainders
+there, since the integration variable ranges over a compact surface.
+Substitution in the polar Helmholtz equation gives
+\[
+  2ik(\ell+1)g_{\ell+1}
+    =\bigl(L+a(1-a)+\ell(\ell+1)\bigr)g_\ell,\qquad
+  L=(1-t^2)\partial_t^2-(n-1)t\partial_t .
+\]
+If every \(g_\ell(1)\) were zero, then \(L^\ell g(1)=0\) for all
+\(\ell\). The coefficient of \(g^{(\ell)}(1)\) in this last expression
+is \((-1)^\ell\prod_{q=0}^{\ell-1}(n-1+2q)\), and the other
+derivatives have lower order. Thus \(g\) vanishes to all orders at
+the pole and its analytic continuation is zero everywhere. Rellich's
+lemma makes the averaged field zero outside the sphere. This makes
+\(w_D\) zero on the entire ray by analyticity, whereas \(w_D\to-p\)
+at \(x_0\). The first nonzero \(g_j(1)\) gives the claimed expansion.
+
+Translate a proposed nonzero polynomial in \(u,v\) by
+\((\Re p,\Im p)\) and take its lowest nonzero homogeneous part \(H\),
+of degree \(q\). Multiplying the relation by \(r^{(a+j)q}\) and
+taking sequences with arbitrary limiting \(e^{ikr}\) shows that
+\(H\) vanishes on the circle of radius \(|B|\). Homogeneity then
+gives \(H=0\), a contradiction.
+\end{proof}
+
+In particular, let \(B\) be a nonempty relatively compact open patch
+of any proposed bounded chamber. For distinct triples
+\((\alpha_i,b_i,c_i)\in\mathbb N_0^n\times\mathbb N_0^2\),
+\(1\le i\le N\), put \(f_i=x^{\alpha_i}u^{b_i}v^{c_i}\).
+Their Gram matrix \((\int_B f_i\overline{f_j})_{i,j=1}^N\) has
+rank \(N\), since a null vector gives a polynomial relation on \(B\)
+by continuity. In particular the products \(u^bv^c\) with
+\(b+c\le m\) have rank \(\binom{m+2}{2}\) there. The same rank
+holds with arclength on any bounded open interval of a ray as in
+the theorem for these constant-coefficient monomials. A proposed
+pair of chamber eigenfunctions whose Gram matrix falls short of
+the corresponding rank cannot be the two physical quadratures.
+
+If the proposed chamber has eigenvalue multiplicity exactly two at
+\(k^2\), the rank test may use any real eigenbasis. Indeed an invertible
+constant change of its two generators preserves the spaces of all
+monomials up to each degree. More generally the products of all real
+threshold modes of total degree at most \(m\), multiplied by the spatial
+monomials of degree at most \(h\), must span at least
+\(\binom{m+2}{2}\binom{h+n}{n}\) dimensions on any such open patch.
+The span must contain all the corresponding products of the physical
+quadratures. A strictly buried \(K\) also supplies a free ray starting
+at any support point of \(K\) in its supporting direction. Its initial
+segment lies inside the outer obstacle. In applying the ray test on
+an individual chamber one uses an open subinterval lying in that chamber.
+
+
+\subsection{A bounded planar chamber forces an isolated vortex}
+Call an isolated zero of a complex field a \emph{vortex} if the field
+has nonzero winding on a sufficiently small positive circle about it.
+The zero sets below are those of the native total field in the open
+fluid.
+
+\begin{theorem}\label{thm:planar-chamber-vortex}
+Let \(D\) be a connected planar candidate with \(C^2\) wall.
+If \(b(D)>0\), then \(U_D\) has a vortex in \(E_D\).
+Consequently, if \(U_D\) has no such vortex, every other admissible
+candidate lies strictly inside \(D\), including disconnected rivals.
+If in addition \(\partial D\) has a nonanalytic germ, then \(D\)
+is the unique admissible candidate.
+\end{theorem}
+\begin{proof}
+Write \(U=U_D=u+iv\), \(J=u\nabla v-v\nabla u\), and
+\(R(x_1,x_2)=(-x_2,x_1)\).  The two real quadratures are independent
+on every fluid open set by continuation to the traveling incidence.
+In particular \(J\) cannot vanish on an open set: where \(U\ne0\),
+\(J=|U|^2\nabla\arg U\).  Extend \(J\) by zero over \(D\).
+It is continuous and divergence free, since \(u,v\) solve the same
+equation and both vanish on the wall.  It has a global stream
+\(\nabla\psi=RJ\), analytic in the fluid.
+
+First let \(A\) be any bounded chamber.  The current \(J\mathbf1_A\)
+is also continuous and divergence free on the plane.  Indeed its
+continuity follows from the zero field on the frontier and locally
+bounded physical gradients.  For the divergence identity test the
+two Dirichlet equations on \(A\) against \(v\phi\) and \(u\phi\),
+respectively, and subtract, for any compactly supported smooth \(\phi\).
+Both quadratures belong to \(H^1_0(A)\) by Lemma~\ref{lem:cost}.
+Let \(\psi_A\) be the resulting \(C^1\) stream, normalized to zero
+near infinity.  Its values on \(\R^2\setminus A\) form a countable
+set.  It is constant on each component of the interior of the complement, on
+each true wall, and on each connected smooth stratum of the fluid
+zero set, since its gradient vanishes there. These strata form a
+countable family by local real-analytic stratification, and every
+remaining frontier point belongs to the true wall or the fluid zero
+set.  The stream is nonconstant on \(A\).  Choose an intermediate
+value attained on \(A\) outside that countable set and outside the
+critical values on \(A\), using Sard's theorem there.  Its level is
+compact and regular and lies wholly in \(A\).  A component \(L\) is
+a smooth Jordan curve. Oriented by \(J\), it satisfies
+\[
+                 \frac{d}{ds}\arg U=\frac{|J|}{|U|^2}>0
+\]
+in arclength. Thus its winding is nonzero, and the physical stream
+\(\psi\) is constant on \(L\).
+
+Every interior local extremum of \(\psi\) is a vortex. Where
+\(U\ne0\), the equation
+\(\operatorname{div}(|U|^{-2}\nabla\psi)=0\) rules out an extremum by
+the strong maximum principle. At a common zero, the first homogeneous
+terms of the two quadratures are harmonic. If they have the same order
+\(s\) and are independent, their angular pair is an invertible real
+linear image of \((\cos s\theta,\sin s\theta)\). This gives an isolated
+zero of degree \(\pm s\). In every other case a constant rotation of
+the phases gives distinct orders \(s<t\). Write \(P,Q\) for their
+leading angular harmonics. The first term of \(\partial_r\psi\) is
+\(-r^{s+t-1}(P Q'-Q P')\). Its angular factor is nonzero since
+\(P,Q\) are not proportional, and has mean zero since its frequencies
+are \(t-s,t+s\). Radial integration gives both signs of
+\(\psi-\psi(0)\) arbitrarily close to the point in centered
+coordinates. This excludes an extremum.
+
+The connected solid \(D\) misses \(L\), so it lies on one side. If
+it is outside, the disk bounded by \(L\) is fluid. The nonconstant
+stream, constant on the boundary, has an interior extremum there.
+Suppose instead that \(D\) is inside \(L\). We prove that a vortex
+lies outside \(L\). Choose a large circle enclosing \(L\) beyond
+which \(|U-e^{ikd\cdot x}|<1\). The winding there is zero by homotopy
+to the incident plane wave. The total degree of the zeros in the
+annulus between this circle and \(L\) is therefore nonzero, by the
+winding on \(L\).
+
+The fluid zero set in this annulus is compact and consists of
+finitely many isolated points and finite embedded graphs. To see
+the local description, at an order-\(s\) zero of a real quadrature
+its leading harmonic has simple angular roots. Divide the polar
+expansion by \(r^s\) and use the analytic implicit function theorem
+with signed \(r\) to obtain one smooth analytic branch for each
+tangent line. The other quadrature either vanishes on an entire
+branch or has an isolated zero on it. Thus every graph vertex has
+even valence, and incident lines are distinct. Compactness gives
+finiteness. Enclose the connected components in disjoint small
+neighborhoods with zero-free boundary. Additivity of degree gives
+one component of nonzero degree. An isolated component of this kind
+is the required vortex.
+
+If a graph component branches, it has a vertex of valence at least
+four; all its other vertices have valence at least two.
+Euler's formula gives at least two bounded faces in the plane.
+At most one contains \(L\) and the solid inside \(L\). On the
+boundary of any other bounded face the physical stream is constant,
+since \(J=0\) on the connected graph. Its interior is fluid and the
+nonconstant stream has an extremum there. The same disk argument
+applies to an unbranched component, an analytic Jordan curve
+\(\Gamma\), if it does not enclose \(L\).
+
+It remains to treat \(\Gamma\) enclosing \(L\). Assume that the
+fluid outside \(L\) contains no vortex. The stream in the annulus
+from \(L\) to \(\Gamma\) stays between its two constant boundary
+values, as any excursion gives an interior extremum. The constants
+differ by nonconstancy. In particular \(\psi-\psi|_\Gamma\) has
+one weak sign on the annular side. At any point of \(\Gamma\) use
+centered coordinates with horizontal tangent and that side above.
+At each fixed order the possible leading harmonics of a quadrature
+vanishing on the arc are multiples of \(r^s\sin s\theta\).
+Thus a rotation of the quadratures gives orders \(s<t\). Up to a nonzero
+constant the angular term of the leading stream increment is
+\[
+ (s+t)\sin((t-s)\theta)-(t-s)\sin((s+t)\theta).
+\]
+If \(h=t-s\ge2\), it has opposite signs at
+\(\theta=\pi/(2h),3\pi/(2h)\), both strictly inside the upper
+half-plane. The corresponding small rays are on the annular side.
+Hence \(t=s+1\) at every point of \(\Gamma\).
+
+Take the analytic signed distance \(f\) to \(\Gamma\) in a thin
+collar and divide both quadratures by \(f\), obtaining an analytic
+complex field \(V=U/f\). At a zero of \(V\) on \(\Gamma\), its two
+rotated leading terms have orders \(s-1,s\), with angular parts,
+up to nonzero constant factors, equal to the restrictions of
+\[
+        \frac{\Im(z^s)}{y},\qquad
+        \frac{\Im(z^{s+1})}{y},\qquad z=x+iy .
+\]
+These are polynomials. They have no simultaneous zero on the unit
+circle: consecutive sines have no common root away from the horizontal
+axis and the divided limits there are nonzero. On a radius-\(r\)
+circle, scale the two target coordinates by \(r^{1-s},r^{-s}\).
+The scaled map converges uniformly to that nonvanishing pair,
+including its constant factors. Its limiting winding is zero because
+both polynomials are even in \(y\). Every zero of \(V\) on \(\Gamma\)
+is consequently isolated and has local degree zero. There are only
+finitely many. On either boundary of a sufficiently thin collar,
+\(f\) has constant sign, so the winding of \(U\) equals that of
+\(V\). The degree assigned to \(\Gamma\) is the sum of the latter
+local degrees, hence zero, contradicting the choice of component.
+
+Finally, if \(U_D\) has no vortex, \(b(D)=0\) by the preceding
+argument. Analyticity makes \(\A_F\) dense in \(E_D\); regular
+openness gives \(E_D=\interior\overline{\A_F}\).
+Every realizing exterior contains \(\A_F\) and is regular open,
+so contains \(E_D\). Every rival is therefore contained in \(D\);
+for admissible rivals a contact with its connected outer wall forces
+equality by the nested contact argument of
+Corollary~\ref{cor:buried-list}. A strictly inner rival would supply
+an analytic total field on a neighborhood of \(\partial D\) vanishing
+on that wall, by agreement on \(E_D\). The planar nodal branches
+described above force any \(C^1\) wall arc in the zero set to follow
+the analytic branch selected by its tangent. This excludes an inner
+rival when \(\partial D\) has a nonanalytic germ.
+\end{proof}
+
 \section{Planar wall contacts}
 
 We work in the physical plane and use the real part \(v_D=\Re U_D\).
