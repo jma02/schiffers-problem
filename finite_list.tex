@@ -7324,8 +7324,222 @@ with connected residual solid, a transmitting entrance tree, and the
 stated zero-set geometry. Keep the residual solids with the desired
 wall regularity and count each solid once.
 
+\section{Counting rivals from the field of any one candidate}
+
+Fix any variational match \(D\) as in Section~\ref{sec:rough-count}.
+Its exterior field has the unbounded nonzero chamber \(\A_F\) and
+\(b(D)\) bounded nonzero chambers. Join two distinct chambers when
+they occupy the two local sides of an open joint-zero hypersurface
+in \(E_D\) on which a real quadrature has nonzero gradient. The
+graph is connected by the transverse path argument of
+Corollary~\ref{cor:first-crossing}. Indeed the critical zero set of
+a nontrivial quadrature has no hypersurface stratum, by analytic
+Cauchy uniqueness. Root any spanning tree at \(\A_F\), and on each
+edge \(e\) choose one regular interface point \(x_e\).
+
+\begin{theorem}\label{thm:reference-marks}
+For every variational match \(K\),
+\[
+       K\subseteq D
+       \quad\Longleftrightarrow\quad
+       x_e\notin K\ \text{for every tree edge }e .
+\]
+For admissible rivals there is a set \(\mathcal H_D\) of at most
+\(b(D)\) whole material components, each extending outside \(D\),
+such that \(K\not\subseteq D\) exactly when some member of
+\(\mathcal H_D\) is a whole component of \(K\). In particular
+\[
+  \#\{K\in\F(F):K\ \text{connected},\ K\not\subseteq D\}
+       \le b(D).
+\]
+This holds for each choice of reference \(D\), including a
+disconnected or rough reference. When \(b(D)=1\), all admissible
+rivals extending outside \(D\), if any exist, share a whole
+material component there.
+\end{theorem}
+\begin{proof}
+The root belongs to every exterior with the same field. Suppose a
+parent chamber belongs to \(E_K\) with that field and \(K\) misses
+the corresponding edge point. In a ball about the point inside both
+exteriors the analytic fields agree, since they agree on the parent
+side. The ball supplies a common nonzero germ in the child. The
+nonzero continuation argument of Section~\ref{sec:rough-count}
+puts the entire child in \(E_K\) with its original field. If \(K\)
+misses every mark, induction reaches all the chambers. Their union
+is dense in \(E_D\), and regular openness of \(E_K\) gives
+\(E_D\subseteq E_K\). Conversely every mark lies in \(E_D\).
+
+For an edge \(e\), consider the admissible matches containing \(x_e\)
+and missing all marks on the path from the root to its parent.
+Each has the parent in its fluid by the same induction. The mark is
+on its wall since the parent approaches it. In a local graph
+neighborhood the physical field agrees with \(U_D\) on the connected
+fluid side by unique continuation from the parent. Thus the wall is
+an open patch of the unique regular zero sheet of the chosen
+quadrature, oriented with the parent on the fluid side. For two
+such owners this side belongs to their unbounded common exterior.
+Indeed both contain the chambers along the root path in their fluid
+and have a common crossing ball at each earlier mark. Paths inside
+the chambers connect these balls to infinity.
+Lemma~\ref{lem:patch} therefore identifies the owners' entire wall
+component, and hence its bounded material side. Record this one
+component if the edge has any such owner. It contains \(x_e\in E_D\).
+Every \(K\not\subseteq D\) meets a mark and has a first hit along
+the root path to that mark. This proves the component assertion.
+A connected candidate is determined by its one material component.
+\end{proof}
+
+The marks depend on \(U_D\) and are chosen before testing any rival.
+The collection of whole components records which marks admit an
+owner. The marks test geometric membership in a proposed candidate.
+For the admissible family there are also at most \(b(D)\) open balls
+with closures in \(E_D\) such that every noncontained rival contains
+one entire closed ball in its interior. Choose one such ball in the
+interior of each recorded component, near its mark on the material
+side. These balls can depend on which components occur.
+If a matching solid \(W\) contains \(D\) and the rivals under
+consideration, \(b(D)-b(W)\) marks and as many component labels
+suffice. Indeed the chambers in \(E_W\) form a connected rooted
+subgraph of the chambers of \(D\) by Lemma~\ref{lem:matching-join}
+and transversality in \(E_W\). Extend a spanning tree there to one
+in \(E_D\). Its \(b(W)\) initial marks are free for every rival.
+
+There is a refinement for any rooted spanning tree \(T\). For a
+connected admissible \(K\not\subseteq D\), let \(S_K\) be the chambers
+of \(D\) meeting the unbounded component of \(E_D\cap E_K\).
+Each such chamber lies wholly in that component with its native field,
+by nonzero continuation. Write \(\delta_T^+(S_K)\) for the tree edges
+whose parent lies in \(S_K\) and whose child lies outside it. Then
+\[
+       \sum_{K\ {\rm connected},\,K\not\subseteq D}
+                     |\delta_T^+(S_K)|\le b(D).
+\]
+Indeed the root lies in \(S_K\), and some chamber is missing since
+\(\interior K\) meets \(E_D\). At every outgoing edge the mark must
+belong to \(K\), since a free crossing ball would also reach the child
+from infinity. Two owners of the same directed edge have the same
+oriented wall patch and their fields agree on the parent side.
+The patch argument applies on the joint-fluid component where the
+fields agree, as in Theorem~\ref{thm:quadratic-charge}. It identifies
+the connected candidates. Thus their nonempty sets of outgoing edges
+are disjoint.
+
+For a list of \(L_c\) connected matches, every inclusion-minimal
+member of that list has at least \(L_c-1\) bounded chambers. More
+generally, if \(I\) counts the unordered incomparable pairs in the
+list, then
+\[
+             \sum_D b(D)\ \ge\ \binom{L_c}{2}+I .
+\]
+Sum Theorem~\ref{thm:reference-marks} over the list. Each comparable
+pair contributes once to the count of noncontained rivals and each
+incomparable pair contributes twice.
+For any verified reference, Corollary~\ref{cor:buried-list}
+counts the connected matches contained in \(D\), giving the full
+connected-list bound \(L_c\le b(D)+1+h(D)\).
+
+\paragraph{Incomparable obstacles with more than one component.}
+Let \(\mathcal M\) be an antichain of admissible matches under
+inclusion and \(c(D)\) the number of material components of \(D\).
+Then
+\[
+      \sum_{D\in\mathcal M}
+             \binom{c(D)+b(D)}{c(D)}^{-1}\le1 .
+\]
+This is the set-pair inequality of Bollob\'as~\cite{Bollobas}
+applied to the wall components. Write \(\mathcal P_D\) for the components of \(D\).
+It is disjoint from \(\mathcal H_D\). In a linear ordering of all
+component labels appearing in this finite family, the fraction of
+orders putting all of \(\mathcal P_D\) before all of \(\mathcal H_D\)
+is \(1/\binom{c(D)+|\mathcal H_D|}{c(D)}\).
+For two incomparable members \(D,K\), choose labels in
+\(\mathcal P_D\cap\mathcal H_K\) and
+\(\mathcal P_K\cap\mathcal H_D\). Both intersections are nonempty
+by Theorem~\ref{thm:reference-marks}. The two required orderings
+put these distinct labels in opposite orders. Counting the disjoint
+sets of orders proves the bound.
+
+\paragraph{Which planar zero curves can carry a rival?}
+Now take \(D\) planar and admissible. At any interior crossing of
+joint-zero curves, follow each analytic branch along its own tangent
+as in Theorem~\ref{thm:planar-first-curve}. Record every simple closed
+regular analytic curve of zeros wholly in \(E_D\). Also record each
+simple arc of zeros with interior in \(E_D\), two distinct endpoints
+on \(\partial D\), and transverse one-sided tangents at both ends,
+following the same branch at every interior crossing. Make a multigraph
+\(G_D\) with the material components of \(D\) as vertices and these
+arcs as edges. Each arc is counted just once without orientation.
+Loops and parallel edges are retained. These collections are finite.
+Near each wall point the real phase has only finitely many interior
+nodal arms, as in the planar proof of Theorem~\ref{thm:normal-descent}.
+Only finitely many wall points have any such arms by
+Lemma~\ref{lem:planar-separation}. On compact subsets of \(E_D\) the
+joint-zero curves have a locally finite analytic graph, and the joint
+zero set is bounded. Thus away from small wall neighborhoods finitely
+many curve pieces suffice. On each interior real nodal arm analyticity
+of the other phase decides whether the entire arm consists of joint
+zeros. Continuing along the same tangent then gives only finitely
+many distinct arcs and closed curves of the indicated types.
+
+\begin{theorem}\label{thm:reference-crosscuts}
+If some admissible match extends outside \(D\), then \(E_D\) contains
+a recorded closed curve or \(G_D\) contains a cycle. Each recorded
+closed curve yields a strictly larger admissible match containing
+\(D\). If there are \(o\) recorded closed curves and the cycle rank of
+\(G_D\) is \(\beta\), at most \(o+2\beta\) connected admissible
+matches extend outside \(D\). For connected \(D\) the bound improves
+to \(o+\beta\).
+\end{theorem}
+\begin{proof}
+Let \(K\not\subseteq D\) be an admissible match and let \(J=D\vee K\).
+Its boundary has a point in \(E_D\), since otherwise the nonempty open
+\(E_J\) would be relatively closed in the connected set \(E_D\).
+The planar boundary of \(J\) consists of disjoint Jordan curves by
+Theorem~\ref{thm:joint-hemisphere}. On any such curve, distinct owner
+walls switch at finitely many transverse intersections, as proved in
+Section~\ref{sec:joint-frontier}. In \(E_D\) the exposed wall belongs
+to \(K\) and \(U_D\) vanishes there by agreement on \(E_J\).
+At a crossing of joint-zero curves their tangent lines are distinct,
+so a \(C^1\) owner follows the full analytic branch. A boundary circle
+wholly in \(E_D\) is therefore a recorded closed curve. If the circle
+through the chosen point also meets \(D\), it contains alternating
+exposed pieces of \(K\) and \(D\). Indeed a contact of distinct owners
+is a transverse switch, and a shared whole wall has no portion in
+\(E_D\). Each intervening \(K\)-arc has two distinct endpoints on
+\(\partial D\), since the Jordan circle contains an open \(D\)-arc.
+Following the circle and collapsing its \(D\)-arcs to their component
+vertices gives a nonempty closed trail in \(G_D\). Its edges are
+distinct by simplicity of the circle. This proves the cycle assertion.
+
+For any recorded closed curve, attach its closed bounded Jordan side
+to \(D\). Each old component is disjoint from the curve and lies
+entirely inside or outside it. The new solid consists of the filled
+curve and finitely many disjoint old Jordan disks outside it, hence
+has connected exterior and admissible wall. The restriction of
+\(U_D\) solves the exterior problem with
+zero trace there and retains the given far field. The curve itself
+lies in \(E_D\), making the enlargement strict.
+
+For the count, take \(K\) connected. A wholly exposed closed curve
+fixes \(K\) as its closed bounded side. Otherwise the closed trail
+uses an edge outside any fixed spanning forest of \(G_D\). There are
+\(\beta\) such edges. At an ordinary interior point of that arc,
+any two owners exposing the same side have the same oriented wall
+and agree with \(U_D\) on that side. Whole-wall propagation as in
+Theorem~\ref{thm:quadratic-charge} identifies the two connected
+owners, giving at most two per edge. When \(D\) is connected its
+complement on the sphere is a Jordan disk. Each recorded arc is
+a crosscut separating this disk into two parts. The connected
+\(E_J\) avoids the crosscut and contains a neighborhood of infinity,
+so only the infinity side of the arc can be exposed. This gives at
+most one connected owner per edge.
+\end{proof}
+
 \begin{thebibliography}{99}
 \small\raggedright
+\bibitem{Bollobas} B. Bollob\'as,
+\href{https://doi.org/10.1007/BF01904851}{On generalized graphs},
+\emph{Acta Math. Acad. Sci. Hungar.} \textbf{16} (1965), 447--452.
 \bibitem{Morrey} C. B. Morrey, Jr.,
 \href{https://www.math.sci.hokudai.ac.jp/~jimbo/morrey.pdf}{Multiple
 Integrals in the Calculus of Variations}, Springer, 1966.
