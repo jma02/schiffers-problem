@@ -8261,6 +8261,567 @@ applies to the span of the actual indicators at its minimal witness.
 It gives the full-list inequality.
 \end{proof}
 
+\section{Testing the last chamber choice}
+\label{sec:last-choice}
+
+Let \(D\) be an admissible reference. For the rooted chamber coordinates
+of Theorem~\ref{thm:sheet-rank}, let \(\mathcal B\) be any set of
+binary vectors containing all the vectors of actual admissible
+rivals. One may start with \(V_D\cap\{0,1\}^{b(D)}\).
+The following test uses the field on the other side of the reference wall.
+
+On a material component \(C\) of \(D\) write
+\(I_C=\{i:\overline A_i\cap\partial C\ne\varnothing\}\).
+At a point \(p\in\partial C\) where some real quadrature has nonzero
+normal derivative, its strict sign on the local exterior side gives
+one incident chamber \(A_{i(p)}\). Test for an analytic extension
+of the native field through \(p\). If it exists, the inward side
+in a sufficiently small ball likewise gives a nonzero germ.
+Continue that germ along all paths on which its values stay nonzero,
+as in the single-point test of Theorem~\ref{thm:free-wall}.
+
+\begin{lemma}\label{lem:opposite-chamber}
+For an admissible rival \(K\), write \(W=D\vee K\). If
+\(v_{i(p)}(K)=0\), then either \(C\) is a whole component of \(K\)
+or the inward continuation exists as a single-valued bounded native
+chamber \(B_p\) of \(K\) contained in \(\interior W\). Its closure
+misses \(\partial W\setminus D\). At every nonempty open overlap of
+\(B_p\) with a native chamber of \(D\), at least one of its two real
+quadratures is transcendental over the field generated over
+\(\mathbb C\) by the native quadratures there.
+
+If the extension through \(p\) fails, or the inward germ cannot
+give a single-valued bounded Dirichlet chamber inside the
+data-determined greatest match, all actual vectors satisfy
+\[
+                 v_j\le v_{i(p)}\qquad(j\in I_C).
+\]
+In particular the coordinates at all such failed marks on one
+component are equal. A failed mark incident to the root forces
+every admissible match to contain that whole component.
+\end{lemma}
+\begin{proof}
+When the adjacent chamber is fluid in \(W\), its half-box and
+\(D\subseteq W\) give \(W=D\) near \(p\).
+If \(K\) touches \(p\), the local nested contact argument of
+Lemma~\ref{lem:upper-inherits} gives coincidence of the walls,
+and the joint exterior supplies the common side for
+Lemma~\ref{lem:patch}. Otherwise \(U_K\) provides the extension
+on a ball about \(p\). Nonzero continuation from the inner seed
+gives precisely its whole native chamber, since an exiting path
+would first meet a zero on its physical wall. It starts in \(\interior D\),
+so the chamber alternative in Lemma~\ref{lem:matching-join} puts
+it in \(\interior W\). At any point of \(\partial W\setminus D\)
+there is a ball on which \(K=W\) by the local graph argument of
+Theorem~\ref{thm:sheet-rank}. This ball misses \(B_p\).
+
+The opposite chamber and a native chamber of \(D\) are spatially
+different since the former enters \(\interior D\). If both
+quadratures on an open overlap were algebraic in the native
+quadratures, Theorem~\ref{thm:algebraic-helmholtz} would make
+the two real spans equal there. The invertible real change of
+variables preserves nonvanishing along continuation paths, which
+identifies the two entire chambers, a contradiction.
+
+A failed inward test with \(v_{i(p)}=0\) therefore forces a shared
+component. Its connected exterior collar can be taken clear of
+all the other components of both obstacles. Meeting the unbounded
+joint exterior at \(p\), that entire collar belongs to it. Every
+chamber incident to \(C\) then has bit zero, proving the inequalities.
+\end{proof}
+
+One may impose these inequalities on \(\mathcal B\) and replace
+\(V_D\) by the real span of the surviving binary vectors in
+Theorem~\ref{thm:sheet-rank}. Each comparison-tree vector used
+in that proof survives. For a proposed individual fill \(W\),
+the exclusion of \(\overline{B_p}\) from \(\partial W\setminus D\)
+is a further test whenever sharing \(C\) is impossible.
+
+\begin{theorem}\label{thm:last-join}
+Suppose exactly one nonzero vector remains in \(\mathcal B\).
+Write \(W\) for \(D\) united with the closures of the chambers
+having bit one. Every admissible match is contained in \(W\).
+If the fill fails the variational matching condition or any necessary
+condition for a two-obstacle frontier in Section~\ref{sec:joint-frontier},
+all admissible matches are contained in \(D\). For a fill passing
+those tests the following alternatives apply.
+
+\emph{Admissible outer wall.} There is exactly one component \(B\)
+of \(W\) which is new, and \(W=D\cup B\). Write \(N_{\rm in}\)
+for the product of the local filling counts of the components of
+\(D\) inside \(B\), and \(N_{\rm out}\) for the corresponding
+product outside \(B\), using Theorem~\ref{thm:full-source-product}
+on \(D\). An empty product is one. The full list has exactly
+\[
+                        L=(N_{\rm in}+1)N_{\rm out}.
+\]
+Each member extending outside \(D\) consists of \(B\) and one
+allowable choice on each outside component. If \(D\) is
+inclusion-minimal, the full list is precisely \(D,W\).
+
+\emph{Nonsmooth outer wall.} Require the pair geometry of
+Section~\ref{sec:joint-frontier}. At an edge the wall of \(W\)
+switches transversely from a face of \(D\) to a face in \(E_D\).
+Let \(P\) consist of the open faces where \(W=D\) locally and
+the component of \(D\) there meets an exposed switch. One may
+also take just one point on any one of these faces.
+Form the greatest variational submatch \(R=R_P(W)\) avoiding
+\(P\), using Theorem~\ref{thm:free-wall}. Write \(\mathcal L(S)\)
+for the admissible matches contained in \(S\), with an empty
+family for an absent \(R\). Then
+\[
+          \mathcal F(F)=\mathcal L(D)\cup\mathcal L(R).
+\]
+If \(R\) is absent or misses any point of \(\partial W\setminus D\),
+the full list equals \(\mathcal L(D)\). If \(D\) is inclusion-minimal,
+the displayed union is disjoint. In that case every admissible
+submatch of \(R\) is a genuine second candidate.
+\end{theorem}
+\begin{proof}
+A rival extending outside \(D\) has a nonzero vector, so its
+join with \(D\) is exactly \(W\). The rejected fills therefore
+supply no such rival. An admissible fill is itself a match. On its connected exterior the native field of \(D\) solves the
+equation, and its trace is zero since every new wall point in
+\(E_D\) is a chamber frontier. The fill strictly contains \(D\).
+
+Each new component of an admissible \(W\) has wall wholly in
+\(E_D\) by Lemma~\ref{lem:upper-inherits}. It can be installed
+individually by Corollary~\ref{cor:nested-sheet-recovery}. Two
+new components would thus give two different nonzero joins.
+Every old component of \(D\) is wholly inside \(B\) or disjoint
+from it, and all outside components are retained in \(W\).
+For any noncontained \(K\) the entire wall of \(B\) belongs to
+\(K\) by the join frontier formula. Connectedness of \(E_K\)
+puts its exterior outside that wall, so \(B\subseteq K\). As
+\(K\subseteq W\), this is one whole component of \(K\).
+All other components lie on the outside carriers.
+
+The local choices on an outside carrier are the same whether
+computed in \(D\) or in \(W\). Indeed the zero-extended total
+fields agree in a neighborhood of that entire carrier: they
+vanish in its interior and agree in its fluid collar. Thus
+its localized source and far field are the same. Its incident
+background is also the same near the carrier since the common
+collar field minus its own source potential gives that background
+there, and both backgrounds continue throughout a neighborhood
+of the carrier. The product theorem now gives \(N_{\rm in}N_{\rm out}\)
+contained choices and \(N_{\rm out}\) noncontained ones. In the
+minimal case the first product is one, forcing both factors to
+be one.
+
+In the nonsmooth case any actual pair presents the transverse
+switches described in Section~\ref{sec:joint-frontier}. A component
+of \(D\) meeting a switch cannot be a whole component of \(K\):
+at the switch its wall is crossed by a wall of \(K\). On the
+open adjacent reference face, contact of \(K\) with \(D\) would
+identify their whole component by the same local nested contact
+argument as in Lemma~\ref{lem:opposite-chamber}. Thus all
+noncontained rivals avoid \(P\) and are contained in \(R\).
+Conversely, all admissible submatches of either reference already
+realize the datum. Every protruder must cover \(\partial W\setminus D\)
+by the join frontier formula. Finally \(P\) meets \(D\), excluding
+\(D\) from \(R\) whenever \(R\) exists.
+\end{proof}
+
+The opposite chambers give a volume test even when the joint fluid
+has bounded components where the two native fields differ. For a
+proposed crossing join \(W\), take regular marks on the compulsory
+free reference faces in \(P\). Continue from their inward sides
+and count the distinct forced chamber labels, writing \(a\) for
+their number. Each enters \(D^\circ\). Let \(T\subset W\setminus D\)
+be a measurable set containing all points there where a continued
+nonzero field germ can have a real quadrature transcendental over
+the local quadratures of \(U_D\). It suffices to test the specified
+inward germs when bounding their overlap with \(E_D\).
+Any rival giving this join requires
+\[
+                  aW_{n,k}< |D|+|T|.
+\]
+Indeed its \(a\) chambers are disjoint, each has volume at least
+\(W_{n,k}\), and their parts in \(E_D\) lie in \(T\) up to the
+native zero set of measure zero by Lemma~\ref{lem:opposite-chamber}.
+Their parts in \(D\) miss the nonempty material overlap at a
+transverse switch. If two purported distinct forced chambers
+overlap as open sets or a single chamber is multivalued, the join
+already fails its inward test.
+
+There is also a residual count in the nonsmooth case. Suppose
+\(D\) is inclusion-minimal and \(R\) exists. If a compact set
+\(S\subseteq R\) is known to be material for every admissible
+submatch of \(R\), let \(G\) range over the connected components
+of \(\interior R\setminus S\). Set
+\[
+ H_S=\sum_G\min\left\{
+      \left\lfloor\frac{|G|}{W_{n,k}}\right\rfloor,
+      \left\lfloor\frac{N_G^{\le}(k^2)}{3}\right\rfloor
+                     \right\}.
+\]
+Then \(L\le1+2^{H_S}\). In particular, when
+\(\lambda_3^D(G)>k^2\) on every remaining component, there is at
+most one rival besides \(D\). To prove the count, run the original
+comparison tree only on \(\mathcal L(R)\). The smooth witness
+\(H\) in Lemma~\ref{lem:witness} still contains \(S\): each
+replacement uses the material of a discarded member on the
+replaced component, and both the original leaf and every donor
+contain \(S\). All chambers charged to the path belong to
+\(H\), lie inside \(\interior R\) by the confined-tree proof of
+Corollary~\ref{cor:buried-list}, and miss \(S\). Each stays in
+one \(G\), where the disjoint chambers pay their volume and
+three Dirichlet trial dimensions each. This bounds every path
+length by \(H_S\). A component of a rival forced by a first hit
+in Theorem~\ref{thm:sheet-rank} can be used as \(S\).
+
+If \(R\) is itself admissible, in this minimal case it is an actual
+rival. Every component of \(R\) meeting \(\partial W\setminus D\)
+is compulsory for every other admissible submatch of \(R\).
+Indeed all such matches give the same join and contain those
+points, while touching a smooth upper wall identifies its whole
+component. Thus when \(R\) is connected the full list is exactly
+\(D,R\). When it is disconnected, Theorem~\ref{thm:full-source-product}
+counts the additional choices on its other components.
+
+\paragraph{A planar material component cut by a rival.}
+Let \(D,K\) be admissible planar matches, possibly disconnected, and
+let \(B\) be one closed material component of \(D\). Thus \(B\) is a
+closed Jordan disk. Assume that \(\partial B\cap K\ne\varnothing\)
+and \(B^\circ\cap K^\circ\ne\varnothing\). Call a component \(I\) of
+\(\partial B\setminus K\) an agreeing interval if the two fields agree
+in the component of \(E_D\cap E_K\) incident to its outside. This
+component is well defined. Near each point of \(I\) the other material
+components of \(D\) and all of \(K\) are absent, and the local outside
+half-neighborhoods are connected along \(I\). In particular, an
+interval facing the unbounded joint exterior is agreeing. The inside
+half-neighborhoods of \(I\) likewise belong to one component of
+\(B^\circ\setminus K\), called incident to \(I\).
+
+\begin{theorem}\label{thm:cut-component-overlap}
+Choose \(m\ge1\) distinct agreeing intervals and let \(c\) be the
+number of connected components of the closed overlap \(K\cap B\).
+If \(c\) is finite, then
+\[
+           N_{B^\circ}^{<}(k^2)\ \ge\ 3\max\{0,m-c+1\}.
+\]
+In particular, at any exposed transverse switch on \(B\), connectedness
+of \(K\cap B\) forces \(\lambda_3^D(B^\circ)<k^2\). If instead
+\(\lambda_3^D(B^\circ)\ge k^2\), the inside component incident to
+the exposed interval also meets a second free wall interval whose
+outside faces a bounded component of the joint fluid on which the
+two fields differ. In that case \(K\cap B\) is disconnected.
+\end{theorem}
+\begin{proof}
+Among the inside components incident to the selected intervals, say that one is fully agreeing if every free wall interval incident to it is agreeing.
+Write \(a\) for the number of fully agreeing components and \(t\) for the number
+of others. On a fully agreeing component \(C\) the field \(U_K\) vanishes on all
+of \(\partial C\). Points of \(\partial C\setminus K\) lie on
+\(\partial B\), where the local inside half-neighborhood belongs to
+\(C\), and the agreeing outside collar gives the zero trace of \(U_D\).
+On \(\partial C\cap K\) use the physical zero trace of \(U_K\).
+Both real quadratures belong to \(H^1_0(C)\) by signed truncation
+away from zero. They are independent by continuation in \(E_K\) to
+the traveling incidence. Together with the strictly lower ground state
+they give three nonpositive directions for the Dirichlet form shifted
+by \(k^2\). Extend them by zero from each fully agreeing \(C\). The resulting
+\(3a\)-dimensional nonpositive trial space in \(H^1_0(B^\circ)\) projects
+injectively onto the strict lower eigenspace. Indeed a vector in the
+kernel would be a threshold eigenfunction on the connected \(B^\circ\)
+and vanish on the nonempty open set \(B^\circ\cap K^\circ\).
+This proves \(N_{B^\circ}^{<}(k^2)\ge3a\).
+
+Mark a point of each selected interval, and for each of the \(t\)
+other inside components mark one point of an incident nonagreeing
+interval. These \(m+t\) points lie in distinct free wall intervals.
+In each of the \(a+t\) inside components join its marks by an embedded
+finite tree with interior edges in that open component, meeting
+\(\partial B\) only at its marked ends. Such a tree is obtained with
+short disjoint access arcs from the marks and paths in the connected
+open component, trimmed to a tree. Use the single marked point when
+there is only one. Trees belonging to different components are disjoint.
+They cut the closed disk into \(1+(m+t)-(a+t)=1+m-a\) faces. Indeed
+inserting a tree with \(j\) ends into a disk face creates \(j-1\)
+additional faces by successive crosscuts, including zero for a singleton.
+Every face meets an open boundary interval between consecutive marks,
+since a forest contains no cycle enclosing an interior face. Each
+such interval contains a point of \(K\): distinct free wall intervals
+are separated by \(K\), and in the one-mark case use
+\(\partial B\cap K\ne\varnothing\). The closed overlap avoids every
+tree, so any of its connected components belongs to only one face.
+Thus \(c\ge1+m-a\), proving the estimate.
+
+At an exposed transverse switch there are open material overlap and
+an agreeing free interval. If its incident inside component were fully agreeing,
+the strict three-mode count just proved would hold. Its failure supplies
+the asserted nonagreeing interval, whose outside cannot reach infinity
+by equality of the fields on the unbounded joint exterior. Taking
+\(m=1\) in the face argument also rules out connected overlap.
+\end{proof}
+
+\paragraph{How flat can the exposed side of a transverse switch be?}
+At a planar wall point take Cartesian coordinates with origin at the
+point and horizontal tangent. Orient the horizontal axis along the
+half-arc under consideration, and write its graph as \(y=h(s)\),
+\(s>0\). Thus \(h(0)=h'(0)=0\).
+
+\begin{theorem}\label{thm:sector-wall}
+Let two admissible planar matches meet transversely at a point of
+the boundary of their unbounded common exterior. On each owner's
+exposed half-arc, \(h\) has a holomorphic continuation to
+\[
+          0<|z|<\delta,\qquad |\arg z|<\epsilon
+\]
+for some \(\delta,\epsilon>0\), with \(h(z)/z\to0\) uniformly in
+every smaller sector.
+In particular, this half-arc cannot differ on every neighborhood of
+zero from a real-analytic germ \(g\) at zero while satisfying
+\begin{equation}\label{eq:superflat-wall}
+       |h(s)-g(s)|=O\!\left(e^{-1/s^b}\right)
+              \quad(s\downarrow0)\qquad\text{for every }b>0 .
+\end{equation}
+If both half-arcs at \(p\in\partial D\cap\overline{\A_F}\)
+have such nonzero deviations, possibly from different analytic germs,
+every admissible match has the material component of \(D\) through
+\(p\) as a whole component.
+\end{theorem}
+
+\begin{proof}
+Write \(K\) for the other owner and \(u=\Re U_K\). The positive
+horizontal ray lies strictly inside its fluid tangent half-plane.
+The graph points \((s,h(s))\) lie in \(E_K\) for small \(s>0\), and
+\(u\) vanishes there by agreement from the unbounded common exterior.
+The wall expansion of Lemma~\ref{lem:patch} gives an integer
+\(m\ge1\) and a nonzero planar homogeneous harmonic polynomial \(P\)
+with \(t^{-m}u(tX,tY)\to P(X,Y)\) locally uniformly inside that
+half-plane. Indeed the lifted leading polynomial is independent of
+its third variable, by comparing the lifts at heights \(tT\) and
+zero on an open fluid cone. Hence \(P(1,0)=0\) and
+\(\partial_Y P(1,0)\ne0\), since the angular zeros of a nonzero
+planar homogeneous harmonic polynomial are simple.
+
+The functions \(t^{-m}e^{ktT}u(tX,tY)\) are harmonic on a fixed
+real ball about \((1,0,0)\) for all sufficiently small \(t>0\).
+On its closure, after shrinking the ball, they converge uniformly
+to \(P\). The Poisson formula on the ball extends them holomorphically
+to a fixed smaller complex polydisk about its center, with uniform
+convergence there on compact subsets because the complexified Poisson kernel
+has a common nonvanishing denominator near the center. Set \(T=0\).
+Since the limiting zero \(Y=0\) is simple for \(X\) near \(1\),
+Rouch\'e's theorem on a fixed small \(Y\)-circle gives a unique
+simple zero \(Y_t(X)\) on a fixed disk \(|X-1|<a\), \(0<a<1\).
+It is holomorphic there and tends uniformly to zero on a smaller
+disk, as follows by using arbitrarily small \(Y\)-circles after
+shrinking the \(X\)-disk once. On the real interval it equals
+\(h(tX)/t\) by uniqueness and the tangent at zero. The resulting
+disks \(|z-t|<at\), with \(a\) decreased if necessary, have real
+intervals in every nonempty overlap. Their continuations therefore
+glue. Taking \(t=|z|\) gives the asserted sector and limit.
+
+For the flatness assertion suppose the holomorphic difference
+\(f=h-g\) satisfies \eqref{eq:superflat-wall}. It is bounded on a
+smaller sector \(|\arg z|<\epsilon'\). Put
+\(\gamma=\pi/(2\epsilon')\). For a sufficiently large real \(A\),
+\(F(w)=f((w+A)^{-1/\gamma})\) is bounded on \(\Re w>0\), using
+the branch positive on the real axis. Choose \(b>\gamma\). On
+\([R,2R]\) we have \(\log|F|\le C-cR^{b/\gamma}\) for large \(R\).
+At any fixed real \(x>0\) the harmonic measure of this slit in the
+right half-plane with the slit removed is at least \(c_x/R\).
+In fact, after scaling by \(R\), the harmonic measure of \([1,2]\)
+is positive inside, zero on the straight boundary near zero, and has
+strictly positive inward derivative there by the boundary point
+lemma. Apply the two-constants theorem to \(\log|F|\) using its
+global upper bound on the rest of the boundary. It gives
+\(\log|F(x)|\le C'-c'_xR^{b/\gamma-1}\), hence \(F\equiv0\).
+This proves the asserted local identity with \(g\).
+
+Finally \(\A_F\) lies in the unbounded common exterior with every
+admissible match \(K\). A fluid neighborhood of \(p\) for \(K\)
+would give an analytic phase vanishing on the entire \(C^1\) wall
+germ of \(D\) because its connected local exterior side meets \(\A_F\).
+The planar nodal branches have distinct tangents, so the wall would
+be analytic through \(p\), contradicting either nonzero flat
+deviation. Nor can \(p\) be interior to \(K\). At boundary contact,
+Theorem~\ref{thm:joint-hemisphere} excludes opposite normals.
+Transverse contact exposes one of the forbidden half-arcs.
+Equal oriented normals give a shared open patch by the same-side
+contact argument following Theorem~\ref{thm:joint-hemisphere}.
+Lemma~\ref{lem:patch} propagates it around the wall. Its closed
+bounded side is the common material component.
+\end{proof}
+
+For example \(h(0)=0\) and \(h(s)=\exp[-\exp(1/|s|)]\) for
+\(s\ne0\) define a smooth wall germ satisfying the two-sided
+hypothesis with \(g=0\). Its derivatives at zero all vanish, and
+each punctured half-arc is analytic. For a connected reference with
+such a point in \(\overline{\A_F}\), the theorem gives uniqueness
+among connected matches. Every other admissible match would have
+to add a material component bounded by a closed zero curve wholly in
+\(E_D\), as in Corollary~\ref{cor:nested-sheet-recovery}.
+
+More generally, let \(p\) satisfy the two-sided deviation condition on
+a component \(C\), and take any incident chamber \(A_i\) with
+\(p\in\overline A_i\). If \(v_i=0\), then \(p\in\partial(D\vee K)\).
+The last paragraph of the proof uses only this exposure and the
+local joint exterior, so it still identifies \(C\) as shared.
+Its entire outside collar then lies in the unbounded joint exterior.
+Hence \(v_j\le v_i\) for every \(j\in I_C\), including when both
+physical normal derivatives vanish at the point. These inequalities
+can be imposed before applying Theorem~\ref{thm:last-join}.
+
+
+\paragraph{A finite test for proposed inner walls at resonance.}
+\begin{theorem}\label{thm:nested-conormal-bracket}
+Let \(W\) be a \(C^2\) sound-soft solid with connected interior and exterior.
+The measured plane-wave column at \(k,d\) determines the exterior
+field for this verified wall by Rellich uniqueness. On
+\(\Gamma=\partial W\) write
+\[
+ q_1=\partial_\nu\Re U_W,\qquad q_2=\partial_\nu\Im U_W,\qquad
+ Q=\operatorname{span}_{\mathbb R}\{q_1,q_2\},
+\]
+where \(\nu\) points out of \(W\).
+Choose \(C^2\) solids \(K_-\subset K_0\subset K_+\Subset W^\circ\)
+with connected exteriors. On \(H=L^2(W^\circ;\mathbb R)\) let \(R_L\)
+be the Dirichlet resolvent \((-\Delta+s)^{-1}\) of \(W^\circ\setminus L\),
+with restriction of inputs and zero extension of outputs, for fixed \(s>0\).
+Put
+\[
+ \mu=(k^2+s)^{-1},\qquad \epsilon=\|R_{K_-}-R_{K_+}\|.
+\]
+Choose finitely many real smooth ambient functions \(w_j\)
+supported in an outer collar disjoint from \(K_+\), whose boundary traces
+are orthogonal in \(L^2(\Gamma)\) to \(Q\). Put \(b_j=(-\Delta-k^2)w_j\) and
+let \(X\) be their common orthogonal complement in \(H\). Define
+\[
+ \rho=\inf_{\substack{V\subset X\\\dim V=2}}
+          \sup_{\substack{u\in V\\\|u\|=1}}\|(R_{K_0}-\mu I)u\|.
+\]
+If \(\rho>\epsilon\), every admissible sound-soft \(K\)
+with \(K_-\subseteq K\subseteq K_+\) has \(F_K\ne F_W\) at the prescribed
+incidence.
+
+Suppose the reference shell \(W^\circ\setminus K_0\) is connected and
+\(F_{K_0}\ne F_W\). Exactly \(\max(m-1,0)\) independent scalar collar
+tests suffice to arrange
+\(\rho>0\), where \(m\) is the multiplicity of \(k^2\) in this shell.
+For these fixed tests the strict exclusion \(\rho>\epsilon\) holds for
+all sufficiently small inner and outer parallel offsets of \(K_0\) used as
+\(K_-\) and \(K_+\). Thus the criterion also applies at multiple shell
+eigenvalues.
+\end{theorem}
+
+\begin{proof}
+For \(f\in H\), the resolvent form \((R_L f,f)\) is the supremum of
+\(2(f,v)-\|\nabla v\|^2-s\|v\|^2\) over the zero extensions of
+\(H^1_0(W^\circ\setminus L)\). Inclusion gives
+\[
+ R_{K_+}\le R_K,R_{K_0}\le R_{K_-},\qquad
+ \|R_K-R_{K_0}\|\le\epsilon.
+\]
+At a match the two physical quadratures in \(W^\circ\setminus K\) vanish
+on both walls and extend by zero as \(\mu\)-eigenvectors of \(R_K\).
+Their outer conormals are \(q_1,q_2\), by equality of the totals in the
+exterior of \(W\). These conormals are independent even on any open
+boundary patch. A vanishing real combination there would give zero
+Cauchy data for a quadrature of \(U_W\), contradicting its incident
+sinusoid at infinity. For either extended eigenvector \(u_i\), Green's
+identity gives
+\[
+ (u_i,b_j)=\int_\Gamma q_i w_j\,dS=0 .
+\]
+Their two-plane is therefore admissible in the definition of \(\rho\)
+and its residual is at most \(\epsilon\).
+
+For the reference let \(E=\ker(R_{K_0}-\mu I)\) and
+\(T=\{\partial_\nu v|_\Gamma:v\in E\}\). The conormal map on \(E\)
+is injective by Cauchy uniqueness on the connected shell. The condition
+\(Q\subset T\) is equivalent to \(F_{K_0}=F_W\). In the reverse
+direction take two real shell modes with conormals \(q_1,q_2\) and join
+their complex combination to \(U_W\) across \(\Gamma\). The Dirichlet
+and normal traces agree, giving the outgoing scattering solution for
+\(K_0\) by uniqueness.
+Thus at a mismatch \(r=\dim(T\cap Q)<2\). Smooth boundary tests orthogonal
+to \(Q\) separate \(T/(T\cap Q)\). Indeed smooth ambient traces are dense in
+\(L^2(\Gamma)\). Two
+smooth traces with invertible pairing matrix against \(q_1,q_2\)
+allow approximants to be corrected into \(Q^\perp\), preserving
+density there. Approximate a basis of the projection of \(T\) onto
+\(Q^\perp\) in this way. The resulting \(m-r\) functionals on \(T\)
+are independent for sufficiently accurate approximation. Retain
+any \(\max(m-1,0)\) and use lifts supported in the outer collar. The same
+Green identity gives \(\dim(X\cap E)=\min(m,1)\). Fewer tests when \(m\ge2\) would leave
+at least two dimensions there. With the selected tests \(\rho>0\).
+Otherwise choose orthonormal pairs in \(X\) with both residuals tending to zero.
+Compactness of \(R_{K_0}\) and \(\mu>0\) give a subsequence converging in
+\(H\) to an orthonormal pair in \(X\cap E\).
+
+For regular parallel offsets shrinking to the \(C^2\) solid \(K_0\), the
+outer-offset Dirichlet spaces increase densely to the reference space
+by approximation with compactly supported smooth functions. The
+inner-offset spaces decrease to that space by the zero trace
+characterization at a \(C^2\) wall. Their coercive variational projections
+therefore converge strongly, giving strong convergence of both resolvents
+to \(R_{K_0}\). All resolvents send the \(H\) unit ball to a bounded
+set in \(H^1_0(W^\circ)\), compact in \(H\). Self-adjointness then gives
+norm convergence. Indeed, for a weakly convergent sequence of unit inputs,
+every strong subsequential limit of their resolvent images is identified
+by testing against fixed vectors and using strong resolvent convergence.
+Hence \(\epsilon\to0\), and the fixed lifts remain in a common free collar.
+\end{proof}
+
+At a double eigenvalue there is an explicit sufficient margin.
+Take an orthonormal basis of its real modes with outer conormals
+\(t_1,t_2\), a single collar lift \(w\) as above, and
+\(b=(-\Delta-k^2)w\ne0\). Let \(\delta\) be the distance from
+\(\mu\) to the remaining spectrum of \(R_{K_0}\), including zero.
+All intermediate walls are excluded if
+\[
+   \epsilon<\delta\,
+    \frac{\bigl(|(t_1,w)_\Gamma|^2+|(t_2,w)_\Gamma|^2\bigr)^{1/2}}
+         {\|b\|_{L^2(W^\circ)}} .
+\]
+Indeed the numerator equals \(\|P_E b\|\) by Green's identity.
+If it is positive, let \(e=P_E b/\|P_E b\|\). Every two-plane
+in \(b^\perp\) has a unit vector \(v\) perpendicular to the line
+\(E\cap b^\perp\). Then
+\(\|P_Ev\|=|(v,e)|\le\|P_{b^\perp}e\|\), which implies
+\(\|P_{E^\perp}v\|\ge\|P_E b\|/\|b\|\).
+The spectral gap on \(E^\perp\) proves the bound for \(\rho\).
+
+For an individual proposed inner wall the exact test uses only finite
+linear algebra after computing the shell modes. If \(t_1,\ldots,t_m\)
+are the outer conormals of a real eigenbasis, let \(G_{ij}=(t_i,t_j)\)
+and \(C_{ij}=(t_i,q_j)\) in \(L^2(\Gamma)\). Then
+\[
+    F_{K_0}=F_W
+    \quad\Longleftrightarrow\quad
+    \operatorname{tr}\!\left[((q_i,q_j))_{i,j=1}^2
+                           -C^{\mathsf T}G^{-1}C\right]=0 .
+\]
+The subtracted term is zero for an empty eigenspace. The difference
+is the Gram matrix of the residuals of the two measured traces after
+projection onto \(T\). The bracket bound makes a positive discrepancy
+at the reference useful for excluding other inner walls.
+
+The test implication also holds for lifts whose boundary traces are
+supported on a prescribed open part of \(\Gamma\). Such traces only
+require \(q_1,q_2\) there. The assertion that every separated reference
+admits a detecting family above uses the full outer wall.
+
+All quantities admit finite spectral bounds. Write \(R_{L,N}\) for
+truncation to the first \(N\) Dirichlet modes of \(W^\circ\setminus L\)
+and \(\gamma_{L,N+1}\) for the first omitted resolvent eigenvalue.
+If \(\rho_N\) uses \(R_{K_0,N}\) in the definition of \(\rho\), then
+\[
+ \rho\ge\rho_N-\gamma_{K_0,N+1},\qquad
+ \epsilon\le\|R_{K_-,N}-R_{K_+,N}\|
+                 +\gamma_{K_-,N+1}+\gamma_{K_+,N+1}.
+\]
+The square of \(\rho_N\) is the second min--max value of the compression
+of \((R_{K_0,N}-\mu I)^2\) to \(X\). On \(X\) this compression equals
+\(\mu^2 I\) plus a finite-rank operator supported on the span of the
+first \(N\) reference modes projected onto \(X\). The projection is
+computed from the Gram matrix of the \(b_j\). Including the value
+\(\mu^2\) on the orthogonal complement gives the stated min--max value
+by finite linear algebra. Both truncation errors tend to zero.
+
 \begin{thebibliography}{99}
 \small\raggedright
 \bibitem{Bollobas} B. Bollob\'as,
