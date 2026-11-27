@@ -10045,8 +10045,365 @@ meet every outside candidate as whole components extending beyond
 a different one of at most \(r_W\) labels. The two candidates inside
 \(W\) give the stated bound.
 
+\section{Testing the hidden walls inside an isolated pair}
+\label{sec:colour-room-traces}
+
+Fix an isolated pair enclosure \(W\) of Theorem~\ref{thm:minimal-pair-join}
+and its varying component \(P\). At a crossing, choose one of the two
+groups of recovered exposed components from Theorem~\ref{thm:pair-colours}
+and write \(S\) for their union. At a smooth enclosure seek the proper
+submatch and take \(S=\varnothing\). A \emph{room} \(V\) is a connected
+component of \(P^\circ\setminus S\). The unknown material in each room
+is compactly contained there. The components of \(W\) outside \(P\)
+are fixed. The geometry below applies equally to a specified side of a
+general pair join when the fillings on its other components are fixed.
+
+\begin{theorem}\label{thm:colour-room-traces}
+The enclosure, the specified exposed walls and the measured exterior
+field determine a complex outward normal derivative \(g_V\) on each room
+boundary. With the outgoing fundamental solution for \(-\Delta-k^2\), set
+\[
+       w_V=-\Phi_k*(g_V\,dS|_{\partial V}),\qquad G_V=w_V^\infty .
+\]
+For a nonempty admissible solid \(H\Subset V\) solve the outgoing exterior
+Dirichlet problem for \(v_H\) with trace \(w_V\) on \(\partial H\).
+Use \(v_\varnothing=0\). The complete list on the specified side is the
+product of the room choices passing \(v_H^\infty=G_V\), together with
+the prescribed material. In an isolated pair,
+\[
+             H=\varnothing\quad\Longleftrightarrow\quad G_V=0.
+\]
+Thus the locations of all occupied rooms are forced before testing any
+hidden wall.
+\end{theorem}
+\begin{proof}
+On a free face of \(\partial P\) take the normal derivative of \(U_W\)
+in the direction out of \(V\). On a wall of \(S\), continue the measured
+field from an owned open face along a connected exterior collar of its
+whole component. A realizing candidate supplies this collar with zero
+wall trace because all its other components are separated. The germ is
+unique by continuation around a smaller collar. Take its derivative
+from \(V\) in the same outward direction. If testing a proposed side,
+failure of the collar continuation or of its prescribed wall trace
+excludes that side. In the nested case only the data on \(\partial P\)
+are used.
+
+Each room has Lipschitz boundary. At an exposed switch, using the two
+transverse defining functions as local coordinates shows that there is
+one fluid sector between the unowned face and the retained wall. At any
+other room boundary point there is one smooth fluid side. In particular
+distinct rooms have disjoint closures, and compactness gives finitely many.
+The edge sets have zero surface measure. The prescribed conormals on
+the open faces are bounded up to the edges for a realization, by the
+boundary regularity of its field at its own wall. The complement of
+\(\overline V\) is connected. Indeed, from any other room follow a path
+in the connected exterior of \(S\) to its first exit from \(P^\circ\).
+The exit lies on a free face outside \(S\), hence in a box clear of
+\(\overline V\). Each retained component likewise connects through an
+owned open face to the exterior of \(P\) inside this complement. These
+interiors and the connected exterior of \(P\) are dense in the open
+complement of \(\overline V\).
+
+For a realization with field \(U\), extend \(U|_{V\setminus H}\) by
+zero in \(H\) and off \(V\), obtaining \(t_V\in H^1(\mathbb R^n)\).
+If \(\beta_H\) denotes the source of the zero-extended physical field
+on the hidden walls in \(V\), Green's formula gives
+\[
+       (\Delta+k^2)t_V=\beta_H-g_V\,dS|_{\partial V},
+       \qquad -\Phi_k*\beta_H=t_V+w_V .
+\]
+Thus the actual hidden potential solves the stated Dirichlet problem
+and has far field \(G_V\).
+
+Conversely a passing \(v_H\) agrees with \(w_V\) off \(\overline V\)
+by Rellich's lemma. The field \(v_H-w_V\) in \(V\setminus H\) has zero
+trace on both types of wall. On \(\partial V\) its outward conormal is
+\(g_V\) by the jump formula, since \(v_H\) is regular through
+\(\partial V\). Glue these fields to \(U_W\) across every free face.
+The values and conormals match there, and every switching edge belongs
+to retained material. This gives the required field in the assembled
+exterior, which is connected by detours around the finitely many
+separated admissible components. In the general pair join use the fixed
+realization off \(P\). The measured far field is nonzero, so the
+completely empty solid cannot pass. The empty room choice passes exactly
+when \(G_V=0\). At an isolated enclosure there is just one candidate on
+the specified side, proving the equivalence.
+\end{proof}
+
+We next ask what a single real projection of the source determines.
+Write \(g_1=\Re g_V,\ g_2=\Im g_V\). For \(a\in\mathbb R^2\) set
+\[
+ M_V(a)(\theta)=\int_{\partial V}(a_1g_1+a_2g_2)
+                         e^{-ik\theta\cdot x}\,dS(x).
+\]
+The projection acts on the density. The opposite observation directions
+recover both real-density moments from the one complex pattern, after
+division by its fixed far-field constant. In fact for the Fourier
+moment \(m\) of \(g_V\) these two moments are
+\((m(\theta)+\overline{m(-\theta)})/2\) and
+\((m(\theta)-\overline{m(-\theta)})/(2i)\).
+
+\begin{theorem}\label{thm:colour-room-nodal-walls}
+Suppose \(M_V\) has real rank one. The data determine a nonzero real
+Dirichlet eigenfunction \(f\) on all of \(V\), up to a scalar, at \(k^2\).
+Every possible \(H\) is the closure of a nonempty union of nodal
+domains of \(f\) whose closures are compact in \(V\). If \(j\) domains
+are selected, \(\nu\) is the total number of nodal domains and
+\(I=N_V^<(k^2)\), then
+\[
+                     j+2\le I,\qquad \nu\le I .
+\]
+In particular \(\nu=I+1\), or absence of a compactly confined nodal
+domain, rules out such a filling. The tests apply at any spectral index.
+\end{theorem}
+\begin{proof}
+Choose \(0\ne a\in\ker M_V\). The real density \(g_a=a_1g_1+a_2g_2\)
+has an outgoing single layer \(f=\Phi_k*(g_a\,dS|_{\partial V})\)
+which vanishes outside \(\overline V\) by Rellich's lemma. Its imaginary
+part is an entire homogeneous solution, hence vanishes everywhere.
+The interior determination has trace zero and outward derivative \(g_a\).
+Every room has a free open outer face by the path argument above.
+On that face the Cauchy data agree with the same real combination of
+the physical phases. They therefore agree throughout the connected
+\(T=V\setminus H\). This combination cannot vanish on an open set,
+by continuation in the physical exterior to the traveling wave.
+In particular \(f\) vanishes on every hidden wall, and is a nonzero
+Dirichlet eigenfunction on the interior of each hidden component.
+If the enclosure is only proposed, \(f=0\) excludes any realization
+by the same argument. The rank assumption implies \(G_V\ne0\), so
+\(H\ne\varnothing\).
+
+No nodal domain of \(f\) crosses \(\partial H\), and its nonzero
+set is dense. Regularity of the solid gives precisely the asserted
+reconstruction by closure. Let \(h\) count its connected components
+and let \(j_s\) be the number of nodal domains in each component
+interior \(B_s\), so \(\sum j_s=j\). In \(T\) take its strict lower
+Dirichlet modes and both physical threshold modes. In each \(B_s\)
+take all strict lower modes and \(f|_{B_s}\). Extend this direct sum
+by zero into \(V\). The form shifted by \(k^2\) is nonpositive.
+Its projection onto the strict spectrum of \(V\) has kernel of
+dimension at most one. Indeed any kernel element is a threshold mode
+on all of \(V\); its strictly lower terms vanish by the form identity.
+On \(B_1\) it is then a multiple of \(f\), which determines it by
+unique continuation. Consequently
+\[
+ I\ge N_T^<(k^2)+\sum_s N_{B_s}^<(k^2)+h+1 .
+\]
+The strict lower count of any connected piece is at least one less
+than the number of nodal domains there of its threshold eigenfunction:
+project the nodal restrictions omitting one onto the lower spectrum
+and use unique continuation on the omitted open set. In \(T\) the two
+independent physical modes also give \(N_T^<\ge1\). Using the nodal
+count on the \(B_s\) and then on \(T\) gives both displayed bounds.
+\end{proof}
+
+\begin{corollary}\label{cor:colour-wall-intervals}
+For a rank-one room, form the finite collection of all connected
+admissible solids compact in \(V\) with wall in \(f^{-1}(0)\).
+It has at most \(\nu-1\) members. For each maximal subcollection
+of pairwise disjoint closed solids, a single continuation of \(G_V\)
+decides all passing subsets. They form either the empty family or
+one interval under inclusion. In particular, if all the possible
+solids are pairwise disjoint, the data uniquely specify the minimal
+filling whenever a filling exists. This also holds for solids
+containing several nodal domains.
+\end{corollary}
+\begin{proof}
+Enumerate unions of the finitely many compactly confined nodal domains,
+take their closures, and retain the connected admissible solids. Every
+solid under consideration occurs by the preceding zero-wall argument.
+Two distinct connected walls cannot share an open patch. The
+propagation proof of Lemma~\ref{lem:patch} applies to two local graphs
+in the zero set of the same analytic function \(f\): at a first
+separation its first nonzero homogeneous harmonic polynomial vanishes
+on the common tangent plane, and Rolle's theorem between the graph
+heights forces the transverse derivative to vanish on that plane as
+well. Connectedness propagates the patch around the whole wall.
+Each new closed wall therefore has an open patch clear of the finitely
+many preceding walls. It separates its two local sides in \(V\)
+and adds at least one complementary region. Each region contains
+a nodal domain, giving the bound.
+
+For a pairwise disjoint family \(\mathcal B\), continue the outgoing
+field of \(G_V\) from infinity through the connected exterior of
+\(\bigcup_{B\in\mathcal B}B\), obtaining \(v\). Failure of single-valued
+continuation there excludes all subsets. For each \(B\), inclusion is
+permitted precisely when \(v\) has the exterior Dirichlet trace
+\(w_V|_{\partial B}\) with the local \(H^1\) regularity of an exterior
+solution. Omission is permitted precisely when \(v\) extends through all
+of \(B\) as a homogeneous solution. These tests are necessary for any
+passing subset. Conversely, use the extensions on the omitted solids.
+The walls are compact and separated, so their extensions glue to \(v\)
+independently. The result has the required trace on each retained solid
+and far field \(G_V\), hence passes Theorem~\ref{thm:colour-room-traces}.
+If some solid permits neither inclusion nor omission the family is empty.
+Otherwise retain the solids for which omission failed and any subset
+of those passing both tests. Every disjoint selection is covered by a
+maximal disjoint family. A minimal filling must be the least element
+of one of the resulting intervals.
+\end{proof}
+
+\begin{corollary}\label{cor:colour-crossing-count}
+Let \(b\) count the nodal domains of the recovered \(f\) whose closures
+are compact in \(V\). There are at most \(\lfloor 2^{b/3}\rfloor\)
+inclusion-minimal local fillings. More precisely, the possible walls can
+be covered by that many families of nested or disjoint solids, in the
+sense that every filling uses solids from a single family. Within each
+such family the passing unions, when nonempty, have a unique least and
+a unique greatest element. For \(b\le2\) the entire collection of
+possible walls is nested or disjoint. These conclusions concern general
+room lists as well as the search at an isolated enclosure.
+\end{corollary}
+\begin{proof}
+First, two distinct walls in the dictionary cannot touch tangentially.
+At a tangency, let \(P_m\) be the first nonzero homogeneous Taylor term
+of \(f\) at that point. It is harmonic and vanishes on the common
+tangent plane. Its normal derivative is nonzero on an open cone of
+directions in that plane. In a smaller cone separated from the zeros
+of this derivative, the gradient expansion of \(f\) keeps its normal
+derivative nonzero between the two \(C^1\) graph heights. Since both
+graphs have value zero for \(f\), the heights coincide there. This
+open patch propagates by the preceding proof. Thus two distinct
+dictionary solids which do not cross are strictly nested with separated
+walls or have disjoint closures.
+
+Join two solids by a graph edge when their interiors intersect and
+neither contains the other. Write \(p\) for the number of vertices and
+\(c\) for the number of connected components of this graph. Adding
+the solid indicators one at a time, record the distinct membership
+vectors on \(V\cap\{f\ne0\}\). At a private patch clear of previous
+walls, points of this set on the two sides split one previous vector
+into two. A wall crossing an earlier solid has open patches both
+inside and outside that solid: its boundary crosses the earlier wall
+transversely, since otherwise the solids would be nested or disjoint.
+Take a private patch in each part. Two different previous vectors
+now split. Order each graph component along a rooted spanning tree
+with each parent first. There are at least \(1+p+(p-c)\) distinct
+final vectors. Every nonzero vector occurs in a compactly confined
+nodal domain, and each such domain has only one vector. Hence
+\[
+                        2p-c\le b .
+\]
+
+Each maximal independent set gives a family of nested or disjoint
+solids. For a graph component of size \(s\), the Moon--Moser bound
+on maximal independent sets is \(3^{s/3}\) \cite{MM}. Each such set contains a
+vertex from the closed neighborhood of a minimum-degree vertex,
+and deleting the chosen vertex's closed neighborhood leaves a
+maximal independent set. Induction uses
+\((d+1)3^{-(d+1)/3}\le1\) for integer \(d\ge0\).
+For \(s=1,2\) use the exact counts one and two. For \(s\ge3\),
+\(3^{s/3}\le2^{(2s-1)/3}\). Multiplying over graph components and
+using \(2p-c\le b\) proves the family count.
+
+Consider any two passing unions \(A,B\) from one such family.
+The components of \(A\cup B\) are its maximal solids, which are
+pairwise separated. Its exterior is connected. The outgoing
+corrections for \(A,B\) thus agree there by Rellich's lemma.
+Restricting to this exterior gives the required field for \(A\cup B\).
+Gluing the two corrections on \(E_A\cup E_B\) gives the field for
+\(A\cap B\). Its boundary is a disjoint union of walls of the original
+solids, and on each wall the correction from the corresponding
+smaller solid gives the required trace. For an empty intersection
+the glued correction would be entire and outgoing, which is impossible
+since \(G_V\ne0\). The two unions therefore pass, and iteration on the
+finite family gives a unique least and greatest passing union.
+\end{proof}
+
+These families admit an exact search without enumerating every subset.
+Order the solids in one family by strict containment. Continue the
+correction \(v\) off its maximal solids. For each such solid \(B\)
+test the trace for inclusion of \(B\) whole, as in
+Corollary~\ref{cor:colour-wall-intervals}. For a proper filling, test
+continuation across its wall and throughout its interior outside its
+maximal strict subsolids. This open passage with an outer collar is
+connected by separation and collar detours around those subsolids.
+When it passes, use the resulting germ to test each subsolid in turn.
+At a leaf the proper choice means extension throughout the whole
+solid. Each boundary is tested at most once for inclusion and once
+for continuation. The recursion is exact by the same separated gluing
+as in Corollary~\ref{cor:colour-wall-intervals}. A least passing union
+uses the least proper choices whenever they exist. Here and throughout,
+continuation and equality on a face are exact-data predicates.
+
+\paragraph{What a planar switching angle costs in each room.}
+At a planar switch let the exterior angle of \(W\) be \(a\pi/d\)
+in lowest terms. On each side, let \(V\) be the room at that switch
+and \(H\) its hidden material. Then
+\[
+ \begin{array}{ll}
+ H=\varnothing: &N_V^<(k^2)\ge d-a,\qquad
+                     \dim\ker(-\Delta_V^D-k^2)\ge2,\\[2pt]
+ H\ne\varnothing: &N_V^<(k^2)\ge
+                     N_{H^\circ}^<(k^2)+(d-a)+2 .
+ \end{array}
+\]
+Indeed the local physical phases have orders divisible by \(d\), since
+their planar harmonic leading terms vanish on both tangent lines.
+There is a real phase of order \(\ell d\) with \(\ell\ge2\): at equal
+lowest order the two leading terms are proportional by vanishing on
+the same line, so take the combination cancelling them. This phase is
+nontrivial by the traveling wave. Its supplementary sector in
+\(V\setminus H\) has \(\ell(d-a)\) alternating signs. The single-cap
+noncrossing count of Section~\ref{sec:last-crossing-list} gives at least
+\(1+\lfloor\ell(d-a)/2\rfloor\) nodal domains. Explicitly, order
+the marks on a small cap about the switch and join marks belonging
+to the same domain in the Jordan disk \(P\) cut off by that cap.
+For \(M\) marks and \(q\) distinct labels the noncrossing forest cuts
+out \(M-q+1\) faces. Each has at least two intervening boundary gaps
+except possibly the face at the closing gap, since consecutive marks
+alternate. Thus \(q\ge1+\lfloor M/2\rfloor\). Nodal restriction gives
+\(N_{V\setminus H}^<\ge d-a\), and the strict count for an occupied
+room following Corollary~\ref{cor:minimal-join-source-gap} gives the
+second bound. The two sides are tested separately since their rooms
+may overlap.
+
+\paragraph{A test directly on the full measured pattern.}
+There is a form of the wall count that requires no specified enclosure.
+Normalize \(F\) to the Fourier moment \(m\) of
+\(\beta_D=(\Delta+k^2)T_D\), using the constant in
+\((-\Phi_k*\beta_D)^\infty\). Suppose the data satisfy
+\[
+        \alpha m(\theta)+\overline{\alpha m(-\theta)}=0
+        \quad(\theta\in\sphere)
+        \qquad\hbox{for some }\alpha\in\mathbb C\setminus\{0\}.
+\]
+Write \(a=\Re(\alpha\beta_D)\), \(b_0=\Im(\alpha\beta_D)\).
+The outgoing layer of \(a\) has zero far field, hence is zero
+throughout the connected \(E_D\) for every matching \(D\).
+Consequently one real phase of every matching obstacle agrees in
+its exterior with the same entire function
+\[
+ f(x)=\Re\!\left(\alpha e^{ikd\cdot x}\right)
+                          +(\Im\Phi_k)*b_0(x).
+\]
+The second term is determined by \(m\): the imaginary part of
+the fundamental solution is a real constant times the integral
+of the plane waves \(e^{ik\theta\cdot x}\) over the sphere, and
+the Fourier moment of \(b_0\) is given by the opposite-direction
+difference above. The incident wave and the decay of the second
+term ensure that \(f\) is nonzero.
+
+Every component wall of every candidate is now contained in
+\(f^{-1}(0)\), and every candidate is contained in the known bounded
+set \(H_F\). Take the global nodal domains of \(f\) whose closures
+lie in \(H_F\); write \(b\) for their number. They are finite since
+each has first Dirichlet eigenvalue \(k^2\) and volume at least \(v_k\).
+Each candidate is the closure of a union of these domains. Apply
+Corollary~\ref{cor:colour-crossing-count} to the connected admissible
+wall solids formed by their unions. Its private-patch count uses the
+all-zero membership vector outside \(H_F\) and at most \(b\) other
+vectors. Its continuation test now uses the scattered germ of \(F\)
+with prescribed trace \(-e^{ikd\cdot x}\) on a retained wall.
+It recovers the full list using at most \(\lfloor 2^{b/3}\rfloor\)
+families of nested or disjoint solids. This also bounds the number
+of inclusion-minimal candidates under the displayed data condition.
+
 \begin{thebibliography}{99}
 \small\raggedright
+\bibitem{MM} J. W. Moon and L. Moser,
+\href{https://doi.org/10.1007/BF02760024}{On cliques in graphs},
+\emph{Israel J. Math.} \textbf{3} (1965), 23--28.
 \bibitem{Bollobas} B. Bollob\'as,
 \href{https://doi.org/10.1007/BF01904851}{On generalized graphs},
 \emph{Acta Math. Acad. Sci. Hungar.} \textbf{16} (1965), 447--452.
