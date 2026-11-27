@@ -29,6 +29,10 @@ frequency squared. This gives an upper bound on list length in terms of the
 volume hidden from the unbounded nonzero component of the measured field.
 A second list bound compares the measured scattered power with the
 total-field energy in the regions hidden from the common exterior.
+A geometric bound counts supporting points on zero surfaces of
+continued fields. At a sufficiently large finite stage these points
+distinguish the entire list in almost every geometric direction,
+including obstacles with shared components.
 A further bound uses the locations of possible extrema of its real
 quadratures. Each bounded chamber requires opposite extrema at least
 half a wavelength apart. Any ambiguity also forces a positive volume
@@ -180,6 +184,12 @@ leaves at most one possible whole component. Inside a maximal
 continuation ball without a common zero hypersurface, this proves
 uniqueness among connected candidates. The test can be repeated
 in the exterior of components already identified.
+Theorem~\ref{thm:background-flow} gives an explicit current for this
+last comparison using the field of the known components alone.
+Theorem~\ref{thm:atlas-curvature} distinguishes the full list by
+supporting points on a finite collection of measured continuations.
+For any two alternatives, the bounded chambers belonging to exactly
+one of them must account for almost every supporting direction.
 
 Global single-wave uniqueness has also been claimed for connected
 boundaries in dimension three \cite{Ramm16,Ramm24}. The far-source step
@@ -3345,6 +3355,116 @@ candidate and charges all pairs. For a strictly nested pair the
 joint exterior is the exterior of the larger member. The only charged
 chambers belong to the smaller member in the intervening shell.
 
+\subsection{Axial variation of the scattered wave in a bounded chamber}
+\label{sec:axial-chamber}
+
+Put \(I(x)=e^{ikd\cdot x}\), \(w_i^{\rm sc}=U_i-I\), and
+\(Q=k\int_{\sphere}|F(\omega)|^2\,d\omega\), as above.
+For the \(r\ge2\) candidates with pairwise disjoint component lists in
+Theorem~\ref{thm:quadratic-charge}, with its same chamber collections,
+\begin{equation}\label{eq:axial-chamber}
+ \sum_{i=1}^r\sum_{C\in\mathcal C_i}
+    \int_C \big|\partial_d\Re(\overline I\,w_i^{\rm sc})\big|\,dx
+            > \binom r2 Q/k .
+\end{equation}
+In particular the integral over all bounded chambers of one verified
+\(K\) exceeds \(sQ/k\) if \(s\ge1\) distinct connected matches
+strictly enclose \(K\). One disconnected strict enclosure also costs
+more than \(Q/k\). The derivative in \eqref{eq:axial-chamber} is a real
+quadrature of \(\overline I(\partial_d-ik)U_i\), where
+\((\partial_d-ik)U_i\) is purely outgoing. Integration on lines
+parallel to \(d\) identifies the left side with the total variation
+along those lines, integrated over their transverse locations.
+
+More generally, let \(B\) be any admissible reference contained in
+every \(D_i\), or take \(B=\varnothing\). Write \(V=U_B\),
+\(V=I\) in the empty case, and \(z_i=U_i-V\) on \(E_{D_i}\).
+Assume every whole component shared by any pair of the \(D_i\)
+is a component of \(B\). For this family let \(\mathcal C_i\) again
+contain each bounded native chamber missing \(O_{ij}\) for at least
+one \(j\ne i\), counting it once. If \(F_B\ne F\), then
+\begin{equation}\label{eq:relative-axial-chamber}
+  \sum_{i=1}^r\sum_{C\in\mathcal C_i}\int_C
+     \big|\Im(\nabla\overline V\cdot\nabla z_i-k^2\overline V z_i)\big|\,dx
+     > \binom r2 k \int_{\sphere}|F-F_B|^2\,d\omega .
+\end{equation}
+For \(B=\varnothing\) the integrand is
+\(k|\partial_d\Re(\overline I w_i^{\rm sc})|\) and \(F_B=0\).
+
+\begin{proof}
+First let \(C\) be any bounded connected open set and let real
+\(p\in H^1_0(C)\) satisfy \(\Delta p=f\in L^2(C)\) there.
+The boundary distribution
+\(\eta=\Delta(\mathbf1_Cp)-\mathbf1_C f\) has variation at most
+\(\int_C|f|\). This inequality is strict if \(f\ne0\) has integral
+zero. Indeed for real \(\psi\in C_c^\infty(\R^n)\) with
+\(|\psi|\le1\), let \(h\in\psi+H^1_0(C)\) be the variational
+harmonic lift. Truncation gives \(|h|\le1\). Testing the equation
+for \(p\) against \(\psi-h\) and harmonicity against \(p\) gives
+\(\eta(\psi)=-\int_C f h\). This proves the variation bound.
+At equality the harmonic lifts of a maximizing sequence have a
+subsequence converging locally uniformly to a harmonic \(h_*\)
+with \(|h_*|\le1\). Dominated convergence forces \(h_*\) to be
+\(-1\) on almost all of \(\{f>0\}\) and \(1\) on almost all of
+\(\{f<0\}\). Both sets have positive measure, contrary to the
+strong maximum principle. The variational argument applies to irregular chamber frontiers.
+
+On a bounded native chamber take \(p=-\Im(\overline V U_i)\).
+It belongs to \(H^1_0(C)\), since \(U_i\) does and \(V\) is a
+bounded multiplier with bounded gradient there. Its Poisson source is
+\[
+ f=-2\Im(\nabla\overline V\cdot\nabla U_i-k^2\overline VU_i)
+   =-2\Im(\nabla\overline V\cdot\nabla z_i-k^2\overline Vz_i).
+\]
+Its integral is zero by the weak Helmholtz equation for \(V\) in
+\(C\) tested against \(U_i\). The boundary distribution is
+\(\eta_{i,C}=-\Im(\overline V\sigma_C)\), with \(V\) extended by
+zero through \(B\) when needed. Indeed
+\((\Delta+k^2)(\mathbf1_C U_i)=\sigma_C\), and the wall source
+of the zero-extended \(V\) is multiplied by the continuous zero
+extension of \(U_i|_C\), which vanishes on \(B\).
+The distributional product rule follows by testing the two source
+identities with the other factor times a smooth test, using local
+mollification. The factors are locally Lipschitz, so the tests
+converge uniformly and in \(H^1\) on compacts.
+Each \(\eta_{i,C}\) has total zero.
+
+For a pair let \(U\) be its common exterior field, and let
+\(\mu_{ij}\) denote its exterior source. The mass of the real
+measure \(\lambda_{ij}=-\Im(\overline V\mu_{ij})\) is
+\(m=k\|F-F_B\|_2^2\). Indeed Green's identity identifies
+\(\int\overline V\,d\mu_{ij}\) with the flux of
+\(\overline V\nabla U-U\nabla\overline V\) through an enclosing
+sphere, since the zero extension of the common exterior field
+vanishes on \(B\). Each native total field has zero integrated
+imaginary flux on that sphere. Expanding the outward imaginary
+flux of the outgoing difference \(U-V\) therefore makes it the
+negative of the imaginary part of the preceding Green flux.
+Radiation gives its value \(m\).
+
+Apply the regular-patch assignments of
+Theorem~\ref{thm:quadratic-charge} to these real measures. Shared
+owner patches vanish because \(V=0\) on their whole components.
+Any overlap of two assignments to the same native chamber would
+identify the same oriented whole component of the two partners by
+the patch argument. This again gives zero projected measure.
+Consequently the assigned restrictions of the \(\eta_{i,C}\)
+have total mass \(-\binom r2m\), and their remainders have the
+opposite mass. Their combined variation is at least \(2\binom r2m\).
+Since \(m>0\), some chamber has nonzero projected charge and thus
+nonzero \(f\). The strict Poisson bound there and its weak version
+on the other chambers prove \eqref{eq:relative-axial-chamber}.
+
+For the one-wall claim retain just the pairs of \(K\) with its
+enclosures, taking \(B=\varnothing\). Each pair's entire exterior
+frontier is the enclosing wall. All its assignments go to bounded
+chambers of \(K\). Distinct connected enclosures have disjoint
+assignments on a given chamber, by the same oriented patch
+argument. There is one assigned mass \(-Q\) per enclosure.
+This proves the stated strict bound, also for one enclosure with
+several components.
+\end{proof}
+
 \paragraph{How much field a nested pair requires on each parallel slice family.}
 The same assignment can be integrated against a spatial weight.
 For any finite superposition \(v\) of plane waves, the assigned
@@ -5179,6 +5299,66 @@ entire list has two members, its only alternatives are two such
 emitting matches with no insertions, or one emitting match with
 exactly one possible insertion.
 
+\begin{corollary}\label{cor:disjoint-interior-component-family}
+Pool the distinct whole material components of any nonempty subfamily
+of the admissible list. Suppose different pooled components have
+disjoint interiors. They are then disjoint even as closed sets. Let
+\(B\) be the union of the components common to every member and let
+\(q\) be the number of other distinct components in the pool.
+The obstacle \(B\) matches, and adjoining to it any subset of these
+\(q\) components gives a match. In particular the complete list has
+at least \(2^q\) members, with equality if the subfamily is the full
+list. Two distinct matches all of whose components emit must have an
+open overlap between two different material components after identical
+components are removed.
+\end{corollary}
+\begin{proof}
+Let \(O\) be the unbounded joint exterior. At a point of its frontier
+at least one pooled component is present. A second distinct component
+there would have the opposite exterior normal, since otherwise their
+open tangent half-spaces on the material side intersect. This is
+excluded by Theorem~\ref{thm:joint-hemisphere}.
+For each pooled component \(A\), the subset \(\partial A\cap\partial O\)
+is closed and is relatively open in \(\partial A\). Indeed near each
+such point a small graph box misses every other pooled component,
+and its connected fluid side meets \(O\). Since \(\partial A\) is
+connected, an exposed component has its whole wall on \(\partial O\).
+It is disjoint from every other component, by the frontier conclusion
+and the disjoint interiors. The complement of the union of the exposed
+components is connected by exterior collar detours. In that complement
+\(O\) is both open and closed, since all of \(\partial O\) lies on the
+exposed components. Thus \(O\) is the whole complement, and every
+pooled component was exposed.
+
+The native fields now agree on the free outer collar of every pooled
+wall. For a component \(A\) omitted by some member, that member's
+field extends through the entire filled \(A\) and vanishes on its
+wall, with the same exterior conormal as any owner. Its conormal has
+zero plane-wave moments by Green's identity inside \(A\). Thus each
+optional component is individually silent. Removing them from any
+member preserves the field near \(B\) and yields the same far field,
+as in the preceding source decomposition. In particular \(B\) is
+nonempty because \(F\ne0\). The native field of \(B\) vanishes on each
+optional wall by agreement on its owner's exterior. Any subset can
+therefore be inserted, and different subsets give different solids.
+\end{proof}
+
+For these \(2^q\) selections there is an exact joint count by material
+components and bounded chambers. Write \(W\) for the full pooled union,
+let \(A_j\) be the optional solids, and let \(r_j\) count the chambers
+of \(U_B\) in \(\interior A_j\). Each \(r_j\ge1\) by analyticity and
+the zero trace of \(U_B\) on \(\partial A_j\). Every nonzero chamber
+meeting \(\interior A_j\) stays inside it. All exterior chambers
+persist unchanged when \(A_j\) is inserted. Consequently, summing
+over the selections \(D\),
+\[
+       \sum_D x^{c(D)}y^{b(D)}
+            = x^{c(B)}y^{b(W)}\prod_{j=1}^q(x+y^{r_j}).
+\]
+If this is the full list, it attains \(L=2^{\max_D b(D)}\) exactly
+when \(b(W)=0\) and every \(r_j=1\). This describes equality under
+the disjoint-interior hypothesis.
+
 \section{Minimum volume shared by distinct inner chambers}
 \label{sec:spectral-overlap}
 
@@ -5836,94 +6016,114 @@ points counted with positive weight in the shell lie in those
 chambers. Alternatively the threshold on a verified \(W\) applies
 to every proposed strictly inner match.
 
-\paragraph{Launching past known material components.}
-Let $\mathcal S$ be a nonempty subfamily of the admissible list.
-Suppose distinct whole material components $B_1,\ldots,B_m$ are
-common to its members, with the same native conormal on each wall.
-Write $F_j$ for the far field of the outgoing potential of this
-wall source, in the normalization for which all component fields
-sum to $F$. Put $B=\bigcup_j B_j$.
+\subsection{Launching past shared components with a known background field}
 
-If $F\ne\sum_j F_j$, a single new sphere launch can first hit an
-unmarked component of \emph{every} member of $\mathcal S$ on one
-finite continued prefix, for almost every launch with respect to
-the prescribed flux. Simultaneous first hits identify the same
-whole component. If $F=\sum_j F_j$, the union $B$ itself matches.
-All admissible matches retaining the marked components and their
-conormals are then exactly $B$ together with any pairwise disjoint
-finite collection of connected admissible solids compactly contained
-in $E_B$ on whose walls $U_B$ vanishes.
+Let \(B\) be any union of whole material components of a verified
+candidate, possibly empty. Compute the ordinary total field \(V=U_B\)
+and its far field \(F_B\) with the original incident wave. For
+\(B=\varnothing\) take \(V=e^{ikd\cdot x}\) and \(F_B=0\). Consider
+all matching candidates retaining \(B\) as whole components. Define
+\[
+       P_B=k\int_{\sphere}|F-F_B|^2,\qquad
+       X_0=\Re\{i(\overline V\nabla U-U\nabla\overline V)\}.
+\]
+Here \(U\) starts with the measured germ at infinity and \(V\) is
+single-valued throughout \(E_B\).
 
-To prove the dichotomy, fix one representative $D$. Its nonzero
-component far fields are complex linearly independent. Indeed let
-$\sum_C a_C w_C^\infty=0$, with $w_C$ the potential of its native
-source on $\partial C$. Rellich's lemma gives $\sum_C a_Cw_C=0$
-throughout the connected $E_D$. For $a_C\ne0$, the function
-$-\sum_{C'\ne C}a_{C'}w_{C'}$ is regular on a neighborhood of
-$C$ clear of the other solids and agrees with $a_Cw_C$ on its
-outer collar. Gluing supplies an entire outgoing extension, so
-$w_C^\infty=0$. In particular a nonzero remainder puts $F$ outside
-the span of the marked patterns. The plane-wave moments of the
-native wall sources are their far fields up to one common nonzero
-constant. Consequently a finite complex combination $v$ of plane
-waves annihilates the moment of every marked component and has
-$P=\Re\Lambda_F(v)>0$, after multiplication by a phase. Indeed
-point evaluations on the observation sphere span the dual of the
-finite-dimensional space of these patterns together with $F$.
+\begin{theorem}\label{thm:background-flow}
+If \(P_B>0\), prescribe any nonnegative smooth launch density
+\(d\phi=f\,dS\) of total mass \(P_B\) at the reporting sphere and
+apply its annular correction as in Theorem~\ref{thm:sphere-first-flow}.
+For almost every launch a single finite continued prefix meets an
+unmarked component of every candidate retaining \(B\). Coincident
+first unmarked hits identify the same whole component. In particular
+if a subfamily requires \(s\) distinct unmarked components to cover
+its members, then almost every such prefix has at least \(s\) distinct
+encounters. Its launches and current depend only on \(B\) and the datum.
 
-By finiteness choose pairwise disjoint outer collars of the marked
-walls clear of every unmarked component of every member. All
-sufficiently thin collars work; finiteness alone gives no prescribed
-numerical clearance. The native fields agree on each such collar: their difference has
-both Cauchy traces zero, so its local zero extension across the
-wall solves Helmholtz and vanishes by continuation. For the common
-current $X_0=\Re(v\nabla U-U\nabla v)$ the closed flux form
-$\omega=\iota_{X_0}(dx_1\wedge\cdots\wedge dx_n)$ has zero integral
-on a cross-section of each collar, by the marked moment condition
-and the divergence theorem. The wall of a connected material
-component is connected, since the component has connected exterior
-and locally is a one-sided compact manifold boundary. Each open
-collar retracts onto its closed oriented wall. Thus its top
-cross-section period is the only obstruction to exactness in
-degree $n-1$, and $\omega=d\eta$ there for a smooth $(n-2)$-form.
-Using a smooth cutoff $\chi$ equal to one at the inner end and
-zero near the outer end, replace $\omega$ in the collar by
-$\omega-d(\chi\eta)$. This closed form gives zero current on the
-inner subcollar and the original current near the outer end.
-It is the same modification for every member.
+If \(P_B=0\), the marked subunion \(B\) itself matches. The candidates
+retaining it are exactly \(B\) with any pairwise disjoint selection of
+connected admissible solids compactly contained in \(E_B\) on whose
+walls \(V\) vanishes.
+\end{theorem}
+\begin{proof}
+Write \(D\) for any candidate under consideration. On the reporting
+sphere \(w=U_D-V\) is outgoing with pattern \(F-F_B\). Both \(U_D\)
+and \(V\) have zero total imaginary flux through the sphere, by their
+native Dirichlet conditions. Expanding
+\(\Im\int\overline w\,\partial_\nu w=k\int|F-F_B|^2\) and integrating
+the cross terms gives \(\int X_0\cdot\nu=P_B\). This is the net flux
+on the native exterior for every \(D\). Its current is divergence-free
+because the two fields solve Helmholtz there. At each marked wall
+both fields vanish and both gradients are locally bounded up to that
+wall. Consequently \(|X_0(x)|\le C_D\operatorname{dist}(x,B)\) on
+a sufficiently thin outer collar. The annular correction is far from
+the collar. Gronwall's inequality prevents finite-time contact with
+any marked wall, irrespective of the native conormal there.
 
-Apply the sphere correction of Theorem~\ref{thm:sphere-first-flow}
-as before. An inward trajectory cannot reach a marked wall through
-its zero-current collar. Before its first unmarked wall the native
-tube is injective, with volume element $d\phi\,dt$. Consequently
-$\int\tau_D\,d\phi\le |B_R\setminus D|$ for the first-hit time.
-Almost every endpoint is finite and transverse by the zero-speed
-cutoff proof, since every unmarked wall has an unchanged native
-neighborhood. Intersect the full-measure launch sets and continue
-up to the latest first hit as in that theorem. Coincident first
-hits then identify a whole unmarked component by the same
-equal-normal argument. Count encounters only outside the open
-marked collars. On this closed portion of the prefix every
-total-field zero is an isolated zero because the current is
-unmodified near it and
-$\frac{d}{dt}\Re(vU)=-|X_0|^2<0$ there, with its one-sided
-version at the final transverse contact. The sphere correction is
-in nonzero fluid. Compactness gives finitely many counted zeros,
-and every actual new first hit is counted.
+The stopped tube for \(D\) is injective and has volume element
+\(d\phi\,dt\) as in Theorem~\ref{thm:sphere-first-flow}. Its first
+unmarked hit time satisfies \(\int\tau_D\,d\phi\le |B_R\setminus D|\).
+The zero-speed endpoint estimate and the common-prefix argument of
+that theorem apply unchanged on the unmarked walls. In particular,
+at a total-field zero away from the correction the backwards flow
+has derivative \(-|X_0|^2\) on \(\Re(i\overline V U)\).
+The latest of the finitely many first hits thus gives a prefix with
+finitely many zeros. At a simultaneous first hit the nonzero current
+fixes the same exterior normal in the two native fields, and
+the equal-normal contact argument identifies the component.
 
-In the zero-remainder case independence applied to each
-representative makes every unmarked component field zero in its
-own exterior. The plane wave plus the marked potentials therefore
-agrees with the native field outside $D$ and extends regularly
-through all omitted solids. Its traces and conormals on the marked
-walls are the native ones. The marked subunion has connected
-exterior, so this field is $U_B$ and $B$ matches. Each omitted
-wall has zero trace of $U_B$. Conversely any indicated selection
-preserves the physical field by restriction, with connected
-exterior by the disjoint-collar argument of
-Theorem~\ref{thm:full-source-product}. The marked conormals are
-preserved as well. An empty marked union cannot have zero
-remainder, since $F\ne0$.
+If \(P_B=0\), Rellich's lemma and connectedness identify \(U_D=V\)
+on \(E_D\subset E_B\). Every added component has zero trace of
+\(V\), and its individual source has zero far field by Green's
+identity in its filled interior. Conversely any disjoint selection
+of such additions preserves the exterior solution by restriction,
+as in Theorem~\ref{thm:full-source-product}. In the earlier case
+of prescribed common conormals on \(B\), equality of the sum of
+their far fields to \(F\) is equivalent to \(P_B=0\). Indeed the
+nonzero component far fields of a fixed member are linearly
+independent: in a vanishing combination each participating layer
+would agree outside its own component near its wall with a field
+regular through that component, hence have an entire outgoing
+continuation and vanish. Thus zero total unmarked far field makes
+each unmarked layer vanish in its own exterior, and the restriction
+to the marked subunion already gives the measured pattern.
+\end{proof}
+
+There is a local volume test for forcing a further specified component.
+Fix a verified \(D_*\) containing \(B\), with \(P_B>0\), and select
+a set of its unmarked components \(\mathcal J\). Trace the corrected
+field backwards from the reporting sphere. Retain any measurable
+set of launches and measurable finite prefix times \(t(y)\) for
+which the continuation exists up to that time inside the sphere
+and outside \(B\). Require that at every total-field zero before
+that time the incoming side is the fluid side of a component in
+\(\mathcal J\), the crossing is transverse on its regular wall
+patch, and the continued germ on that side agrees with the native
+field of \(D_*\). Set \(t(y)=0\) on the other launches.
+
+If a candidate \(D\) retains \(B\) and misses every member of
+\(\mathcal J\) as a whole component, then for every Borel set
+\(Q\subset B_R\)
+\begin{equation}\label{eq:background-residence}
+ \int_{S_R}\int_0^{t(y)}{\bf1}_Q(x_y(s))\,ds\,d\phi(y)
+            \ \le\ |Q\setminus D|\ \le\ |Q\setminus B|.
+\end{equation}
+Indeed an earlier first contact with \(D\) would share a regular
+oriented patch with the specified reference component. The native
+germs agree on the incoming open side, so the propagation proof of
+Lemma~\ref{lem:patch} in that joint fluid component identifies the
+whole component, also if the fluid component is bounded. Thus each
+retained prefix is native to \(D\) up to its endpoint. Restricting
+its injective native tube to \(Q\) proves the inequality.
+
+Exceeding \(|Q\setminus B|\) therefore forces at least one of
+\(\mathcal J\) in every candidate retaining \(B\). For a singleton
+\(\mathcal J\) this adds a specified component to the background.
+If successive tests force all components of \(D_*\), the remaining
+ambiguity consists exactly of the zero-wall additions of the theorem.
+This procedure uses only the verified obstacle, its subunions, and
+continuations of the original datum.
 
 \section{Counting components by the curvature of measured zero surfaces}
 
@@ -6076,6 +6276,294 @@ connected candidate. If \(C_F\) has empty interior, the weak upper bound
 no solid can have that convex hull. In the plane the threshold is \(2\pi\) of
 absolute curvature. An explicit choice of the positive margin for
 an arbitrary datum is not supplied by the compactness argument.
+
+In the limit of vanishing margin there is a further gain. Write
+\(\sigma\) for spherical area and \(p(e)\) for the unique supporting
+point of \(C_F\) where it is unique, which holds almost everywhere by
+differentiability of the support function. At a direction with this
+property, a candidate at the terminal height must contain \(p(e)\)
+on its wall with normal \(e\), by the supporting-plane argument.
+On the directions where no member is terminal the proof above gives
+\(N_0(e)\ge\tau\). If \(C_F\) is contained in a proper affine
+subspace this holds almost everywhere, so
+\[
+       \lim_{\delta\downarrow0}\int_{M_\delta}\mathcal K\,
+                   d\mathcal H^{n-1}\ \ge\ \tau|\sphere| .
+\]
+Indeed, for a point carrier each candidate has at most one terminal
+normal. In affine dimension \(0<l<n\), condition on the direction
+of the projection of \(e\) onto the linear part of the affine span.
+Almost every projected direction fixes a single supporting point,
+also when \(l=1\). The conditional distribution of \(e\) has no
+atoms, as one sees by normalizing a standard Gaussian vector and
+splitting it into independent projections on the two subspaces.
+At that point the finite family supplies only finitely many native
+normals.
+
+For \(C^{1,1}\) candidates and full-dimensional \(C_F\), push
+\(\sigma\) forward by \(e\mapsto p(e)\) and let \(s\) be the mass
+of the part of this measure singular with respect to surface area on
+\(\partial C_F\). The limiting integral is at least
+\((\tau-1)|\sphere|+s\). Choose a surface-null set carrying that
+singular part. The Lipschitz normal map of each candidate sends its
+wall points in this set to a spherical null set. Almost every direction
+projecting there must therefore contribute all \(\tau\) visible
+contacts. Both limiting conclusions use monotone convergence and can
+lose an arbitrarily small amount at a fixed positive margin.
+
+\subsection{A curvature count for the whole list from the germ at infinity}
+
+Fix a ball with rational center and radius in the common far exterior,
+with its measured total-field germ. At stage $m$ use all chains of at most $m$ further rational balls
+with consecutive open balls intersecting, starting at this fixed ball.
+In each new center coordinate and radius, bound numerator magnitude
+and positive denominator in reduced form by $m$. There are finitely
+many prescribed chains at each stage, they are nested, and every
+finite rational chain eventually appears. Accept a chain if the germ extends as a Helmholtz field to
+each next ball in order, agreeing on the overlapping lens. The fields
+on the balls of a chain are unique, although different chains can
+supply different germs at one point. Use the field on the concentric
+open half of the last ball of each accepted chain. Each stage thus gives a finite measured atlas, prescribed independently
+of the obstacles. Continuation
+along a native exterior path to a point $x$ gives an accepted chain
+whose last half-ball contains $x$: cover a compact path by rational
+balls in that open exterior and take a sufficiently small final ball
+with $x$ in its half-ball.
+
+On each chart take the regular zero hypersurface of the real part
+where the full complex field vanishes on the local hypersurface.
+At each strictly elliptic point choose the unit normal for which
+height has a nondegenerate local maximum. The two local sides have
+nonzero germs, each with its continuation along paths of nonzero
+values as in Section~\ref{sec:rough-count}. Call the side opposite
+the chosen normal the lower side. Retain the point only when both
+continuations are single-valued with disjoint spatial chambers, and
+the lower chamber is a bounded subset of \(G_F\) on which both
+quadratures belong to \(H^1_0\). These labels are constant locally on
+the oriented sheet, since its two local nonzero neighborhoods persist
+under a short move along it. This test can require exact continuation
+beyond the chart. For a geometric direction
+$e$, let $Y_m(e)$ be the \emph{set of spatial locations} of retained
+points with that normal over all the charts. Put $n_m(e)=\#Y_m(e)$
+and $J_m=\int_{\mathbb S^{n-1}}n_m(e)\,de$. Repeated charts and
+repeated spatial locations contribute just once for that direction.
+Thus $Y_m(e)$ is increasing with $m$, and $n_m(e)$ and $J_m$ are
+nondecreasing tests on the original measured field.
+
+\begin{theorem}\label{thm:atlas-curvature}
+For all sufficiently large finite stages $m$ and almost every $e$,
+the entire admissible
+list injects into the subsets of $Y_m(e)$. The code of a candidate
+with $c$ whole material components has size at most $c$. Consequently,
+if $L_{\le c}$ counts candidates with at most $c$ components,
+\[
+ L_{\le c}\ \le\ \sum_{j=0}^{\min(c,n_m(e))}\binom{n_m(e)}{j},\qquad
+ \sum_{D\in\mathcal F(F)} z^{c(D)}\ \le\ (1+z)^{n_m(e)}
+                     \quad(0<z\le1).
+\]
+In particular, for list length $L$ and number $L_{\rm conn}$ of connected
+members,
+\[
+ n_m(e)\ge\max\{\lceil\log_2 L\rceil,L_{\rm conn}-1\},\qquad
+ J_m\ge |\mathbb S^{n-1}|\max\{\lceil\log_2 L\rceil,L_{\rm conn}-1\}.
+\]
+Every $J_m$ is finite. It equals the integral of absolute Gauss
+curvature over the counted sheets with repetitions in $(x,e)$ removed.
+\end{theorem}
+
+\begin{proof}
+For two distinct candidates $D,K$, remove their identical whole
+components only from the geometric comparison. Write $A_D,A_K$ for
+the residual solids. Their native fields always remain those of the
+original full arrays. Put $h_{\varnothing}=-\infty$. The following
+set of possible higher supporting sites of $D$ against $K$ is compact:
+\[
+ P_{D|K}=\{x\in A_D:\ \text{for some }e\in\mathbb S^{n-1},\
+   x\cdot e=h_{A_D}(e)\ge h_{A_K}(e)\}.
+\]
+Indeed use compactness of the product with the direction sphere and
+continuity of the nonempty support functions. An empty first residual
+gives the empty set. At every such site $x$ the opposite candidate $K$
+is absent and $U_K$ vanishes on the whole local wall germ of $D$.
+To check this, the open upper half-space is free of both residual
+solids. At $x$ the original common components are a positive
+distance away. Paths in the half-space can bypass any common component
+in its connected exterior collar, chosen disjoint from every residual
+and every other common collar. Thus the local upper half-space reaches
+the unbounded joint exterior of the original arrays. If $K$ contained
+$x$, it would belong to a residual component of $K$ at a top support
+with the same outward normal. The local joint fluid epigraph reaches
+the common upper half-space, so the same-normal contact theorem would
+identify a whole component of $D$ and $K$ there, contrary to its
+residual status. Hence $x\in E_K$. The same epigraph access and
+far-field equality now make $U_K$ agree with the native field of $D$
+on its local fluid side, giving the asserted zero wall. This argument
+also covers the case of an empty opposite residual. The connected
+collars exist by the transverse flow on the compact $C^1$ walls;
+each component has connected exterior and connected boundary.
+
+The compact $P_{D|K}\subset E_K$ is covered by terminal half-balls of
+finitely many accepted chains following the native field of $K$ in
+its connected exterior. Take the union of these finite covers over
+all ordered pairs of distinct candidates, finitely many by the list
+theorem. Some finite stage $m$ includes all their chains, as does every later stage.
+Thus for every direction, all of these higher support sites are in
+measured charts giving the requisite joint zero wall. The residual
+geometric comparison is used to prove this finite-stage property;
+the measured atlas itself uses only the original germ.
+
+For almost every $e$ all the exposed contacts just found are regular
+for the real quadrature and strictly elliptic. Indeed each measured
+chart has a nontrivial real Helmholtz solution by continuation back to
+the incident standing wave plus the decaying correction. On its
+singular zero set, stratify by vanishing order and analytic strata.
+The leading nonzero homogeneous harmonic polynomial depends only on
+variables normal to its stratum, so that stratum has dimension at
+most $n-2$. A $C^1$ wall tangent to $e^\perp$ forces its linear
+factor. These possible factors have finite fibers over the stratum,
+and their locally subanalytic incidence projects to a null set of
+normal directions. On the regular hypersurface Sard's theorem
+excludes the critical values of the two normal maps. At any remaining
+supporting maximum the real zero sheet equals the wall germ and its
+semidefinite second form is definite, as in
+Theorem~\ref{thm:convex-support-curvature}. Both neighboring
+nonzero germs are native to \(K\), so both give single-valued
+chambers. The upper germ is native also to \(D\), by the joint
+exterior agreement. Its chamber misses \(D\), whereas the lower
+chamber meets \(\interior D\). The chambers are therefore distinct,
+and the lower one is bounded because the common unbounded chamber
+misses \(D\). Its quadratures have zero Sobolev trace by
+Section~\ref{sec:rough-count}. Thus this mark passes the
+two chamber tests.
+
+For each whole material component of $D$ select a single maximizing
+point for $e$, for example the lexicographically first maximizer.
+Intersect this finite set with $Y_m(e)$ to give its code. For two
+distinct candidates at least one residual is nonempty. Choose the side
+with higher residual support (either in a tie), say $D$, and a whole
+component attaining that height. Its individually selected point lies
+in $P_{D|K}$ and is counted in $Y_m(e)$ outside the exceptional null
+set. The other obstacle $K$ misses the point altogether. Thus the
+codes differ, and a code has at most as many elements as its owner's
+component count. Counting subsets proves the binomial bound. For
+$0<z\le1$, $z^{c(D)}$ is at most $z$ to the power of its code size;
+summing over the distinct codes proves the polynomial inequality.
+
+Finally each last half-ball has compact closure in its analytic chart.
+On finitely many compact interior boxes, the regular nodal hypersurface
+and its normal maps are subanalytic; the strictly elliptic normal fibers
+are discrete and uniformly finite by subanalytic finiteness. This
+also bounds the spatial union for every fixed finite stage. Joint
+germ vanishing is relatively open on the regular real zero surface.
+Order the charts, counting a point of a later sheet only if no earlier
+sheet contains that spatial point with that chosen normal. These are
+measurable restrictions: on each chart the regular zero sheets are
+Borel graphs locally, with continuous unit normals there. The area
+formula on the restricted elliptic sheets gives exactly the spatial
+fiber count and the asserted finite curvature integral.
+\end{proof}
+
+\paragraph{How many different chambers must distinguish a pair?}
+At the same finite stage let \(\mathcal Z_m\) be the set of distinct
+spatial lower chambers of the retained marks, over all directions and
+all charts. For \(A\in\mathcal Z_m\) let \(E_m(A)\) be the set of
+normals of its marks. These sets are measurable and \(\mathcal Z_m\)
+is finite. Indeed the regular elliptic part of the real zero
+hypersurface in each terminal half-ball has finitely many connected
+components by relative compactness and subanalytic finiteness.
+Joint germ vanishing is constant on each such component by analytic
+continuation on the regular sheet. The two chamber labels are locally
+constant there as well. The chosen normal map is a local
+diffeomorphism, so its image on each retained component is open.
+
+Let \(d_m\) be the smallest number of the \(E_m(A)\) needed to cover
+almost all the sphere, with \(d_m=\infty\) if even their union fails.
+For two distinct candidates \(D,K\) and every sufficiently large \(m\),
+\[
+  \sigma\!\left(\sphere\setminus
+    \bigcup_{A\in(\mathcal C(D)\,\triangle\,\mathcal C(K))\cap\mathcal Z_m}
+                       E_m(A)\right)=0,\qquad
+  d_m\le b(D)+b(K),
+\]
+where \(\mathcal C(D)\) denotes the set of its bounded native spatial
+chambers. Indeed the distinguishing mark in the proof has its lower
+chamber native to the fluid candidate and intersecting the other's
+material. The same two sets of native chambers must account for
+almost every geometric direction. In particular if \(D\) is verified
+and \(b\) bounds the bounded chambers of any rival, then
+\(\inf_m d_m>b(D)+b\) proves uniqueness in the entire admissible class.
+The upper chamber supplies a further constraint. Take all bounded
+spatial labels, upper and lower, appearing at stage \(m\). A pair
+of alternatives requires two subcollections \(T_1,T_2\), each
+consisting of pairwise disjoint open chambers. For almost every
+direction at least one mark must have upper chamber in
+\(\{\A_F\}\cup(T_1\cap T_2)\) and lower chamber in
+\(T_1\mathbin\triangle T_2\). Indeed take in \(T_i\) precisely the
+labels native to the \(i\)-th candidate. Its size is at most its
+native bounded chamber count. Thus minimizing
+\(2|T_1\cap T_2|+|T_1\mathbin\triangle T_2|\) subject to these
+conditions gives a lower bound on the sum of the two chamber counts.
+For a verified first candidate its subcollection can be fixed exactly.
+If it has no bounded chambers, every witnessing upper label must be
+the common unbounded chamber. Finiteness of the labels on each stage
+follows from the same local constancy on elliptic components.
+
+There is also a bound using the measured germ count \(m(x)\) of
+Theorem~\ref{thm:rough-count}. With \(W_{n,k}\) the volume cost of
+one bounded chamber, every pair of distinct candidates forces
+\[
+           d_m W_{n,k}\ \le\
+                 \int_{G_F}\min\{2,m(x)\}\,dx
+\]
+at all sufficiently large stages. The distinguishing spatial
+chambers are native to the two candidates, so their multiplicity
+at a point is at most two. Distinct overlapping spatial chambers
+there require distinct real two-planes of germs by the same theorem.
+
+More generally the binary vectors recording the native chambers in
+\(\mathcal Z_m\) have pairwise Hamming distance at least \(d_m\).
+For almost every \(e\), restricting the vectors to just
+\(\{A:e\in E_m(A)\}\) already separates every pair in the finite
+list. If this set has size \(q_m(e)\), the number of candidates
+with at most \(b\) bounded chambers is at most
+\(\sum_{j=0}^{\min(b,q_m(e))}\binom{q_m(e)}j\). Several spatial
+marks in one direction can contribute the same chamber.
+For a nonsingleton list put \(q_m=\#\mathcal Z_m\) and
+\(t=\lfloor(d_m-1)/2\rfloor\) at a sufficiently large stage.
+The Hamming balls of radius \(t\) about these vectors are disjoint.
+For \(L_{\le b}^{\rm chamber}\) candidates with at most \(b\) bounded
+chambers this gives
+\[
+ L_{\le b}^{\rm chamber}\sum_{j=0}^{t}\binom{q_m}{j}
+       \ \le\ \sum_{j=0}^{\min(q_m,b+t)}\binom{q_m}{j}.
+\]
+The right side counts all binary vectors of weight at most \(b+t\).
+All normal directions here belong to the geometry of a single
+measured wave.
+
+In particular if $J_m<|\mathbb S^{n-1}|$ for every finite stage then
+the entire list is a singleton. The test uses the datum alone. The stage sufficient for all pairwise
+comparisons depends on the datum. An upper bound on the curvature
+for arbitrary attainable data remains open.
+
+For two distinct candidates delete their identical components as above.
+Suppose both residuals are nonempty and their support heights agree
+at a direction $e_0$. Every maximizing point on either side then has
+a neighborhood in the opposite fluid where the opposite native
+field vanishes on that entire local wall. Compactness gives finite
+such neighborhoods and measured charts for both maximizing sets.
+For nearby directions all maximizers stay in these respective
+neighborhoods, by compactness and continuity of the height. The
+neighborhoods of each side's maxima miss the entire opposite solid.
+Thus almost every direction on a nonempty cap supplies two distinct
+measured elliptic maxima, after enlarging the stage if necessary.
+Together with the full-list bound this gives $J_m>|\mathbb S^{n-1}|$.
+Consequently, if $J_m\le|\mathbb S^{n-1}|$ for every stage, any
+ambiguity consists of exactly two candidates. Either one residual
+is empty, or the convex hull of one residual contains a positive-radius
+neighborhood of the other residual hull: in the latter case the
+continuous difference of the support functions never vanishes on
+the connected sphere and has a uniform strict sign.
 
 \section{Planar wall contacts}
 
