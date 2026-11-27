@@ -6126,6 +6126,7 @@ This procedure uses only the verified obstacle, its subunions, and
 continuations of the original datum.
 
 \section{Counting components by the curvature of measured zero surfaces}
+\label{sec:convex-support-count}
 
 Let \(C_F\) be the convex scattering support of the pattern, in the
 sense of Kusiak and Sylvester \cite{KSsupport}. We use its description
@@ -9372,6 +9373,195 @@ $\|e_j\|_{H^1}=o(1)$. Thus $\|\nabla v\|_2^2\le k^2\|v\|_2^2$ by weak
 lower semicontinuity, for every real combination in the kernel. Its
 restriction to $B$ is injective, giving
 \eqref{eq:uncertain-layer-and-continuation} by Dirichlet min--max.
+
+\section{An enclosure containing exactly two candidates}
+\label{sec:two-candidate-enclosure}
+
+For a variational match \(R\), let \(\mathcal L(R)\) be the admissible candidates
+contained in it. One may use the full class of Theorem~\ref{thm:main}
+or use \(C^2\) walls throughout. Write \(D\vee K\) for the union of the two
+solids together with all bounded components of its complement.
+
+\begin{theorem}\label{thm:minimal-pair-join}
+Suppose \(R\) contains at least two distinct admissible candidates.
+Among the joins of distinct pairs from \(\mathcal L(R)\), choose any
+inclusion-minimal \(W\). Then
+\[
+                        |\mathcal L(W)|=2 .
+\]
+In particular this construction can start inside the filled union of
+\emph{any} matching pair. Each proper admissible submatch of \(W\) is
+inclusion-minimal in the entire fiber. Any other member of the full
+fiber has a point outside \(W\).
+
+Exactly one material component \(P\) of \(W\) has different fillings
+in the pair. Every other component is present whole in both candidates.
+If \(W\) is admissible, the pair consists of \(W\) and one strict
+submatch whose filling on \(P\) is compactly contained in \(P^\circ\),
+possibly empty. If \(W\) is not admissible, the two candidates cross
+at an exposed transverse switch of \(P\), and both are globally
+inclusion-minimal.
+\end{theorem}
+
+\begin{proof}
+The nonempty collection of pair joins is finite by
+Theorem~\ref{thm:main}. If \(D,K\) are any distinct admissible
+submatches of a minimal \(W\), then \(D\vee K=W\), since their
+join is a matching upper bound contained in \(W\) by
+Lemma~\ref{lem:matching-join}. Consequently every proper matching
+upper bound strictly contained in \(W\) contains at most one
+admissible candidate. In particular an admissible proper submatch
+has no admissible strict submatch anywhere.
+
+Theorem~\ref{thm:joint-hemisphere} gives a Lipschitz frontier for
+the pair join. Apply the product in Theorem~\ref{thm:full-source-product}
+on its separated material components. A proper local filling \(A\)
+of a component \(P_i\) misses some point of \(\partial P_i\).
+Indeed a point of \(P_i^\circ\setminus A\) can reach infinity in
+the connected complement of \(A\), and the path crosses \(\partial P_i\).
+Suppose two different components admitted multiple fillings. On one
+choose and fix a proper filling, on the other vary the filling, and
+on the remaining components use identical choices. The resulting two
+candidates both miss the same boundary point of \(W\). Their join
+misses it by Lemma~\ref{lem:matching-join}, a contradiction. Hence
+only one component \(P\) has multiple fillings. On each other
+component the fixed choice must be the entire component, by the
+same boundary point argument.
+
+If \(W\) is admissible, it belongs to \(\mathcal L(W)\).
+An admissible submatch that touches \(\partial P\) contains \(P\)
+whole by nested contact, Lemma~\ref{lem:upper-inherits}. Its other
+components of \(W\) are fixed, so this candidate is \(W\).
+Every proper submatch thus misses \(\partial P\). Any two proper
+submatches would have a join missing that boundary, which contradicts
+minimality. There is exactly one.
+
+Otherwise the pair-frontier description in
+Section~\ref{sec:joint-frontier} supplies an exposed transverse
+switch. For a pair \(D,K\) with join \(W\), take the two open faces
+approaching the switch from opposite sides, one on \(D\) outside
+\(K\) and one on \(K\) outside \(D\). A third admissible submatch
+\(H\) would satisfy \(D\vee H=K\vee H=W\). By the frontier formula,
+\(H\) would contain both open faces. They lie on \(\partial H\) since
+\(H\subseteq W\). Their two distinct limiting tangent planes at the
+switch contradict the \(C^1\) boundary of \(H\). This proves the
+claim in both cases.
+\end{proof}
+
+This gives a sufficient and necessary form of the remaining uniqueness
+problem. It would suffice to show that whenever two distinct admissible
+solids match, they force a third admissible match contained in their
+filled union. Indeed applying such a construction to the pair in
+Theorem~\ref{thm:minimal-pair-join} would contradict its exact count.
+The quantifier on the enclosure matters: the theorem selects a pair
+inside the original pair's join, and asserts no global upper bound of
+two. Two different globally minimal pair joins can have at most one
+admissible submatch in common, since two shared members would generate
+both joins.
+
+The rank of Section~\ref{sec:sheet-rank} applies even if \(W\)
+has a switch. Every candidate outside the isolated pair must give
+a nonzero chamber vector at \(W\). Consequently \(r_W=0\) upgrades
+the local count to precisely two in the full list. In particular
+\(b(W)=0\) suffices. In general at most \(r_W\) further
+\emph{connected} candidates are possible, by
+Theorem~\ref{thm:sheet-rank}. A third member of any kind requires
+a whole bounded chamber of \(U_W\) in the interior of its join
+with \(W\), by Lemma~\ref{lem:matching-join}.
+
+The product theorem also specifies the radiation on the varying
+component. Let \(F_P\) be its partial far field computed on \(W\).
+The empty filling passes exactly when \(F_P=0\). In the nonsmooth
+case this is impossible: the empty filling would miss all of the
+switching faces on \(P\), while the other filling alone would then
+have to cover both faces. Equivalently the join would equal the
+candidate with the nonempty filling. Every material component of
+either candidate has nonzero individual far field, since a zero
+one could be removed from a globally minimal candidate while
+preserving its nonzero pattern. In the nested case \(F_P=0\) is
+equivalent to the proper candidate being empty on \(P\). This case
+is precisely the insertion of one detached component on whose wall
+the smaller candidate's field vanishes. Otherwise both local
+fillings are nonempty and radiate the same nonzero partial pattern.
+
+\begin{corollary}\label{cor:minimal-join-source-gap}
+For a minimal pair join let \(P\) be its varying component and \(F_P\)
+its partial far field. If \(F_P\ne0\), its least convex scattering
+support lies compactly inside \(\operatorname{int}\operatorname{conv}P\).
+This test uses the partial field of the variational enclosure itself.
+\end{corollary}
+
+\begin{proof}
+The two local fillings \(A,B\) of \(P\) produce outgoing corrections
+with the same partial pattern \(F_P\), by
+Theorem~\ref{thm:full-source-product}. At a nested pair the nonempty
+proper filling is compactly contained in \(P^\circ\), giving the
+claim by the carrier property. At a crossing, fix a supporting plane
+of \(P\). It has no point in \(A\cap B\). Otherwise both smooth
+solids have the plane's outer normal at such a point. Their local
+common exterior meets the open upper half-space and the fields
+agree there. The equal-normal argument in Section~\ref{sec:joint-frontier}
+identifies the whole common component. Its connected outer collar
+misses both fillings and meets the unbounded common exterior, so that
+component is isolated even in their filled union. It cannot be
+the varying component, whose boundary has a switch. For this
+argument one may work with the two full physical candidates in a
+neighborhood of \(P\): all other carriers are separated, and
+\(E_W\) reaches the contact through the local exterior of \(P\).
+
+Near each point of the supporting plane at least one local correction
+therefore gives an analytic extension from the open upper half-space.
+By the supporting-plane argument in Section~\ref{sec:convex-support-count}, this plane cannot support the
+least convex carrier. Explicitly, if it did, small extension balls
+centered on the plane would agree on their overlaps by continuation
+from above. Finitely many near \(P\), and the known free field at
+infinity, would extend the field to an open half-space with its
+boundary strictly farther inward. This continuation agrees with the
+field off the convex carrier on their connected overlap, so cuts a
+nonempty cap from that carrier. This contradicts leastness.
+The support-function gap in each direction has a positive minimum
+by continuity on the unit sphere.
+\end{proof}
+
+\paragraph{A test on every component of the remaining fluid region.}
+In the crossing case consider one of the two candidates \(K\). Let
+\(S\) consist of its material components in \(P\) touching \(\partial P\),
+and let \(V\) be any connected component of \(P^\circ\setminus S\).
+Write \(H=K\cap V\). This is a finite union of whole material
+components compactly contained in \(V\), possibly empty. Then
+\[
+ \begin{array}{ll}
+ H=\varnothing: &\dim\ker(-\Delta_V^D-k^2)\ge2,\\
+ H\ne\varnothing: &
+ N_V^<(k^2)\ \ge\ N_{H^\circ}^<(k^2)
+                         +N_{V\setminus H}^<(k^2)+2\ \ge 3 .
+ \end{array}
+\]
+In particular \(\lambda_3^D(V)\le k^2\) is necessary for every
+\(V\). A region with at most two strictly lower eigenvalues must be
+entirely fluid and must have a double or higher Dirichlet eigenvalue
+at \(k^2\). Each region where \(k^2\) has multiplicity below two
+requires its own additional material component. Such a component has
+nonzero individual far field by minimality. If every region has at
+most two strict lower modes, the only possible candidate with these
+exposed components consists of \(S\) and the fixed carriers off \(P\).
+
+Indeed the open set \(V\setminus H\) is connected. Paths in \(V\)
+can be diverted in connected outer collars of the finitely many
+separated smooth solids in \(H\), each compactly contained in \(V\).
+On \(\partial V\) the total field is zero by the wall condition on
+\(S\) and by its exterior agreement with \(U_W\) at \(\partial P\).
+Both real quadratures belong to \(H^1_0(V\setminus H)\) by signed
+truncation, and are independent by continuation to the prescribed
+traveling wave. Simplicity of the connected ground state puts one
+mode strictly below them. For nonempty \(H\), extend these two and
+the strict modes of both \(V\setminus H\) and \(H^\circ\) by zero
+into \(V\). A combination with zero projection onto the strict
+spectrum of \(V\) must be a threshold eigenfunction or zero. On
+\(H^\circ\) it is a combination of strictly lower Dirichlet modes
+and solves the threshold equation, so it vanishes there. Unique
+continuation on \(V\) proves injectivity. The first inequality and
+the assertions about the remaining walls follow.
 
 \begin{thebibliography}{99}
 \small\raggedright
