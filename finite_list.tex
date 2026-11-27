@@ -6989,6 +6989,116 @@ that may depend on the measured \(F\). For the full Lipschitz class
 the union over its at most countably many pairs gives a countable
 exceptional set of second directions.
 
+\section{Scattered energy above half the chamber volume}
+For the prescribed wave \(p=e^{ikd\cdot x}\), a lower bound on the
+signed excess \(\int_C |U-p|^2-|C|/2\) on every bounded chamber
+also bounds the full list. The excess has a nonnegative local energy
+density after integration on a chamber. This lets us bound it from
+above on a larger region before locating any chamber walls.
+
+\begin{theorem}\label{thm:chamber-energy-gap}
+Let \(C\) be a bounded open set and let \(U\ne0\) be a complex
+Dirichlet eigenfunction at \(k^2\) in \(H^1_0(C)\). Write
+\(s=k^n|C|\) and \(G=pU-p^2/2\). Then
+\[
+ T=k^{n-2}\int_C |\nabla G|^2
+   =2k^n\left(\int_C|U-p|^2-\frac{|C|}{2}\right)\ge \Phi_n(s).
+\]
+In the plane one may take
+\[
+ \Phi_2(s)=\sup_{0<a<\pi}\min\left\{a-\sin a,\,
+                                     s\left(\frac{\sin a}{a}\right)^2\right\}.
+\]
+In dimensions \(n\ge3\), put \(m=n-1\), \(q=m/(m-1)\), and let
+\(\omega_m\) be the unit ball volume in \(\R^m\). Take \(\Phi_n(s)\)
+to be the nonnegative solution \(t\) of
+\[
+ s=4t+\left(\frac{4t}{m\omega_m^{1/m}}\right)^q.
+\]
+Thus \(\Phi_2(s)\to\pi\) as \(s\to\infty\). In higher dimensions the
+lower bound grows as \(s^{(n-2)/(n-1)}\) for large \(s\).
+\end{theorem}
+\begin{proof}
+Dilate by \(k\) and rotate so that \(p=e^{ix}\), with \(x\) the
+axial coordinate and \(y\in\R^{n-1}\) transverse. In these units
+\(s=|C|\). The weak eigenvalue equation gives
+\(\|\nabla U\|_2^2=\|U\|_2^2\). Testing with \(xU\) and taking
+the imaginary part gives \(\int_C\operatorname{Im}(\bar U U_x)=0\).
+Integration by parts gives \(\int_C U_x\bar p=i\int_C U\bar p\).
+Expanding \(\nabla G=p[\nabla U+i d(U-p)]\) proves the identity for
+\(T\), which now equals \(\int_C|\nabla G|^2\).
+
+Extend \(U\) by zero and project \(G\) onto the closed complex disk
+of radius \(1/2\), writing \(H\) for this radial projection. It is
+\(1\)-Lipschitz. Outside \(C\), \(H=-p^2/2\). The vector field
+\[
+ \beta=4\operatorname{Im}(\bar H\nabla H)-2d
+\]
+therefore vanishes almost everywhere outside \(C\). Put
+\(b(y)=\int_{\R}\beta_x(x,y)\,dx\). Its transverse gradient satisfies
+\[
+ \int_{\R^{n-1}} |\nabla b|\,dy
+ \le 8\int_C |H_x|\,|\nabla_y H|\le 4T .
+\]
+Indeed the \((x,y_j)\) curl of \(\beta\) is, up to sign, eight times
+the Jacobian of \((\Re H,\Im H)\) in those variables. This identity
+holds distributionally by local \(H^1\) approximation. The Jacobians
+vanish almost everywhere outside \(C\) and the integral of
+\(\partial_x\beta_{y_j}\) in \(x\) vanishes by compact support.
+
+For almost every \(y\) let \(\ell=|C_y|\) be the total length of the
+open axial section and \(h=\int_{C_y}|G_x|^2\,dx\). Since
+\(|H|\le1/2\),
+\[
+                 |b(y)+2\ell|\le 2\sqrt{\ell h}.
+\]
+On each component interval of length \(l\) the endpoint values of
+\(G\) are those of \(-p^2/2\). Indeed the zero extension of \(U\)
+is the \(H^1\) limit of compactly supported smooth tests in \(C\).
+A subsequence converges in \(H^1(\R)\) on almost every line and
+therefore uniformly there. Cauchy--Schwarz bounds the axial energy
+on the interval below by \(\sin^2(l)/l\). If \(0<\ell<a<\pi\),
+summing over the intervals gives \(h\ge\ell(\sin a/a)^2\).
+
+For \(n=2\), \(b\) vanishes at both ends of the line, hence
+\(\|b\|_\infty\le 2T\). For \(\ell\ge a\) the slice estimate gives
+\(h\ge\ell(1-T/a)_+^2\). If \(T<a-\sin a\), both short and long
+sections cost at least \(\ell(\sin a/a)^2\), so
+\(T\ge s(\sin a/a)^2\). This proves the claimed minimum for each
+\(a\). Sending first \(s\to\infty\) and then \(a\uparrow\pi\)
+gives the planar limit.
+
+For \(m=n-1\ge2\), sections with \(h\ge\ell/4\) account for at most
+\(4T\) of the volume. Every other nonempty section has \(\ell\ge1\)
+by the short-section estimate with \(a=1\). It satisfies
+\(|b|\ge\ell\), hence \(\ell\le |b|^q\). The Euclidean
+\(W^{1,1}\) Sobolev inequality gives
+\(m\omega_m^{1/m}\|b\|_q\le\|\nabla b\|_1\). Integration over the
+two sets proves the asserted bound on \(s\).
+\end{proof}
+
+For the finite-list application, let \(B\) bound
+\(k^{n-2}\int_{G_F\cap E_D}|\nabla(pU_D-p^2/2)|^2\) for every
+candidate \(D\). One data-only upper bound integrates the pointwise
+supremum of this density over the rational-ball continuations of the
+measured field in Section~\ref{sec:rough-count}, using zero where
+there is no continuation. This upper bound can be infinite.
+Every bounded native chamber lies in \(G_F\), has volume at least
+\(W_{n,k}\), and contributes a disjoint part of that energy. Thus when
+\(B<\infty\) the comparison tree gives
+\[
+   h=\left\lfloor\frac{B}{\Phi_n(k^n W_{n,k})}\right\rfloor,
+   \qquad L\le 2^h,\qquad L_c\le 1+h .
+\]
+In the plane \(W_{2,k}\ge 2\pi j_{0,1}^2/k^2\). Taking \(a=4\pi/5\)
+therefore charges each bounded chamber at least
+\(4\pi/5-\sin(\pi/5)>1.925\) in this dimensionless energy. A budget
+strictly below that value on every possible branch forces uniqueness.
+The same budget on one specified candidate rules out every rival with
+material protruding into its exterior. Indeed any such rival occupies
+an open subset of that exterior missing the common unbounded chamber,
+and the native nonzero field is dense in that open set.
+
 \begin{thebibliography}{99}
 \small\raggedright
 \bibitem{Morrey} C. B. Morrey, Jr.,
