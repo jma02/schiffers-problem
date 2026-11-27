@@ -11212,6 +11212,372 @@ wave. On a far-field aperture the corresponding one-real-number
 test chooses a receiver where the distinct complex pattern values
 differ and a real projection separating those finitely many values.
 
+\subsection{A backscatter minimum on the scalar list}
+\label{sec:scalar-backscatter-minimum}
+
+Fix \(k,d\) and \(|\alpha|=1\). Write \(D\to_\alpha H\) if the exterior
+germ of \(\Re(\alpha U_D)\) extends to a real Helmholtz solution in \(E_H\)
+with zero Dirichlet trace. Both \(U_D\) and \(U_H\) are the physical
+totals for the original incident wave \(p=e^{ikd\cdot x}\).
+Use \(\langle h,g\rangle=\int_{\sphere} h\overline g\,dS\) and
+\(c_+=(2\pi/k)^{(n-1)/2}e^{-i\pi(n-1)/4}\).
+
+\begin{theorem}\label{thm:scalar-backscatter-minimum}
+If \(D\to_\alpha H\), then \(h=F_H-F_D\) satisfies
+\begin{align}
+  2\Re\big(\alpha^2\overline{c_+}\,h(-d)\big)&=\|h\|_2^2,
+                   \label{eq:scalar-backscatter-norm}\\
+  -\overline{c_+}\big(h(d)+\alpha^2 h(-d)\big)&=\langle h,F_D\rangle .
+                   \label{eq:scalar-backscatter-complex}
+\end{align}
+On the scalar list of an attainable germ \(\Re(\alpha U_D)\), the
+physical candidates are precisely the minimizers of the predicted real
+number \(s_\alpha(H)=\Re(\alpha^2\overline{c_+}F_H(-d))\).
+\end{theorem}
+\begin{proof}
+Choose \(R\) large enough that both solids lie inside \(B_R\) and the
+two determinations of the real germ \(f=\Re(\alpha U_D)\) agree near
+\(\partial B_R\). Write
+\(B(a,b)=\int_{\partial B_R}(a\partial_r b-b\partial_r a)\,dS\).
+Applying Green's formula in the two truncated exteriors gives
+\(B(f,U_H)=B(f,U_D)=0\), since the appropriate determination of \(f\)
+and the native total both vanish on the corresponding wall.
+For the outgoing difference \(W=U_H-U_D\), it follows that
+\[
+ B(\overline{U_D},W)=-\alpha^2 B(U_D,W)=-\alpha^2 B(p,W).
+\]
+Indeed the concomitant of two outgoing fields is zero by evaluation
+at infinity. The two native fluxes satisfy
+\(B(\overline{U_H},U_H)=B(\overline{U_D},U_D)=0\).
+Subtracting and evaluating the outgoing flux at infinity gives
+\[
+ 2i\Im B(\overline{U_D},W)=-B(\overline W,W)=-2ik\|h\|_2^2 .
+\]
+
+The outgoing fundamental solution of \(-\Delta-k^2\) has far-field coefficient
+\[
+  c=\frac{e^{i\pi(3-n)/4}k^{(n-3)/2}}{2(2\pi)^{(n-1)/2}},
+  \qquad c^{-1}=-2ik\overline{c_+}.
+\]
+With the radial normal on \(\partial B_R\), exterior Green
+representation gives \(h(\theta)=-cB(e^{-ik\theta\cdot x},W)\).
+In particular \(B(\overline{U_D},W)=\alpha^2 h(-d)/c\).
+The flux identity now gives
+\eqref{eq:scalar-backscatter-norm}. On the other hand,
+\(B(\overline p,W)=-h(d)/c\) and the radiation expansions give
+\(B(\overline{w_D},W)=2ik\langle h,F_D\rangle\).
+Adding proves \eqref{eq:scalar-backscatter-complex}.
+Every true geometry belongs to the scalar list by equality of its
+total field with \(U_D\) near infinity. Equation
+\eqref{eq:scalar-backscatter-norm} shows that the score excess of
+each member over \(s_\alpha(D)\) is exactly
+\(\|F_H-F_D\|_2^2/2\), proving the minimum rule.
+\end{proof}
+
+There is also a prescribed sequence of spatial test points. Write
+\(\alpha=e^{i\vartheta}\), \(m=n-1\), and take the positive radii
+\(kr_j=\vartheta+m\pi/4+2\pi j\). The outgoing expansion on the
+backward ray and \eqref{eq:scalar-backscatter-norm} give
+\[
+ r_j^{m/2}\big[\Re(\alpha U_H(-r_jd))-\Re(\alpha U_D(-r_jd))\big]
+       \longrightarrow \frac{\|F_H-F_D\|_2^2}{2|c_+|}.
+\]
+By Theorem~\ref{thm:one-real-exterior-list} the scalar list is finite.
+Hence at every sufficiently large \(j\) the minimizers of the predicted
+real spatial value are precisely the physical candidates. Shifting all
+the radii by \(\pi/k\) gives the corresponding maximum rule.
+
+\begin{corollary}\label{cor:scalar-continuation-cycles}
+At a fixed \(\alpha\), all members of a directed cycle for
+\(\to_\alpha\) have the same full far field. In particular mutual scalar
+continuation suffices for equality. If \(D\to_\alpha H\),
+\(H\to_\alpha K\) and \(D\to_\alpha K\), then
+\[
+                  \langle F_K-F_H,F_H-F_D\rangle=0 .
+\]
+For a fixed attainable \(F_D\), each different predicted full pattern
+can occur on the scalar lists of \(\Re(\alpha U_D)\) for at most one
+phase modulo sign, even when its predicting geometry varies.
+\end{corollary}
+\begin{proof}
+On each arrow, twice the increase of \(s_\alpha\) is the squared
+far-field difference. Summing around a directed cycle proves the first
+claim. The left side of \eqref{eq:scalar-backscatter-complex} is complex
+linear in \(h\). Apply that identity to the three arrows and subtract,
+using \(F_K-F_D=(F_H-F_D)+(F_K-F_H)\), to obtain the displayed
+Hermitian orthogonality. Finally a nonzero difference \(h\) has
+\(h(-d)\ne0\) by \eqref{eq:scalar-backscatter-norm}, so
+\eqref{eq:scalar-backscatter-complex} determines \(\alpha^2\) from the
+two full patterns.
+\end{proof}
+
+\section{Testing a proposed pair with the prescribed incident field}
+
+The minimal pair in Theorem~\ref{thm:minimal-pair-join} has only one varying
+component. We first treat two connected candidates, then restore the common
+material for the prescribed wave.
+
+\begin{theorem}\label{thm:joint-room-synthesis}
+Fix $k>0$ and two distinct connected admissible $C^2$ solids $K_i$.
+Write $O$ for their unbounded joint exterior, $W=\mathbb R^n\setminus O$,
+$G=W^\circ$, $\Gamma=\partial W$, and $E_i=\mathbb R^n\setminus K_i$.
+Assume $G$ is connected, $W$ is a Lipschitz
+solid, $\Sigma=\Gamma\cap K_1\cap K_2$ is a finite union of transverse
+codimension-two edges (possibly empty), and the nonempty connected
+components $C$ of $G\cap E_i$, called rooms, are finitely many Lipschitz domains.
+These conditions are necessary for a connected incomparable pair that
+matches a traveling plane wave. They also hold for a strictly nested
+connected pair.
+
+Use every real Dirichlet eigenspace at $k^2$ on these bounded domains,
+counting each domain with its specified $i$. For every member $v_j$
+of real bases of these eigenspaces form the density $q_j$ on $\Gamma$
+by retaining the outward conormal of $v_j$ on
+$\partial C\cap\Gamma\cap E_i$ and setting it to zero elsewhere.
+Let $S^+$ denote the outgoing single layer normalized by
+$(-\Delta-k^2)S^+q=q\delta_\Gamma$, put $z=(S^+q_j)_j$, and choose
+any ball $B\Subset G$ and $x_0\in B$. The entries of $z$ are
+complex-linearly independent on $B$. An entire incident Helmholtz
+wave $P$ gives equal far fields for $K_1,K_2$ if and only if
+$P|_B\in\operatorname{span}_{\mathbb C}\{z_j|_B\}$. In particular,
+some real traveling direction matches if and only if the orthogonal
+complement in the Hermitian matrices of
+\[
+   \operatorname{span}_{\mathbb R}
+   \{z(x)z(x)^*-z(x_0)z(x_0)^*:x\in B\}
+\]
+contains a nonzero rank-one matrix. The complex dimension of the
+subspace of all matching entire incidents is at most the multiplicity
+of $k^2$ on \emph{each} nonempty domain $C$.
+\end{theorem}
+\begin{proof}
+For the asserted geometric necessity, disjoint connected solids have
+connected joint exterior by Alexander duality and additivity of
+degree-$(n-1)$ cohomology on disjoint compacta. Equal native plane-wave
+fields would glue to an entire incident-plus-outgoing solution, forcing
+the scattered field to vanish, contrary to the nonvanishing incident
+trace on a soft wall. For intersecting connected solids the
+filled union is connected because every bounded complementary component has
+boundary in their connected union. Theorem~\ref{thm:joint-hemisphere}
+gives the local Lipschitz graph of its exterior. Such a connected
+one-sided Lipschitz solid has connected interior. The two-wall conclusion
+of Section~\ref{sec:joint-frontier} gives the transverse edges and finite
+Lipschitz discrepancies. Its same-normal alternative identifies a common
+whole component by Lemma~\ref{lem:patch}, impossible for distinct
+connected solids. Thus the two-owner set itself consists of the edges.
+
+Each basis mode has $\Delta v_j\in L^2(C)$ and zero trace in
+$H^1(\partial C)$, so its weak outward conormal belongs to
+$L^2(\partial C)$ by the Lipschitz Rellich--Ne\v cas theorem
+(McLean, Theorem~4.24, also
+\href{https://doi.org/10.1007/s00211-024-01424-9}{Chandler-Wilde and
+Spence, Theorem~B.1}). Thus $q_j\in L^2(\Gamma)$. Off $\Sigma$
+each boundary point is on just one candidate. The local interior side
+at that point belongs to exactly one room of the other candidate.
+The indicated entrance faces therefore partition $\Gamma$ up to a
+surface-null set. For any complex tuple of modes let $v_i^0$ be their
+zero-filled sum on the rooms of $E_i$, and $q$ the sum of their partial
+conormals. Green's formula on the rooms gives, with $L=-\Delta-k^2$,
+\[
+                    L v_i^0=q\delta_\Gamma\quad\text{in }E_i .
+\]
+Every part of the room boundary inside $E_i$ lies on $\Gamma$. Tests
+compactly supported in $E_i$ avoid its native wall.
+
+If $S^+q=0$ on $B$, interior continuation and exterior Dirichlet
+uniqueness make the layer zero on both sides of $\Gamma$. Its source
+gives $q=0$. The displayed identity and continuation from $O$ then
+give $v_i^0=0$ throughout each connected $E_i$, proving independence.
+
+At a match the common field in $O$ has zero trace on $\Gamma$.
+Its zero extension across $W$ equals $P-S^+q$, with $q$ its weak
+conormal in the direction outward from $W$, by the distributional
+source formula and outgoing uniqueness. This conormal also belongs
+to $L^2(\Gamma)$ by the same trace theorem applied on a bounded
+exterior truncation after multiplication by a cutoff equal to one near
+$\Gamma$ and zero near the outer boundary. The native total of each $K_i$ restricts to a Dirichlet
+mode on each of its rooms. Its conormal on each exposed entrance
+equals $q$ there by equality with the common exterior field.
+The entrances cover $\Gamma$ up to $\Sigma$, so these modal densities
+give the entire $q$. Consequently $P=S^+q$ on $G$.
+Conversely such equality on $B$ holds throughout $G$. On $E_i$ put
+$U_i=P-S^+q+v_i^0$. The two weak sources cancel. The first summand
+$P-S^+q$ is locally $H^1$ and vanishes throughout $G$, including
+$K_i^\circ$, while $v_i^0$ is a sum of zero extensions of
+$H^1_0(C)$ functions. Thus $U_i$ has the native zero trace. Near
+infinity both solutions equal $P-S^+q$, proving sufficiency.
+No agreement between the two native solutions has been imposed on
+any bounded joint-fluid pocket.
+
+A rank-one matrix can be given positive sign and factored $cc^*$.
+Then $c^*z$ has positive constant modulus by independence. Its local
+phase obeys $\Delta\theta=0$ and $|\nabla\theta|^2=k^2$. Taking a
+Laplacian of the second identity gives $D^2\theta=0$, so the field
+is a multiple of a plane with direction $\nabla(c^*z)/(ikc^*z)$.
+The converse follows from the constant modulus of a plane.
+Finally if the mode of an entire incident vanishes in any one room,
+$U_i$ vanishes there, hence throughout $E_i$. Thus $P=S^+q$ near
+infinity, forcing the entire outgoing $P$ to vanish. The map to the
+individual room is injective.
+\end{proof}
+
+\subsection{A convex test for a prescribed traveling direction}
+Keep the ball $B$, point $x_0\in B$, and column $z=(z_1,\ldots,z_M)^t$ of
+independent interior single layers from the preceding construction. When
+$M=0$ the pair is already excluded. Otherwise set
+\[
+ \mathcal K=\{Q=Q^*\succeq0:\ z(x)^*Qz(x)=1\text{ for every }x\in B\},
+ \qquad J(Q)=k^{-1}\Im\big(z(x_0)^*Q\nabla z(x_0)\big).
+\]
+Here $(J(Q))_a=k^{-1}\Im(z(x_0)^*Q\partial_a z(x_0))$.
+Each equality is real linear in $Q$. At most $M^2+1$ point evaluations
+suffice, by spanning the augmented rows $(z(x)z(x)^*,-1)$ over $\R$.
+The Gram matrix $\int_B zz^*$ is positive definite by independence, so
+$\int_B z^*Qz=|B|$ bounds $\operatorname{tr}Q$ on $\mathcal K$. Thus this
+set and its linear image are compact and convex, allowing the empty set.
+
+\begin{theorem}\label{thm:plane-current-convex}
+$J(\mathcal K)$ is contained in the closed unit ball. Its intersection
+with the unit sphere consists precisely of the directions for which
+the two obstacles scatter identically. For such a direction $d$, the
+linear objective $d\cdot J(Q)$ attains its maximum $1$ at a unique
+matrix. That matrix has rank one, at every room multiplicity and in
+every dimension. For any other prescribed $d$ the constraints are
+infeasible or the maximum is strictly less than $1$.
+\end{theorem}
+\begin{proof}
+We prove a quantitative form of the equality statement. Let
+$X=Q^{1/2}z$. Every component solves Helmholtz and $|X|=1$ on $B$.
+For an ordered derivative tensor $D^mX$, summing over all its indices gives
+\[
+ \Delta|D^mX|^2=2|D^{m+1}X|^2-2k^2|D^mX|^2.
+\]
+Induction starting at $m=0$ shows $|D^mX|=k^m$ on $B$. In particular
+$|J(Q)|\le1$. Fix a unit vector $d$ and define unit tensors at $x_0$ by
+\[
+ T_m=k^{-m}D^mX(x_0),\qquad P_m=i^m X(x_0)\otimes d^{\otimes m},
+ \qquad e_m=|T_m-P_m|.
+\]
+Then $e_0=0$ and $e_1^2=2(1-d\cdot J(Q))$. Let $C$ contract the last
+derivative slot with $d$. Differentiating $|D^mX|^2$ twice in that
+direction gives $\Re(T_m^* C^2 T_{m+2})=-|CT_{m+1}|^2$, with full
+tensor contraction understood. Since $C^*C$ is the projection onto
+tensors with final slot along $d$, we get
+\begin{align*}
+ |T_{m+2}+T_m\otimes d\otimes d|^2
+ &=2(1-|CT_{m+1}|^2)\\
+ &=2|(I-C^*C)T_{m+1}|^2\le 2e_{m+1}^2.
+\end{align*}
+It follows that $e_{m+2}\le e_m+\sqrt2 e_{m+1}$. With
+$L=(\sqrt2+\sqrt6)/2$ this yields $e_m\le L^{m-1}e_1$ for $m\ge1$.
+The derivative bounds justify Taylor expansion along any segment in the
+ball. In particular
+\begin{equation}\label{eq:plane-current-error}
+ \big|X(x)-e^{ikd\cdot(x-x_0)}X(x_0)\big|
+ \le \frac{e^{Lk|x-x_0|}-1}{L}\sqrt{2(1-d\cdot J(Q))}.
+\end{equation}
+At equality $d\cdot J(Q)=1$, all values of $X$ are multiples of $X(x_0)$.
+The values $z(x)$ span $\mathbb C^M$, so $Q^{1/2}$ and $Q$ have rank
+one. Writing $Q=cc^*$ shows that $c^*z$ is the plane times a unit
+constant. Independence determines $c$ up to phase, hence $Q$ uniquely.
+Conversely a matching plane is in the span of the layers by the preceding
+construction. Its coefficient vector gives a feasible rank-one matrix
+with current $d$. Compactness proves the strict exclusion at every
+remaining direction.
+\end{proof}
+
+\subsection{A single matrix test for all directions of a proposed pair}
+Instead of fixing $d$, take Hermitian $Q\succeq0$ of trace one and impose
+translation invariance on its two-point kernel to first order on $B$:
+\begin{equation}\label{eq:plane-kernel-stationary}
+ (\partial_{x_a}+\partial_{y_a})\big(z(x)^*Qz(y)\big)=0
+ \qquad(x,y\in B,\ 1\le a\le n).
+\end{equation}
+The real and imaginary parts give homogeneous real linear constraints.
+A basis has at most $M^2$ rows. For instance, choose points where the
+stacked vectors $(z,\partial_1z,\ldots,\partial_nz)$ span their full
+value space. Testing all pairs of these points suffices by sesquilinearity.
+
+\begin{corollary}\label{cor:stationary-plane-simplex}
+If the proposed obstacles match for any directions, the feasible set of
+\eqref{eq:plane-kernel-stationary} is a simplex. Its vertices are the
+trace-normalized rank-one matrices of precisely those directions. The
+rank of a relative-interior matrix equals the number of matching
+directions. If the pair matches for no direction, the real span of the
+Hermitian constraint matrices contains a positive definite matrix.
+\end{corollary}
+\begin{proof}
+Factor $X=Q^{1/2}z$ and let $V$ be the span of its values on $B$.
+The kernel condition is
+$(\partial_aX(x))^*X(y)+X(x)^*\partial_aX(y)=0$. A linear relation
+among $X(x_j)$ thus gives the same relation among $\partial_aX(x_j)$
+by taking inner products with every $X(y)$. These derivatives lie in
+$V$, so $A_aX=\partial_aX$ defines a skew-Hermitian operator on $V$.
+Commutation of derivatives gives $[A_a,A_b]=0$ on the spanning values.
+Helmholtz gives $\sum_a A_a^2=-k^2 I_V$. Simultaneous unitary
+diagonalization now writes $X$ as a sum of mutually orthogonal constant
+vectors times $e^{ikd\cdot(x-x_0)}$, with distinct real unit directions
+$d$. Each such scalar plane belongs to the span of $z$, by projection
+onto its coefficient vector. Hence each direction matches.
+
+Conversely each matching plane supplies a rank-one stationary kernel.
+The decomposition just proved expresses $z(x)^*Qz(y)$ as a positive sum
+of these plane kernels. Since the values of $z$ span, it gives the same
+decomposition of $Q$. Distinct planes are linearly independent on a ball
+by restriction to a line with distinct projected frequencies. Thus their
+coefficient vectors are linearly independent, there are at most $M$ of
+them, and the normalized matrices are affinely independent. Their
+positive combinations have rank equal to the number of positive weights.
+Finally, if the feasible set is empty, the orthogonal projection of the
+compact convex trace-one positive semidefinite slice onto the span of the
+constraint matrices omits zero. Strict separation there gives a matrix
+in that span pairing positively with every trace-one positive matrix.
+Testing on rank-one projectors makes it positive definite.
+\end{proof}
+
+\subsection{The prescribed wave on the varying component of any minimal pair}
+The criterion on a ball also treats the common material in
+Theorem~\ref{thm:minimal-pair-join}. Let $P$ be the one varying component of
+the minimal pair join $W$, and let $A=W\setminus P$ be the union of its
+other components. They occur whole in both candidates and have positive
+distance from $P$. Write $X=\R^n\setminus A$, $G=P^\circ$,
+$\Gamma=\partial P$, and keep $E_i=\R^n\setminus K_i$. The Lipschitz
+component $P$ has connected interior. On its frontier all but a
+surface-null set of points have one owner. In the nested case the inner
+filling misses $\partial P$. In the crossing case equal normals would
+give a whole common component on the frontier, separated from every
+other component of both candidates. Such a component has connected
+complement and could only be a separate component of their filled
+union if it reaches the frontier. Indeed its thin exterior collar
+meets the unbounded joint fluid and therefore lies entirely in it.
+The two-wall description of Section~\ref{sec:joint-frontier} then gives
+the asserted pure faces and the Lipschitz rooms $C\subset G\cap E_i$.
+
+For a prescribed incident $p=e^{ikd\cdot x}$ let $B_A(p)$ be its total
+field for the common obstacle $A$. Write $S_A^+q$ for the free outgoing
+layer on $\Gamma$ plus the outgoing homogeneous correction in $X$ that
+makes its trace zero on $A$. For $A=\varnothing$ take $B_A(p)=p$ and
+$S_A^+=S^+$. Form the partial room conormals $q_j$ on $\Gamma$ as in
+Theorem~\ref{thm:joint-room-synthesis}. For any ball $B\Subset G$ the
+exact criterion is
+\[
+ B_A(p)|_B\ \in\ \operatorname{span}_{\mathbb C}
+            \{(S_A^+q_j)|_B\}_j .
+\]
+It applies to a proposed pair with this geometry, whether or not the
+proposed candidates match. In fact the common exterior field, extended
+by zero through $P$, has source $-q\delta_\Gamma$ in $X$ and zero trace
+on $A$. Subtracting $B_A(p)$ and using outgoing uniqueness in $X$ gives
+$B_A(p)-S_A^+q$ for the extension. Its conormal on the pure faces is
+supplied by the room modes. Conversely the criterion propagates to all
+of $G$ and the addition of the zero-extended modes gives native
+solutions on each $E_i$, by exactly the weak source cancellation in
+Theorem~\ref{thm:joint-room-synthesis}. Both have the prescribed incident
+field and agree near infinity. This treats a proper filling of $P$ that
+is empty, and also allows shared material buried in $P$ itself. When
+$A$ is present the field to reproduce in $G$ is the computed background
+total $B_A(p)$.
+
 \begin{thebibliography}{99}
 \small\raggedright
 \bibitem{MM} J. W. Moon and L. Moser,
