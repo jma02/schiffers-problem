@@ -7099,6 +7099,231 @@ material protruding into its exterior. Indeed any such rival occupies
 an open subset of that exterior missing the common unbounded chamber,
 and the native nonzero field is dense in that open set.
 
+\section{Which planar chamber selections realize the measured wave?}
+
+Consider a first crossing as in Corollary~\ref{cor:first-crossing} in
+the plane. Its two spatial chambers are \(A_0=\A_F\) and \(A_1=A\).
+Their fields already agree by continuation through the entrance.
+Write \(E=\interior\overline{A_0\cup A_1}\), \(B=\R^2\setminus E\),
+and \(Z=E\setminus(A_0\cup A_1)\). The following criterion uses the
+geometry of these sets alone after that first continuation.
+
+\begin{theorem}\label{thm:planar-first-curve}
+Suppose the proposed residual solid \(B\) is nonempty and connected.
+It realizes the two chosen chambers with their given fields if and only
+if \(Z\) consists of one connected, relatively closed embedded
+real-analytic curve in \(E\) and a set of isolated points locally
+finite in \(E\) and disjoint from the curve. The curve is a Jordan
+curve or a properly embedded copy of \(\R\) on which the distance to
+\(B\) tends to zero at both ends. No regularity of the wall of \(B\)
+is required.
+\end{theorem}
+\begin{proof}
+Suppose the fields give one solution \(U\) in \(E\). As in
+Corollary~\ref{cor:first-crossing}, \(Z\) is exactly its joint zero
+set. At an interior zero of the real part of order \(a\), divide its
+signed polar expansion by \(r^a\). The leading angular harmonic has
+\(2a\) simple zeros. The analytic implicit function theorem pairs
+opposite rays into \(a\) analytic curves with distinct tangent lines.
+On each curve the imaginary part vanishes identically or has an
+isolated zero locally. Thus the curve part of \(Z\) is a relatively
+closed, locally finite graph of even valence. The remaining zeros are
+locally finite, also at points of the graph.
+
+Adjoin spatial infinity to \(E\) to form \(X=S^2\setminus B\).
+There are no zeros near infinity. The complement of the nonempty
+connected compact set \(B\) is a connected simply connected planar
+domain, hence \(X\) is homeomorphic to a plane by the Riemann mapping
+theorem (immediate also for a singleton). Insert ordinary degree-two
+vertices so the graph has a locally finite subdivision with compact
+edges in \(X\). Each edge belongs to a simple cycle or a properly
+embedded line. Indeed an edge outside every cycle is a bridge. Neither
+component left on removing that bridge can be finite, since the sum
+of degrees in a finite component would be odd. Local finiteness gives
+an infinite simple ray from each end in its component, and their union
+with the bridge is proper.
+
+Either curve separates \(X\), by the Jordan curve theorem, using
+one-point compactification for a proper line. The two connected
+chambers, with infinity adjoined to \(A_0\), avoid this curve and
+are dense in union, so they occupy opposite sides. In particular,
+both chambers abut each regular edge on the curve. This holds for
+every edge by the preceding argument. An edge off the first chosen
+curve would lie locally on just one side of it, which precludes
+contact with the other chamber. The entrance supplies at least one
+edge. Hence the entire graph is that one curve. It is analytic at
+each point by the local branch description and valence two. A proper
+end must approach \(B\) because the graph misses a neighborhood of
+spatial infinity.
+
+Conversely, the sum of the two outward normal derivatives is analytic
+along the regular curve in local coordinates by analytic Dirichlet
+regularity. It vanishes on the entrance patch, hence on the whole
+connected curve. The isolated points have locally zero \(H^1\)
+capacity. The weak gluing criterion \eqref{eq:seam} now gives the
+claimed realization.
+\end{proof}
+
+For any connected planar variational obstacle \(D\), even with more
+than two native chambers, this proof gives a local witness for a
+proper larger variational realization. Such a realization exists if
+and only if \(U_D\) vanishes on a nontrivial analytic arc in its open
+exterior. Indeed an edge through that arc lies on a separating cycle
+or proper line by the same even-valence argument in
+\(S^2\setminus D\). Nonzero points on its two sides belong to distinct
+chambers, only one of which can reach infinity. The canonical filling
+of all bounded chambers then gives a strictly larger solid. Conversely
+a proper larger realization misses the common unbounded chamber and
+occupies an open subset of \(E_D\). This forces a bounded chamber of
+\(U_D\), hence an arc at a first crossing. The larger solid in this
+equivalence can have a rough wall.
+
+The criterion also describes the case of two smooth endpoints. If
+\(B\) and the canonical solid \(D_0=\R^2\setminus
+\interior\overline{A_0}\) are admissible, a successful first crossing
+gives two distinct admissible solids. For connected \(B\) their
+internal curve must then be closed. Indeed every component wall of
+the larger \(D_0\) meeting \(B\) agrees with its complete wall by
+the nested contact argument of Lemma~\ref{lem:upper-inherits}.
+Every other component wall of \(D_0\) lies entirely in \(E_B\).
+At the entrance \(D_0\) has a wall in \(E_B\), and that complete
+compact wall lies in the joint zero set there. It must coincide with
+the sole curve. Its bounded side either encloses \(B\) or is a
+detached material component. A successful trial with a rough
+\(D_0\) gives the two variational realizations of
+Corollary~\ref{cor:first-crossing}.
+
+\paragraph{How many further interfaces require a field comparison?}
+Select any finite family of disjoint retained chambers
+\(A_0=\A_F,A_1,\ldots,A_s\), with their fields, and form
+\(E=\interior\overline{\bigcup_{i=0}^s A_i}\) and \(B=\R^2\setminus E\).
+Assume \(s\) regular entrance patches join the chambers in a spanning
+tree and transmit the given fields. Here transmission means that one
+analytic field gives both local sides. A true realization has such a
+tree by the transverse-path argument of Corollary~\ref{cor:first-crossing}.
+The entrances and the dense union of the chambers make \(E\) connected,
+and \(A_0\) contains the whole far exterior, so \(B\) is compact.
+
+\begin{theorem}\label{thm:planar-interface-forest}
+Suppose \(B\) has \(q\ge1\) connected components, with \(q\) finite.
+Use the following geometric test. Apart from isolated points locally
+finite in \(E\), the internal zero set \(Z=E\setminus\bigcup_i A_i\)
+must give a finite embedded graph on the sphere after collapsing each
+material component to a vertex. Its open edges in \(E\) must be real-analytic
+regular arcs. At each interior vertex they must continue through in
+pairs as whole analytic arcs with distinct tangent lines for different
+pairs. Include unused material vertices and subdivide vertex-free
+circles. Once this test passes, at most \(q-1\) further open-patch
+comparisons of outward normal derivatives suffice to decide whether
+the fields realize \(B\). The geometric test is necessary even for a
+variational realization with rough walls. In particular, for one
+material component the given entrance tree and the geometry suffice
+for any number of selected chambers.
+\end{theorem}
+\begin{proof}
+First, collapsing the material components gives a sphere with \(q\)
+marked points. In fact each component \(B_j\) has connected complement
+in the sphere. A complementary component missing the connected exterior
+would lie in \(B\), and its closure would meet \(B_j\), contrary to
+maximality of that material component. The simply connected complement
+of \(B_j\) supplies nested Jordan disk neighborhoods shrinking to
+\(B_j\), by taking circles tending to the boundary in a Riemann map
+and using their closed \(B_j\)-sides. For a singleton use round disks.
+The outer disks can be chosen disjoint since \(q\) is finite.
+Inside each, the annuli between successive curves give polar coordinates
+up to homeomorphism, by Jordan--Schoenflies. The quotient disk with
+\(B_j\) collapsed is thus a disk with one marked center.
+
+For necessity the interior nodal expansion in
+Theorem~\ref{thm:planar-first-curve} gives a locally finite graph in
+the punctured sphere, all interior valences even. We show that it
+becomes a finite graph at the marks, allowing the original zero curves
+to accumulate anywhere on the corresponding rough wall. Subdivide
+locally finitely into compact edges. Delete a small open subarc at
+each of the \(s\) transmitting entrances. The complement of the
+remaining graph and marks is connected because those openings join
+all chambers and isolated point holes do not disconnect a face.
+The remaining graph in the punctured sphere has no cycle and at most
+\(2s\) leaves. A simple ray escaping every compact subset converges
+to one mark, since its cluster set is connected and contained in the
+finite set of marks. Two distinct ends of the same tree cannot reach
+the same mark: a simple double ray joining them would close to a
+Jordan curve on the sphere. Both sides meet the connected complement,
+because the graph has empty interior. Hence each tree has at most
+\(q\) ends. Every tree without leaves and with an edge contains a
+double ray joining two different marks. Distinct such trees cannot
+join the same pair, since their two arcs on the sphere would again
+form a Jordan curve. Thus only finitely many trees have edges.
+
+Within one tree each vertex of degree at least three separates three
+distinct leaves or ends. A triple of leaves or ends has at most one
+such branching point, by uniqueness of paths in a tree. Thus there
+are finitely many branching points. Suppressing ordinary subdivisions
+leaves finitely many compact arcs and rays, including double rays in
+components with no leaves or branching points. Restoring the marks
+and the deleted subarcs gives the required finite embedded graph.
+This argument only uses the local form of the zero set and the finite
+chamber and material counts.
+
+The faces of this graph are the selected chambers, with their isolated
+point holes restored and spatial infinity in the outer face. Indeed a
+locally finite set of points cannot disconnect a planar open set.
+On the interior of each edge the sum of outward normal derivatives
+is locally analytic, including when both sides belong to one chamber.
+Transmission on any open subpatch therefore establishes transmission
+on the whole open edge. Delete the open edges of the entrance tree.
+The complementary region of the remaining embedded graph is connected:
+the deleted edges join all the former faces, and every newly included
+point is adjacent to such a face. Thus the remaining graph is a forest,
+since a simple cycle would separate the sphere. In each of its trees
+containing \(j\ge2\) material vertices, cut \(j-1\) edges so each
+remaining tree contains at most one of those vertices. This can be
+done by successively separating a terminal material vertex in the
+subtree spanned by the material vertices. Test one open patch on
+each cut edge. The total is \(q-r\), where \(r\) is the number of
+forest components containing a material vertex, and is at most \(q-1\).
+
+If all comparisons pass, consider the subforest of edges on which
+transmission fails. It cannot have an interior leaf \(x\). In a small
+disk split along the full analytic arc through its one failing arm,
+the assembled \(H^1\) field solves Helmholtz on each open side,
+because every other intervening edge transmits. Its trace on the
+splitting arc is zero, by zero extension of the chamber fields.
+Analytic Dirichlet regularity extends it from each half through \(x\).
+On the opposite arm the two extensions agree by transmission, hence
+they agree in the disk by analytic continuation. This also transmits
+the putative failing arm. Every nonempty finite tree with an edge
+has two leaves, while each remaining tree has at most one material
+vertex. Thus every edge transmits. The possible residual defect is
+in \(H^{-1}_{\rm loc}(E)\) and is supported on the locally polar set of
+interior vertices and isolated points, so vanishes. The assembled
+field has the required Dirichlet condition and outgoing scattered
+part as in Corollary~\ref{cor:first-crossing}. A failed comparison
+precludes that realization by the same weak equation.
+\end{proof}
+
+Before the additional comparisons, the same leaf argument shows that
+every connected set of failing edges maximal in the forest joins at
+least two distinct material vertices. With two material components,
+any failure therefore occupies a single path joining them.
+
+There is also an exact numerical check on the proposed graph before
+comparing fields. Let \(t\) count its edge ends on material vertices,
+counting a returning edge twice, and \(c\) its number of components
+including isolated material vertices. Then
+\[
+ \frac{t}{2}+\sum_{x\ \mathrm{interior\ vertex}}
+      \left(\frac{\deg x}{2}-1\right)=s+q-c .
+\]
+Indeed the complement has \(s+1\) faces, so Euler's formula gives
+edge count minus vertex count equal to \(s-c\). Summing the degrees
+gives the identity. In particular, when a finite catalogue of
+retained chambers and fields covers all realizations, one can recover
+its connected planar candidates by testing the chamber selections
+with connected residual solid, a transmitting entrance tree, and the
+stated zero-set geometry. Keep the residual solids with the desired
+wall regularity and count each solid once.
+
 \begin{thebibliography}{99}
 \small\raggedright
 \bibitem{Morrey} C. B. Morrey, Jr.,
