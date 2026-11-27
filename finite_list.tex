@@ -10399,6 +10399,819 @@ It recovers the full list using at most \(\lfloor 2^{b/3}\rfloor\)
 families of nested or disjoint solids. This also bounds the number
 of inclusion-minimal candidates under the displayed data condition.
 
+In fact these same \(b\) domains bound the \emph{entire} list under
+that condition. For any bounded connected open \(\Omega\supset H_F\)
+put
+\[
+ M=\min\left\{\left\lfloor\frac{b-1}{2}\right\rfloor,\,
+                      N_\Omega^<(k^2)-b\right\}.
+\]
+Then \(L\le2^M\) and \(L_c\le M+1\). In particular \(b\le2\), or
+\(N_\Omega^<(k^2)=b\), certifies uniqueness from the data.
+To prove this, fix any matching \(D\). The \(b\) scalar domains
+cannot cross its walls or the zero set of its complex physical field
+in the fluid. Hence each is in the material interior or in a bounded
+native chamber. At least one is in the material, and each of the
+\(b(D)\) bounded chambers contains both signs of \(f\), by orthogonality
+to its ground state. This gives \(1+2b(D)\le b\).
+Next extend \(f\) on each of the \(b\) domains by zero into \(\Omega\),
+and take its independent physical companion on each bounded chamber,
+also extended by zero. The companion pairs to zero for the shifted
+form with the nodal restrictions by its weak equation in its chamber.
+It is independent of them by unique continuation on any one scalar
+sign domain there. These \(b+b(D)\) trials vanish on the nonempty
+open set \(\Omega\setminus H_F\), so projection onto the strictly
+lower spectrum of \(\Omega\) is injective. This proves \(b(D)\le M\).
+Apply Theorem~\ref{thm:main}.
+
+\section{Exchanging whole components inside a matching pair}
+\label{sec:component-exchanges}
+
+Let $D=\bigcup_iD_i$ and $H=\bigcup_jH_j$ be two $C^2$ candidates for
+the same prescribed traveling wave $u^{\rm inc}=e^{ikd\cdot x}$. The subscripted
+sets are their closed whole material components. Suppose all individual
+component far fields are nonzero and the physical total fields agree on
+\emph{every} component of their joint exterior. The latter holds in
+particular if that exterior is connected. Write $P_i,Q_j$ for the
+individual far fields of $D_i,H_j$ computed with the physical conormals
+of their respective candidates. The assumption about individual patterns
+holds in particular for an isolated nonsmooth pair.
+
+\begin{theorem}\label{thm:overlap-component-exchange}
+Under these hypotheses, the two lists of individual component far
+fields and the contacts between their components determine exactly
+all matching obstacles assembled from those whole components.
+If the contact graph of the nonshared components is a forest, there
+are at least \(q+1\) distinct matches in the pair's filled union,
+where \(q\) is the dimension of the intersection of the two complex
+spans of the nonshared component far fields. In the plane a connected
+joint exterior suffices for this conclusion. In particular \(q\ge2\)
+then forces a third admissible match.
+\end{theorem}
+\begin{proof}
+Put $T_{ij}=D_i\cap H_j$. These compact sets are pairwise separated
+after empty entries are discarded. Glue the physical fields on
+$E_D\cup E_H$ and extend the glued total by zero on $D\cap H$, calling
+the result $V$. Both native fields approach zero at every frontier point
+of $D\cap H$ accessible from their respective exteriors. Their gradients
+are locally bounded up to the walls. Thus $V$ is locally Lipschitz: on
+a line segment that hits $D\cap H$ use its first and last contacts,
+and on each complementary open segment use the local gradient bound.
+The distribution $(\Delta+k^2)V$ is supported on the $T_{ij}$.
+Smooth cutoffs equal to one near each such set and zero near all others
+split it into compact sources $S_{ij}$. Write $w_{ij}=-\Phi_k*S_{ij}$ and $A_{ij}=w_{ij}^\infty$. Then $V=u^{\rm inc}+\sum_{ij}w_{ij}$ as a
+distribution, by uniqueness of entire outgoing solutions.
+
+Each $T_{ij}$ has connected exterior, since its complement is the
+union of the two connected exteriors of $D_i$ and $H_j$, with a common
+neighborhood of infinity. Individual original components have connected
+exteriors because the exterior of each original obstacle is connected:
+Alexander duality and the finite disjoint decomposition give vanishing
+degree-$(n-1)$ \v Cech cohomology of each component. The same duality
+shows that any finite disjoint union of compacta with connected
+exteriors has connected exterior. These facts apply without any
+regularity of $T_{ij}$.
+
+For disjoint compact supports $C_a$ whose union has connected exterior,
+outgoing fields $v_a$ carried by $C_a$ with zero summed far field
+vanish individually off $C_a$. Indeed, on the exterior of the union,
+$v_a=-\sum_{b\ne a}v_b$ by Rellich and continuation. The right side
+extends through $C_a$, producing an entire outgoing field. Apply this
+first to scalar combinations of the $w_{ij}$ and then to the row- or
+column-grouped differences between these potentials and the individual
+native layers. It proves that all the nonzero $A_{ij}$ are linearly
+independent and
+\[
+       P_i=\sum_j A_{ij},\qquad Q_j=\sum_i A_{ij}.
+\]
+In particular every vertex has a nonzero incident entry. A zero-pattern
+potential $w_{ij}$ vanishes off $T_{ij}$. Consequently
+\[
+ R=\bigcup_{A_{ij}\ne0}T_{ij},\qquad
+ V_*=u^{\rm inc}+\sum_{A_{ij}\ne0}w_{ij}
+\]
+give one analytic total field throughout $E_R$, agreeing with each
+physical field in its own exterior. All its nonzero real quadratures
+are nontrivial on every open subset of the connected $E_R$, by
+continuation to the prescribed traveling incidence at infinity.
+
+Build the bipartite graph with one vertex per component, and an edge
+at $(i,j)$ precisely when $A_{ij}\ne0$. Call its connected components
+blocks. For complex scalars the preceding identities give
+\[
+ \sum_i a_iP_i=\sum_j b_jQ_j
+   \quad\Longleftrightarrow\quad
+ a_i=b_j\quad\text{for every edge }ij .
+\]
+Thus each block supplies exactly one free scalar. The number of blocks
+equals $\dim_{\mathbb C}(\operatorname{span}\{P_i\}\cap
+\operatorname{span}\{Q_j\})$, because the $P_i$ are linearly independent
+and the $Q_j$ are also linearly independent. A common whole component
+forms an isolated two-vertex block, since it misses every other whole
+component of either obstacle. Omit all such fixed blocks in what follows,
+retaining their material in each candidate. The remaining block count
+$q$ equals the same span-intersection dimension computed using
+\emph{only the nonshared components}. The angular relation space also
+recovers the blocks directly, by testing equality of coordinate
+functionals on that space.
+
+\paragraph{Exact enumeration of whole-component choices.}
+On the $q$ remaining blocks draw an arrow $b\to c$, $b\ne c$, if some
+$D_i$ in $b$ meets some $H_j$ in $c$. Every such intersection has
+$A_{ij}=0$. Choose on each block either all its $D$-vertices or all
+its $H$-vertices. The resulting disjoint whole-component assemblies in
+the fiber correspond bijectively to upper sets of this directed graph:
+the blocks assigned to $D$ comprise an upper set (with $b$ it contains
+every $c$ reachable from $b$). Equivalently take upper sets after
+contracting strongly connected components.
+
+Indeed the upper-set condition is exactly what makes all selected
+closed components pairwise disjoint. The assembly $K$ is therefore
+smooth with connected exterior. It covers every $T_{ij}$ with
+$A_{ij}\ne0$. Use $V_*$ in $E_K$. At a selected $D_i$, the outer collar
+avoids all the other $D$-components and all other selected components.
+It lies in $E_D$ and $E_K$, so $V_*$ has the zero physical trace there.
+The same argument works at each selected $H_j$. This proves that $K$
+is a candidate with the measured column, contained in $D\vee H$.
+Distinct upper sets choose different whole material components, since
+all shared components were removed from the graph.
+
+Conversely, let $K$ be any candidate all of whose whole material
+components are drawn from the two original lists. If it selects
+neither endpoint of an edge $ij$, the compact $T_{ij}$ misses $K$ by
+positive distance: each selected original component meeting this
+particular intersection must be $D_i$ or $H_j$. In $K\cup R$, discard
+the overlap sets contained in $K$. What remains is a disjoint union of
+the whole components of $K$ and the uncovered overlap sets, each with
+connected exterior. Its complement is connected by the duality
+argument above. There $U_K=V_*$ by equality at infinity. In a
+neighborhood of the uncovered $T_{ij}$ the field
+$U_K-u^{\rm inc}-\sum_{(l,m)\ne(i,j),\,A_{lm}\ne0} w_{lm}$ is analytic and
+equals $w_{ij}$ off $T_{ij}$. This gives an entire outgoing extension
+of $w_{ij}$, contradicting $A_{ij}\ne0$. Thus every edge is covered.
+The two endpoints of an edge cannot be two distinct components of
+$K$, since they meet. A common component is compulsory, and on each
+remaining block coverage propagates one of the two indicated choices.
+This proves the converse for assemblies of intact components.
+
+If the full contact graph on the nonshared components is a forest,
+contract its connected subtrees formed by nonzero entries. The resulting
+undirected graph is still a forest and has no parallel edges. Across
+two different blocks each remaining contact gives just one direction.
+Hence the directed graph has no directed cycle. Adding vertices one
+at a time in reverse topological order produces \(q+1\) distinct
+upper sets, including both extreme choices. The planar topological
+implication is proved below.
+\end{proof}
+
+There is also an explicit angular calculation in the forest case.
+Root each tree of the full contact graph. On deleting an edge \(ij\),
+let \(S\) be the resulting part containing its \(D_i\) endpoint
+within that tree. The overlap pattern, including a possible zero,
+is
+\[
+            A_{ij}=\sum_{D_l\in S}P_l-\sum_{H_m\in S}Q_m .
+\]
+All contributions on internal edges cancel in the two sums. Thus
+no continuation across a hidden contact is required to obtain these
+patterns when the component lists and their angular data are given.
+
+\paragraph{Consequences at a nonsmooth isolated pair.}
+All nonshared components are in the varying component $P$ of the pair
+join. Its two-member property requires the directed graph on the $q$
+nonshared blocks to be strongly connected. Otherwise the upper sets
+include a proper nonempty one. Assume $q\ge2$ and let $m$ be the number
+of distinct cross-block contact pairs $(i,j)$, counting separately
+different pairs with the same block arrow. There are at least $q$
+such pairs.
+
+Each cross-block contact has open material overlap. Here one can use
+the opposing-wall argument for agreeing joint fluid, recalled explicitly
+for this application. If a particular pair of components meets with
+disjoint interiors, its two normals are opposite at every contact.
+There are no other local material walls there. In their opposing graph
+charts the fluid strip between the two graphs has nonnegative width.
+If positive widths approach the contact, translate to lower-wall
+points and dilate by the widths. The smooth graphs tend on compact
+sets to parallel planes a unit distance apart. The normalized physical
+field on the lower owner's fluid half-space has a nonzero harmonic
+polynomial boundary blowup by uniform boundary doubling and reflection,
+as in Lemma~\ref{lem:single-normal-seed}. Its trace vanishes on the
+other limiting plane, because the two fields agree in every intervening
+fluid strip even if different strips belong to different pockets.
+Reflection in the two parallel planes gives normal periodicity of the
+polynomial and hence a contradiction. Thus at any contact the walls
+coincide locally as oppositely oriented walls. The coincidence set is
+also closed on the connected boundary of either filled component.
+The two complete boundaries would coincide, with two bounded connected
+interiors on opposite sides, impossible by separation. Hence open
+material overlap exists for the particular contact pair.
+
+For any overlap $T_{ij}$ with $A_{ij}=0$, every connected component
+$B$ of $D_i^\circ\cap H_j^\circ$ carries two linearly independent
+real Dirichlet eigenfunctions at $k^2$. In fact the compact $T_{ij}$
+is separated from $R$, so $V_*$ solves through an entire neighborhood
+of $\overline B$. At any point of $\partial B$ one of the two original
+walls is present, and the native exterior of that wall approaches the
+point and has zero total trace. Thus $V_*=0$ there. Signed level
+truncations give $\Re V_*,\Im V_*\in H^1_0(B)$ even for irregular $B$.
+Their independence follows from continuation in $E_R$. These arguments
+only require zero pattern of this overlap piece, not zero source
+as a distribution.
+
+Also, for any nonempty connected component $B$ of
+$D_i^\circ\setminus H$, the physical field $U_H$ gives the same two
+Dirichlet modes. On its $H$-wall boundary this is the native zero trace,
+and at boundary points on $\partial D_i$ outside $H$ it follows by
+approach from agreeing joint fluid and continuity. At a point of both
+walls the native $H$ trace again suffices. Interchange $D,H$ for the
+reverse private domain. Each of the $q$ blocks has a $D_i$ incident
+to an outgoing cross-block contact and a nonzero-pattern contact within
+its own block. The two corresponding $H$ components are disjoint and
+the connected $D_i^\circ$ meets both interiors. Thus $D_i^\circ$ has
+nonempty private part. Likewise an incoming arrow gives an $H_j$ with
+nonempty private part on every block.
+
+Select one private domain on each side of each block and one common
+material domain from each of the $m$ neutral contact pairs. These are
+$2q+m$ mutually disjoint open domains in $P^\circ$. Every bounded joint
+fluid pocket also carries these two Dirichlet phases: its common total
+vanishes on its frontier, which consists of physical walls. Every such
+pocket lies in $P^\circ$, since the other join components are already
+full material. Write $p$ for their number. They are disjoint from all
+the selected material domains. Finiteness follows, if needed, from the
+positive volume charge below, applied first to finite selections.
+
+Each selected connected domain carries a ground state strictly below
+the two independent threshold modes. Their three zero extensions per
+domain span a nonpositive space for $-\Delta-k^2$ on $P^\circ$. They
+all vanish on a nonempty open ball in a radiating overlap in the varying
+component (the same open-overlap argument applies). Projection onto the
+strictly lower eigenspace of $P^\circ$ is injective by the spectral
+theorem and unique continuation on connected $P^\circ$. Faber--Krahn
+applied to the two sign sets of a threshold eigenfunction in each domain
+gives, with $b_k=|B_{j_{n/2-1,1}/k}|$,
+\[
+ N^<_{P^\circ}(k^2)\ \ge\ 3(2q+m+p),\qquad
+ |P|> 2(2q+m+p)b_k .
+\]
+The strict volume inequality uses the additional unused open ball.
+
+The cycle rank of the contact graph in any dimension is bounded by
+\(\dim\check H^1(D\cup H;\mathbb R)\), equivalently by the dimension
+of \(\widetilde H_{n-2}(S^n\setminus(D\cup H);\mathbb R)\) by
+Alexander duality for compact sets. Indeed the graph incidence quotient
+of functions constant on each nonempty \(T_{ij}\), modulo differences
+of constants on vertices, injects into this cohomology by the compact
+Mayer--Vietoris exact sequence. This also proves the forest conclusion
+above whenever that reduced homology vanishes and the joint fluid
+fields agree. See \href{https://pi.math.cornell.edu/~hatcher/AT/ATch3.pdf}
+{Hatcher, Section~3.3} for the duality theorem and its compact-set form.
+
+In dimension two $p\ge m-q+1$. Indeed take the bipartite contact graph
+with one edge for each nonempty \emph{closed} component-pair
+intersection. Its cycle rank is a lower bound on the number of bounded
+joint-fluid components. To see it, compact Mayer--Vietoris and Alexander
+duality identify that number with the dimension of the cokernel of
+the difference of restrictions from degree-zero \v Cech cohomology of
+$D,H$ to that of $D\cap H$. The subspace of functions constant on each
+nonempty compact $T_{ij}$ contains the image, and on that subspace
+the quotient dimension is exactly the graph's cycle rank. Ordinary
+degree zero may be used since constants are already in the image.
+Take a spanning tree inside each radiating block of the nonshared
+graph, then all $m$ indicated edges. The resulting connected graph has
+cycle rank $m-q+1$. Thus, for $q\ge2$,
+\[
+       N^<_{P^\circ}(k^2)\ge 3(q+2m+1)\ge9q+3 .
+\]
+In particular, for an isolated nonsmooth planar pair with connected
+joint exterior, the two nonshared component-pattern spans intersect
+in precisely the common total nonshared pattern line. More generally
+any reduced planar matching pair with connected joint exterior and
+nonshared-pattern intersection of dimension at least two has a third
+smooth match in its filled union. Indeed the radiating blocks cannot
+form one strongly connected contact graph, by the same cycle argument,
+and a proper nonempty upper set gives the third. This conclusion does
+not require minimality of the original pair join.
+
+\paragraph{Exchanges in the presence of disagreeing fluid pockets.}
+There is also a sufficient exchange test for any pair of matching
+obstacles. Partition the two lists of whole components into paired
+groups \(D_b,H_b\), using the same index set. Here a group denotes
+the union of its components. Suppose the sums of the individual
+patterns in \(D_b\) and \(H_b\) agree for each \(b\); this is directly
+testable on the columns. Put copies of any common whole component in
+the same group. Write \(Z_b\) for the sum of the outgoing native
+component potentials of \(H_b\) minus the corresponding sum for
+\(D_b\). Its far field vanishes, so it vanishes in the unbounded
+component of the exterior of \(D_b\cup H_b\).
+
+For \(b\ne c\), draw an arrow \(b\to c\) when \(D_b\) meets \(H_c\),
+or, if they are disjoint, when either of the following traces is nonzero:
+\[
+                     Z_c|_{\partial D_b},\qquad Z_b|_{\partial H_c}.
+\]
+Both traces in this latter case are taken in neighborhoods free of
+their respective sources. Every upper set \(S\) now gives a candidate
+by taking \(D_b\) for \(b\in S\) and \(H_c\) for \(c\notin S\).
+Indeed the contact condition makes the chosen components separated.
+Add their native outgoing potentials to the incident plane. At the
+selected \(D_b\) its difference from the physical field of \(D\) is
+\(\sum_{c\notin S} Z_c\), which has zero trace. At the selected
+\(H_c\) the corresponding difference is \(-\sum_{b\in S}Z_b\),
+also of zero trace. The sums of the individual patterns give the
+specified column, and collar detours give connected exterior.
+For a particular selection one can use just these two summed trace
+tests, allowing cancellations. This tests the proposed solution
+assembled from the individual native potentials.
+
+If every group changes its whole components, distinct upper
+sets give distinct obstacles. An isolated pair therefore forces this
+directed graph to be strongly connected for every such partition.
+In particular, if each individual \(D_b\cup H_b\) has connected
+exterior, the trace tests are automatic on disjoint groups by Rellich's
+lemma. In that case the directed contacts suffice even if the full
+pair has bounded joint-fluid pockets with different fields.
+
+\section{Counting all fillings from the two measured phases}
+\label{sec:scalar-room-list}
+
+Let \(t=k^2\), \(I=N_V^<(t)\) and \(s=\operatorname{rank}_{\mathbb R}
+M_V\) for a room of Theorem~\ref{thm:colour-room-traces}. For a passing
+filling \(H\), let \(T=V\setminus H\), let \(\mathcal C\) consist of
+the connected components of \(\{U\ne0\}\) in \(T\), and let \(m_C\)
+be the Dirichlet multiplicity at \(t\) on \(C\). A zero count on empty
+material is interpreted as zero.
+
+\begin{theorem}\label{thm:room-projection-defect}
+For every passing filling,
+\[
+ I\ \ge\ N_{H^\circ}^{\le}(t)+\sum_{C\in\mathcal C} N_C^{\le}(t)
+                  -\min_{C\in\mathcal C}m_C+s .
+\]
+In particular, if \(s=1\) and \(\nu\) is the number of nodal domains
+in \(V\) of the real phase recovered in Theorem~\ref{thm:colour-room-nodal-walls},
+then the number \(p\) of all passing fillings and the number \(p_c\)
+of connected passing fillings satisfy, when \(p>0\),
+\[
+                    p\le 2^{I-\nu},\qquad p_c\le I-\nu+1 .
+\]
+When \(I=\nu\), continuing the measured field from a single nonzero
+inward germ at a free outer face determines the whole fluid and the
+unique possible filling.
+\end{theorem}
+\begin{proof}
+Each \(C\) carries both independent physical quadratures in \(H^1_0(C)\),
+and therefore a ground state strictly below \(t\). Finiteness follows
+from their volume cost. Extend by zero all modes through \(t\) on
+\(H^\circ\) and on every \(C\), with one exception. On a chamber
+\(C_*\) of least \(m_C\) take all strictly lower modes and just the two
+physical threshold modes. This direct sum has nonpositive shifted form.
+The kernel of its projection onto the strict lower spectrum of \(V\)
+has dimension exactly \(2-s\).
+
+Indeed in that kernel the global function is a threshold eigenfunction
+on \(V\), and the form identity makes each strict lower term vanish.
+It is a physical combination on \(C_*\), hence on the connected
+\(T\) by unique continuation. The conormal of this combination on
+\(\partial V\) has zero plane-wave moments, by the zero extension of
+the global eigenfunction. Conversely a real combination with zero
+moments gives the exterior-zero single layer in the proof of
+Theorem~\ref{thm:colour-room-nodal-walls}. Its interior determination
+is a global threshold mode with those Cauchy data. It agrees with
+the physical combination on \(T\), and its restriction to each hidden
+component is a Dirichlet mode there. It belongs to the trial space,
+including on \(C_*\). The physical combinations are independent.
+Counting dimensions proves the first inequality. Keeping only the
+two physical threshold modes on every chamber gives the useful form
+\[
+ I\ge N_{H^\circ}^{\le}(t)+
+       \sum_{C\in\mathcal C}\bigl(N_C^<(t)+2\bigr)-(2-s).
+\]
+
+For \(s=1\) the recovered real \(f\) vanishes on all hidden walls and
+on the frontier of each chamber. Its nodal domains in \(V\) therefore
+partition between \(H^\circ\) and the chambers. In each hidden
+component \(B^\circ\) their count is at most \(N_{B^\circ}^{\le}(t)\).
+In a chamber it is at most \(1+N_C^<(t)\) by the omitted-domain
+projection in Theorem~\ref{thm:colour-room-nodal-walls}.
+The last inequality now gives
+\[
+                         I\ge \nu+|\mathcal C|-1 .
+\]
+
+Apply the comparison tree of Section~4 inside this room with the
+outside material fixed. For clarity, the filled union of the variable
+solids is compact in \(V\): the complement of \(V\) and a collar of
+its boundary can reach infinity without crossing any of them. On an
+edge opening new fluid, a new nonzero chamber is confined inside this
+filled union. An edge fixing a whole component obtains its chamber
+inside that component by the separated replacement in
+Lemma~\ref{lem:witness}. Such replacements keep all other rooms fixed.
+The witness for a path of length \(h\) thus has \(h\) distinct chambers
+in the filled union and at least one other chamber reaching the outer
+collar. Indeed at any fluid point of the frontier of the filled union
+the common field has trace zero, separating the collar chamber from
+those counted inside. A longest path has \(h\ge\lceil\log_2 p\rceil\).
+For connected local fillings ownership of a splitting patch determines
+the whole local solid. Following the other branch thus charges at least
+\(p_c-1\) changes. These two counts prove the bounds.
+
+At equality \(I=\nu\) the true field in \(T\) has just one nonzero
+chamber. A free outer face has a point of nonzero complex conormal by
+Cauchy uniqueness. From an inward nonzero germ there, continue within
+\(V\) along paths of nonzero values. For a realization the result is
+exactly that one chamber: no such path can cross a zero wall. Its closure
+is dense in the whole fluid together with its walls. The relative
+complement in \(V\) of this closure is the hidden material interior;
+its closure recovers \(H\). The forward test still applies if existence
+was not given.
+\end{proof}
+
+At any real rank, distinct chambers continued from boundary germs can
+be reserved before counting further choices. Let \(\mathcal A\) be
+such chambers and \(E=\sum_{C\in\mathcal A}N_C^{\le}(t)\). They are
+common to all passing fillings by continuation along nonzero paths.
+If \(p\ge2\), the comparison witness has at least one further chamber.
+Constrain the threshold space on one such further chamber in the
+projection proof above and retain all modes through \(t\) on the
+reserved ones. Every further chamber yields at least three trial
+dimensions. This gives the data-dependent necessary conditions
+\[
+  3\lceil\log_2 p\rceil\le I-E+2-s,\qquad
+  3(p_c-1)\le I-E+2-s\quad(p_c\ge2).
+\]
+In the nonzero rank-one case, at least one additional material
+threshold mode is available in the witness. More generally if
+\(H\ne\varnothing\), all chamber modes vanish on open material, so
+their entire space projects injectively onto the strict lower spectrum
+of \(V\). Thus \(I\le E+2\) rules out any further chamber for that
+filling. The closure of the union of the reserved chambers then
+recovers its fluid closure, at either nonzero rank.
+
+\subsection{A scalar list when both regional sources radiate}
+Fix a room \(V\) of Theorem~\ref{thm:colour-room-traces}. Write
+\(I=N_V^<(k^2)\) and \(v_k=|B_1|(j_{n/2-1,1}/k)^n\).
+For a real outer conormal \(g\), write \(M(g)\) for its Fourier
+moment on the frequency sphere. A scalar filling of \(g\) is an
+admissible \(H\Subset V\) for which some real
+\(u\in H^1_0(V\setminus H)\) solves the Dirichlet eigenfunction
+equation at \(k^2\) and has outward conormal \(g\) along
+\(\partial V\). We allow \(H=\varnothing\). Here the hidden walls
+are one-sided \(C^{1,\mathrm{Dini}}\), as in the smooth list theorem.
+The room itself can have the Lipschitz edges of
+Theorem~\ref{thm:colour-room-traces}.
+
+\begin{theorem}\label{thm:scalar-room-finite}
+Choose a real projection \(g\) of the measured conormal with
+\(M(g)\ne0\). All scalar fillings of \(g\) form a finite list.
+If it is nonempty, all its members have the same nodal domains whose
+closures meet \(\partial V\). Let \(c\ge1\) count these domains and set
+\[
+ B=\min\{I,\lceil |V|/v_k\rceil-1\}.
+\]
+There are at most \(2^{B-c}\) scalar fillings and at most
+\(1+B-c\) connected scalar fillings.
+\end{theorem}
+\begin{proof}
+The empty filling requires \(M(g)=0\), by testing its zero-extended
+eigenfunction against plane waves. For each nonempty scalar filling
+\(T=V\setminus H\) is connected, by collar detours around the separated
+hidden components. Its real eigenfunction is unique from the prescribed
+Cauchy data, and nonzero by the choice of \(g\). Each nodal restriction is
+a Dirichlet trial at threshold, by signed truncation (equivalently use
+the zero trace on the Lipschitz boundary and continuity of a homogeneous
+Dirichlet solution up to it). Each nodal domain has volume at least \(v_k\).
+Nonempty material gives strict total available volume. The independent
+nodal restrictions, zero-extended to \(V\), have vanishing shifted
+form on their span; projection onto the strict lower modes of \(V\) is
+injective since a kernel element would be a threshold eigenfunction
+vanishing on the open material of \(H\). Thus every such field has at
+most \(B\) nodal domains.
+
+Extend the field by zero outside \(V\) and on \(H\). In \(E_H\) this
+extension solves the Helmholtz equation with the fixed distributional
+source \(-g\,dS|_{\partial V}\). For two fillings the source cancels
+in their difference; equality holds on their unbounded joint exterior
+by unique continuation from outside \(\bar V\). This also holds for the
+unbounded joint exterior \(O\) of any finite subfamily. Every frontier
+point of \(O\) is on a hidden wall, so the common field has zero trace
+there. The fillings are compactly contained in \(V\), and the complement
+of \(\bar V\) is connected. Hence \(O\) contains a neighborhood of
+\(\partial V\). A nodal domain accumulating there starts in this
+neighborhood and cannot cross a hidden wall of another member by the
+nonzero-path argument. Interchange the members to obtain identical
+domains. Each lies in \(O\) by the same argument, and there is at
+least one since there are finitely many domains and the nonzero set
+is dense in the inner boundary collar. The domains can equivalently
+be followed from the common inward Cauchy germs along nonzero paths.
+
+Apply the comparison tree of Section~4 to a finite scalar subfamily,
+using these unbounded joint exteriors. All splitting patches are
+strictly inside \(V\). Patch propagation, Lemma~\ref{lem:patch}, uses
+only the nonzero real homogeneous field near either hidden wall.
+At a strict increase of the joint exterior the newly opened region
+contains a nodal domain of the terminal field: its interior is in
+\(V\), and both separating frontiers have zero trace wherever fluid.
+On an edge with unchanged exterior, the retained members share a
+whole component. As in Lemma~\ref{lem:witness}, its common outside
+collar lies in that exterior, and inserting the discarded member's
+filling supplies an inward nodal domain there. On the free collar
+the two real solutions agree. The replacements are on separated
+components, preserve connected exterior and give a scalar solution
+with the same outer Cauchy data. An empty witness would contradict
+\(M(g)\ne0\). Thus along a path of length \(h\) one scalar witness has
+\(h\) distinct nodal domains in addition to the \(c\) common ones:
+the latter belong to the initial joint exterior, whereas the charged
+domains lie off it. Hence \(h+c\le B\). Every finite subfamily has the
+stated binary-tree bound. On the connected sublist an owned split
+patch determines the whole solid. Following the other branch produces
+one strict increase per discarded candidate, giving the second bound.
+\end{proof}
+
+For each scalar filling define
+\[
+ A_H=\{\partial_\nu u|_{\partial V}:u\in
+          \ker(-\Delta^D_{V\setminus H}-k^2),\ u\text{ real}\}.
+\]
+These finite-dimensional real spaces, computed from the scalar list,
+all contain \(g\). Boundary Cauchy uniqueness identifies \(\dim A_H\)
+with the real shell multiplicity. Write \(h\) for a second independent
+real projection of the complex conormal. The full room list consists
+exactly of those \(H\) with \(h\in A_H\). Indeed the two real
+Dirichlet solutions with the prescribed outer conormals synthesize
+the complex solution in the room. The single-layer identity and
+gluing in Theorem~\ref{thm:colour-room-traces} give the converse and
+the full matching criterion. This works at every regional rank for
+which \(M(g)\ne0\), including real rank two.
+
+Consequently two scalar fillings \(H,L\) can share a second conormal
+forming a rank-two regional datum with \(g\) exactly when
+\(\dim_{\mathbb R} M(A_H\cap A_L)\ge2\). This equivalence concerns
+possible regional Cauchy data; the global traveling wave specifies
+which second conormal must be used. If every distinct pair fails the
+dimension test, every rank-two datum with first conormal \(g\) has at
+most one filling. For a fixed \(H\) supporting rank two, all second
+conormals in \(A_H\) outside a finite union of proper linear subspaces
+give rank two and select precisely the scalar candidates \(L\) with
+\(A_H\subseteq A_L\). Indeed the lower-rank locus is the inverse image
+of \(\mathbb R M(g)\), and each other unwanted coincidence lies in
+\(A_H\cap A_L\). In particular, if all eligible multiplicities are
+two, the full list of an attainable rank-two datum is one equivalence
+class of equal planes \(A_H=\operatorname{span}_{\mathbb R}\{g,h\}\).
+
+There are two finite ways to test the second phase. Even for a proposed
+side with no guarantee of a filling, form the outgoing corrections of
+Theorem~\ref{thm:colour-room-traces} for the sole real density \(h\)
+at the finitely many scalar candidates. The far differences are analytic
+on the observation sphere. Outside a finite union of proper analytic
+zero sets, one receiver tests all candidates simultaneously: each
+nonidentically-zero difference is nonzero at that receiver. Every open
+receiver aperture contains such points, and its nonvanishing can be checked against the finite list. This assertion
+concerns the second regional scattering calculation after the scalar
+list has been found.
+
+If at least one full filling exists, boundary moments can instead be
+fixed from the scalar list before reading the second conormal. Remove
+any \(H\) with \(\dim M(A_H)<2\) for a rank-two datum. Put
+\[
+ q=\max_{H,L}\{\dim(A_H+A_L)-1\},
+\]
+allowing \(H=L\). Choose \(q\) real linear measurements vanishing on
+\(g\) whose joint map is injective on each
+\((A_H+A_L)/\mathbb Rg\). Such a map exists since a generic linear
+map on \((\sum_H A_H)/\mathbb Rg\) has full column rank on each of
+the finitely many indicated subspaces. It may use smooth boundary
+test functions supported on any one fixed open smooth face \(J\).
+Indeed the boundary of a bounded connected Lipschitz room with connected
+complement is connected by Jordan--Brouwer separation; its sufficiently
+small inner collar can be chosen connected. If a sum of two outer
+conormals is zero on \(J\), the sum of the corresponding eigenfunctions
+has zero Cauchy data there. It vanishes throughout the common inner
+collar by continuation, hence its conormal vanishes on the whole outer
+boundary. The same holds modulo \(g\), since \(g\) belongs to each
+\(A_H\). Smooth tests on \(J\) annihilating \(g\) therefore separate
+each finite-dimensional quotient. Choose finitely many such tests
+spanning its dual for each pair, and take generic \(q\) linear
+combinations of their union. Their full-rank minors can be checked
+with the scalar list alone.
+
+For the actual \(h\in A_L\), equality of its measurement vector with
+that of a member of \(A_H\) implies equality modulo \(g\), so recovers
+exact membership in every \(A_H\). At doublets this needs at most
+two real moments on one face, uniformly for all attainable second
+conormals with the chosen first phase. With no attainment promise the
+finite receiver test above still applies, or all of \(h\) can be
+compared to the finite conormal spaces.
+
+\paragraph{Obtaining the first scalar list from the room collar.}
+The scalar list in Theorem~\ref{thm:scalar-room-finite} also admits
+the finite descent of Theorem~\ref{thm:normal-descent}, with the
+following initial solid in place of the unbounded nonzero chamber.
+These are exact continuation and weak-equation tests. First continue
+the exterior determination of
+\(w_g=-\Phi_k*(g\,dS|_{\partial V})\) through the whole
+\(\partial V\) into an inner collar as a single-valued homogeneous
+field \(v\). Failure excludes a scalar filling: a realization
+supplies its hidden outgoing layer on a neighborhood of the wall.
+Inside the collar the prescribed real field is \(v-w_g\), where
+\(w_g\) now denotes its interior determination. Its imaginary part
+vanishes, since the imaginary part of the single layer of a real
+density is entire.
+
+From its nonzero germs continue along nonzero paths inside \(V\).
+For inner strips \(\{0<\operatorname{dist}(x,\partial V)<\epsilon\}
+\cap V\), require that for all sufficiently small \(\epsilon\) these
+germs give the same finite collection of single-valued real fields
+\(u_A\in H^1_0(A)\) on disjoint nodal domains \(A\). This is
+necessary: a filling clears a whole strip, the nonzero-path argument
+gives whole native nodal domains from its germs there, and its
+finitely many chambers whose closures miss \(\partial V\) have
+positive clearance. The stable collection consists precisely of the
+\(c\) boundary-reaching domains. Put
+\[
+ E_0=\operatorname{int}\overline{(\mathbb R^n\setminus\bar V)
+                  \cup\bigcup_A A},\qquad
+ T_0=\sum_A\mathbf1_Au_A .
+\]
+Check connectedness of \(E_0\), compact containment
+\(W_0=E_0^c\Subset V\), the variational zero-trace condition for
+\(T_0\) on \(W_0\), and the distributional equation
+\((\Delta+k^2)T_0=-g\,dS|_{\partial V}\) in \(E_0\).
+If there is a scalar filling, all these checks pass. Its exterior
+is regular open and contains the exterior of \(\bar V\) and all the
+selected \(A\); it therefore contains \(E_0\). A sufficiently small
+inner strip is covered densely by the selected domains, so \(E_0\)
+contains a neighborhood of \(\partial V\). Each \(A\) meets this
+neighborhood and connects there to the outside, giving connectedness
+by density. On \(E_0\) the indicated field equals the realized
+zero extension almost everywhere, since omitted open chambers
+miss \(E_0\). The variational trace condition follows by summing
+the finitely many zero-extended nodal restrictions. Thus \(W_0\) is
+the greatest variational scalar filling whenever a filling exists.
+A failed test excludes a realization; if the tests succeed they
+give a verified starting variational filling even when smooth
+admissibility is still undecided.
+
+Apply the single-point extension test after
+Theorem~\ref{thm:free-wall} and the branches of
+Theorem~\ref{thm:normal-descent} to this \(W_0\).
+All marks lie strictly inside \(V\); in a neighborhood of each mark
+the scalar field solves the ordinary homogeneous equation and all
+the local wall expansion and patch arguments use only that real
+field. In the gluing test on the full open fluid space retain the
+fixed source \(-g\,dS|_{\partial V}\). For nested variational
+fillings, every nodal domain meeting the larger filling's exterior
+persists whole: the two zero-extended fields agree there by
+continuation of their source-free difference, and the binary
+Sobolev quotient on a nonzero interior ball prevents a domain from
+crossing the variational wall. Each strict descent therefore adds
+at least one scalar nodal domain. Their number is at most \(B\) for
+variational fillings too, by zero extension of nodal restrictions
+and the open material excluded by \(M(g)\ne0\). Between a given
+lower filling and a given upper one there are finitely many
+intermediate fillings by the finite nodal-domain subset argument
+of Lemma~\ref{lem:matching-join}. These are the rank and recurrence
+properties used in the proof of the descent. The point-test proof
+uses the same variational zero-trace and nonzero-continuation
+properties; all newly opened domains are inside \(V\), so the
+outer source never changes. It follows that the construction returns
+precisely the smooth scalar list in a finite tree of depth at most
+\(B-c\). As in that theorem, recognizing recurrent results along a
+contact sequence in higher dimension can involve the whole sequence.
+
+There is a spectral stopping rule before the second phase is tested.
+If \(u\) has \(\nu_H\) nodal domains for a scalar filling \(H\), then
+\[
+                       \nu_H+\dim A_H-1\le I .
+\]
+Indeed its nodal restrictions are mutually form-orthogonal at threshold.
+The entire threshold eigenspace on \(V\setminus H\) pairs to zero
+with them by the weak equation. Its intersection with their span
+is just \(\mathbb R u\), since an eigenfunction equaling a fixed
+multiple of \(u\) on one open nodal domain equals that same multiple
+throughout the connected fluid. The sum thus has the displayed
+dimension and still injects under projection onto the strict lower
+modes of \(V\), by the nonempty material.
+A rank-two filling requires \(I\ge c+1\). At equality it must have
+a doublet and all its scalar nodal domains meet \(\partial V\).
+Its material is then exactly \(W_0\) in the collar construction:
+those measured nodal domains are dense in its entire fluid. Thus
+smooth admissibility of this one solid and membership of the second
+conormal in its two-plane decide existence, and any such filling
+is unique. More generally a branch adding \(s\) domains to the
+boundary-reaching ones can support rank two only if \(s\le I-c-1\).
+
+\paragraph{A limit of the regional data.}
+The regional rank-two equations themselves allow any prescribed finite
+number of fillings, even when the first scalar list is already exact.
+In the plane fix \(m\ge1\), \(N\ge1\), and let \(kR\) be the
+\((N+1)\)-st positive zero of \(Y_m\). In \(V=B_R\) prescribe the
+outer Cauchy data of
+\[
+                  u(r,\vartheta)=Y_m(kr)e^{im\vartheta}.
+\]
+The Fourier moments of its two real conormals are a common nonzero
+complex constant times \(\cos(m\varphi),\sin(m\varphi)\) in the
+observation angle \(\varphi\): the constant contains
+\(kY_m'(kR)J_m(kR)\ne0\) by the \href{https://dlmf.nist.gov/10.5.E2}{Bessel Wronskian}. Each of the
+\(N\) disks at the earlier zeros passes.
+
+Indeed every scalar filling for \(g=\partial_ru_{\rm Re}|_{r=R}\)
+agrees with \(Y_m(kr)\cos(m\vartheta)\) throughout its connected
+fluid away from the origin, by continuation from the outer circle.
+The origin cannot lie in the fluid because the field has a nonremovable
+singularity there. It cannot lie on a smooth hidden wall either:
+the exterior contains a fixed open cone at that point, with a ray on
+which \(\cos(m\vartheta)\ne0\), contradicting continuity of the zero
+wall trace. Away from it the zero set consists of concentric circles
+and straight radial rays. At their transverse intersections a
+\(C^1\) wall must continue along the same circle or line, and a line
+cannot close. Thus all boundary components are centered circles;
+connected exterior leaves a single filled disk. This proves the exact
+count for the scalar and complex lists. A unit traveling incident wave
+cannot supply these data in the strict nesting problem: at any of
+those disks its exterior total would continue as the displayed
+\(O(r^{-1/2})\) mode to infinity. The example tests the local problem
+with prescribed Cauchy data.
+
+\subsection{The list determined by one real exterior germ}
+\begin{theorem}\label{thm:one-real-exterior-list}
+Fix a real Helmholtz germ \(f\) throughout the exterior of a ball.
+Suppose that uniformly as \(|x|\to\infty\),
+\[
+ f(x)=\cos(kd\cdot x+\phi)+o(1),\qquad
+ \partial_df(x)=-k\sin(kd\cdot x+\phi)+o(1).
+\]
+Consider all admissible compact one-sided \(C^{1,\mathrm{Dini}}\)
+solids with connected exteriors carrying a real homogeneous
+Dirichlet solution equal to this germ near infinity. These solids
+lie in a bounded cylinder determined by the germ and form a finite
+list. In particular either measured spatial quadrature of the prescribed
+traveling-wave total field has this property, with the appropriate phase.
+\end{theorem}
+\begin{proof}
+
+Indeed choose \(R\) outside the germ ball so that each error is
+smaller than \(1/2\) and \(k/2\), respectively. On a zero of \(f\)
+outside \(B_R\), the cosine has modulus at most \(1/2\); therefore
+\(\partial_df\ne0\). Choose two cosine-maximum heights
+\(t_-<-R<R<t_+\). The entire planes \(d\cdot x=t_\pm\)
+are positive for \(f\), and miss every candidate by continuing
+from infinity on the plane up to any possible first contact.
+If any material lies strictly above the upper plane, maximize
+\(e\cdot x\) there for a unit \(e\perp d\). A maximum \(p\) exists
+since the compact solid misses the plane and hence has positive
+clearance. Its native exterior is reached along \(p+se\), \(s>0\),
+which stays in the remote half-space and misses the solid by maximality.
+A local exterior graph box therefore identifies the germ with the
+native solution near \(p\) on the fluid side. As the boundary has
+normal \(e\), the zero trace forces \(\partial_df(p)=0\), a
+contradiction. Use the same argument below the lower plane.
+If the maximum of \(|x-(d\cdot x)d|\) exceeded \(R\), take a
+maximizing point and let \(e\) be its outward transverse unit
+direction. Its supporting plane \(e\cdot x=e\cdot p>R\)
+again supplies the free ray in the known germ region and the same
+tangent derivative contradiction. This proves confinement to
+\[
+   C=\{t_-\le d\cdot x\le t_+,\quad |x-(d\cdot x)d|\le R\}.
+\]
+
+For any bounded connected open \(X\) containing \(C\), let
+\(q=\min\{\lfloor |C|/v_k\rfloor,N_X^<(k^2)\}\).
+The scalar comparison-tree argument bounds the whole list by
+\(2^q\), and the connected sublist by \(1+q\). In fact every strict
+increase of a joint exterior gives a bounded scalar nodal domain of
+the terminal field in \(C\): outside this closed convex cylinder
+all joint exteriors coincide with the full exterior. The fixed-exterior
+edges use the same separated-component replacements and cost one
+such domain each. One may allow an empty witness if the germ happens
+to extend as an entire solution. All charged domains lie in \(C\),
+so the nodal restrictions cost \(v_k\) each and inject into the
+strict lower eigenspace of \(X\) by unique continuation on the
+open set \(X\setminus C\), even for that empty witness.
+\end{proof}
+
+Suppose now the germ is one measured spatial quadrature of an
+attainable physical total field for a prescribed incident wave.
+From its finite scalar list solve the physical exterior scattering
+problem once for each geometry. Group equal predicted patterns.
+On any chosen open ball \(B\) in the common far exterior, two
+distinct groups have nonidentical real parts of their native fields,
+and likewise nonidentical imaginary parts. Indeed their difference
+is outgoing, and an outgoing solution with a constant real phase
+on an open set has that phase throughout the far exterior by real
+unique continuation. Its outgoing flux is then zero, and Rellich
+uniqueness gives zero difference. A finite union of proper real
+analytic zero sets consequently misses an open dense full-measure set
+of \(B\). Choose a point of that set using the predicted fields
+alone. One real spatial value there of the measured quadrature, or
+one real value of the other quadrature if preferred, identifies the
+entire group of true obstacles. The test uses a fixed incident
+wave. On a far-field aperture the corresponding one-real-number
+test chooses a receiver where the distinct complex pattern values
+differ and a real projection separating those finitely many values.
+
 \begin{thebibliography}{99}
 \small\raggedright
 \bibitem{MM} J. W. Moon and L. Moser,
