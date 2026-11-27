@@ -9563,6 +9563,488 @@ and solves the threshold equation, so it vanishes there. Unique
 continuation on \(V\) proves injectivity. The first inequality and
 the assertions about the remaining walls follow.
 
+\section{Recovering both sides of a crossing enclosure}
+\label{sec:two-wall-colours}
+
+The single-chain search of Theorem~\ref{thm:seed-wall} extends to a
+marked open wall face in every dimension. The point needed in higher
+dimensions is local coincidence at a contact even when the upper wall
+has no assumed chart. As in Theorem~\ref{thm:normal-descent}, \(N_W(p)\)
+is the set of limits of exterior tangent-ball directions at contacts
+approaching \(p\).
+
+\begin{lemma}\label{lem:single-normal-seed}
+Let an admissible \(K\) be contained in a variational match \(W\), and
+let \(p\in K\cap\partial W\). If \(N_W(p)\) is a singleton, the
+two solids coincide in a neighborhood of \(p\).
+\end{lemma}
+\begin{proof}
+Write the singleton as \(\{e_n\}\) in orthogonal coordinates.
+The distance-function cone argument preceding
+Theorem~\ref{thm:normal-descent} is local: all exterior
+nearest-point directions sufficiently near \(p\) lie in any given
+cone about \(e_n\). Monotonicity of the distance on upward lines
+then gives a graph for the wall, with the fluid above it and
+Lipschitz constant tending to zero on shrinking boxes.
+Nesting makes \(e_n\) the outward normal of \(K\) at \(p\).
+Write the two graphs as \(f_K\le f_W\) in a common chart.
+
+Suppose there are base points \(y_j\to p'\) with positive gaps
+\(s_j=f_W(y_j)-f_K(y_j)\). Center coordinates at
+\((y_j,f_K(y_j))\) and dilate by \(s_j^{-1}\). On each fixed
+bounded set the two graphs converge uniformly to parallel planes
+at heights zero and one. This follows from their heights at the
+centers and the vanishing local Lipschitz constants. Use the real
+harmonic lift \(u=e^{kt}\Re U_K\) and include its extra coordinate
+in the dilation about lift height zero. Normalize its zero extension
+to have unit \(L^2\) mass on the rescaled unit ball. The uniform
+boundary doubling estimate at these moving centers
+\cite[Remark~2.5, (2.8)]{KZ} gives, on every fixed ball of radius
+\(R\ge2\), a bound \(C R^a\) for that mass, with the same constants
+for all sufficiently large \(j\). Boundary Caccioppoli bounds the
+zero extensions in \(H^1\) on smaller balls. A subsequence therefore
+converges strongly in local \(L^2\) to a nonzero limit. It vanishes
+below the limiting lower plane, has zero trace there, and is
+harmonic in the open upper half-space by interior convergence.
+Odd reflection gives an entire harmonic function of polynomial
+growth, hence a harmonic polynomial.
+
+Where the upper graph lies strictly above the lower one, the
+native solution for \(K\) vanishes on that graph. Indeed it is
+continuous there and agrees on the upper exterior with the
+zero-trace field for \(W\); the local upper graph is Lipschitz.
+On every fixed rescaled compact base the height gap tends to
+one. Interior convergence therefore makes the limit polynomial
+zero on the entire plane of height one. It is odd across each
+of the two planes by harmonic Cauchy uniqueness. Thus it has
+period two in the normal variable. A polynomial with that period
+is independent of the variable, and its zero trace at height zero
+makes it zero everywhere. This contradicts its unit mass.
+\end{proof}
+
+\begin{theorem}\label{thm:seed-face-all-dimensions}
+Let \(y\) lie on a relatively open one-sided \(C^1\) face of any
+variational matching upper solid \(W\). For admissible submatches
+owning \(y\), the whole material component through \(y\) has at most
+one possible shape. A single descending chain with at most \(h(W)\)
+strict steps recovers it or rejects the seed. At successful
+geometric termination it is an isolated component of the terminal
+upper solid. In general dimension a step can use an infinitely
+recurring result of exact point tests.
+\end{theorem}
+
+\begin{proof}
+At each upper solid retain the original germ at \(y\). A lower owner
+coincides there with the original wall by local nested contact, so
+any intermediate upper solid containing that owner must coincide
+with the germ as well. Reject if it does not. Let \(T\) be the
+connected component through \(y\) of the open regular \(C^1\)
+one-sided wall locus. An owner coincides throughout \(T\): the
+coincidence set is closed in \(T\), and open by the local argument
+of Lemma~\ref{lem:upper-inherits}. If \(T\) is compact, it is a
+connected closed embedded hypersurface. The connected exterior is
+on its unbounded side by separation. The closure of its bounded
+side is therefore material and its exterior collar separates it
+from all remaining material. The same argument for any owner gives
+this same whole component. Check the required wall regularity.
+
+Otherwise take \(p\in\overline T\setminus T\). The continuous
+outward normals on \(T\) must have a unique limit at \(p\) for an
+owner to exist, since \(p\) belongs to its wall. Call this necessary
+limit \(n\). The point \(p\) itself is outside the regular wall
+locus, as a regular neighborhood meeting \(T\) would belong to
+\(T\). By Lemma~\ref{lem:single-normal-seed}, a singleton
+\(N(p)\) would exclude the owner. Otherwise choose any direction
+in \(N(p)\) different from \(n\), and exterior ball contacts
+\((x_j,n_j)\) tending to this point and direction. Each seed owner
+avoids every point of a tail: ownership would force its normal at
+\(x_j\) to be \(n_j\). As in Theorem~\ref{thm:normal-descent},
+replace the current solid by any one \(R_{x_j}\) recurring
+infinitely often, rejecting if there is none. For each seed owner
+all sufficiently late tests are defined and contain it, with
+only finitely many matching upper solids possible between it and
+the current solid. Thus every recurring choice preserves all seed
+owners. Every such step strictly reduces \(h\), proving termination.
+
+A connected owner exists precisely when the recovered component
+alone is admissible and has far field \(F\). For disconnected owners
+reject an upper solid with infinitely many components by
+Theorem~\ref{thm:required-components}. Otherwise the product in
+Theorem~\ref{thm:full-source-product} gives all owners by requiring
+the recovered component in full and allowing the passing fillings
+on the other components.
+\end{proof}
+
+\begin{theorem}\label{thm:pair-colours}
+Let \(W\) be the filled join of two admissible candidates. On any
+nonsmooth material component \(P\) of \(W\), form the graph of the
+connected regular boundary faces, with an edge across each
+transverse switch. This graph has precisely two colour classes,
+unique up to exchange. For each colour there is one determined
+collection of whole exposed obstacle components, obtainable by
+Theorem~\ref{thm:seed-face-all-dimensions} from one mark per face,
+identifying repetitions. Every pair generating \(W\) has to
+supply one complete colour class from each member on \(P\).
+Conversely, any two local fillings supplying opposite complete
+classes cover \(\partial P\).
+
+More precisely, compute the local lists of
+Theorem~\ref{thm:full-source-product}. On a nonsmooth component
+\(P\) let \(a_P,b_P\) count the local fillings containing all faces
+of the first and second colour, respectively. On a component \(Q\)
+with admissible wall let \(f_Q\) count all local fillings.
+The number of distinct unordered admissible pairs whose join is
+exactly \(W\) is
+\[
+ \frac12\left(
+    \prod_{Q}(2f_Q-1)\prod_{P}2a_Pb_P
+           -\mathbf 1_{\{W\ \mathrm{admissible}\}}\right).
+\]
+\end{theorem}
+\begin{proof}
+A component \(P\) of the Lipschitz solid has connected interior and
+connected exterior. Its boundary is connected. Indeed each connected
+compact boundary hypersurface separates space, and the connected
+interior and exterior must occupy opposite sides. No other boundary
+component could then be in the closure of both. The local two-wall
+description in Section~\ref{sec:joint-frontier} gives finitely many
+transverse edge components, each locally separating two regular faces.
+Consequently their adjacency graph is connected. For example,
+paths between interior face marks on the Lipschitz boundary may be
+chosen to cross the finite collection of edge manifolds transversely
+in their local product charts.
+
+At a regular face a lower candidate owning one point owns the whole
+face by local nested contact. At a switch no single candidate can
+own both adjacent faces, since their limiting tangent planes differ.
+For any generating pair the frontier formula requires coverage of
+every face. Thus its labels at each edge are forced to be opposite
+and singly owned. Graph connectedness propagates the labels to every
+face and makes the two-colouring unique up to exchange. The seed
+theorem identifies each full owned material component, independently
+of which generating pair is chosen. Conversely opposite complete
+fillings cover the closed boundary by taking closures of the faces.
+
+On an admissible component \(Q\) contact forces the whole component
+by the nested contact lemma, so a covering pair has at least one
+full local filling. That filling passes: the product theorem's
+component potential on \(E_Q\) has the required trace and partial
+far field when \(Q\) itself is used. There are \(2f_Q-1\) ordered
+choices. At a nonsmooth component the two complete classes of
+fillings are disjoint, and give \(2a_Pb_P\) ordered choices.
+The independent products cover \(\partial W\). Conversely covering
+that boundary forces the filled join to be \(W\), as a point of its
+connected exterior inside \(W\) would have to cross the covered
+boundary to reach infinity. The only possible diagonal pair is
+\((W,W)\), exactly when \(W\) is admissible.
+\end{proof}
+
+At the minimal crossing enclosure of Theorem~\ref{thm:minimal-pair-join}
+there is just one nonsmooth component. Thus the enclosure and its
+measured field specify the two collections of exposed components
+without first knowing either candidate. For each colour, remove its
+recovered components from the interior of the varying component
+and apply the room test following Corollary~\ref{cor:minimal-join-source-gap}.
+If every remaining region on that side has at most two strict lower
+modes, the recovered components together with the unchanged outside
+components are the only possible candidate on that side. Its full
+far field can be tested directly. A single such region with
+multiplicity less than two at \(k^2\) already excludes the proposed
+colour when it has at most two strict lower modes. All these statements
+are exact-data tests on a specified enclosure.
+
+
+For connected incomparable candidates the recovery simplifies further.
+Their solids must meet: if they were disjoint, their full outgoing
+fields would glue on their connected common exterior to give an
+entire outgoing field with nonzero far field. Their filled union is
+connected. It cannot be admissible, since each proper candidate
+would then miss its whole boundary by smooth nested contact. At
+any switch take just one marked face of each colour. Each recovered
+whole component is now a full candidate. Thus a given enclosure
+can be the join of at most one unordered pair of connected
+incomparable candidates, and two seed chains followed by two
+forward checks identify that pair when it exists. For a proposed
+enclosure one checks also that the recovered pair has that join.
+In particular an antichain of \(s\) connected candidates supplies
+\(\binom{s}{2}\) distinct nonsmooth variational enclosures.
+
+\paragraph{Where a further connected candidate can touch.}
+Let \(W=D\vee K\) for connected incomparable candidates and let \(p\)
+be a switch with outward face normals \(n_1,n_2\). Take the leading
+homogeneous harmonic polynomials of real quadratures of the common
+field at \(p\), as determined from the open exterior cone. The
+boundary expansion on either smooth owner gives the same polynomials
+by equality on that cone. Use spatial polynomials: the lift
+\(e^{kt}\) does not affect the leading term, as follows by comparing
+lift heights on the open cone. Any further connected candidate
+inside \(W\) touching \(p\) must have a unit outward normal \(n\)
+in the \emph{interior} of the arc of positive combinations of
+\(n_1,n_2\) on the unit sphere in their span. Each leading
+polynomial must vanish identically on \(n^\perp\). For each
+permitted normal at \(p\) there is at most one such connected candidate.
+
+Indeed a tangent direction strictly in the exterior half-spaces of
+both faces is fluid for the lower candidate. Its normal must have
+nonnegative pairing with that whole cone. By elementary cone duality
+it is a nonnegative linear combination of the two face normals.
+At an endpoint, equal-normal contact with the face owner identifies
+the entire candidate. The same argument identifies any two connected
+lower owners with the same intermediate normal: their local common
+fluid epigraph meets \(E_W\). Finally the lower candidate's expansion
+agrees on the exterior cone with the measured expansion and vanishes
+on its own tangent plane. This proves the assertions. Each nonzero
+polynomial has only finitely many distinct hyperplane factors.
+
+In the plane write the exterior opening as \(a_p\pi/b_p\) in lowest
+terms. Choose a real basis of phases with distinct vanishing orders
+\(m_1,m_2\) at \(p\), by cancellation of proportional planar leading
+terms if necessary. Both are multiples of \(b_p\). Relative to the
+first wall line the two leading harmonics are multiples of
+\(r^{m_i}\sin(m_i\theta)\). The common zero lines are spaced by
+\(\pi/\gcd(m_1,m_2)\). The arc of candidate normals has width
+\((b_p-a_p)\pi/b_p\) and both endpoints already occur. Hence there
+are at most
+\[
+               e_p=(b_p-a_p)\,\frac{\gcd(m_1,m_2)}{b_p}-1
+\]
+further connected candidates touching that switch. If \(W^\dagger\)
+is the greatest buried match from Corollary~\ref{cor:buried-list},
+with an empty list when absent, the finite set of switches gives
+\[
+             L_c(W)\le 2+L_c(W^\dagger)+\sum_p e_p .
+\]
+Every connected candidate other than \(D,K\) misses all open faces,
+since face contact would identify one of their whole components.
+It is therefore buried or touches at least one switch. In any
+dimension, if the hyperplane test eliminates all intermediate
+directions at every switch, there is the exact decomposition into
+\(D,K\) and the connected candidates in \(W^\dagger\). In particular
+failure of the buried-match test then certifies precisely two
+connected candidates in \(W\), without assuming minimality.
+
+The local Helmholtz equation allows both colour choices without giving
+a rounded third wall. For example take \(a,b>0\) distinct with
+\(a^2+b^2=k^2\). The real functions
+\[
+              \sin(ax_1)\sin(bx_2),\qquad
+              \sin(bx_1)\sin(ax_2)
+\]
+are independent solutions. Near the origin their joint zero set is
+precisely \(\{x_1x_2=0\}\). Both continue through the two crossing
+planes, yet a smooth zero hypersurface following one of the planes
+cannot switch to the other there. This example tests only the local
+equations. Eliminating such a pair by a global argument can still
+use the prescribed incidence and the radiation condition.
+
+\subsection{When a third candidate is needed to generate the enclosure}
+Let $D_1,\ldots,D_m$ be an irredundant family of admissible generators of
+its join $V$, with $m\ge3$: deleting any one member strictly reduces the
+join. Put $H_i=\bigvee_{j\ne i}D_j$. Then the solid
+\[
+ M=\overline{\operatorname{int}\bigcap_{i=1}^m H_i}
+\]
+is a variational match. There exist distinct bounded chambers $A_1,\ldots,A_m$
+of $U_M$ in $V^\circ$ such that $A_i$ meets $D_i^\circ$ and misses every other
+$D_j$. The chamber vectors at $M$ of the smooth candidates $D_1,\ldots,D_m$,
+restricted to these $m$ rows, form the identity matrix. Consequently
+\[
+       r_M\ge m,\qquad b(M)-b(V)\ge m,\qquad h(V)\ge m .
+\]
+The interval of variational matches $[M,V]$ contains a copy of the Boolean
+join semilattice on $m$ generators.
+
+Indeed $H_i$ and $H_j$ both contain $D_\ell$ for $\ell\notin\{i,j\}$.
+Theorem~\ref{thm:pairwise-lower} gives their entire family's greatest
+common match $M$. A proper $H_i$ misses a point $p_i$ of $\partial V$.
+For instance a path from $V^\circ\setminus H_i$ to infinity in $E_{H_i}$
+must cross $\partial V$. By the finite-join frontier formula $p_i\in D_i$.
+In a ball missing $H_i$ choose a point in $D_i^\circ$ where $U_M\ne0$.
+Its native chamber $A_i$ lies in $E_{H_i}$ since $M\subseteq H_i$,
+and in $V^\circ$ since the chosen point lies there
+(Lemma~\ref{lem:matching-join}). If $j\ne i$ then
+$D_i\subseteq H_j$, so $A_i\subset H_j^\circ$. In particular these
+chambers are distinct. In $M\vee D_i$ the bit of $A_i$ is one, and
+$M\vee D_j\subseteq H_i$ makes this bit zero for $j\ne i$. The smooth
+rivals $D_i$ satisfy the sheet equations in Theorem~\ref{thm:sheet-rank}.
+The chamber, volume, and spectral budgets in
+Corollary~\ref{cor:buried-list} apply to $M\subseteq V$.
+For a subset $S$ let $J_S=M\vee\bigvee_{i\in S}D_i$, with $J_\varnothing=M$.
+If $i\notin S$, then $J_S\subseteq H_i$; if $i\in S$ it contains $D_i$.
+The $m$ selected bits therefore distinguish all subsets. Moreover
+$J_S\vee J_T=J_{S\cup T}$, and $J_{\{1,\ldots,m\}}=V$.
+
+There are simultaneous witnesses at the actual candidates as well.
+For fixed \(j\), each \(A_i\), \(i\ne j\), lies in \(E_{H_i}\).
+Both \(D_j\) and \(M\) lie in \(H_i\), so these are whole native
+chambers of \(D_j\) with exactly the same physical fields. At
+reference \(D_j\) the joins with the other \(D_\ell\) again give
+an identity matrix on those \(m-1\) chambers: the join lies in
+\(H_i\) when \(\ell\ne i,j\), and contains \(D_i\) when
+\(\ell=i\). Hence, simultaneously for every \(j\),
+\[
+             r_{D_j}\ge m-1,\qquad b(D_j)-b(V)\ge m-1.
+\]
+
+In particular every finite family has a subfamily of at most
+$\max\{2,h(V)\}$ generating its own join $V$. If $h(V)\le2$, two of
+its members suffice (one for a singleton). If all three pair joins of
+a triple are strictly smaller than the common join, then
+$\lambda_9^D(V^\circ)\le k^2$. The same conclusion holds with the local
+allowance $b(M)-b(V)$ in place of $h(V)$.
+
+If $M^\circ$ meets every material component of $V$, the strict count improves to
+\[
+       N^<_{V^\circ}(k^2)\ \ge\ 3m+N^<_{M^\circ}(k^2).
+\]
+Indeed use the simple ground state and both native threshold phases on
+each $A_i$, together with all strictly lower modes of $M^\circ$, extending
+by zero to $V^\circ$. The supports are disjoint, and the form at threshold
+is nonpositive on their direct sum. A vector with zero projection onto
+the strictly lower spectrum of $V^\circ$ must be a threshold eigenfunction
+or zero. The threshold form can vanish on the chosen space only if all
+strict modes, including all those from $M^\circ$, have zero coefficients.
+The resulting combination vanishes in an open subset of each connected
+component of $V^\circ$ and hence everywhere. This proves injectivity.
+The condition holds automatically for connected $V$, since $M$ is a
+nonempty regular closed match for a nonzero pattern.
+
+In particular, take the isolated pair \(D,K\) in \(W\) and any third
+candidate \(H\) outside it. Put \(V=W\vee H\). If
+\(\lambda_9^D(V^\circ)>k^2\), then \(V=D\vee H\) or \(V=K\vee H\).
+Indeed \(V\) differs from \(D\vee K\), and the other two joins
+cannot both be proper by the three-generator bound. Thus a proposed
+enlargement whose frontier cannot come from two smooth candidates
+also fails this spectral test when its ninth eigenvalue is above threshold.
+
+\paragraph{A smallest enclosure of three.}
+Suppose at least three admissible candidates lie in a verified enclosure.
+Among joins of three distinct enclosed candidates choose an inclusion-minimal
+$V$. Every proper matching subenclosure contains at most two candidates,
+and $3\le |\mathcal L(V)|\le4$.
+
+If $V$ is admissible, let $f_i$ be the numbers of local fillings of its
+material components, so $|\mathcal L(V)|=\prod_i f_i$. On every component
+with $f_i>1$, every proper filling misses its whole outer wall by nested
+contact. Thus all $(f_i-1)\prod_{j\ne i}f_j$ candidates using a proper
+choice there have a proper join: they avoid a common point of $\partial V$.
+That expression is at most two. The only possibilities are a single
+three-choice component, or two independent two-choice components, with
+every remaining component mandatory in full.
+
+If $V$ is not admissible, its frontier has a point $p$ with at least
+two different limiting exterior ball normal directions, as follows from
+the finite-join graph description in Section~\ref{sec:joint-frontier}.
+For each of $t\ge2$ such directions choose a realizing contact sequence.
+Since the admissible list is finite, pass to a subsequence on which the
+subset of candidates owning the contact point is constant, say $S_a$.
+All candidates outside $S_a$ avoid one fixed contact on its sequence.
+Their join is proper by the frontier formula, so there are at most two of
+them. The sets $S_a$ for different normals are disjoint: a candidate
+owning the sequence contains $p$ on its wall and its unique outward
+normal there is the sequence's limiting direction. Hence, with
+$L=|\mathcal L(V)|$,
+\[
+                    t(L-2)\le L.
+\]
+This gives $L\le4$, or $L=3$ whenever three limiting directions occur
+at a single point. For $L=4$ the two owner groups at every such point
+are complementary pairs. Each pair has a proper join, since both members
+avoid a contact from the other group. Each is a minimal pair join in the
+sense of Theorem~\ref{thm:minimal-pair-join}: it contains its own two
+candidates and cannot contain three. Furthermore both members of a
+group carry the same whole material component: they touch $p$ with equal
+outward normal, and their connected local common epigraph meets $E_V$
+at $p$. The equal-normal patch argument of Section~\ref{sec:joint-frontier}
+identifies the component. Thus at most two of these four candidates can be
+connected.
+
+
+The enclosure count generalizes. If \(V\) is inclusion-minimal among
+the joins of \(t\ge2\) distinct candidates in a fixed search region,
+then
+\[
+                        t\le |\mathcal L(V)|\le2(t-1).
+\]
+For nonsmooth \(V\) the same contact sequences give
+\(s(L-t+1)\le L\) for \(s\ge2\) distinct limiting directions at
+one point, since at most \(t-1\) candidates can avoid one contact.
+For admissible \(V\), any variable component with \(f\ge2\) passing
+local choices gives \(L(1-1/f)\le t-1\) by removing its whole
+filling. This yields the bound. Equality in this admissible case
+requires every variable component to have two choices, so \(L\)
+is then a power of two. If only connected candidates are being
+counted, exact intermediate counts can be attained: from the join
+of all connected candidates in the search region remove the sole
+owner of an exposed open face and take the join of the rest.
+Distinct connected owners cannot share such a face by
+Lemma~\ref{lem:patch}. The removed owner misses the new list
+because it has a point outside the smaller join, and no previously
+excluded candidate can enter. Iterating gives enclosures containing
+each prescribed positive number of connected candidates up to the
+initial count. Disconnected candidates may also lie in these enclosures.
+
+\paragraph{Counting rivals giving a smooth enlargement.}
+Let $W$ be any variational reference with at least one admissible submatch $D$,
+and let $J=W\vee K\supsetneq W$ be an admissible enlargement arising from
+some admissible candidate. For the components $P$ of $J$ write $f_P$ for
+their filling counts in Theorem~\ref{thm:full-source-product}. Then exactly
+\[
+       \prod_{P\subseteq W}f_P
+\]
+admissible candidates have this same join with $W$, counting disconnected
+ones. This number is at most $|\mathcal L(W)|$.
+
+For each $P\not\subseteq W$, a path in $E_W$ from $P^\circ\setminus W$
+to infinity crosses $\partial P$ outside $W$. By the frontier formula $K$
+contains that point. Nested contact with $J$ forces $K$ to contain $P$ whole.
+Conversely, use these whole $P$ on every changed component and any passing
+fillings on the other components. The resulting $K'$ is an admissible
+submatch of $J$, and $W\cup K'=J$, proving the exact product count.
+Replacing all the changed components with the choices of $D$ embeds this
+fiber into $\mathcal L(W)$.
+
+For an isolated nonsmooth pair enclosure $W$ from
+Theorem~\ref{thm:minimal-pair-join}, the product is one. Its varying
+component $Q$ has an exposed transverse switch. It is contained in a
+component of $J$ not contained in $W$, since on a whole unchanged
+component $W$ and $J$ agree and the latter's wall is smooth. Both
+members in $W$ agree off $Q$, so the image of the preceding injection
+has one member. If every nonzero chamber vector at $W$ remaining after
+the necessary tests gives an admissible fill, the entire admissible
+fiber has size at most $1+2^{r_W}$ for a nonsmooth isolated pair
+enclosure and at most $2^{r_W+1}$ for a smooth one. In particular
+$r_W\le1$ bounds the full list by three or four, respectively, under
+this smooth-enlargement test. Any ruled-out vectors may be omitted
+before taking the count.
+
+If \(W\) is the nonsmooth isolated enclosure and \emph{every} realized
+strict enlargement \(W\vee K\) is admissible, the stronger global
+bound is
+\[
+                         |\mathcal F(F)|\le 2+r_W .
+\]
+To see this, let \(J=W\vee K\) and let \(P\) be the component of
+\(J\) containing the switching component \(Q\) of \(W\). Then
+\(P\not\subseteq W\), since otherwise \(P=Q\) would have a smooth wall.
+If another component \(P'\) of \(J\) extended outside \(W\), the
+component product on \(J\) would allow the full \(P'\) to replace
+the filling there in a fixed \(D\in\mathcal L(W)\), leaving \(D\)
+elsewhere. Its join with \(W\) would be \(W\cup P'\). Indeed the other
+components of \(W\) outside \(P'\) and \(P'\) are separated solid
+components with connected complements. Their finite union still has
+connected complement, by the collar argument of
+Theorem~\ref{thm:hidden-rival-branch}. This strict enlargement
+retains the nonsmooth component \(Q\), a contradiction.
+Hence \(P\) is the sole component extending outside \(W\), and
+\(J=W\cup P\). Every candidate giving this enlargement has \(P\)
+whole. The preceding count makes that candidate unique for \(P\).
+The first-hit component labels from Theorem~\ref{thm:sheet-rank}
+meet every outside candidate as whole components extending beyond
+\(W\). Since \(P\) is the only such component, each outsider uses
+a different one of at most \(r_W\) labels. The two candidates inside
+\(W\) give the stated bound.
+
 \begin{thebibliography}{99}
 \small\raggedright
 \bibitem{Bollobas} B. Bollob\'as,
