@@ -5418,6 +5418,513 @@ distinct from the first two, as seen by testing \(D_1\) and \(D_2\).
 The three bits, in the indicated order, can only be \(000,101,011\).
 Counting the free remaining coordinates proves the second bound.
 
+\section{A single continued trajectory meets the entire list}
+\label{sec:sphere-flow}
+
+Choose a sphere \(S_R=\partial B_R\) so large that its inner collar
+lies in the known far exterior and \(|U|>1/2\) there, with \(H_F\)
+strictly inside the collar's inner boundary. Take an entire Helmholtz
+test \(v\), including its constant phase, with
+\(P=\Re\Lambda_F(v)>0\). With the outward radial normal, Green's
+identity gives \(\int_{S_R}X_0\cdot\nu\,dS=P\), where
+\(X_0=\Re(v\nabla U-U\nabla v)\).
+Prescribe any smooth \(f\ge0\) on \(S_R\) of integral \(P\), and
+set \(d\phi=f\,dS\). In particular the launches can be confined to
+any open patch or taken uniform on the entire sphere.
+
+There is a smooth divergence-free correction \(Y\) supported in
+a thin annulus about \(S_R\) such that \(X=X_0+Y\) has outer normal
+component \(f\). Indeed set
+\(\eta(\omega)=f(R\omega)-X_0(R\omega)\cdot\omega\), solve
+\(\Delta_{\sphere}b=\eta\) using the zero mean, and take a smooth
+radial cutoff \(\chi\) in the annulus with \(\chi(R)=1\). In physical
+radial and tangential components use
+\[
+ Y_r=(R/r)^{n-1}\chi(r)\eta(\omega),\qquad
+ Y_{\rm tan}=-R^{n-1}r^{2-n}\chi'(r)\nabla_{\sphere}b(\omega).
+\]
+The polar divergence formula gives the assertion. The same correction
+is used on all continuations and vanishes near every physical wall.
+
+Launch \(\dot x=-X(x)\) at \(y\) with \(f(y)>0\), continuing the
+field germ along the orbit. Count an encounter when the continued
+complex field crosses a regular zero hypersurface transversely.
+Allow one additional contact for a finite terminal nonextension with
+a limiting point and zero limiting field. Write \(n_T(y)\) for this
+count up to time \(T\), stopping at a first outer return. An
+unclassified termination can conservatively be assigned infinite
+count. In measure statements one may use any measurable upper
+bound for the observed counts. For the counts themselves the
+assertions hold outside a launch-null set, with outer measure
+for a set whose measurability is unspecified. The frequency,
+incidence and measured pattern stay fixed throughout.
+
+\begin{theorem}\label{thm:sphere-first-flow}
+For \(\phi\)-almost every launch, a single finite trajectory prefix
+first meets every candidate, each from its own exterior. It contains
+only finitely many total-field zeros. At coincident first hits the
+candidates share an entire material component. In particular the
+whole connected list leaves distinct first-contact marks on this
+one prefix.
+
+For any nonempty subfamily \(D_1,\ldots,D_r\), let \(s\) be the
+minimum number of distinct material components required to choose
+at least one from each member. For \(x\in B_R\), let \(m_{\mathrm{nat}}(x)\) be
+the number of distinct native field germs among members fluid at
+\(x\). Put \(V=\int_{B_R}m_{\mathrm{nat}}(x)\,dx\). Then
+\[
+ \phi\{n_T\ge s\}\ \ge\ P-V/T,\qquad
+ s\le\mathop{\rm ess\,inf}_{\phi} n_\infty ,\qquad
+ V\le |B_R\cap\A_F|+r|H_F|-\sum_{i=1}^r |D_i|.
+\]
+For pairwise disjoint component lists, including any connected
+subfamily, \(s=r\) and
+\[
+   \int_{S_R}\min\{n_T,r\}\,d\phi
+       \ \ge\ rP-T^{-1}\sum_{i=1}^r |B_R\setminus D_i| .
+\]
+\end{theorem}
+
+\begin{proof}
+For \(D_i\) follow the corrected native flow until its first wall
+contact, at time \(\tau_i\). In the common far collar the backwards
+field points inward or tangentially at the guard. Once inside it
+cannot return to the guard in finite time: the positive inward
+distance there has derivative at least minus a constant times that
+distance, by smoothness. In the native exterior the stopped tube
+is injective by uniqueness and has volume element \(d\phi\,dt\)
+by incompressibility. Hence
+\(\int\tau_i\,d\phi\le|B_R\setminus D_i|\).
+Finite-time terminations have limiting points by bounded native
+speed, and an interior endpoint would extend the orbit. At the wall
+the correction vanishes and the native field is normal. The
+zero-speed cutoff estimate of Corollary~\ref{cor:shell-flux}
+discards a null set of tangential endpoints. Thus almost every
+launch reaches \(D_i\) transversely in finite time.
+
+Intersect these full-measure sets over the finite list. Each
+precontact path carries its native germ, so uniqueness of continuation
+and of the interior flow makes them prefixes of one orbit, up to
+their respective stops. Break ties for the latest first hit by index.
+The whole prefix up to that time is native to this last member.
+At an earlier stop its analytic germ agrees on the first-hit wall's
+local fluid side by continuation from the common incoming path.
+Its trace vanishes on the wall, and its nonzero conormal supplies
+a regular sheet. At a transverse final stop the same reasoning
+applies if the germ extends, and otherwise the terminal mark applies.
+Two coincident first hits lie on the unbounded common exterior
+frontier. The shared nonzero limiting vector fixes the same outward
+normal on both walls, hence the same entire material component by
+the equal-normal frontier argument and Lemma~\ref{lem:patch}.
+In the interior of the prefix every total-field zero is outside
+the correction and obeys
+\(\frac{d}{dt}\Re(vU)=-|X_0|^2<0\) there: a nonstationary orbit
+cannot reach a smooth field's equilibrium in finite time. This
+derivative also has a strictly negative one-sided limit at the final
+transverse stop. The prefix starts in nonzero fluid, so compactness
+and isolation give only finitely many zeros on it.
+
+For the stated subfamily, put \(\tau=\max_i\tau_i\). Partition
+the launches according to the latest member. Their tubes up to
+\(\tau\) together cover a spatial point at most \(m_{\mathrm{nat}}(x)\) times:
+if two histories reach the same point with the same native germ,
+continuing the smooth flow backwards recovers the same history to
+the guard. One cannot encounter the guard earlier on the other
+history. The injection on each individual tube and its volume
+element thus give \(\int\tau\,d\phi\le V\). Germ equality is
+constant on each connected component of a pair's common fluid
+by unique continuation, so the multiplicity is measurable.
+On \(\A_F\) all members share one germ. On \(H_F\) count at most
+one per fluid member, giving the displayed upper bound on \(V\).
+By time \(\tau\) the distinct first-hit components meet every
+member's list. The first inequality follows from Markov's inequality.
+For pairwise disjoint lists the number of members reached by \(T\)
+is at most \(\min\{n_T,r\}\). Sum the individual estimates
+\(\phi\{\tau_i>T\}\le |B_R\setminus D_i|/T\).
+\end{proof}
+
+\subsection{The cost of passing one candidate before another}
+\label{sec:ordered-phase}
+
+Take a real entire Helmholtz solution \(v\) and choose a constant
+\(\alpha\), \(|\alpha|=1\), such that
+\(P=\Re(\alpha\Lambda_F(v))>0\). Such tests exist because the real
+and imaginary parts of the plane waves span their complex linear
+combinations and the measured pattern is nonzero. On each continued
+germ write \(u=\Re(\alpha U)\). Off the exterior correction annulus
+the field used in Theorem~\ref{thm:sphere-first-flow} is now real:
+\[
+  X_0=v\nabla u-u\nabla v,\qquad
+  E(u,v)=\frac{|X_0|^2}{u^2+v^2}.
+\]
+Set the density to zero at simultaneous zeros. It is bounded by
+\(|\nabla u|^2+|\nabla v|^2\). Write \(\mathcal E_D(v,\alpha)\) for
+the integral of this density over all bounded chambers of \(D\).
+
+\begin{theorem}\label{thm:ordered-phase}
+For any \(r\) candidates \(D_i\) with pairwise disjoint lists of
+material components,
+\[
+  \sum_{i=1}^r \mathcal E_{D_i}(v,\alpha)\ \ge\
+                       \pi P\binom r2 .
+\]
+If these are proper submatches compactly contained in a matching
+admissible \(W\), the right side improves to \(\pi P\binom{r+1}{2}\),
+using only chambers of the \(D_i\) inside \(\interior W\).
+For a verified admissible \(K\) and \(r\) distinct connected matches
+strictly enclosing it, one has \(\mathcal E_K(v,\alpha)\ge r\pi P\).
+Even a single disconnected strict enclosure requires
+\(\mathcal E_K(v,\alpha)\ge\pi P\).
+\end{theorem}
+\begin{proof}
+Fix a launch meeting every member transversely. For a pair with
+\(\tau_i<\tau_j\), continue on the native trajectory of \(D_j\)
+from its first contact with \(D_i\) to the next zero of the
+\emph{complex} field. This next zero occurs by \(\tau_j\).
+In between, the trajectory lies in one bounded chamber of \(D_j\):
+its initial points are in the material interior of \(D_i\), which
+the common unbounded chamber cannot meet. This whole arc misses
+the correction annulus. Its endpoints have \(u=0\) and \(v\ne0\),
+since \(X_0\ne0\) at a transverse stop or an interior encounter.
+There is no simultaneous zero of \(u,v\) on the arc, since the
+nonstationary native flow cannot reach an interior equilibrium.
+A continuous argument therefore satisfies
+\[
+       \frac{d}{dt}\arg(v+i u)=-E(u,v).
+\]
+It decreases strictly, and its two endpoint values are multiples
+of \(\pi\). The integral in time is at least \(\pi\). For each
+fixed \(j\), distinct earlier first hits give time intervals with
+disjoint interiors because every first hit is a complex zero.
+The native flow tube of \(D_j\) has volume element \(d\phi\,dt\)
+and is injective before \(\tau_j\). Integrating the order of the
+first hits over the launches assigns each unordered pair once.
+
+For the inner list adjoin \(W\), whose first stop precedes all the
+others. A chamber charged just inside its wall cannot leave
+\(\interior W\). The chambers charged by the other pairs also lie
+in \(\interior W\) by Lemma~\ref{lem:matching-join}, since each
+contains material of a submatch. For the enclosing list keep only
+the pairs whose later stop is \(K\). Distinct connected enclosures
+have distinct first-hit times. This also proves the assertion for
+one enclosure with any number of components.
+\end{proof}
+
+More information survives before integration over angles. On each
+charged arc every projective angle other than zero is attained in
+its interior. In particular the arc crosses \(v=0\), and for each
+real \(a\ne0\) it crosses \(u=a v\) with \(v\ne0\) and
+\(\nabla(u-a v)\ne0\). At such a crossing the absolute normal
+flux equals \(|v|\,|\nabla(u-a v)|\). Thus a proposed trajectory
+between two distinct first hits must exhibit all these intermediate
+values on a single nonzero chamber arc. For
+\(v=\cos(ke\cdot x-t)\) it must meet the corresponding stack of
+known parallel planes there. A trajectory can reenter the far
+annulus elsewhere; monotonicity is only used on the charged arc.
+
+On a whole smooth shell \(C=W^\circ\setminus K\), the absolute
+flux through the complete level \(u=a v\) is the same for all
+\(a\ne0\). For example, take a real standing plane wave \(v\). Then
+\[
+ \int_{C\cap\{u=a v\}} |v|\,|\nabla(u-a v)|\,dS
+      =\int_{C\cap\{v=0\}} |u|\,|\nabla v|\,dS .
+\]
+The integrals use the regular parts of the zero sets. For two real
+Helmholtz solutions \(w=u-a v\) and \(v\), apply Green's identity
+to their moduli using
+\((\Delta+k^2)|w|=2|\nabla w|\,dS|_{\{w=0\}}\), and likewise for
+\(v\). This identity follows by smoothing the absolute value, or
+integrating on the two sign sets. On the boundary \(u=0\), so the
+remaining boundary term is
+\(-\operatorname{sgn}(a)\int_{\partial C}v\partial_\nu u=0\)
+by the original Helmholtz equations. At a wall zero of \(v\) both
+moduli have zero trace there. The level integrals on the whole shell
+thus give the same cut cost; the trajectory assertion locates those
+levels in each individual interval between first contacts.
+
+There is a bound in which each distinct bounded chamber with its
+native field contributes only once. Let \(S\) be the resulting sum
+of integrals of \(E(u,v)\) for an arbitrary finite family, and let
+\(s\) be its minimum number of material components meeting all
+members' component lists. Then
+\[
+                         S\ge (s-1)\pi P .
+\]
+Indeed on the prefix to the latest first hit, successive distinct
+first-hit times supply at least \(s-1\) disjoint charged arcs.
+Two launches passing through the same point in the same chamber
+with the same germ have identical backwards histories to the
+launch sphere, as in Theorem~\ref{thm:sphere-first-flow}. Integration
+therefore uses every spatial point of every labeled chamber at
+most once. An upper bound for \(S\) may instead sum all retained
+bounded continuations of Section~\ref{sec:rough-count}, retaining
+the actual complex germs. If this bound is less than \(\pi P\),
+every admissible candidate shares one fixed whole material
+component. In the presence of a connected realization \(K\), all
+realizations are then \(K\) with any disjoint selection of detached
+connected zero-wall solids of \(U_K\), as in
+Section~\ref{sec:full-source-product}.
+
+\paragraph{A bound from one verified wall.}
+For a verified connected \(K\), let \(A_K\subset\partial K\) be
+the relatively open part where its native total field extends
+as a Helmholtz solution across the wall. Put
+\[
+ a_K=\int_{A_K}(v\partial_\nu u)_+\,dS,\qquad
+ p_K=(P-a_K)_+ .
+\]
+Launches that first hit \(K\) outside \(A_K\) have flux at least
+\(p_K\). Indeed the first-arrival measure is bounded by
+\((v\partial_\nu u)_+\,dS\). To see this in a wall graph set
+\(h=x_n-g(x')>0\) on the fluid side. On a final descent from
+\(h=\epsilon\) to the wall, the integrated positive decrease of
+\(h\) is at least \(\epsilon\). Use a nonnegative continuous test
+near the endpoint, integrate over the injective tube, and divide
+by \(\epsilon\). Fatou's lemma and continuity of the native first
+derivatives give the asserted bound from the limit of the integral
+of \((X_0\cdot\nabla h)_+\) over \(0<h<\epsilon\), divided by
+\(\epsilon\). Use a chart partition for the whole wall.
+
+At such a nonextendible first hit every candidate without a
+component in common with \(K\) must already have been hit.
+Otherwise its native field would extend the germ there, or its
+simultaneous stop would give a shared component. Thus for the
+whole connected list of size \(L_c\),
+\[
+                  (L_c-1)\pi p_K\le \mathcal E_K(v,\alpha).
+\]
+If \(\mathcal E_K(v,\alpha)<\pi p_K\), even a disconnected rival
+must retain \(K\) as a whole component, by applying the same argument
+to that pair. Only detached zero-wall additions can then remain.
+The same inequalities hold with \(p_K\) replaced by any certified
+launch flux on which the first contact with \(K\) is the last
+eligible contact of the continued trajectory.
+
+\paragraph{First contact on the illuminated side.}
+Let $U=e^{ikd\cdot x}+U^s$ be the native field of a candidate $D$,
+$q=\partial_\nu U$ with $\nu$ pointing out of the solid, and normalize
+$U^s(r\omega)=r^{-(n-1)/2}e^{ikr}(F(\omega)+O(r^{-1}))$.
+For a unit vector $e$ the native outward pressure satisfies
+\[
+ P(e):=\int_{\partial D}(e\cdot\nu)|q|^2\,dS
+       =2k^2\int_{S^{n-1}}e\cdot(\omega-d)|F(\omega)|^2\,d\omega .
+\]
+For the acoustic radiation force and its relation to the scattering pattern see \href{https://doi.org/10.1016/j.wavemoti.2018.12.009}{Martin}. To check the normalization here, $Z=(\partial_e-ik\,e\cdot d)U$ is outgoing, has wall value
+$(e\cdot\nu)q$, and has far field $G(\omega)=ik\,e\cdot(\omega-d)F(\omega)$.
+The conserved integral of $Z\partial_r\bar U-\bar U\partial_r Z$
+on an enclosing sphere equals $P(e)$ by Green's identity.
+Its pairing with the conjugate incident plane is proportional to $G(d)=0$
+by the far-field representation, and its outgoing pairing tends to
+$-2ik\int G\bar F$. In particular $P(-d)>0$, since the far field of
+a nonempty soft solid cannot vanish identically.
+
+Take $e=-d$. For $u=\Re U$ and $u=\Im U$ form the real native test
+$v=\partial_e u$ and the divergence-free field $X=v\nabla u-u\nabla v$.
+The two outward fluxes sum to $P(e)$, since on each wall
+\[
+ X=(e\cdot\nu)(\partial_\nu u)^2\nu .
+\]
+Choose the quadrature of larger flux $M$, giving $M\ge P(e)/2>0$.
+Both fluxes are computable on one enclosing sphere from the original
+column. All native tests agree along a common physical continuation.
+For a one-sided $C^{1,\mathrm{Dini}}$ wall the gradient is continuous up
+to the wall. The interior gradient estimate on $\partial_j u$, after
+subtracting its value at the ball center and retaining the bounded
+inhomogeneity, gives $r|D^2u|=o(1)$ uniformly for $r$ the wall distance.
+Thus $u\nabla v=o(1)$ and the displayed trace of $X$ holds continuously.
+Green's wall pairing above likewise follows by interior graph cutoffs,
+since $U\nabla Z=o(1)$ at the wall.
+
+Correct $X$ in an exterior annulus to give the enclosing sphere a
+nonnegative outward flux density of total mass $M$. The backward
+entrance flow then hits every candidate for almost every common launch.
+Its landing measure on $D$ is dominated by
+$(e\cdot\nu)_+(\partial_\nu u)^2\,dS$ by the first-arrival flux bound.
+Every such hit is on the illuminated side $d\cdot\nu<0$ and has
+$\partial_\nu u\ne0$. In particular, for distinct connected candidates
+one may take $a_D=\int_{A_D}(e\cdot\nu)_+(\partial_\nu u)^2\,dS$
+over the locally real-analytic wall points $A_D$, obtaining
+$\sum_D(M-a_D)_+\le M$. At a regular nonanalytic hit a later candidate
+could continue the nonzero-gradient quadrature through that point only
+if its zero hypersurface, hence the earlier wall, were analytic.
+Simultaneous regular first hits give the same whole wall by Lemma~\ref{lem:patch}.
+
+In an unmodified native flight segment, the backward derivative of
+$\arg(v+iu)$ is $-|X|^2/(u^2+v^2)$. Between successive complex zeros
+with $X\ne0$, the lifted angle therefore drops by at least $\pi$.
+In particular there is an interior point with $\partial_e u=0$ and
+$u\ne0$. More generally each projective value $u=t\partial_e u$,
+$t\ne0$, occurs transversely. For $K\Subset W^\circ$ use the last
+crossing of the outer wall before first reaching the inner wall.
+That arc is wholly in $C=W^\circ\setminus K$, where the native field
+is that of $K$. Injectivity of the entrance flow gives
+\[
+  \int_C\frac{|(\partial_e u)\nabla u-u\nabla\partial_e u|^2}
+                   {u^2+(\partial_e u)^2}\,dx\ \ge\ \pi M .
+\]
+Each intervening wall of a strict chain forces another critical point in a distinct shell.
+More quantitatively, if \(r\) distinct connected walls strictly
+enclose one verified \(K\), then for the selected measured quadrature
+of \(K\),
+\[
+ \sum_{A\text{ bounded chamber of }K}
+ \int_{A\cap\{\partial_e u=0,\ u\ne0,\ \nabla\partial_e u\ne0\}}
+       |u|\,|\nabla\partial_e u|\,dS\ \ge\ rM .
+\]
+Indeed choose the first crossing of this level in each charged
+arc before reaching \(K\). At the crossing \(X=-u\nabla\partial_e u\)
+is a nonzero normal. The native tube is injective, so the flux on
+these sections pays for all the selected crossings. A single
+disconnected strict enclosure likewise requires the right side \(M\).
+The integrand $E$, set to zero at simultaneous zeros, is integrable even at Dini walls.
+Indeed take the branch $\psi=\arg(v+iu)\bmod\pi$ in $(0,\pi)$, cut at $u=0$.
+In the native interior $E=\operatorname{div}(\psi X)+
+\pi|v||\nabla u|\,dS|_{\{u=0,\,\nabla u\ne0\}}$ as measures.
+The jump across a regular zero is $-\pi\operatorname{sgn}(v)$ toward $u>0$.
+Common zero sheets carry zero flux, and lower-dimensional analytic strata
+are removable for the bounded flux by cutoffs of vanishing gradient $L^1$ norm.
+The zero extension of $|u|$ through the wall has locally finite positive
+$(\Delta+k^2)|u|$ by convex truncation, dominating twice the unweighted nodal
+flux on regular interior zeros. Test the measure identity on a fixed enclosing ball
+with interior cutoffs tending to one and bounded in gradient $L^1$
+(the Lipschitz wall collar has volume $O(\epsilon)$). Bounded $v,X$ give the claim.
+
+There is an absolute comparison with the measured wall that holds
+for \emph{every} unit \(e\) and real quadrature \(u=\Re(\alpha U)\)
+with \(|\alpha|=1\),
+including zero net directional flux. For a strict pair
+\(K\subset\interior W\), use the smaller obstacle's field in
+\(C=W^\circ\setminus K\), put \(v=\partial_e u\), and define
+\[
+ J_c(C)=\int_{C\cap\{v=0\}} |u|\,|\nabla v|\,dS,\qquad
+ J_z(C)=\int_{C\cap\{u=0\}} |v|\,|\nabla u|\,dS .
+\]
+Integrate over the regular parts. If \(q_D\) here denotes the
+real conormal of this quadrature, the exact identity is
+\[
+ 2\bigl(J_c(C)-J_z(C)\bigr)=
+ \int_{\partial W}|e\cdot\nu_W|q_W^2\,dS+
+ \int_{\partial K}|e\cdot\nu_K|q_K^2\,dS .
+\]
+Apply Green's identity to \(|u|,|v|\) as above. The first vanishes
+on both walls with outward derivative \(-|q_D|\) from the shell,
+and the second has boundary value \(|e\cdot\nu_D|\,|q_D|\).
+For Dini walls take interior graph cutoffs: the boundary term
+involving \(|u|\nabla |v|\) tends uniformly to zero, and
+\(|v|\nabla|u|\) has the indicated normal limit wherever
+\(q_D\ne0\), and tends to zero where \(q_D=0\).
+The cut integral \(J_z\) is finite by the preceding nodal measure
+bound and boundedness of \(v\); the identity then also gives
+finiteness of \(J_c\).
+
+The signed wall moments \(\int(e\cdot\nu_D)q_D^2\,dS\) coincide
+by conservation of \(X\). On either wall both signs occur with
+positive mass: a height extremum gives an open patch for each
+strict normal sign, and boundary Cauchy uniqueness forbids
+\(q_D\) from vanishing on either patch. Consequently
+\[
+ J_c(C)>
+ \max_{\epsilon=\pm1}
+       \int_{\partial D}(\epsilon e\cdot\nu_D)_+q_D^2\,dS,
+ \qquad D=K\ \hbox{or}\ D=W .
+\]
+In particular, for a verified \(K\) sum \(J_c\) over the bounded
+chambers of its own field. If that sum is at most the displayed
+wall threshold for even one direction and phase, every strict
+enclosure is excluded, including disconnected ones. Indeed all
+points counted with positive weight in the shell lie in those
+chambers. Alternatively the threshold on a verified \(W\) applies
+to every proposed strictly inner match.
+
+\paragraph{Launching past known material components.}
+Let $\mathcal S$ be a nonempty subfamily of the admissible list.
+Suppose distinct whole material components $B_1,\ldots,B_m$ are
+common to its members, with the same native conormal on each wall.
+Write $F_j$ for the far field of the outgoing potential of this
+wall source, in the normalization for which all component fields
+sum to $F$. Put $B=\bigcup_j B_j$.
+
+If $F\ne\sum_j F_j$, a single new sphere launch can first hit an
+unmarked component of \emph{every} member of $\mathcal S$ on one
+finite continued prefix, for almost every launch with respect to
+the prescribed flux. Simultaneous first hits identify the same
+whole component. If $F=\sum_j F_j$, the union $B$ itself matches.
+All admissible matches retaining the marked components and their
+conormals are then exactly $B$ together with any pairwise disjoint
+finite collection of connected admissible solids compactly contained
+in $E_B$ on whose walls $U_B$ vanishes.
+
+To prove the dichotomy, fix one representative $D$. Its nonzero
+component far fields are complex linearly independent. Indeed let
+$\sum_C a_C w_C^\infty=0$, with $w_C$ the potential of its native
+source on $\partial C$. Rellich's lemma gives $\sum_C a_Cw_C=0$
+throughout the connected $E_D$. For $a_C\ne0$, the function
+$-\sum_{C'\ne C}a_{C'}w_{C'}$ is regular on a neighborhood of
+$C$ clear of the other solids and agrees with $a_Cw_C$ on its
+outer collar. Gluing supplies an entire outgoing extension, so
+$w_C^\infty=0$. In particular a nonzero remainder puts $F$ outside
+the span of the marked patterns. The plane-wave moments of the
+native wall sources are their far fields up to one common nonzero
+constant. Consequently a finite complex combination $v$ of plane
+waves annihilates the moment of every marked component and has
+$P=\Re\Lambda_F(v)>0$, after multiplication by a phase. Indeed
+point evaluations on the observation sphere span the dual of the
+finite-dimensional space of these patterns together with $F$.
+
+By finiteness choose pairwise disjoint outer collars of the marked
+walls clear of every unmarked component of every member. All
+sufficiently thin collars work; finiteness alone gives no prescribed
+numerical clearance. The native fields agree on each such collar: their difference has
+both Cauchy traces zero, so its local zero extension across the
+wall solves Helmholtz and vanishes by continuation. For the common
+current $X_0=\Re(v\nabla U-U\nabla v)$ the closed flux form
+$\omega=\iota_{X_0}(dx_1\wedge\cdots\wedge dx_n)$ has zero integral
+on a cross-section of each collar, by the marked moment condition
+and the divergence theorem. The wall of a connected material
+component is connected, since the component has connected exterior
+and locally is a one-sided compact manifold boundary. Each open
+collar retracts onto its closed oriented wall. Thus its top
+cross-section period is the only obstruction to exactness in
+degree $n-1$, and $\omega=d\eta$ there for a smooth $(n-2)$-form.
+Using a smooth cutoff $\chi$ equal to one at the inner end and
+zero near the outer end, replace $\omega$ in the collar by
+$\omega-d(\chi\eta)$. This closed form gives zero current on the
+inner subcollar and the original current near the outer end.
+It is the same modification for every member.
+
+Apply the sphere correction of Theorem~\ref{thm:sphere-first-flow}
+as before. An inward trajectory cannot reach a marked wall through
+its zero-current collar. Before its first unmarked wall the native
+tube is injective, with volume element $d\phi\,dt$. Consequently
+$\int\tau_D\,d\phi\le |B_R\setminus D|$ for the first-hit time.
+Almost every endpoint is finite and transverse by the zero-speed
+cutoff proof, since every unmarked wall has an unchanged native
+neighborhood. Intersect the full-measure launch sets and continue
+up to the latest first hit as in that theorem. Coincident first
+hits then identify a whole unmarked component by the same
+equal-normal argument. Count encounters only outside the open
+marked collars. On this closed portion of the prefix every
+total-field zero is an isolated zero because the current is
+unmodified near it and
+$\frac{d}{dt}\Re(vU)=-|X_0|^2<0$ there, with its one-sided
+version at the final transverse contact. The sphere correction is
+in nonzero fluid. Compactness gives finitely many counted zeros,
+and every actual new first hit is counted.
+
+In the zero-remainder case independence applied to each
+representative makes every unmarked component field zero in its
+own exterior. The plane wave plus the marked potentials therefore
+agrees with the native field outside $D$ and extends regularly
+through all omitted solids. Its traces and conormals on the marked
+walls are the native ones. The marked subunion has connected
+exterior, so this field is $U_B$ and $B$ matches. Each omitted
+wall has zero trace of $U_B$. Conversely any indicated selection
+preserves the physical field by restriction, with connected
+exterior by the disjoint-collar argument of
+Theorem~\ref{thm:full-source-product}. The marked conormals are
+preserved as well. An empty marked union cannot have zero
+remainder, since $F\ne0$.
+
 \section{Planar wall contacts}
 
 We work in the physical plane and use the real part \(v_D=\Re U_D\).
