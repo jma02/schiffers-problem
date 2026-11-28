@@ -19631,6 +19631,664 @@ $\Re g+\Im g>0.64-2(0.007)>0$ on $[0,1]$. This excludes an
 enclosing wall by its compulsory real hit, without interpreting
 a rounded contour integral as an integer.
 
+\section{Counting the entire connected list on a line parallel to a support plane}
+Let $e$ be any unit vector, let $p$ be a nonextendible point on the
+support plane of $C_F$ with outward normal $e$, and use the continuation
+$U$ in its open upper half-space as in
+Theorem~\ref{thm:convex-support-curvature}. For a unit $v\perp e$ and
+$h>0$ let $Z_v(h)$ count, with complex line multiplicities, the real
+zeros of
+\[
+                         t\longmapsto U(p+he+tv),\qquad t\in\mathbb R .
+\]
+Each count is finite: the trace is real analytic through each point
+and has modulus tending to one at both ends. A narrow symmetric complex
+rectangle about a compact interval containing all its real zeros gives
+this integer by winding. Only a neighborhood of that interval is needed.
+
+\begin{theorem}\label{thm:tangential-whole-list}
+For the full finite list, or any nonempty subfamily, let $\tau$ be
+the smallest number of whole components needed to hit all its members.
+For almost every $v\perp e$ and all sufficiently small $h>0$,
+\[
+                         \tau\le \max\{1,Z_v(h)\}.
+\]
+In particular this bounds the number of distinct connected candidates.
+If $g$ connected members have $p$ off their boundaries, then
+$2g\le Z_v(h)$ for every $v\perp e$ and all sufficiently small $h$.
+Thus a sequence of heights tending to zero with $Z_v(h)\le1$ in a
+generic direction forces one common whole component. The count and
+its limiting form use only the original far field.
+\end{theorem}
+\begin{proof}
+There are finitely many walls through $p$. Choose $v$ nonorthogonal to
+the tangential projection of each of their normals that has a nonzero
+such projection. This discards a null set (nothing in dimension two).
+Call the positive-height probe line $L_h$. If $p$ is in a candidate's
+interior, the center $p+he$ is interior for small $h$. At a boundary
+point with outward normal $-e$ the same is true. For a nonparallel
+normal, one of $p\pm tv$ for fixed small $t>0$ is strictly inside and
+remains so after translation by $he$. Finally if $p$ is outside the
+candidate, take $h$ less than its distance to $p$. Each of the two
+half-lines out of the center must meet the candidate: a free half-line
+followed by the vertical segment down to $p$ would identify its native
+field with $U$ on an upper neighborhood of $p$ and supply a full-ball
+extension. Finiteness permits a common small-height threshold.
+
+It follows that all candidates missing $L_h$ have $p$ on their wall
+with fluid normal $e$. They share the broken incoming path along the
+line and down the stem; their local joint fluid epigraph is exposed
+there. Equal-normal contact and Lemma~\ref{lem:patch} identify one
+whole component among all of them. For each remaining candidate use
+its last contact from left to right along the line. At a given contact
+the forward half-line is free of every candidate using it. Hence each
+distinct last component gives a different tangent hyperplane and the
+continued field vanishes on its local wall. The leading-polynomial
+factor argument of Theorem~\ref{thm:forward-line-enclosures} pays for
+each distinct such component with one unit of root multiplicity.
+
+In fact one unit is always left over when $Z_v(h)>0$. If no last
+contact uses the leftmost real zero, this is immediate. Otherwise,
+every owner using it there meets the line only at that point.
+Indeed its leftmost contact, approached independently from the other
+infinite end, would also be a real zero. Its tangent plane therefore
+contains $v$. For a real phase attaining the line order $l$, the
+first nonzero ambient homogeneous polynomial has degree $m\le l$,
+and is divisible by each of the distinct tangent forms there. Its
+value on $v$ is zero, so $m<l$. This saves at least one unit even
+when several owners touch at that single point. Adding the possible
+component of the missers proves the first assertion, including the
+zero-count case.
+
+For each of the $g$ connected members there is material on both
+open half-lines out of the center, by the interior or outside
+argument. Assign the farthest hit on the positive side and the
+farthest on the negative side. On each side the common incoming
+direction pays the multiplicities just as above, and the two sets
+of roots are disjoint. This proves the second assertion without any
+generic choice of $v$.
+\end{proof}
+In particular
+$\tau\le\operatorname*{ess\,inf}_{v\perp e}
+\max\{1,\liminf_{h\downarrow0}Z_v(h)\}$ on the tangential unit sphere.
+A single arbitrary positive height need not satisfy the geometric
+smallness condition. On the other hand, at \emph{every} height a
+verified line count of at most one proves that no candidate meets that
+line: any meeting gives two different extreme zeros or a tangency of
+order at least two. Consequently, if for a set of tangential directions
+of positive spherical measure there are arbitrarily small such heights,
+there is one common component in the entire list, without having to
+recognize the exceptional directions.
+
+For the strict enclosures of a verified connected $K$ the height can
+be specified in advance. Use the point $q$ inside all those enclosures
+from Theorem~\ref{thm:forward-line-enclosures} and any line through $q$
+parallel to the supporting plane of $K$. Its two ends are in the
+known exterior half-space. All $s$ enclosing walls must straddle $q$,
+so the real zero counts on the two half-lines are \emph{each} at
+least $s$. This also works for the enclosing components of disconnected
+competitors.
+
+
+\subsection{Which forward roots persist when the line is translated?}
+Keep the verified connected inner solid $K$ and the forward-line
+hypotheses. Write $x=p+y+zd$ with $p$ on the supporting hyperplane,
+$y\in d^\perp$, and let $f(y,z)=e^{-ik(d\cdot p+z)}U_K(p+y+zd)$.
+Choose $p$ and $\delta>0$ by the zero-free starter so that
+$q=p+\delta d$ is inside every strict enclosure and $U_K(q)\ne0$.
+A small real ball about $q$ is free of native zeros and is therefore
+inside every such enclosure. In particular the same real height
+$\delta$ starts all lines for $y$ in a known transverse neighborhood
+of $0$.
+
+Choose $T>\delta$ so large that all these lines are free of real
+zeros for $z\ge T$, by the native far asymptotic. Choose $b>0$ so
+that the positively oriented boundary $\mathcal L$ of the rectangle
+$\delta<\Re z<T$, $|\Im z|<b$ contains no zero for $y=0$. This is
+possible by $f(0,\delta)f(0,T)\ne0$ and isolated zeros, even with
+$b$ so small that only real zeros are inside the initial contour.
+After shrinking a complex neighborhood of $y=0$, the boundary stays
+zero-free and the field is jointly holomorphic on the closed
+rectangle and this neighborhood. For the layer proof the longitudinal
+coordinate of $x-x'$ has real part at least $\delta$ for $x'\in\partial K$.
+Take $|\Im y|<\delta/2$. If the squared complex distance is real,
+writing its longitudinal and transverse parts as $a,b'$ gives
+$|\Im a|\le |\Re b'||\Im b'|/\Re a$; hence that squared distance is
+positive. This selects the same outgoing root uniformly on compact sets.
+
+Obtain a monic polynomial $P(y,Z)$ of degree $N$ from the Newton sums
+\[
+ s_j(y)=\frac1{2\pi i}\int_{\mathcal L}
+       z^j\frac{\partial_z f(y,z)}{f(y,z)}\,dz,\qquad 0\le j\le N,
+ \qquad N=s_0(0).
+\]
+Its holomorphic coefficients give exactly the roots inside the
+rectangle, with multiplicity. Let $P^\#(y,Z)=\overline{P(\bar y,\bar Z)}$.
+In the fraction field of holomorphic transverse germs at $0$ take
+\[
+ D=\gcd(P,P^\#),\qquad Q=D/\gcd(D,\partial_ZD),
+\]
+using monic gcds and $Q=1$ when $D=1$. Both are invariant under
+$\#$. Thus their meromorphic coefficients are real on the real
+transverse space wherever defined. The following statements hold
+off a proper real analytic exceptional set after shrinking the chart.
+
+\begin{theorem}\label{thm:forward-persistent-roots}
+\begin{enumerate}
+\item The real roots on a line are exactly the real roots of $Q(y,Z)$.
+Each is simple for $f(y,\cdot)$ and continues as a real analytic
+joint-zero graph for nearby real intercepts. Thus at these intercepts
+the test discards all isolated real coincidences and all nonreal
+branches. A retained graph need not close into a wall.
+\item If $h$ distinct connected smooth native walls strictly enclose
+$K$, then for every such generic real $y$,
+\[
+  h\le \operatorname{sig}\big[t_{i+j}(y)\big]_{0\le i,j<r},
+ \quad r=\deg Q,\quad t_j(y)=\sum_{Q(y,\lambda)=0}\lambda^j.
+\]
+The empty matrix has signature zero. The right side counts distinct
+real roots; $t_0=r$. The bound holds across different components of
+the generic set. It may therefore use their smallest observed count.
+\item In particular, if $h\ge m$, $1\le m\le N$, every minor of size
+$2N-m+1$ of the Sylvester matrix of $P,P^\#$ vanishes identically as
+a transverse analytic germ. A single nonzero Taylor coefficient of
+one such minor rules out $m$ enclosures. A nonzero resultant germ
+rules out even one, regardless of its value on the initial line.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+
+For the first assertion, clear the finitely many denominators in the
+Euclidean identities over the germ field. Exclude their zeros, the
+discriminants of the squarefree parts, and resultants of distinct
+factors in the squarefree decompositions. One may equally perform
+this with the squarefree decomposition of the product $PP^\#$.
+The exceptional set is proper on the real slice by holomorphic
+uniqueness there. Outside it, specialization preserves the gcd,
+distinct-root sets and their generic multiplicities. A real root of
+$P$ is also a root of $P^\#$, whereas every real root of $Q$ belongs
+to $P$. The real implicit function theorem on $Q$ produces its local
+real graph. If the multiplicity in $P$ exceeded one there, $f_z$ would
+vanish throughout that graph. Differentiating its zero trace would
+then give the full zero Cauchy data for $U_K$ on an open real
+hypersurface, impossible by uniqueness. This proves simplicity as a
+root of the native field itself.
+
+Each enclosing wall crosses each of these lines above its starter.
+Two walls using the same simple root agree on the implicit real
+zero graph and hence coincide by native connected-patch propagation,
+including when their filled solids otherwise overlap. The signature
+identity is elementary: real polynomials of degree $<r$ are specified
+freely by their values at the real roots and by one complex value per
+conjugate pair. In these real coordinates the displayed quadratic
+form is the sum of a positive square for each real root and
+$2\Re(w^2)$ for each conjugate pair. Finally the nullity of the
+Sylvester matrix over the germ field is $\deg D$, which is at least
+the number of these distinct real roots. This gives the minor test.
+
+\end{proof}
+
+When the initial real roots are already simple, one can use their
+jets directly. For $f(y,\zeta_j(y))=0$ the first derivative is
+$-f_{y_a}/f_z$, and higher derivatives follow by differentiation.
+A nonreal Taylor coefficient in any transverse variable excludes
+that branch as a real wall germ. If every initial real root fails
+at some finite order, a generic arbitrarily small real translation
+makes them all nonreal at once: the nonzero analytic imaginary parts
+have a finite union of proper zero sets. The family of translating
+lines uses only the original prescribed incident plane.
+
+
+The same factor test strengthens the whole-list count in
+Theorem~\ref{thm:tangential-whole-list}. At a positive height use a
+symmetric rectangle containing the real zeros on the \emph{whole}
+line and vary its offset in all $n-1$ directions perpendicular to $v$.
+The ends of the real trace outside that rectangle are uniformly free
+of zeros for small translations by the real far-field asymptotic.
+Joint holomorphy near the compact interval follows from ordinary
+spatial analyticity, using a sufficiently thin rectangle. Define
+$B_v(h)$ to be the smallest Hermite signature on generic offsets
+occurring arbitrarily near the central offset. It is finite. For
+almost every $v$ and all sufficiently small $h$,
+\[
+                \tau\le\max\{1,B_v(h)\},\qquad 2g\le B_v(h).
+\]
+Indeed the interior hits used for nonparallel wall normals and for
+material containing $p$ persist on nearby lines. For a candidate
+missing $p$, replace the vertical stem by the straight segment from
+the translated center to $p$, inside its free ball. For a terminal
+owner with normal $e$ the same segment is fluid for centers in a
+small cone around $p+he$ based at $p$; take the offset perturbation
+smaller than a fixed small fraction of $h$. Thus the last-contact,
+leftmost-zero saving, and two-sided counts apply on every sufficiently
+small real offset before taking the generic minimum. In particular
+a nonzero resultant germ at arbitrarily small heights for a positive
+measure of tangential directions suffices for one common component.
+
+There is also a test at just one height with no smallness
+assumption: a nonzero resultant germ proves the \emph{entire probe
+line} is free of all physical material, including tangencies. If
+any solid met it, interior points arbitrarily close to that contact
+would project to open sets of nearby offsets. Each of those lines
+would have a last material contact in the upper half-space and hence
+a real zero in the rectangle. The resultant would vanish on a real
+open set in its connected chart, and thus identically.
+
+\section{Which private pieces of a crossing can be reopened?}
+Let $D,K$ be two connected smooth physical candidates at the same
+prescribed plane wave, with a crossing and with all intersections of
+their boundaries transverse. Let $A_j$ and $B_l$ be the closures of
+the connected components of $D^\circ\setminus K$ and
+$K^\circ\setminus D$, respectively. Write $r=q_X$ for the raw charge.
+On the boundary of each $A_j$ let $c_j=(q_D-r)|_{\partial A_j}$,
+and on each $B_l$ let $e_l=(q_K-r)|_{\partial B_l}$. Thus $c_j$
+has density $q_D$ on its pure $D$ faces and $-q_K$ on its pure $K$
+faces; $e_l$ has density $q_K$ on its pure $K$ faces and $-q_D$
+on its pure $D$ faces. These normals point out of each original
+obstacle. All transverse seams have zero surface measure.
+
+Each open cell of the two-wall arrangement is locally Lipschitz,
+including its corner charts; finiteness follows from compactness
+and the local finite sector charts. Distinct closed private pieces
+of the same side are disjoint, as only one such open sector occurs
+near a point. Each $A_j$ has an open pure $K$ face inside $D$
+(take a path in $D^\circ$ to $D^\circ\cap K^\circ$), and an open
+pure $D$ face in $E_K$ (take a path to infinity in $E_K$). The
+corresponding statements hold for the $B_l$. All the closed
+$A_j$ together have connected complement $E_D\cup K^\circ$:
+$K^\circ$ is connected and meets $E_D$. The analogous statement
+holds on the other side.
+
+Each bounded common-fluid pocket $Q$ has open faces on both owners,
+by a path from $Q$ to infinity first in $E_D$ and then in $E_K$.
+Call a private piece incident to $Q$ when the two cells share an open
+pure face. Thus both kinds of vertex are incident to every $Q$.
+On $Q$ put $\delta_Q(a)=u_{K,a}-u_{D,a}$ and $K_Q=\ker\delta_Q$
+using the same prescribed coefficient on both owners.
+\begin{theorem}\label{thm:private-component-rank}
+The private angular charges satisfy
+\[
+ \sum_j\widehat{c_{j,a_j}}(k\,\cdot)
+  -\sum_l\widehat{e_{l,b_l}}(k\,\cdot)=0
+ \quad\Longleftrightarrow\quad
+ \text{on every }Q\text{ all incident coefficients agree modulo }K_Q.
+\]
+In particular the real angular rank of the $2(\#A+\#B)$ private
+columns is the real rank of the map sending all vertex coefficients
+to their differences from one chosen incident coefficient on every
+pocket, in $\mathbb R^2/K_Q$. This rank requires only the incidences
+and the native phase-disagreement kernels, and holds on any open
+receiver aperture. The complex ranks of these real-charge columns
+are the same by antipodal conjugation.
+
+\end{theorem}
+\begin{proof}
+Let $v$ be the outgoing potential of the displayed
+signed current. Zero angular moment makes $v$ real and zero in the
+unbounded component $O$ of $E_D\cap E_K$. On all regions other
+than the trapped pockets, its values are then forced to be
+\[
+   v=0\text{ on }O\text{ and }(D\cap K)^\circ,\qquad
+   v=u_{K,a_j}\text{ on }A_j^\circ,\qquad
+   v=-u_{D,b_l}\text{ on }B_l^\circ.
+\]
+Indeed these assignments give the specified conormal jumps and matching
+traces on the intervening pure faces. On an exposed $D$ face at $O$,
+$u_{K,a_j}$ has zero trace and $D$-outward derivative $q_{D,a_j}$ by
+agreement on $O$. On the buried $K$ face of $A_j$, its normal pointing
+out of $A_j$ is $-\nu_K$, giving $-q_{K,a_j}$. The $B$-side checks
+have the displayed minus sign. The adjacency graph of these cells,
+omitting the pockets, is connected: $D^\circ\cup K^\circ$ is
+connected by the common interior wedge at a crossing, and an open
+outer face reaches it from $O$. Paths inside this open union can be
+chosen to cross one wall transversely at a time away from the
+codimension-two seam (equivalently use the connected interiors of
+$D,K$ separately). Thus subtracting these proposed solutions across
+each successive face and using continuation proves the assertion in
+every cell.
+
+On a $D$ face between $A_j$ and $Q$, the prescribed jump and trace
+give $v=\delta_Q(a_j)$ throughout $Q$. Indeed $u_{D,a_j}$ vanishes
+on the face, extends on the $Q$ side, and its subtraction supplies the
+jump $+q_{D,a_j}$ from the other native field crossing that face.
+The same computation on a $K$ face of $B_l$ gives
+$v=\delta_Q(b_l)$. This proves necessity. Conversely take these
+piecewise fields, using their common assigned $\delta_Q$ on each
+pocket. They have agreeing traces, hence give a compactly supported
+$H^1$ field. Their stated conormal jumps are the complete source by
+cellwise Green's formula on the Lipschitz cells; seams have no
+additional measure. This compact field is the outgoing potential and
+proves sufficiency.
+
+\end{proof}
+
+For each $A_j$ separately its two columns have rank
+$2-\dim(\bigcap_{Q\sim A_j}K_Q)$, taking an empty intersection to
+be $\mathbb R^2$. The ranks add on that side, and similarly on the
+$B$ side: set all opposite-side coefficients to zero in the exact
+kernel. Nonradiation of a given private piece in both phases is
+thus equivalent to registered equality of the fields in every
+incident pocket. In that case $c_j=(-\Delta-k^2)(\mathbf1_{A_j}U_K)$.
+Every collection of such $A_j$ may be independently reopened in $D$.
+The resulting regular-closed solid is
+$\overline{D^\circ\setminus\bigcup_{j\text{ opened}}A_j}$, and the
+total is $T_D+\sum_{j\text{ opened}}\mathbf1_{A_j}U_K$.
+Its exterior is connected: each opened region attaches to $E_D$ on
+a pure $D$ face, and the transverse sectors show there are no other
+new exterior components. The common material still contains an open
+wedge. Each new interior-facing $K$ wall has zero trace; on the opened
+$D$ entrances the piecewise field solves Helmholtz by its matched
+Cauchy data. This gives $2^g$ distinct variational submatches when
+$g$ private pieces on that side have both columns zero, independently
+of whether $r$ radiates. A reopened piece incident to a transverse
+seam produces a corner and need not give a smooth physical obstacle.
+This result concerns pieces of a \emph{single connected} raw union;
+the whole-component physical exchanges of
+Theorem~\ref{thm:pocket-incident-cluster-exchange} apply to a
+different decomposition.
+
+For one fixed nonzero coefficient $a$, form the hypergraph on the
+two kinds of private vertex using just the hyperedges $Q$ for
+which $\delta_Q(a)\ne0$. If there are $v$ vertices and $d$ connected
+components, including isolates, the scalar private-column rank is
+$v-d$. Every nontrivial component $H$ gives a common angular vector
+\[
+       \sum_{A_j\in H}\widehat{c_{j,a}}
+         =\sum_{B_l\in H}\widehat{e_{l,a}}
+         =\sum_{Q\in H}M_Q(a,a).
+\]
+The nontrivial-component sums are nonzero and independent, and they
+are a basis of the intersection of the two private-side angular spans.
+Indeed the whole-side columns at the nonisolated vertices are
+independent on each side, and the exact scalar kernel consists of
+the constant on each component. The equality to the pocket sums can
+also be read from the following more general calculation.
+
+Adjoining all four angular columns of every pocket gives the joint
+rank
+\[
+ \sum_Q(4-\dim L_Q)+\operatorname{rank}\mathcal D_{\rm same},
+\]
+where $\mathcal D_{\rm same}$ records differences modulo $K_Q$
+\emph{separately} among the $A$ neighbors and among the $B$ neighbors
+of each $Q$. In the vanishing sum add $+M_Q(c_Q,d_Q)$ for its two
+independent coefficient pairs. Propagation from $O$ through the
+material cells is unchanged. At an $A_j$ face the new pocket value
+is $\delta_Q(a_j)-u_{D,c_Q}$, and at a $B_l$ face it is
+$\delta_Q(b_l)-u_{K,d_Q}$. Thus all same-side differences at each
+pocket vanish modulo $K_Q$, and for chosen side representatives
+$a,b$ the remaining condition is
+$(a-b+c_Q,a-b+d_Q)\in L_Q$. These conditions are also sufficient
+by the same global gluing. For each allowed private tuple the last
+constraint always has solutions in the two pocket coefficient vectors,
+with fiber dimension $\dim L_Q$. Rank-nullity proves the formula.
+In the scalar displayed cluster identity take the private $A$ weights
+on $H$, zero $B$ weights, and subtract $M_Q(a,a)$ on the active
+pockets in $H$.
+
+
+\paragraph{Angular private-piece kernels at arbitrary smooth contacts.}
+Assume that $D,K$ are connected admissible $C^2$ solids with a crossing,
+so $D^\circ,K^\circ$ and their open union are connected and both
+owners have private material. This paragraph makes no transversality
+assumption on other wall meetings. Write $A_j,B_l$ for the \emph{open}
+components of $D^\circ\cap E_K$ and $K^\circ\cap E_D$. Use open
+components also for $X^\circ=D^\circ\cap K^\circ$ and for the common
+fluid, with $O$ its unbounded component. These four types partition
+space up to the two native walls. A private piece is incident to $Q$
+when there is a shared relatively open \emph{pure} face; a point of
+this face lies on just one native wall. Put
+$\delta_Q(a)=u_{K,a}-u_{D,a}$ there and $K_Q=\ker\delta_Q$.
+Every bounded common-fluid component has a pure face of each owner:
+a path in the connected $E_K$ from $Q$ to infinity first exits $Q$
+on a pure $D$ face, and interchange owners. Thus there are no
+bounded pockets lacking pure neighbors in this setting. Every private
+component has a pure face of each owner, by the two paths in the
+transverse statement, which lie in one original open material or
+exterior and do not pass through contact points.
+
+Use the original solid-outward vector conormal pairs $q_D,q_K$ and
+the raw charge $r$. Define $c_j$ to be the restriction of $q_D-r$
+to the \emph{reduced} boundary $\partial^*A_j$, and $e_l$ the
+restriction of $q_K-r$ to $\partial^*B_l$. On pure faces this gives
+$q_D$ or $-q_K$ for $c_j$ and $q_K$ or $-q_D$ for $e_l$, as before.
+At contact points with opposite fluid normals the robust opposite
+half-spaces are an $A_j$ and a $B_l$; $r=q_D+q_K$ there, so the two
+densities are $-q_K,-q_D$, respectively. At contact points with equal
+oriented normals, the robust half-spaces are instead a common-fluid
+component and a component of $X^\circ$. These points belong to no
+private reduced boundary up to a surface-null set. Indeed in local
+graph coordinates the two robust open sets are the epigraph of the
+larger and the subgraph of the smaller of two $C^2$ graphs (with
+the analogous description for opposite normals); each belongs
+locally to just one component. At tangency their tangent slopes
+agree, giving the two opposite reduced-boundary normals. Transverse
+contacts are surface-null.
+
+For each bounded $Q$, let $S_{Q,A}$ be its co-oriented common contact
+where the raw rule assigns $q_K$ to $r$, and $S_{Q,B}$ the part where
+it assigns $q_D$. Only the reduced-wall measure is used. Set
+\[
+ s_{Q,h}=\mathbf1_{S_{Q,h}}(q_D-q_K)\,dS,\qquad
+ J_{Q,h}=\{a:(q_D-q_K)\cdot a=0\quad
+       \text{a.e. on }S_{Q,h}\},\quad h=A,B.
+\]
+Here $q_i$ on the right denotes its vector of densities; omit null
+parts. There is no correction from $O$: on the local common
+epigraph the actual fields and therefore their gradient traces
+agree. For either original real phase the complete $A$-side private
+charge is $\sum_j c_j+\sum_Qs_{Q,A}$ and the complete $B$-side
+charge is $\sum_l e_l-\sum_Qs_{Q,B}$. In particular the correction
+appears with a plus sign on both parts in their \emph{signed
+difference}. One has $K_Q\subseteq J_{Q,h}$ by agreement of the
+two native phases and their gradients on $Q$. No claim that the
+reverse inclusion holds on arbitrary measurable contacts is needed.
+
+Give the $A_j,B_l$ bounded real coefficient vectors $a_j,b_l$,
+and the added contact currents bounded coefficient vectors
+$z_{Q,h}$. Then the total angular moment of
+\[
+ c=\sum_j c_{j,a_j}-\sum_l e_{l,b_l}
+                          +\sum_{Q,h}s_{Q,h,z_{Q,h}}
+\]
+vanishes if and only if both conditions hold:
+\begin{enumerate}
+\item On each $Q$ the coefficients at every incident private piece
+agree in $\mathbb R^2/K_Q$. Use $t_Q$ for any representative of
+their common class.
+\item On each measured contact part
+$z_{Q,h}-t_Q\in J_{Q,h}$.
+\end{enumerate}
+One may always set any omitted contact coefficients to zero.
+For finite-dimensional tests the rank of the angular map is exactly
+the rank of this linear system: use an incident vertex as
+representative and form the quotient-valued incidence differences.
+For a fixed scalar direction this is the previous equality graph
+with one additional vertex at each retained contact part on which
+its conormal-difference density is nonzero. Such a vertex is joined
+to the other vertices of its pocket. All moment conclusions hold
+on an open receiver aperture by analyticity. For countably many
+vertices the stated bounded-coefficient kernel assertion is the
+claim, without imposing a finite list of private pieces.
+
+To verify the kernel, a zero outgoing potential near infinity
+determines its interior values exactly as in the transverse proof.
+Propagation inside $D^\circ$ crosses only pure $K$ faces, and inside
+$K^\circ$ it crosses only pure $D$ faces. The adjacency graph of
+these regions with $O$ is connected even at arbitrary contacts:
+a path inside the open connected $D^\circ\cup K^\circ$ can be
+divided into pieces inside $D^\circ$ or inside $K^\circ$ and
+perturbed there to cross the other smooth wall transversely a finite
+number of times. Start at a pure outer face (available at the
+crossing). Consequently the potential equals zero on $O,X^\circ$,
+$u_{K,a_j}$ on $A_j$, and $-u_{D,b_l}$ on $B_l$. From each pure
+incident face it must equal $\delta_Q(t_Q)$ on all of connected
+$Q$, giving the first condition.
+
+For the second condition and sufficiency, assemble precisely these
+piecewise fields. All have zero values at common-wall contacts by
+the native Dirichlet condition. On pure faces the two traces agree
+by the first condition. The complete distributional jump on an
+opposite-normal contact is
+$-q_K\cdot a_j+q_D\cdot b_l$, as prescribed. On a co-oriented
+contact choose the common material-to-fluid normal $\nu$.
+The $X^\circ$ value is zero and the $Q$ value is $\delta_Q(t_Q)$,
+so the $(-\Delta-k^2)$ surface source is
+$-\partial_\nu\delta_Q(t_Q)=(q_D-q_K)\cdot t_Q$.
+It agrees with the specified density precisely under the second
+condition. In necessity the outgoing potential already agrees almost
+everywhere with this assembly, so their source distributions are the
+same. Conversely the assembly is compactly supported and has exactly
+the given source, and therefore has zero far field.
+
+Here are the weak-interface details. Each open region has finite
+perimeter since its frontier lies on two finite-area smooth compact
+walls. Their reduced frontiers have finite \emph{total} area:
+at a common point at most two disjoint open regions can have
+half-space density blowups, and the regions are countable. The local
+fields on the regions are fixed bounded linear combinations of two
+native phase pairs, which have bounded gradients on the relevant
+compact set and $W^{2,p}$ extensions from their smooth exteriors
+for finite $p>n$. Take a compact cutoff if necessary.
+Gauss--Green on each region, first for the fields, shows that the
+piecewise field has weak gradient equal to its piecewise gradient:
+every reduced-interface value jump just checked is zero. Applying
+the same formula to those gradients gives only the displayed
+surface-density jumps, since the bulk equations cancel. The extension
+argument follows by approximating the smooth-wall Sobolev extensions
+in $W^{2,p}$; their gradients converge uniformly. Summation is
+justified by the uniform coefficient bound, disjoint open volumes
+and finite total perimeter. The same estimates show the specified
+surface source has bounded density on the finite union of original
+smooth walls, so its outgoing layer is continuous and locally $H^1$.
+No Hausdorff-null contact remainder or unsupported trace assumption
+is used.
+
+With $z=0$ and every $B$ coefficient zero, each $Q$ has a $B$
+neighbor; hence $t_Q=0$ can be chosen, and the enhanced conditions
+reduce to $a_j\in\bigcap_{Q\sim A_j}K_Q$ separately for all $j$.
+Thus the ranks of the reduced-wall private pieces on each single
+side still add, and each one's silent directions are exactly given
+by its open incident pockets, without any contact hypothesis.
+
+
+\paragraph{Reopening a private piece when other wall contacts are arbitrary.}
+Let the connected $C^2$ owners cross and keep the open private
+pieces $A_j$ and incident pure faces just defined. Put
+$P_j=\bigcap_{Q\sim A_j}K_Q$, using $\mathbb R^2$ for the empty
+intersection. For every $a\in P_j$ the native phase $u_{K,a}$ on $A_j$
+belongs to the Dirichlet eigenspace at $k^2$ there. It vanishes on
+$\partial A_j\cap\partial K$ by the native trace. Every other boundary
+point is a pure $D$ face in $E_K$; on the fluid side of $D$ it is
+incident to $O$ or to a pocket agreeing in phase $a$. Hence it
+vanishes there too. The signed truncations of this continuous phase
+at levels $\pm\epsilon$ have compact support in $A_j$ and converge
+in $H^1(A_j)$. The restriction is injective in $a$ by native
+independence and continuation. In particular
+\[
+ \dim P_j\le \dim\ker(-\Delta_{A_j}^{\rm Dir}-k^2).
+\]
+A piece of volume less than $v_k$ has $P_j=0$ by Faber--Krahn.
+If $\dim P_j=2$, a real sign-changing phase in its eigenspace gives
+two disjoint sign domains of volume at least $v_k$ each. In
+particular only finitely many such private pieces occur on either side.
+
+Choose any collection of pieces with $P_j=\mathbb R^2$. Enlarge
+$E_D$ by these open $A_j$ and the pure $D$ faces in $E_K$ whose
+inner half-chart belongs to a chosen piece. This union is open,
+and is connected since each chosen piece has such a face: follow
+a path in $E_K$ from the piece to infinity until it exits $D^\circ$.
+Its closed complement is a compact subset of $D$. On the old fluid
+use $U_D$ and on each opened piece use $U_K$. Across every new
+entrance the field is $U_K$ on both sides by incident agreement.
+At a remaining boundary it has zero trace. Equivalently the new zero
+extension is $T_D+\sum_j\mathbf1_{A_j}U_K$, locally $H^1$ by the
+Dirichlet assertion, and continuous because the added pieces vanish
+on their boundaries. This gives $2^g$ distinct compact Dirichlet
+realizations when $g$ pieces have both agreeing phases. All contact
+points on $\partial K$ in $D$ were retained, allowing a thin screen
+at a tangency. At a transverse entrance the reopened solid can have
+a corner. These realizations do not by themselves add smooth members
+to the physical list.
+
+
+\paragraph{How many exposed faces can one disagreeing pocket obstruct?}
+For connected crossing owners in any dimension, with arbitrary other
+contacts, select $f$ distinct connected faces of $\partial D\cap E_K$
+whose fluid side belongs to $O$. Let $g$ count the distinct private
+pieces on those faces with $P_j=\mathbb R^2$. At least
+\[
+         \max\{0,f-g-\dim H_1(S^n\setminus K;\mathbb F_2)\}
+\]
+distinct disagreeing pockets touch the selected pieces. Indeed each
+connected face in $E_K$ joins its private piece to one common-fluid
+region. Form a finite bipartite multigraph using the $f$ selected
+edges at $O$. For each incident private piece with $P_j\ne\mathbb R^2$
+add one edge to one disagreeing pocket touching it. If $b'$ different
+pockets were used, this connected graph has cycle rank $f-g-b'$.
+Its cycle rank is at most the displayed Betti number. To verify this,
+each of the finitely many face components is a properly embedded
+two-sided hypersurface without boundary in $S^n\setminus K$,
+hence defines a mod-two intersection functional on closed curves
+there. Choose a spanning tree of the finite graph. Realize each
+fundamental cycle as a curve crossing its successive face interiors
+once, joining the crossing points within the named connected open
+regions. It misses every other selected face. The intersection matrix
+of these curves against the non-tree faces is the identity, proving
+the homology bound. This argument uses only finitely many faces
+even if tangencies produce infinitely many private pieces.
+
+\begin{corollary}\label{cor:exposed-private-pockets}
+For two connected planar candidates with transverse wall intersections
+let $c_O$ count the exposed switches on the unbounded fluid and $b$
+the bounded common-fluid pockets where the two prescribed fields
+differ. On \emph{each} owner at least $(c_O/2-b)_+$ distinct private
+pieces touching the unbounded fluid can be independently reopened.
+In particular
+\[
+ 2v_k(c_O/2-b)_+\le
+          \min\{|D^\circ\setminus K|,|K^\circ\setminus D|\}.
+\]
+If no such exposed piece can be reopened on one owner by the native
+exchange, at least $c_O/2$ different disagreeing pockets are required.
+\end{corollary}
+\begin{proof}
+The exterior of the Jordan solid $K$, with infinity and its boundary
+included, is a closed disk. The arcs of $\partial D$ in this exterior
+are disjoint proper crosscuts with distinct endpoints, by transversality.
+Their complementary regions are the $A_j$, the pockets, and $O$.
+Their adjacency graph is a tree since each crosscut divides a disk
+into two disks. There is one edge incident to $O$ per open $D$ arc
+on its boundary, hence $c_O/2$ edges: the exposed faces alternate
+between the two owners at each transverse switch. They reach different
+$A_j$ since parallel edges would form a cycle. A single disagreeing
+pocket can touch at most one of these exposed pieces, because two
+would give a four-cycle through $O$. All remaining exposed pieces
+have $P_j=\mathbb R^2$ and each costs at least $2v_k$ by the preceding
+Dirichlet argument. Interchanging owners proves the other estimate.
+\end{proof}
+
+For a bound using only geometry, one may replace $b$ in this
+corollary by $\#\pi_0(D\cap K)-1$. Indeed the transverse planar
+arrangement gives a finite cell decomposition. The Mayer--Vietoris
+sequence for the two closed disks identifies $H_1(D\cup K)$ with
+$\widetilde H_0(D\cap K)$, and planar Alexander duality identifies
+its rank with the number of bounded common-fluid pockets.
+
+The two disk trees also evaluate the combined private and pocket
+angular rank in closed form. If $c_Q$ counts the corners of a bounded
+pocket, $s_Q=\dim L_Q$, the rank is
+\[
+           \sum_Q \big[4-s_Q+(c_Q-2)(2-\dim K_Q)\big].
+\]
+Each pocket has $c_Q/2$ distinct neighbors on each side. On the
+$A$-side tree with $O$ deleted, root each remaining component at a
+private vertex; to prescribe all differences at a pocket modulo
+$K_Q$, assign its child vertex values after its parent vertex is
+known. There are therefore $(c_Q/2-1)(2-\dim K_Q)$ independent
+conditions per pocket on that side, and the other tree gives the
+same number. The combined rank formula above now applies.
+
 \begin{thebibliography}{99}
 \small\raggedright
 \bibitem{MM} J. W. Moon and L. Moser,
