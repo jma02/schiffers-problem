@@ -21205,6 +21205,881 @@ These operations multiply the jet matrix on the left and the right
 by invertible triangular matrices. The far-field calculation rules
 out a vanishing determinant for the native basis on any disk.
 
+\section{When a scalar continuation rules out every smaller filling}
+Fix a verified obstacle $A\cup P$ where $P$ is one whole material
+component and $A$ is the union of the others, possibly empty. Write
+$X=(\Re U,\Im U)$ for its prescribed total. Choose a small ball
+$B$ about a point of $\partial P$, clear of $A$, with one graph patch.
+Say that a scalar expression in the measured field extends through
+$P$ from $B$ if it agrees with a real analytic function on $P^\circ\cup B$
+on the exterior part of $B$. This only asks for agreement across
+the one patch. A proper filling replaces $P$ by a strict submatch
+inside it and keeps $A$ fixed. Nested contact gives positive
+clearance from $\partial P$ for the new material.
+
+\begin{lemma}\label{lem:intensity-lifts-all-paths}
+Let $Y$ be a vector of real Helmholtz germs at the same $k$.
+Whenever $|Y|^2$ continues analytically along a real path, the original
+ordered vector continues along that path. If the scalar is single valued on
+a domain, $Y$ is single valued on its universal cover. The assertion
+applies also to any fixed positive-definite squared norm of $Y$.
+\end{lemma}
+\begin{proof}
+Put $L=\Delta+2k^2$ and $H=|Y|^2$. The identity
+$L|y|^2=2|\nabla y|^2$ for a real solution and each of its
+derivatives gives
+\[
+  2^{-m} L^m H=\sum_{i_1,\ldots,i_m=1}^n
+           |\partial_{i_1}\cdots\partial_{i_m}Y|^2 .
+\]
+Uniformly near a compact subpath the analytic scalar germs have
+derivatives of order $j$ bounded by $Cj!\delta^{-j}$, using a
+finite chain of smaller analytic coordinate balls. Expanding $L^m$
+and using $(2m)!\le4^m(m!)^2$, the square root of the displayed
+sum is at most $\sqrt C\,m!(4k^2+2n\delta^{-2})^{m/2}$. Contraction
+with the $m$-fold tensor power of an increment $z$ costs at most
+$|z|^m$. Thus the Taylor series of every reached vector germ has a
+common positive lower bound on its radius along the subpath.
+Continuing in finitely many steps proves the assertion, including
+across zeros of the scalar. The monodromy theorem gives the
+universal-cover conclusion. A fixed invertible real change of vector
+coordinates proves the last statement.
+\end{proof}
+
+\begin{lemma}\label{lem:physical-modulus-high-dim}
+In dimensions $n\ge3$ let $U=e^{ikd\cdot x}+w$ be the total field
+of a nonempty sound-soft obstacle with connected exterior. A local
+Helmholtz germ $V$ in that exterior with $|V|=|U|$ is a constant
+unit multiple of $U$ or $\overline U$.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:intensity-lifts-all-paths} continues $V$ along an
+exterior path to a large sphere and throughout $G=\{|x|>R\}$.
+This last region is simply connected. There $\rho=|U|>1/2$,
+so write $V=\rho e^{i\beta}$ and $U=\rho e^{i\alpha}$ with
+single-valued phases. Put $p=(n-1)/2$. The outgoing expansion gives
+$\rho-1=O(r^{-p})$ with the same decay for all fixed-order derivatives.
+The identity in Lemma~\ref{lem:intensity-lifts-all-paths} bounds
+each jet of $V$ uniformly, hence all positive-order derivatives of
+$\beta$. The two phase equations are
+\[
+ |\nabla\beta|^2=k^2+\Delta\rho/\rho,\qquad
+ \operatorname{div}(\rho^2\nabla\beta)=0 .
+\]
+
+We record the potential estimate used twice below. If
+$\Delta\gamma=\operatorname{div}B$ in $G$, $\nabla\gamma$ is bounded,
+and $B$ and all its fixed-order derivatives are
+$O(r^{-a}(\log r)^l)$ with $0<a<n$, $l\ge0$, then for a constant
+vector $b$,
+\[
+ \nabla\gamma-b=O(r^{-a}(\log r)^{l+1}+r^{1-n})
+\]
+with the same estimates after fixed-order differentiation.
+Cut off both fields inside the ball to obtain a compact smooth
+remainder $g=\Delta\gamma-\operatorname{div}B$. With $\Delta\Gamma
+=\delta_0$, subtract $(\nabla^2\Gamma)*B+(\nabla\Gamma)*g$ from
+$\nabla\gamma$ to obtain a bounded entire harmonic vector.
+For the Hessian kernel the local delta term is bounded by $|B(x)|$.
+In its principal value integral subtract $B(x)$ on the unit ball
+in the displacement $z$ by spherical cancellation. On
+$1<|z|<r/2$ the bound $O(|z|^{-n})$ costs one logarithm. On the
+remaining region with $|x-z|\le2r$ use $O(r^{-n})$ times the
+integral of the bound for $B$ there. On $|x-z|>2r$ the integrable
+tail gives the same order. These estimates also justify truncation
+in the distributional convolution and apply to derivatives of $B$.
+Liouville's theorem proves the estimate.
+
+First use $B=(1-\rho^2)\nabla\beta$ to obtain
+$\nabla\beta=b+O(r^{-p}\log r)$ with $|b|=k$ by the first phase
+equation. Put $v=\beta-b\cdot x$ and $s=\rho-1$. Expanding the two
+equations gives $2b\cdot\nabla v=\Delta s+O(r^{-2p}\log^2r)$
+and $\Delta v=-2b\cdot\nabla s+O(r^{-2p}\log^2r)$, also after
+fixed-order differentiation. Eliminating $v$ gives
+$(\Delta^2+4(b\cdot\nabla)^2)s=o(r^{-p})$.
+The leading term of $s$ is
+$r^{-p}\Re(e^{ik(r-d\cdot x)}F(x/r))$. Along each nonforward ray
+with $F(\omega)\ne0$, take radii at which the oscillating factor
+times $F$ is positive real. Differentiating the expansion yields
+\[
+ |\omega-d|^4-4((b/k)\cdot(\omega-d))^2=0 .
+\]
+Since $|\omega-d|^2=-2d\cdot(\omega-d)$, one of two linear factors
+must vanish on an open spherical patch, giving $b=\epsilon kd$,
+$\epsilon\in\{1,-1\}$. Such a patch exists since the obstacle
+scatters the traveling plane.
+
+Now $\gamma=\beta-\epsilon\alpha$ has gradient
+$O(r^{-p}\log r)$ and solves the same conductivity equation.
+Use the estimate again with $B=(1-\rho^2)\nabla\gamma$,
+$a=n-1$, $l=1$. It gives
+$\nabla\gamma=O(r^{1-n}\log^2r)$. Radial integration converges and
+the oscillation on each sphere tends to zero, so $\gamma$ tends
+uniformly to one constant. The equal phase speeds give
+$(\nabla\beta+\epsilon\nabla\alpha)\cdot\nabla\gamma=0$.
+This vector tends to $2b$. Its forward flow from a sufficiently
+remote half-space in direction $b$ stays there and escapes to
+infinity. Thus $\gamma$ is constant on that half-space. Continue
+the resulting identity back along the original path.
+\end{proof}
+
+\begin{theorem}\label{thm:intensity-forces-empty-filling}
+In every dimension, if $|X|^2$ extends through $P$ from $B$ and
+there is any proper filling, then $A$ alone gives the original
+far field. Consequently, whenever the computed column of $A$ differs
+from the original one, this one scalar extension rules out every
+proper filling. For $A=\varnothing$ its column is zero and differs
+automatically. For a single connected verified outer obstacle the
+conclusion also holds with any positive-definite quadratic form in
+place of $|X|^2$.
+\end{theorem}
+\begin{proof}
+Write $D=A\cup K$ for a proper filling. The physical field of $D$
+agrees with the original one in $E_{A\cup P}$ and extends across
+$\partial P$. The open shell $P^\circ\setminus K$ is connected.
+Indeed the finitely many strictly internal component solids of $K$
+have connected boundary, and paths through them can detour along
+their free exterior collars in $P^\circ$. By unique continuation the
+analytic scalar on $P^\circ$ agrees with $|U_D|^2$ on this whole
+shell. The domains $P^\circ$ and $E_D$ cover $E_A$, so the scalar
+glues to a single-valued analytic function there. The ordered
+physical germ lifts along all its paths by
+Lemma~\ref{lem:intensity-lifts-all-paths}.
+
+In the plane, the loops of $E_{A\cup P}$ generate $\pi_1(E_A)$
+under inclusion. Filling the additional separated Jordan disk $P$
+kills its boundary loop by van Kampen, and creates no new generator.
+For $A=\varnothing$ in any dimension the ambient space is simply
+connected. Both arguments apply to every positive-definite calibration.
+
+For general $A$ and $n\ge3$, each loop based in the original exterior
+returns a germ of the same ordinary modulus as $U_D$ there. By
+Lemma~\ref{lem:physical-modulus-high-dim} it is obtained by a unique
+element of $O(2)$ on the ordered quadratures. Uniqueness uses their
+real linear independence. Linearity of continuation gives an orthogonal
+holonomy representation (up to reversal of the composition convention).
+It is trivial on loops from $E_{A\cup P}$. Inclusion from that
+exterior onto $E_A$ induces a surjection on first integral homology:
+compactify at infinity and apply natural Alexander duality to
+$A\sqcup P$. For $n\ge3$ adding the infinity point does not change
+$H_1$, and restriction
+$\check H^{n-2}(A\sqcup P)\to\check H^{n-2}(A)$ is onto.
+The determinant character of the representation is therefore trivial. The image now lies in $SO(2)$, also abelian, and the
+same surjectivity makes the representation trivial. This deals with
+linked components as well. The ordered field on $E_A$ agrees with
+$U_D$ on the connected $E_D$, has zero trace on $A$, and has the
+prescribed incidence and far field. This proves the theorem.
+\end{proof}
+
+
+More generally the same conclusion holds for any connected smooth
+guard $P$ disjoint from fixed material $A$, without requiring
+$A\cup P$ to be a verified match. Use a single-valued determination
+of the measured total in $E_{A\cup P}$ agreeing with its far germ.
+If its ordinary intensity extends through $P$ in the stated sense
+and $F\ne F_A$, no matching obstacle can have the form $A\cup K$
+with $K\Subset P^\circ$. The preceding proof uses only strict
+containment and the exterior datum in this version.
+
+For the ordinary intensity there is also an exact scalar criterion
+for a proposed $K$ when $H_1(G_\infty;\mathbb Z)\to
+H_1(E_K;\mathbb Z)$ is onto, where $G_\infty$ is the exterior of
+a large ball. In $n\ge3$ the two sign and rotation arguments in the
+proof make the lift single valued. In the plane the homology
+condition for smooth filled solids says that $K$ has a single Jordan
+wall; its far circle already generates $\pi_1(E_K)$. Therefore $K$
+gives the measured column precisely when the scalar exterior germ
+$|U|^2$ has a single-valued analytic extension to $E_K$ with
+continuous zero trace. For sufficiency lift the original vector and
+use the zero trace of its norm. The usual finite-energy boundary
+formulation follows by solving the Poisson Dirichlet problem on a
+large smooth truncation with bounded right side $-k^2U$ and comparing
+the continuous solutions by the harmonic maximum principle.
+Here the measured complex far field determines the scalar exterior
+germ. Retrieval of the complex far field from exterior total-field
+intensities along rays is treated by
+\href{https://arxiv.org/abs/1502.02282}{Novikov}.
+
+\paragraph{Which quadratic expressions can extend through a connected outer obstacle.}
+Let $A=\varnothing$ and let $\mathcal Q$ be the subspace of real
+symmetric $2\times2$ matrices $S$ for which $X^{\mathsf T}SX$
+extends through $P$ from the fixed ball $B$. Write $N$ for the
+measured real angular moment map of Theorem~\ref{thm:known-wall-remainder}.
+If there is a proper filling, then
+\[
+ \mathcal Q\cap\{S\succeq0\}
+   =\{S\succeq0:\operatorname{ran} S\subseteq\ker N\}.
+\]
+Indeed outer continuation plus the hypothesized smaller physical
+obstacle glues each tested scalar to an entire real analytic
+function, by the shell argument. For $S\succeq0$ the continuation
+lemma applied to $S^{1/2}X$ yields entire Helmholtz quadratures for
+all phases in its range. A real physical phase is entire precisely
+when its angular moment vanishes, by Theorem~\ref{thm:room-differential-rank}
+at order zero. The converse follows from the same entire phases.
+At angular rank two any nonzero positive semidefinite member of
+$\mathcal Q$ therefore excludes every smaller match.
+
+At angular rank one the conclusion also determines the
+\emph{whole linear space} $\mathcal Q$. Use rotated orthonormal
+coordinates $(u,v)$ with $u$ the known entire null phase. In the
+presence of a proper filling, only multiples of $u^2$ can extend.
+Indeed write a tested expression as $a u^2+2buv+cv^2$.
+If $c\ne0$ complete the square using $u^2$ to obtain an entire
+analytic continuation of $(v+(b/c)u)^2$. The continuation lemma
+would make its radiating phase entire. If $c=0$, $b\ne0$, we
+obtain an analytic continuation $H$ of $uv$. On $u\ne0$ the
+quotient $H/u$ is a Helmholtz field wherever its equation holds,
+and clearing the denominator gives the global identity
+\[
+ u^2(\Delta+k^2)H-2u\nabla H\cdot\nabla u
+       -uH\Delta u+2H|\nabla u|^2=0 .
+\]
+Thus $H=0$ on the regular zeros of $u$ and hence on all its zeros
+by density. Apply the real analytic division theorem for a harmonic
+denominator to $e^{ks}u(x)$ and the analytic numerator $H(x)$ in
+one higher dimension. Restriction to $s=0$ makes $H/u$ analytic
+everywhere and single valued. Its Helmholtz equation holds throughout
+by continuation. This contradicts the nonzero angular moment of $v$.
+The division theorem in this argument is
+\href{https://arxiv.org/pdf/1402.2888#page=7}{Logunov--Malinnikova,
+Theorem~2.6}. The regular zero points are dense because the leading
+term of a Helmholtz germ at a zero is a sign-changing homogeneous
+harmonic polynomial and its singular nodal set has codimension at
+least two.
+
+The rank-one exclusion also works for $A\ne\varnothing$ when the
+column of $A$ differs from the original one. The same argument now
+glues on $E_A$. Division by the known entire $u$ gives the
+single-valued missing phase directly in the mixed-product case.
+In the completed-square case continuation of the real square root
+has sign holonomy. Its sign character is trivial on $E_{A\cup P}$,
+and hence on $E_A$ by the fundamental-group or homology argument
+above. Together with $u$ this would give the full physical field
+of $A$. Thus one quadratic expression outside the span of $u^2$
+suffices in this case as well.
+
+One finite-dimensional way to certify an extension uses real analytic
+functions on $P^\circ$, for instance products of Dirichlet modes of
+$P^\circ$ at $k^2$. On an inward patch reached from $B$ test linear
+dependence of these functions and $X_1^2,X_1X_2,X_2^2$. Evaluation
+at a unisolvent set of at most their combined span dimension
+determines all identities on the patch. Every resulting combination
+has the required analytic extension through $P$ if the measured
+quadratic germ continues across $B$ to the tested patch. The inner
+obstacle and its eigenvalue multiplicity do not enter this exclusion.
+
+
+\begin{corollary}\label{cor:two-material-quadratics}
+Let $Y_1,Y_2$ be any independent real Helmholtz fields on $P^\circ$
+at the prescribed frequency. In particular they may be two material
+Dirichlet modes, regardless of the full eigenvalue multiplicity.
+On an inward patch of continuation write $\mathcal S(X)$ for the
+span of $X_1^2,X_1X_2,X_2^2$ and similarly for $Y$.
+If
+\[
+         \dim\bigl(\mathcal S(X)\cap\mathcal S(Y)\bigr)\ge2 ,
+\]
+every proper filling forces $A$ alone to match. This includes
+two identities involving only indefinite quadratic forms.
+\end{corollary}
+\begin{proof}
+We show locally that the two phase planes already coincide. Package
+the two identities as $Q(X)=P_0(Y)$ for maps
+$Q,P_0:\mathbb R^2\to\mathbb R^2$, each with independent homogeneous
+quadratic entries. The Jacobian determinant of either map is not
+identically zero. Otherwise the ratio of its two entries would be
+constant on an angular interval, by Euler's formula, contrary to
+independence. On any nonzero patch each independent phase pair has
+nonconstant projective angle, by analytic continuation. We may
+therefore work in patches of regular directions and invert $Q$
+near $X$, writing $X=H(Y)$ for an analytic local determination.
+The map $H$ is homogeneous of degree one under small positive dilations
+by the quadratic identities and local invertibility. Thus
+$D^2H_j(y)y=0$. The Helmholtz equation and $DH_j(y)y=H_j(y)$ give
+\[
+       \sum_{a,b=1}^2 (H_j)_{ab}(Y)\,\nabla Y_a\cdot\nabla Y_b=0 .
+\]
+Each Hessian is a scalar multiple of
+$Y^\perp\otimes Y^\perp$ when evaluated at $Y$. Its contraction
+is that scalar times $|Y_1\nabla Y_2-Y_2\nabla Y_1|^2$.
+On a subpatch this last factor is nonzero. The Hessian vanishes
+along all the corresponding $Y$ values, which contain an interval
+of directions. Homogeneity extends its vanishing to an open sector,
+so $H$ is linear there. The two independent native quadratures are
+a fixed invertible real combination of the two $Y$'s. Under any
+putative proper filling this identity extends from the patch to the
+connected shell. The two material fields now extend the ordered
+physical field itself over $P^\circ$, hence throughout $E_A$.
+\end{proof}
+
+\section{A sphere that every candidate must meet from a single scalar jet}
+Fix any center $x$ in the measured unbounded nonzero chamber $\A_F$.
+Every matching obstacle has the same ordered native germ $X$ there.
+Let $H=X^{\mathsf T}MX$ for a fixed real positive-definite matrix
+$M$. Define $R(x)$ as the supremal radius of a centered \emph{real}
+ball throughout which that germ has a single-valued Helmholtz
+extension. No nonzero-value restriction is imposed inside the ball.
+
+\begin{theorem}\label{thm:scalar-real-radius}
+The full real-ball radius at $x$ is given by the scalar sequence
+\[
+ \frac1{R(x)}
+ =\frac12\limsup_{m\to\infty}
+ \left(\frac{\sqrt{(\Delta+4k^2)^m H(x)}}{m!}\right)^{1/m}.
+\]
+It is finite and positive for the prescribed nonzero scattering
+datum. Every matching obstacle, including a disconnected array,
+has a wall meeting $\partial B(x,R(x))$.
+
+The function $R$ is locally $1$-Lipschitz on $\A_F$. At almost every
+center it is differentiable, $|\nabla R(x)|=1$, and
+\[
+                     p=x-R(x)\nabla R(x)
+\]
+is the unique point of the sphere through which the ball determination
+has no local analytic extension. Every candidate meets $[x,p]$.
+If the scalar intensity of the ball determination has no zero on
+$[x,p)$, then $p$ belongs to the wall of every candidate.
+\end{theorem}
+\begin{proof}
+The vector $Y(y,s)=e^{ks}M^{1/2}X(y)$ is harmonic in $N=n+1$
+dimensions. Its real-ball extension radius at $(x,0)$ equals $R(x)$:
+a Helmholtz extension gives the harmonic lift on the ball, and the
+identity $\partial_sY=kY$ continues throughout any lifted ball,
+so restriction gives the inverse implication. Let $T_m=D^mY(x,0)$
+be its ordered symmetric derivative tensor. Harmonicity gives
+zero trace on every pair of indices, and the identity in
+Lemma~\ref{lem:intensity-lifts-all-paths} at frequency zero gives
+\[
+        \|T_m\|^2=2^{-m}(\Delta+4k^2)^m H(x).
+\]
+The degree-$m$ homogeneous Taylor term on the real unit sphere is
+$P_m(\omega)=T_m[\omega^{\otimes m}]/m!$. For area normalized
+to one, spherical integration gives
+\[
+ \int |P_m|^2 =
+ \frac{m!}{N(N+2)\cdots(N+2m-2)}\,\frac{\|T_m\|^2}{(m!)^2}.
+\]
+Indeed write a standard Gaussian vector as its independent radius
+and uniform unit direction. In the Gaussian moment expansion only
+pairings between the two tensor copies survive, by trace-freeness.
+There are $m!$ such pairings, and the radial moment is the displayed
+denominator. The supremum of a degree-$m$ spherical harmonic is at
+most its normalized $L^2$ norm times the square root of the dimension
+of that harmonic space: the diagonal of its evaluation kernel is
+constant by rotation and integrates to the dimension. This also
+bounds the vector norm, and the dimension grows at most polynomially
+in $m$.
+
+The harmonic expansion about a ball center converges uniformly on
+compact concentric subballs of every real harmonic extension ball,
+by the Poisson formula or the spherical harmonic expansion there.
+Conversely uniform convergence of the homogeneous harmonic series on
+compact subballs gives a harmonic extension by the mean-value property.
+Thus $1/R=\limsup_m\|P_m\|_2^{1/m}$. The $m$th root of the
+factor $m!/[N(N+2)\cdots(N+2m-2)]$ tends to $1/2$, proving the
+formula including its prefactor. Infinite radius would give an
+entire incident-plus-outgoing field with nonzero scattered pattern,
+which is impossible.
+
+The ball germ has at least one nonextendible boundary point. Otherwise
+extensions around the sphere would give a larger ball by compactness
+and uniqueness. For details, shrink a finite cover to get a common
+positive extension radius at each sphere point. Intersecting balls of
+this common radius centered at distinct sphere points meet the old
+ball at the midpoint of their centers. The extensions agree on each
+such connected overlap, so they glue. Now suppose a physical $D$
+misses the entire sphere. Those components inside the ball have positive
+clearance from it; the other components miss its closure. The ball
+minus the internal components is connected by free collar detours,
+and contains $x$. Hence its Taylor solution agrees with the native
+physical solution there and continues through the whole free sphere,
+a contradiction. If the sphere met $D$ but missed $\partial D$, then
+the entire connected sphere would lie in $D^\circ$, separating the
+fluid point $x$ from infinity in $E_D$. This proves wall incidence.
+
+Changing the center by a small distance within the initial ball gives
+$R(x')\ge R(x)-|x-x'|$ for the same native determination near $x$.
+For sufficiently close centers the reverse comparison is valid as well.
+Choose any nonextendible boundary point $p$, put $e=(p-x)/R(x)$,
+and transport along $x+te$ inside the ball. Its extension radius is
+exactly $R(x)-t$: a larger ball would extend the original germ at
+$p$, by agreement on the connected lens. In particular at a
+differentiability center $\nabla R(x)\cdot e=-1$, while the Lipschitz
+bound gives $|\nabla R(x)|\le1$. This fixes $e$ and $p$ uniquely.
+If a candidate avoided $[x,p]$, its native field could be continued
+along the whole segment and across $p$, again a contradiction. The
+first hit before $p$ would be a zero of the ball field by continuity
+from the initial free ray. The asserted common-wall condition follows.
+\end{proof}
+
+Consequently a proposed array with components $D_i$ can be excluded
+if the measured $R(x)$ misses every interval
+$[\min_{y\in D_i}|x-y|,\max_{y\in D_i}|x-y|]$. The test uses
+one center and is valid even when the different components lie on
+opposite sides of the sphere. For a measured germ in the exterior
+of a verified smooth upper obstacle, a small exterior normal ball
+tangent at $p$ and otherwise free has $R(x)=|x-p|$ precisely when
+its germ fails to extend across $p$. This equality excludes any
+matching smaller filling with a free collar of $p$. Exact radii use
+infinite scalar jets; a finite truncation alone does not certify
+the limiting radius.
+
+
+More precisely a strict submatch of a verified connected $W$ has
+clearance $\delta=\operatorname{dist}(K,\partial W)>0$. For each
+center $x$ and nonextendible terminal $p$ above, put
+\[
+ Z_{x,p}=\{z\in[x,p):H(z)=0\}\cup\{p\},
+\]
+using the scalar determination from the ball. The first hit on $K$
+belongs to $Z_{x,p}\cap W$, so
+\[
+ \delta\le\inf_{x,p}\max_{z\in Z_{x,p}\cap W}
+                         \operatorname{dist}(z,\partial W).
+\]
+These intersections are nonempty even using $W$ itself, and are
+compact after the terminal is included. A zero upper bound excludes
+the entire family of strict submatches. Earlier zeros of the ball field along the ray may lie in the fluid of a given candidate.
+
+
+These interior Taylor radii also give the support heights of the least
+convex scattering carrier $C_F$ of
+Section~\ref{sec:convex-support-count}. In each direction $e$,
+\[
+          h_{C_F}(e)=\lim_{r\to\infty}\bigl(r-R(re)\bigr).
+\]
+Indeed the ball of radius $r-h_{C_F}(e)$ lies in the known exterior
+half-space. At least one point $p$ of the support plane is nonextendible
+from that half-space, by minimality of the convex carrier. The segment
+from $re$ to $p$ lies on its free side until its endpoint. A centered
+radius exceeding $|re-p|$ would supply the missing extension. The two
+bounds differ by $O(1/r)$, uniformly in $e$ when $C_F$ lies in a fixed
+ball about the origin. More locally, for $p$ on that support plane and
+$t>0$, the half-space determination has $R(p+te)=t$ exactly when it
+fails to extend through $p$ from above. Every other point of that
+tangent sphere is already in the half-space. This gives the terminal
+marks used in Theorem~\ref{thm:tangential-whole-list} directly from
+the scalar radius. Here centers outside $\A_F$ use the specified
+half-space germ; the radius formula applies to that determination
+without any nonzero-chamber requirement.
+
+\begin{corollary}\label{cor:terminal-sphere-component}
+Take a differentiability center of Theorem~\ref{thm:scalar-real-radius}
+and its unique terminal $p$. Write $S=\partial B(x,R(x))$.
+If the nonzero set of the Taylor field on $S\setminus\{p\}$ is
+connected, all candidates have a whole material component in common,
+with $p$ on its boundary. In particular the list of connected
+obstacles has length at most one. Conversely, if two distinct
+connected obstacles match, the joint zeros of the measured Taylor
+field disconnect the punctured sphere at \emph{every} such center.
+
+For every terminal $p$, including at nondifferentiability centers,
+each matching array has an individual component that meets every
+path from $x$ to $p$ within the closed ball and meets the sphere.
+If the array misses $p$, some such component has a spherical
+intersection which separates $p$ from a nonempty relatively open
+portion of $S$.
+\end{corollary}
+\begin{proof}
+From $x$ take a path to infinity inside the common unbounded nonzero
+chamber. At its first exit from the ball its value is nonzero and
+the Taylor determination extends across the exit by agreement along
+the path. In the unique-terminal case this provides a starting
+point $z\in S\setminus\{p\}$. At every other nonterminal sphere
+point the Taylor germ has a unique local extension from the inner
+cap. These germs patch along paths on the punctured sphere.
+Every point reachable from $z$ through their nonzero set is still
+in the common chamber, by nonzero continuation. Under the
+connectedness assumption this set is dense in $S$, since the trace
+is real analytic on the connected punctured sphere and nonzero at $z$.
+No candidate has an interior point on $S$.
+
+If $p$ were in the fluid of a candidate, its field would be analytic
+on a small ball about $p$. On an open part of the inner spherical
+cap it agrees with the Taylor solution by the nonzero paths just
+constructed, taking their endpoints arbitrarily near $p$. It agrees
+on the entire cap by connectedness, contradicting nonextendibility.
+Hence $p$ is a wall point of every candidate. Each wall there is
+tangent to $S$, since otherwise the sphere would meet open material.
+The common nonzero chamber approaches $p$, so $p$ is on the frontier
+of the unbounded joint fluid of the entire finite list. Its outward
+material normals lie in one open hemisphere by
+Theorem~\ref{thm:joint-hemisphere}. The two possible radial
+orientations therefore reduce to one. Equal-normal contact at
+this exposed frontier point and Lemma~\ref{lem:patch} identify a
+whole component shared by every candidate.
+
+For the last assertion a component containing $p$ suffices if there
+is one. Otherwise any path from $x$ to $p$ in the closed ball must
+hit the array: a compact free path could be pushed into the open
+ball with a short final approach to $p$, identifying the physical
+and Taylor solutions on the inner cap and extending the latter
+across $p$. Double the closed ball along its boundary to a sphere
+of dimension $n$. For each material component take both copies of
+its intersection with the closed ball as one compact set. These
+sets are mutually disjoint. Their union separates $x$ from $p$,
+since any free path in the double folds to a free path in the
+closed ball. By natural compact-set Alexander duality the nonzero
+reduced degree-zero class $[x]-[p]$ remains nonzero in the
+complement of at least one doubled component: the degree-$(n-1)$
+cohomology of the disjoint union is the direct sum of its
+component groups. This one component therefore blocks every original
+path. It must reach $S$, since a component strictly inside the ball
+has connected complement there by collar detours. A path from $x$
+to infinity avoiding this individual component first reaches $S$
+in a free relatively open patch. No path on $S$ from that patch to
+$p$ avoids the component, proving the separation claim.
+\end{proof}
+
+In $n\ge3$ a sufficient surface test is that the common zeros on
+$S\setminus\{p\}$ contain no real analytic stratum of dimension
+$n-2$. A real analytic zero set has a locally finite stratification
+on the punctured sphere. Strata of codimension at least two cannot
+disconnect this manifold: perturb a compact connecting path away
+from the finitely many strata near it by transversality. In particular
+rank two for the two tangential differentials at every common zero
+suffices. Thus two distinct connected matches would force a joint
+zero stratum of codimension one on every differentiability sphere,
+irrespective of the size of the wall-region count.
+
+\paragraph{Repeating the sphere test after identifying a component.}
+A common component found in this way has the same conormal for
+every owner. Its thin full exterior collar misses all other walls
+of the finite family, is connected, and meets the common unbounded
+fluid at the exposed patch. Thus the full collar lies in that fluid.
+Let $B$ now consist of any such known common components and let $w_B$
+be their outgoing contribution as in Theorem~\ref{thm:partial-two-ended}.
+Use $V=U-w_B$ at a common center. In every candidate this is an
+incident-plus-outgoing field whose sources are on the remaining
+components only. If its far scattered pattern is nonzero, its scalar
+radius is finite and its sphere meets each remaining array by the
+ball argument. At a differentiability center let $p\notin B$ be
+its terminal point. A path from $x$ to infinity in $\A_F$ first
+reaches the sphere at a nonterminal point $z$ outside $B$ where
+the original total is nonzero. On the sphere off $B\cup\{p\}$ use
+the nonzero set of the \emph{restored} trace $V+w_B$. If the
+component reached from $z$ is dense in a relative neighborhood
+of $p$ on the sphere, the proof of
+Corollary~\ref{cor:terminal-sphere-component} gives a new common
+whole component through $p$, with its common conormal. This test
+allows other portions of the ball or sphere to meet $B$.
+
+If the remaining far pattern vanishes, Rellich uniqueness makes the
+remaining outgoing field zero throughout the exterior of its residual
+material, including a collar of $B$. Hence $B$ itself matches, and
+the only options left are disjoint whole components, disjoint also
+from $B$, on whose walls the known field $e^{ikd\cdot x}+w_B$
+vanishes. Every such admissible installation passes by restriction.
+In particular absence of a detached admissible zero wall at this
+stage gives uniqueness for the full list. A residual pattern with
+no qualifying terminal sphere leaves the comparison open.
+
+\section{Which components of the measured enclosure can support a crossing}
+Put $G=\operatorname{int}H_F$, $v=v_k$ and $V=W_{n,k}$ as in
+Theorem~\ref{thm:rough-count}. At a point of $G$ take all real
+two-dimensional spaces of quadrature germs of continuations of the
+measured field, allowing field zeros. For $j=0,1$ let $B_j$ be the
+points admitting two such spaces with intersection dimension $j$.
+These sets are open since linear identities and independence of germs
+persist on chart overlaps. Define
+\[
+ T=B_0\ \cup\!
+ \bigcup_{H\in\pi_0(B_1),\ \lambda_1^D(H)\le k^2} H .
+\]
+This set depends only on the original datum. Even many components
+of $B_1$ need contribute nothing to $T$.
+\begin{theorem}\label{thm:localized-pocket-volume-list}
+At an exposed transverse switch, let $P$ be the connected material
+component of the filled join carrying the switch and $G_i$ the component
+of $G$ containing $P^\circ$. If $D,K$ are the owners, write
+$X=P^\circ\cap D^\circ\cap K^\circ$. Then
+\[
+ |G_i|+|G_i\cap T|\ \ge\ 2V+|X| ,
+ \qquad |X|>0 .
+\]
+In particular if $|G_i|+|G_i\cap T|\le2V$ in every component, all
+physical pair joins are admissible. With strict inequalities the
+complete list has exactly $2^s$ members: there is a unique minimum
+and $s$ independent additions of whole components, each in a different
+$G_i$ of volume at least $V$.
+
+If the two real angular moments have rank one, the larger strict
+threshold $2V+v$ in every component still excludes all switches.
+Under that threshold the complete list is a product of binary
+choices and chains of three; its length is $2^s3^t$.
+\end{theorem}
+\begin{proof}
+Each of the two open private sectors at a switch contains a nonzero
+point of the opposite owner's field. Its entire native chamber stays
+in $P^\circ$, since leaving it would cross a zero boundary. This gives
+two distinct chambers $C_D,C_K$ of volumes at least $V$: each meets
+material that the other chamber misses. Both are disjoint from the
+positive-volume core $X$. Their intersection can occur only in a
+bounded joint-fluid pocket. Throughout each such pocket the dimension
+of the common phase space is constant. Equal spaces would identify
+the two chambers at a common nonzero point by
+Theorem~\ref{thm:rough-count}. If their spaces instead intersect in
+one line, its nonzero shared real solution vanishes on the whole
+pocket frontier. At each boundary point at least one owner has a zero
+trace, and both phases are continuous from their respective fluids.
+Signed truncation gives a Dirichlet mode on this bounded open pocket
+even if its boundary is irregular. Thus the pocket lies inside a
+component of $B_1$ with first eigenvalue at most $k^2$.
+In the remaining case it lies in $B_0$. Addition of the two chamber
+volumes and reservation of $X$ prove the inequality. At rank one the
+known entire null phase vanishes on all material walls. Its restriction
+to a connected open core component at the switch is a nonzero
+Dirichlet mode, so $|X|\ge v$.
+
+Once all joins are admissible, Theorem~\ref{thm:laminar-physical-fiber}
+gives a physical minimum $M$ and the forest of optional whole
+components. Any strict installation of one such component supplies
+a native chamber of volume at least $V$ in its interior outside the
+previous material. Install the variables lying in a single $G_i$ in
+an order respecting inclusion. The gaps have disjoint interiors.
+Thus $|G_i|<2V$ permits at most one variable, proving independence
+across the different $G_i$ and the first count.
+
+At rank one $|G_i|<2V+v<3V$, so each $G_i$ has at most two variables.
+If two were disjoint, the connected open $G_i$ would have open space
+outside their union. The entire null phase vanishes on both boundaries
+and on $\partial G_i\subset\partial\A_F$. Thus a nonzero point in
+that open space lies in a whole bounded sign domain there. This costs
+$v$ beyond the two chamber volumes. Hence two variables in one $G_i$
+must be strictly nested. Their three choices and the single-variable
+choices in different components are independent by the forest theorem.
+In a component with two variables the same extra sign-domain argument
+shows that the larger fills $\overline{G_i}$ and that the minimum has
+no open material in $G_i$.
+\end{proof}
+
+A spectral refinement in the first display uses the common scalar
+itself. At a point of a one-dimensional plane intersection where its
+scalar germ is nonzero, continue that germ along all paths of nonzero
+values. Retain its reached set only if the continuation is single
+valued, bounded in $B_1$, and has zero Dirichlet trace. Within $B_1$
+only the union of the retained sets needs to be counted, up to a null
+set. Indeed a nonzero path starting in an actual one-dimensional
+pocket cannot leave across its zero boundary. Its reached set is its
+full sign domain there and the common scalar is its ground state.
+Countably many charts and rational starting balls suffice, since each
+pair specifies at most one common line. At rank one these sign domains
+are nodal domains of the known entire phase.
+
+\section{When the wall-region bound can be attained}
+Use the connected cut regions of Theorem~\ref{thm:wall-region-tree}.
+Assume the pool contains the full physical list and its weight
+$b=b_*$ is finite. Write $n(D)$ for the weight of the regions in
+$D$ and put $d=\lfloor(b-1)/2\rfloor$.
+\begin{theorem}\label{thm:wall-region-gap}
+For $d\ge1$, either $L=2^d$ or $L\le\lfloor7\cdot2^{d-3}\rfloor$.
+Equality in $L\le2^d$ requires one of the following structures.
+\begin{enumerate}
+\item There is a unique minimum and $d$ pairwise disjoint whole
+solid additions. Every subset can be installed independently over
+the minimum.
+\item Two connected minima form a crossing pair and share the same
+$d-1$ independent optional components, separated from both minima.
+This requires $b=2d+2$ and dimension at least three.
+\end{enumerate}
+These are restrictions on any attainable datum at equality.
+\end{theorem}
+\begin{proof}
+For a leaf $D$ put
+$\mu(D)=\min\{n(M): M\subset D\ \text{or } M=D,\ M
+\text{ a global inclusion minimum}\}$.
+For a path of length $h_D$ the witness construction leaves the entire
+physical material of its witness $H\subseteq D$ outside all the charged
+open rooms. Its wall consists of pool wall components, even if one is
+counting only a subfamily. Therefore
+\[
+  2h_D+\mu(D)\le b,\qquad
+  \sum_{D\in\mathcal F}2^{d-\lfloor(b-\mu(D))/2\rfloor}\le 2^d .
+\]
+For the second assertion complete every leaf of the binary comparison
+tree to depth $d$: its descendant slots number $2^{d-h_D}$. This is
+a deterministic count.
+
+A weight-one candidate is unique and contained in every candidate,
+because an incomparable pair has an open core and nonempty private
+materials and a proper inclusion gains two units. At most two candidates
+can have weight two. For two such members their occupied sets form
+intersecting two-element subsets of unit cells, meeting in just one.
+They are incomparable, and have a bounded common-fluid pocket, since
+clean private materials would cost two units each. Their terminal
+component solids cross at an exposed transverse switch. Locally the
+core and each private cell have touching closures there. These two
+cells exhaust each owner's material and give its connectedness. In the
+plane an incomparable pair already costs at least three units on each
+owner (a pocket gives two open core components), so there is at most
+one weight-two member.
+
+For three weight-two candidates their occupied pairs are either the
+three sides of a triangle or form a star. In a triangle each pair's
+ordinary union contains the third. In a star write $M_i=\overline{
+C\cup P_i}$ with common unit cell $C$ and private unit cells $P_i$.
+For $j,k\ne i$ the other two materials coincide inside $M_i^\circ$,
+where their material is its relative closure of $C$ by regular
+closedness. Their complete common-fluid side in $M_i^\circ$ is the
+single cut cell $P_i$: a further pool wall inside their open complement
+there would split it into at least two cut cells. The connected
+$M_i^\circ$ meets $C$ and $P_i$, hence meets their smooth common wall.
+If $P_i$ belonged to the unbounded joint fluid of $M_j,M_k$, their
+shared smooth open patch there, with the same exterior side, would make
+the two connected obstacles identical. Thus $P_i$ is in a bounded
+pocket, and the filled join of $M_j,M_k$ contains $M_i$. In either
+configuration the three pair joins coincide. Their join has a switch;
+the third wall would have to supply both exposed transverse faces
+there. This proves the weight-two claim. In particular if there are
+$m\ge2$ global minima, then at odd $b=2d+1$ the full list has at most
+$2^{d-1}$ members. At even $b=2d+2$ and $m\ge3$ it has at most
+$2^d-(m-2)$; applied just to the minima the same binary count gives
+$m\le2^{d-1}+1$.
+
+For a given physical anchor $M$, let $s_M$ count the filled bounded sides
+of compact admissible native zero walls in $E_M$. Installing one
+means taking its union with $M$. Their walls are compact native zero
+sheets in $E_M$, and the principal filter is their independent-set
+family by the compact-wall dictionary. One has
+\[
+                     2s_M+n(M)\le b .
+\]
+Indeed add their membership bits to $E_M$ successively. Each new
+sheet has an open patch free of the other sheets by whole-sheet
+propagation in the zero set of the native real phase. Across that
+patch both values of the new bit split one old word. Every nonzero
+word is bounded and its open components have zero Dirichlet trace of
+both independent native phases: their frontier lies on $\partial M$
+and the introduced zero walls. Thus each nonzero word costs at least
+two units. This gives the inequality. A matching of size
+$\ell$ among the variable solids gives the sharper principal-filter
+multiplicity bound $3^\ell2^{s_M-2\ell}$.
+
+Suppose now $|\mathcal F|=2^d$. All leaves have depth $d$ in every
+comparison tree. All global minima consequently have weight at most
+$b-2d\in\{1,2\}$. If there is a unique minimum, the preceding bound
+and the description of all upper candidates force $s_M=d$ and its variable solids to be
+pairwise disjoint as closed solids. The entire list is the Boolean
+family of independent installations of those $d$ solids over $M$.
+
+The only alternative is even $b=2d+2$ and two connected weight-two
+minima $A,B$, impossible in the plane. Write $C,P_A,P_B$ for their
+common and two private unit cells. Add the bit of $J=A\vee B$ to
+the upper solid bits at $A$. This initial bit has a nonzero bounded
+word in $E_A$. Each compact native sheet still has a private patch:
+it cannot share a relatively open patch with $\partial J\cap E_A$,
+by the compact-sheet jump argument in
+Theorem~\ref{thm:joint-enclosure-chamber-count}. Otherwise the
+connected owner $B$ would equal that compact upper solid, incompatible
+with its incomparability to the connected $A$. The $J$ frontier also
+has zero trace of $U_A$. The preceding word argument gives
+$s_A+1\le d$ and similarly $s_B+1\le d$. Since the two filters cover
+the full list, equality forces $s_A=s_B=d-1$, disjoint variable
+solids within each collection, and no common upper candidate.
+
+In fact their two collections of variable solids coincide. For an
+$A$-variable solid $X$, its wall is a pool wall in $E_A$. It misses
+$B^\circ$, since $B^\circ\setminus A$ is the sole unit cut cell
+$P_B$ (any pool wall inside that open set would split it). The
+connected $B^\circ$ therefore lies inside or outside $X$. It cannot
+lie inside, since installation of $X$ over $A$ would give a common
+upper. Nor can $X$ enclose $A$, since the open core would then put
+$B$ inside it as well. Thus $X$ is disjoint from $A$ and its closed
+solid misses $B^\circ$. The symmetric assertions hold at $B$.
+All variables now carry the two native Dirichlet modes on their
+interiors, so each costs at least two units.
+
+Let $T_A,T_B$ be the maxima of the two Boolean filters. They are
+incomparable and each occupies at least $2+2(d-1)=b-2$ units. In any
+incomparable pair each owner misses at least two bounded units:
+either two on the opposite private material if the pair has connected
+common fluid, or one there and one in a pocket. Thus both sizes
+are exactly $b-2$. Their common fluid cannot be connected:
+$A$ is a separate component of $T_A$ and
+$A^\circ\setminus T_B=P_A$, so the unit cell $P_A$ would be an entire
+private Dirichlet room with two independent modes. Consequently there
+is a bounded joint-fluid cell $Q$. The only units missed by $T_A$
+are $P_B,Q$, and those missed by $T_B$ are $P_A,Q$. The two unions
+of variable solids therefore occupy exactly the same cells: all
+except $C,P_A,P_B,Q$. They coincide by regular closedness; because
+each native collection comprises separated connected solids, their
+connected components identify the two collections. Hence the full
+extremizer is exactly the two-minimum crossing pair times a common
+Boolean family of $d-1$ separated optional components. Every strict
+upper member in this alternative is disconnected. These are necessary
+equality patterns; their geometric description alone does not assert
+existence of a physical ambiguity.
+
+\smallskip
+For a global minimum $M$ let $r_M$ count the distinct nontrivial
+joins $M\vee K$ with other global minima. Then
+\[
+   s_M+\lceil\log_2(r_M+1)\rceil\le
+           \left\lfloor\frac{b-n(M)}2\right\rfloor .
+\]
+Indeed write the membership bits of all those joins on $E_M$. They
+give $r_M$ distinct nonzero columns: joins are regular closed, all
+contain $M$, and distinct joins differ on an open ball outside $M$.
+If $z$ nonzero row words occur, the columns, with their redundant
+zero row suppressed, have at most $2^z-1$ nonzero possibilities.
+Hence $z\ge\lceil\log_2(r_M+1)\rceil$. A minimum $K$ has zero
+compact jumps at $M$, since any positive jump can be reopened for
+a strict physical submatch by
+Theorem~\ref{thm:compact-wall-residual-opening}. Consequently no
+compact upper sheet shares an open patch with any of these join
+frontiers in $E_M$. Its finite family of private patches suffices
+to add one more word per sheet, by choosing a private patch after
+the finitely many earlier frontiers have been excluded. Equivalently
+the excluded subsets are closed nowhere-dense on the new sheet.
+Every nonzero word still has its two-unit cost from the anchored
+Dirichlet phases. This proves the inequality.
+
+In particular for $d\ge1$ either one of the exact $2^d$-member
+configurations above occurs, or
+\[
+                      |\mathcal F|\le\tfrac78\,2^d .
+\]
+With a unique minimum a missing variable or a conflicting pair
+already gives at most $\frac34\,2^d$. In a multiple-minimum family
+at odd $b$ the slot count gives at most $2^{d-1}$. At even
+$b=2d+2$ call a weight-two minimum light; there are at most two,
+and every leaf outside the union of their filters pays at least two
+slots. If there are no light minima the same half-bound holds. If
+there is one light minimum its filter has size at most $2^{d-1}$
+since it sees another minimum. The slot count gives at most
+$3\cdot2^{d-2}$ total members. If two light minima $A,B$ have a
+third rival minimum $M$, either $r_A\ge2$ or $r_B\ge2$: otherwise
+$A\vee B=A\vee M=B\vee M$, impossible by the common-switch
+argument. Their filters therefore contain jointly at most
+$2^{d-1}+2^{d-2}$ members. With double slots for all remaining
+leaves this gives $7\cdot2^{d-3}$.
+
+It remains to consider precisely two minima $A,B$, both light.
+If one filter fails to be a full $(d-1)$-cube it has at most
+$\frac34\,2^{d-1}$ members by the conflict estimate, proving the
+claimed gap. Otherwise both filters are full cubes. If disjoint they
+attain equality. If they overlap, take a common upper. One of its
+components contains all of the connected $B$ and cannot be $A$.
+It is an $A$-variable $X$ enclosing $B$ and necessarily $A$ too:
+$X$ meets $A^\circ$ on the open core and its wall lies in $E_A$.
+Every other $A$-variable is disjoint from $X$. The installations
+of $X$ with any of the $2^{d-2}$ subsets of the other $A$-variables
+already lie in both filters. Thus the union has size at most
+$3\cdot2^{d-2}$. This last case requires $d\ge2$. The inequalities
+at small $d$ are read as bounds on integers.
+
+\end{proof}
+
+For any unique minimum, $t$ strict connected enclosers of that
+minimum form a clique among its upper variables. Their simultaneous
+presence in the dictionary yields
+$|\mathcal F|\le(t+1)2^{d-t}$. More generally disjoint cliques
+of sizes $t_i$ among the variables replace the corresponding
+factors $2^{t_i}$ by $t_i+1$, even for many successively enclosing
+whole candidates.
+
 \begin{thebibliography}{99}
 \small\raggedright
 \bibitem{MM} J. W. Moon and L. Moser,
