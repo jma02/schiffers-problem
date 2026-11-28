@@ -17575,6 +17575,190 @@ would be tangent there to both containing owners, contrary to
 transversality.
 \end{proof}
 
+\section{Counting the whole list from one physical candidate}
+\label{sec:one-candidate-graph}
+Fix a physical candidate $D$ for the prescribed plane wave, allowing
+disconnected material, in the smooth-wall setting of
+Theorem~\ref{thm:pair-colours}. Write $T_D$ for the zero extension of
+the total field. Three kinds of local choices at $D$ suffice. Each
+has a closed solid as its support and a positive integer as its weight.
+\begin{enumerate}
+\item For each whole material component $Q$ of $D$, apply
+Theorem~\ref{thm:full-source-product} with upper match $D$. If its
+local list has size $f_Q>1$, give $Q$ weight $f_Q-1$, the number of
+proper replacements for $Q$. These include the empty local filling
+when it passes.
+\item Let $\mathcal B$ consist of the filled bounded sides $B$ of all
+compact admissible zero walls in $E_D$ of the native field $U_D$.
+Give each $B$ weight one, for installing it as a whole component.
+\item Reopen all positive compact-wall jumps using $D$ as the
+reference and as the physical submatch in
+Theorem~\ref{thm:compact-wall-residual-opening}. A residual candidate
+has zero jump on every wall in $\mathcal B$. Let $\mathcal P$ consist of
+the nonsmooth components $P$ occurring as the \emph{only} nonsmooth
+component of a realized residual join. The corresponding join is
+$D\cup P$, as proved below. Give $P$ weight $t_P$, the number of
+complete local fillings on the exposed colour opposite to $D$ in $P$.
+Outside $P$ fix the original material of $D$ when computing this
+weight. If $S_P$ is the union of the whole material components
+recovered from that opposite colour, Theorem~\ref{thm:colour-room-traces}
+gives $t_P=\prod_V p(V)$, where $p(V)$ counts the passing hidden
+fillings in the room $V$ of $P^\circ\setminus S_P$.
+\end{enumerate}
+Write $G_D$ for the graph on these supports in which two vertices
+are adjacent exactly when their closed solids intersect. In
+particular an enclosing solid conflicts with every change strictly
+inside it. For a vertex $X$ let $w(X)$ denote the weight above.
+
+\begin{theorem}\label{thm:one-candidate-graph}
+Physical candidates for the prescribed datum are in bijection with
+independent sets of $G_D$ equipped with one local choice at each
+selected vertex. In particular
+\[
+ |\mathcal F|=\sum_{I\in\operatorname{Ind}(G_D)}
+                         \ \prod_{X\in I}w(X).
+\]
+The residual joins are in bijection with the independent sets of the
+induced graph on $\mathcal P$. If $m=|\mathcal B|$ and $s=r_D-m$,
+there are at most $2^s$ such sets, including the empty one. A disjoint
+selection of crossing components has size at most
+$\min\{s,c(D)\}$, where $c(D)$ counts the material components of $D$.
+\end{theorem}
+\begin{proof}
+Take a residual physical $K_0$ and its filled join $J=D\vee K_0$.
+At each smooth component $Q$ of $J$ one generator fills it whole by
+Theorem~\ref{thm:pair-colours}. If $D$ were proper there, its material
+would have clearance from $\partial Q$ by nested contact. Then
+$K_0$ would fill $Q$, and $\partial Q\subset E_D$ would have positive
+inward jump. Thus $Q$ is a whole component of $D$. At every nonsmooth
+component the generator $K_0$ takes the complete exposed colour
+opposite to $D$.
+
+Use the component product in $J$ to retain the $K_0$ filling on just
+one nonsmooth component $P$ and restore $D$ everywhere else. Its
+join with $D$ is $D\cup P$. The two local fillings cover $\partial P$,
+and the other components are separated whole components of $D$.
+These full solids have connected joint exterior by the exterior collar
+detour, so filling their union adds nothing. A positive jump on a
+compact native wall would make its filled side a whole smooth
+component of this join, with wall in $E_D$, by
+Theorem~\ref{thm:compact-wall-residual-opening}. Every smooth
+component here belongs to $D$, so the join is residual. In particular
+every nonsmooth component originally present in $J$ occurs in
+$\mathcal P$. The same restriction to one component shows that any
+proper filling used at a smooth $Q$ occurs in its local list at $D$.
+
+Conversely, choose pairwise disjoint supports among the $P$ and $Q$,
+and one indicated option per support. For each such $X$ let $K_X$
+be the candidate realizing that option alone, with $D$ on every
+other component outside $X$. At a $P$ it exists by the product
+on $D\cup P$, and at a $Q$ by the product on $D$. The difference
+$T_{K_X}-T_D$ is supported in $X$: the fields agree in the exterior
+of their join by Rellich uniqueness, and have identical zero
+extensions on its other components. Replace $D$ on each selected
+$X$ by $K_X\cap X$. The resulting material consists of separated
+admissible components. Its exterior is connected, since near each
+selected support one can escape from the local fluid to a free
+outer collar and the exterior of the separated full supports and
+unchanged components is connected. The field
+\[
+               T_D+\sum_X(T_{K_X}-T_D)
+\]
+agrees near each selected support with its own physical field and
+away from them with $T_D$. This proves the Dirichlet condition, the
+original incidence and the measured far field. Empty total material
+would force the measured pattern to vanish. The join with $D$ is
+exactly $D\cup\bigcup_P P$ over the selected $P$, by frontier
+coverage on each of them and connectedness of the exterior. All
+smooth components of this join belong to $D$, so it is residual.
+The join recovers its selected $P$ as its nonsmooth components,
+and the material of the candidate recovers all local choices.
+
+Finally apply compact-wall reopening to this residual candidate.
+An eligible $B$ must have $\partial B\subset E_J$ and
+$K_0\cap B=D\cap B$. If $\partial B$ meets a selected $P$, the first
+condition fails. If $\partial B$ misses $P$ but $B$ meets $P$,
+connectedness gives $P\subset B^\circ$, and opposite ownership of a
+frontier face violates the second condition. A component $Q$ of $D$
+meeting $B$ is contained in $B^\circ$, since $\partial B\subset E_D$.
+Thus $B$ cannot contain a selected proper replacement at $Q$ either.
+Conversely, when $B$ misses all selected supports, the original
+material is unchanged there and its wall lies in the exterior of
+$J$. Reopening gives a unique inverse for each disjoint selection
+of these eligible $B$. This proves the bijection. The residual join
+bound now follows from Theorem~\ref{thm:compact-wall-residual-opening}.
+A disjoint selection of $q$ crossing components has $2^q$ distinct
+subselections and each contains a whole component of $D$ owning an
+exposed face. This gives both bounds on $q$.
+\end{proof}
+
+Thus one only needs to test prospective residual joins with exactly
+one nonsmooth component in the compact-jump kernel, which has at most
+$2^s-1$ nonzero binary vectors. A vector counts only if its frontier
+has the required geometry, the opposite exposed components are
+recovered, and a complete opposite filling passes. The room tests
+in the weight can still require solving local inverse problems.
+The empty selection contributes one and each singleton contributes
+its weight. Consequently the list has size one precisely when the
+graph is empty, and size two precisely when there is a single vertex
+of weight one.
+
+At a global inclusion minimum $M$ every $f_Q=1$. When $s=1$ there is
+at most one crossing component $P$, since all singleton selections
+give different residual joins. If it exists, writing $i$ for the
+number of disjoint selections including the empty selection gives
+\[
+ |\mathcal F|=i(\mathcal B)+
+          t_P\,i\bigl(\{B\in\mathcal B:B\cap P=\varnothing\}\bigr).
+\]
+If none exists the list size is $i(\mathcal B)$. In particular when
+$\mathcal B$ is empty and there is one crossing, the exact count is
+$1+\prod_V p(V)$. Several hidden fillings can share that same join.
+
+\begin{corollary}\label{cor:anchored-minimum-enclosure}
+Let $M,N$ be any two distinct global inclusion minima. Inside $M\vee N$
+choose an inclusion-minimal nonsmooth join $J=M\vee H$ keeping $M$
+fixed. It has one nonsmooth component $P$. All minima in $J$ other
+than $M$ share the same whole exposed components $S_P$. Write $m(V)$
+for the number of inclusion-minimal passing fillings in each room of
+$P^\circ\setminus S_P$. Then the numbers of all candidates and of
+global minima in $J$ are, respectively,
+\[
+ i\bigl(\{B\in\mathcal B:B\subseteq J\}\bigr)+\prod_V p(V),
+ \qquad 1+\prod_V m(V).
+\]
+Thus a chosen minimum can be kept in an enclosure with exactly two
+global minima whenever each opposite room of this $J$ has a unique
+minimal filling. When there are three or more minima there, every one
+other than $M$ has disconnected material.
+\end{corollary}
+\begin{proof}
+The join $M\vee N$ is nonsmooth by
+Theorem~\ref{thm:two-minima-and-all-fillings}. In the graph based at
+$M$, a selection involving only compact walls gives a smooth join.
+Any selection giving $J$ must therefore include a crossing component
+$P$. Its individual join $M\cup P\subseteq J$ is nonsmooth, so
+minimality gives equality. Thus every other component of $J$ is a
+whole component of $M$. If a different crossing support occurred
+inside $J$, its individual join would likewise equal $J$ and
+have the same sole nonsmooth component. Any compact wall solid
+$B\subseteq J$ lies in $P$, since its boundary misses $M$.
+It conflicts with selection of $P$. The choices in $J$ consequently
+split into compact installations over $M$ and the opposite fillings
+on $P$. This gives the first count.
+
+A proper physical submatch of an opposite filling still lies in
+$J$. It cannot contain $M$, since a pure exposed face of $M$ is
+missed by that filling. It must therefore be another opposite
+filling with the same exposed components $S_P$. Inclusion there
+is coordinatewise in the hidden rooms. This proves the minimum
+count, since $M$ is the only minimum among its enlargements. If
+there are several opposite minima, some room has two minimal
+choices. Its empty choice cannot pass, as it would be its unique
+minimum. Every opposite minimum then has hidden material in that
+room separated from a whole exposed component in $S_P$.
+\end{proof}
+
 \begin{thebibliography}{99}
 \small\raggedright
 \bibitem{MM} J. W. Moon and L. Moser,
