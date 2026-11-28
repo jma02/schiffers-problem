@@ -11578,6 +11578,619 @@ is empty, and also allows shared material buried in $P$ itself. When
 $A$ is present the field to reproduce in $G$ is the computed background
 total $B_A(p)$.
 
+\section{A boundary count for crossing candidates in the plane}
+Fix one connected planar candidate $D$ with a one-sided $C^{1,\mathrm{Dini}}$
+wall. At a point $p$ of its wall use the real two-dimensional space
+$\{\Re(\alpha U_D):\alpha\in\mathbb C\}$. Its two orders of vanishing at
+$p$ are denoted by $m_p<m'_p$. Indeed the planar boundary expansion of \cite{KZ} used in
+Section~\ref{sec:joint-frontier} has a leading harmonic proportional to
+$r^m\sin(m\theta)$, in coordinates measured from the tangent. Canceling
+the leading coefficient singles out one projective real phase of higher
+finite order. Set $g_p=\gcd(m_p,m'_p)$ and keep the finite set
+$V=\{p:g_p\ge2\}$. Each of its points has zero physical conormal.
+For a fixed real phase the wall points of order at least two are isolated,
+since the leading normal derivative of its harmonic has nonzero magnitude
+on the two tangent rays away from the origin and the gradient remainder
+is $o(r^{m-1})$. Compactness makes the set finite.
+
+\begin{theorem}\label{thm:wall-order-crossing-count}
+Let $I(D)$ count the connected candidates incomparable with $D$ under
+inclusion. Put $c_p=g_p-1$, $S=\sum_{p\in V}c_p$ and
+$M=\max_{p\in V}c_p$, with $M=0$ for $V=\varnothing$. Then
+\[
+          I(D)\le \min\{\lfloor S/2\rfloor,\ S-M\}.
+\]
+The inputs use only the two native orders along the verified wall. Any
+individual ray on which the full field has no zero arc can be deleted
+from its point's count. If $o_D$ counts the closed smooth zero curves
+in $E_D$ enclosing $D$ with admissible boundary, and $L_{<D}$ counts
+the connected matches strictly inside $D$, the full connected list has
+at most $1+L_{<D}+o_D+\min\{\lfloor S/2\rfloor,S-M\}$ members.
+\end{theorem}
+\begin{proof}
+At an exposed transverse switch a rival arc in the fluid of $D$ has
+angle $j\pi/g_p$, $1\le j<g_p$, with the wall tangent. Both leading
+harmonics vanish in that direction. Near each interior ray the simple
+angular zero of the lower harmonic and its gradient expansion give at
+most one incident zero arm. A connected incomparable rival supplies
+an exposed crosscut with distinct endpoints on $\partial D$ by
+Theorem~\ref{thm:reference-crosscuts}. It traces one branch of the
+native zero set through every interior intersection. The crosscut
+separates the exterior Jordan disk on the sphere. Every owner approaches
+it from the side containing infinity, hence fixes the same whole wall
+by the propagation argument of that theorem. Thus different rivals use
+different crosscuts, each consuming two different endpoint rays. At
+least one endpoint is away from any designated maximum-capacity point.
+These two counts give the claimed minimum. A connected strict upper
+candidate has wall disjoint from $D$ by nested contact. Its wall is
+one of the indicated closed zero curves. Conversely, the bounded side
+of each such curve is an admissible upper match by restriction of
+$U_D$. This gives the last bound.
+\end{proof}
+
+\begin{corollary}\label{cor:crosscuts-charge-vortices}
+For a connected planar $C^2$ candidate $D$, take any $e\ge1$ distinct
+recorded crosscuts of Theorem~\ref{thm:reference-crosscuts}. If $r_z$
+crosscuts meet at the interior intersection $z$, they enclose exactly
+\[
+                  f=e+\sum_z(r_z-1)
+\]
+bounded complementary regions in $E_D$. Each contains an isolated
+vortex of nonzero winding and a bounded nonzero chamber. A region
+incident to an endpoint $p$ with $(m'_p-m_p)/g_p\ge2$ contains a vortex
+of each sign. In particular if $V_D$ counts the native isolated vortices
+of nonzero winding, $I(D)\le V_D-\sum_z(r_z-1)-b_*$ using the full
+crosscut collection, where $b_*$ counts regions with such an endpoint.
+The count may be used with $V_D=+\infty$.
+\end{corollary}
+\begin{proof}
+On the sphere collapse the Jordan solid $D$ to a single vertex and split
+each crosscut at its interior intersections. The resulting connected
+plane graph has $1+\#\{z\}$ vertices and $e+\sum_z r_z$ edges. Distinct
+crosscuts continue through an intersection on distinct tangents, and
+the graph is finite by Theorem~\ref{thm:reference-crosscuts}.
+Euler's formula gives the stated count after deleting the face at
+infinity. The native stream $\psi$ of Theorem~\ref{thm:planar-chamber-vortex}
+is constant on $D$ and on every crosscut at the same value $h$. It is
+nonconstant in each face by independence of the two phases. Every bounded
+face therefore contains an interior extremum above or below $h$.
+The local classification in that theorem identifies these extrema as
+isolated vortices, of opposite degrees for the two types of extremum.
+A nonzero point in each bounded face also lies in a bounded chamber
+because the entire face boundary has zero field.
+
+For the sign refinement choose phases with leading angular terms
+$\sin(m\theta),\sin(m'\theta)$ at $p$, with nonzero real factors, where
+$m=m_p$, $m'=m'_p$. This real basis change scales the stream by a
+nonzero constant up to an additive constant. Radially integrating its
+leading derivative in any interior direction gives the coefficient of
+$r^{m+m'}$ in $\psi-h$, proportional to
+\[
+ m\cos(m\theta)\sin(m'\theta)-m'\sin(m\theta)\cos(m'\theta).
+\]
+Write $m=ga$, $m'=gb$ with $g=g_p$. On $\theta=j\pi/m'$,
+$1\le j<b$, its signs are those of $\sin((b-a)j\pi/b)$ up to one fixed
+factor. They include both signs when $b-a\ge2$, since the step is
+strictly less than $\pi$ and the samples include points of $(0,\pi)$
+and $(\pi,2\pi)$. Shifting by $\pi/g$ preserves or reverses all signs
+together. Every incident face at $p$ contains the interior directions
+of at least one full such angular interval, since the crosscut rays
+and native wall rays lie on its grid. The face thus has both an
+interior maximum above $h$ and a minimum below $h$. Finally different
+connected incomparable rivals require different recorded crosscuts,
+so $I(D)\le e$ for the full collection, with zero rivals when it is empty.
+\end{proof}
+
+\begin{corollary}\label{cor:vortex-enclosure-width}
+Let $D$ be a verified connected planar $C^2$ candidate, let $I(D)$
+count its connected incomparable rivals, and let $V_D$ count its native
+isolated vortices of nonzero winding. Any antichain of $w\ge1$ connected
+strict enclosures of $D$ satisfies
+\[
+                    I(D)+2(w-1)\le V_D .
+\]
+More precisely, one can delete at most $\lfloor (V_D-I(D))/2\rfloor$
+strict connected enclosures and obtain a single inclusion chain when
+$V_D$ is finite. If $V_D\le1$, all strict connected enclosures are
+already ordered. In fact $t>0$ always implies $V_D\ge I(D)+1$.
+Thus at $V_D\le1$ the presence of an incomparable connected rival rules
+out every strict connected enclosure, and there is at most one such
+incomparable rival. For an inclusion-minimal connected $D$ its entire
+connected list is a chain or consists of $D$ and one incomparable rival.
+\end{corollary}
+\begin{proof}
+Adjoin the $t$ walls of all strict connected enclosures to the graph of
+all $e$ crosscuts used in Corollary~\ref{cor:crosscuts-charge-vortices},
+allowing $e=0$. The new curves are simple closed regular zero curves in
+$E_D$, each surrounding $D$. Distinct analytic branches intersect
+transversely, at finitely many points. Count all interior intersections
+$z$ by $Q=\sum_z(r_z-1)$, now including the closed curves. Collapse $D$
+to one vertex as before. If the graph has $1+L$ components, including
+the vertex of $D$, Euler's formula gives $e+Q+L$ bounded faces. Indeed
+edges minus vertices equals $e-1+Q$, also for an unmarked closed curve
+on inserting one dummy vertex and one edge.
+
+At most $L$ faces have boundary in more than one graph component. To
+verify this, thicken the separate finite connected graphs in the sphere
+to small disjoint regular neighborhoods. The complementary faces are
+preserved, and the number of boundary circles of the neighborhood of
+a component with $v$ vertices and $a$ edges is $2-v+a$. The incidence
+graph connecting these neighborhoods and complementary faces across the
+boundary circles is a tree, since each circle separates the sphere.
+Consequently the sum, over the faces, of their boundary circle counts
+minus one is $L$. At least $e+Q$ bounded faces therefore have boundary
+at one constant value of the physical stream. Each costs its own vortex
+by the extremum argument. This proves $V_D\ge e+Q$.
+
+Start with the crosscut graph. In each of the $L$ other components add a
+first enclosing curve, then successively add the remaining curves so that
+each meets a previous curve or crosscut in its component. A closed curve
+meeting a previous enclosing curve crosses it at least twice by the Jordan
+property. A curve meeting a crosscut crosses it at least twice because
+both endpoints are on $D$, inside the curve. Each of the $t-L$ additions
+of this kind increases $Q$ by at least two, including at points already
+used by other curves. Hence $V_D\ge I(D)+2(t-L)$. One representative
+from each of the $L$ components away from $D$ gives pairwise disjoint
+enclosing walls, necessarily nested since all surround $D$. Deleting the
+remaining $t-L$ proves the chain claim. Alternatively any antichain of
+$w$ enclosing curves has a connected intersection graph, and adding these
+alone to the crosscuts gives $Q\ge2(w-1)$.
+
+Finally suppose $K$ is incomparable with $D$, and a connected strict
+enclosure $H$ of $D$ fails to contain $K$. Then $H,K$ are incomparable
+and have at least two exposed switches. Each lies in $E_D$ on $\partial H$
+by strict nested clearance. The unbounded joint exterior of $H,K$ is
+contained in that of $D,K$, so each switch lies on an exposed crosscut
+of $K$ relative to $D$. Thus $e\ge1$ and $Q\ge2$, which already
+requires $V_D\ge3$.
+
+To prove the strict extra cost when $t>0$, the bound $V_D\ge e+Q$
+already suffices if $Q>0$. Otherwise the enclosing curves are nested
+and all crosscuts lie strictly inside their innermost curve $\Gamma$.
+Let $A$ be $D$ together with the crosscuts and all their bounded faces.
+It is a compact connected full set strictly inside $\Gamma$, with stream
+constant $h$ on its exterior boundary. Its bounded fluid faces already
+contain the $e$ charged vortices. The region between $A$ and $\Gamma$
+is connected by path detours in a free inner collar of $\Gamma$.
+If its two boundary stream heights agree, nonconstancy gives a further
+interior extremum. Otherwise choose a regular intermediate height. Its
+nonempty compact level contains a smooth Jordan loop $L$. If $A$ is
+outside $L$, the disk it bounds is contained in this fluid region and
+has an interior extremum. If $A$ is inside $L$, the phase winds nontrivially
+on $L$ since $L$ is a regular streamline. The exterior-loop argument of
+Theorem~\ref{thm:planar-chamber-vortex} gives a vortex outside $L$:
+the winding on a sufficiently large circle is zero, and the proof there
+excludes a nonzero intervening degree carried only by nonisolated zero
+curves in the absence of an exterior vortex. Each case supplies a
+vortex outside $A$, as required.
+\end{proof}
+
+There is a companion count that needs no vortex inventory. In the proof
+above let $h$ be the maximum length of a chain of strict connected
+enclosures of $D$, counting its members and setting $h=0$ if there
+are none. The $L$ representatives form a chain, so $L\le h$. Every one
+of the $e+Q+L$ bounded faces has zero total-field trace on its entire
+boundary, even when different parts have different stream values. Each
+therefore contains a distinct bounded complex-nonzero chamber. With
+$b(D)$ as in Theorem~\ref{thm:reference-marks},
+\begin{equation}\label{eq:enclosure-chain-deficit}
+ b(D)\ \ge\ e+Q+L\ \ge\ I(D)+t+(t-L)\ \ge\ I(D)+t+(t-h).
+\end{equation}
+Thus each strict enclosure beyond the longest chain requires an extra
+bounded chamber in the same native field. If $b(D)=I(D)+t$, all the
+strict connected enclosures are nested and every one contains every
+incomparable connected rival. Indeed equality forces $L=t$ and $Q=0$,
+so no enclosing wall meets any crosscut. The last argument of the
+corollary then gives containment. If $D$ is inclusion-minimal among
+connected candidates and $t$ of the others strictly enclose it, the
+full connected list length obeys $L_c\le1+b(D)-(t-h)$.
+
+For a bounded connected open $X$ strictly enclosing the data enclosure,
+one may replace the left side of \eqref{eq:enclosure-chain-deficit} by
+$\lfloor(N_X^<(k^2)-N_{D^\circ}^{\le}(k^2))/3\rfloor$.
+In fact each of these disjoint bounded chambers supports two independent
+threshold modes and at least one strictly lower one. Their zero
+extensions, together with all the Dirichlet modes of $D^\circ$ up to
+and including $k^2$, span a space of nonpositive shifted energy.
+Projection to the strict lower modes of $X$ is injective since every
+vector of that space vanishes in an open collar beyond the data
+enclosure. This proof also bounds $b(D)$ itself by the same integer.
+
+\paragraph{Counting alternating sectors along one boundary component.}
+Let $C$ be a bounded connected Lipschitz planar domain and let $v$ be a
+real Helmholtz solution on it. Suppose that at finitely many points $p$
+on a single Jordan boundary component there are $t_p\ge1$ consecutive
+alternating sign sectors inside $C$. More precisely, disjoint spokes
+from $p$ into those signs occur in this order within the local interior
+wedge. If $\nu_C(v)$ counts sign domains, then
+\begin{equation}\label{eq:many-boundary-fans}
+     \nu_C(v)\ \ge\ 1+
+            \left\lceil\frac12\sum_p(t_p-1)\right\rceil .
+\end{equation}
+To see this, list the spoke signs in order along the boundary, respecting
+the interior order at each point. There are at least $\sum_p(t_p-1)$
+sign changes and their cyclic total is even. Select one spoke per sign
+run. If there are $2s>0$ runs, join the tips in each represented sign
+domain by an embedded tree in that domain and truncate each spoke at its
+first meeting with its tree. The different trees are disjoint. Collapse
+the indicated boundary circle to a point after capping the other ends,
+and contract the trees in the resulting sphere. The cyclic order at the
+boundary vertex is the selected order, as is also seen by cutting off
+small disjoint half-disks at the spoke origins before the collapse.
+The connected bipartite plane graph has $2s$ edges and $1+h$ vertices,
+where $h$ is the number of represented domains. An edge pair bounding a
+digon would be consecutive at the central vertex with the same sign.
+A bridge alone bounds no face of length two in a connected graph with
+at least two edges. Every face has length at least four, so Euler's
+formula gives $h\ge s+1$. With zero runs the bound is immediate.
+
+\begin{theorem}\label{thm:switch-room-order}
+Consider two matching connected planar candidates with a transverse
+switch. Let $W$ be their filled union, and let $C$ be any component of
+$W^\circ\setminus K$ for one of the two candidates $K$. For a switch
+$p$ on $\partial C$, write its joint exterior opening as
+$a_p\pi/b_p$ in lowest terms and set $\ell_p=b_p-a_p$. Write
+$m_p(\alpha)$ for the vanishing order of the real phase
+$\Re(\alpha U)$ measured from their common exterior. Then
+\begin{equation}\label{eq:switch-room-lower-index}
+ N_C^<(k^2)\ \ge\ \max\!\left\{1,\ \max_{|\alpha|=1}
+ \left\lceil\frac12\sum_{p\in\partial C\ {\rm switch}}
+      \left(\ell_p\frac{m_p(\alpha)}{b_p}-1\right)\right\rceil\right\}.
+\end{equation}
+In particular every switch forces at least $\ell_p$ strictly lower
+Dirichlet eigenvalues in \emph{each} adjoining discrepancy region,
+in addition to the two independent modes at $k^2$. The estimate allows
+bounded joint-fluid pockets with different fields.
+\end{theorem}
+\begin{proof}
+The two-owner frontier gives Lipschitz rooms. Each has a single boundary
+component. Indeed the complement in the sphere of $W^\circ\setminus K$
+is the union of the closed exterior of $W$ and the connected solid $K$.
+They meet at the exposed wall of $K$, so the union is connected. The
+complement of any single room remains connected on adjoining the other
+rooms, each meeting this union in its closure. A bounded planar
+Lipschitz domain with connected complement has one Jordan boundary.
+
+On the native half-plane the leading sine at $p$ vanishes also on the
+exposed ray of the other wall, so its order is a multiple of $b_p$.
+The orders on the two sides agree by equality on the open common cone.
+The room occupies the supplementary wedge of angle $\ell_p\pi/b_p$.
+Radial spokes along the midpoints of consecutive leading sign sectors
+therefore give $t_p=\ell_pm_p(\alpha)/b_p$ alternating signs in that
+room. Both real phases are Dirichlet eigenfunctions on $C$ and are
+independent by continuation to the traveling wave. For any such real
+phase $v$, all but one of its nodal restrictions give trial functions
+at $k^2$ whose span injects into the strict lower eigenspace of $C$.
+Indeed a combination with zero lower projection would be a threshold
+eigenfunction vanishing on the omitted open domain. Thus
+$N_C^<(k^2)\ge\nu_C(v)-1$, and ground state simplicity independently
+gives $N_C^<(k^2)\ge1$. Apply \eqref{eq:many-boundary-fans}. At a
+chosen $p$ the two distinct orders are multiples of $b_p$, so the
+larger is at least $2b_p$. Its phase alone gives the individual bound.
+\end{proof}
+
+The individual bound also holds for a switch with disconnected
+candidates, by applying \eqref{eq:many-boundary-fans} on the boundary
+component of its Lipschitz room containing that switch. For a connected
+pair let $r$ be the number of rooms of $K$ in $W$. A test that uses only
+the exterior angles and orders has left side $N_{W^\circ}^<(k^2)$ and
+right side
+\[
+ 2r+\max\!\left\{r,\ \max_{|\alpha|=1}\left\lceil\frac12
+ \sum_{p\ {\rm switch}}\left(\ell_p\frac{m_p(\alpha)}{b_p}-1\right)
+ \right\rceil\right\} .
+\]
+The left side must be at least the right side, even with $r$ replaced
+by its lower bound one. Each switch is charged to exactly one room of
+$K$. Extend all room eigenspaces up to and including $k^2$ by zero
+into $W^\circ$. Their direct sum projects injectively into its strict
+lower modes because it vanishes on $K^\circ$. This proves the assertion.
+
+\begin{corollary}\label{cor:one-vortex-switch-angles}
+At a switch of a connected planar $C^2$ pair write $d_p=m'_p-m_p$ for
+the difference of its two orders. For the native field of either
+candidate let $V_C$ be its vortex count in one of its discrepancy rooms
+and $V_O$ the common exterior vortex count. Then
+\begin{align*}
+ V_C &\ge 1+\left\lceil\frac12\sum_{p\in\partial C\ {\rm switch}}
+                 (d_p\ell_p/b_p-1)\right\rceil,\\
+ V_O &\ge \max\left\{0,\left\lceil\frac12\sum_{p\ {\rm switch}}
+                 (d_pa_p/b_p-1)\right\rceil-1\right\}.
+\end{align*}
+If the native exterior of $D$ has exactly one vortex, a connected
+incomparable rival must make exactly two exposed switches. Their joint
+exterior openings are $(1-1/b_i)\pi$, with the unordered denominator
+pair in
+\[
+              (2,2),\quad (2,3),\quad (2,4),\quad (3,3).
+\]
+The native order difference equals $b_i$ at each switch. If the other
+candidate also has exactly one vortex, the only remaining opening pairs
+are $(\pi/2,3\pi/4)$ and $(2\pi/3,2\pi/3)$, up to ordering.
+\end{corollary}
+\begin{proof}
+Normalize the two streams to agree in the common exterior $O$. Each is
+constant on its own connected wall and these constants agree at a
+switch. The whole join boundary, and the boundary of every native room,
+therefore have this same height $h$. The two leading harmonics at each
+switch agree on the open common cone and hence as polynomials. The
+leading term of $\psi-h$ on a ray was computed in
+Corollary~\ref{cor:crosscuts-charge-vortices}. In a wedge based at a wall
+ray and of angle $s\pi/b_p$, evaluate it at the interior rays
+$\theta=j\pi/m'_p$. Up to a common nonzero factor its signs are those
+of $\sin(d_p j\pi/m'_p)$. Each of the $d_p s/b_p$ successive open
+half-periods of $\sin(d_p\theta)$ in the wedge contains a sample,
+since $\pi/m'_p<\pi/d_p$. The same conclusion holds starting at the
+other wall ray, a zero line of both leading harmonics. Thus there are
+at least $d_p s/b_p$ alternating stream signs in the wedge.
+
+The plane graph proof of \eqref{eq:many-boundary-fans} uses only signs
+and applies to $\psi-h$. Each of its sign domains in a room supplies
+an interior extremum and a distinct vortex, as its boundary has height
+$h$. This gives the first estimate. On the exterior Jordan boundary
+apply the same graph count in the sphere with infinity omitted from
+the sign-domain trees. At most one positive and one negative sign
+domain are unbounded. Indeed $\nabla\psi$ tends uniformly to a nonzero
+constant $v$ at infinity and $\psi(x)=v\cdot x+o(|x|)$. Far out on
+either side of a strip parallel to $v$, a positive point can move in
+the direction of $v$ with strictly increasing stream until it reaches
+the connected far cone $v\cdot x>|v||x|/2$. Far positive points in
+the strip are already in that cone. Reverse $v$ for negative points.
+Every remaining sign domain gives an exterior extremum, proving the
+second estimate.
+
+A single native vortex permits only one recorded crosscut by
+Corollary~\ref{cor:crosscuts-charge-vortices}, and a connected
+incomparable rival needs one. Its two endpoints are precisely the
+switches. Its adjacent rooms must use the sole vortex so $V_C=1$ and
+$V_O=0$. Thus $d_p\ell_p/b_p=1$ at each switch. Since $b_p$ divides
+$d_p$, one gets $d_p=b_p$ and $\ell_p=1$. The exterior estimate now
+gives $(b_1-2)+(b_2-2)\le2$, which proves the list. If both native
+fields have one vortex, each has one room and its stream is on just
+one side of $h$ there, as both signs would give two interior extrema.
+At a switch the two room wedges are opposite. The common leading stream
+terms scale under reversal of the ray by $(-1)^{m_p+m'_p}=(-1)^{b_p}$.
+The relative sign of the two rooms is fixed, so both endpoints have
+the same parity.
+
+It remains to exclude $(2,2)$ when both fields have one vortex.
+Suppose both openings are right angles. Each room has its only vortex,
+its boundary has stream height $h$, and its stream must have a single
+weak sign relative to $h$. The parity argument gives the same chosen
+sign in both rooms. There are no vortices in $O$.
+
+We show that $\psi-h$ has the opposite, strict sign in an exterior
+collar of the join. First consider a pure open face. The native field
+of the other owner is analytic through it. Its regular zero arc has
+an analytic defining function $l$ with nonvanishing gradient, so
+$U=lV$ and $J=l^2\Im(\overline V\nabla V)$. Consequently the analytic
+stream difference is divisible by $l^3$. At a point of the arc rotate
+the phases to their two distinct orders $s<t$. If $t-s\ge2$, the
+sample-ray calculation of Corollary~\ref{cor:one-vortex-switch-angles}
+on the room half-plane gives both signs there, which is impossible.
+Thus $t=s+1$. In coordinates with horizontal tangent, the leading
+coefficient of $(\psi-h)/l^3$ on the unit circle is proportional to
+\[
+ \frac{(2s+1)\sin\theta-\sin((2s+1)\theta)}{\sin^3\theta}.
+\]
+It has one strict sign including at the two removable zeros of the
+denominator. Indeed $|\sin(N\theta)|<N|\sin\theta|$ off the horizontal
+axis for integers $N\ge2$, and Taylor expansion gives nonzero limits
+there for odd $N\ge3$. Thus the stream switches sign across each pure
+face locally, including at points of vanishing conormal.
+
+At a right-angle switch the two orders are $s,s+2$ with $s$ even.
+The leading angular stream in the exterior sector $0<\theta<\pi/2$
+is proportional to $(s+1)\sin(2\theta)-\sin((s+1)2\theta)$.
+It has strict constant sign there and cubic zeros with nonzero third
+angular derivative at the ends. This sign persists uniformly up to
+the curved faces near the switch. Indeed on an angular neighborhood
+of either bounding ray use the other owner's field, for which the
+ray lies strictly in its native half-plane. After rescaling the two
+quadratures by their respective orders, interior elliptic estimates on
+a compact annular sector upgrade their leading convergence to convergence
+with all angular derivatives. The scaled stream converges with three
+angular derivatives there, using its current for the derivatives. On
+each small circle the actual face lies at an angle tending to that
+ray. The stream difference and its first two angular derivatives vanish
+at that angle by the cubic divisibility on the pure face. Integrating
+the third derivative on the short angular interval therefore yields
+the leading sign right up to the face. The middle of the sector already
+has that sign by uniform convergence. It agrees with the strict exterior
+sign at the neighboring pure faces.
+
+The compact Jordan boundary now has an exterior collar with this strict
+sign. Take a Jordan curve in that collar enclosing the join. The
+minimum of $|\psi-h|$ on the curve is positive. A regular intermediate
+stream height between $h$ and the values on the curve has a nonempty
+compact level component in the annulus between the curve and the join.
+If the resulting Jordan streamline does not surround the join, the
+disk it bounds is exterior and contains a vortex. If it surrounds the
+join, its nonzero phase winding forces a vortex outside the streamline
+by Theorem~\ref{thm:planar-chamber-vortex}. Both contradict $V_O=0$.
+\end{proof}
+
+\paragraph{A measured upper bound on the orders.}
+For a connected verified $D$ take $R$ large enough to contain $D$ and
+let $\Omega=B_R\setminus D$. Choose the measurement circle so that
+$\Re(\alpha U_D)$ is nonidentically zero there for every $|\alpha|=1$.
+Large radii suffice by the traveling asymptotics. Let $c_R(\alpha)$ be
+the number of nonzero intervals of this real trace, counting a nowhere
+zero circle once. For every finite set $T$ on the native wall,
+\[
+ \sum_{p\in T}\big(m_p(\alpha)-1\big)
+ \ \le\ 2\big(N_{\Omega}^<(k^2)+c_R(\alpha)-1\big).
+\]
+Indeed \eqref{eq:many-boundary-fans} counts the full $m_p(\alpha)$
+sectors on the native fluid side. At most $c_R(\alpha)$ sign domains
+can reach a nonzero outer interval. The remaining nodal restrictions
+extend by zero with Dirichlet trace on both walls, by signed truncation.
+Their span projects injectively into the strict lower eigenspace of
+$\Omega$, since it vanishes on an open sign domain meeting the outer
+circle. This bounds the total number of sign domains. For a single
+switch of angle denominator $b$ choose the phase of higher order to get
+$b\le N_{\Omega}^<(k^2)+c_R(\alpha)-1$. By domain monotonicity the
+strict count of $B_R$ gives a version independent of the unknown solid.
+A single far circle around the data enclosure works simultaneously for
+the list. There $|U|>0$ and its argument has a local analytic lift
+with only finitely many critical points unless it is constant, excluded
+at large $R$ by the traveling asymptotics. Its finitely many monotone
+arcs and finite variation bound $c_R(\alpha)$ uniformly in $\alpha$.
+
+\section{Component exchanges with different fields in trapped pockets}
+Let $D,H$ be two $C^2$ candidates in dimension $n\ge2$.
+Hold fixed their shared whole components $C_\ell$, assuming that the two
+native conormal layers from each $C_\ell$ agree outside $C_\ell$.
+Partition the remaining components of each candidate into $q$ nonempty
+lists. Write $A_b$ for the union of the closed $D$-components in list $b$,
+$B_b$ for the corresponding $H$-union, and $L_b^D,L_b^H$ for their
+outgoing layer sums with the respective native conormals. Suppose that
+\[
+                (L_b^D)^\infty=(L_b^H)^\infty\qquad(1\le b\le q).
+\]
+This balance can be tested on the individual angular patterns. Put
+$V_b=L_b^H-L_b^D$ and let $T_b$ be $A_b\cup B_b$ together with all
+bounded components of its complement. Rellich and continuation give
+$V_b=0$ outside $T_b$, irrespective of the two totals in any pocket.
+
+\begin{theorem}\label{thm:pocket-balanced-component-exchanges}
+Form a directed graph on the $q$ indices. For $b\ne c$ add $b\to c$
+if $A_b\cap B_c\ne\varnothing$. When these sets are disjoint, add the
+arrow if $V_c$ has nonzero trace somewhere on $\partial A_b$ or $V_b$
+has nonzero trace somewhere on $\partial B_c$. For every fixed $C_\ell$,
+join in both directions all distinct indices $b$ for which
+$V_b|_{\partial C_\ell}\not\equiv0$.
+
+Every upper set $I$ gives an admissible matching obstacle
+\[
+ K_I=\bigcup_\ell C_\ell\ \cup\!\bigcup_{b\in I} A_b
+                          \ \cup\!\bigcup_{c\notin I} B_c .
+\]
+Here an upper set contains the head of every arrow whose tail it
+contains. If the graph has $s$ strongly connected components, at least
+$s+1$ distinct candidates lie in $D\vee H$. Thus at a two-candidate
+enclosure of Theorem~\ref{thm:minimal-pair-join} this graph must be
+strongly connected for every such partition of its pair.
+
+For an arbitrary $I$ giving pairwise disjoint selected whole components,
+$K_I$ matches if and only if the following traces all vanish.
+\[
+ \left.\sum_{c\notin I}V_c\right|_{\partial A_b}\ (b\in I),\qquad
+ \left.\sum_{b\in I}V_b\right|_{\partial B_c}\ (c\notin I),\qquad
+ \left.\sum_{c\notin I}V_c\right|_{\partial C_\ell}\ (\text{all }\ell).
+\]
+For $q=2$ the graph therefore gives exactly the matching choices of
+intact disjoint components among the four group assemblies. With zero, one, or
+two directed arrows respectively, four, three, or two choices match.
+\end{theorem}
+
+\begin{proof}
+For disjoint selected components the union has connected exterior.
+Individual whole components have connected exteriors, and Alexander
+duality preserves this property under finite disjoint unions, as in
+Theorem~\ref{thm:overlap-component-exchange}. Add to the prescribed
+incident wave the fixed shared layers and the selected group layers.
+The resulting field is Helmholtz in the exterior of $K_I$ and its
+scattered part has the prescribed far field by balance. If $K_I$
+matches, its physical field equals this sum throughout that connected
+exterior by Rellich. Conversely, zero trace of the sum on $K_I$
+identifies it as the physical field. Comparison with the native $D$
+field at its retained walls and with the native $H$ field at theirs
+gives the three displayed tests, including the fixed walls by comparison
+with $D$. For $b\in I,c\notin I$ the defect $V_c$ is analytic near
+$A_b$, since that set misses both $A_c$ and $B_c$. Similarly $V_b$ is
+analytic near $B_c$. All group defects are analytic near each fixed wall.
+
+For an upper set the first arrow rule precludes a material contact
+between opposite choices. The second makes each summand in the first
+two wall tests vanish separately. On a fixed wall the sum of \emph{all}
+$V_b$ is zero by the two native zero traces and the identical fixed
+layers. All indices with nonzero trace there are chosen on the same
+side, so the third test holds too. Distinct upper sets give distinct
+solids because all shared components were removed from the two lists
+and a disjoint assembly retains its selected whole components.
+After contracting the strongly connected components, a reverse
+topological ordering supplies $s+1$ upper sets, including both extremes.
+For two groups a mixed selection has just one changed term on each
+retained nonshared wall. On each fixed wall the two terms sum to zero,
+so a nonzero one excludes both mixed choices. This proves exactness.
+\end{proof}
+
+A geometric shortcut adds $b\to c$ whenever $A_b$ meets $T_c$ or $B_c$
+meets $T_b$, and joins in both directions all indices whose $T_b$ meets
+a given fixed component. This larger graph gives a lower bound by the
+same upper-set rule. A pocket of a single group may carry different
+fields while an exchange across a contact between groups is still possible.
+
+For a finite exact version of the wall tests fix a $D$-component $V$ in
+group $b$, and retain the indices $c\ne b$ for which $V\cap B_c$ is
+empty. Form $G_{ef}=\int_{\partial V}\overline{V_e}V_f\,dS$ for these
+indices. For a disjoint assembly retaining $V$, its wall passes exactly
+when $x^*Gx=0$, where $x$ selects its $H$-chosen groups. Interchange the
+owners on an $H$-component. On a fixed component use all indices and
+select the $H$-chosen ones. Continuity converts zero boundary norm to
+pointwise zero. If the listed continuous traces span a space of dimension $m$, one can
+instead choose $m$ points on the wall whose evaluations are injective
+on this space, since evaluations span its dual.
+The same points then test all the assemblies of this partition.
+
+\section{A geometric test of all strictly buried candidates}
+Let $D$ be a verified connected $C^2$ candidate in $\R^n$. On any real
+analytic open patch of its wall follow the complexified hypersurface by
+regular hypersurface germs along a compact path $Z(t)$, starting on the
+real patch. Suppose the endpoint is real and the terminal complex tangent
+hyperplane is not the complexification of a real hyperplane. Associate
+to the path the compact real set
+\[
+ T_Z=\bigcup_{0\le t\le1}\{u\in\R^n:(u-x(t))\cdot y(t)=0,\quad
+                |u-x(t)|\le |y(t)|\},\qquad Z(t)=x(t)+iy(t).
+\]
+\begin{theorem}\label{thm:complex-wall-burial-depth}
+Every rival $K$ for which the starting patch is exposed in the unbounded
+joint exterior satisfies $T_Z\cap\partial K\ne\varnothing$. In
+particular each strictly buried candidate must meet every such set.
+If one real scalar list of Theorem~\ref{thm:one-real-exterior-list}
+contains strictly buried candidates, let $\delta$ be the least distance
+of those solids to $\partial D$, counting only solids compactly inside
+$D^\circ$. A path for which
+\[
+  \sup_{u\in T_Z\cap D}\operatorname{dist}(u,\partial D)<\delta
+\]
+excludes the entire strictly buried physical list. More generally a
+sequence of paths for which these depths tend to zero excludes every
+strictly buried rival, without computing the scalar list.
+\end{theorem}
+\begin{proof}
+The swept set is connected, since every disk meets the continuous path
+of centers, and compact by the displayed closed inequalities. If it
+misses the rival wall, it lies in $E_K$ since the starting point is
+exposed. For every physical wall source $u\in\partial K$, the complex
+squared distance $(Z(t)-u)\cdot(Z(t)-u)$ avoids the nonpositive real
+axis. Indeed being on that cut is exactly membership of $u$ in the
+displayed disk. By compactness, the outgoing fundamental solution on
+the principal square-root branch is holomorphic on neighborhoods of the
+path uniformly over the wall sources. Integrating against the physical
+conormal of $K$ continues its scattered single layer, returning to its
+physical real-space value at the endpoint. The conjugate incoming kernel
+continues its complex conjugate in the same manner. A nonzero real
+quadrature of the total thus continues along the wall from its zero
+trace on the exposed patch. The identity theorem in the hypersurface
+charts forces it to vanish on the terminal hypersurface germ.
+
+At that regular real endpoint the physical real quadrature has a
+nonzero leading real homogeneous harmonic polynomial $H$. Vanishing
+on the hypersurface forces $H$ to vanish on its complex tangent plane.
+A defining complex linear form $L$ divides $H$, and reality supplies
+the distinct factor $\overline L$. Thus $H=|L|^2P$ on real space for
+a nonzero real homogeneous polynomial $P$ of lower degree. Orthogonality
+on the real unit sphere gives $\int HP=0$, contradicting
+$\int|L|^2P^2>0$. This proves the hit requirement. For a strictly
+buried $K$ every starting patch is exposed. Its hit has depth at least
+$\operatorname{dist}(K,\partial D)>0$. Finiteness makes the stated
+minimum over strictly buried scalar candidates positive, which gives
+the two exclusions.
+\end{proof}
+
 \begin{thebibliography}{99}
 \small\raggedright
 \bibitem{MM} J. W. Moon and L. Moser,
