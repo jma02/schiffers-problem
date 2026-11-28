@@ -20289,6 +20289,587 @@ known. There are therefore $(c_Q/2-1)(2-\dim K_Q)$ independent
 conditions per pocket on that side, and the other tree gives the
 same number. The combined rank formula above now applies.
 
+\section{Counting the two extreme contacts of a candidate separately}
+Let $\Omega$ carry a single-valued analytic continuation $U$ of the
+measured total field. Let $\gamma$ be a regular simple closed real
+analytic probe in $\Omega$, based at a point reached along one common
+free path from infinity, with the native germs identified there with
+$U$. Suppose $[\gamma]=0$ in $H_1(\Omega;\mathbb F_2)$ and the
+trace of $U$ on $\gamma$ is nonzero at the basepoint. An entire line
+in a supporting open half-space is also allowed: close its two tails
+beyond the compact candidate walls and all real roots through the
+far, zero-free field in the same half-space.
+
+\begin{theorem}\label{thm:both-ends}
+For $C^2$ owners meeting the probe let $\mathcal L$ and $\mathcal R$
+be the sets of distinct whole components at their first and last
+contacts in the chosen traversal. If $Z$ counts the real roots on
+the probe with complex line multiplicities, then
+\[
+                  |\mathcal L|+|\mathcal R|\le Z .
+\]
+In particular the owners meeting the probe can be hit using at most
+$\lfloor Z/2\rfloor$ whole components, even if the two extreme
+contacts of one owner lie on different components. If the missed
+owners share a component, one more suffices for the whole family.
+
+\end{theorem}
+\begin{proof}
+At either extreme the owner's native field agrees with $U$ in its
+local fluid by the free access arc. At a fixed root and on a given
+approach, different component labels have distinct unoriented tangent
+planes by exposed contact. Suppose a first and a last claimant use the
+same plane transverse to the probe. Their normals are opposite. The
+two wall germs coincide, since one ambient scalar phase vanishes on both
+tangent graphs: a tangential cone where the leading normal derivative
+does not vanish gives an open coincidence patch, and the moving-center
+contact argument propagates it. On the connected component $S$ of the
+first wall intersected with $\Omega$, both walls coincide with opposite
+orientations. Indeed at a limit of the initial coincidence and field
+agreements each connected local exterior side still contains an open
+piece where its native field equals $U$. The ambient solution again
+identifies the tangent graphs there. Thus $S$ is a closed properly
+embedded hypersurface in $\Omega$, contained in both walls. The
+access arc preceding the hit misses the first wall, and that following
+the hit misses the last one. The resulting probe has exactly one
+transverse intersection with $S$, contrary to its homology class.
+
+At a root of the trace write $k_0$ for the number of distinct
+claimant planes and $d_0$ for the number containing the probe tangent.
+There are at most $k_0+d_0$ direction-labelled claims there. Its
+multiplicity pays at least this number. In fact choose one nodal wall
+per distinct tangent plane and write them as $s=g_j(y)$ in a common
+transverse direction. All heights are distinct on a dense open set
+near the root since their pairwise gradient differences are nonzero.
+For either real quadrature $u$, interpolation on the transverse segment
+through these $k_0$ distinct zeros gives
+\[
+                 |u(y,s)|\le C\prod_j|s-g_j(y)|.
+\]
+Continuity gives the estimate everywhere in a smaller chart. Along
+the probe each tangent factor vanishes to at least second order by
+$C^2$ regularity, and every other factor to first order. Summation
+over roots gives the assertion without a simplicity assumption.
+
+\end{proof}
+
+Consequently Theorem~\ref{thm:tangential-whole-list} for $C^2$ candidates
+strengthens to $\tau\le 1+\lfloor Z_v(h)/2\rfloor$ for almost every
+tangential $v$ and all sufficiently small $h>0$, still with $\tau=1$
+whenever $Z_v(h)\le1$. If every candidate meets the probe, one can
+omit the extra unit. The same bounds hold for the persistent-root counts
+$B_v(h)$ by using the admissible small translated probes. In particular,
+if some such positive-height line has two or three zeros, every connected
+candidate meeting it is the same candidate. A possible second candidate
+at sufficiently small heights must miss the line and take the terminal
+wall at $p$. A candidate whose own total field extends analytically
+through that wall point cannot be a misser: its native extension
+would continue the common upper germ across $p$.
+
+\paragraph{Intrinsic endpoints of an opposed collar.}
+Suppose two bounded smooth physical owners coincide with opposite
+material sides on an open patch and their prescribed native solutions
+are restrictions of a single Helmholtz germ there. On either full
+connected wall let $S$ be the connected component of the open locus of
+such geometric and full-field coincidence containing the patch, and set
+$T=\overline S\setminus S$. Then $T$ is compact, belongs to both walls,
+and $\widetilde{\check H}^{n-2}(T;\mathbb Z)\ne0$.
+Moreover at every point of $T$ no nonzero real native phase of either
+owner admits a full-ball extension.
+
+For the cohomology statement, $S$ is a two-sided closed proper
+hypersurface in $S^n\setminus T$. The two physical access paths from
+the opposite sides to infinity avoid $S\cup T$, since each full
+physical wall contains it. Joining the paths by a short transverse
+crossing yields algebraic intersection $\pm1$ with $S$. Alexander duality for compact sets gives the conclusion; see \href{https://pi.math.cornell.edu/~hatcher/AT/ATch3.pdf\#page=71}{Hatcher, Section~3.3}. In particular in the plane $T$ has
+at least two connected components.
+
+If a nonzero real phase extends at a point of $T$, its full-ball
+extension agrees with the corresponding phase of the other owner on
+the latter's local connected fluid side, by continuation from $S$.
+The same tangent contact argument gives a single coincident wall
+disk there. By the scalar resolution in
+Section~\ref{sec:sheet-rank}, this disk is analytic off a relatively
+closed set of ambient dimension at most $n-3$. The complement within
+the disk is connected and dense. On it the full complex conormals
+are analytic along the wall by analytic Dirichlet regularity. Their
+sum vanishes on an open part of $S$, hence on that complement and,
+by continuity, on the whole disk. The two full fields now glue weakly
+across the disk and solve Helmholtz analytically there. This puts the
+point in $S$, a contradiction.
+
+\subsection{Removing a shared conormal before counting the remaining components}
+In this and the following subsection take the full physical fiber with
+$C^2$ walls in dimension $n\ge2$. Let $D_*$ be a verified member.
+Suppose $B$ is a union
+of whole components common to every member, with the same complex
+conormal measure $q_B$ as for $D_*$. Initially $B$ may be empty.
+A common component whose exterior collar has a shared native germ
+has this conormal on its entire wall: the other whole components
+are separated from it, the family is finite, and continuation around
+its connected free collar identifies the fields. Put
+\[
+ p=e^{ikd\cdot x},\quad w_B=-G^+*q_B,\qquad
+ F_R=F-(w_B)^\infty.
+\]
+For a member $D$ write $R_D$ for the union of its remaining whole
+components and $w_D^R=-G^+*(q_D-q_B)$. This outgoing wave solves
+through all of $B$, including its boundary, and has far field $F_R$.
+In particular the zero-extension identity gives
+\[
+                     w_D^R=-p-w_B\quad\hbox{throughout }B .
+\]
+
+\begin{theorem}\label{thm:partial-two-ended}
+If $F_R\ne0$, all residual unions are nonempty. Let $C_R$ be its
+least convex scattering support and $w$ its outgoing continuation off
+$C_R$. On any complete line $\ell$ disjoint from $C_R$ count the
+isolated real zeros of $V=p+w_B+w$ in $\ell\setminus B$ with their
+line orders, writing $Z_R(\ell)=\infty$ for infinitely many zeros
+or an identically zero open interval there. Each probe end supplies
+a cover of the residual unions meeting the line by their first whole
+components from that end. The sum of the two cover sizes is at most
+$Z_R(\ell)$ for $C^2$ walls.
+
+In particular suppose $b\in B\setminus C_R$ and $V(b)\ne0$.
+For \emph{every} such line through $b$ each open half-line meets every
+residual union. A count $Z_R(\ell)\le3$ therefore identifies a further
+whole component, with common conormal, in every member of the fiber.
+This test has no limiting-height requirement. If a nonextendible
+point of a supporting plane of $C_R$ belongs to $B^\circ$, such
+points $b$ occur arbitrarily close to it on the open half-space side.
+
+There is also a test without a specified $b$. Use a nonextendible
+supporting point $p_0$ of $C_R$, its supporting normal $e$, and the
+lines $\ell=p_0+he+\mathbb Rv$. For almost every unit $v\perp e$
+and all sufficiently small $h>0$, one additional component covers
+all residual unions missing $\ell$ if there are any. These missers
+have a common native germ and conormal at that component. Hence
+$1+\lfloor Z_R(\ell)/2\rfloor$ bounds the number of components needed
+to meet all residual unions. A count at most one at arbitrarily small
+heights for a positive measure of directions identifies a common
+component with common conormal.
+
+If $F_R=0$, $B$ itself is a physical candidate. The full list then
+consists exactly of $B$ with arbitrary disjoint selections of solids
+disjoint from $B$ whose compact admissible walls are zero walls of
+$U_B$ in $E_B$. In particular $B$ is the unique inclusion minimum.
+\end{theorem}
+\begin{proof}
+If a residual union is empty its outgoing partial field vanishes.
+Otherwise the convex carrier is contained in the convex hull of each
+$R_D$. An entire line missing the compact convex carrier lies in an
+open half-space $H$ disjoint from it, by strict separation after
+orthogonal projection along the line. On either free tail $w_D^R=w$
+by continuation from infinity, even when that tail passes through
+$B$. At a first residual contact the native total therefore equals
+$V$ on the local fluid side. Near the contact $B$ is absent.
+
+The two-ended proof above applies in $H$. For clarity, the total $V$
+can lose analyticity at $\partial B$, but the supporting sheet in that
+proof is a component of a \emph{residual} wall intersected with $H$.
+Its whole wall has positive distance from $B$. The continuation and
+tangent-graph proof only needs $V$ near that sheet, and there it is
+analytic. Its proper embedding and intersection parity use the whole
+half-space; the closing loop is allowed to pass through $B$. For
+claims from the same end, the free tail is in the common residual
+exterior of the owners. There the residual outgoing fields agree
+by Rellich, so the full native fields agree wherever $B$ is locally
+absent. The common-hemisphere and patch proofs use this agreement near
+the contact: the shrinking slice remains in the same residual-fluid
+component, and the common local epigraph reached from the tail
+identifies equal oriented normals. Propagating an open patch with this
+field agreement also works in a bounded joint-fluid component; the
+local epigraph at a limit stays in the component of the preceding
+patch. All extreme hits are away from $B$, and the interpolation
+multiplicity estimate is unchanged.
+
+If a half-line from $b$ missed $R_D$, $w_D^R=w$ at $b$ by continuity
+from this free access. This contradicts $V(b)\ne0$. If the two cover
+sizes sum to at most three, one of the nonempty covers has just one
+label. All owners on that side hit the same whole component at the
+same point, its geometric extreme on the line. Their fields agree
+on that side in an open part of its collar and hence around the whole
+component. Its shape and conormal are those of the verified $D_*$.
+For $p_0\in B^\circ$ the function $-p-w_B$ is analytic on a ball
+about $p_0$. Agreement with $w$ throughout a small upper half-ball
+would extend $w$ at $p_0$, proving the asserted supply of witnesses.
+
+For the height test apply the geometric argument of
+Theorem~\ref{thm:tangential-whole-list} to $R_D$ using the outgoing
+$w_D^R$ on all of its exterior. A miss is possible only at a terminal
+residual wall with normal $e$. There $B$ is absent; all missers follow
+the same residual-free line and stem. The local equal-normal argument
+and connected common collar again identify the component and its
+conormal. If $Z_R\le1$ the two-ended count allows no hits at all.
+
+Finally when $F_R=0$, Rellich and the connected exterior of $R_D$
+give $w_D^R=0$ there. Thus $p+w_B$ vanishes on $B$ and solves its
+exterior Dirichlet problem with the original pattern. Here $B$ is
+nonempty since $F\ne0$. Every additional component of an actual member
+has zero trace of $U_B$ by exterior agreement. Conversely every
+disjoint selection stated in the theorem leaves the connected exterior
+of full solids and the restriction of $U_B$ supplies its solution.
+\end{proof}
+Each successful nonzero-pattern step adds an actual whole component
+of the verified $D_*$. If the tests succeed at every nonzero step,
+after at most the number of its components the zero-pattern alternative
+gives the exact list. Absence of an additional disjoint compact zero
+wall then proves full uniqueness. Failure of a count test gives no
+such conclusion. In particular a common component hidden in a trapped
+joint pocket cannot be subtracted solely on the basis of its geometry.
+
+\subsection{At most two full candidates from four bounded domains of one measured phase}
+Keep the shared components $B$ and conormal of
+Theorem~\ref{thm:partial-two-ended}, including $B=\varnothing$.
+Suppose $F_R\ne0$ and the angular moments of the two real residual
+conormals have real rank one. They are obtained from $F_R$ and its
+antipodal conjugate as in Theorem~\ref{thm:known-wall-remainder}.
+Rotate phase coordinates by a constant so that the first moment is
+zero, and denote the second by $N_2^R$. Use the rotated coordinates
+also for $p,w_B$. Define
+\[
+ h(x)=\Re(p+w_B)(x)+\kappa\int_{S^{n-1}}
+                 e^{ik\theta\cdot x}N_2^R(\theta)\,dS_\theta .
+\]
+This is a known real scalar, analytic off $B$, continuous everywhere
+and zero on $B$. In each candidate exterior it is exactly the first
+native quadrature. Indeed $\Re(-G^+*q_R)=-\Re G^+*q_{R,1}
++\Im G^+*q_{R,2}$; the first layer is zero off $R_D$ by its vanishing
+real-source angular moment. The same identity gives $h=0$ on $B$
+using the zero extension there. With $B=\varnothing$, $h$ is entire.
+Let $b$ count the bounded nodal domains of $h$ in $E_B$.
+
+\begin{theorem}\label{thm:four-bounded-scalar-domains}
+The bounded domains and all admissible residual walls are confined to
+a bounded cylinder specified by the measured field and the shared
+source. A residual solid is determined by the subset of the $b$
+bounded domains it contains. The complete list in every dimension,
+including disconnected candidates, satisfies
+\[
+                b\le2\ \Longrightarrow\ L=1,\qquad
+                b\le4\ \Longrightarrow\ L\le2 .
+\]
+Every strict chain of $l$ candidates costs at least $2l-1$ such
+domains. At $b=4$, an incomparable pair would account for exactly
+one domain in each private material, one in their open residual
+overlap and one in a trapped residual-fluid pocket. Its filled join
+would contain the entire list.
+\end{theorem}
+\begin{proof}
+Outside a ball containing $B$, the correction to the standing incident
+wave and its first derivatives decay uniformly: this holds for the
+compact outgoing layer and for the smooth angular density by stationary
+phase. Enlarge the ball so at each zero outside it $\partial_d h\ne0$;
+it suffices to have both the value and axial derivative errors smaller
+than $1/4$ and $k/4$, respectively. An extremum of $e\cdot x$ on a
+compact residual wall for $e\perp d$ cannot occur outside this ball:
+the regular zero hypersurface there has normal not perpendicular to
+$d$. The same holds for an extremum on the closure of a bounded
+nodal domain. Thus each meets the ball and has bounded tangential
+projection. Two axial planes on opposite sides beyond the ball, where
+the standing wave equals $\pm1$, have no zeros. Each plane belongs
+to an unbounded sign domain, so the compact walls and bounded sign
+domains stay between these planes. On a bounded nodal domain the
+one-signed restriction is a Dirichlet eigenfunction by truncation;
+Faber--Krahn bounds $b$ by the cylinder volume divided by $v_k$.
+
+Each residual wall lies in $E_B$ and is a zero wall of $h$. Its entire
+solid is disjoint from $B$. Material is the closure of its occupied
+sign domains by continuity, analyticity off $B$, and regular
+closedness. At any common tangency of two residual walls the
+tangent-graph argument for the ambient scalar in the preceding section
+identifies an open patch. The open-and-closed patch proof extends it
+around the complete walls in $E_B$. Hence distinct whole wall
+components are disjoint or intersect transversely. Even the number
+of compact admissible wall choices with solid disjoint from $B$ is
+at most $b$: each new wall among finitely many has a private patch,
+and Jordan--Brouwer separation splits a previously connected region
+of $E_B$ at that patch. Only one complementary region can be
+unbounded. Each bounded region contains a bounded scalar nodal
+domain. This applies to every finite selection.
+
+For a proper inclusion $D_1\subset D_2$, any open difference room
+lies off $B$ and carries the two independent Dirichlet phases of
+$U_{D_1}$. Indeed the fields agree in $E_{D_2}$ and the additional
+wall portions have zero trace. Both restrictions belong to $H^1_0$
+by signed truncation. On a connected room the ground eigenvalue is
+simple, so $h$ changes sign there. Both sign domains stay wholly
+in the difference since its boundary is a zero wall. The smallest
+residual in a chain is nonempty and costs at least one further
+domain, proving $2l-1\le b$.
+
+Now consider incomparable residual unions $A,C$. Their material
+interiors overlap. Otherwise tangent rigidity and separation would
+make the closed solids disjoint. Their joint exterior is then connected
+by collar detours for disjoint full solids. The outgoing partial
+waves agree there and glue to an entire outgoing solution on
+$E_A\cup E_C=\mathbb R^n$, contradicting $F_R\ne0$. Each private
+material and the open overlap therefore contains a bounded scalar
+domain. If $E_A\cap E_C$ is connected, the residual waves agree
+throughout that open set. Both physical phases of the opposite owner
+are consequently Dirichlet on each private piece, since $B$ is away
+from it. They are independent and $h$ changes sign on each side,
+giving at least five bounded domains. If there is a bounded joint
+pocket, it too contains a bounded sign domain: a collar point on
+a residual face is off $B$, and a sign path cannot cross either
+residual wall or $B$. This gives at least four.
+
+It remains to exclude a third candidate when $b=4$ and there is
+an incomparable pair. The four domains just found exhaust the
+budget. Each of the two residuals contains precisely two. Filling
+their ordinary union together with $B$ gives a join $W$ containing
+all four domains and $B$. Conversely $W$ is the closure of these
+domains together with $B$. In fact filling adds only bounded fluid
+pockets, its boundary lies on zero walls, and $h\ne0$ is dense in
+the interior off $B$. Thus $W$ contains every candidate.
+
+This $W$ cannot be smooth. The residual walls have a transverse
+meeting, since otherwise their solid components would be disjoint
+or nested and the residual joint exterior would be connected. If
+$W$ were smooth it would itself be a physical upper match. Every
+whole component of $W$ must then be owned by at least one of the
+two arrays: a frontier point belongs to an owner, and nested contact
+identifies the full component. On each such component the other
+owner's fillings are either identical or strictly internal, excluding
+a transverse meeting of the two physical walls anywhere there.
+
+A candidate comparable but distinct from either two-domain member
+would have to contain either zero or four domains by the strict
+inclusion cost. Zero contradicts $F_R\ne0$; four would give $W$,
+which is nonsmooth. Every remaining candidate must therefore be a
+two-domain member too, by the incomparable-pair count. Every distinct
+pair is incomparable and has the same filled join $W$, since it
+again accounts for all four domains and the same $B$. The
+minimal-pair theorem, Theorem~\ref{thm:minimal-pair-join}, now gives
+exactly two candidates. In the absence of incomparable members the
+chain bound applies directly. This proves both thresholds.
+\end{proof}
+
+
+In the four-domain incomparable case the residual core $A\cap C$
+is the closure of its single occupied sign domain. Its reduced
+$\check H^{n-2}$ is nonzero. Indeed each residual exterior is
+connected, so the degree $n-1$ reduced cohomology of each residual
+solid vanishes by Alexander duality. That of their union is nonzero
+because its exterior has a bounded pocket. Mayer--Vietoris for the
+compact sets therefore forces the stated group on the intersection.
+In the plane this would disconnect the core, although it is the
+closure of one connected domain: all core contacts are full shared
+walls or transverse and each core point is a limit of its interior.
+Thus at $b\le4$ two distinct planar candidates, if present, must
+be nested, even for disconnected obstacles.
+
+For $B=\varnothing$, the scalar condition alone cannot give a
+universal small value of $b$. Here is a check that also imposes
+the original one-column optical identity. Normalize $p_1=\cos(kd\cdot x)$,
+$N_1=0$, and let $N_2=N$ be real and even. The identity is then
+$N(d)+\kappa\int N^2=0$ in the moment normalization of
+Theorem~\ref{thm:known-wall-remainder}. For an arbitrary positive
+integer $m$, take a positive constant density $c$ large enough that
+its radial Herglotz wave, added to $p_1$, has $m$ nested smooth zero
+sheets. Indeed the spherical mean of a plane is the radial Bessel
+solution with simple positive zeros. Around any $m$ of them its
+signs at the annular endpoints and strict radial derivative persist
+after adding $p_1$ when $c$ is large. Let
+$N=c-t(d\cdot\theta)^{2l}$. The added factor is one at $d$ and
+tends to zero in both $L^1$ and $L^2$ on the sphere. The optical
+expression is positive at $t=0$ and negative at any fixed
+$t>c+\kappa|S^{n-1}|c^2$ for all sufficiently large $l$.
+Choose the intermediate $t$ making it zero. The Herglotz
+perturbation and its first derivatives tend uniformly to zero for
+these bounded $t$, preserving the $m$ sheets. These angular columns
+test the strength of the scalar and optical conditions; realization
+by a sound-soft obstacle is an additional condition.
+
+\section{Phase periods on positive amplitude hypersurfaces}
+Let $n\ge3$. Fix a physical candidate $D$ for the prescribed traveling
+wave and write $U=U_D$, $\rho=|U|$, $h=U/\rho$ on $\{\rho>0\}$.
+For any connected subset $X$ of this set let
+\[
+  \mathcal P(X)=h_*H_1(X;\mathbb Z)\subset H_1(S^1;\mathbb Z)=\mathbb Z .
+\]
+Write $g_D(r)$ for the number of connected hypersurfaces $S$ of the
+regular amplitude level $\rho=r$ with $\mathcal P(S)\ne0$. For
+$0<r<1$ the level is compact in $E_D$, since $U=0$ continuously
+on the material wall and $\rho\to1$ uniformly at infinity. Its
+components are therefore finitely many closed orientable smooth
+hypersurfaces.
+
+\begin{theorem}\label{thm:positive-level-periods}
+For every bounded native nonzero chamber $C$ there is $a_C>0$ such
+that for every regular $0<r<a_C$,
+\[
+       0\ne\mathcal P(C)
+       =\sum_{S\subset C,\ S\subset\{\rho=r\}}\mathcal P(S).
+\]
+In particular each chamber contributes a distinct hypersurface of
+positive first Betti number, and in dimension three it contributes a
+surface of positive genus. The period generator of $C$ is the gcd of
+the nonzero period generators of its level hypersurfaces.
+\end{theorem}
+\begin{proof}
+If $h$ had zero periods on $C$, it would have a smooth real lift
+$\theta$. Test $\operatorname{div}(\rho^2\nabla\theta)=0$ against
+$\arctan(\theta)\chi(\rho/\epsilon)$, where $\chi$ is smooth,
+zero up to $1$ and one above $2$. The test has compact support in $C$.
+The absolute cutoff error is at most a constant times
+$\int_{\{\epsilon<\rho<2\epsilon\}\cap C}|\nabla U|^2$, which tends
+to zero. The remaining integral tends to
+$\int_C\rho^2|\nabla\theta|^2/(1+\theta^2)$, so the phase is constant.
+A real linear combination of the two physical quadratures would vanish
+on $C$, hence throughout $E_D$. At infinity the incident plane and the
+decaying scattered wave contradict this conclusion. This establishes
+the strict nonzero period assertion.
+
+Choose a closed loop $\gamma\subset C$ whose winding generates
+$\mathcal P(C)$ and set $a_C=\min_{\gamma}\rho>0$. For regular
+$r<a_C$ let $P$ be the closure of the component of
+$\{\rho>r\}\cap C$ containing $\gamma$. It is a compact smooth
+domain in $C$, and $\partial P$ is a union of entire $r$-level
+hypersurfaces. The Mayer--Vietoris sequence on
+$S^n=P\cup\overline{S^n\setminus P}$, using open collars, gives
+\[
+ H_1(\partial P;\mathbb Z)\longrightarrow
+ H_1(P;\mathbb Z)\oplus H_1(\overline{S^n\setminus P};\mathbb Z)
+ \longrightarrow H_1(S^n;\mathbb Z)=0 .
+\]
+Consequently the boundary periods generate $\mathcal P(P)$. This
+also holds for every compact component of a regular positive
+superlevel, without any smallness condition on $r$. In the selected
+component the periods include the generator witnessed by $\gamma$.
+All the level periods in $C$ belong to $\mathcal P(C)$, proving the period identity.
+\end{proof}
+
+\paragraph{Linking of translated fibres.}
+Choose one generating loop $\gamma_i$ in each of the $b(D)$ bounded
+chambers $C_i$ and orient its period $m_i>0$. For $0<|z|<
+\min_i\min_{\gamma_i}\rho$ a regular value of $U$, the oriented
+compact $(n-2)$-cycle $T_j(z)=\{x\in C_j:U(x)=z\}$ satisfies
+\[
+             \operatorname{lk}(\gamma_i,T_j(z))=m_i\delta_{ij}.
+\]
+For the sign, orient an intersection with the fibre by the target
+orientation $(\Re U,\Im U)$, and define linking as the corresponding
+intersection of a spanning two-chain of $\gamma_i$ with the fibre.
+To verify this formula, extend $U|_{C_j}$ continuously by zero to $\mathbb R^n$.
+For this verification one may multiply the extension by
+$\chi_0(\rho)$, with $0\le\chi_0\le1$, zero for $\rho\le |z|/4$
+and one for $\rho\ge |z|/2$. The resulting compactly supported
+smooth map has exactly the same oriented fibre at $z$. Its difference
+from $z$ has winding $m_i$ on $\gamma_i$ for $i=j$ and zero otherwise.
+The degree formula on a transverse spanning disk proves the linking formula, including
+for a parametrized loop. The cycles are linearly independent over
+$\mathbb Z$ in $H_{n-2}(\mathbb R^n\setminus\bigcup_i\gamma_i;\mathbb Z)$.
+In particular a model for the fibre restricted to a prescribed spatial
+set can be excluded if its cycles in that set cannot realize the
+required linking matrix. This assertion requires the loops and the
+chamber association used in the test.
+
+\paragraph{Differences between physical owners.}
+Let $D\subsetneq W$ be two $C^2$ candidates for the same datum.
+Their fields coincide throughout $E_W$. Every nonzero chamber of $U_D$
+meeting $E_W$ is an entire chamber there, since a nonzero path cannot
+cross the zero trace on $\partial W$ in $E_D$. The remaining chambers
+lie in $W^\circ\setminus D$; at least one exists there by interior
+density of the open material difference and unique continuation. The
+same partition holds for positive amplitude level components. Thus
+for every sufficiently small level regular for the native field,
+\[
+             g_D(r)-g_W(r)\ \ge\ b(D)-b(W)\ \ge\ 1.
+\]
+All the hypersurfaces counted by the difference lie between the
+two obstacles. In three dimensions the difference of the sums of
+their level genera satisfies the same lower bound. The argument
+also applies to each step of a nested subfamily, with disjoint
+hypersurfaces in its separate open differences.
+
+Suppose in addition that the complex conormals on both walls of a
+strict nest are nowhere zero and that their normalized phases have
+zero periods on each wall component. The second assumption holds
+in particular for walls with zero first cohomology. Fixed collars on
+the shell side can then be removed from the search. Indeed in inward
+normal distance $t$ one has $U=tq+o(t)$ and $\partial_t U=q+o(1)$
+uniformly on each compact wall, using its inward derivative $q$.
+Consequently $\partial_t\rho$ stays uniformly positive in a collar;
+its small levels there are whole graphs over the wall, with phase
+homotopic to $q/|q|$. Their periods vanish, so the required
+hypersurface lies in one fixed compact subset of the open shell
+for all sufficiently small regular $r$.
+
+For each $D$ one may discard the common unbounded chamber
+$\mathcal A_F$ before computing $g_D(r)$; denote this restricted
+count by $g_D^{\rm hid}(r)$. The finite family admits a common
+smallness threshold and a full-measure set of regular radii. At
+every such sufficiently small radius, the period identity and the finite-list
+comparison theorem give
+\[
+ \lceil\log_2 L\rceil\le\max_{D\ \mathrm{minimal}} g_D^{\rm hid}(r),
+ \qquad L_c-1\le\max_{D\ \mathrm{connected}}g_D^{\rm hid}(r)
+ \quad(L_c>0).
+\]
+The field on a bounded native chamber is taken from its own candidate.
+The diagonal linking argument also works for spatially disjoint
+chambers of several owners by using each separate zero extension.
+In overlapping pockets it requires a verified common continuation
+or a separate check of the off-diagonal windings.
+
+\paragraph{The entire joint zero set in a strict shell.}
+A conclusion at level zero uses no regularity of either conormal.
+For $D\Subset W^\circ$ put
+\[
+ Z=\partial D\cup\partial W\cup
+    \{x\in W^\circ\setminus D:U_D(x)=0\}.
+\]
+Continuity on the closed shell makes $Z$ compact. Put $t=b(D)-b(W)$,
+and write $C_1,\ldots,C_t$ for the shell chambers. With rational
+coefficients, compact-set Alexander duality gives
+\[
+ \dim\check H^{n-2}(Z)=
+   b_1(D^\circ)+b_1(S^n\setminus W)+\sum_{i=1}^t b_1(C_i)
+   \ \ge\ b_1(D^\circ)+b_1(S^n\setminus W)+t .                     \tag{4}
+\]
+Indeed the three indicated types of open sets are precisely the
+disjoint pieces of $S^n\setminus Z$, and each $C_i$ has a nonzero
+period. This also holds for infinite-dimensional cohomology. In three
+dimensions, suppose the endpoint boundaries are two spheres and the
+remaining zeros form a finite graph attached to those spheres at
+finitely many vertices (allow disjoint closed components). Collapsing
+each sphere to its own vertex preserves the first Betti number, by
+the relative homology sequence for each connected simply connected
+subcomplex. The resulting finite graph must therefore have cycle
+rank at least $t$. In particular a sole arc joining the two endpoint
+spheres is impossible. Two such arcs give one cycle after the
+contraction, so this argument cannot rule out that configuration.
+
+\paragraph{The entire joint zero set in a strict shell.}
+A conclusion at level zero uses no regularity of either conormal.
+For $D\Subset W^\circ$ put
+\[
+ Z=\partial D\cup\partial W\cup
+    \{x\in W^\circ\setminus D:U_D(x)=0\}.
+\]
+Continuity on the closed shell makes $Z$ compact. Put $t=b(D)-b(W)$,
+and write $C_1,\ldots,C_t$ for the shell chambers. With rational
+coefficients, compact-set Alexander duality gives
+\[
+ \dim\check H^{n-2}(Z)=
+   b_1(D^\circ)+b_1(S^n\setminus W)+\sum_{i=1}^t b_1(C_i)
+   \ \ge\ b_1(D^\circ)+b_1(S^n\setminus W)+t .
+\]
+Indeed the three indicated types of open sets are precisely the
+disjoint pieces of $S^n\setminus Z$, and each $C_i$ has a nonzero
+period. This also holds for infinite-dimensional cohomology. In three
+dimensions, suppose the endpoint boundaries are two spheres and the
+remaining zeros form a finite graph attached to those spheres at
+finitely many vertices (allow disjoint closed components). Collapsing
+each sphere to its own vertex preserves the first Betti number, by
+the relative homology sequence for each connected simply connected
+subcomplex. The resulting finite graph must therefore have cycle
+rank at least $t$. In particular a sole arc joining the two endpoint
+spheres is impossible. Two such arcs give one cycle after the
+contraction, so this argument cannot rule out that configuration.
+
 \begin{thebibliography}{99}
 \small\raggedright
 \bibitem{MM} J. W. Moon and L. Moser,
