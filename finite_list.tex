@@ -13852,6 +13852,351 @@ is strictly below both boundary heights, and if $h_P\le h$ its maximum
 is strictly above them. The resulting extremum in
 $(D^\circ\cap K^\circ)\setminus P$ is a third vortex.
 
+\section{Keeping a prescribed candidate in a two-candidate enclosure}
+
+\begin{theorem}\label{thm:prescribed-minimal-pair}
+Let $R$ be a matching enclosure containing at least two admissible
+candidates. Prescribe any inclusion-minimal candidate $A$ in
+$\mathcal L(R)$. Among the joins $A\vee H$ with
+$H\in\mathcal L(R)\setminus\{A\}$ choose an inclusion-minimal $W$.
+If $W$ is admissible, $\mathcal L(W)=\{A,W\}$.
+If $W$ has a switch, either it already contains just two candidates
+including $A$, or there is a proper matching enclosure $R'\subset W$
+such that
+\[
+ \mathcal L(R')=\mathcal L(W)\setminus\{A\}.
+\]
+In the latter case every candidate in $R'$ retains a whole material
+component $B$ which is also a whole component of $R'$. The prescribed
+$A$ does not have $B$ as a component.
+
+Repeat inside $R'$, each time prescribing any inclusion-minimal
+candidate. If $m$ is the largest number of material components of
+any candidate in $R$, at most $m-1$ prescribed candidates can be
+lost before reaching a two-candidate enclosure. Each loss gives a
+different whole component shared by the final two. In particular,
+if distinct candidates in $R$ never share a material component,
+the very first $W$ isolates a pair that includes the prescribed $A$.
+\end{theorem}
+
+\begin{proof}
+Finiteness and minimality give $A\subsetneq W$ and
+$A\vee H=W$ for every $H\in\mathcal L(W)\setminus\{A\}$.
+For admissible $W$, its candidates are the product of the passing
+fillings on its separated components by
+Theorem~\ref{thm:full-source-product}. If two indices admitted
+multiple choices, changing just one choice of $A$ at either index
+would give a rival. At all unchanged indices its join with $A$ retains
+exactly the old filling. Indeed the union there is the same filled
+local solid, separated from the other carriers, and its free collar
+reaches the exterior of $W$ or the region outside that carrier by
+detours around the other separated carriers. Equivalently this is
+the componentwise join argument of Theorem~\ref{thm:hidden-rival-branch}.
+Since both one-index changes generate $W$, all components would
+already be full at $A$. This contradicts $A\subsetneq W$.
+Thus a single component varies and all the others are full. On the
+varying component the proper filling of $A$ misses its entire outer
+wall by nested contact. Any other filling generating $W$ with $A$
+must cover this outer wall by the frontier formula, and hence be the
+whole component. This proves the smooth case.
+
+Otherwise select a generating rival and an exposed transverse switch
+$p$. One adjacent face is on $A$, and the other is on a material
+component $B$ of this rival outside $A$. Every other rival in $W$
+also generates $W$ with $A$. The frontier formula forces it to
+contain the same open face of $B$ with exterior side in $E_W$.
+Lemma~\ref{lem:patch} identifies the whole component $B$.
+Near $p$ each rival therefore consists just of $B$. By finiteness a
+single point of the adjacent open $A$ face, sufficiently near $p$,
+misses all rivals. It lies on $\partial W$ and still belongs to
+the unbounded exterior of their union because its free neighborhood
+meets $E_W$. Hence the filled join $R'$ of the rivals excludes that
+point of $A$ and is proper. It contains exactly the asserted candidates.
+All other components of the rivals are jointly a positive distance
+from $B$. A connected outer collar of $B$ avoids them and meets
+$E_W$ near the exposed face. It stays in the unbounded component
+when forming $R'$, so $B$ remains a whole separated component there.
+
+On passing to $R'$, all previously retained whole components persist
+in every remaining candidate. The new $B$ differs from each of
+them because the departing $A$ retained every previous component
+and lacks $B$. Each nonterminal step strictly decreases the finite
+list. At the end the two distinct candidates share all the retained
+components, and at least one has a further component. This gives
+the bound $m-1$.
+\end{proof}
+
+If only connected candidates are counted, one can retain any
+prescribed inclusion-minimal connected candidate, even when there
+are also disconnected realizations of the data. Minimize $A\vee H$
+over just the connected rivals. The join of two matching connected
+candidates is connected by Theorem~\ref{thm:joint-room-synthesis}
+and the nested case. If this join is admissible, any two proper
+submatches avoid its entire boundary by nested contact and cannot
+generate it. Hence $A$ and the join itself are the only connected
+candidates inside. At a switch, every connected rival generating
+the join with $A$ is equal to the compulsory component $B$ identified
+in the proof. This likewise isolates exactly two connected candidates.
+
+\subsection{Connecting the inclusion-minimal candidates by isolated pairs}
+\begin{theorem}\label{thm:connected-minimal-pair-path}
+Let $\mathcal X$ be the connected candidates in any fixed matching
+enclosure. More generally, take any nonempty family of enclosed admissible
+candidates in which no two distinct members share a whole material
+component. Form a graph on $\mathcal X$ by joining $A$ to $B$ when
+their filled union contains exactly these two members of $\mathcal X$.
+For any two inclusion-minimal members $A,B$ there is a path from $A$
+to $B$ through inclusion-minimal members, entirely within $A\vee B$.
+
+In particular if $h$ members are inclusion-minimal, at least $h-1$
+distinct pair enclosures join two minimal members. These pair enclosures
+are pairwise incomparable under inclusion. A nonminimal member
+with exactly one proper submatch in $\mathcal X$ has degree one, and
+a member with at least two proper submatches has degree zero.
+\end{theorem}
+\begin{proof}
+Distinct minimal members $A,B$ are incomparable. Put $W=A\vee B$.
+Since $A$ is a proper subsolid with connected exterior, it misses
+some point of $\partial W$: follow a path from $W^\circ\setminus A$
+to infinity in $E_A$. A relatively open frontier patch there is
+therefore owned by $B$ alone. Choose a smaller smooth patch; near it
+the only wall is that of $B$, with its exterior side in $E_W$.
+Exchanging the roles gives a pure exposed $A$ patch.
+
+Any member $H\subseteq W$ containing $A$ also owns this latter
+patch, with exterior side in $E_W$. It shares a whole component
+with $A$ by Lemma~\ref{lem:patch}, so $H=A$. The same holds for $B$.
+If a third member lies in $W$, choose a minimal member $C$ beneath
+it in the finite family. It is globally minimal in $\mathcal X$,
+and differs from both $A,B$ by the preceding observation. Both
+$A\vee C$ and $C\vee B$ are proper subsets of $W$: for example,
+if $A\vee C=W$, the pure $B$ patch is forced onto $C$, identifying
+a whole component of $B$ and $C$. Moreover $B$ is outside $A\vee C$
+in the sense that it is not contained there, since any filled solid containing
+both $A$ and $B$ contains $W$. The same reasoning excludes
+$A$ from $C\vee B$. Both smaller joins thus contain strictly fewer
+members of $\mathcal X$. Induction on this finite count connects
+$A$ to $C$ and $C$ to $B$ inside $W$. If there is no third member
+then $A,B$ themselves give the required edge. Deleting repeated
+vertices converts the resulting walk to a path inside $W$.
+
+A connected graph on $h$ minimal vertices has at least $h-1$ edges,
+and containment between two edge enclosures would put both endpoints
+of one among the two members of the other. For a
+nonminimal $H$, every enclosure containing it also contains all its
+proper submatches. With just one, $A$, its own solid $H=A\vee H$
+already isolates that pair, and with two there is no incident edge.
+\end{proof}
+
+For all connected candidates, including nonminimal ones, there is a
+two-sided version. For endpoints $A,B$ put
+\[
+ \mathcal I(A,B)=\{H\in\mathcal X:A\cap B\subseteq H\subseteq A\vee B\}.
+\]
+The literal intersection can be empty. Join two endpoints by an edge
+if $\mathcal I(A,B)=\{A,B\}$. Every pair has a path of these edges
+entirely inside $\mathcal I(A,B)$. Indeed if $C$ is a third member,
+both $\mathcal I(A,C)$ and $\mathcal I(C,B)$ are subfamilies of the
+original interval. For nested endpoints they are proper order
+subintervals. For incomparable endpoints, the two pure exposed
+patches in the preceding proof force both subjoins to be proper, so
+again the opposite endpoint drops out. Induct on interval size.
+This argument also applies to any family $\mathcal X$ with the
+no-shared-component property of Theorem~\ref{thm:connected-minimal-pair-path}.
+For connected $\mathcal X$ of size $n$ and $h$ minimal members there
+are at least $n-1$ distinct enclosures of such edges: the $h-1$
+edges between minima above have crossing frontiers, whereas each
+of the $n-h$ nonminimal members supplies its own smooth enclosure
+by pairing it with a maximal proper connected submatch. Along a
+nested edge, physical candidates that fail the lower containment
+test may also be inside the upper enclosure.
+
+\section{Which vortices and component connections distinguish planar joins?}
+\begin{theorem}\label{thm:vortex-component-order}
+Let $R$ be a planar filled join of two matching $C^2$ candidates,
+with $c$ material components. Reopen all selected compact native
+zero walls as in Theorem~\ref{thm:compact-wall-residual-opening} and consider the resulting residual joins $J$. Let $Z$
+be the native isolated vortices in $E_R$. Write $\pi(J)$ for the
+partition of the original material components of $R$ according
+to which lie in the same component of $J$. For arbitrary residual
+joins,
+\[
+ J_1\subseteq J_2\quad\Longleftrightarrow\quad
+   Z\cap J_1^\circ\subseteq Z\cap J_2^\circ
+       \ \hbox{and}\ \pi(J_1)\ \hbox{refines}\ \pi(J_2).
+\]
+A finite family of at most $c-1$ fixed bipartitions of the reference
+components suffices in place of the full partitions: for each
+bipartition record whether any component of $J$ meets both sides.
+If $V=|Z|$ is finite, every chain of residual joins has length
+at most $V+c$.
+
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:exact-planar-sheet-rank}, a residual join has only whole distinct-end crosscuts on its boundary in $E_R$. Overlay the distinct active crosscuts of all residual joins with
+the material components of $R$, retaining each latter component
+even if no arc reaches it. After collapsing the $c$ filled Jordan
+solids to distinct vertices, this is a finite graph in the sphere
+with $g\le c$ connected components. If there are $e$ arcs and
+interior crossing excess $q$, Euler's formula gives
+$e+q-c+g$ bounded complementary faces. At most $g-1$ of them
+have boundary in more than one graph component. Indeed small
+disjoint regular neighborhoods of the graph components have the
+same complementary faces; the incidence graph of these
+neighborhoods and their complementary faces across the boundary
+circles is a tree. The sum of (number of incident neighborhoods
+minus one) over its faces is $g-1$.
+
+Every single-boundary-component bounded face, meaning a face whose
+frontier is in just one connected graph component, has a vortex.
+Its uncollapsed boundary has one stream height since the stream
+is constant on each reference wall and each incident crosscut,
+propagating that height along the whole graph component.
+Nonconstancy in the open face yields an interior extremum.
+In particular $V\ge e+q-c+1$. Choose one vortex in each such face.
+
+For a bounded face $F$ incident to several graph components choose an
+inner one, and draw a Jordan loop $L_F$ in $F$ surrounding it and
+separating it from the outer boundary component. This can for
+instance be the outer parallel of a sufficiently small regular
+neighborhood of the inner graph component. It may enclose further
+components in its filled side; the bipartition simply records all
+reference components inside versus outside. There is a reference
+component inside since every graph component contains an original
+material vertex. There is one outside on the outer boundary graph
+component. The loop is disjoint from $R$ and the arcs. The same
+construction in the uncollapsed plane uses the filled reference
+solids in the corresponding graph neighborhoods.
+
+For every residual $J$ the indicator of its interior is constant on
+$F$. If $F\subset E_J$, the free loop $L_F$ separates the two groups
+of reference components, so no component of $J$ meets both groups.
+If $F\subset J^\circ$, the whole disk bounded by $L_F$ belongs to
+the same component $T$ of $J$ as $F$: a point of the connected
+$E_J$ inside the loop could not reach infinity. Each residual material
+component has a point of $R$ on its boundary. Otherwise its whole
+frontier lies in $E_R$ and the unique smooth local rival owner there
+makes it a compact native zero wall with nonzero jump, contrary to
+reopening. Such a boundary point of $T$ is outside $L_F$ since the
+disk's interior is in $T^\circ$. Thus $T$ contains a reference
+component on each side. The fixed bipartition bit is exactly the
+occupation of $F$.
+
+If $J_1\not\subseteq J_2$, their regular closedness gives a bounded
+graph face contained in $J_1^\circ\setminus J_2$. Its chosen
+vortex or bipartition bit witnesses the failure of inclusion.
+Conversely nested joins have nested vortex sets and coarsening
+component partitions. This proves the equivalence and the fixed-test
+claim. Along a strict chain each step adds a vortex or strictly
+merges partition blocks, with at most $V+c-1$ such steps.
+\end{proof}
+
+\paragraph{The cost of the active arcs for one rival.}
+For a residual join $J$, let $a$ count its active arcs, let
+$b=|\pi(J)|$, and let $V_{\rm in}=|Z\cap J^\circ|$. Then
+\[
+                         a\le V_{\rm in}+c-b .
+\]
+Indeed the active arcs have no interior crossings. With $g$ components
+in the actual arc graph, Euler's formula gives $a-c+g$ bounded faces,
+all in $J$. In fact $J$ is precisely the fill of the reference
+components and active arcs: its boundary in $E_R$ consists of
+these arcs, and its connected exterior occupies the unbounded face.
+The unbounded face is incident to $b$ graph components, the outermost
+ones whose filled sides form the $b$ material components of $J$.
+Consequently the incidence-tree sum allows at most $g-b$ bounded
+faces with multiple boundary graph components. Each of the remaining
+at least $a-c+b$ bounded faces supplies its own vortex in $J^\circ$.
+If the original rival also had $d$ active compact filled sides
+disjoint from $R$, they carry $d$ further distinct vortices outside
+the reopened join: their walls are exposed after reopening, and each
+component of the reopened join meets $R$ outside those filled sides.
+
+\subsection{Additional connected candidates at a planar crossing}
+Let $D,K$ be connected incomparable planar $C^2$ candidates, let
+$W=D\vee K$, and let $\mathcal C_D$ be the components of $W^\circ
+\setminus D$. Each is a Jordan domain with constant native stream
+on its whole boundary, as in Theorem~\ref{thm:crossing-room-third-candidates}.
+Write $V_C$ for the number of native vortices of $D$ in $C$,
+and $S_D=\sum_{C\in\mathcal C_D}(V_C-1)$, using $+\infty$ when
+appropriate. Define $S_K$ by exchanging the two owners.
+Write $\mathcal L_c(X)$ for the connected physical candidates in $X$.
+
+\begin{theorem}\label{thm:crossing-room-spare-vortices}
+The number of connected candidates in $W$ other than $K$ that extend
+outside $D$ is at most $S_D$. Consequently
+\[
+ |\mathcal L_c(W)|\le 2+|\mathcal L_c(D\cap K)|+S_D+S_K.
+\]
+For the full list inside $W$, allowing disconnected candidates,
+the number of different proper residual joins at $D$ is at most
+$2^{S_D}$ when $S_D$ is finite. Here the closed walls of
+Theorem~\ref{thm:compact-wall-residual-opening} inside $W$ are reopened.
+If each room of $D$ has exactly one vortex, then
+\[
+ |\mathcal L(W)|=i_D\,|\mathcal L(D)|+i_K,\qquad
+ i_D=\prod_{C\in\mathcal C_D}(1+m_C),
+\]
+where $m_C$ counts the native closed-wall solids in $C$ and $i_K$
+has the meaning of Theorem~\ref{thm:crossing-residual-one}.
+There is no condition on vortices outside $W$.
+\end{theorem}
+\begin{proof}
+After reopening, the parts of a residual join boundary in $E_D$
+are whole simple distinct-end crosscuts by
+Theorem~\ref{thm:exact-planar-sheet-rank}. If a crosscut meets
+$\partial W$ at an interior point, that point lies in a smooth open
+$K$ face outside $D$. The two native zero branches must have the
+same tangent there, since the crosscut stays in $W$. The resolved
+analytic branch is unique with this tangent, so the two agree along
+an open patch. The material side of the residual join there is fixed
+by containment in $W$. Its physical owner therefore contains all of
+$K$ by Lemma~\ref{lem:patch}, giving the full join $W$. Every crosscut
+of a proper residual join thus has its interior in one room $C$ and
+two distinct ends on $\partial C$.
+
+Overlay all these latter crosscuts in each room, over the whole finite
+list. If there are $q_C$ distinct arcs in $C$, they divide it into
+at least $1+q_C$ faces. Indeed collapsing the Jordan boundary to a
+vertex converts each arc to a loop, and each transverse identification
+of interior strands further increases the number of faces by its
+intersection excess. Every face has boundary at the same stream height,
+since the arcs end on the room boundary. Each contains its own extremum
+vortex. Thus $q_C\le V_C-1$. A proper residual join is determined by its
+active subset of these arcs: the compactified exterior of the Jordan
+solid $D$ is a disk, every active arc cuts it, and the arc's material
+side is the side it cuts off from infinity. Equivalently its novel
+material is the union of the bounded faces of the active graph with
+$D$. This proves the bound on proper residual joins.
+
+For a connected candidate $H$ extending beyond $D$, no detachable
+solid can be active: it would be a whole component of $H$ disjoint
+from $D$, whereas distinct connected matching obstacles intersect.
+An active compact wall enclosing $D$ cannot fit in $W$, since $D$
+has an exposed point on $\partial W$. Thus $H$ already gives a
+residual join. If it generates $W$, its exposed $K$ face forces
+$H=K$. Otherwise it owns at least one of the $q_C$ arcs. Distinct
+connected such candidates cannot own the same arc: the arc fixes
+the side toward infinity, and both exterior fields agree with $U_D$
+there. The propagation argument in Theorem~\ref{thm:reference-crosscuts}
+identifies the whole component.
+This proves the first bound. Counting candidates extending past
+either owner gives the symmetric inequality.
+
+When $S_D=0$, the only residual joins are $D$ and $W$. The reconstruction
+in the proof of Theorem~\ref{thm:crossing-residual-one} now applies
+directly. Each submatch of $D$ allows any disjoint selection of the
+closed-wall solids of $D$ in $W$. Each candidate giving the other
+residual join has the exposed whole component $K$ and is counted
+by $i_K$. Every closed-wall solid in the first collection lies in a
+single room: it misses $D$, and contact with an exposed $K$ face
+would identify its compact zero curve with a crosscut reaching $D$
+by unique tangent continuation. Its boundary stream height forces
+a vortex in its interior. Consequently solids in the same room
+all contain its unique vortex, and solids in different rooms are
+disjoint. Independent selections give the product.
+\end{proof}
+
 \begin{thebibliography}{99}
 \small\raggedright
 \bibitem{MM} J. W. Moon and L. Moser,
