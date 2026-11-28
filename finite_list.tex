@@ -22080,6 +22080,459 @@ of sizes $t_i$ among the variables replace the corresponding
 factors $2^{t_i}$ by $t_i+1$, even for many successively enclosing
 whole candidates.
 
+\section{The depth of continuation inside a verified outer obstacle}
+Fix a connected physical candidate $W$ for the original column. Write
+$G=E_W$, $d_W(y)=\operatorname{dist}(y,G)$, and $G_t=\{d_W<t\}$ for
+$t>0$. Let $T(W)$ be the supremum of the depths $t$ for which the
+native ordered total on $G$ has a single-valued Helmholtz extension
+throughout $G_t$, with supremum zero if necessary. For disconnected
+physical material define $T$ by the same rule. All these open sets
+are connected, being unions of radius-$t$ balls centered in the
+connected $G$. Write $R_G(x)$ for the real-ball radius at any $x\in G$,
+allowing zeros. The scalar jet formula of
+Theorem~\ref{thm:scalar-real-radius} applies to this native germ.
+Put $r=\inf_{x\in G}R_G(x)$. Both $T(W)$ and the ball germs use the
+one prescribed incident wave.
+
+\begin{theorem}\label{thm:collar-depth-dichotomy}
+One has $0\le T(W)\le r$ and $T(W)\le\max d_W$. For every physical
+$K\Subset W^\circ$, including disconnected $K$,
+\[
+       \operatorname{dist}(K,\partial W)+T(K)\le T(W).
+\]
+If $T(W)>0$, write $t=T(W)$. One of the following occurs.
+\begin{enumerate}
+\item If $t=r$, there are $a\in\partial W$ and $p=a-t\nu_a$, with
+$\nu_a$ the exterior normal, such that $d_W(p)=t$ and the solution
+on $B(a,t)$ fails to extend through $p$. Every proper submatch meets
+$(a,p]$. Any submatches attaining clearance $t$ have the same whole
+component through $p$, with exterior normal $\nu_a$. In particular
+there is at most one connected submatch at this clearance.
+\item If $t<r$, there is a ball $B(p,t)\subset W^\circ$ with
+exactly two nearest wall points $a,b$ at opposite ends of a diameter.
+The analytic germs continued from $a$ and $b$ disagree at $p$.
+Every proper submatch meets at least one of the \emph{open} segments
+$(a,p)$, $(b,p)$, at clearance strictly less than $t$.
+If neither continued total has a joint zero on its open segment,
+there is no proper submatch. The two tangent planes at $a,b$ cannot
+both support $W$ with the respective exterior normals.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+An extension to $G_s$ gives each radius at least $s$. An extension
+at a depth above $\max d_W$ would give an entire outgoing scattered
+field, impossible for a nonempty sound-soft obstacle and the incident
+plane. For a strict submatch the native fields agree on $E_W$. Nested contact
+ensures that a proper submatch of the connected $W$ has positive
+clearance from its boundary.
+With $\delta=\operatorname{dist}(K,\partial W)$ the distance from
+$y\in K$ to $E_W$ is at least $d_K(y)+\delta$, by crossing the two
+walls along any segment to $E_W$. Hence $G_\delta\subset E_K$ and
+$G_{\delta+s}\subset\{d_K<s\}$ for all $s>0$. This proves the
+additive bound, including $T(K)=0$. Compatible extensions at all
+smaller depths give a single field on $G_t$ at the supremal depth.
+
+A positive $r$ gives a canonical germ at every $c\in\overline G$
+on $B(c,r)$. At a boundary point choose a small graph box at $c$
+with connected fluid half and a nearby exterior center whose Taylor
+ball covers the box. Its solution agrees on the fluid half by
+unique continuation. All sufficiently near exterior centers therefore
+specify this same local extension. On each compact subball of
+$B(c,r)$ one of those Taylor balls covers the subball and the
+common germ at $c$; uniqueness yields the asserted extension.
+The analogous construction at fluid centers is immediate. In
+particular the determinations of nearby centers agree on their
+connected lens wherever both extend up to the common chart.
+
+For $t=r>0$ choose $x_j\in G$ with $R_G(x_j)\to r$ and take a
+convergent subsequence to $a\in\overline G$: at infinity the radii
+are bounded below by the distance to $W$. The radius at $a$ equals
+$r$, since any larger extension there would give larger radii at
+nearby $x_j$. At a nonextendible point $p$ on that sphere one has
+$d_W(p)=t$. Indeed $B(a,t)\subset G_t$ and the single field there
+would extend across $p$ if $d_W(p)<t$. Thus $a$ is a nearest point
+of $\overline G$ to the interior point $p$ of $W$, giving the stated
+normal at $a$. For any proper submatch, a free segment including $p$
+would identify its native field on an inner cap and extend the
+ball determination. At clearance $t$ every earlier point of the
+segment is free, and $K$ avoids the open ball $B(a,t)$. The
+contact at $p$ is on $\partial K$, with exterior normal pointing
+towards $a$. The segment from the free outer collar approaches
+$p$ through the common exterior, so equal-normal contact and
+Lemma~\ref{lem:patch} identify the entire component.
+
+For the second alternative one can measure the collar depth directly.
+In addition to $r$, take the infimum of $|x-y|/2$ over $x,y\in G$
+with $|x-y|/2<\min(R_G(x),R_G(y))$ whose two analytic \emph{germs}
+at their midpoint differ (empty infimum $+\infty$). The minimum of
+these two numbers is $T(W)$. Indeed balls of any radius below both
+bounds glue: a nonempty overlap is connected and contains the
+midpoint. Conversely a witnessed conflict prevents any collar of
+greater depth. Germ equality here includes all derivatives, even
+when two field values agree.
+
+If $T(W)<r$, take incompatible pairs with half-distances tending
+to $t=T(W)$. The centers stay bounded along a subsequence, since any
+such pair far from $W$ lies with its short bridge in native fluid.
+Let $a,b$ be limiting centers and $p=(a+b)/2$. The limiting germs
+stay incompatible: the fixed extensions on $B(a,r),B(b,r)$ specify
+the two nearby germs on a fixed neighborhood of $p$, by the graph-box
+argument and connected ball overlaps. This also excludes $t=0$, for
+then $a=b$. One has $d_W(p)=t$: if $p\in G_t$, the field on $G_t$
+would identify the two germs there, by agreement on its nearby
+intersections with $B(a,t)$ and $B(b,t)$. Thus $a,b$ are opposite
+nearest wall points. A third nearest point $c$ would satisfy both
+$|a-c|<2t$ and $|b-c|<2t$. The two radius-$t$ balls in either pair
+have an open lens in $G_t$. The extended radius-$r$ determinations
+therefore agree on their whole lens including $p$, a contradiction.
+If the two planes also supported $W$, their outward half-spaces
+would be native fluid. Each half-space solution extends to its
+parallel enlargement by any distance $s<r$: its center balls glue
+since any overlapping pair agrees near its midpoint in the original
+half-space. For $s>t$ the enlarged half-spaces overlap on a connected
+infinite strip where both fields agree on a far-fluid patch. They
+would give an entire extension, a contradiction.
+
+Finally suppose a proper submatch misses both open arms. Its field
+then agrees with the appropriate continuation all along each arm
+from the outer collar. If $p$ is fluid the endpoint germs coincide.
+If $p\in\partial K$, both analytic germs agree with the native
+field on the same connected fluid half of a small graph box, by
+continuation from their respective approaches. This also identifies
+them. An interior material point cannot have a free approach to $p$.
+Thus some arm has an interior first wall hit; that hit is a joint
+zero and its distance to $\partial W$ is less than $t$.
+\end{proof}
+
+For example, for convex $W$ the collar depth and $r$ both equal
+$\operatorname{dist}(C_F,E_W)$, with $C_F$ the least convex carrier.
+Indeed the second alternative is impossible, including when $t=0<r$.
+The sets $\{d_W\ge s\}$ for $s>0$ are convex inner parallel bodies.
+Their exteriors carry the measured germ precisely while they contain
+$C_F$, which gives the formula. In general a datum with $T(W)=0$
+excludes every strict submatch, however large its spectral bounds.
+
+\begin{corollary}\label{cor:collar-cut-filling-count}
+At a two-germ collision of Theorem~\ref{thm:collar-depth-dichotomy},
+a pair of open arcs from the outer wall to $p$ gives finite counts
+$N_a,N_b$ of regular joint-wall crossings. Every proper submatch
+contains one of at most $N_a+N_b$ whole material components. In
+particular there are at most $N_a+N_b$ connected proper submatches,
+and a chain of them has length at most $\max(N_a,N_b)$.
+\end{corollary}
+\begin{proof}
+For either arm use the analytic arc
+$\gamma_w(s)=a+s(p-a)+s(1-s)w$, $0\le s\le1$, with $|w|<t$,
+replacing $a$ by $b$ for the other one. Its open part lies in
+$B(a,t)$, and its ending germ is fixed. A strict submatch has a
+free collar of the starting point even if the arc first leaves
+$W$. Choose the perturbations transverse to the regular common zero
+hypersurface strata and missing all strata of codimension at least
+two on the open arc, including the singular set of a nontrivial
+real quadrature. Such choices exist by the submersion in $w$ at
+each $0<s<1$ and parametric transversality on countably many
+compact subintervals. The real analytic traces extend across both
+endpoints and are not identically zero for generic $w$, so the
+counts are finite. The endpoint argument in the theorem still
+forces one open first contact. A shared first hit on an arm is on
+a regular sheet, and the same incoming side identifies one whole
+material component by Lemma~\ref{lem:patch}. For a nested chain,
+the arm which first hits its smallest member also hits all larger
+members at distinct earlier times: their connected walls have
+positive clearance under strict inclusion. This pays the entire
+chain on one arm. On straight arms one may likewise bound the
+chain by the maximum number of distinct interior zeros when finite.
+\end{proof}
+With interior rolling-ball radius $\rho$ for $K$, the straight arms
+also give $\operatorname{dist}(K,\partial W)\le\sqrt{t^2+\rho^2}-\rho$.
+An interior ball of radius $\rho$ tangent at the first hit has center
+$c$ within $\rho$ of the diameter segment $[a,b]$. At least one
+endpoint is within $\sqrt{t^2+\rho^2}$ of $c$: project to its line
+and take the nearer endpoint, using the distance to the endpoint
+itself if the projection is outside the segment. Taking the nearest
+point of the closed interior ball to that endpoint proves the bound.
+
+For $N_a=N_b=1$ the two possible distinct connected submatches, if
+both present, must take different marks and each has one free open
+arm. If both endpoint values are nonzero, $p$ is in their common
+fluid. Their germs there differ, so it is in a bounded common-fluid
+pocket. Failure of the two marked components to trap $p$ therefore
+leaves at most one connected proper submatch.
+
+\begin{theorem}\label{thm:collar-obstruction-topology}
+In the case $0<t=T(W)<r$ set $W_s=\{d_W\ge s\}$. For every
+\[
+                       t<s<\min\{r,2t/\sqrt3\}
+\]
+there is a nonzero mod-two degree-one cohomology class on
+$S^n\setminus W_s$ vanishing on $S^n\setminus W$. The classes
+at different depths in this interval restrict to one another.
+Consequently the restriction
+\[
+ \widetilde{\check H}^{\,n-2}(W;\mathbb F_2)\longrightarrow
+ \widetilde{\check H}^{\,n-2}(W_s;\mathbb F_2)
+\]
+is not surjective. In the plane, $W_s$ must be disconnected and
+nonempty at every such depth. In three dimensions, a contractible
+outer obstacle must have an inner parallel set with nonzero first
+cohomology at every such depth.
+\end{theorem}
+\begin{proof}
+Cover $G_s$ by the open balls $B(x,s)$ with $x\in G$, using the
+native Taylor solution on each. If two centers are less than $2t$
+apart, their radius-$t$ balls overlap in $G_t$. The radius-$s$
+determinations thus agree on their entire connected overlap. At a
+point $z$ covered by three pairwise distinct germs the three centers
+would have pairwise distances at least $2t$. If $\bar x$ is their
+centroid, the sum of their three squared pair distances is
+$3\sum_i|x_i-\bar x|^2\le 3\sum_i|x_i-z|^2<9s^2$.
+This is incompatible with the lower bound $12t^2$. Thus at most
+two different germs occur at a point of this cover. On the native
+exterior itself all the ball germs agree with the native field:
+at $y\in G\cap B(x,s)$ compare with the ball centered at $y$,
+using $|x-y|<s<2t$.
+
+Add the one-point compactified exterior $S^n\setminus W$ to the
+cover, extending only the equality labels to infinity. Label each
+overlap by zero for equality of the ordered germs and one for
+disagreement. These bits are locally constant by analyticity and
+sum to zero mod two on each triple overlap since at most two distinct
+germs occur. As in Theorem~\ref{thm:simultaneous-triple-pocket}
+they glue a double cover. It is trivial on the exterior chart. If it
+were trivial globally, a section would give a constant bit on each
+connected chart. Each ball agrees with the exterior at its center,
+so all constants would be equal, giving a single extension on $G_s$,
+contrary to the definition of $t$. This proves nontriviality.
+Smaller center balls and their overlap labels are the restrictions
+of the larger ones, which identifies the restricted classes.
+Over a field, a nonzero class vanishing on the exterior implies
+that the map on first homology from that exterior is not onto.
+Natural compact-set Alexander duality on $S^n$ gives the displayed
+cohomology obstruction, including reduced degree zero when $n=2$.
+\end{proof}
+
+For any $t<s<r$ beyond the displayed interval, if the cohomology
+restriction on the two compact sets is surjective, some open ball
+must carry at least three distinct determinations from the radius-$s$
+balls. Otherwise the same double-cover argument gives a contradiction.
+Each pair of the three centers is at distance at least $2t$. In
+particular, if every nonempty planar inner parallel set is connected,
+then the single-valued depth equals the infimum of the exterior
+Taylor radii, with no global convexity assumption on $W$.
+
+\begin{corollary}\label{cor:collar-cut-entire-list}
+In the planar case of Theorem~\ref{thm:collar-obstruction-topology},
+at each depth in its interval there is a partition $W_s=P\sqcup Q$
+into two nonempty disjoint compact sets determined by the continuation
+cover, with the following property. Every physical candidate $D$,
+including an incomparable one or a disconnected array, meets both
+$P$ and $Q$, unless its native field supplies a third distinct
+analytic germ on an open ball in $E_D\cap W^\circ$. The other two
+germs there come from radius-$s$ balls of the verified outer field.
+In the latter case every path from either of those two centers to the
+ball point within its chart must encounter $D$, provided the center
+is in the common exterior with the native germs in agreement there.
+\end{corollary}
+\begin{proof}
+By Alexander duality the nonzero character on first homology from
+Theorem~\ref{thm:collar-obstruction-topology} is a nonzero linear
+functional on $\widetilde{\check H}^0(W_s;\mathbb F_2)$. Select a
+locally constant bit with nonzero evaluation and use its two level
+sets $P,Q$. Add the chart $S^2\setminus D$ with its own native field
+to the previous cover. If there is no third distinct germ, the same
+equality bits define a double cover on $S^2\setminus (W_s\cap D)$
+which restricts to the old one. This uses only equality near infinity
+for the two original exterior charts. It does not require equality
+on every common-fluid pocket. Naturality of duality now makes the
+functional factor through restriction of the bit to $W_s\cap D$.
+Missing either level set would give a constant restriction and zero
+evaluation in reduced degree zero. If the three germs occur, the
+point is in $E_D$ and the two original ball germs differ, which is
+impossible in $E_W$. Distinctness persists on a smaller ball in
+$W^\circ$. A free path from an agreeing center would identify that
+chart germ with the native field of $D$ at the endpoint.
+\end{proof}
+
+At any fixed $s$ all clopen sets with nonzero evaluation give tests
+simultaneously. If $W_s$ has finitely many components, every component
+whose indicator has nonzero evaluation must meet every candidate
+without a third germ. There is a positive even number of such
+components since the constant indicator has zero evaluation.
+
+In fact in the plane one can use either side of \emph{each} incompatible
+diameter of Theorem~\ref{thm:collar-depth-dichotomy}. The chord from
+$a$ to $b$ cuts the Jordan solid $W$ into two sides and misses $W_s$.
+Close the chord by following either boundary arc just outside $W$,
+joining it across the two endpoints in their small native charts. The
+resulting simple loop has class evaluation one: near $a$ enter its
+Taylor chart with bit zero, switch to the incompatible $b$ chart
+near $p$ with bit one, and return to the native exterior at $b$
+with bit zero. Planar Alexander duality identifies this loop with
+the bit distinguishing the two portions of $W_s$ on the two sides
+of the chord. They give the asserted $P,Q$ directly, and the test
+holds simultaneously at every incompatible diameter. In particular
+each side contains material at depth at least $s_0=\min(r,2t/\sqrt3)$.
+Indeed take $s\uparrow s_0$ and use compactness of the two portions
+at any fixed depth strictly between $t$ and $s_0$. The same compactness
+argument applies to the material of any fixed candidate which supplies
+no third germ throughout that depth interval.
+
+\paragraph{The one changing component of a minimal enclosure.}
+For a verified smooth upper array $A\cup P$ with connected component
+$P$, keep the remaining components $A$ fixed as in
+Theorem~\ref{thm:minimal-pair-join}. Subtract their known outgoing
+contribution $w_A$ from the total, taking $w_A=0$ for empty $A$.
+The resulting incident-plus-outgoing field $V$ is analytic on $E_P$.
+For a matching replacement $A\cup K$, $K\Subset P^\circ$, the
+conormals on $A$ coincide by equality on $E_{A\cup P}$. Its subtracted
+field is thus analytic throughout $E_K$ and agrees with $V$ throughout
+$E_P$. With nonzero residual pattern the collar-depth dichotomy and
+its topology proof apply verbatim to $V$ on $E_P$. At every interior
+first hit count zeros of the \emph{restored} branch $V+w_A$; $w_A$
+is analytic throughout a neighborhood of $P$, and the bowed arms can
+be chosen within this neighborhood. Consequently the two-arm test
+excludes every nonempty smaller filling if both open arms have no
+such zeros, including for linked components. A nonzero residual
+already excludes the empty filling. For a zero residual, Rellich
+instead gives $V=e^{ikd\cdot x}$ on $E_P$ and the deletion $A$
+itself matches: the known total on its walls is the incident field
+plus $w_A$. In that case an enclosure containing exactly two
+candidates has as its pair the full upper array and the deletion.
+This follows since a further nonempty proper filling would give a
+third candidate in the same enclosure.
+
+\section{What can be recovered by moving the terminal sphere}
+For the measured unbounded nonzero chamber set
+\[
+ r_0=\inf_{x\in\mathcal A_F}R(x),\qquad
+ Z_0=\bigcap_{j\ge1}\overline{\{x\in\mathcal A_F:R(x)<1/j\}}.
+\]
+For every physical $D$, $Z_0$ is precisely the subset of
+$\partial D\cap\partial\mathcal A_F$ where its native total fails
+to extend to a full ball from the fluid side. Indeed $R(x)\ge
+\operatorname{dist}(x,D)$, so a sequence giving $Z_0$ can end only
+on the wall of every candidate. A native extension in a fixed graph
+box gives a common positive radius at all nearby chamber centers.
+Conversely if a sequence approaching a point of the indicated
+frontier has radii bounded below, a late ball covers a whole graph
+box there. Its germ agrees with the native one throughout the
+connected fluid half-box, yielding the extension. Small radius
+sublevel sets are bounded by the same distance inequality. Thus
+$r_0=0$ exactly when $Z_0$ is nonempty. Every $K\Subset D^\circ$
+in the list has clearance from $\partial D$ at most $r_0$, since
+every center in $\mathcal A_F$ has at least this clearance from $K$.
+In particular $Z_0\ne\varnothing$ makes the connected list an
+inclusion antichain. At each $p\in Z_0$ distinct whole components
+through $p$ have distinct tangent planes by the exposed contact
+and hemisphere lemmas; nested members preserve the entire component.
+
+One can quantify how close a terminal is to a wall even when $R$
+stays positive. On a differentiability sphere $S$ with terminal $p$
+and root exit $z$ as in Corollary~\ref{cor:terminal-sphere-component},
+let $Z$ be the joint zeros of the Taylor trace on $S\setminus\{p\}$.
+Put $Z_u=Z\setminus B(p,u)$ and
+\[
+ c(S,z)=\sup\{u>0:\ Z_u\text{ separates }z\text{ from }p
+                                   \text{ in } S\},\qquad\sup\emptyset=0.
+\]
+Then $\operatorname{dist}(p,\partial D)\le c(S,z)$ for every
+candidate. For positive wall distance every path from $z$ to $p$
+must first hit $\partial D$ before $p$: a free path would identify
+the native germ on the terminal cap and extend it. Such a first
+hit is a measured zero at least that far from $p$, as asserted.
+For every $u>c(S,z)$ a path avoiding $Z_u$ brings the common
+nonzero chamber within distance $u$ of $p$ (use any intermediate
+radius strictly between them). Hence a strictly nested connected
+pair of wall clearance $a$ requires $a\le2\inf_{S,z}c(S,z)$.
+The same proof uses the compactified supporting plane with root at
+infinity if its face on $C_F$ is a single point $p$.
+
+For the spherical probes these limiting tests in fact have the same
+zero set as the radius test. If a reachable nonzero trace point $y$
+lies within distance $u$ of $p$, then $R(y)\le |y-p|$: a larger ball
+would identify the two branches on its connected overlap with the
+original open ball, through their common patch at $y$, and extend
+across $p$. Taking the preceding accessible points and using
+$c(S,z)\le 2R(x)$ on every sphere gives
+\[
+             r_0\le\inf_{S,z}c(S,z)\le2r_0 .
+\]
+Differentiability centers are dense and the radius is locally
+continuous. Thus every limit of terminals with vanishing separator
+radii belongs to $Z_0$, and every point of $Z_0$ is reached this
+way by taking differentiability centers tending to it with $R\to0$.
+The local separator radius also bounds the distance to each wall
+at a particular terminal where neither quantity is small globally.
+
+If $p_j\to p$ with $c(S_j,z_j)\to0$, the point $p$ is on every
+wall and on the joint exposed frontier. Unless some component is
+common to the family, all such limit points, together with $Z_0$,
+have finite $\mathcal H^{n-2}$ measure. Indeed they lie in the
+finite union of the exposed contacts of distinct component pairs.
+Each fixed pair's exposed contact set is compact and is covered by
+finitely many transverse intersection charts, by the hemisphere
+and patch lemmas. In the plane infinitely many such points force
+one common component. Even a single limit point suffices when the
+limiting directions of secants $p_j-p$ with $c(S_j,z_j)=o(|p_j-p|)$
+span a hyperplane. For each owner the nearest wall points to $p_j$
+have the same limiting secant directions, so that hyperplane is
+the tangent of every owner. Equal-normal contact then identifies
+one whole component.
+
+There is a limitation already at an analytic wall. If a candidate's
+native total extends across its entire boundary, every terminal $p$
+has positive distance from the nonzero chamber $C_x$ of its Taylor
+ball containing $x$. In fact
+\[
+                         r_0=\inf_{x,p}\operatorname{dist}(p,C_x)>0 .
+\]
+For $y\in C_x\subset\mathcal A_F$, a Taylor ball of radius greater
+than $|y-p|$ would extend the old determination through $p$ by
+agreement on the connected lens. The opposite inequality follows
+by taking $y=x$, and positivity follows from $Z_0=\varnothing$.
+Likewise a terminal cannot be a limit of the nonzero sphere trace
+accessible from the root exit: the native continuation across its
+wall or in its fluid would then extend the Taylor germ at the terminal.
+For a sound-soft ball of radius $a$ centered at $p$, the spherical
+expansion extends throughout punctured space. In angular degree $l$
+the regular-to-outgoing Bessel ratio at $ka$ is bounded by a constant
+times $(ka/2)^{2l}/[\Gamma(l+\nu)\Gamma(l+\nu+1)]$ for all large $l$,
+where $\nu=(n-2)/2$. On compact real annuli the outgoing factors
+and their fixed derivatives grow by at most one factorial times
+an exponential and a polynomial in $l$, giving convergence and
+Helmholtz regularity there (see \href{https://dlmf.nist.gov/10.19}
+{DLMF, large-order Bessel expansions}). Removability at $p$ would
+give an entire outgoing scattered field. Thus every exterior center
+has $R(x)=|x-p|$ with that same buried terminal. The wall itself
+blocks every nonzero approach to $p$. Sphere-trace disconnection at
+every center can therefore occur without providing evidence for a
+second shape.
+
+The terminal can still distinguish candidates after crossing zeros.
+For a strictly separated chain $K_0\Subset K_1^\circ\Subset\cdots
+\Subset K_h^\circ$ use any path from the common chamber to a terminal
+$p$ in its maximal Taylor ball, with open approach inside the ball.
+There are at least $h$ distinct joint zeros before $p$. If $K_0$
+is met before $p$, all $h+1$ members have different first hits by
+clearance. Otherwise $p\in\partial K_0$ by nonextendibility, and
+the $h$ larger members still have distinct earlier hits. Thus exactly
+$h$ such zeros force the open path to be free of $K_0$. Over all
+such saturated paths to the same $p$, possibly from different balls,
+the total must tend to zero and its gradient to a single complex
+conormal $q\nu$ of $K_0$. At a $C^2$ wall with $q\ne0$, write its
+material below the graph of $\phi$ in outward normal coordinates.
+For any saturated $C^2$ approach $\gamma$ parameterized outward
+from $p$ with unit tangent $v\perp\nu$, one further has
+\[
+ \lim_{u\downarrow0}\frac{2U(\gamma(u))}{q u^2}
+     =\nu\cdot\gamma''(0)-D^2\phi(0)[v,v]\ge0 .
+\]
+Indeed the exterior vertical gap above the graph has exactly that
+second-order coefficient; integrate the continuous normal derivative
+across this gap. In particular a single strict pair would have to
+satisfy the same conormal and one real curvature form across all
+one-zero approaches to its endpoint.
+
 \begin{thebibliography}{99}
 \small\raggedright
 \bibitem{MM} J. W. Moon and L. Moser,
