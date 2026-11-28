@@ -18802,6 +18802,396 @@ and $Z$ is divergence free. Bessel's inequality and the variational
 definitions give the claim. Thus this automatic choice cannot
 distinguish a smooth enclosing wall from the rough chamber frontier.
 
+\section{Testing a proposed rival against one measured angular column}
+Use the geometries and signs of Theorem~\ref{thm:joint-room-synthesis}.
+Let $G$ be the interior of the varying carrier, $\Gamma=\partial G$,
+$q_j$ the real entrance conormals, $S=S^+$, and $\gamma$ the far-field
+constant of its free outgoing kernel. Write $H_j(\theta)=\widehat
+q_j(k\theta)$, $(Hc)(\theta)=\sum_jc_jH_j(\theta)$, $N=\ker H$,
+and $Z=\{S\sum_j c_jq_j|_G:c\in\mathbb C^M\}$.
+Use the following matrices with the ordinary angular area measure:
+\[
+ G_H=H^*H,\qquad T_{ij}=\langle q_i,Sq_j\rangle,\qquad
+ b_j(d)=\langle q_j,e^{ikd\cdot x}\rangle=\overline{H_j(d)}.
+\]
+Real densities are paired bilinearly against complex fields.
+
+\begin{theorem}\label{thm:one-column-modal-prediction}
+For a matching pair, the normalized angular column of the original
+plane must be
+\[
+ B(\theta)=\big(HT^\dagger b(d)\big)(\theta).
+\]
+For a verified owner $D$ let $B_D=-F_D/\gamma$. If $B_D\in\operatorname{ran}H$,
+it necessarily equals this prediction, whether or not the other owner
+actually matches. If $k^2$ is nonresonant in even one material component
+of $D$ inside the carrier, then
+\[
+       K\text{ gives the original column}\quad\Longleftrightarrow\quad
+                         B_D\in\operatorname{ran}H .
+\]
+At resonance, for any $c_0$ with $Hc_0=B_D$, the exact additional test is
+\[
+    p-S\textstyle\sum_jc_{0j}q_j\big|_G\ \in\ Z_N,
+        \qquad Z_N=\{S\textstyle\sum_jn_jq_j|_G:n\in N\}.
+\]
+In particular, if the two owners' individual columns both belong to
+$\operatorname{ran}H$, they must coincide.
+\end{theorem}
+\begin{proof}
+For $c\in N$ the outgoing layer vanishes in the connected exterior
+of $\Gamma$ and hence has zero trace on $\Gamma$. This gives $Tc=0$.
+Conversely $T=X+i\kappa G_H$, with $X$ real symmetric and $\kappa>0$
+as in Theorem~\ref{thm:known-wall-remainder}, by the angular formula
+for $\Im G_k^+$. Thus $\ker T=N$; $N$ is invariant under conjugation
+by the antipodal symmetry of the real-source moments. Both Hermitian
+parts of $T$ kill $N$, so its restriction to $N^\perp$ is invertible.
+The physical synthesis $p=Sq$ on $G$ gives $Tc=b(d)$ by testing on
+$\Gamma$, establishing the prediction. Explicitly if $\psi_j$ are the
+orthonormal angular modes obtained by applying $HG_H^{-1/2}$ to an
+orthonormal eigenbasis of $G_H^{-1/2}XG_H^{-1/2}$ on $N^\perp$,
+with real eigenvalues $\lambda_j$, then
+\[
+ B(\theta)=\sum_j\frac{\psi_j(\theta)\overline{\psi_j(d)}}
+                              {\lambda_j+i\kappa}.
+\]
+This fixes the phase and magnitude of every modal coefficient.
+
+Now suppose just $Hc_0=B_D$ and put $q_0=\sum_j c_{0j}q_j$.
+Let $v_i^0$ be the zero-extended room modes assigned to this tuple
+on the fluid side of owner $i$. On the connected $E_D$ the field
+$p-Sq_0+v_D^0$ satisfies Helmholtz by weak source cancellation.
+It agrees with $U_D$ on the unbounded joint fluid by the identical
+far fields; continuation therefore makes them equal on $E_D$.
+As $v_D^0$ has zero trace on its room boundaries, the residual
+$w=p-Sq_0$ has zero trace on all of $D$'s material walls. Moreover
+$w|_\Gamma=U_D|_\Gamma$, using traces from the outer side. For a
+basis density belonging to a $D$-room, Green's identity for its
+basis eigenfunction and $U_D$ on the room gives
+$\langle q_j,U_D\rangle=0$: the other part of the room boundary is
+on the native Dirichlet wall. A basis density from a $K$-room is
+supported on the exposed $D$ wall, where $U_D=0$. Thus $Tc_0=b(d)$,
+which proves the prediction for a verified owner as well.
+
+If $D$ has a nonresonant material interior, $w$ is a Dirichlet
+mode there and must vanish, hence vanishes throughout $G$. In all
+cases changing $c_0$ by $n\in N$ changes $w$ by the negative of its
+layer in $Z_N$. The synthesis theorem gives the exact residual test.
+\end{proof}
+
+For precision about the remaining dimension, write $\mathcal P$ for
+all entire incident Helmholtz fields and $\mathcal W_D$ for the space
+of $H^1(G)$ Helmholtz fields with zero trace on the varying carrier's
+material walls belonging to $D$, including their exposed portions.
+If $D$ has material components $D_j$ there, restriction to each
+$D_j^\circ$ is injective, so $\dim\mathcal W_D\le\min_j m(D_j^\circ)$.
+Here $m$ denotes Dirichlet multiplicity at $k^2$. We have $Z_N\subseteq
+\mathcal W_D$ and $\dim Z_N=\dim N$ by layer independence.
+Indeed $Z_N$ consists precisely of the Dirichlet modes on $G$ whose
+traces vanish on the buried walls of both owners. Nonradiation gives
+zero exterior; in each owner's connected exterior the layer equals
+its zero-extended modal sum by continuation. Conversely, restricting
+such a global mode to the rooms gives valid Dirichlet modes there,
+and their entrance conormals give the full charge of its zero
+extension. Thus the possible residual classes among all entire
+incidents have exact complex dimension
+\[
+ \dim\bigl(\mathcal W_D\cap(\mathcal P|_G+Z)\bigr)-\dim N
+       \ \le\ \min_jm(D_j^\circ)-\dim N.
+\]
+For the equality, write any field in the intersection as $w=P-Sq$.
+The construction $P-Sq+v_D^0$ is now a physical Dirichlet solution
+for $D$, precisely because $w$ has zero trace on its wall. Thus
+every such class occurs, and its class is zero precisely when $P$
+matches both owners. In particular $\min_jm(D_j^\circ)=\dim N$
+also makes the angular membership test sufficient. More explicitly, one can
+perform the remaining test on any one material component $M=D_j^\circ$.
+Choose an orthonormal basis $e_1,\ldots,e_r$ of the complement of
+$Z_N|_M$ in the Dirichlet eigenspace of $M$, so that
+$r=m(M)-\dim N$. For any representative with the measured angular
+column, the other owner matches if and only if
+\[
+                \int_M w\,\overline{e_\ell}=0
+                         \quad(1\le\ell\le r).
+\]
+Indeed $w|_M$ is a Dirichlet eigenfunction. These tests say precisely
+that it equals the restriction of a null layer, and continuation gives
+the same equality throughout the connected carrier. The integrals do
+not depend on the choice of representative. They are computed from the
+proposed geometry and the prescribed incident field.
+
+With separated common material $A$ use the background field $B_A(p)$,
+layer $S_A^+$, and modal patterns $H_j=(S_A^+q_j)^\infty/\gamma$.
+The tested column is $(F_A-F_D)/\gamma$, and the load is
+$b_j=\langle q_j,B_A(p)\rangle$. The same results hold with these
+substitutions, with $\mathcal P|_G$ replaced by $B_A(\mathcal P)|_G$
+in the dimension formula. For the compressed matrix, exterior Green
+flux gives $\operatorname{Im}T=\kappa H^*H$ with the same normalization;
+reciprocity of the background Green function makes $T$ complex symmetric.
+The spectral display using $\overline{\psi_j(d)}$ above is stated only
+for free space; in the background use the indicated load $b$.
+The residual wall condition used in $\mathcal W_D$ concerns only the
+material in the varying carrier. Both background fields already satisfy
+the Dirichlet condition on $A$. If $D$ has no material component in
+the varying carrier, the finite bound by $\min_jm(D_j^\circ)$ does not
+apply. In that case $D=A$, so the tested background column is zero
+for every incident and angular membership alone imposes no condition.
+
+\section{A spectral count after cutting along all the proposed walls}
+
+Let $D_1,\ldots,D_s$ be distinct physical candidates for the prescribed
+plane and pattern, with $C^2$ walls, and let $W$ be their filled union.
+Use a bounded connected open guard $\Omega$ containing $W$ compactly.
+Write $t=k^2$, $X=\bigcap_i D_i^\circ$, and cut $W^\circ$ along all the
+walls $\partial D_i$. Let $Y$ range over the resulting connected open
+pieces outside $X$. Write $N_V^<$ and $N_V^\le$ for Dirichlet spectral
+counts at $t$ on an open set $V$, including multiplicity. Put
+\[
+ R_\Omega=N_\Omega^<-N_X^\le-\sum_Y N_Y^< .
+\]
+These counts use only the proposed shapes. Denote by $h$ the height of
+any comparison tree for the family as constructed in Section~4, with
+height zero for one member. Let $\mathcal G$ be the graph on the family
+joining two members when their common fluid has a bounded component.
+Write $\alpha$ for its independence number and $\tau=s-\alpha$.
+
+\begin{theorem}\label{thm:whole-family-cell-rank}
+For a family of arbitrary material component counts,
+\[
+             2h\le R_\Omega+2\tau,\qquad
+             \alpha\le 2^{\lfloor R_\Omega/2\rfloor}.
+\]
+In particular the first test uses $h\ge\lceil\log_2s\rceil$.
+If the family consists of connected obstacles, one also has
+$2(\alpha-1)\le R_\Omega$. The graph in all three assertions may
+omit an edge if the two real phase spaces agree on every trapped
+pocket of that pair, allowing different coefficients on each pocket.
+\end{theorem}
+\begin{proof}
+Use the two real quadratures of the zero-extended total fields, and
+write $w_{i,a}=T_{D_i,a}-T_{W,a}$ for a real coefficient vector $a$.
+These fields are supported in $W$, are zero in $X$, and solve
+$(-\Delta-t)w_{i,a}=0$ on each $Y$. For a subfamily $S$ consider the
+span of all differences $w_{i,a}-w_{j,a}$ with $i,j\in S$.
+At a comparison split, take an open ball around the chosen face.
+The wall source of an owner on the face is the common exterior
+conormal in phase $a$. It is zero there for a member missing the face.
+The two real conormals on this patch are independent. Indeed a
+relation gives both zero Cauchy traces of the corresponding phase
+and then zero throughout the connected native exterior, contrary to
+the incident traveling plane. Applying $-\Delta-t$ and restricting
+to this ball therefore gives rank two on the difference span of
+the parent. The span of either child's differences is in its kernel.
+Following a longest path shows that the rank $r$ of the whole family
+of fields $w_{i,a}$ is at least $2h$. The same argument applies on
+any subfamily with the original $W$ kept fixed. For connected members,
+following the branch missing each face eliminates one member at a
+time, so one may use height $|S|-1$.
+
+Form the real symmetric matrix $B$ of
+$A(f,g)=\int_\Omega(\nabla f\cdot\nabla g-tfg)$ on the two
+quadratures of the $w_i$. Its number $p$ of positive eigenvalues
+is also the positive index on their actual span. The diagonal blocks
+vanish: on $W^\circ\cap E_i$ each phase has zero trace on the whole
+boundary and solves the threshold equation. For different $i,j$ the
+off-diagonal block has entries
+\[
+ \sum_{Q}\int_Q(\nabla u_{i,a}\cdot\nabla u_{j,b}-t u_{i,a}u_{j,b}),
+\]
+where $Q$ ranges over the bounded components of $E_i\cap E_j$ and
+$u_{i,a}$ denotes the native phase. Indeed in $W^\circ$ the integrand
+vanishes almost everywhere outside the common fluid. In the unbounded
+component of that fluid the two native complex fields agree. On its
+intersection with $W^\circ$ they vanish at the boundary, both on the
+outer frontier of $W$ and on the frontier of the pair join. Signed
+truncation puts the phases in $H^1_0$ of this intersection, so its
+integral is zero. Every bounded joint pocket is contained in
+$W^\circ$ and the remaining integrals sum absolutely. If the two
+phase spaces coincide on $Q$, each phase vanishes on $\partial Q$,
+since at every boundary point at least one native field is zero.
+The same truncation and the threshold equation on $Q$ give zero for
+this block contribution as well. This proof uses no boundary charts
+for trapped pockets.
+
+On a maximal nonpositive subspace of the fields the dimension is
+$r-p$. Adjoin all core modes through threshold and all strict modes
+of the other cells by zero extension. The form cross terms vanish by
+the weak equations on each cell. The sum is direct: in a relation,
+on each $Y$ the strict mode sum would itself solve the threshold
+equation, forcing all its coefficients to be zero. The remaining
+field combination vanishes on $X$ and cannot cancel a core mode.
+All trial functions vanish on the open collar outside $W$, so a
+global threshold mode in their span is zero by unique continuation
+in $\Omega$. Projection onto the strict eigenspace is therefore
+injective on the nonpositive trials. This proves $R_\Omega\ge r-p$.
+One can first use finite subcollections of cells throughout.
+
+Removing the two rows and columns of each member of a vertex cover
+leaves the zero matrix. Hence $p\le2\tau$ by the variational
+characterization of inertia. Alternatively, on an independent
+subfamily the entire form is zero. Apply the height argument to that
+subfamily while retaining all the original cell modes. This gives
+the two independence-number bounds.
+\end{proof}
+
+For connected candidates one can also dispense with the outer guard
+and use all the columns of the selected family. Set $G=W^\circ$,
+$m=s-\mathbf1_{\{W\ {\rm is\ selected}\}}$ and $J=\sum_{\rm cells}N_Y^<$,
+this time including the strict modes on the common material.
+Then
+\[
+                         N_G^<\ \ge\ J+2m-p .
+\]
+Here a selected owner equal to $W$ contributes zero columns. To check
+the strict count in $G$, it suffices to show that the two conormals
+of each of the $m$ remaining connected owners are jointly independent
+as distributions on $G$. The selected solids meet pairwise by
+Theorem~\ref{thm:simultaneous-triple-pocket}, so the filled union is
+connected. Its Lipschitz frontier is connected by the separation
+argument in Theorem~\ref{thm:pair-colours}. If an owner has an open
+face on $\partial W$ and is distinct from $W$, some point of that
+frontier is outside it, by connectedness of its exterior.
+At the relative boundary of its exposed part another owner meets it.
+The walls through this point have distinct transverse tangent planes:
+equal oriented normals identify a whole connected owner, and the
+common exterior hemisphere excludes opposite normals. The first wall
+therefore has an open patch inside the other solid that misses all
+the other walls, by transversality and finiteness. Its coefficient in
+any conormal relation vanishes by the two-phase Cauchy argument.
+After all globally exposed owners have been eliminated, use a private
+exposed face of the join of any remaining owners with nonzero
+coefficients. Such a face follows from the comparison split for
+connected obstacles, or directly for a singleton. A smaller patch
+lies in $G$, since an open face on $\partial W$ would already have
+been eliminated. This excludes the relation. When $W$ itself is
+selected, all other connected candidates lie strictly inside it by
+nested contact and the last argument applies directly.
+
+Every column has zero trace on $\partial G$. A trial sum equal to a
+global threshold mode on $G$ first loses all its strict cell terms
+by the local equation. Applying $-\Delta-t$ on $G$ to the remaining
+columns gives a relation of the interior conormals just shown
+independent. Thus the trial space projects injectively even in $G$,
+giving the claimed bound. In particular, if every pair has connected
+joint fluid and the filled union is a crossing, the entire connected
+list selected in it costs two strict spectral dimensions per member
+\emph{in addition to} the strict Dirichlet counts of the wall-cut
+pieces. The original chamber count can still give a larger estimate
+when these pieces carry few lower modes.
+
+There is a third spectral dimension per independent pair of columns
+when every pair in the selected family has coincident real phase
+spaces on every joint-fluid pocket. Cut along just this family's
+walls. On each cell with a fluid owner all its fluid owners span the
+same plane. Its two modes vanish on the entire cell boundary. Indeed
+at a point on another owner's wall inside the given owner's fluid,
+use a sufficiently small exterior half-chart of the other wall.
+There the two phase spaces coincide, so the original field has zero
+trace there too. At the boundary of $W$ all traces are already zero.
+Each active cell consequently has two threshold eigenfunctions and
+at least one strictly lower eigenfunction by simplicity of its ground
+state. On the cell the rank of the restricted family of columns is at
+most two; all columns vanish outside the active cells. Their total
+rank $r$ thus requires at least $\lceil r/2\rceil$ active cells.
+Zero extension and strict projection in the outer guard give
+\[
+ N_\Omega^<\ \ge\ N_X^\le+\sum_{\text{active }Y}N_Y^\le
+              \ \ge\ N_X^\le+3\lceil r/2\rceil .
+\]
+In particular a connected family whose join is a crossing then costs
+at least $3s$ enclosing spectral dimensions in addition to its
+common material.
+
+\section{Three distinct real solution spaces on the same trapped ball}
+
+For a physical candidate $D$ let
+$P_D=\operatorname{span}_{\mathbb R}\{\Re U_D,\Im U_D\}$ on its
+native fluid. Its dimension on every ball there is two, by unique
+continuation to the incident traveling wave.
+
+\begin{theorem}\label{thm:three-native-planes}
+If a finite family of candidates has empty ordinary material
+intersection, three of its members have pairwise distinct spaces
+$P_D$ on the same open ball. All three pairs trap that ball.
+Consequently, if two candidates have equal real solution spaces on
+each component of their common fluid, every other candidate meets their
+ordinary material intersection. Here the change of basis may differ
+from one fluid pocket to the next.
+\end{theorem}
+\begin{proof}
+Use the connected charts $V_D=S^n\setminus D$ of
+Theorem~\ref{thm:simultaneous-triple-pocket}. On each overlap component
+put a bit equal to zero when the two spaces of solution germs agree,
+and one otherwise. Equality of spans on one open set propagates
+throughout a connected overlap by unique continuation, using the same
+constant change of basis. All bits vanish near infinity. Only the
+transition data need be extended to the point at infinity.
+
+Suppose no point belongs to three charts with pairwise distinct spaces.
+At each point the labels then have at most two equality classes, so
+the bits satisfy the additive cocycle identity on triple overlaps.
+They give a double cover of $S^n$. As $n\ge2$ it is trivial, and a
+section assigns a constant bit on each connected chart. Agreement at
+infinity makes those constants equal. Thus every pair of local spaces
+agrees on every overlap, even where their prescribed bases might differ.
+
+Now take the unique real invertible matrix changing one native basis
+to the other on each overlap component. These matrices obey the
+multiplicative cocycle identity because the phase pairs are bases.
+They define a locally constant system with group
+$\mathrm{GL}_2(\mathbb R)$, regarded as a discrete group. On the
+simply connected sphere a frame at infinity extends by transport
+independently of the path. Its change from each native frame is
+constant on that connected chart and is the identity at infinity.
+The original complex fields consequently agree on every overlap.
+They glue to an entire incident-plus-outgoing field, whose scattered
+part vanishes. This is impossible for a nonempty sound-soft obstacle
+illuminated by a traveling plane of unit modulus. There must therefore
+be three distinct planes of germs at one point. They remain distinct
+on a ball there, and far-field agreement excludes an unbounded
+joint-fluid component for any of the three pairs. Applying this to a
+triple proves the assertion about the material intersection.
+\end{proof}
+
+The same proof applies to a specified real phase with nonzero angular
+moment $N_a$, using its one-dimensional real space of germs and then
+the nonzero real transition scalars. Some three such phases are
+pairwise nonproportional on a common ball. For a nonempty core $X$,
+both proofs give literal agreement on every overlap if there is no
+witness triple and $S^n\setminus X$ is simply connected. More generally
+one can divide its fundamental group by the normal subgroup generated
+by the images of the native exterior fundamental groups, all based at
+infinity. The two holonomy representations factor through this
+quotient, since their local systems are trivial on every native
+chart. A quotient with no nontrivial real representation of dimension
+two kills both holonomies, as the bit group embeds as $\{\pm I\}$.
+
+For the list count following
+Corollary~\ref{cor:two-candidates-compulsory-overlap}, one may now
+count only triples with pairwise distinct real solution spaces on
+their simultaneously trapped ball. If the maximum material
+multiplicity is two, \emph{every triple} has this property.
+
+On a witness ball of Theorem~\ref{thm:three-native-planes}, for each
+owner at most two projective real phases can
+belong to either rival's space: each intersection of two distinct
+planes has dimension at most one. Three common sample points suffice
+to witness all three distinctions. For each pair, choose three
+independent real functions in its combined span. Their evaluation
+determinant on triples of points of the ball is analytic and not
+identically zero, by independence. The three nonvanishing conditions
+hold on a common dense open set of triples of points; one may impose
+rank two for each individual plane there as well.
+
+When the real angular moment map $a\mapsto N_a$ of
+Theorem~\ref{thm:known-wall-remainder} has rank one, its null phase
+is the restriction of the same nonzero entire field on every native
+exterior, by the nonradiating-source argument following
+Theorem~\ref{thm:simultaneous-triple-pocket}. On the ball just found,
+each pairwise intersection of planes is exactly that line. Thus the
+same ball distinguishes \emph{every} radiating phase of each owner
+from \emph{every} real phase of either of the other two.
+
 \begin{thebibliography}{99}
 \small\raggedright
 \bibitem{MM} J. W. Moon and L. Moser,
