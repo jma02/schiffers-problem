@@ -126,3 +126,72 @@ for name,x in [('analytic_u_u',a11),('analytic_cross',a12),('analytic_diagonal',
 assert bessel('jn',3,R)>0 and bessel('jn',2,R)>0
 assert bessel('jn',1,r)>0 and bessel('jn',1,R)<0
 assert bessel('jn',0,r)<0 and bessel('jn',0,R)<0
+
+# On the full closed annulus certify the continuous extension of
+# G(s,phi)=U(s,phi)/(R-s), with wall limit -partial_s U(R,phi).
+# For a radial coefficient A_m(s) put x=log(R/s), Z(x)=A_m(Re^-x).
+# Z''=(m^2-s^2)Z, Z(0)=0 and |Z'(0)|=2/(pi |H_m(R)|) by the Wronskian.
+# Volterra comparison with Z''=gamma^2 Z, gamma=max(m,R), bounds the
+# radial gradient of G by half sup|U_ss|, and its angular gradient by sup|U_sphi|.
+outer_bessel_j = []
+outer_bessel_y = []
+phase_factors = []
+angular_bound = I(0)
+radial_bound = I(0)
+log_radius_ratio = iv.ln(I(R) / r)
+for order in range(L + 1):
+    j = bessel('jn', order, R)
+    y = bessel('yn', order, R)
+    outer_bessel_j.append(j)
+    outer_bessel_y.append(y)
+    norm_squared = j*j + y*y
+    phase_factors.append(rotate(j / norm_squared, -y / norm_squared, order + 1))
+
+    wall_derivative = 2 / (iv.pi * iv.sqrt(norm_squared))
+    gamma = max(order, R)
+    exponential = iv.exp(gamma * log_radius_ratio)
+    cosh = (exponential + 1 / exponential) / 2
+    sinh = (exponential - 1 / exponential) / 2
+    multiplicity = 1 + (order > 0)
+    angular_bound += multiplicity * order * wall_derivative * cosh / r
+    radial_bound += multiplicity * wall_derivative * (gamma*sinh + cosh) / (2*r*r)
+
+# The outer derivative recurrence and |H_{m-1}(R)|<2|H_m(R)| give
+# |A'_m(R)| <= 3(2+m/R)(R/2)^m/m!. For m>=25, exp(m*x0)=(R/r)^m.
+# The inequalities R/r<2 and R(m+1)/(2r^2)<2m give the same tail
+# majorant for both derivatives and for the normalized field itself.
+derivative_tail = 2 * um
+assert derivative_tail < I('2e-9')
+assert angular_bound + derivative_tail < 21
+assert radial_bound + derivative_tail < 4
+
+radial_cells = 512
+angle_cells = 16384
+angular_indices = np.arange(angle_cells) * (N // angle_cells)
+cos_table = np.array([cos[(order * angular_indices) % N] for order in range(L + 1)])
+observed_min = float('inf')
+for row in range(radial_cells):
+    # Both radii and every radial midpoint are represented exactly in binary64.
+    radius = r + (R - r) * (row + .5) / radial_cells
+    amplitudes = np.zeros((2, L + 1))
+    for order, factors in enumerate(phase_factors):
+        j = bessel('jn', order, radius)
+        y = bessel('yn', order, radius)
+        radial_factor = (j*outer_bessel_y[order] - y*outer_bessel_j[order]) / (R - radius)
+        for coordinate, phase_factor in enumerate(factors):
+            interval = (1 + (order > 0)) * radial_factor * phase_factor
+            midpoint = float(interval.mid)
+            assert abs(interval - I(midpoint)) < I('1e-12')
+            amplitudes[coordinate, order] = midpoint
+    assert np.max(np.sum(abs(amplitudes), axis=1)) < 10
+    samples = np.einsum('jm,mt->jt', amplitudes, cos_table, optimize=False)
+    row_min = np.min(np.sqrt(np.sum(samples * samples, axis=0)))
+    observed_min = min(observed_min, float(row_min))
+
+# Truncation (<2e-9), the 25 coefficient errors, bounded dot-product and
+# cosine roundoff and the square root contribute less than 1e-7 in modulus.
+# Every point of the closed annulus is within half a cell in each coordinate.
+certified = (I(observed_min) - I('1e-7') - 4*I(R-r)/(2*radial_cells)
+             - 21*iv.pi/angle_cells)
+assert certified > I(1)/64
+print('annular sampled minimum', observed_min, 'uniform lower bound', float(certified.a))

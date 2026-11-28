@@ -2,6 +2,8 @@
 
 Let the sound-soft obstacle be the closed disk of radius $R=35/8$, at $k=1$ with incident $e^{ix_1}$. Take the concentric open testing disk $Q$ of radius $r=59/16$. The ordinary two real quadratures give a defect matrix of negative index one. The guard has one Dirichlet eigenvalue below one, so that test alone allows a single buried candidate. Both a sign split and a real analytic third angular profile give negative index at least two. Either excludes **every** matching obstacle compactly contained in $Q$, including disconnected obstacles. The actual obstacle has three Dirichlet eigenvalues below one. The same measured far field and the same testing circle give different conclusions depending on which boundary functions are used. [General boundary test](angular-boundary-tests-for-the-buried-list.md)
 
+The normalized total field also stays above $1/64$ in modulus on the whole annulus between the two circles. This confines every strictly buried candidate to $Q$ and excludes all of them by the same guard test.
+
 Run `python scratchpad/disk-guard-angular-inertia.py` from the repository root. The certificate uses Python, NumPy, mpmath interval arithmetic and the GNU MPFR shared library. All matrices below are divided by $2\pi r$. [Certificate](disk-guard-angular-inertia.py) · [GNU MPFR rounding modes](https://www.mpfr.org/mpfr-current/mpfr.html#Rounding)
 
 ## Boundary data and inertia
@@ -56,3 +58,34 @@ The absolute Fourier coefficient sums, including that tail, give $|u|,|v|<3$, $|
 For the sign split the basic trace-times-normal products have Lipschitz bound $10\cdot5+3\cdot16=98$. For the analytic profile the homogeneous function $\rho f(\theta)$ on the complex plane has Lipschitz constant at most $\sup(|f|+|f'|)<4$. Thus $|z|\le10$, $|z'|\le60$. To bound its native diagonal write the last two terms as the scalar product of $P$ with $\rho A(\theta)$, where $A=e^{i\theta}(f^2+iB)$. One has $|A|\le6$, $|A'|\le18$. The homogeneous extension is therefore $24$-Lipschitz, including at the origin. Using $|U|<5, |U'|<15, |P|<8, |P'|<23$ gives a bound $24\cdot15\cdot8+30\cdot23=3570$ for the angular derivative of that scalar product. Adding the other diagonal terms gives the program's bound 4600. The input sample errors in these terms are below $2\cdot10^{-6}$ in total by the same homogeneous Lipschitz bounds. The computed sample amplitude exceeds $0.01$ everywhere, so the explicit binary64 divisions used to evaluate $\cos(2\theta),\sin(2\theta)$ incur negligible error within the $10^{-5}$ allowance.
 
 Finally $J_m$ is positive on $(0,R]$ for $m\ge4$ by its alternating series. The verified signs $J_3(R),J_2(R)>0$, together with $(J_m/x^m)'=-J_{m+1}/x^m$, give the same positivity for orders three and two. This identity and the checked opposite signs $J_1(r)>0>J_1(R)$ place its only zero below $R$ strictly above $r$. Since $J_0'=-J_1$ and $J_0(r),J_0(R)<0$, there is precisely one order-zero root below $r$ and no additional one up to $R$. Counting both degree-one harmonics gives the claimed indices $N_Q^<(1)=1$ and $N_{B_R}^<(1)=3$.
+
+## Clearance through the whole annulus
+
+The same certificate proves
+
+$$
+ \inf_{r\le s\le R,\;\phi\in S^1} |G(s,\phi)|>1/64,\qquad
+ G(s,\phi)=\frac{U(s,\phi)}{R-s},\quad G(R,\phi)=-\partial_s U(R,\phi).
+$$
+
+This closes the localization step. For a hypothetical matching solid $K\Subset B_R$, choose a material point $x$ of maximum radius. The open ray from $x$ radially outwards is free of $K$. If $|x|\ge r$, exterior equality continues along that ray to $x$, where $U_K$ has zero trace. The annular estimate gives $U(x)\ne0$. Thus $K\Subset B_r$, where the preceding guard tests already exclude it. The argument includes disconnected $K$. This verifies the combination of the angular test and the clearance argument on one exact example. An independent theorem in the archive already covers the disk against arbitrary admissible rivals. [Uniqueness near algebraic disks and ellipses](bounded-degree-hausdorff-near-ellipses.md)
+
+For the annular estimate, denote the preceding $m$th radial coefficient at radius $s$ by $a_m(s)$, and put $x=\log(R/s)$, $Z_m(x)=a_m(Re^{-x})$, $x_0=\log(R/r)$. The Bessel equation and Wronskian give
+
+$$
+ Z_m''=(m^2-s^2)Z_m,\quad Z_m(0)=0,\qquad
+ |Z_m'(0)|=d_m=\frac{2}{\pi|H_m^{(1)}(R)|}.
+$$
+
+Writing $\gamma_m=\max(m,R)$, one has $|m^2-s^2|\le\gamma_m^2$. Iterating the radial Volterra equation bounds $|Z_m(x)|$ by $d_m\sinh(\gamma_m x)/\gamma_m$ and $|Z_m'(x)|$ by $d_m\cosh(\gamma_m x)$. Since $G$ is the negative average of $U_s$ along the remaining segment to the wall, $|G_\phi|\le\sup|U_{s\phi}|$ and $|G_s|\le\frac12\sup|U_{ss}|$. With $D_m=1+\mathbf1_{m>0}$ this gives
+
+$$
+ |G_\phi|\le\sum_m D_m\frac{m d_m}r\cosh(\gamma_m x_0)<21,
+ \qquad
+ |G_s|\le\sum_m D_m\frac{d_m}{2r^2}
+      [\gamma_m\sinh(\gamma_m x_0)+\cosh(\gamma_m x_0)]<4.
+$$
+
+The program verifies both numerical upper bounds. For orders above 24, the already established derivative estimate at $R$ bounds $d_m$ by $3R(2+m/R)(R/2)^m/m!$. Thus $12m(2+m/r)A^m/m!$ majorizes each tail summand in both displayed inequalities and also the tail summand for $G$ itself. Its sum is below $2\cdot10^{-9}$. [Bessel Wronskian](https://dlmf.nist.gov/10.5.E2)
+
+On 512 radial midpoint cells and 16,384 equally spaced angles, directed MPFR Bessel values and the preceding cosine table evaluate the retained coefficients of $G$. The radial midpoints are all dyadic, and the program encloses every multiplicity-weighted Fourier coefficient to within $10^{-12}$ of its binary64 sample. Each coordinate's coefficient absolute sum stays below 10. The uniform modulus error from the truncated tail, 25-term sums, cosine values and final norm is therefore below $10^{-7}$. The observed grid minimum exceeds $0.02322265$. Subtracting $10^{-7}+4(R-r)/(2\cdot512)+21\pi/16384$ gives a continuous lower bound greater than $0.0165103$. This includes both closed radial endpoints.
