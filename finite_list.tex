@@ -22533,6 +22533,610 @@ across this gap. In particular a single strict pair would have to
 satisfy the same conormal and one real curvature form across all
 one-zero approaches to its endpoint.
 
+\section{Counting the components which can carry the measured wave on a spherical cut}
+A whole component of a realization is called radiating here if its
+own outgoing conormal layer has nonzero far field. Delete every other
+component. The resulting array still realizes the datum and is
+nonempty. Indeed each deleted layer vanishes outside its own solid
+by Rellich, and the remaining incident-plus-layer formula extends
+through it. All retained conormals and fields in the old fluid stay
+the same. If this process is used to study a proposed array, each
+retained component is still a whole component of that original array.
+
+Consider an analytic determination $V$ on a ball $B(x,R)$, with
+known native access at its center for a family of candidates. Use
+one fixed access path in the ball for the family, starting in free
+fluid. Suppose the path first meets one of the retained components
+$C$ at $z$, with $|z-x|<s_0<R$. Write $\Sigma_C$ for the component
+of $\partial C\cap B(x,R)$ through $z$. The path before $z$ must be
+free in the array after the deletions. The center may also be a
+wall point of a verified outer shape with a free collar for all
+proper submatches under consideration. Its native germ is then taken
+by continuation from the exterior of that outer shape.
+
+\begin{lemma}\label{lem:escaping-radiating-wall}
+The sheet $\Sigma_C$ consists of joint zeros of $V$ and reaches
+arbitrarily close to the boundary of the ball. In particular
+$\operatorname{diam}C\ge R-|z-x|$. Two distinct first-hit components
+on the fixed path cannot have sheets sharing a point regular for
+a nontrivial real quadrature of $V$.
+
+For almost every $s_0<s<R$, let $b_x(s)$ count connected components
+of the nonzero trace of $V$ on $S(x,s)$. If $N$ distinct components
+are selected on this path, then $N\le b_x(s)-1$. In the plane,
+writing $Z_x(s)$ for the number of distinct joint zeros on the
+circle, one has the sharper $N\le\lfloor Z_x(s)/2\rfloor$.
+\end{lemma}
+\begin{proof}
+The sheet is a relatively closed embedded hypersurface in the ball.
+The native field equals $V$ in the local fluid half at $z$, and in
+the local fluid halves along every compact path on $\Sigma_C$ from
+$z$, by using a thin exterior collar along that path. If the sheet
+were compact in the ball, it would be open and closed in the
+connected $\partial C$. Its whole boundary and filled side would
+then be compact in the ball, by convexity. The collar agreement
+would extend the total field through $C$ and delete that component
+while preserving the far field. Equivalently its layer would
+vanish near infinity: conormals on every other component stay
+unchanged in the glued field. This contradicts radiation. Properness
+of $\Sigma_C$ in the open ball gives its stated radial reach.
+
+At a shared regular point the two sheets coincide locally by the
+implicit function theorem. Coincidence propagates over the connected
+sheets within the ball: at a limit of coincident patches write both
+as tangent graphs. The moving-contact proof of Lemma~\ref{lem:patch}
+applies with the same analytic scalar vanishing on both graphs. It
+uses no orientation when that scalar is defined throughout the chart.
+The resulting sheets are identical, and both selected first hits
+would then be the first encounter of the fixed path with this same
+sheet. The common incoming side and collar germ identify the full
+component by Lemma~\ref{lem:patch}. In applying the lemma one can
+use any joint fluid component with agreement, since propagation uses
+only its local connected epigraph. In the plane an escaping sheet is
+a proper open subarc of the Jordan wall and both its ends leave every
+compact subball. Each end therefore contributes a different circle
+point for $s>s_0$. The singular zeros of the scalar are discrete in
+the plane, so generic circles count different selected sheets separately.
+
+For the region count each closed proper connected hypersurface
+$\Sigma_C$ separates the ball into two sides. For example, compactify
+the ball to a sphere and apply mod-two Alexander duality, using
+$H_c^{n-1}(\Sigma_C;\mathbb F_2)=\mathbb F_2$. We need a private
+transverse regular point of each sheet on the measuring sphere.
+Stratify the zero set of the chosen quadrature, whose singular locus
+has dimension at most $n-2$. At a generic radius the regular strata
+are transverse and the singular set on the sphere has dimension at
+most $n-3$ (empty in the plane). The level $|y-x|=s$ separates points
+of smaller and larger radii on $\Sigma_C$. Its intersection with the
+sheet cannot consist solely of that singular set: a subset of that
+dimension cannot disconnect the smooth $(n-1)$-manifold, by local
+path perturbation away from the lower-dimensional strata, or by
+local coordinates and codimension-two path avoidance. Hence a regular
+transverse point exists, and no other selected sheet contains it.
+The side indicators are locally constant on the nonzero spherical
+trace. At this private point only one indicator changes between the
+two neighboring nonzero sides. Those sides contain nonzero points
+arbitrarily close to the crossing by analyticity and transversality.
+Thus the indicators are independent modulo constant functions there.
+This gives $N\le b_x(s)-1$. The spherical trace is semianalytic on
+a compact analytic manifold, so its number of components is finite.
+\end{proof}
+
+\begin{theorem}\label{thm:spherical-cuts-whole-list}
+Take two centers $x_1,x_2$ in the measured unbounded chamber, whose
+Taylor balls overlap at $y$ and whose ordered germs disagree there.
+Take generic $s_i$ strictly between $|y-x_i|$ and the respective
+Taylor radius. The entire family of matching obstacles can be hit
+by at most
+\[
+                      b_{x_1}(s_1)+b_{x_2}(s_2)-2
+\]
+whole radiating components. This also bounds the complete connected
+list. In the plane the sum of the two counts
+$\lfloor Z_{x_i}(s_i)/2\rfloor$ suffices. For $m\ge2$ centers
+with pairwise distinct germs at the same $y$, every family of $L$
+candidates with pairwise disjoint component lists satisfies
+\[
+                       (m-1)L\le\sum_{i=1}^m (b_{x_i}(s_i)-1),
+\]
+with the same planar replacements.
+\end{theorem}
+\begin{proof}
+Use the straight segments to $y$ or generic small bowings with
+open part in $B(x_i,s_i)$. An open path ending at $y$ and free of
+the remaining array identifies its endpoint germ with the native
+field, even when $y$ is on its wall: all analytic endpoint germs
+from free open paths then agree with the native field on the same
+connected local fluid half-box. A material interior endpoint has
+no such path. Thus all but at most one of the paths have an open
+first hit. Apply Lemma~\ref{lem:escaping-radiating-wall} to the
+first hits, using a common radial bound below $s_i$ on each path.
+For a disjoint-component family there can be at most one owner per
+selected whole component. For two charts the union of their selected
+components hits every original array after restoring its deletions.
+\end{proof}
+
+For the two wall centers of the collar collision in
+Theorem~\ref{thm:collar-depth-dichotomy} one unit on each sphere is
+already occupied by the verified outer wall. Indeed the component
+of $\partial W\cap B(v,R_v)$ containing its center $v=a$ or $b$
+is itself an escaping joint-zero sheet: it has its native collar at
+the center, and closing in the chart would extend the total through
+all of $W$. Every strictly interior selected sheet misses this wall.
+The private-patch argument therefore bounds the number of radiating
+components needed to hit all proper submatches by
+\[
+                     b_a(s_a)+b_b(s_b)-4,
+              \qquad t<s_v<R_v\quad\text{at generic radii}.
+\]
+In particular two nonzero regions on each sphere exclude every
+smaller filling, even if both open collision arms have joint
+zeros. In any dimension one may also erase from the spherical cut all zeros
+outside $W^\circ$: if $Y_v=S(v,s_v)\cap W^\circ\cap\{V_v=0\}$, the
+per-side bound is $b_0(S(v,s_v)\setminus Y_v)-1$. Indeed each selected
+sheet is contained in $W^\circ$, so its two-side indicator is still
+locally constant on this larger set; the private crossings prove
+independence as before. In the plane it suffices to count the zeros strictly inside
+$W$ on each circle, halving and rounding down on each side. A
+first hit can be discarded if its resolved joint-zero arc closes
+in the chart, reaches $\partial W$ inside the chart, or crosses
+itself with different tangents. An actual inner wall has positive
+clearance and gives a properly embedded arc with two escaping ends.
+In all dimensions a nonempty proper filling has a whole radiating
+component of diameter strictly greater than $r-t$, using the straight
+open first hit and Lemma~\ref{lem:escaping-radiating-wall}.
+For a variable component of an array the same reservation applies
+when its outgoing residual is nonzero. The measured sheets there
+use the restored field in the neighborhood of the variable solid;
+a whole-ball count requires that the restoring field be analytic on
+the measuring ball. Otherwise use the preceding clipped spherical count strictly inside
+that solid, or the local two-arm test of
+Corollary~\ref{cor:collar-cut-filling-count}.
+
+There is also a one-ball test at a nonextendible point $p$ of
+$\partial B(x,R)$. Take the path with dense limiting directions in
+the inward hemisphere from Corollary~\ref{cor:one-terminal}. Among
+the reduced arrays having no open first hit, there is at most one
+whole component at $p$. Every other reduced array has an open first
+hit on that path, on an escaping wall. The physical list is finite,
+so all these first hits lie in a common strictly smaller ball. Thus
+at all generic radii sufficiently close to $R$ one has a transversal
+of size at most $b_x(s)-1+\epsilon$, or
+$\lfloor Z_x(s)/2\rfloor+\epsilon$ in dimension two, with
+$\epsilon\le1$ accounting for the endpoint component. In particular
+one may use the generic lower limit of the counts as $s\uparrow R$.
+If $\limsup_{y\to p,\ y\in B(x,R)}|V(y)|>0$, take the path also
+through a sequence realizing a positive lower bound. This can be
+done by small perturbations preserving the bound, alternating
+these points with the dense-direction vertices of the original
+construction. Continuity with zero trace precludes a terminal owner
+and one may take $\epsilon=0$. The same holds within any family
+whose retained native fields extend across their entire walls: a
+free open approach by such an owner would extend the terminal germ.
+Unlike a criterion asking for connected nonzero trace on the
+punctured terminal sphere, the count on the interior spheres can
+allow the intersections of a genuine surrounding wall.
+
+\section{Which whole component blocks a continuation through two balls}
+In the positive-depth collision of Theorem~\ref{thm:collar-depth-dichotomy}
+write $B_a=B(a,r)$, $B_b=B(b,r)$, $L=B_a\cap B_b$ and $U=B_a\cup B_b$.
+The ordered Taylor fields $X_a,X_b$ disagree as germs throughout $L$.
+Use quadratures in the original real basis. A physical filling
+$K\Subset W^\circ$ may have any number of material components.
+
+\begin{theorem}\label{thm:two-charts-whole-component}
+At each fixed $y\in L$, a single material component blocks every path
+from one of the two centers to $y$ in its chart, strictly before arrival.
+Moreover at least one of the following holds.
+\begin{enumerate}
+\item One material component $C$ blocks every path from $a$ to $b$
+throughout $U$. Such a component has diameter at least $\sqrt{r^2-t^2}$.
+\item On an open ball of $L\cap E_K$ the three real phase spaces of
+$X_a,X_b,U_K$ are pairwise distinct, and any real scalar relation
+$\alpha\cdot X_a=\beta\cdot X_b$ on the lens has $\alpha=\beta$.
+\end{enumerate}
+For comparison one may first delete the silent components of $K$ and
+apply the theorem to the remaining radiating array.
+\end{theorem}
+\begin{proof}
+When $y\in E_K$, free access in both balls would identify the two
+germs there. In the blocked chart double a smaller closed concentric
+ball containing the two endpoints in its interior. The doubled
+intersections with the material components are disjoint compact sets
+on a sphere. The difference between the classes of the endpoints in
+reduced degree-zero homology remains nonzero for one doubled component,
+by natural Alexander duality and the direct sum in degree $n-1$ for
+disjoint compacta. A path avoiding this component in the original
+closed ball would contradict this separation. Exhaust the chart by
+closed balls and keep one component along a subsequence by finiteness.
+If $y\in K^\circ$ its own component works. At $y\in\partial K$ apply
+the free result to $y_j\in E_K$ tending to $y$ and retain a fixed
+chart and component. An approach to $y$ free before arrival for that
+component would give paths missing it to all late $y_j$, using the
+connected exterior half of a small graph box at $y$ if necessary.
+
+Suppose a lens relation has $\alpha\ne\beta$. The scalar $\alpha\cdot
+X_a$ glues to $\beta\cdot X_b$ over $U$. A free path from $a$ to $b$
+would propagate its equality with $\alpha\cdot U_K$ to the other
+end, forcing equality of the distinct prescribed phases of $U_K$
+there. This contradicts traveling-wave phase independence. In
+particular such a relation exists if the two chart planes are equal,
+since their ordered germs disagree. In the remaining case the planes
+are distinct. If no fluid point of the lens carries a third plane,
+assign bit zero in $B_a\cap E_K$ exactly for equality of its native
+plane with that of $X_a$. In $B_b\cap E_K$ assign bit one exactly for
+equality with that of $X_b$. These bits are locally constant by
+analytic continuation of constant-coefficient relations. They agree
+in the overlap, and the two centers have different bits. Thus again
+there is no free path. If a third plane occurs, the plane inequalities
+persist on a whole ball in the fluid by analyticity.
+
+In the absence of a free path use the union of the two closed balls
+of common radius $s$, for $t<s<r$. This union is a topological closed
+ball by radial parametrization about their common interior midpoint.
+The same doubling and exhaustion select one component separating $a$
+from $b$ in all of $U$. It meets $[a,b]$ and has a point outside $U$:
+otherwise any path could detour around its connected full free collar
+inside $U$. A point outside both balls is at distance at least
+$\sqrt{r^2-t^2}$ from the segment, by projection to its line and
+comparison with the nearer endpoint. This proves the diameter bound.
+\end{proof}
+
+In fact the one-chart obstruction has positive clearance around
+each target $y$. Let $A_{v,C}$ be the component of $B_v\setminus C$
+containing its center. The lens is covered by the open sets
+$L\setminus\overline{A_{v,C}}$ over the two charts and the radiating
+components of the filling. To see this use the reduced array in the
+first assertion of the theorem. If $y\notin C$, accessibility at
+nearby points would give access to $y$ in a free local ball. If
+$y\in\partial C$, accessibility arbitrarily near $y$ would give an
+approach free until arrival through its connected local fluid half-box.
+Both contradict blocking strictly before $y$. An interior point of
+$C$ is already outside this closure. Thus one and the same component
+blocks every path in its chart to a whole neighborhood of $y$.
+
+In particular every proper filling has a single radiating component
+blocking every path between the two centers in
+$U_s=B(a,s)\cup B(b,s)$ for all $s$ in some positive interval
+$t<s<t+\eta$. Take the preceding neighborhood at $p$. As $s\downarrow t$
+the overlap and its closure shrink to $p$. A center-to-center path
+in $U_s$ must enter that neighborhood from the obstructed chart
+before it can cross to the other chart. By finiteness of the full
+list the same $\eta>0$ works for all proper fillings, when there are
+any. The blocking component can depend on the filling. In particular
+any proposed inner geometry for which exterior paths between the
+centers exist for $s$ arbitrarily close to $t$ is excluded. Farther
+from $t$, a free path in $U$ requires three different native regions
+in $L\cap E_K$. On its first crossing into the other chart a free
+lens patch carries the $a$ field; on its last crossing one carries
+the $b$ field. This also holds if a center is itself in the lens.
+The locally constant plane test in the proof forces a third plane
+somewhere on a lens portion of that path. The three types lie in
+different connected components of $L\cap E_K$. Each of the first
+two patches moreover extends along its bank's entire nonzero chamber
+in $L$ from any nonzero point of the patch, by nonzero continuation.
+The two reached chambers are disjoint since the bank germs disagree.
+Thus if either bank has connected nonzero set on $L$, or if every
+nonzero chamber of one bank meets every one of the other, one
+component blocks all paths throughout $U$, at the full stated diameter
+cost. These conditions use the two measured chart fields alone.
+
+The two open arms also give an area test with a fixed positive aperture.
+Put $e=(b-a)/(2t)$. For small $\sigma_a,\sigma_b,\rho>0$ take the
+two exterior disks $a-\sigma_a e+v$, $b+\sigma_b e+v$ with $v\perp e$,
+$|v|<\rho$. Choose their closures in the native exterior charts with
+$\rho<\sqrt{r^2-t^2}$, possible by the exterior normals. The parallel
+segments to $p+v$ from the two disks lie in the respective balls by
+convexity and have the incompatible endpoint germs. For every $v$ a
+strict filling has an open first hit on one of these segments. For
+almost every $v$ the full line crosses its wall transversely: apply
+Sard to the equal-dimensional projection of the smooth wall. Both ends
+are free, so there are at least two crossings in the cylinder. Thus
+\[
+ \int_{\partial K\cap\mathrm{cylinder}}|\nu_K\cdot e|\,d\mathcal H^{n-1}
+                  \ge 2|D_\rho|,
+\]
+where $D_\rho$ is the transverse disk. In the single-blocker case
+this holds for the one blocking component. If $Z_a,Z_b$ are the
+regular joint-zero hypersurface portions of the respective open
+half-cylinders, the projection area formula also gives
+\[
+ L_{\rm in,c}\,|D_\rho|
+       \le\sum_{v=a,b}\int_{Z_v}|\nu\cdot e|\,d\mathcal H^{n-1}
+\]
+for the number of connected proper fillings. Indeed almost every line
+avoids all lower-dimensional strata, and a repeated first hit on
+the same arm fixes the entire component by its native access.
+
+For an off-diagonal scalar relation one can close the two arms in the
+outer exterior to obtain a loop. Its continued scalar begins in phase
+$\alpha$ and returns in phase $\beta$. Every physical filling meets
+the open material on this loop: a loop touching only the wall can be
+pushed slightly to its exterior by the outward collar, keeping the
+basepoint fixed and preserving continuation along its finite chain
+of overlapping analytic charts. First entry and last departure then
+give distinct scalar zeros. For equal chart planes use the invertible
+basis change on the second arm to return a different ordered pair,
+so both contacts are joint zeros. A chain of $h$ strictly separated
+fillings costs at least $2h$ joint marks along this loop, since all
+first and last hits of different nested walls are distinct. When the
+meeting point has nonzero value and the arms have one transverse
+regular joint mark each, only the earlier mark can be a first hit,
+giving at most one connected proper filling.
+
+\section{Locating the radiating components of every candidate}
+For a physical candidate $D$ and each of its whole components $P$,
+write $w_P$ for the outgoing field of its conormal source, including
+the scattering sign. Its native exterior is $E_P$. Put
+$P_s=\{y\in P:d_P(y)\ge s\}$ for $s>0$, $P_0=P$,
+$P_\infty=\varnothing$. Define $u_P$ to be the largest uniform
+inward continuation depth for $w_P$ on $E_P$ as in
+Theorem~\ref{thm:collar-depth-dichotomy}, allowing $+\infty$ for
+an identically zero exterior field, and set $X_P=P_{u_P}$.
+
+\begin{theorem}\label{thm:independent-core-carrier}
+One has $T(D)=\min_P u_P$. The $X_P$ are disjoint compact sets
+with connected complements. A component is radiating precisely when
+$X_P$ is nonempty. For every compact convex carrier $C$ of the
+measured wave and every radiating $P$, either $X_P$ meets $C$, or
+some point of $X_P$ is trapped in a bounded complementary component
+of $C\cup X_Q$ for a single other radiating component $Q$. In the
+second case $\widetilde{\check H}^{n-2}(C\cap X_Q;\mathbb F_2)\ne0$.
+Thus at least one radiating component has its own maximally eroded
+core meeting $C$ in every physical candidate.
+\end{theorem}
+\begin{proof}
+At positive depth the maximal single-valued extension exists on the
+union of the smaller depth domains; at zero use the native exterior.
+For one component, extending the total from
+$E_D$ while eroding only $P$ is equivalent to extending $w_P$ from
+$E_P$ by that depth. In a neighborhood of $P$ subtract the incident
+plane and all other partial fields, which are native and analytic
+there. The resulting local extension glues to the old $w_P$ across
+the free exterior collar of $P$. The converse follows by addition.
+The separate enlarged domains for the total intersect pairwise on
+$E_D$ and therefore glue simultaneously off $\bigcup_P X_P$.
+Conversely an extension at any common depth restricts to each
+single-component erosion. Since the components are separated,
+$d_D=d_P$ on $P$ and $T(D)=\min_Pu_P$. For finite positive $u_P$,
+the exterior of $X_P$ is the open $u_P$-neighborhood of $E_P$ and
+is connected. An empty core gives an entire outgoing field, which
+vanishes. A vanishing partial far field gives zero in $E_P$ by
+Rellich and hence infinite continuation depth.
+
+Suppose now $X=X_P$ is nonempty and misses $C$. Let
+$Y=C\cup\bigcup_{Q\ne P}X_Q$. Since $X,Y$ are disjoint and $X$
+has connected complement, natural Alexander duality shows that
+removing $X$ from any component of $S^n\setminus Y$ leaves it
+connected. In fact the inclusion induces an isomorphism on reduced
+zeroth homology, by the direct sum for the degree-$(n-1)$ cohomology
+of disjoint compact sets. If all of $X$ lay in the exterior component
+of $S^n\setminus Y$, the original continuation off the union of the
+cores would agree with the $C$-determination on that component minus
+$X$, by agreement from infinity. Thus the latter supplies a whole
+neighborhood of $X$ to remove it. This would extend $w_P$ through
+$P$ by the subtraction just proved. Some point $z\in X$ is therefore
+separated from infinity by $Y$.
+
+The compact sets $C\cup X_Q$ meet pairwise along the contractible
+$C$. Successive reduced Mayer--Vietoris sequences in compact-set
+cohomology show that restriction in degree $n-1$ from $Y$ to the
+direct sum for these sets is injective. By natural Alexander duality
+the difference $[z]-[\infty]$ consequently remains nonzero for at
+least one $C\cup X_Q$. A second Mayer--Vietoris sequence, now for
+$C$ and $X_Q$ separately, gives the stated nonzero intersection
+cohomology, since both complements are connected. In particular
+$X_Q$ meets $C$ and is a radiating core. All dualities here may
+be taken over $\mathbb F_2$.
+\end{proof}
+
+If no individual $C\cup X_Q$ separates space, the same restriction
+argument shows that the complement of $C\cup\bigcup_QX_Q$ is
+connected. The two determinations then agree on their entire overlap
+and give a continuation off $C\cap\bigcup_QX_Q$. For $C=C_F$ the
+convex hull of this last set must equal $C_F$ by leastness. Every
+extreme point of $C_F$ is then on some radiating core. Failure of the
+extreme-point condition therefore requires the preceding two-set
+separation. Applied to the proper member of an isolated pair, every
+one of its components radiates, since deleting a silent component
+would exhibit a still smaller physical member.
+
+When $C$ lies in an affine subspace of dimension at most $n-2$,
+let $S\subset C$ be the points where the exterior determination does
+not extend to a full neighborhood agreeing off $C$. The extensions
+elsewhere glue to one field off $S$: removing a closed subset of such
+an affine subspace from any connected open set leaves it path
+connected, by small polygonal path perturbations. The same observation
+identifies this field with the native solution on $E_D\setminus S$
+for every candidate $D$, and with the maximally eroded determination
+off $S$ on its connected domain. Hence $S\subset\bigcup_P X_P$.
+Conversely the field off $S$ supplies every component extension whose
+deleted set still contains $S$. With an empty minimum equal to
+$+\infty$, this gives
+\[
+ u_P=\min_{z\in S\cap P} d_P(z),\qquad
+ R_D(x)=\operatorname{dist}(x,S)\quad (x\in E_D),\qquad
+ T(D)=r(D)=\operatorname{dist}(E_D,S).
+\]
+Indeed a larger Taylor ball than the stated distance would remove a
+nearest singular point by connectedness of its overlap off $S$.
+In particular if $C_F$ is a point, every candidate consists of one
+radiating connected match containing that point and optional disjoint
+silent components. For each such connected match the optional choices
+are exactly the disjoint compact zero-wall installations of its native
+field. Different radiating connected matches give disjoint families.
+
+For a point carrier $\{p\}$ at least one sequence approaching $p$
+has unbounded total field. A bounded isolated Helmholtz singularity
+is removable, for example by applying the removable-set theorem for
+bounded harmonic functions to $e^{ks}U$ across the codimension-two
+or higher line in the lifted domain. Take a limiting direction $w$
+of an unbounded sequence. For each direction $e$ with $e\cdot w>0$
+and all sufficiently large $h$, the maximal ball centered at $p+he$
+contains a tail of this sequence and has radius $h$. Thus the
+one-ball spherical count has no endpoint term at any of these centers.
+If the nonzero spherical traces have at most two components at generic
+radii arbitrarily close to $h$, every candidate shares one whole
+radiating component. In the plane three joint zeros or fewer on such
+circles suffice. Detached zero walls of this same field then describe
+all remaining possibilities.
+
+\begin{theorem}\label{thm:large-germ-common-material}
+Suppose the measured ordered germ has a single-valued determination
+$V$ off a compact set $S$ with $\mathcal H^{n-1}(S)=0$. Remove
+from $S$ any points where that determination extends locally.
+Take the nonempty full $C^2$ list. There is a finite $M_*$ such that
+\[
+ \{y\notin S: |V(y)|+|\nabla V(y)|>M_*\}
+             \ \subset\ \bigcap_{D\in\mathcal F(F)} D^\circ .
+\]
+Every point of $S$ is approached by points of this open common
+material with $|V|+|\nabla V|\to\infty$. In particular $S$ is
+contained in the closure of the interior of the full material
+intersection. At each $p\in S$ let $m_p$ be the number of distinct
+whole material components through $p$ over the entire family.
+For any sequence $y_j\to p$ along which $|V|+|\nabla V|\to\infty$,
+for all sufficiently large $j$ and almost every unit $e$, each
+of the two open rays from $y_j$ in directions $e,-e$ contains at
+least $m_p$ distinct joint zeros of the single measured field.
+\end{theorem}
+\begin{proof}
+Deleting $S$ from a connected open set preserves path connectivity.
+Indeed radial projection of $S$ from an endpoint outside $S$ has
+zero $(n-1)$-measure on the sphere, by compactness and the Lipschitz
+projection away from that endpoint. In overlapping small balls along
+a connecting path, intermediate vertices can therefore be chosen
+so the finitely many segments avoid $S$. Local extensions across
+removable points glue by the same connected-overlap argument.
+Every native field equals $V$ on $E_D\setminus S$ by agreement from
+infinity, and a point of $S$ in native fluid would be removable.
+
+Near a genuine point $p$, boundedness of both $V$ and its gradient
+on a punctured neighborhood off $S$ would remove the singularity.
+For completeness, on each compact subball cover $S$ by finitely
+many balls of arbitrarily small radii with $\sum_j r_j^{n-1}$
+arbitrarily small, by the Hausdorff measure assumption. Cutoffs
+vanishing near their union and equal to one off the doubled balls
+have $L^1$ gradient bounded by a constant times this sum, by
+truncating the sum of standard ball cutoffs. The omitted volumes
+tend to zero. In the first weak derivative identity and then in
+the weak Helmholtz equation the cutoff errors tend to zero by the
+two assumed boundedness estimates. Elliptic regularity would give
+an analytic extension across $p$. Thus arbitrarily high values of
+the indicated combined quantity occur near every genuine point.
+
+For a fixed $D$ its native total and gradient are bounded throughout
+the exterior up to the wall by the $C^2$ Dirichlet regularity and
+the plane-plus-outgoing asymptotics. Take the maximum of these bounds
+over the finite list. Outside $S$ the same bound holds at native
+wall points by continuity from the fluid side. Values above it
+therefore lie in open material for every owner. At a fixed $p$ each
+owner has just one component through $p$; its other components are
+separated from $p$. Thus the same high point $y_j$, for large $j$,
+lies inside all $m_p$ components. Each such component radiates:
+erasing a silent component would give another physical realization
+with $p$ in its fluid. The constant $M_*$ here is existential;
+the limiting count does not require knowing it in advance.
+
+For $y=y_j$, almost every line through $y$ avoids $S$, misses all
+singular zeros of a nontrivial real quadrature off $S$, and is
+transverse to the regular zero hypersurface. Use radial projection
+on compact annuli and regular nodal strata; the singular set has
+codimension at least two. Along either ray take the farthest hit
+of each of the $m_p$ solids individually. It is a joint zero even
+if the ray meets another material component farther on, since $V$
+agrees with the corresponding native solution in an open exterior
+collar at this mark. At a repeated hit the regular scalar fixes the
+wall patch, and the free side for that solid is fixed by the outgoing
+ray. The two native fields equal $V$ on that local joint fluid side.
+The proof of Lemma~\ref{lem:patch} identifies the whole solid:
+its common local epigraph stays in this agreeing fluid component,
+including when that component is bounded. This supplies distinct zeros for each distinct
+component through $p$, on both rays. The counts are finite: the
+line misses compact $S$, and its analytic trace is nonzero on the
+far tails.
+\end{proof}
+
+If the smaller of the two ray counts can be made one along such
+high points and generic lines arbitrarily close to a specified $p$,
+there is one whole radiating component through $p$ in every
+realization. If the test holds on a dense subset of $S$, all
+radiating components are fixed throughout the full family. Indeed
+$S$ splits into the relatively closed and open intersections with
+any one owner's finitely many material components. A component
+missing $S$ is silent: the single measured field extends throughout
+it and agrees with the native field on its free exterior collar.
+Thus all variations left are compatible disjoint zero-wall
+installations over the fixed radiating array. These conclusions
+include nonisolated singularities and impose no rate or directional
+shape on the blowup.
+
+There is a scalar version of the high-value test even when the
+ordered field has several determinations. Suppose only the raw
+intensity $H$ is single-valued off a compact $\mathcal H^{n-1}$-null
+set $S$. On that open set it determines
+\[
+                     J=H+\tfrac12(\Delta+2k^2)H .
+\]
+For every owner in its native fluid off $S$ this equals
+$|U_D|^2+|\nabla U_D|^2$ by connectedness. Thus all sufficiently
+large values of $J$ again belong to the open material of every
+candidate. At such a point the smaller of the two generic ray zero
+counts of $H$ bounds the number of whole radiating components needed
+to hit the entire list. Here use each reduced array's farthest hit
+on either ray. Inward continuation from that infinite end has a
+single ordered choice along the line by
+Lemma~\ref{lem:intensity-lifts-all-paths}; repeated first hits from
+that end identify a whole component. Generic lines avoid the scalar
+singular strata relevant to this argument: alternatively at each
+first hit use that owner's native analytic germ given by the local
+intensity lift, then apply radial projection on its countable charts
+and on the finite list of owners. A line missing compact $S$ has
+finite zero count since $H$ is analytic there and tends to one at
+both ends.
+
+At any genuine singular point of $H$, either $J$ is unbounded in
+every neighborhood, or in every sufficiently small ball a continued
+ordered pair has a nontrivial return along a loop off $S$. Indeed
+the intensity lifts the ordered pair along all such paths; if all
+its returns are trivial there is a single-valued ordered field off
+$S$ in that ball. Bounded $J$ then bounds the field and its gradient
+and the cutoff argument removes the singularity of $H$. In particular
+at an isolated singular point in dimension at least three the
+high-value alternative is compulsory by simple connectedness of the
+punctured ball. This distinction allows the measured intensity test
+without assuming a spatially single-valued phase.
+
+\paragraph{Distance paid by an inner filling.}
+With $K\Subset W^\circ$, write $\delta=\operatorname{dist}(K,\partial W)$,
+$u=T(K)$, $t=T(W)>0$ and use $K_u=K$ for $u=0$. The chord of every
+incompatible first collar diameter meets $K_u$: a free chord in the
+single-valued extended domain of $K$ would identify the two analytic
+germs at its midpoint by propagation from the opposite wall collars.
+If $s_a,s_b$ are the distances to the first hits on the chord from
+its two ends, then $s_a+s_b+2u\le2t$. Indeed a point of $K_u$ on
+the chord is at least $u$ from each first hit for $u>0$.
+
+More generally let $S_t$ consist of the points of $\partial G_t$
+where the single field on the full depth domain $G_t=\{d_W<t\}$
+fails to extend from all local portions to one neighborhood. It
+contains the singular endpoints and incompatible midpoints from
+Theorem~\ref{thm:collar-depth-dichotomy}. At sharp equality
+$\delta+u=t$ with $u>0$, the inclusion $G_t\subset\{d_K<u\}$
+and the distance bound $d_W\ge\delta+d_K$ on $K$ imply $d_K(p)=u$
+for all $p\in S_t$. In particular $S_t+\overline B(0,u)\subset K$.
+For any nearest outer point $a$ to $p$, the first wall hit $q$ on
+$[a,p]$ must pay exactly $\delta$ from $a$ and $u$ to $p$, so
+$q=a+(\delta/t)(p-a)$ with exterior normal towards $a$. All those
+hits belong to the one component containing $B(p,u)$. At a fixed
+clearance the free approach and the normal identify this whole
+component for every sharp inner filling. On an incompatible diameter
+this requires simultaneous joint zeros at equal distances from its
+two ends. A trace not identically zero on one of its arms leaves
+only finitely many possible sharp clearances, since that germ is
+analytic past both endpoints. At most one sharp inner filling at
+each such clearance is connected.
+
 \begin{thebibliography}{99}
 \small\raggedright
 \bibitem{MM} J. W. Moon and L. Moser,
