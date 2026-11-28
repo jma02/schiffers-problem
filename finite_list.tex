@@ -17759,6 +17759,367 @@ minimum. Every opposite minimum then has hidden material in that
 room separated from a whole exposed component in $S_P$.
 \end{proof}
 
+\section{The wall area and capacity required by a list of a given length}
+\label{sec:wall-support-list}
+Let $A\subset\mathbb R^n$ be compact and let $\mathcal F_A$ be the
+members of the physical list whose \emph{boundaries} are contained
+in $A$. Material enclosed by those boundaries need not lie in $A$.
+We work in the smooth-wall setting of Theorem~\ref{thm:one-candidate-graph}.
+Write $\omega_n=|B_1|$, $p(v)=n\omega_n^{1/n}v^{(n-1)/n}$, and
+$w=W_{n,k}$ for the volume cost following Lemma~\ref{lem:cost}.
+Every formula below also holds with the explicit $w=2v_k$ from that lemma.
+
+For $\mu>0$ let $\operatorname{cap}_\mu(A)$ be the infimum of
+$\int_{\mathbb R^n}(|\nabla\eta|^2+\mu^2\eta^2)$ over real smooth
+compactly supported $\eta$ equal to one near $A$. Write $I_\mu(v)$
+and $O_\mu(v)$ for the minimum of this energy on the \emph{interior}
+and \emph{exterior}, respectively, of a ball of volume $v$, among
+$H^1$ functions of trace one. Both costs are positive for $v>0$.
+They are nondecreasing in $v$: rescaling to a unit ball or its exterior
+puts factors $R^{n-2}$ and $\mu^2R^n$ on the two nonnegative terms.
+These are radial variational problems. Set both costs to zero at $v=0$.
+
+\begin{theorem}\label{thm:wall-support-list}
+If $L=|\mathcal F_A|\ge1$ and $\ell=\lceil\log_2 L\rceil$, there is
+an inclusion-minimal $M$ in $\mathcal F_A$ such that, simultaneously,
+\begin{align}
+ 2\mathcal H^{n-1}(A)&\ \ge\
+      \mathcal H^{n-1}(\partial M)+\ell\,p(w)+p(|M|+\ell w),
+          \label{eq:list-wall-area}\\
+ \operatorname{cap}_\mu(A)&\ \ge\
+      \sum_{Q} I_\mu(|Q|)+\ell I_\mu(w)+O_\mu(|M|+\ell w)
+             \qquad(\mu>0). \label{eq:list-wall-cap}
+\end{align}
+The sum runs over the material components $Q$ of $M$. A second member
+requires both inequalities
+\[
+ \mathcal H^{n-1}(A)>p(w),\qquad
+ \operatorname{cap}_\mu(A)>I_\mu(w)+O_\mu(w)\quad(\mu>0).
+\]
+The capacity bound grows at least linearly in $\ell$, with no diameter
+or separation parameter. Both conclusions apply to the full list when
+$A$ covers every possible wall. In particular
+$\mathcal H^{n-1}(A)\le(1+2^{-1/n})p(w)$ gives $L\le2$.
+\end{theorem}
+\begin{proof}
+First fix any $D$ in the restricted family. In $E_D$ cut along the
+relative frontiers $\partial(D\vee K)\cap E_D$ for all $K\in\mathcal F_A$.
+Every cut is in $A$ and has $U_D=0$ by the frontier formula. These
+relatively closed cuts leave a single unbounded connected component
+and some bounded open components, which we call cells in this proof.
+An individual join indicator is constant on each component, and zero
+on the unbounded one. In particular the rank of the actual join columns
+at $D$ is at most the number of bounded cells. Each cell $C$ has
+$\partial C\subset A$ and $U_D=0$ on its boundary, including any
+portion on $\partial D$. The signed truncation argument of
+Lemma~\ref{lem:cost} puts the two independent real phases in $H^1_0(C)$
+as eigenmodes at $k^2$. The simple positive ground state is strictly
+below them. Thus $\lambda_3(C)\le k^2$ and $|C|\ge w$. All the cells
+lie in one fixed ball, so there are only finitely many.
+
+We record why the restricted family has a minimum $M$ where the
+actual column rank is at least $\ell$. Use the binary tree of genuine
+whole-component ownership queries on its inclusion minima, as in
+Theorem~\ref{thm:minimum-kraft}. Both child joins are strictly smaller
+than the parent: on the owning branch a discarded proper filling of
+the newly fixed component would otherwise give a strict physical
+reduction of a retained minimum. The replacement uses only whole
+components of the discarded and retained candidates, so its wall is
+still in $A$. On the avoiding branch the queried patch is freed.
+At a leaf $M$ of depth $h_M$ the successive freed regions therefore
+give $h_M$ independent columns of discarded minima at $M$, by the
+triangular chamber-coordinate argument of that theorem.
+
+Let $m_M$ count the compact native zero walls at $M$ that are
+contained in $A$ and admissible for installation. Columns of minima
+have zero jumps on these walls. A positive jump would allow a proper
+reopening using only whole components of the two candidates, again
+within $\mathcal F_A$. Installing the $m_M$ walls singly gives
+$m_M$ actual columns with independent jumps. Thus the actual rank at
+this leaf is at least $h_M+m_M$. Every member of the restricted family
+contains a restricted minimum. By Corollary~\ref{cor:nested-sheet-recovery}
+there are at most $2^{m_M}$ restricted enlargements of $M$, including
+$M$ itself. The binary leaf weights sum to one, and consequently
+\[
+ L\le\sum_M2^{m_M}
+   \le 2^{\max_M(h_M+m_M)}\sum_M2^{-h_M}
+   =2^{\max_M(h_M+m_M)} .
+\]
+This also covers a tree consisting of a single minimum.
+
+At a maximizing $M$ choose $\ell$ bounded cells and write $T$ for
+their union with the material interiors of $M$. These are disjoint
+open pieces whose boundaries are contained in $A$. Their frontiers
+are also contained in a finite union of smooth physical walls and
+have finite $(n-1)$-measure. Each piece and $T$ have finite perimeter.
+In the partition by those pieces and the remaining space, at most
+two reduced boundaries can pass through one point up to surface-null
+sets, by the half-space density blowups of disjoint pieces.
+The sum of their perimeters, including $P(T)$ from the remaining
+space, is therefore at most $2\mathcal H^{n-1}(A)$. Apply the
+isoperimetric inequality on every chosen cell and on $T$, keeping
+the actual perimeter of $M$. This gives \eqref{eq:list-wall-area}.
+
+For capacity truncate any admissible cutoff to $0\le\eta\le1$.
+On each piece $C$ the function $1-\eta$ vanishes near $\partial C$
+and belongs to $H^1_0(C)$. Rearrange it
+decreasingly on the ball of volume $|C|$. Equimeasurability preserves
+the mass term of $\eta$ there and the P\'olya--Szeg\H o inequality
+can only decrease its gradient term. This costs at least $I_\mu(|C|)$
+in each piece. For the remaining space fill $T$ with value one and
+leave $\eta$ unchanged outside. This is an $H^1$ function because
+$\eta$ equals one near the interfaces. Its decreasing rearrangement
+equals one on a ball of volume $|T|$. Subtract $\mu^2|T|$ from both
+total energies to see that the original energy outside $T$ is at
+least $O_\mu(|T|)$. Sum and minimize in $\eta$ to obtain
+\eqref{eq:list-wall-cap}. For the rearrangement inequality see
+\href{https://www.math.utoronto.ca/almut/rearrange.pdf}{Burchard,
+\emph{A Short Course on Rearrangement Inequalities}, Section~4}.
+\end{proof}
+
+For a single verified $D$, the same area and capacity inequalities
+hold with $M=D$ and $\ell$ equal to the rank of its actual join
+columns in any chosen family. Here it is enough for $A$ to cover
+$\partial D$ and the relative join frontiers. In particular the
+compact set consisting of $\partial D$ and all the zeros of $U_D$
+in its exterior always suffices. A rank of zero means that every
+rival lies inside $D$. At an inclusion minimum this proves uniqueness.
+
+\paragraph{A test at positive amplitude from one verified candidate.}
+In $E_D$ set $\rho=|U_D|$. For $0<s<1/2$ let $G_s$ be the component
+of $\{\rho>s\}$ containing the exterior of a sufficiently large ball,
+and put $Y_s=\mathbb R^n\setminus G_s$. Then $D$ has no bounded
+native nonzero chamber if and only if
+\[
+                    |Y_s\setminus D|<w
+              \quad\text{for some }s>0,\quad s<1/2 .
+\]
+Indeed every bounded chamber lies in every $Y_s$ and costs at least
+$w$. Conversely the increasing union of the $G_s$ as $s\downarrow0$
+is the unbounded native chamber. Each of its points can be joined to
+the far exterior by a compact path of positive minimum amplitude.
+The exterior zero set has zero volume by analyticity, and $Y_s$ stays
+in one fixed ball as $s$ decreases. This proves the converse by
+continuity of volume. At an inclusion minimum a single such threshold
+therefore certifies the whole list has length one. More generally if
+$s$ is a regular value and $\delta=|\{0<\rho\le s\}\cap E_D|<w$, the
+presence of even one bounded chamber forces
+\[
+    \mathcal H^{n-1}(\{\rho=s\}\cap E_D)
+                  \ \ge\ p(|D|+w)+p(w-\delta).
+\]
+The perimeter of $Y_s$ accounts for the first term. In a bounded
+chamber $C$, its superlevel subset $C\cap\{\rho>s\}$ has volume at
+least $w-\delta$ and accounts for the second. Its level boundary
+is disjoint from $\partial Y_s$, which is in the unbounded native
+chamber at positive amplitude.
+
+\subsection{Excluding a proposed hidden filling using its measured partial pattern}
+The preceding bounds charge the interfaces of all alternatives being
+counted. For an individual room $V$ in Theorem~\ref{thm:colour-room-traces}
+there is a different signed test on the support of its hidden material.
+Write $G_k^+$ for the outgoing fundamental solution of $-\Delta-k^2$.
+Its frontier charge $q_0=-g_V\,dS$ and $w_V=G_k^+*q_0$ are determined
+before a filling is chosen. Use the Fourier convention
+$\widehat q(\xi)=\int e^{-ix\cdot\xi}\,dq(x)$, put
+\[
+ M_V=\sup_{\theta\in S^{n-1}}|\widehat q_0(k\theta)|,\qquad
+ E_V=-\Re\int_{\partial V}\overline{g_V}\,\gamma w_V\,dS ,
+\]
+and let $E_+=\max(E,0)$. If $M_V>0$, every compact $A$ covering
+the walls of a passing hidden filling satisfies
+\begin{equation}\label{eq:wall-budget-room-rejection}
+    \operatorname{cap}_{\sqrt2 k}(A)
+       \ \ge\ \frac{M_V^2}{(E_V)_++C_n k^{n-2}M_V^2}.
+\end{equation}
+In particular an upper cutoff energy for a region left by inward
+continuation can exclude an entire crossing choice in
+Theorem~\ref{thm:one-candidate-graph} if it falls below this bound in
+one required room. The case of zero partial pattern is handled by
+the empty filling in the room test.
+
+Here is a radius-independent constant and proof. Scale first to $k=1$.
+Use $Y=(-\Delta+1)^{-1}$ for the screened convolution kernel,
+$g(x)=(4\pi)^{-n/2}e^{-|x|^2/4}$, and
+\[
+ h=e\,g*(\Re G_1^+-Y),\qquad
+ C_n=\|h\|_\infty+\sqrt2\|\nabla h\|_\infty
+                  +\tfrac12\|D^2h\|_{\infty,\mathrm{op}} .
+\]
+The kernels in the difference are locally integrable and bounded
+away from the origin, so convolution with the Gaussian or either
+of its first two derivatives gives finite suprema. The multiplier of
+$\Re G_1^+-Y-h$ is the nonnegative function
+\[
+  \frac{2}{1+|\xi|^2}\int_0^1 e^{t(1-|\xi|^2)}\,dt .
+\]
+Indeed subtraction of the Gaussian multiplier cancels the principal
+value at $|\xi|=1$. For any compactly supported $H^{-1}$ charge $q$
+in $A$ set $v=Y*q$, $N=\|v\|_{H^1}^2$, $c=\operatorname{cap}_{\sqrt2}(A)$.
+If $\eta=1$ near $A$, then
+\[
+ q=f-\operatorname{div}b,\qquad f=\eta v+\nabla\eta\cdot\nabla v,
+                  \qquad b=\eta\nabla v.
+\]
+Here $\|f\|_1\le\|\eta\|_{H^1}\sqrt N$ and
+$\|b\|_1\le\|\eta\|_2\sqrt N$. Write $[q,v]$ for the pairing
+antilinear in $q$. Moving both derivatives in $[q,h*q]$ to the
+bounded kernel and minimizing the cutoff energy gives
+$|[q,h*q]|\le C_n c N$. Testing $q$ on
+$\eta e^{-i\theta\cdot x}$ also gives
+$|\widehat q(\theta)|^2\le cN$. Consequently
+$\Re[q,G_1^+*q]\ge(1-C_nc)N$, since the imaginary kernel has purely
+imaginary self-pairing. For $C_nc<1$ eliminate $N$ using the moment
+bound, and for $C_nc\ge1$ the desired lower bound on $c$ holds directly.
+Scaling $x\mapsto kx$ multiplies each moment, the self-energy, and
+$\operatorname{cap}_{\sqrt2 k}$ by $k^{n-2}$ for the correspondingly
+rescaled potential and source.
+
+For the physical hidden charge extend the passing correction $v_H$
+inside each of its material components by $w_V$. The matching
+Dirichlet values yield a surface source $q$ and the extension is
+$G_k^+*q$. It has the same angular moments as $q_0$, and the potential
+of $\sigma=q-q_0$ has zero trace on both $\partial H$ and $\partial V$,
+using exterior Rellich uniqueness on the latter. Since $\sigma$ has
+zero moments on the frequency sphere, its incoming and outgoing
+potentials coincide by the free resolvent jump. Thus
+\[
+ [q,G_k^+*q]-[q_0,G_k^+*q_0]
+       =[q,G_k^+*\sigma]+[\sigma,G_k^+*q_0]=0 .
+\]
+In the last term move the adjoint onto $\sigma$ and use its zero trace.
+The true charge supported in $A$ has exactly the stated measured
+energy and moment supremum. This proves \eqref{eq:wall-budget-room-rejection}.
+
+\begin{corollary}\label{cor:capacity-single-candidate}
+Let $D$ be any one verified physical candidate. Suppose
+$|Y_s\setminus D|<w$ at some positive threshold as above. On each
+material component $Q$ take the incident field $I_Q$ and outgoing
+potential $w_Q$ from Theorem~\ref{thm:full-source-product} at $D$.
+Write $w_Q=G_k^+*q_0$ using its known surface charge. If a proper
+local filling is possible, $U_D$ must have an analytic continuation
+through the entire wall $\partial Q$. Whenever this condition holds,
+let $R_Q$ consist of interior points reached from the inward germs on
+that wall along paths in $Q^\circ$ on which the continued field is
+nonzero after entering. Put
+\[
+ d_Q=\sup\{\operatorname{cap}_{\sqrt2 k}(A):
+                       A\text{ compact},\ A\subset Q^\circ\setminus R_Q\}.
+\]
+Define $M_Q$ and $E_Q$ by
+\[
+ M_Q=\sup_\theta|\widehat q_0(k\theta)|,\qquad E_Q=\Re[q_0,w_Q].
+\]
+Suppose that at each component where the required continuation exists,
+$M_Q>0$ and
+\[
+       d_Q<\frac{M_Q^2}{(E_Q)_++C_n k^{n-2}M_Q^2}.
+\]
+Then $D$ is the only candidate in the whole list. This test needs
+neither a prior enclosure for a rival nor a prior verification of
+minimality of $D$.
+\end{corollary}
+\begin{proof}
+The positive-amplitude threshold forces every rival inside $D$.
+The product on $D$ then reduces the question to a proper filling on
+one component $Q$. Such a filling is separated from $\partial Q$ by
+nested contact. With the other components restored to $D$ it gives
+the analytic continuation through the whole wall. Near the start of
+every indicated path its field agrees with the inward germ.
+At a first contact with hidden material the continued value would
+have to vanish, so its material misses $R_Q$.
+
+Throughout $Q^\circ$ one has $w_Q=-I_Q$ from the zero extension
+of the total field at $D$. This is exactly the local Dirichlet value
+on a proposed hidden wall. The preceding proof applies with
+$Q,w_Q,q_0$ in place of $V,w_V,-g_V\,dS$: a passing correction
+agrees with $w_Q$ outside $Q$ and on the hidden wall. Its true source
+has moment supremum $M_Q$ and real energy $E_Q$. The capacity cost
+contradicts the bound on $d_Q$. A zero component pattern would
+instead admit the empty local filling by the component product.
+\end{proof}
+
+\section{When a trapped pocket forces more than two minimal obstacles}
+\label{sec:pocket-minimum-exchanges}
+For two candidates $D,K$ let $C_i$ be the connected components of
+the ordinary union $D\cup K$. Count a $C_i$ as variable if the two
+material restrictions there differ. In each component $Q$ of
+$E_D\cap E_K$, including the unbounded component, let $t_Q$ count
+the variable $C_i$ meeting its boundary. Write $s_Q$ for the dimension
+of the intersection of the two real spans of the native real and
+imaginary parts on $Q$, as in
+Theorem~\ref{thm:joint-pocket-angular-independence}. Each span has
+dimension two and $s_Q=2$ on the unbounded component.
+
+\begin{theorem}\label{thm:pocket-minimum-exchanges}
+For distinct $D,K$ there are at least
+\[
+       2^{\,1+\sum_{Q:s_Q=2}(t_Q-1)_+}
+\]
+distinct physical candidates contained in $D\vee K$. If $D,K$ are
+both globally inclusion-minimal, every candidate in this construction
+is also globally inclusion-minimal. In particular, in a join containing
+just two global minima, a pocket incident to two or more variable
+components of their ordinary union must have $s_Q\le1$. The four
+angular columns of each such pocket have rank at least three, and
+these ranks add across different pockets.
+\end{theorem}
+\begin{proof}
+The incidence graph on all $C_i$ and all fluid components $Q$ is
+a tree. Work on $S^n$. A fluid component is determined by its containing
+component in each $S^n\setminus C_i$: by natural Alexander duality,
+the map on reduced $H_0$ of the joint complement to the direct sum of
+the reduced $H_0$ of the separate complements is an isomorphism.
+On the cohomology side this is restriction to the finitely many
+disjoint compacta in degree $n-1$, using \v Cech cohomology.
+Two different fluid components incident to $C_i$ have the same
+labels for all $j\ne i$ since the connected $C_i$ has a neighborhood
+in one component of $S^n\setminus C_j$. Thus moving between them
+changes precisely the $i$th label. A cycle through $C_i$ could not
+restore that label. The graph is connected: the union of the sets
+in each graph component is open. At a material point a small ball
+misses every other $C_j$, and each fluid component in the ball meets
+$C_i$ in its closure by taking the first hit along a segment.
+
+Choose the $D$ or $K$ material independently on the variable components
+subject only to equality of labels across each $Q$ with $s_Q<2$.
+A fixed $C_i$ is a shared whole component with connected free collar
+in a single $Q$, hence a leaf. After deleting fixed leaves, the incidence
+tree connects the variable vertices. A pocket incident to $t_Q\ge2$
+of them connects $t_Q-1$ previously separate groups whenever its
+equality constraint is imposed. The sum of these numbers over all
+pockets including the unbounded component is the number of variable
+vertices minus one. Only finitely many terms can be positive. This
+gives the stated number of distinct selections.
+
+To realize a selection, take the ordered pair of native real solutions
+of the selected owner at each variable $C_i$, and on each $Q$ take
+the pair from a selected incident owner. Along an incidence the two
+bases agree up to a constant invertible real matrix. At a deficient
+pocket they have the same owner, and at a pocket with $s_Q=2$ the
+spans agree by definition. Choose the original ordered pair at infinity.
+Along the unique paths of the tree change bases by these matrices to
+obtain agreeing pairs everywhere. Near a fluid point of $C_i$ all
+adjacent fluid regions use its native pair in this same basis, by
+the small-ball argument above. Each retained material component has
+this one invertible change of native basis on its \emph{whole} free
+collar, including at a fixed component by its single incident pocket.
+The resulting real and imaginary parts solve Helmholtz on the exterior
+of the selected disjoint whole components and have zero wall traces.
+That exterior is connected by collar detours. At infinity their complex
+combination has the prescribed incidence and far field. Empty material
+would contradict the nonzero measured pattern.
+
+Finally a proper local filling of a whole component in the assembly
+would extend the two collar solutions with zero trace on the smaller
+material. Apply the inverse change of real basis there and glue to the
+original owner's field on the collar. This would give a proper physical
+submatch of that owner at the prescribed incidence. When both owners
+are minima this is impossible, and the product at the smooth assembled
+obstacle excludes any global proper submatch. The final angular count
+is Theorem~\ref{thm:joint-pocket-angular-independence}.
+\end{proof}
+
 \begin{thebibliography}{99}
 \small\raggedright
 \bibitem{MM} J. W. Moon and L. Moser,
