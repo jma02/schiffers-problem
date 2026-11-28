@@ -15356,6 +15356,1126 @@ angular continuation satisfies
 for nonempty $X$, directly by the compact support formula. If $X$ is
 empty, the left side is identically zero.
 
+\section{Separating two inclusion-minimal candidates in the full list}
+In this section all inclusion minima are taken in the full physical
+fiber $\mathcal F$ at the prescribed datum. The candidates may have any
+finite number of material components. Write $A\vee B$ for the filled
+join and $i(\mathcal D)$ for the number of pairwise disjoint selections
+from a finite family of closed solids, counting the empty selection.
+
+\begin{theorem}\label{thm:two-minima-and-all-fillings}
+If the fiber has a unique minimum $M$, the entire list consists of
+the disjoint selections of compact native zero walls at $M$, installed
+on $M$ as in Corollary~\ref{cor:nested-sheet-recovery}.
+If it has two distinct minima $A_0,B_0$, their filled join contains
+a matching enclosure $W$ with exactly two global minima $A,B$.
+One can take any inclusion-minimal join of two distinct minima
+inside $A_0\vee B_0$. The wall of $W$ has an exposed transverse switch,
+and the entire list inside $W$ has size
+\[
+          |\mathcal L(W)|=i(\mathcal D_A)+i(\mathcal D_B).
+\]
+Here $\mathcal D_A$ consists of the closed bounded sides of compact
+admissible native zero walls in $E_A$ that lie, with their filled
+sides, strictly inside $W^\circ$. The definition at $B$ is the same.
+Exactly one component of $W$ varies. It is nonsmooth, and the remaining
+components are fixed whole in every filling. The candidates on each side
+of the sum are the corresponding disjoint
+selections installed on that minimum. Every candidate other than
+$A,B$ inside $W$ is disconnected. This enclosure contains exactly two
+full candidates if and only if both collections are empty.
+\end{theorem}
+\begin{proof}
+A minimum inside a matching enclosure is globally minimal because
+any proper physical submatch would belong to the same enclosure.
+Finiteness gives a minimum below every candidate and proves the
+unique-minimum assertion by the cited wall reconstruction.
+
+In fact the join $Y$ of any two distinct global minima cannot itself
+be admissible. If it were, Corollary~\ref{cor:component-reserve}
+would express $\mathcal L(Y)$ as the product of the local filling
+lists on its material components. A global minimum uses a minimal
+local filling at every index, since any one choice can be replaced
+independently. On an index admitting a proper local filling, every
+minimal choice has positive clearance from that component's wall by
+nested contact. There is such an index since the minima differ.
+An entire collar of this wall then joins $E_Y$ in the complement of
+their union, contradicting that $Y$ is their filled join. Hence $Y$
+has an exposed transverse switch by Section~\ref{sec:joint-frontier}.
+
+For the minimal choice $W$ in the theorem, every two distinct minima
+inside it generate $W$. On the two open faces adjacent to a switch
+of $A,B$, a third minimum $M'$ would have to supply the $B$ face
+in $A\vee M'$ and the $A$ face in $B\vee M'$. Both would be on its
+own wall and would have different limiting tangent planes there,
+as in Theorem~\ref{thm:minimal-pair-join}. This proves that the two
+minima are the only ones inside $W$. By the product of local fillings
+in Theorem~\ref{thm:full-source-product}, minima inside $W$ are
+exactly the tuples of locally minimal options. Exactly one factor
+has two minimal choices. In each other factor $A$ and $B$ agree,
+and their common filling must fill the whole carrier since they
+generate $W$. That local minimum permits no proper option. These
+fixed whole components are smooth, and the switch is on the sole
+remaining component. A physical $H\subseteq W$
+therefore contains at least one. If it contained both, filledness
+would give $H=W$, contrary to the switch.
+
+Suppose $A\subseteq H$. Every new material component $C$ of $H$
+has $\partial C\subset E_A$ and is a filled compact native zero wall,
+by Corollary~\ref{cor:nested-sheet-recovery}. We show $C\Subset W^\circ$.
+At any putative $p\in C\cap\partial W$ one has $p\in\partial C$
+and $p\notin A$. There $\partial W$ has a pure $B$ wall chart.
+In that chart $C$ lies on the material side and touches the smooth
+wall. The nested contact argument of Lemma~\ref{lem:upper-inherits}
+applied to $H\subset W$ gives an open common wall patch. Its free
+side reaches $E_W$, on which $H$ and $B$ have the same field.
+Lemma~\ref{lem:patch} now makes $C$ a whole component of $B$.
+The inward jump of $A\vee B$ on its compact native wall at reference
+$A$ is positive at this exposed patch. Thus the reopening in
+Theorem~\ref{thm:compact-wall-residual-opening} replaces $C$ in $B$
+by $A\cap C$ and gives a physical strict submatch of $B$, impossible.
+The claim follows. Conversely all disjoint selections of the stated
+walls give physical candidates and stay inside $W$. Counting the two
+disjoint upper lists gives the formula.
+
+At the switch, $A$ supplies an exposed open patch of $\partial W$.
+Its material component there survives whole in any enlargement from
+its list, since every new component is compactly inside $W^\circ$.
+Any strict enlargement also has a new whole material component,
+so is disconnected. The same argument applies at $B$.
+\end{proof}
+
+\begin{corollary}\label{cor:minimum-cubes}
+Let $Y$ be the filled join of any nonempty finite family of global
+minima, and let $q$ count its nonsmooth material components. Then
+$Y$ contains at least $2^q$ global minima. It contains an enclosure
+$Y'$ with precisely $2^q$ global minima. They can be indexed by
+binary strings of length $q$ so that the filled join of two strings
+differing in $s$ positions contains exactly $2^s$ global minima
+and has exactly $s$ nonsmooth components. In particular each edge
+of this cube gives a two-minimum enclosure with the explicit full
+list of Theorem~\ref{thm:two-minima-and-all-fillings}.
+\end{corollary}
+\begin{proof}
+Use the product of local filling lists on the separated material
+components $P_i$ of $Y$. All represented local fillings are minimal.
+At a smooth component, any proper local filling has positive clearance
+from its entire wall. If such an option existed, all the generating
+minima would avoid a whole collar of that wall, contrary to generation.
+Thus that component is fixed whole. On any nonsmooth component at least
+two different local minima occur, since identical local material would
+generate only that same smooth filling. Local choices in different
+components are independent, including as tests of global minimality.
+
+On each nonsmooth component choose two local minima whose local filled
+join is minimal over joins of distinct local minima. The proof of
+Theorem~\ref{thm:two-minima-and-all-fillings} applies with the other
+coordinates fixed at global minimal choices. Indeed filled joins
+commute with this assembly: each local filled join stays in $P_i$,
+and a point in its complement inside $P_i$ can reach an outside collar
+of $P_i$ before meeting any other $P_j$, then escape through $E_Y$.
+In that coordinate the local join therefore contains exactly two
+minimal fillings and has one nonsmooth material component. Keep this
+join at all $q$ varying coordinates and the fixed material at the rest
+to obtain $Y'$, the filled join of two opposite choices. Containment
+in $Y'$ is coordinatewise within the original product. This gives
+exactly the stated minimal tuples. In matching coordinates a pair's
+join is its chosen minimal filling, and in different coordinates it
+is the selected two-minimum local join. The counts and smoothness
+assertions follow. For $q=0$ the original join is the sole minimum.
+\end{proof}
+
+\paragraph{Counting overlaps of the upper lists.}
+For a filled join $Y$ of any nonempty finite family of physical
+candidates, let $a(Y)$ count the pairwise disjoint selections of
+filled compact admissible native zero walls in $E_Y$ whose interiors
+together contain every nonsmooth material component of $Y$.
+Then $a(Y)$ is exactly the number of physical candidates containing
+$Y$. Indeed if a component $B$ of a physical upper candidate $H$
+has $\partial B$ meeting $Y$, a contact point belongs to $\partial Y$
+and hence to a generating physical candidate. Nested contact with
+that generator makes $B$ one of its whole material components.
+Since $B\subseteq Y\subseteq H$, this is a whole smooth component
+of $Y$. All new components thus have their walls in $E_Y$, where
+their physical fields agree with $U_Y$. They must absorb every
+nonsmooth component of $Y$ with clearance. Conversely install any
+disjoint eligible selection on $Y$. The remaining original components
+are smooth, and free exterior collars around the new walls give
+connected exterior. Restriction of $U_Y$ gives the desired match.
+The selected solids are recovered as the components whose walls
+miss $Y$. Their finite dictionary is obtained from the wall
+reconstruction at any generating candidate by retaining the walls
+wholly in $E_Y$.
+
+Thus if $\mathcal M$ is the set of all global minima, the entire list
+has the exact count
+\[
+      |\mathcal F|=\sum_{\varnothing\ne S\subseteq\mathcal M}
+       (-1)^{|S|+1}a\!\left(\bigvee_{M\in S}M\right).
+\]
+This is inclusion--exclusion on the upper lists of the minima.
+For exactly two global minima it gives $a(A)+a(B)-a(A\vee B)$.
+If their join has just one nonsmooth component $P$, the last term
+requires one selected wall enclosing $P$: sum over each such filled
+solid $B$ the independent-set count of all other dictionary solids
+disjoint from $B$. In particular the two upper lists are disjoint
+globally if no native compact wall encloses $P$.
+
+\subsection{Independent component choices when the material walls do not cross}
+Let $\mathcal X$ be a finite nonempty collection of physical candidates
+in any dimension, allowing disconnected solids. Suppose that the filled
+join of each pair in $\mathcal X$ is admissible. Write
+\[
+       M=\bigcap_{H\in\mathcal X} H,\qquad
+       T=\bigcup_{H\in\mathcal X} H.
+\]
+\begin{theorem}\label{thm:laminar-physical-fiber}
+The sets $M,T$ are physical candidates. Take all distinct individual
+material components $B$ of the members of $\mathcal X$ for which
+$B\not\subseteq M$. Their inclusion order is a forest: the strict
+supersets of any one member are linearly ordered. For every ideal $I$
+of this forest the solid $M\cup\bigcup_{B\in I}B$ is a physical
+candidate. These solids form a sublattice isomorphic to the lattice
+of ideals, and contain every member of $\mathcal X$. If $\mathcal X$
+is the full fiber these are all its members. In particular two
+incomparable variable components give four different candidates
+already over $M$ and $q$ pairwise incomparable components give at
+least $2^q$.
+\end{theorem}
+\begin{proof}
+For two original members $D,K$, each connected component $P$ of their
+admissible join is a whole component of one of them. Indeed if the
+owner of its frontier changed without a shared whole physical
+component, there would be an exposed transverse switch. Equivalently
+apply nested contact at any pure frontier patch in the smooth join
+and continue around its connected wall. The full component occupies
+all of $P$, while every component of the other owner's filling there
+is either the same component or is strictly buried. This proves that
+any two material components from the given family are identical,
+strictly nested with positive clearance, or disjoint. In particular
+the ordinary union of any two family members already has connected
+exterior and equals their filled join.
+
+This compatibility persists under ordinary unions and intersections:
+all material components of these set operations are again original
+components, taking the larger or the smaller one in each nested
+comparison. Disjoint separated components have connected joint exterior
+by collar detours. For two matching configurations with compatible
+components their union is the admissible join, and the local fillings
+at each carrier component of this join are ordered: one is the whole
+carrier, the other the smaller original filling (possibly empty).
+Selecting the smaller filling at each carrier makes their intersection
+a physical candidate by Theorem~\ref{thm:full-source-product}. The
+empty total selection would give the zero scattering column and is
+therefore impossible. Induction proves the assertions about $M,T$.
+
+For each variable $B$ its exterior wall misses $M$; the material of
+$M$ inside $B$ is a union of strictly buried whole components. The
+field of $M$ vanishes on $\partial B$, since it agrees with the field
+of an original member containing $B$ as a component throughout that
+member's connected exterior, up to the wall trace. The maximal members
+of an ideal $I$ are pairwise disjoint with positive clearance. Install
+these outer components simultaneously over $M$; the restriction of
+$U_M$ to the resulting connected exterior verifies the match. Every
+original member is recovered by selecting its own variable material
+components and taking the ideal they generate. Inclusion of resulting
+solids is exactly inclusion of ideals: if $B$ occurs in one ideal but
+not the other, larger members containing it are absent from the other,
+and its witness wall is separated from $M$, from all strictly smaller
+components, and from all disjoint components of that other selection.
+Set unions and intersections correspond to ideal unions and
+intersections. Taking the full fiber gives the stated description.
+\end{proof}
+
+In the plane normalize all native streams at one common far point.
+At an exposed switch the two involved wall components have the same
+normalized stream height, by continuity in their joint exterior. Thus
+it suffices for the theorem that each pair of distinct possible owners'
+nonshared material components have different heights whenever their
+walls meet. No single wall height is assigned to a disconnected solid.
+
+\section{Counting crossing rivals from the normal derivative on one wall}
+Let $W$ itself be an admissible physical candidate in any dimension.
+Write $q_W$ for its exterior complex normal derivative, and for a
+connected boundary component $\Gamma$ put
+$Z_\Gamma=\{p\in\Gamma:q_W(p)=0\}$. Its complement is dense by
+boundary Cauchy uniqueness. Each connected component of
+$\Gamma\setminus Z_\Gamma$ is incident from outside to a single
+native nonzero chamber of $W$. Indeed at a nonzero conormal a real
+projection is strictly monotone on short normal segments throughout a
+small wall chart, so its entire fluid collar is nonzero. The incident chamber is
+locally constant on that wall set.
+
+\begin{theorem}\label{thm:wall-separator-count}
+For any candidate $H$ put $J=W\vee H$. On the regular parts of each
+$\Gamma$ the status, exposed on $\partial J$ or buried in $J^\circ$,
+depends only on the incident native chamber. If $J$ has a switch on
+$\Gamma$, its switches there form a compact, two-sided, separating
+codimension-one submanifold of $\Gamma$ contained in $Z_\Gamma$.
+
+Suppose on every $\Gamma$ the regular parts all meet the same native
+chamber, or $Z_\Gamma$ contains no such separating submanifold.
+The choice of sufficient condition may differ across components.
+In particular it suffices that $\Gamma\setminus Z_\Gamma$ be
+connected on every wall. Write $W_j$ for the material components of
+$W$ and $l_j$ for their local filling counts in $\mathcal L(W)$.
+Let $\mathcal D$ be all the filled sides of compact admissible
+native zero walls wholly in $E_W$, so it is their boundaries that
+must miss $W$. Then
+\[
+ |\mathcal F|=
+ \sum_{\substack{I\subseteq\mathcal D\\B\in I\ \mathrm{pairwise\ disjoint}}}
+       \ \prod_{j:\ W_j\ \mathrm{is\ contained\ in\ no}\ B\in I}l_j .
+\]
+In particular at a smooth two-candidate enclosure with varying component
+$W_v$ this is $i(\mathcal D)+i(\{B\in\mathcal D:B\cap W_v=\varnothing\})$.
+\end{theorem}
+\begin{proof}
+On a native nonzero chamber of $W$ the material indicator of $J$ is
+constant. This follows from the matching-join formula, since
+$\partial J\cap E_W$ consists of zeros of $U_W$.
+The collar at each regular wall point then identifies the two
+statuses with the two values of that indicator. At an exposed switch
+the two one-sided smooth graphs are transverse. On the $W$ wall the
+local frontier of the exposed part is their transverse intersection,
+and the other side is buried in $J^\circ$. At a one-owner point
+or shared whole wall there is no such transition. By the two-owner
+frontier analysis of Section~\ref{sec:joint-frontier}, the switching
+set is a finite union of compact embedded edges of dimension $n-2$
+without boundary. Their union on $\Gamma$ separates the exposed and
+buried open portions, and the side on the wall coorients each edge.
+All switches have $q_W=0$, since a nonzero conormal gives a nonzero
+exterior collar, incompatible with the exposed rival face entering it.
+Both open statuses contain regular points by density. This proves
+each stated exclusion of a switch.
+
+With no switch the join $J$ has only smooth whole wall components
+from the two candidates and is admissible. Relative to $W$ a strictly
+larger such join has a new whole component with a compact native wall
+and a positive inward jump. Thus after reopening all these walls at
+anchor $W$ the residual joins are all $W$, and the residual candidates
+are exactly $\mathcal L(W)$. For a disjoint selection $I$ of filled
+walls every wall is free in $E_W$. Eligibility in
+Theorem~\ref{thm:compact-wall-residual-opening} requires precisely
+that on each $B\in I$ the residual candidate agree with $W$.
+Such a $B$ either misses a component $W_j$ or contains it with clearance.
+The corresponding forced local filling is $W_j$ itself. All other
+fillings are independent by Corollary~\ref{cor:component-reserve}.
+This proves the formula, including the empty selection. With just two
+submatches, exactly one component has two options and all others have one.
+\end{proof}
+
+\paragraph{A quantitative wall test when a separating zero set is present.}
+Assume $W$ is connected and let $\Gamma=\partial W$, $Z=Z_\Gamma$.
+For $p\in Z$ let $f(p)$ count the real unoriented hyperplane factors
+other than $T_p\Gamma$ common to the leading spatial harmonic polynomials
+of the two real native phases at $p$. One may use any independent real
+phase basis or intersect the restrictions from several bases. Suppose
+a finite $P\subset Z$ meets every compact smooth separating switch
+set allowed above, with smoothness here that of the candidate walls'
+transverse intersections. It suffices that $(\Gamma\setminus Z)\cup P$
+contain a dense connected subset of $\Gamma$. Then the number $I(W)$
+of connected candidates incomparable with $W$ satisfies
+\[
+               I(W)\le 2\sum_{p\in P} f(p).
+\]
+The full connected-list bound adds $|\mathcal L_c(W)|$ and the number
+of compact native zero walls strictly enclosing $W$ to this right-hand
+side. Indeed every connected incomparable $H$ has a transverse switch
+on $\Gamma$: its filled join with $W$ is connected and each supplies a
+pure open face. A separating switch set must meet $P$ under the dense
+connectivity condition, since the two open statuses both meet that
+dense set. At the switch the exposed $H$ face in $E_W$ gives an open
+half of its tangent hyperplane of zeros for each leading symbol of $W$;
+hence the full linear form divides each polynomial. Both orientations
+are allowed in the estimate. Two rivals having the same oriented normal
+there agree on their common local epigraph by continuation from a cone
+in the exterior of $W$ where both fields equal $U_W$. The same-normal
+and patch arguments of Theorem~\ref{thm:terminal-contacts} and
+Lemma~\ref{lem:patch} identify their whole connected components.
+This propagation needs agreement in that component of the common fluid;
+the component need not reach infinity for the two rivals considered
+without $W$.
+
+For example, suppose $Z$ is the union of finitely many disjoint compact
+connected two-sided smooth hypersurfaces $S_e$ in $\Gamma$. Form the
+graph of the components of $\Gamma\setminus Z$, with one edge $e$
+across each $S_e$. A switch set, being compact of the same dimension
+and without boundary, contains every $S_e$ it meets by invariance of
+domain. Every rival therefore gives a nonconstant binary assignment
+of exposed and buried statuses to the vertices. Vertices incident to
+the same native chamber must have the same status and may be identified.
+A vertex incident to the unbounded native chamber is forced exposed.
+
+Fix a continuous coorientation $\tau_e$ on each $S_e$ in $\Gamma$,
+and write $n_W$ for the exterior unit normal. Across an active edge
+the exterior rival normal is
+$\cos\phi\, n_W+\sigma\sin\phi\,\tau_e$, where $0<\phi<\pi$
+is constant along the edge by the two-owner angle result, and the
+sign $\sigma$ is fixed by which side is exposed. Let $c_{e,\sigma}$
+count the angles passing the common-factor test at every point of
+$S_e$ with this sign. Each capacity is finite, already from one
+point, and each slot identifies at most one connected rival. For
+a binary cut $S$ of the contracted graph let $x_S$ be its possible
+multiplicity. For every oriented edge slot class one has
+\[
+       \sum_{S\ \mathrm{using}\ (e,\sigma)} x_S\le c_{e,\sigma}.
+\]
+Maximizing $\sum_S x_S$ over nonnegative integers for the allowed
+nonconstant cuts gives an upper bound on $I(W)$. In particular it
+suffices to sum $c_{e,+}+c_{e,-}$ over a spanning tree. If a real
+phase has order two at some point of $S_e$, its leading harmonic is
+a product of the wall linear form and an orthogonal linear form,
+by harmonicity. The only possible angle is then $\pi/2$, at most
+one slot per sign on that entire edge.
+
+For a disconnected rival at connected $W$ the same marks bound the
+number of distinct residual joins after compact walls are reopened.
+With $\mathcal S$ the allowed nonconstant binary cuts and
+$\delta(S)$ the edges across which the status changes, one has
+\[
+ \#\{W\vee H_0:H_0\text{ residual}\}\le
+       1+\sum_{S\in\mathcal S}
+                 \prod_{e\in\delta(S)} c_{e,\sigma_e(S)} .
+\]
+Indeed each active seam and oriented normal identifies the entire
+material component of its owner in $H_0$, also for a disconnected
+owner. The boundary of a residual join is contained in $W$ and in
+these identified components. A pure rival face on a mixed frontier
+component reaches a switch by connectedness of that component and
+the two-owner frontier charts. A whole rival frontier component with
+no switches either coincides with a reference component or carries a
+positive compact jump, excluded at a residual join. Taking the filled
+union of $W$ and the identified components thus recovers the join,
+because it contains the whole frontier and is contained in the join.
+The initial unit accounts for $W$ itself. This counts joins; separate
+physical fillings of a given join can occur.
+
+\section{Incomparability paths in the connected planar list}
+Let $\mathcal X$ be any nonempty subfamily of the finite connected planar
+list. Join two of its members by an edge if they are incomparable under
+inclusion. Write $\mathcal B_1,\ldots,\mathcal B_a$ for the connected
+components of this graph, including its isolated vertices. They can be
+numbered so that each member of $\mathcal B_j$ is strictly contained in
+every member of $\mathcal B_k$ when $j<k$. Indeed a member comparable
+to both endpoints of an incomparability edge must be on the same side
+of both. Propagate this observation along paths in each of the two
+components. Thus the partial order is the ordinal sum of these blocks.
+
+Normalize all native streams to agree at a point in the common far
+exterior. They agree throughout the unbounded common exterior of each
+pair, since their gradients agree there. At a transverse exposed switch
+continuity gives the same wall constant for the two incomparable
+owners. Consequently every block has a single normalized wall height.
+Different blocks can have the same height.
+
+\begin{theorem}\label{thm:incomparability-block-shells}
+Let $D\Subset W^\circ$ belong to the same block. Each of the two
+vortex signs occurs in $W^\circ\setminus D$ for the field of $D$.
+In particular if $D=D_0\Subset D_1^\circ\Subset\cdots\Subset D_t^\circ$
+is a chain in one block with $t\ge1$, then at least $t$ vortices of
+each sign lie in $D_t^\circ\setminus D$, and $V_D\ge 2t+1$.
+
+More generally take $D\in\mathcal B_j$, let $I_D$ count its incomparable
+members of $\mathcal X$, let $u_D$ count its strict supersets in
+$\mathcal B_j$, and put $m_k=|\mathcal B_k|$. Then
+\begin{align*}
+ V_D &\ge I_D+2u_D+2\sum_{k>j}(m_k-1),\\
+ b(D)&\ge I_D+2u_D+2\sum_{k>j}(m_k-1)+(a-j).
+\end{align*}
+If $j<a$ and $m_a=1$, the vortex lower bound increases by one.
+In particular the sum of $V_D$ over $D\in\mathcal B_j$ is at least
+$m_j(m_j-1)+2m_j\sum_{k>j}(m_k-1)$.
+\end{theorem}
+\begin{proof}
+At $D$ form a finite native graph from its wall, the exposed simple
+$D$-crosscuts with distinct ends belonging to the incomparable members
+of $\mathcal X$, and the full walls of the strict enclosing members
+of $\mathcal X$. Take every exposed crosscut of the stated type.
+Their interiors and the enclosing walls are analytic joint-zero arcs
+in $E_D$. Records share no intervening open edges: equality fixes
+through-continuation, and distinct exposed crosscut owners are
+distinguished by Theorem~\ref{thm:reference-crosscuts}. Distinct
+native strands intersect transversely, at finitely many points.
+
+The wall of every strict enclosing member $H$ of the block of $D$ is
+in the component of $\partial D$. Follow an incomparability path from
+$D$ to $H$. An intermediate incomparable with $D$ is represented by
+crosscuts attached to $\partial D$. Two strict supersets of $D$ that
+are incomparable meet on their full walls. If a superset $T$ of $D$
+is incomparable with a member $K$ incomparable with $D$, an exposed
+switch of $T,K$ lies in $E_D$ and touches an exposed $D$-crosscut of
+$K$, exactly as in Corollary~\ref{cor:vortex-enclosure-width}. This
+follows also by taking an exposed point of $D\vee K$ outside $T$,
+whose crosscut must meet $\partial T$ on its way back to $D$.
+A member below $D$ cannot be incomparable with one above it and can
+be represented just by the $D$ component for this connectivity
+argument. This proves the claim along the path.
+
+Conversely each higher block consists of strict enclosing walls.
+Within it the intersecting walls of each incomparable pair connect
+its entire arrangement. Distinct blocks have strictly nested,
+separated walls. The upper walls are also disjoint from every
+$D$-crosscut, since its owner belongs to $\mathcal B_j$ and is
+strictly below every higher member. Thus the component count used in
+Corollary~\ref{cor:vortex-enclosure-width} is exactly $1+L$ with
+$L=a-j$. Its proof gives $V_D\ge e+Q$ and $b(D)\ge e+Q+L$,
+where $e\ge I_D$ counts the selected crosscuts and $Q$ is the
+intersection excess. An enclosing wall meeting the existing connected
+arrangement contributes at least two to $Q$: it crosses either a
+closed enclosing wall or a crosscut whose two ends lie inside it.
+Order insertions along spanning trees of the arrangement components,
+with one free first wall in each of the $L$ components away from $D$.
+Thus $Q\ge 2(u_D+\sum_{k>j}(m_k-1))$. This proves the two bounds.
+Summation over one block counts each incomparable pair twice in
+$\sum I_D$, and each comparable pair twice in $2\sum u_D$.
+
+If the top block is a strictly higher singleton, leave that wall out
+of the construction; its contribution to the vortex bound was zero.
+The filled join $J$ of all members below the top is connected:
+connected matching material disks meet pairwise, since disjoint ones
+cannot scatter identically. All previously charged bounded graph
+faces lie in $J$ since their boundaries do and its exterior is
+connected. The join lies strictly inside the top disk by the joint
+positive clearance of the finitely many constituents. Therefore
+$b(J)>0$ by strict descent and Theorem~\ref{thm:vortex-free-variational-enclosure}
+supplies an additional native vortex in $E_J$, where $U_D=U_J$.
+
+For the signed assertion take $D<W$ in one block. Retain the graph in
+the closed intervening annulus, collapsing its two boundary circles
+to separate terminal vertices. The walls of all higher blocks are outside
+$W$; every retained edge is at the common height of the block of $D$.
+The connectivity already proved gives
+a path between the terminals, truncated at its first outer hit.
+All interior vertices have even degree. The inner terminal also has
+even degree, since both ends of every selected crosscut start there;
+the outer terminal therefore has even degree by the handshaking
+identity. Each entry into the outer wall is transverse, since $U_D$
+is analytic across it and distinct scalar nodal branches have distinct
+tangents. The terminal component is a finite connected even graph.
+Its smallest terminal edge cut has even size $\lambda\ge2$: sum the
+vertex degrees on one side of the cut. The edge form of Menger's
+theorem gives $\lambda$ edge-disjoint paths between the terminals.
+Take simple paths and realize them by their native zero edges. They
+may turn at a vertex or meet other paths there; their open edges
+are disjoint, which suffices for the intersection count.
+
+Orient these paths towards the outer wall. As in
+Theorem~\ref{thm:two-wall-passages}, algebraic intersection modulo
+$\lambda$ labels the complementary faces. A sufficiently close inner
+parallel crosses the terminal edges once each, with the same sign,
+and displays every consecutive pair of residues. Both sides of some
+regular subarc of every such edge have opposite stream signs relative
+to the common height: the conormal phase cannot be constant on an
+open subarc by scalar Cauchy uniqueness, and at a point of nonzero
+phase derivative the first nonzero transverse stream term is cubic.
+Thus the labels of faces containing a positive extremum cover the
+cycle of $\lambda$ residues, as do the labels for a negative extremum.
+All face frontiers lie at the common height. Each sign needs at least
+$\lambda/2$ different faces and hence at least that many vortices of
+the corresponding winding. The paths need not be individually owned
+by a single candidate. In particular a shell in one block costs at
+least one vortex of each sign. The terminal member $D_t$ of a
+nontrivial chain in the block has an incomparable neighbor, which
+requires at least one native vortex in $E_{D_t}$ by
+Corollary~\ref{cor:crosscuts-charge-vortices}. Exterior agreement and
+addition on disjoint shells prove the chain bound.
+\end{proof}
+
+The edge cut also bounds the vertex connectivity of the candidate graph.
+Let $\kappa(D,W)$ be the maximum number of internally vertex-disjoint
+incomparability paths between the strict nested endpoints. Then
+\[
+ \lambda\ge2\kappa(D,W),\qquad
+ \min\{V_C^+,V_C^-\}\ge\kappa(D,W).
+\]
+For each path repeat the graph construction using only its own members.
+Its two edge-disjoint passages use, away from the terminals, only
+crosscuts or enclosing walls of its intermediate candidates. Distinct
+paths have distinct intermediate owners. Distinct owners' crosscuts
+cannot share an open edge, nor can two enclosing walls; an enclosing
+wall cannot supply an open part of a crosscut since analytic tangent
+continuation would carry that crosscut around the entire closed wall
+instead of back to $D$. Thus the $2\kappa(D,W)$ selected passages are
+edge-disjoint in the single combined graph, after subdividing at all
+intersections. The endpoints are nonadjacent in the candidate graph,
+so by vertex Menger one can delete at most $\min(V_C^+,V_C^-)$ other
+members and put $D,W$ in different ordered incomparability blocks.
+In a $k$-vertex-connected block each strict nested chain of $t\ge1$
+gaps needs at least $kt$ native vortices of each sign in the shells
+and at least $k$ further ones in the exterior of its terminal member,
+since that member has at least $k$ incomparable neighbors.
+
+As a special case, suppose $V_D\le2$ at every inclusion-minimal
+member of $\mathcal X$. The alternatives are a chain, a chain with
+one doubled bottom or top level, or three mutually incomparable
+members alone. In fact take just one inclusion-minimal $D$ satisfying
+the bound. It is in the bottom block. If $I_D=0$, $D$ is least and
+$2\sum_{k>1}(m_k-1)\le2$. The only possible nontrivial block is a
+double and must be at the top, by the additional vortex for a higher
+singleton. If $I_D=1$, the inequality forces $u_D=0$ and every
+higher block is a singleton, so the double is at the bottom. If
+$I_D=2$, any strict superset would yield $V_D\ge I_D+1=3$ by
+Corollary~\ref{cor:vortex-enclosure-width}. Thus the entire list is
+$D$ and two members incomparable with it. These last two either are
+incomparable or form a strict chain $K<L$. In the latter case $K$
+is also inclusion-minimal, and its chain in the block requires
+$V_K\ge3$. This excludes the sole extra three-member poset when all
+minimal inventories satisfy the bound. All these conclusions apply
+to any selected connected subfamily with its own minimal members.
+
+For an isolated nested pair of connected disks with
+$\mathcal L(W)=\{D,W\}$, a shell missing either vortex sign places
+$D$ and $W$ in different blocks of the full connected family. No
+other member of the block of $D$, nor any earlier block, can then
+exist: every such member would lie properly inside $W$. Thus $D$ is
+the least connected candidate and the block of $W$ immediately follows
+its singleton block. Even when both signs occur, the same-block case
+requires $V_D\ge3$. These assertions concern the connected candidates;
+separated components of a disconnected candidate need not individually
+be incident-wave matches.
+
+\section{Phase intervals and the spectral count for the finite list}
+Let $C$ be a bounded native complex nonzero chamber at $t=k^2$ in any
+dimension. Write $U=\rho e^{i\theta}$ there, with circle-valued angle.
+Choose regular cuts $\alpha_j$ cyclically on the angle circle, with
+successive gaps $0<l_j<\pi$. Over each gap take the connected open
+components of its inverse image. Keep these separate if there are
+finitely many, or partition them into finitely many nonempty groups.
+Make each group an oriented edge $e$ of length $l_j$. At each cut
+identify the ends of successive edges when the two groups occur on
+opposite sides of a cut-level point, and take the equivalence relation
+generated by these identifications. The resulting finite vertices and
+edges allow parallel edges. Write $i(e),j(e)$ for the initial and
+terminal vertices, and $B_e\subset C$ for the union assigned to $e$.
+Give it the positive weight
+\[
+ w_e=\frac1{l_j}\int_{B_e}\rho^2|\nabla\theta|^2.
+\]
+For vertex values $x$ form the real symmetric matrix $L$ by
+\[
+ x^{\mathsf T}Lx=\sum_e w_e\left[
+ (x_{i(e)}^2+x_{j(e)}^2)\cot l_j
+       -2x_{i(e)}x_{j(e)}\csc l_j\right].
+\]
+\begin{theorem}\label{thm:angular-graph-index}
+Then $N_C^<(t)\ge n_{\le0}(L)-2$ and $n_{\le0}(L)\ge3$.
+For $m$ equally spaced cuts this counts the eigenvalues of the
+normalized weighted adjacency matrix $D^{-1/2}AD^{-1/2}$ at least
+$\cos(2\pi/m)$, minus two. Here $D$ is weighted degree. Refining the
+cuts or splitting edge groups in a way respecting the old groups can
+only increase the certified nonpositive dimension.
+\end{theorem}
+\begin{proof}
+
+Indeed the finite measure $\rho^2|\nabla\theta|^2\,dx$ on $B_e$ pushes
+forward to $w_e$ times angle length on the entire interval. Test
+$\operatorname{div}(\rho^2\nabla\theta)=0$ against a smooth compactly
+supported angular function on that interval, extended by zero on the
+other groups, with a cutoff vanishing for $\rho<\epsilon$ and equal to
+one for $\rho>2\epsilon$. The cutoff error tends to zero by the
+Dirichlet energy bound and $|\rho^2\nabla\theta|\le\rho|\nabla U|$.
+Thus the pushed measure annihilates angular derivatives. Its mass is
+positive since a constant phase on any open patch would contradict
+independence of the native phases. The cutoff has compact support in
+$C$ by vanishing of the physical field at the boundary; equivalently
+one may approximate the amplitude cutoff in $H^1_0(C)$.
+
+On each edge let $f_e$ be any bounded Lipschitz angular function with
+matching endpoint values at the vertices. Its lift $v=\rho f_e(\theta)$
+on $B_e$ belongs to $H^1_0(C)$. Indeed across every regular cut the
+local two sides have matching trace; in $C$ the weak gradient is
+bounded by a fixed multiple of $|\nabla U|$, and $|v|\le c\rho$.
+The same estimates apply to $\rho f_e(\theta)^2$. Testing the amplitude
+equation $(\Delta+t)\rho=\rho|\nabla\theta|^2$ with this latter function
+and the amplitude cutoff gives the exact shifted form
+\[
+ \int_C(|\nabla v|^2-tv^2)
+       =\sum_e w_e\int_0^{l_j}(|f_e'|^2-|f_e|^2)\,ds.
+\]
+For given endpoint values use the unique sine interpolant $f_e''+f_e=0$.
+Integration by parts gives exactly $L$. In fact these interpolants give
+the full nonpositive index of the angular graph form: the complementary
+functions with zero endpoints are shifted-form orthogonal to them and
+strictly positive by interval Poincar\'e since $l_j<\pi$. The lift of
+vertex values is injective by positive angular density on each edge.
+The lifts of the sine and cosine give the two native phases in the
+kernel of $L$. Constant angular data on the full metric graph give a
+strictly negative test, so its interpolant also has strictly negative
+form and $n_{\le0}(L)\ge3$.
+
+A vector lost on projecting a maximal nonpositive spectral subspace of
+$L$ onto the strictly lower physical eigenspace must be a global
+threshold eigenfunction. On one open sector it is exactly a constant
+linear combination of $\Re U,\Im U$ by sine interpolation. Unique
+continuation on $C$ makes that formula hold throughout $C$. Both native
+phases occur in the kernel, so precisely two dimensions are lost.
+Subdividing an interval preserves its old sine interpolants, proving
+monotonicity. A graph consisting of one primitive angular circle gives
+exactly three nonpositive dimensions; thus sector transport alone
+permits the basic chamber charge.
+\end{proof}
+
+For a connected bounded outer testing domain $\Omega$ strictly
+enclosing the full ambiguity enclosure, summing over all $b(D)$ bounded
+native chambers of a fixed candidate gives
+\[
+ N_\Omega^<(t)\ge N_{D^\circ}^{\le}(t)+\sum_C n_{\le0}(L_C).
+\]
+Add the nonpositive graph tests and the material modes by zero extension;
+the projection kernel on $\Omega$ vanishes on a spare open collar.
+Thus in any chamber-count bound one may replace $b(D)$ by
+$\lfloor(N_\Omega^<-N_{D^\circ}^{\le}-\sum_C[n_{\le0}(L_C)-3])/3\rfloor$.
+For an actual strict nested pair with connected outer obstacle $W$ and
+inner $D$, the same argument on $W^\circ$ for the chambers in its
+shell costs exactly the dimension of the globally extendible native
+phases (one or zero), by continuation through the connected shell and
+the material as in Theorem~\ref{thm:room-projection-defect}.
+
+\paragraph{Winding and a spectral bound from unsigned incidences and nodal signs.}
+On a bounded connected native complex nonzero chamber $C$, let
+$u=\Re U$, $v=\Im U$. Form the bipartite graph $G$ between their $p$
+and $q$ signed nodal domains, joining two vertices whenever their open
+domains intersect. The counts are finite by the Dirichlet nodal domain
+bound. Give the positive $u$, positive $v$, negative $u$, negative $v$
+vertices the cyclic labels $0,1,2,3$. Orient each edge from its label
+$j$ to $j+1$ modulo four. The graph is connected by the open cover of
+$C$. For any closed walk, divide the number of forward minus reverse
+steps by four. The subgroup of $\mathbb Z$ generated by these integers
+is exactly the winding subgroup of $U/|U|$ on $C$; fundamental cycles
+of any spanning tree suffice.
+
+Indeed a nodal domain maps into the open semicircle centered at the
+angle of its vertex. On any edge intersection the phase lies in the
+single quadrant between its endpoint centers. Realizing a graph walk,
+choose a point in each intersection and join successive such points
+inside their connected intervening nodal domain. The phase lifts there
+to its semicircle, so the resulting loop has precisely the indicated
+winding. Conversely a loop has a finite subdivision into nodal domains
+by the Lebesgue number lemma. The consecutive domains intersect at the
+subdivision points. Deleting repeated consecutive vertices gives the
+corresponding graph walk, with the same winding by the same semicircle
+lifts. This proof does not require connected edge intersections.
+
+The exact angular mixed weight of an edge is positive. In the angular
+graph with cuts $0,\pi/2,\pi,3\pi/2$, group the sector components by
+the pair of signed nodal domains containing them. This gives exactly
+$G$: all portions incident to one signed nodal domain form one vertex,
+since paths in that domain cross only the intervening angle cut and
+its two adjacent open sectors. This four-cut construction is valid
+also for critical cut angles: the vertex hat functions are precisely
+$|u|$ and $|v|$ restricted to their respective nodal domains, which
+lie in $H^1_0(C)$ by signed Dirichlet truncation. Their cross form may
+also be computed directly by the amplitude identity; the single-group
+angular pushforward does not use regularity at the interval ends.
+The matrix of the shifted form on the $p+q$ hats has zero diagonal
+blocks and off-diagonal block $-H$ with $H_{ij}>0$ on the edges and
+zero elsewhere. In fact in an open quadrant the two hats have angular
+profiles $|\cos\theta|,|\sin\theta|$, giving minus the positive
+angular flux of this overlap. The hats are independent: a dependence
+on an open intersection would make two independent native phases
+proportional there. The actual $u,v$ are linear combinations of their
+hats with coefficients $\pm1$ and annihilate the form. Thus $H$ has
+left and right null vectors of full support. At every vertex the sum
+of incoming weights equals the sum of outgoing weights. Every edge of
+this finite positive circulation is in an oriented cycle. In particular
+if $|E(G)|=p+q$, every vertex has degree two and $G$ is a single
+oriented cycle; the actual winding generator is then $(p+q)/4$.
+
+Deleting any one row and any one column preserves $\operatorname{rank}H$:
+the two signed null vectors express each deleted row or column using
+the others, also after the opposite deletion. If $m_*$ is the minimum,
+over one vertex on each side, of the maximum matching size in their
+deleted graph, every nonzero minor of the remaining matrix has a
+matching in its support. Consequently the original nonpositive trial
+index is $p+q-\operatorname{rank}H\ge p+q-m_*$, using only the
+incidence data. The native strict index is at least $p+q-m_*-2$ by
+unique continuation from any quadrant as in the sector graph bound.
+One can use $p+q-m_*$ for this chamber in the outer spectral list count.
+
+The gain over the larger individual nodal count may be strict even
+for primitive winding. For an abstract balanced graph take one four-cycle,
+attach $h$ more four-cycles to just its positive $u$ vertex, and $h$
+others to just its positive $v$ vertex. Give each cycle any constant
+positive flow of its own. Then $p=q=2+3h$; deleting the two attachment
+vertices gives a matching number of $1+2h$. The joint nonpositive
+bound is at least $3+4h$; the larger individual nodal bound with the
+second global phase gives $3+3h$. This compares incidence criteria and
+does not assert that the graph is realized by a physical ambiguity.
+
+\section{A measured lower bound for each real phase in a nested shell}
+
+Use the normalization $w(r\theta)\sim r^{-(n-1)/2}e^{ikr}F(\theta)$.
+Let $G^+$ be the outgoing fundamental solution of $-\Delta-k^2$,
+$G^-=\overline{G^+}$ and $\gamma$ the far-field coefficient of $G^+$
+at the origin. Write $p(x)=e^{ikd\cdot x}$. For $a\in\mathbb C$ define
+the following entire spatial fields from the prescribed column:
+\[
+ H(z)=-\frac{i\pi k^{n-2}}{(2\pi)^n\bar\gamma}
+       \int_{S^{n-1}}e^{ik\theta\cdot z}\overline{F(-\theta)}\,dS_\theta,
+ \qquad P_a(z)=\Re(a p(z))+\tfrac12\bar a H(z).
+\]
+The notation $\Re(a p)$ denotes its real-axis values, with the entire
+standing-wave continuation understood. For a bounded spatial diameter
+$D$ put
+\[
+        A_D=1+\frac{2k}{\pi}\int_{|x|<D}|\nabla G^+(x)|\,dx .
+\]
+The integral is finite: the local gradient singularity is
+$O(|x|^{1-n})$, also in dimension two.
+
+\begin{theorem}\label{thm:nested-real-probe-mass}
+Let $K\Subset W^\circ$ be matching physical candidates and
+$C=W^\circ\setminus K$. Then, for every $a$ and $D\ge\operatorname{diam}W$,
+\begin{equation}\label{eq:buried-probe-mass}
+       \int_{W^\circ}|P_a|^2\le A_D^2\int_C|\Re(aU_K)|^2 .
+\end{equation}
+The functions $P_a$ are real-linearly independent as $a$ ranges over
+a real basis of $\mathbb C$. For $a\ne0$ the standing wave has
+nondecaying values while $H$ tends to zero at real infinity, by
+stationary phase for its smooth density. Hence $P_a$ cannot vanish
+on any set of positive measure. In particular
+\eqref{eq:buried-probe-mass} bounds the least eigenvalue of the
+two-real-quadrature mass matrix even when the angular radiation
+map has real rank one.
+\end{theorem}
+\begin{proof}
+
+Here are the representation and the sign checks. Extend $U_W$ by
+zero in $W$, and put $\mu=(\Delta+k^2)U_W^0$. Integration by parts
+identifies $\mu=q\,dS$ on $\partial W$, with $q$ the conormal of
+the exterior field in the outward material normal. The outgoing
+solution of $(-\Delta-k^2)(U_W^0-p)=-\mu$ gives
+$U_W^0=p-G^+*\mu$ and $F(\theta)=-\gamma\widehat\mu(k\theta)$,
+with Fourier kernel $e^{-ix\cdot\xi}$. In $W^\circ$ this gives
+$G^+*\mu=p$, and conjugation gives $G^-*\bar\mu=\bar p$.
+The resolvent jump has kernel
+\[
+  G^+(z)-G^-(z)=\frac{i\pi k^{n-2}}{(2\pi)^n}
+                \int_{S^{n-1}}e^{ik\theta\cdot z}\,dS_\theta .
+\]
+Indeed its Fourier multiplier is
+$2\pi i\delta(|\xi|^2-k^2)$, whose radial integration supplies
+$k^{n-2}/2$. Consequently $(G^+-G^-)*\bar\mu=H$ and
+\[
+                 G^+*\Re(a\mu)=P_a\quad\hbox{in }W^\circ.
+\]
+The same statements apply to the frontier measure of a finite
+family in Theorem~\ref{thm:optical-list}, taking $W$ to be the
+filled union and extending its common exterior total by zero.
+
+Let $h$ be harmonic in $C$ with boundary value one on $\partial W$
+and zero on $\partial K$, and write $u=\Re(aU_K)$. For a smooth test
+$f$ compactly supported in $W^\circ$ put $v=G^+*f$. Thus
+$(-\Delta-k^2)v=f$, including at points in the shell. With bilinear
+pairings, Green's identity on $C$ gives
+\[
+ \int_{W^\circ}P_a f
+   =\int_{\partial W}v\,\Re(aq)\,dS
+   =\int_C\big(hu f-2u\nabla h\cdot\nabla v\big).
+\]
+In detail, the boundary pairing is the shifted energy of $u$ against
+$hv$. Testing harmonicity of $h$ against $uv$ and testing the equation
+of $v$ against $hu$ yields the last expression. This computation retains
+the volume term when a pole lies in the shell. The source identities
+also follow for admissible walls by their variational traces.
+The positive function $\sin(\pi h)$ solves
+$-\Delta\sin(\pi h)=\pi^2|\nabla h|^2\sin(\pi h)$ on every
+nonconstant component. The ground-state transform and density
+therefore give $\|u\nabla h\|_2\le\|\nabla u\|_2/\pi
+=k\|u\|_2/\pi$, with a zero left side on constant components.
+Since $0\le h\le1$ and all differences $x-z$ in the convolution
+belong to $B_D$, Young's inequality yields
+$\|\nabla v\|_{L^2(C)}\le\|\nabla G^+\|_{L^1(B_D)}\|f\|_2$.
+Taking the complex $L^2$ dual norm proves the claim. The same
+argument before taking real projections, with $P=p$, gives the
+data-independent bound $|W|\le A_D^2\int_C|U_K|^2$.
+\end{proof}
+
+\paragraph{A linear diameter bound.}
+In all the estimates one may alternatively take $A_D=1+2C_n kD/\pi$,
+with $C_2=\pi/2$ and $C_n=1$ for odd $n\ge3$.
+Indeed, if $f$ is supported in $W$ of diameter at most $D$, then
+\[
+ \|\nabla(G^+*f)\|_{L^2(W)}\le C_nD\|f\|_{L^2(W)}.
+\]
+For $\kappa=k+i\epsilon$, $\epsilon>0$, use the Fourier-multiplier
+identity $(-\Delta-\kappa^2)^{-1}=\int_0^\infty e^{i\kappa t}K_t\,dt$,
+where $K_t=\sin(t\sqrt{-\Delta})/\sqrt{-\Delta}$.
+On $0<t<D$ the global bound
+$\|\nabla K_t\|_{L^2\to L^2}\le1$ costs $D$.
+For odd $n\ge3$ Huygens' principle annihilates the localized response
+for $t>D$. For $n=2$ the interior wave kernel is
+$(2\pi)^{-1}(t^2-|x|^2)^{-1/2}$.
+At $t>D$ the localized gradient operator is bounded by the integral
+of the absolute gradient on $B_D$. Its integrated bound is
+\[
+ \int_D^\infty\int_0^D\frac{r^2\,dr\,dt}{(t^2-r^2)^{3/2}}
+ =\int_0^D\left(\frac{D}{\sqrt{D^2-r^2}}-1\right)dr
+ =(\pi/2-1)D .
+\]
+For even $n\ge4$, use the global bound up to $2D$. For $t\ge2D$
+the interior kernel equals $c_n(t^2-|x|^2)^{(1-n)/2}$, by the
+usual radial wave-kernel recurrence. Its localized gradient has
+$L^1(B_D)$ norm at most $c_n' D^{n+1}t^{-n-1}$, integrable at
+total cost $O_n(D)$. These estimates are uniform in $\epsilon$.
+The outgoing distributional limit identifies the localized gradient
+as $\epsilon\downarrow0$ and preserves the norm bound.
+In particular, $A_D=1+kD$ works in the plane.
+
+\paragraph{Summation on a chain.}
+Take a ball $B_R$ containing the hidden set $H_F$ and all candidates.
+For $0<s\le |B_R|$ define the data-dependent number
+\[
+ b_F(s)=\inf_{|a|=1}\ \inf_{S\subset B_R,\ |S|\ge s}
+                   \int_S|P_a|^2 .
+\]
+This number is positive. Otherwise extract $a_j\to a$; the
+corresponding fields converge uniformly on the ball. The limiting
+$P_a$ would have sublevel sets of measure at least $s$ at arbitrarily
+small thresholds, contradicting its measure-zero zero set. The
+inner infimum is obtained by integrating the lowest $s$-volume of
+$|P_a|^2$ in the known ball.
+
+For a strict chain $K_0\Subset K_1^\circ\Subset\cdots\Subset K_m^\circ$,
+write $C_j=K_j^\circ\setminus K_{j-1}$. All these disjoint gaps
+carry the restriction of $U_0=U_{K_0}$, and are contained in the hidden
+set. Each has measure at least $2v_k$: on any connected gap component
+the two independent physical phases are threshold eigenfunctions, so a
+nonzero real phase is orthogonal to the simple positive ground state
+and has at least two sign domains, each of volume at least $v_k$. Thus if a
+chain exists the number $b_F(2v_k)$ is defined. Summing
+\eqref{eq:buried-probe-mass} gives, for every $|a|=1$,
+\[
+ m\int_{K_0}|P_a|^2+\frac{m(m+1)}2 b_F(2v_k)
+ \ \le\ \sum_{j=1}^m\int_{K_j}|P_a|^2
+ \ \le\ A_{2R}^2\int_{K_m^\circ\setminus K_0}|\Re(aU_0)|^2 .
+\]
+The first inequality counts each gap in every later enclosure.
+For a specified $K_0$ and $a$, let $L_a(s)$ be the integral of the
+lowest $s$-volume of $|P_a|^2$ in $B_R\setminus K_0$. The sharper left side
+$m\int_{K_0}|P_a|^2+\sum_{j=1}^mL_a(2jv_k)$ follows directly from
+$|K_j\setminus K_0|\ge2jv_k$.
+The last integral is bounded by the known forward energy on
+$H_F\cap E_{K_0}$ for a verified anchor $K_0$. Alternatively
+any measured square-integrable envelope for the accessible native
+phase determinations there controls it. The formula with the complex
+field gives the simpler $m|K_0|+m(m+1)v_k$ on the left and the
+complex native energy on the right.
+
+\paragraph{A bound for incomparable candidates.}
+Take a finite family of $L$ candidates. As in
+Theorem~\ref{thm:optical-list}, write $O$ for the unbounded joint
+exterior, $W$ for its complement, and $\mu$ for its frontier source.
+Set $C_i=E_{D_i}\setminus\bar O$ and let $s$ be the greatest number
+of labels sharing a material component. Then
+\[
+   (L-s)\|P_a\|_{L^2(W^\circ)}
+      \le A_{2R}\sum_i\|\Re(aU_i)\|_{L^2(C_i)} .
+\]
+Indeed, for a smooth $0\le\chi\le1$ supported inside $E_{D_i}$,
+take its variational harmonic lift $h_i$ on $C_i$. In the tested
+identity above the boundary moment is now
+$\int\chi v\,d\Re(a\mu)$: subtract the compactly zero-extended
+$\mathbf1_{C_i}\Re(aU_i)$ from the zero-filled native phase, as
+in the proof of Theorem~\ref{thm:optical-list}. The shifted energy
+can use $h_i v$ since $(\chi-h_i)v\in H^1_0(C_i)$. The two
+integrations by parts are valid there. In particular $u_i=\Re(aU_i)$
+is bounded with bounded native gradient, and $h_i u_i\in H^1_0(C_i)$
+by first truncating $u_i$ away from zero and then using the bounded
+lift and $u_i\nabla h_i\in L^2$. Constant components of $h_i$
+cause no contribution to its gradient estimate. Thus the absolute
+moment is at most $A_{2R}\|u_i\|_{L^2(C_i)}\|f\|_2$. For fixed
+smooth $f$, the potential $v$ is smooth and bounded on the frontier,
+so the same bound passes by $L^1(|\mu|)$ approximation to each
+measurable ownership weight of that theorem. These weights sum to
+$L-s$ almost everywhere for $|\mu|$. Summing before taking the
+dual norm gives the displayed inequality.
+
+For every subfamily of at least two distinct candidates the filled
+union contains a discrepancy component of measure at least $2v_k$,
+by the same two-sign argument. Thus, for each fixed $|a|=1$, put
+\[
+ t_a(D)=A_{2R}\|\Re(aU_D)\|_{L^2(H_F\cap E_D)}
+                              /\sqrt{b_F(2v_k)} .
+\]
+Whenever $2v_k\le |B_R|$, the entire connected list satisfies
+$\sum_D(1-t_a(D))_+\le1$. Apply the preceding inequality to the
+subfamily with $t_a(D)<1$; for one or zero labels the bound is
+immediate. For example a common upper bound $t_a(D)\le t_*<1$
+gives at most $\lfloor1/(1-t_*)\rfloor$ connected labels. An upper
+envelope of the attainable native phase amplitudes in the hidden
+region, or forward fields of specified candidates, can supply these
+upper controls. For an unrestricted unknown inner obstacle the
+outgoing angular norm alone does not supply that upper estimate
+in this argument.
+
+Disjoint changed material components have individual costs even when
+their separate angular sources vanish. Let $V_j$ be the connected
+component interiors of a verified $W$ and $q_j$ its exterior
+conormal on $\partial V_j$. Specify
+\[
+ e_j(a)=A_{\operatorname{diam} V_j}^{-2}
+       \|G^+*(\Re(aq_j)\,dS_{\partial V_j})\|_{L^2(V_j)}^2 .
+\]
+This real quadratic form is positive definite. An interior-zero
+single layer has zero trace and therefore vanishes in the connected
+exterior of $\overline V_j$ by outgoing Dirichlet uniqueness. Its
+normal jump is then zero. Vanishing of $\Re(aq_j)$ on the whole wall
+would give zero Cauchy data to $\Re(aU_W)$ on a native exterior
+patch, which contradicts its nondecaying incident standing wave
+when $a\ne0$. For a candidate $K\subset W$, let $I(K)$ consist
+of the components not wholly retained as material. A proper filling
+is strictly buried in its component by nested contact. Apply the
+tested identity separately on each changed $V_j$ with its own
+outer layer, also for an empty local filling (then $h=1$). The
+disjointness of the gaps gives
+\[
+       \sum_{j\in I(K)}e_j(a)
+          \le\int_{W^\circ\setminus K}|\Re(aU_K)|^2 .
+\]
+If $M_a$ bounds this latter energy over the candidate class and
+$p_j$ bounds the number of distinct proper local fillings on $V_j$,
+the sublist has size at most
+$\sum_{I:\,\sum_{j\in I}e_j(a)\le M_a}\prod_{j\in I}p_j$,
+including the empty change set. The inequality can simultaneously
+be imposed for every available real phase.
+
+A finite upper control can also use measured Cauchy data around a
+region with unknown inner material. Suppose disjoint smooth guards
+$J_j$ contain that material with clearance, the phase is fixed by
+continuation on their outside and collars, and
+$\lambda_1(J_j)>k^2$. For its real Cauchy data $(b_j,c_j)$, outward
+from $J_j$, let $v_j$ be the regular interior Helmholtz lift of $b_j$.
+For any passing filling extend the actual phase $u$ by zero into
+its material. Then
+\[
+ \|u\|_{L^2(J_j)}
+ \le \|v_j\|_{L^2(J_j)}+
+ \left(\frac{\int_{\partial J_j}b_j(c_j-\partial_\nu v_j)}
+ {\lambda_1(J_j)-k^2}\right)^{1/2}.
+\]
+Indeed the difference belongs to $H^1_0(J_j)$, its shifted energy
+is precisely the boundary numerator by the two Green identities
+and zero trace on the hidden wall, and the denominator is the
+coercive spectral gap. A negative numerator rules out that filling.
+Adding the squared guard bounds and the known exterior portion of
+the phase mass supplies the right-hand upper input above. This
+conditional estimate uses the outer Cauchy evaluations at the same
+frequency and incidence.
+
+\subsection{The weighted charge formula in a nested annulus without common zero arcs}
+
+Let $D\Subset W^\circ$ be matching connected planar physical solids
+with $C^2$ Jordan walls. Write $C=W^\circ\setminus D$, $U=U_D$,
+$J=\Im(\bar U\nabla U)$ and $\nabla\psi=RJ$ for the positive quarter
+turn $R$. Suppose the open shell contains no common zero arc.
+Let $h_o,h_i$ be the outer and inner wall heights, respectively,
+and $q_z$ the counterclockwise degree at an isolated common zero.
+Assume initially that winding of one sign occurs only finitely often.
+Only the charged zeros $q_z\ne0$ need be listed; under this sign
+hypothesis their number and absolute charge are both finite by Theorem~\ref{thm:signed-vortex-shell-index}.
+Let $m_o,m_i$ be the counterclockwise degree on zero-free parallels
+sufficiently close to the outer and inner walls, respectively. Then
+$m_o-m_i=\sum_zq_z$. For every regular nonwall stream height $t$,
+\[
+ \sum_{L\subset\{\psi=t\}}|\deg(U/|U|,L)|
+ =S(t):=\sum_{\psi(z)>t}q_z
+       -m_o\mathbf1_{h_o>t}+m_i\mathbf1_{h_i>t}.
+\]
+Here $L$ ranges over the connected level curves. On every nonempty
+regular level the integer $S(t)$ is positive. For any continuous
+$g$ on the range of $\psi$ and any primitive $G'=g$, one has the
+identity
+\[
+ \int_{C\cap\{|U|>0\}}g(\psi)
+                      \frac{|J|^2}{|U|^2}\,dx
+ =2\pi\left(\sum_z q_zG(\psi(z))-m_oG(h_o)+m_iG(h_i)\right).
+\]
+In particular the pushforward of the phase energy by the stream
+has density $2\pi S(t)$.
+
+Indeed all common zeros are isolated in $C$ by the real analytic
+local nodal structure, hence form a countable set. A wall collar
+beyond the finitely many charged points has arbitrarily close
+regular geometric parallels missing all common zeros, by excluding
+their countably many distance values. Any two such parallels
+enclose in their compact annulus only finitely many zeros, all of
+degree zero; hence the two degrees agree. The same argument across
+the whole shell proves total charge balance.
+
+For $t$ regular and distinct from the two wall heights,
+$\{\psi=t\}$ is compact in $C$. It is a finite union of regular
+circles and $U$ is nonzero there because $J\ne0$. The current
+orients each circle with the superlevel on its left, and in that
+orientation the phase advance is strictly positive since
+$d\arg U(J)=|J|^2/|U|^2$. Trim both ends of $C$ with zero-free
+parallels sufficiently close that $\psi-t$ has the strict wall
+sign throughout the removed collars and all charged points remain.
+Applying degree on the trimmed superlevel, the oriented outer
+parallel contributes $m_o$ if $h_o>t$ and the inner parallel
+contributes $-m_i$ if $h_i>t$. All the other boundary curves are
+oriented by $J$, which proves the first identity. Sard's theorem
+applies on an interior compact exhaustion; critical heights
+therefore form a null set. At critical points the energy density
+is zero if $U\ne0$ and the countable common zero set can be omitted.
+Coarea with $|\nabla\psi|=|J|$ yields
+$2\pi\int g(t)S(t)\,dt$ for the energy moment, since the phase
+increases by $2\pi|\deg|$ along each regular circle. Integration
+of the finite step function using total charge balance gives the
+second identity.
+
+There is a local form without any finiteness assumption on the
+positive or negative vortices. Define $N(t)$ by the actual sum of
+absolute streamline windings on each regular nonwall level, including
+zero on an empty level. For regular $s<t$ in the same connected
+component of $\mathbb R\setminus\{h_i,h_o\}$,
+\[
+     N(s)-N(t)=\sum_{s<\psi(z)<t}q_z .
+\]
+The closed height slab is compact in $C$, so it contains finitely many
+zeros even when both signs accumulate at a wall. Apply degree to the
+region $s<\psi<t$; $J$ orients its lower level with the region on its
+left and its upper level with the region on its right. The previous
+coarea argument remains valid and shows that the pushforward density
+is $2\pi N(t)$ globally, with $N\in L^1$. On the height intervals
+above and below both walls a reference $N=0$ can be taken beyond the
+stream range. In the interval strictly between different wall heights,
+one reference regular level supplies its integer constant. These
+slab formulas and the measured lower bound for the phase energy
+below apply even when the separate unweighted wall-parallel degrees
+have not been shown to stabilize.
+
+For a quantitative necessary condition at the prescribed incident
+column, let $\tau_C$ be the minimum of
+\[
+ \int_{f^2+g^2>0}\frac{|f\nabla g-g\nabla f|^2}{f^2+g^2}
+\]
+over orthonormal pairs $f,g$ in the real Dirichlet eigenspace of
+$C$ at $k^2$. The nonnegative integral is lower semicontinuous by
+finite-dimensional compactness, interior convergence and Fatou,
+and any vanishing minimum would force constant phase on a ball
+and linear dependence by unique continuation. Thus $\tau_C>0$.
+For the physical quadrature pair write its two-by-two coefficient
+matrix relative to an orthonormal basis of its own real span.
+The current scales by the determinant, while $|U|^2$ is at most
+the squared largest singular value times the original modulus
+squared. Thus its phase energy is at least $\tau_C$ times the
+smallest physical quadrature mass. With the measured spatial field
+$P_a$ of Theorem~\ref{thm:nested-real-probe-mass}, the finite-charge case gives
+\[
+ \sum_z q_z\psi(z)-m_oh_o+m_ih_i
+ \ \ge\ \frac{\tau_C}{2\pi(1+k\operatorname{diam}W)^2}
+                    \min_{|a|=1}\int_{W^\circ}|P_a|^2\,dx>0 .
+\]
+This uses the original real phases from one incident traveling wave.
+For arbitrary vortex counts the same lower bound applies to
+$\int N(t)\,dt$. In particular, in the vortex-free case with no
+intermediate common zero arc the left side of the displayed inequality
+reduces to $|m_i|\,|h_o-h_i|$. This bounds the necessary stream-height
+difference using the original prescribed plane wave and the proposed
+annulus.
+
 \begin{thebibliography}{99}
 \small\raggedright
 \bibitem{MM} J. W. Moon and L. Moser,
