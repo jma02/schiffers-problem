@@ -19192,6 +19192,445 @@ each pairwise intersection of planes is exactly that line. Thus the
 same ball distinguishes \emph{every} radiating phase of each owner
 from \emph{every} real phase of either of the other two.
 
+\section{Counting enclosing walls on one forward line}
+
+Use the direction $d$ of the prescribed traveling wave and the
+normalization $U^s(r\omega)=r^{-\alpha}e^{ikr}(F(\omega)+O(r^{-1}))$,
+where $\alpha=(n-1)/2$. Fix a verified connected obstacle $K$, put
+$h=\max_{x\in K}d\cdot x$, and take $p$ on the plane $d\cdot p=h$.
+The line function used below is
+\[
+       f_p(z)=e^{-ik(h+z)}U_K(p+zd)\qquad (z>0).
+\]
+It is specified by the measured field in the forward half-space.
+For $\Re z>0$ use the branch of $z^{-\alpha}$ positive on the real axis,
+and put
+\[
+ L(z)=\sum_{\substack{j\ge1\\j\alpha\le1}}
+       \frac{(-1)^{j+1}}{j}F(d)^j z^{-j\alpha}.
+\]
+In dimension two this subtracts both $F(d)z^{-1/2}$ and the logarithm's
+quadratic term $-F(d)^2/(2z)$.
+
+\begin{theorem}\label{thm:forward-line-enclosures}
+There are $p$ on this plane and $\delta>0$, obtainable from $K$ and
+its native field, such that every strictly enclosing connected match
+contains $p+\delta d$ in its interior. For $0<\sigma<\delta$ choose
+a vertical line on which $f_p$ has no zeros. The number $s$ of
+distinct such enclosing walls satisfies both bounds
+\[
+ \begin{split}
+ s&\le -\frac1{2\pi}\int_{\mathbb R}
+       \Re\frac{f_p'(\sigma+it)}{f_p(\sigma+it)}\,dt,\\
+ s(\delta-\sigma)&\le \frac1{2\pi}\int_{\mathbb R}
+      \bigl(\log|f_p(\sigma+it)|-\Re L(\sigma+it)\bigr)\,dt .
+ \end{split}
+\]
+Both integrals converge absolutely. In particular a zero first bound,
+or a second integral divided by $2\pi$ at most $\delta-\sigma$,
+excludes every strict enclosure. Enclosing walls may cross one another.
+\end{theorem}
+\begin{proof}
+Take a supporting point $x\in\partial K$ with outward normal $d$.
+The one-sided expansion of a nonzero real native phase there has a
+nonzero leading homogeneous harmonic polynomial $P$. Choose $v$
+with $d\cdot v>0$ and $P(v)\ne0$. A sufficiently short segment
+$x+tv$, $0<t\le\epsilon$, is fluid and this phase does not vanish
+on it. Since a strictly enclosing matching wall has zero trace of
+$U_K$ and contains $x$ on its inside, it contains the entire segment
+on its inside. Set $\delta=\epsilon d\cdot v$ and
+$p=x+\epsilon v-\delta d$. Any certified such segment supplies the
+two parameters; its choice does not refer to an enclosing candidate.
+
+For every enclosing wall take its last point on the forward ray
+from $p+\delta d$, and denote its coordinate from $p$ by $t_j>\delta$.
+It is a real zero of $f_p$. At a shared endpoint the outgoing ray is
+in the unbounded common exterior of the owners meeting there. Distinct
+connected owners have different unoriented tangent planes by the
+common hemisphere and equal-normal contact results of
+Section~\ref{sec:joint-frontier}. The native field $U_K$ is analytic
+in the whole ball there and vanishes on each wall. If the zero on the
+line has order $l$, choose a real phase of $U_K$ whose restriction
+has order $l$ (the nonzero exponential factor preserves the complex
+order). Its first nonzero ambient Taylor polynomial has degree at
+most $l$ and vanishes on every one of those tangent planes. Their
+distinct linear factors therefore number at most $l$. Thus all the
+$t_j$ can be counted with the actual line multiplicities.
+
+The outgoing layer of the known native conormal gives a holomorphic
+continuation of $f_p$ to $\Re z>0$. For a source point $y$ the
+complex distance is
+\[
+ r_y(z)=\sqrt{(z+d\cdot(p-y))^2+|(p-y)_\perp|^2},
+\]
+with the square root of positive real part. Its branch points
+are outside the open half-plane, since $d\cdot(p-y)\ge0$.
+Uniformly for $y$ on the compact wall and large $|z|$ in
+$\Re z\ge\sigma>0$, one has
+$r_y=z+d\cdot(p-y)+O(z^{-1})$. The outgoing Hankel expansion in this
+sector gives
+\[
+                   f_p(z)=1+F(d)z^{-\alpha}
+                                      +O(|z|^{-\alpha-1}).
+\]
+The coefficient is the ordinary forward far field by evaluation on
+the positive real axis. The expansion follows also for differentiated
+kernels, or by Cauchy's formula on proportional small circles in the
+large-$|z|$ sector of the same branches. See
+\href{https://dlmf.nist.gov/10.17.E5}{DLMF, Eq.~10.17.5}.
+In particular $f_p$ has only finitely many zeros on each closed
+shifted half-plane and admissible choices of $\sigma$ exist.
+
+For these zeros $a_j$ in $\Re z>\sigma$, repeated by multiplicity,
+the argument principle on the right half-disk gives
+the first integral equal to their number: the vertical edge is
+traversed downwards and the large semicircle contributes zero.
+For the second identity divide $f_p e^{-L}$ by
+\[
+             \prod_j\frac{z-a_j}{z+\overline{a_j}-2\sigma}.
+\]
+The quotient has a holomorphic logarithm tending to zero at infinity.
+For some $\eta>0$ it is
+$2\sum_j(\Re a_j-\sigma)/z+O(|z|^{-1-\eta})$ there
+\emph{after taking the logarithm}. Indeed $L$ removes all
+nonintegrable terms of $\log f_p$. Each factor of the product has
+unit modulus on the vertical line. Contour integration of this
+logarithm shows that the second integral divided by $2\pi$ is
+exactly $\sum_j(\Re a_j-\sigma)$. It pays at least
+$\sum_{j=1}^s(t_j-\sigma)$ for the real last hits, which is strictly
+greater than $s(\delta-\sigma)$ when $s>0$.
+\end{proof}
+
+This counts distinct enclosing material components even if they
+occur in disconnected rivals. Indeed if an owner $H$ has a component
+$W$ strictly enclosing the connected $K$, then $E_H\subset E_K$ and
+$U_H=U_K$ throughout connected $E_H$. The native field of $K$ is
+therefore zero on all of $\partial W$ and solves the scattering
+problem for $W$ alone. An owner retaining $K$ as a whole component
+and adding material elsewhere makes no such strict enclosure.
+
+One can also remove nonreal zeros from the counting test. The
+construction gives $f_p(\delta)\ne0$. For $\epsilon>0$ count the
+winding of $f_p$ on the positively oriented boundary of
+$\{\Re z>\delta,\ |\Im z|<\epsilon\}$, closing it on the right where
+$f_p$ tends to one. Use widths with zero-free boundary. The minimum
+of these nonnegative integers is exactly the number of positive
+real zeros beyond $\delta$, with their multiplicities. In fact there
+are only finitely many zeros on $\Re z\ge\delta$, so every
+sufficiently small admissible width already gives this number.
+Thus a zero winding on a single such strip certifies the absence of
+strictly enclosing connected rivals even when there are nonreal
+zeros farther from the line.
+
+The same argument counts distinct whole components that are the first
+hits from infinity of \emph{arbitrary} candidates along the line at
+coordinates $t>\delta$, provided $d\cdot p$ supports a known compact
+convex carrier of the measured continuation. Near each last hit the
+native field of that owner agrees with the continued field on its
+fluid side by continuation from the free ray. The common-component
+contact lemma identifies any repeated plane.
+In particular one may use the least convex carrier $C_F$ of
+Section~\ref{sec:convex-support-count}. For every $\sigma>0$ cut off
+the continued scattered field to zero on a small neighborhood of $C_F$,
+leaving it unchanged beyond a slightly larger compact neighborhood
+lying behind $d\cdot x=d\cdot p+\sigma$. Its Helmholtz source is
+smooth and compactly supported. The same kernel argument on a
+slightly larger half-plane gives the holomorphic continuation and
+the same coefficient $F(d)$ on each shifted half-plane.
+
+Choose $p$ on the forward support plane of $C_F$ at which the germ
+from the open half-space has no full-ball extension. Such a point
+exists by Theorem~\ref{thm:convex-support-curvature}. Every candidate
+meets the closed ray $p+[0,\infty)d$. Otherwise a tube from infinity
+and a free ball at $p$ would give the missing extension. Thus the
+positive real zeros, counted with their actual orders, cover all
+connected candidates whose last hit is strictly beyond $p$.
+For candidates with last hit at $p$, all native leading polynomials
+for a fixed real phase coincide: the common exterior has an open
+interior tangent cone there and all native germs agree in it.
+All tangent planes divide that polynomial. In particular the
+number of distinct endpoint components is bounded by
+\[
+ b_0=\sup\bigl(\{0\}\cup\{m\in\mathbb N:
+                    |f_p(t)|=O(t^m)\text{ as }t\downarrow0\}\bigr).
+\]
+Indeed use the lower of the two phase orders, observed from an
+endpoint owner's fluid along the ray. Summing $b_0$ and the positive
+real zero multiplicities bounds the number of connected candidates,
+and bounds the minimum number of distinct components hitting the
+whole list. In particular if this sum equals one, all candidates
+share one fixed whole component. These endpoint counts can be
+infinite. The contour bounds were made on $\sigma>0$ and need no
+boundary integrability at the support plane.
+For the endpoint contribution one can always use the finite normal
+count of Theorem~\ref{thm:terminal-contacts}, taking its upper
+half-space direction and its incoming direction both equal to $d$.
+
+There is also a finite real-path count for an enclosing replacement
+of a component $K$ of a verified array when common material lies ahead
+of it. Start a short nonzero segment in a free outside collar of $K$,
+as in the proof, ending at $x$. Every replacement by a strictly
+enclosing zero wall contains $x$. In the original connected fluid
+join $x$ to a point beyond the compact hidden set by a polygonal path.
+Its vertices can be chosen off the native zero set by an arbitrarily
+small perturbation within the open fluid. No segment is identically
+zero and its trace is analytic through both closed endpoints, so
+there are finitely many line zeros. Every enclosing wall meets the
+path. The same tangent-factor count bounds their total number by
+the sum of the real zero orders on the segments: two such native
+walls with a common tangent germ agree as entire compact walls
+by the sheet propagation of Section~\ref{sec:sheet-rank}. This
+test on the original wave allows arbitrary common components.
+
+\section{Radiation from the two buried walls at a crossing}
+
+Let $D,K$ be two physical $C^2$ candidates, $X=D\cap K$, and use
+the raw intersection charge $r$ of Theorem~\ref{thm:raw-overlap-energy}.
+Keep the ownership convention there and separate the contributions
+of the two obstacles, writing $r=r_D+r_K$. In particular on a pure
+buried $D$ face the density is the full native $D$ conormal, with
+the normal pointing out of $D$. For real phase vectors put
+\[
+ R(a,b)=\widehat{r_{D,a}+r_{K,b}}(k\,\cdot),\qquad
+ N=\ker_{\mathbb R}R,\qquad M(a)=R(a,a).
+\]
+For any component $Q$ of the common fluid, including the unbounded
+component $O$, put $L_Q=\{(a,b):u_{D,a}=u_{K,b}\text{ on }Q\}$.
+Each native pair is independent, so $L_O$ is the diagonal in
+$\mathbb R^2\oplus\mathbb R^2$ and both projections on any $L_Q$
+are injective.
+
+\begin{theorem}\label{thm:buried-owners-rank}
+At any transverse junction of the two walls, both projections on $N$
+are injective. Every nonzero $(a,b)\in N$ has the same native order
+and the same leading spatial harmonic polynomial on the two sides.
+An irrational dihedral angle at even one transverse junction
+therefore forces the four real buried-wall angular columns to be
+independent.
+
+At an exposed crossing their rank is at least three unless
+$N=\{(a,a):a\in\mathbb R^2\}$. At such a crossing, if a nonzero prescribed phase has
+$M(a)=0$, then $N$ is contained in the diagonal, so the rank is
+exactly $2+\operatorname{rank}_{\mathbb R}M$.
+
+If $M=0$ on both prescribed phases, any bounded common-fluid pocket
+on which the two real phase spaces coincide has $U_D=U_K$ there in
+the original coefficients. The same conclusion holds if just one
+nonzero real phase of one owner is proportional to the same prescribed
+phase of the other owner on that pocket. Consequently the full
+measured column can be carried by the pockets alone only if at least
+one radiating pocket has two different real phase spaces and no such
+proportional phase.
+\end{theorem}
+\begin{proof}
+For $(a,b)\in N$ the single layer $v=G_k^+*(r_{D,a}+r_{K,b})$ is
+real by the angular formula and zero throughout the connected exterior
+$E_D\cup E_K$ by Rellich. It belongs locally to $H^1$, is continuous,
+and is a zero-trace Dirichlet solution in $X^\circ$, by the truncation
+argument of Theorem~\ref{thm:raw-overlap-energy}.
+In a transverse chart let $Q$ denote the component on its
+common-fluid sector. Assemble a field $V$ on the other three sectors
+using $v$ on the simultaneous material, $u_{D,a}$ on the fluid of
+$D$ inside $K$, and $u_{K,b}$ on the fluid of $K$ inside $D$.
+It is homogeneous throughout this connected local sector: the source
+of the zero-filled native phase on a buried face is the negative of
+the source of $v$ there. In particular if either coefficient vanishes,
+continuation through this sector makes the other native phase vanish
+on an open set, forcing its coefficient to vanish.
+
+Here is the comparison at its corner, even when the two traces on the
+$Q$ faces are nonzero. At the junction $x$ set
+$m(s)=s^{-n/2}\|V\|_{L^2(B_s(x)\setminus\overline Q)}$ locally.
+Each private subcone gives $m(s)\ge c_i s^{o_i}$ from its native
+boundary expansion of order $o_i$. Along some $s_j\downarrow0$ the
+ratios $m(2s_j)/m(s_j)$ are bounded: otherwise iteration on dyadic
+scales contradicts either power lower bound. Scale about $x$ and
+normalize by $m(s_j)$. The local $L^2$ mass of $v$ on $B_{2s_j}$
+is bounded by the mass of $V$ there on the three sectors; Dirichlet
+Caccioppoli bounds its rescaled $H^1$ norm on $B_{3/2}$. Each scaled
+native zero extension is bounded there in $H^1$ by its own gradient
+expansion and its private lower bound. These three extensions sum to
+$V$ off $Q$. They thus have a strongly $L^2(B_1)$ convergent
+subsequence whose limit has unit mass on the limiting complementary
+sector, since its boundary is null. The limit is harmonic in its
+connected interior. On the private $D$ subcone it is a nonnegative
+multiple of the leading polynomial of $u_{D,a}$; a zero multiple
+would make the limit zero everywhere in the sector. The other private
+subcone likewise has nonzero multiple. The two orders consequently
+agree, their common normalization factor is the same, and continuation
+identifies the two polynomials. Each tangent plane divides this one
+polynomial. Odd reflection in its two zero planes permutes the finite
+set of its linear factors, which excludes an irrational dihedral angle.
+
+Suppose now that $N\cap L_Q$ contains a nonzero pair $(a,b)$. Glue its
+common phase in $Q$ to its three-sector solution $V$. Across each open
+$Q$ face this is one native phase through the face. The seam has
+locally zero $H^1$ capacity, so this is an ambient analytic Helmholtz
+solution vanishing on both whole wall germs. On the seam away from the
+exceptional set of dimension at most $n-3$ in
+Section~\ref{sec:sheet-rank}, both walls are analytic sheets.
+The two full complex native fields therefore extend to a ball there
+by analytic Dirichlet regularity. For any other pair in $N$, the two
+corresponding extended phases agree with its three-sector solution
+by continuation from their private subcones. They agree on the ball,
+and hence on all of $Q$. This proves $N\subseteq L_Q$.
+If both $N$ and $L_Q$ have dimension two, both are graphs of
+invertible coefficient maps. Choose a $D$ phase of maximal order
+at the junction. Its corresponding $K$ phases under the two maps have
+that same order and symbol, using the three-sector comparison for $N$
+and the common-fluid subcone for $L_Q$. This is also the maximal
+$K$ order, since $L_Q$ is a full graph. The difference of the two
+$K$ phases would have higher order, so is zero. This supplies the
+needed nonzero pair in $N\cap L_Q$ and proves equality of the two
+graphs. At an exposed junction take $Q=O$ in these conclusions.
+Rank-nullity now gives the two rank assertions.
+
+For the final assertion take a pocket with a nonzero common real
+phase germ, allowing arbitrary coefficients on the two owners.
+It has at least one transverse junction. Indeed the moving-slice
+proof of Theorem~\ref{thm:joint-hemisphere} applies to this pocket:
+the slice component and the segments to its rescaled wall stay in
+the component of the incoming point, so its shared scalar vanishes
+on both faces. This excludes opposite normals. With equal oriented
+normals its connected local epigraph is in the same pocket. The
+common leading symbol has nonzero normal derivative on some open
+tangential cone, forcing coincidence of the graphs on a patch
+there. The patch argument of Lemma~\ref{lem:patch} uses just this
+shared scalar on the epigraph and propagates the coincidence along
+the whole component. Without transverse junctions the boundary of
+the bounded pocket would therefore be a compact smooth hypersurface
+with each connected component a whole native wall. Its outer
+separating component has the pocket on its bounded side, which is
+also that owner's material side, an impossibility.
+
+If $M=0$, the diagonal is in $N$, and its dimension is already two.
+On a full-plane pocket the two graphs coincide at its transverse
+junction, so its native fields agree in the prescribed coefficients.
+If merely $u_{D,a}=\lambda u_{K,a}$ there for $a\ne0$, comparison
+of the nonzero leading symbols in the pocket and on the private
+sides forces $\lambda=1$. Again $N\cap L_Q\ne0$ gives
+$N\subseteq L_Q$. An agreeing pocket has zero angular contribution
+by Theorem~\ref{thm:joint-pocket-angular-independence}; the scattering
+pattern of a nonempty obstacle for the prescribed plane is nonzero.
+\end{proof}
+
+In particular if the two measured real angular moments have rank one,
+the raw-intersection moments also have rank one for every pair. Its
+nonradiating measured phase is the same nonzero entire scalar on both
+native exteriors. The pocket decomposition then gives zero raw
+moment in that phase. If both raw moments vanished, every pocket would
+have that same prescribed common scalar and hence no angular
+contribution by the theorem. This contradicts the measured pattern.
+The assertion also holds when there are no pockets, since the raw
+moment is then the measured moment.
+
+There is a further consequence directly inside an isolated crossing.
+Suppose both raw moments vanish and $D,K$ are connected. The two
+private materials
+\[
+                A=D\setminus K^\circ,\qquad B'=K\setminus D^\circ
+\]
+are compact Dirichlet realizations of the original complex datum
+with connected exteriors and disjoint interiors. They are strict
+subsets of the respective owners. Indeed put $v=G_k^+*r$; it vanishes
+off $X$ and on its frontier. The globally $H^1_{\rm loc}$ fields
+$T_D+v$ and $T_K+v$ vanish on $A$ and $B'$ and have the original
+incident and outgoing parts near infinity. Their sources, with the
+material-to-fluid convention, are $q_D-r$ and $q_K-r$. The first
+vanishes in $E_D$ and in $K^\circ$, since there the buried $D$
+conormal cancels; these two open sets form the exterior of $A$.
+They are connected and intersect because $K$ has private material.
+The same argument works for $B'$. Continuity and signed truncation
+give the zero Dirichlet trace also on thin parts of the compact sets.
+At a transverse switch each private material has a corner. For
+entirely transverse wall intersections these sets are regular closed;
+a coincident patch can leave a thin screen in the general case.
+Thus this construction explains precisely where a direct attempt
+to produce a third smooth candidate from a silent overlap encounters
+a boundary regularity obstruction.
+
+More generally $q_D-r$ and $q_K-r$ are supported on the respective
+private boundaries, even when $r$ radiates. Each has angular column
+$N_a-M(a)$ in phase $a$. Both also have the same signed energy
+matrix
+\[
+ E^{\rm private}_{ab}=E^{\rm data}_{ab}
+       -\langle r_a,h_b\rangle-\langle r_b,h_a\rangle+E^X_{ab}.
+\]
+This follows by expansion using $K_0*q_{D,b}=h_b-T_{D,b}$ and
+$T_{D,b}=0$ on $X$, and likewise for $K$. The capacity estimate of
+Theorem~\ref{thm:raw-overlap-energy} therefore applies separately on
+each private boundary with this matrix and column. In particular
+both private materials must carry the full measured moment and its
+full signed energy in every raw-null phase.
+
+Finally, allowing an arbitrary compact distribution on $X$ cannot
+cancel any nonzero linear combination of the bounded-pocket columns
+of Theorem~\ref{thm:joint-pocket-angular-independence}. Indeed the
+added source is absent on \emph{both} connected native exteriors.
+For a zero total angular moment, the two zero-filled pocket formulas
+in the proof of that theorem still hold separately on those exteriors
+by continuation. On each pocket their equality forces the two assigned
+phases to agree and hence the pocket moment to vanish individually.
+This holds also after complexification. For any finite selection of
+pockets the angular rank of the four separated buried columns together
+with their pocket columns is consequently
+$\operatorname{rank}R+\sum_Q(4-\dim L_Q)$.
+
+\paragraph{An exact check of the forward-line exclusion.}
+As a check with a physical incident plane, take a three-dimensional
+sound-soft ball of radius $2$ and $k=1$. No strictly enclosing
+connected obstacle, of any size or shape, gives its column.
+It suffices to prove that the native complex field has no zero on
+the positive axis beyond the front pole. Write $s=2/r\in[0,1]$ on
+this axis, $c_l=j_l(2)/(j_l(2)+iy_l(2))$, and
+$a_{lm}=(l+m)!/(4^m m!(l-m)!)$. The plane-wave spherical expansion
+and the outgoing spherical Hankel polynomial give the demodulated field
+\[
+ f(s)=1+\frac i2\sum_{l\ge0}(2l+1)c_l
+                   \sum_{m=0}^{l}a_{lm}i^m s^{m+1},\qquad f(1)=0.
+\]
+Here the Dirichlet wall fixes the coefficient of each spherical
+harmonic and all Legendre factors on the axis equal one.
+See \href{https://dlmf.nist.gov/10.49}{DLMF, \S10.49} and
+\href{https://dlmf.nist.gov/10.60}{\S10.60}.
+Subtract $f(1)$ before truncating and divide by $1-s$.
+The contribution $g_8$ of $0\le l\le8$ to $g=f/(1-s)$ is obtained
+by replacing $s^{m+1}$ in the sum by $-(1+s+\cdots+s^m)$.
+For the degree-eight Bernstein coefficients $b_i$ of
+$\Re g_8+\Im g_8$, in increasing order of $i$, one obtains
+\[
+ (\lfloor1000 b_i\rfloor)_{i=0}^8
+   =(999,1146,1242,1284,1267,1190,1057,873,646).
+\]
+For reproducibility, bracket $\sin2,\cos2$ by their alternating
+Taylor sums through terms $j=14,15$ with the constant or linear term
+indexed by $j=0$. Use $j_0=\sin2/2$,
+$j_1=\sin2/4-\cos2/2$, $y_0=-\cos2/2$,
+$y_1=-\cos2/4-\sin2/2$ and the recurrence
+$u_{l+1}=(2l+1)u_l/2-u_{l-1}$. Form
+$c_l=(j_l^2-ij_ly_l)/(j_l^2+y_l^2)$ by rational interval arithmetic.
+If $b(s)=\sum_t b'_t s^t$, its coefficient $b_i$ is
+$\sum_{t\le i}b'_t\binom it/\binom8t$.
+
+The discarded complex tail is less than $0.007$ uniformly.
+Indeed the alternating series gives $|j_l(2)|\le2^l/(2l+1)!!$.
+Since $y_2<y_1<0$ and $|y_2|>1/2$, the recurrence gives
+$|y_l|\ge(2l-3)!!/2^{l-1}$ for $l\ge2$ by induction.
+The descending coefficient ratios give
+$\sum_m a_{lm}\le e^2a_{ll}=e^2(2l-1)!!/2^l$.
+Bounding $1+s+\cdots+s^m$ by $l+1$ gives
+\[
+ \|g-g_8\|_\infty
+ \le\frac{e^2}{4}\sum_{l\ge9}
+     \frac{(2l-1)(2l+1)(l+1)2^l}{(2l+1)!!}<0.007,
+\]
+since the successive term ratio is $2(l+2)/((2l-1)(l+1))<1/5$.
+The Bernstein basis is nonnegative and sums to one. Consequently
+$\Re g+\Im g>0.64-2(0.007)>0$ on $[0,1]$. This excludes an
+enclosing wall by its compulsory real hit, without interpreting
+a rounded contour integral as an integer.
+
 \begin{thebibliography}{99}
 \small\raggedright
 \bibitem{MM} J. W. Moon and L. Moser,
