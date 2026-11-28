@@ -18120,6 +18120,231 @@ obstacle excludes any global proper submatch. The final angular count
 is Theorem~\ref{thm:joint-pocket-angular-independence}.
 \end{proof}
 
+\section{Testing the wall sources left after a known contribution is removed}
+Let $Q=Q_1+iQ_2$ be the solid-outward conormal charge of a physical
+candidate or a Lipschitz matching finite join, in the convention
+$G_k^+*Q=p-U^0$, $p(x)=e^{ikd\cdot x}$. The normalized measured
+column is $B(\theta)=\widehat Q(k\theta)$. Suppose a known charge
+$s=s_1+is_2$ on its Dirichlet wall is subtracted, and put
+$r_a=Q_a-s_a$ for $a=1,2$. For example, $s$ can be the flux on
+known whole components or the flux times a bounded real cutoff
+on a verified wall patch. Take all surface densities in $L^2$;
+the two source supports may touch. Set
+\[
+  N_1(\theta)=\frac{B(\theta)+\overline{B(-\theta)}}2,\qquad
+  N_2(\theta)=\frac{B(\theta)-\overline{B(-\theta)}}{2i},\qquad
+  M_a(\theta)=N_a(\theta)-\widehat{s_a}(k\theta).
+\]
+Use $K=\Re G_k^+$, $Y=\Im G_k^+$ and real bilinear trace pairings.
+The entire fields
+\[
+ h_1(x)=\cos(kd\cdot x)+(Y*Q_2)(x),\qquad
+ h_2(x)=\sin(kd\cdot x)-(Y*Q_1)(x)
+\]
+are specified by the column: with standard angular area and
+$\kappa=\pi k^{n-2}/(2(2\pi)^n)$ one has
+$(Y*Q_a)(x)=\kappa\int_{S^{n-1}}
+ e^{ik\theta\cdot x}N_a(\theta)\,d\theta$.
+
+\begin{theorem}\label{thm:known-wall-remainder}
+The real symmetric matrix of signed energies of the remaining
+currents is
+\[
+ E^R_{ab}=\langle r_a,K*r_b\rangle
+ =\langle Q_a,h_b\rangle-\langle s_a,h_b\rangle
+  -\langle s_b,h_a\rangle+\langle s_a,K*s_b\rangle .
+\]
+Every entry is determined by $B$ and $s$. Let $A$ be a proposed compact
+support for both remaining currents, $c=\operatorname{cap}_{\sqrt2 k}(A)>0$.
+If $C_n k^{n-2}c<1$, it is necessary that for every
+$z\in\mathbb C^2$ and every $\theta\in S^{n-1}$,
+\[
+  (c^{-1}-C_nk^{n-2})
+       |z_1M_1(\theta)+z_2M_2(\theta)|^2\ \le\ z^*E^Rz .
+\]
+In particular $E^R$ must be positive semidefinite. Independently of
+capacity, each $a\in\mathbb R^2$ satisfying $a_1M_1+a_2M_2=0$ obeys
+$E^R a=0$ and the wall-trace identity
+\[
+          a_1(h_1-K*s_1)+a_2(h_2-K*s_2)=0
+\]
+on every verified part of the Dirichlet wall.
+\end{theorem}
+\begin{proof}
+On that wall $G_k^+*Q=p$, so $K*Q_b=h_b$ there. Expanding the
+real bilinear energy and using symmetry of $K$ gives the matrix.
+The only apparent unknown pairing $\langle Q_a,h_b\rangle$ uses
+the cosine or sine moment at $d$ and an angular integral:
+$\langle Q_a,Y*Q_j\rangle
+=\kappa\int\overline{N_a(\theta)}N_j(\theta)\,d\theta$.
+The cosine and sine pairings are $\Re N_a(d)$ and $-\Im N_a(d)$.
+For $q=z_1r_1+z_2r_2$ the real part of its Hermitian outgoing
+energy is $z^*E^Rz$. The coercivity and pointwise Fourier bound
+used to prove \eqref{eq:wall-budget-room-rejection}, before discarding
+the sign, give the asserted inequality after scaling.
+
+For an angular null combination the real charge $r=a_1r_1+a_2r_2$
+is nonradiating. Its outgoing layer is zero in the connected exterior
+by Rellich's lemma, and $Y*r=0$ everywhere by the angular formula.
+Thus $K*r$ has zero trace on the whole wall, which gives both the
+null vector of the matrix and the stated trace test.
+\end{proof}
+
+If $s$ removes the entire physical flux on one open portion of a
+smooth material wall and leaves the flux unaltered on another open
+portion of the same wall component, then $M_1,M_2$ must be real
+linearly independent. Indeed, a nonradiating real combination would
+continue as zero through the first gap into the whole connected
+solid interior. Its normal jump on the second portion would be
+zero, giving zero Dirichlet and Neumann data there for a native
+real phase. Unique continuation and the traveling incident plane
+force that phase's coefficients to vanish.
+
+At an isolated pair take $s$ to be the whole join conormal on the
+varying carrier $P$. Its remainder consists of the currents on the
+separated common material. A proposed shape $P$ must be supplied
+with the correct exterior collar germ. It is supplied by the known
+join or by any verified submatch of the proposed join: the connected
+outer collar of $P$ lies in the join's unbounded exterior. Likewise
+one accessible open part of this collar determines the germ throughout
+it by continuation. Applying the test at a shielded proposed carrier
+requires identifying the continuation from infinity.
+
+If $B-\widehat s(k\cdot)=0$ in this application, every common
+component has zero individual pattern. In fact the sum of their
+layers vanishes in the connected exterior of these separated full
+solids. Each individual layer extends through its own solid as the
+negative of the other, regular layers, agreeing in its exterior
+collar. The resulting entire outgoing continuation is zero. The
+local filling theorem therefore allows all these components to be
+removed with the original incident plane and the same far field.
+At an isolated pair, nonempty separated common material consequently
+requires a nonzero remaining pattern.
+
+A single verified candidate also supplies $s$ on a component a rival
+must own via a common exposed face. Whole-wall identification and
+continuation on its connected exterior collar give the same physical
+flux on the entire component. Subtraction there tests the possible
+support of the other currents without specifying a full rival join.
+For subtraction on only a patch, the proposed support must also
+cover all unremoved current on that wall.
+
+\begin{corollary}\label{cor:opposite-wall-energies}
+Consider a crossing of two connected candidates $D,K$ with filled
+join $W$. Divide the charge of each obstacle into the part on its
+exposed faces of $\partial W$ and the remainder on its buried wall.
+The exposed charge of $D$ and the buried charge of $K$ have the same
+two angular moments and the same real symmetric energy matrix.
+The buried charge of $D$ and the exposed charge of $K$ likewise have
+identical moments and energies. Thus a proposed division of the wall
+of one verified candidate gives separate tests of the possible supports
+of the other candidate's exposed and buried faces. No conormal of the
+other candidate is needed to apply either test.
+\end{corollary}
+\begin{proof}
+Write $a,c$ for the exposed and buried charges of $D$, and $b,e$ for
+those of $K$. In the notation of Theorem~\ref{thm:joint-room-synthesis}
+the switch edges have surface measure zero. The whole charges of
+$D,K,W$ are $a+c,b+e,a+b$, respectively, since their exterior fields
+agree on the exposed faces. They give the same measured column.
+Subtract $a$ from the first and third, and apply
+Theorem~\ref{thm:known-wall-remainder} to get equality for $c,b$.
+Subtract $b$ from the second and third to get equality for $e,a$.
+When both parts of a connected candidate wall have open patches,
+both pairs of real angular moments have rank two by the preceding
+open-patch argument. The proof also permits detached common components
+outside the varying carrier if their identical charges are subtracted
+in both comparisons.
+\end{proof}
+
+\section{Recovering the possible far fields from a bounded room}
+\label{sec:room-access}
+Fix the incident plane $p=e^{ikd\cdot x}$ throughout. Let $C$ be a fixed
+bounded connected open set and $m$ the real Dirichlet multiplicity of
+$k^2$ on $C$. Say a physical obstacle $D$ realizes $C$ if
+$C\subset E_D$ and both phases of $U_D$ restrict to $H^1_0(C)$.
+Every nonempty native discrepancy room of a matching pair has this
+property for its native obstacle. We can test a room even when the
+rest of the obstacle, including any common material, is unknown.
+
+\begin{theorem}\label{thm:room-access-patterns}
+Fix $x_0\in C$ and a path from $x_0$ to the exterior of a ball,
+together with the requirement that the path and the whole exterior
+of that ball be fluid. For obstacles realizing $C$ with this access,
+all possible far fields for the prescribed plane belong to a single
+complex affine space of dimension at most $\lfloor m/2\rfloor-1$,
+whenever there is a realization. A containing affine space with this
+bound is determined by the room modes and continuation along the
+specified path. Allowing arbitrary access gives a countable union of
+such spaces.
+
+If $m=2$ or $3$, the room and access permit at most one far field and
+only finitely many admissible obstacles, even when the far field was
+not prescribed. A bounded sequence of distinct admissible obstacles
+realizing this fixed room can accumulate in Hausdorff distance only at
+a compact set that separates $C$ from infinity.
+\end{theorem}
+\begin{proof}
+Continue the germ at $x_0$ of a real Dirichlet mode along the path,
+and require its terminal germ to extend single-valuedly to the entire
+exterior of the ball. Retain it if that real exterior field is
+$\Re(ap+v)$, where $a\in\mathbb C$ and $v$ is outgoing there.
+These conditions define a real subspace of the $m$-dimensional
+eigenspace. The pair $(a,v^\infty)$ for a retained mode is unique.
+Indeed $\Re(ap+v)=0$ in the far exterior forces $a=0$ by decay
+along the incident ray. A purely imaginary outgoing solution has
+zero far field, by evaluating its outgoing asymptotic at two
+radial phases, and then vanishes by Rellich uniqueness. Conversely
+$(0,0)$ forces the mode to vanish by continuation back to $C$.
+
+The real image $T$ of this injective linear assignment has dimension
+at most $m$. Its largest complex subspace $T\cap iT$ has complex
+dimension at most $\lfloor m/2\rfloor$. The two real modes
+$\Re U_D$ and $\Re(iU_D)$ supply $(1,F_D)$ and $i(1,F_D)$
+in $T$ for every realization with this access. Taking the slice
+with first coordinate one proves the affine bound. A fixed rational
+ball in $C$ about an initial point suffices for this argument.
+Rational polygonal paths from a fixed rational initial point in
+$C$ and integer outer radii give countably many access choices
+covering all realizations by connectedness of each native exterior.
+
+For $m\le3$ a nonempty slice is a singleton, and
+Theorem~\ref{thm:main} bounds its physical fiber. For a Hausdorff
+limit $K$ of a bounded sequence of obstacles realizing $C$,
+$K$ misses the open set $C$. If $C$ can reach infinity in
+$\mathbb R^n\setminus K$, take a compact path there to the exterior
+of a ball containing the sequence. It has positive clearance from
+$K$ and is free for every sufficiently late obstacle. The finite
+fiber for this one access precludes a sequence of distinct members.
+\end{proof}
+
+\begin{corollary}\label{cor:translated-room-trapping}
+Return to one fixed measured pattern $F$. Suppose $C+t_j$ are
+distinct translates of one room realized by physical candidates
+$D_j\in\F(F)$, allowing repeated $D_j$. If the aligned obstacles
+$D_j-t_j$ together leave $C$ accessible from infinity, their number
+is at most $\lfloor m/2\rfloor$. Thus any finite collection of more
+than this many aligned obstacles traps $C$ in a bounded component of
+their joint fluid. At multiplicity two or three this applies already
+to two distinct translations.
+\end{corollary}
+\begin{proof}
+After translating to $C$, multiply each translated field by
+$e^{-ikd\cdot t_j}$ to restore the same incident plane. Its far
+field is $e^{ik(\theta-d)\cdot t_j}F(\theta)$. These functions for
+distinct translations are complex linearly independent. The nonzero
+analytic factor $F$ can be canceled on an open aperture, so a
+relation would give a vanishing exponential sum on the sphere by
+analyticity. This sum is the far field, up to constants, of
+outgoing point sources at the distinct $-t_j$. Rellich uniqueness
+and continuation give zero away from those points, and the singularity
+at each point forces its coefficient to vanish. For a finite accessible
+collection choose one path to the common far exterior and apply
+Theorem~\ref{thm:room-access-patterns} to the independent pairs with
+first coordinate one. The assertion for an arbitrary accessible family
+follows by testing its finite subcollections.
+\end{proof}
+
 \begin{thebibliography}{99}
 \small\raggedright
 \bibitem{MM} J. W. Moon and L. Moser,
