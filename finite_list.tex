@@ -12191,6 +12191,798 @@ minimum over strictly buried scalar candidates positive, which gives
 the two exclusions.
 \end{proof}
 
+\section{How intersections reduce the number of chamber choices}
+Let $D$ be an admissible reference in any dimension $n\ge2$. Write
+$b=b(D)$ and let $V_D\subset\R^b$, of dimension $r_D$, be the space of
+Theorem~\ref{thm:sheet-rank}. A vector assigns one value to each bounded
+nonzero chamber and zero to the root. On a connected resolved zero sheet
+its oriented jump is constant. The vector of any join $D\vee K$ has
+these properties and takes values in $\{0,1\}$.
+
+\begin{theorem}\label{thm:closed-wall-rank-loss}
+Choose $m$ distinct compact connected admissible zero walls of $U_D$
+wholly in $E_D$, and let $f$ count the connected components of $E_D$
+after removal of their union, including the unbounded component. Then
+\[
+                 r_D\le b-(f-1-m).
+\]
+If their boundary-intersection graph has $c$ components, then
+$f-1-m\ge m-c$. The bounds apply to the full chamber space even when
+rivals have arbitrarily many material components. For any witness $M$
+of Theorem~\ref{thm:sheet-rank} with $\log_2|\F(F)|\le r_M$, the full
+list is consequently bounded by $2^{b(M)-(f_M-1-m_M)}$ for every
+such arrangement in $E_M$.
+\end{theorem}
+\begin{proof}
+Let $A$ be the space of chamber assignments constant on each of the $f$
+components left by the walls. Each such open component contains a nonzero
+point and every native chamber belongs to just one component. Thus
+$\dim A=f-1$. For wall $j$ let $v_j$ indicate its bounded side on the
+native chambers. It belongs to $V_D$ by the admissible enlargement
+in Corollary~\ref{cor:nested-sheet-recovery}. The $v_j$ are independent
+by their unit jumps at private regular wall patches. For any assignment
+in $A\cap V_D$, the oriented jump on each wall is a single constant, by
+the connected resolved lift established in that corollary. Subtract the
+linear combination of the $v_j$ with these coefficients. The remainder
+has zero jump across every private regular patch, and therefore the same
+value on all components. Indeed a path joining interior points can cross
+the finitely many walls transversely away from pair intersections and
+scalar critical zeros, of dimension at most $n-2$, by the generic-path
+argument of Section~\ref{sec:crossing-enclosures}. Its root value is zero.
+This proves $A\cap V_D=\operatorname{span}\{v_1,\ldots,v_m\}$. Counting
+dimensions in $A+V_D\subseteq\R^b$ gives the bound.
+
+To bound $f$, insert the walls in the order of a rooted spanning forest
+of their intersection graph. A private patch splits an old inside/outside
+word. A wall meeting a previous wall has private patches on both sides
+of that wall, so splits two different words. Indeed distinct compact zero walls meet transversely. At a
+common tangent plane the first nonzero Taylor polynomial of
+$\Re U_D$ is harmonic and vanishes on that plane. Its normal derivative
+is nonzero in a relatively open cone there, by Cauchy uniqueness.
+The gradient expansion keeps that derivative of the field nonzero
+between the two tangent graph heights in a smaller cone, forcing the
+two heights to agree. Their common patch identifies the whole resolved
+wall as in Corollaries~\ref{cor:nested-sheet-recovery}
+and~\ref{cor:colour-crossing-count}. At a transverse meeting both
+sides contain private patches since the other wall intersections have
+empty relative interior. There are at least $1+2m-c$
+words and hence at least that many components.
+\end{proof}
+
+The loss has a geometric formula when no three selected walls meet and
+all pair intersections are transverse. Put $T_{ij}=\Gamma_i\cap\Gamma_j$.
+With real coefficients let $B$ be the difference-of-restrictions map
+\[
+ \bigoplus_i H^{n-2}(\Gamma_i)\longrightarrow
+ \bigoplus_{i<j} H^{n-2}(T_{ij}).
+\]
+Then
+\begin{equation}\label{eq:seam-cohomology-loss}
+  f-1-m=\sum_{i<j}\#\pi_0(T_{ij})-\operatorname{rank}B .
+\end{equation}
+In fact removing the components of $D$ from a component of the wall
+complement cannot disconnect it. Each removed solid has a connected
+exterior collar contained in that component, and a path can be rerouted
+in those collars. Alexander duality on the sphere (\href{https://pi.math.cornell.edu/~hatcher/AT/ATch3.pdf}{Hatcher, Section~3.3}) identifies $f-1$
+with the dimension of $H^{n-1}(\bigcup_i\Gamma_i)$. With no triple
+intersections the Mayer--Vietoris sequence gives the exact segment
+\[
+ \bigoplus_i H^{n-2}(\Gamma_i)\xrightarrow{B}
+ \bigoplus_{i<j}H^{n-2}(T_{ij})\longrightarrow
+ H^{n-1}\!\left(\bigcup_i\Gamma_i\right)\longrightarrow
+ \bigoplus_i H^{n-1}(\Gamma_i)\longrightarrow0 .
+\]
+One may use thin collar neighborhoods in the union retracting onto the
+walls and their transverse intersections. Each nonempty $T_{ij}$ is a
+closed oriented $(n-2)$-manifold, oriented by the two ordered normals,
+so its top cohomology has one dimension per component. The connected
+closed walls each contribute one top dimension. This proves the formula,
+including $n=2$ with ordinary degree-zero cohomology. In $n\ge3$, if
+the walls have vanishing first Betti number, Poincar\'e duality makes
+$B=0$. Three such walls meeting pairwise in one component with no
+triple meeting consume three dimensions of $b-r_D$.
+
+\subsection{Counting binary assignments at open pieces of rival walls}
+Here $D$ can be any variational reference as in Theorem~\ref{thm:sheet-rank}.
+Fix any finite ordered selection of admissible rivals, including
+disconnected ones. Let $v_j$ be their join columns and let $J$ be the
+filled union of the selection and $D$. Put $b_J=b(D)-b(J)$, and let
+$V_J$ be the subspace of $V_D$ supported on the native chambers inside
+$J^\circ$, of dimension $r_J$. The exterior chambers of $J$ make no
+contribution to either quantity. For each $j$ select any collection of
+connected pieces of the oriented resolved zero set of the scalar phase
+in $E_D$, each lying in a single sheet component on which the jump
+of $v_j$ is $+1$ in the inward orientation.
+Use private regular patches, avoiding the previous join boundaries.
+At each patch record the previous word $(v_1,\ldots,v_{j-1})$. Make
+a graph on the distinct words thus recorded for $j$, joining any two
+recorded on a single selected piece. Let $w_j,c_j$ be its vertex and
+component counts, both zero for an empty graph.
+
+\begin{theorem}\label{thm:open-wall-word-loss}
+The selected walls imply
+\[
+                       b_J-r_J\ \ge\ \sum_j(w_j-c_j).
+\]
+Consequently at most $b_J-\sum_j(w_j-c_j)$ distinct connected rivals
+contained in $J$ can extend outside $D$, and at most
+$2^{b_J-\sum_j(w_j-c_j)}$ distinct joins with $D$ arise there from
+admissible rivals of any component count.
+\end{theorem}
+\begin{proof}
+For every word $a$ at step $j$ form the assignment
+$v_j\mathbf1_{\{(v_1,\ldots,v_{j-1})=a\}}$, supported in $J^\circ$.
+Omit one baseline word in each graph component. The retained assignments
+are independent modulo $V_J$. Indeed take the last $j$ with a nonzero
+coefficient in a possible relation. Across each private patch all
+earlier terms have zero jump; the step-$j$ jump is the coefficient of
+its previous word, with zero at an omitted word. Membership in $V_J$
+requires constancy of that coefficient along each of the selected pieces.
+Connectedness propagates the zero baseline to its entire graph component.
+This contradicts the choice of $j$, and proves the dimension loss. The
+last conclusions follow from the distinct first marked chamber of each
+connected rival and binary projection on $r_J$ independent chamber
+coordinates, as in Theorem~\ref{thm:sheet-rank}.
+\end{proof}
+
+There is a separate multiplicative improvement for binary choices as
+soon as any one of these word graphs has an edge. In that case the
+number of feasible join columns in $J$ is at most
+\begin{equation}\label{eq:three-quarter-join-bound}
+                         \tfrac34\,2^{r_J}.
+\end{equation}
+To prove this, let $W$ be any $r$-dimensional real subspace of chamber
+assignments. Choose $r$ chamber coordinates inducing an isomorphism
+$W\to\R^r$. Every other chamber coordinate is a linear form $l$ in
+those coordinates. If each form is zero or a single coordinate, $W$
+is closed under pointwise products. Otherwise, if $l$ has two nonzero
+coefficients, at most three of the four corners of each corresponding
+two-coordinate face can give $l\in\{0,1\}$. Four such values would have
+range at least two, since each nonzero coefficient would have to be
+$1$ or $-1$. A form with a single coefficient different from zero and
+one allows at most half of the binary inputs. Thus unless $W$ is closed
+under products it has at most $3\cdot2^{r-2}$ binary vectors. Apply this
+to $W=V_J$. Two words joined by an edge differ in some previous bit
+$v_i$. The product $v_iv_j$ has different jumps at the two private
+patches of the same piece, so it lies outside $V_J$, while both factors
+lie in $V_J$. This proves the improvement. The bound concerns distinct
+joins, including the root choice. Separate rivals can have the same join
+with the reference when they have several material components.
+
+
+Several independent constraints on the binary coordinates can be charged
+simultaneously. Write $x_1,\ldots,x_r$ for independent chamber coordinates
+of $V_J$ and $l_i(x)$ for the linear form giving chamber $i$.
+In the relations $l_i(x)^2-l_i(x)=0$, replace each $x_j^2$ by $x_j$.
+Row reduce these multilinear polynomials in any degree-compatible
+monomial order. Let $T$ be the set of indices of the linear leading
+monomials of the nonzero rows, and place an edge $jk$ outside $T$
+whenever $x_jx_k$ is a leading monomial. If $G$ is this graph on the
+$r-|T|$ remaining indices, then
+\[
+ \#\{\text{distinct joins inside }J\}
+ \ \le\ \#\{\text{independent vertex sets of }G\}
+ \ \le\ 2^{r-|T|}(3/4)^{\nu(G)},
+\]
+where $\nu(G)$ is the largest number of disjoint edges. Indeed on the
+feasible binary points any squarefree monomial divisible by a leading
+term can be replaced by a sum of smaller monomials using that row.
+Taking the squarefree part after multiplication only decreases the
+monomial order. Iteration leaves monomials on independent sets avoiding
+$T$. Their restrictions span all functions on the feasible points:
+each point indicator on the cube is already a multilinear polynomial.
+The dimension of this function space is the number of points. Each
+disjoint edge permits three choices among four, giving the second bound.
+
+\subsection{Joint chamber counts for incomparable rivals and strict enclosures}
+Let $D$ be the filled union of any nonempty finite family of admissible
+$C^{1,\mathrm{Dini}}$ candidates in $\R^n$, $n\ge2$. In particular
+$D$ can be a single candidate or a variational match with switches.
+Select $I$ distinct connected
+candidates $S_i$ incomparable with $D$ and $t$ distinct connected strict
+enclosures $H_j$ of $D$. Let $J$ be the filled union of $D$ and the
+selected candidates. On the $H_j$ join two vertices when neither
+contains the other. Let $c_0$ count the connected components of this
+graph in which every $H_j$ contains every $S_i$, including isolated
+vertices with this property. Let $h$ be the maximum length of a chain
+of the selected enclosures, with $c_0=h=0$ when $t=0$.
+
+\begin{theorem}\label{thm:joint-enclosure-chamber-count}
+The native field of $D$ satisfies
+\[
+ b(D)-b(J)\ \ge\ I+2t-c_0\ \ge\ I+t+(t-h).
+\]
+One can delete at most $b(D)-b(J)-I-t$ of the enclosures and retain
+a chain each of whose members contains every $S_i$. In particular,
+at $b(D)-b(J)=I+t$ all the enclosures form such a chain.
+\end{theorem}
+\begin{proof}
+Put $J_i=D\vee S_i$. On native nonzero chambers of $D$ record the
+bits for membership in $J_i^\circ$. Lemma~\ref{lem:matching-join}
+puts each chamber inside $J_i^\circ$ or in $E_{J_i}$, with the root
+in $E_{J_i}$. Order a rooted native chamber tree with parents first.
+Each $S_i\not\subset D$ has a nonzero column of chamber bits, and
+the first nonzero entries of these columns have distinct row indices.
+Indeed at the edge entering its first one a rival owns the marked
+wall patch and misses the preceding marks. The first-hit argument of
+Theorem~\ref{thm:reference-marks} identifies the whole component of
+any two owners at that index. Connectedness would give the very same
+rival. Triangularity now gives $I$ linearly independent columns. The
+constant column is independent of these by its value on the root.
+Thus at least $I+1$ distinct rows, or membership words, occur. Each
+occurs on an open subset of $E_D$.
+
+For each strict connected enclosure $H$, one has $D\Subset H^\circ$.
+Indeed any point of $D\cap\partial H$ belongs to a constituent
+candidate by the join frontier formula. Lemma~\ref{lem:upper-inherits}
+would make $H$ an entire material component of that constituent, giving
+$H\subseteq D$, a contradiction. The connected wall $\Gamma=\partial H$
+is therefore a compact joint-zero sheet in $E_D$. It shares no relatively
+open patch with another enclosure wall or with $\partial J_i$. Here is a verification
+for the latter assertion that also allows opposite material sides.
+On such a patch the bit of $J_i$ has nonzero jump across $\Gamma$,
+since in $E_D$ its frontier is locally an exposed wall of $S_i$ with
+fluid on one side and material on the other. By
+Theorem~\ref{thm:sheet-rank} its bit vector has constant oriented jump
+on the resolved sheet of $\Gamma$. All scalar-regular parts of this
+compact wall belong to the same oriented sheet with its inward normal,
+by the connected-lift proof of Corollary~\ref{cor:nested-sheet-recovery}.
+That step uses only analyticity near the wall inside $E_D$. The regular points are dense
+on $\Gamma$ by analytic Cauchy uniqueness. The nonzero jump therefore
+puts all of $\Gamma$ in $\partial J_i\cap E_D\subset\partial S_i$.
+Embeddedness and connectedness give $\partial H=\partial S_i$, so their
+filled bounded sides coincide, a contradiction. The same argument
+with a different connected enclosure in place of $J_i$ gives the first
+assertion. Consequently every open patch of $\Gamma$ has a smaller
+open patch missing all previously used walls and join frontiers.
+
+Suppose $H$ fails to contain $S_i$. Any constituent of $D$ meets $S_i$,
+so $D$ itself meets $S_i$. Indeed if two physical candidates are disjoint,
+all their filled components are mutually separated,
+and detours in their connected exterior collars give a connected joint
+exterior. The two native fields would glue across their common exterior
+to an entire incident-plus-outgoing solution. Its scattered part would
+vanish, contradicting the nowhere-zero incident trace on a soft wall.
+Hence $S_i^\circ$ meets $H^\circ$ and $E_H$. Its connected interior
+gives a path meeting $\Gamma$ in $S_i^\circ\subset J_i^\circ$.
+In the other direction, join infinity inside $E_{S_i}$ to a point of
+$D^\circ\setminus S_i$. Up to its first contact with $D$ the path lies
+in $E_{J_i}$. Since $D\Subset H^\circ$, part of this path lies in
+$E_{J_i}\cap H^\circ$, so it also crosses $\Gamma$ in $E_{J_i}$.
+We have thus found open patches of $\Gamma$ with opposite $J_i$ bits.
+Likewise, two incomparable enclosures have open wall patches on both
+sides of one another by the path argument of
+Theorem~\ref{thm:crossing-enclosures}.
+
+Now add the $H_j^\circ$ membership bits in order, traversing a rooted
+spanning tree in each graph component with parents first. In every
+component omitted from $c_0$, choose a root failing to contain some
+$S_i$. At a private wall patch of each new enclosure a small crossing
+ball preserves all earlier bits. Nonzero points on both sides split
+that previous word in two. A nonroot wall has patches with different
+bits for its parent, and each root omitted from $c_0$ has patches with
+different bits for some $J_i$. After avoiding earlier frontiers as
+above, each such wall splits two different previous words. Old words
+persist since their realizing sets are open and the new wall is nowhere
+dense. There are at least $1+I+2t-c_0$ final words. Any word with a one
+occurs on a chamber inside $J^\circ$. Just the all-zero word is exempt.
+Lemma~\ref{lem:matching-join} proves the first inequality.
+
+One representative from each of the $c_0$ components gives pairwise
+comparable enclosures all containing every $S_i$. Thus $c_0\le h$ and
+deleting $t-c_0\le b(D)-b(J)-I-t$ enclosures suffices.
+\end{proof}
+
+
+The same insertion order also improves the chamber rank. Write
+$r_D(J)=\dim V_J$ in the notation of
+Theorem~\ref{thm:open-wall-word-loss}. For every inserted enclosure a
+single connected oriented sheet contains all its private patches. All
+but $c_0$ of the enclosures have at least two distinct previous words
+on their walls. The functions constructed in that theorem are supported
+in $J^\circ$ and independent even modulo the full $V_D$, since the
+same constant-jump equations hold there. Consequently
+\[
+ t-c_0\le b(D)-b(J)-r_D(J)\le b(D)-r_D .
+\]
+For the last inequality restrict $V_D$ to the $b(J)$ exterior chamber
+coordinates and take the dimension of its kernel.
+
+\begin{corollary}\label{cor:global-enclosure-chain}
+Suppose the measured datum has $L_c>0$ connected candidates and let $J$
+be their filled union. For each inclusion-minimal connected member $M$
+write $t_M$ for the number of its strict connected enclosures and $h_M$
+for the largest number of these forming a chain. In every dimension,
+\[
+ L_c\le 1+b(M)-b(J)-(t_M-h_M).
+\]
+Set $\delta_M=b(M)-b(J)-r_M(J)$. After deleting at most
+$\sum_{M\ {\rm minimal}}\delta_M$ nonminimal members, the remaining
+nonminimal members form a single chain above every minimal member.
+In particular the full connected list already has this structure if
+$b(M)=r_M$ at each minimal member, or if
+$b(M)-b(J)=L_c-1$ at each minimal member.
+\end{corollary}
+\begin{proof}
+At $M$ take every other connected member, giving $I+t_M=L_c-1$
+in Theorem~\ref{thm:joint-enclosure-chamber-count}. This gives the
+length bound and $r_M(J)\ge L_c-1$ by independence of the first-hit
+columns. Let $\mathcal U$ be the nonminimal members containing every
+minimal member, and $h_{\mathcal U}$ their maximum chain length,
+zero for an empty family. Let $\mathcal P$ be the other nonminimal
+members. Every representative from the $c_0$ graph components contains
+every minimal member, since the minimal members different from $M$ are
+incomparable with $M$. These representatives form a chain, so
+$c_0\le h_{\mathcal U}$. Thus
+\[
+ \delta_M\ge t_M-c_0\ge
+ |\{P\in\mathcal P:M\subset P\}|+|\mathcal U|-h_{\mathcal U}.
+\]
+Every $P\in\mathcal P$ contains some minimal member. Sum over $M$
+and retain a longest chain in $\mathcal U$. The zero-loss conclusions
+follow from the two rank inequalities above.
+\end{proof}
+
+
+\subsection{Counting the full list from an enclosure containing exactly two candidates}
+
+Let $W$ be any minimal pair enclosure from
+Theorem~\ref{thm:minimal-pair-join}, and let $q\in\{0,1,2\}$ count
+the connected members of its pair. Let $J$ be the filled union of $W$
+and all connected candidates extending outside it. Use $t,h,c_0$ from
+Theorem~\ref{thm:joint-enclosure-chamber-count} with reference $W$ and
+all these connected candidates. Since just $q$ connected candidates
+are contained in $W$, their full list has length
+\[
+ L_c\le q+b(W)-b(J)-(t-c_0)
+      \le q+b(W)-b(J)-(t-h).
+\]
+This covers both the smooth nested enclosure and the enclosure with an
+exposed crossing. In particular it applies without assuming that either
+member of the selected pair is connected.
+
+\begin{theorem}\label{thm:enclosure-span-exact-list}
+Let $D$ be a nonempty finite filled join of admissible candidates.
+Choose any $t$ distinct connected admissible strict enclosures
+$H_1,\ldots,H_t$ of $D$. Among the admissible candidates extending
+outside $D$, exactly $H_1,\ldots,H_t$ have chamber vector in
+$\operatorname{span}\{v_D(H_i):1\le i\le t\}$.
+In general, all admissible candidates give at most
+\[
+                       (t+1)2^{r_D-t}
+\]
+distinct joins with $D$, and at most $2^{r_D-t}$ candidates have a
+given $H_i$ as a component.
+In particular, if the chamber rank $r_W$ of a minimal pair enclosure
+$W$ equals the number $t$ of identified connected strict enclosures,
+then the full list, allowing any number of material components, has
+exactly $2+t$ members. The same conclusion holds if the chamber
+vectors of all candidates are known to lie in that span.
+\end{theorem}
+\begin{proof}
+In $E_D$ the vector $v_D(H_i)$ equals the indicator of $H_i$ off the
+native zero set, which has measure zero. Write
+$v_D(K)=\sum_i a_i v_D(H_i)$ for an admissible $K$ and set $Y=D\vee K$.
+This is an almost-everywhere identity of indicator functions in $E_D$,
+with $\mathbf1_Y$ on the left. The walls $\partial H_i$ have positive
+clearance from $D$ by Theorem~\ref{thm:joint-enclosure-chamber-count}.
+Each wall has a dense set of patches disjoint from the other selected
+walls. Across such a patch the right side has inward jump $a_i$,
+which proves independence of the enclosing vectors.
+
+If $a_i\ne0$, every point of these patches is on $\partial Y$.
+Thus $\partial H_i\subset\partial Y\cap E_D\subset\partial K$ by
+closedness and the join frontier formula. A connected compact
+embedded hypersurface contained in $\partial K$ is a whole wall
+component by invariance of domain. Its filled bounded side $H_i$
+is therefore a whole material component of $K$. Two such components
+cannot coexist in $K$ since both contain $D$ in their interiors.
+So a nonzero column has just one nonzero coefficient, equal to one
+by binarity. The column determines the join, hence
+$H_i\subseteq K\subseteq D\vee K=H_i$. A zero column gives
+$K\subseteq D$. This proves the assertion for arbitrary $K$,
+including disconnected candidates.
+
+For the quantitative bound consider the linear map on $V_D$ that
+records the $t$ oriented jumps on the enclosing walls, using one
+private scalar-regular point and the inward orientation on each.
+The map sends $v_D(H_i)$ to $e_i$ and hence has rank $t$. For a
+physical column, any nonzero jump propagates on the connected lift
+to every private regular patch of that wall, by
+Theorem~\ref{thm:sheet-rank}. As above this makes $H_i$ a whole
+component of $K$. In particular $D\subset K$, so $D\vee K=K$ and
+the jump there is $+1$. At most one of the $H_i$ can be a component.
+Thus the possible jump vectors are $0,e_1,\ldots,e_t$. In each
+affine fiber, projection onto $r_D-t$ suitable chamber coordinates
+is injective, so at most $2^{r_D-t}$ binary columns occur. For a
+nonzero jump vector each column determines the candidate itself.
+In the rank equality case the $t$ independent enclosing vectors
+form a basis of $V_W$. Theorem~\ref{thm:minimal-pair-join} supplies
+the two candidates inside $W$.
+\end{proof}
+
+For an admissible reference, the same jump test applies to any $m$
+distinct compact native zero walls as in Theorem~\ref{thm:closed-wall-rank-loss}.
+Join two vertices of a graph $G$ when the \emph{filled bounded sides}
+of their walls meet, including containment. Each nonzero inward jump
+forces that entire bounded side to be a component of $K$, and has sign
+$+1$ since the join contains $K$. Its possible support is therefore
+an independent set of $G$. The $m$ bounded-side indicators belong
+to $V_D$ and give independent unit jump vectors. Applying the same
+affine-fiber count bounds the distinct joins of all rivals by
+$i(G)2^{r_D-m}$, where $i(G)$ counts the independent sets, including
+the empty set. Only for jumps on enclosures of the whole reference
+does the argument above identify each such rival with its join.
+
+\section{Stream winding for planar enclosures and crossing pairs}
+\subsection{Interior stagnations in a strictly nested planar pair}
+
+Let $D\Subset W^\circ$ be matching connected planar candidates with
+$C^2$ Jordan walls, and let $C=W^\circ\setminus D$. Write $U=U_D$,
+$J=\Im(\overline U\nabla U)$ and $\nabla\psi=RJ$, where $R$ is
+counterclockwise rotation by $\pi/2$. The stream of
+Theorem~\ref{thm:planar-chamber-vortex} is constant on each wall.
+At an interior nonextremum $p$ let $2\ell(p)$ be the number of
+local half-branches of the real analytic level $\psi=\psi(p)$.
+An ordinary level curve has $\ell=1$, even if $J(p)=0$.
+
+\begin{theorem}\label{thm:nested-native-stream-budget}
+The number $V_D$ of isolated zeros of $U$ with nonzero winding in
+the whole native exterior satisfies
+\[
+ V_D\ \ge\ 1+\sum_{p\in C\ {\rm nonextremum}}(\ell(p)-1).
+\]
+At a point where the real phases can be chosen to have distinct
+orders $s<t$, including $s=0$, one has $\ell(p)\ge t-s$.
+Here a nonzero-field stagnation is a point with $U\ne0$ and $J=0$.
+Consequently if $V_D=1$, every nonzero-field stagnation of $D$
+remains in the open exterior of every matching connected strict
+enclosure. Throughout each matching shell all unequal phase orders
+are consecutive. These assertions apply simultaneously across any
+number of intermediate matching walls.
+\end{theorem}
+
+\begin{proof}
+Every interior stream extremum is strict and is a vortex, by the
+harmonic-jet calculation in Theorem~\ref{thm:planar-chamber-vortex}.
+Thus an open edge of a level always separates opposite signs.
+At a point of distinct orders $s<t$ the leading radial stream
+derivative is proportional to $r^{s+t-1}(P Q'-Q P')$ for the
+angular harmonic jets $P,Q$. For $s=0$ the stream has a harmonic
+jet of degree $t$. Otherwise rotate the axes so $Q=\sin(t\theta)$.
+At $\theta=j\pi/t$ the nonzero sample signs, up to a fixed factor,
+are those of $\sin((t-s)j\pi/t+\beta)$ for a constant $\beta$.
+Every successive open sign interval contains a sample because
+$\pi/(t-s)>\pi/t$. The resulting $2(t-s)$ alternating signs give
+the stated local bound. At $U\ne0$ a current stagnation has $s=0$
+and $t\ge2$.
+
+Collapse each wall of the compact annulus to a separate point,
+obtaining a sphere with continuous stream. Suppose the number of
+interior extrema is finite. For each height $c$ the total number of
+components of the two strict signs of $\psi-c$ is at most this
+number plus two. A component has an interior extremum unless its
+closure meets a wall whose constant has that strict sign, and a
+connected collar permits only one such component for each wall.
+
+There are finitely many interior vertices with $\ell\ge2$ at each
+fixed height. For any finite selection, insert one spoke in each
+successive strict sign sector at each vertex. Join the marks in each
+represented sign component by an embedded finite tree, truncate
+spokes at their first hit on the tree, and contract the trees.
+The resulting bipartite plane graph has $2\ell$ spokes alternating
+at each center. In each graph component every face has length at
+least four. A digon would have consecutive spokes to the same sign,
+and a lone edge cannot form a whole graph component. Euler's formula
+therefore gives at least $2+\sum(\ell-1)$ represented components.
+This and the preceding finite bound prove finiteness of the vertices
+at that height.
+
+At any finite selection of heights trace all the arms from these
+interior vertices to the next vertex or collapsed wall. One may
+also start from a finite selection of level arms incident to the
+analytic outer wall. This yields a finite graph $G$ on the sphere,
+including both collapsed walls as vertices, isolated when unused.
+Indeed the analytic level in the open annulus is locally a finite
+star. An end of an injectively continued arm accumulating in the
+fluid must terminate there, since near the limit there are only
+finitely many interval arms. An end escaping all compact subannuli
+converges to one collapsed wall, since the ends are separated by a
+compact annulus. Distinct heights cannot meet even at a collapsed
+wall. No regularity of the level at the original inner wall is needed.
+
+Let $b_0,b_1$ count the edge ends at the two collapsed walls, and
+let $S$ sum $\ell-1$ over the interior graph vertices. Thus
+$E-V=S+(b_0+b_1)/2-2$. At least $2+E-V$ complementary faces
+have frontier in a single component of $G$. In fact with $g$ graph
+components the total number of faces is $1+g+E-V$. On thickening
+the graph, the incidence graph of the neighborhoods and faces
+across their boundary circles is a tree, since each circle separates
+the sphere. Hence the sum over faces of their boundary-circle count
+minus one is $g-1$. Each face with frontier in one component has
+constant boundary stream, contains neither collapsed point, and
+supplies its own interior extremum. We have proved
+\[
+ \#\{\text{interior stream extrema in }C\}\ \ge S+(b_0+b_1)/2.\tag{*}
+\]
+
+If a vortex lies outside $W$, reserve it and apply $(*)$. Otherwise
+the stream must have both signs relative to the outer wall value
+arbitrarily near that wall on its shell side. Indeed the enclosing
+wall is an analytic zero curve in the open native fluid: a
+differentiable wall follows the real analytic nodal branch selected
+by its tangent. A weak single sign on the shell side forces $t=s+1$
+at every wall point by the preceding sign samples on the Dirichlet
+half-plane, where $P=\sin(s\theta)$ and $Q=\sin(t\theta)$.
+In analytic flattened coordinates the stream difference is divisible
+by the cube of the defining coordinate $y$, since $U=yA$ gives
+$J=y^2\Im(\overline A\nabla A)$ in physical coordinates.
+The leading angular term after division, up to a constant, is
+\[
+ \frac{(2s+1)\sin\theta-\sin((2s+1)\theta)}{\sin^3\theta}.
+\]
+It has a strict sign on the entire circle, including its removable
+limits at the tangent rays. An analytic flattening with identity
+linear part preserves the leading jet and its division by $y^3$.
+Consequently the opposite side has a strict sign throughout a thin
+exterior collar. Between the wall and a close exterior parallel a
+regular intermediate height contains a separating Jordan streamline:
+finitely many inessential disjoint circles alone cannot separate
+the two ends. Its nonzero phase winding forces a vortex beyond it
+by the exterior-loop argument of Theorem~\ref{thm:planar-chamber-vortex},
+a contradiction.
+
+At least two level arms therefore leave the outer wall into the
+shell at its own height. In an analytic collar there are only finitely
+many such germs besides the wall itself. Both signs arbitrarily near
+the wall require some germ, and a close generic parallel crosses
+each germ once and reverses sign at every crossing. Here the analytic
+normal distance is strictly monotone sufficiently near the endpoint
+of each half-branch. Include these arms in $G$ to obtain $b_1\ge2$.
+The extra unit now follows from $(*)$ even when all vortices are
+inside $W$. Taking arbitrary finite selections of saddle heights
+proves the theorem.
+\end{proof}
+
+\paragraph{The native wall when there is one vortex.}
+If $V_D=1$ and a strict enclosure exists, then $\psi-\psi|_{\partial D}$
+has a strict single sign in a sufficiently thin native collar.
+When the vortex lies outside $W$, the nonconstant shell stream
+stays strictly between its two different wall values, since any
+interior extremum would be another vortex. When the vortex is inside,
+the outer wall straddles its height on the shell side as just proved.
+If the inner wall also straddled its height, the shell would take
+values above both constants and below both constants, forcing two
+distinct extrema. Thus a weak single-sign inner collar exists, and
+shrinking it away from the sole vortex makes the sign strict.
+Regular separating streamlines exist arbitrarily close to the wall
+in this collar. In particular, a zero-free native collar of winding
+zero excludes every connected strict enclosure when $V_D\le1$.
+A nowhere-zero native conormal of degree zero supplies such a collar
+by the uniform normal expansion.
+
+\begin{lemma}\label{lem:symmetric-stream-degree}
+In a compact annulus in the open native fluid with both boundary
+curves zero-free, suppose one boundary is a regular streamline.
+Different counterclockwise phase windings on the two boundaries
+force an ordinary vortex in the open annulus, whichever boundary
+is the streamline.
+\end{lemma}
+\begin{proof}
+Use the compact common-zero graphs of
+Theorem~\ref{thm:planar-chamber-vortex}. In the absence of a vortex,
+branching is impossible: at least one bounded face would miss the
+inner end and give an extremum. The same excludes every inessential
+Jordan zero curve. Each remaining graph is an analytic Jordan curve
+separating the ends. Between that curve and the given streamline
+the stream must stay strictly between its two constant boundary
+values. The one-sided sign thus gives consecutive orders along the
+zero curve. As in Theorem~\ref{thm:planar-chamber-vortex}, divide
+the total field by a signed defining function. At a zero of this
+quotient its two scaled leading angular polynomials are multiples
+of $(\Im z^s)/y$ and $(\Im z^{s+1})/y$. They form a nonvanishing
+pair on the circle, even in $y$, of winding zero. All component
+degrees of the zero curves vanish, as do the degrees of the isolated
+zeros by assumption. Additivity gives equal boundary windings.
+\end{proof}
+
+\begin{corollary}\label{cor:one-vortex-chain-winding}
+Let $D=D_0\Subset D_1^\circ\Subset\cdots\Subset D_t^\circ$ be a
+strict chain with $t\ge1$ and $V_D=1$. The regular separating
+streamlines sufficiently close to the native wall share a single
+counterclockwise winding $w\ne0$. For every connected bounded open
+$X$ strictly enclosing $D_t$,
+\[
+ N_X^<(k^2)\ \ge\ N_{D^\circ}^{\le}(k^2)
+                   +(2|w|+1)(t-1)+3 .
+\]
+The last $3$ improves to $2|w|+1$ if the vortex lies beyond $D_t$.
+\end{corollary}
+\begin{proof}
+Distinct regular streamlines are disjoint. Apply
+Lemma~\ref{lem:symmetric-stream-degree} between two such native
+collar circles, away from the sole vortex. If $t\ge2$, the sole
+vortex is outside $D_{t-1}$, since a candidate with zero exterior
+vortices cannot have a strict enclosure by
+Theorem~\ref{thm:planar-chamber-vortex}. In each earlier shell the
+stream stays strictly between its wall constants. A regular
+intermediate level contains a separating streamline. Take the
+nonzero chamber $A$ containing it. Any simple loop in $A$ enclosing
+$D$ has winding $w$ by comparison with a sufficiently close native
+streamline using Lemma~\ref{lem:symmetric-stream-degree}. A simple
+loop not enclosing $D$ bounds a fluid disk containing no vortex and
+no common zero graph, since any such graph has a bounded face giving
+an extremum. Its winding is zero. Decomposition of polygonal loops
+into simple loops now gives a circle-valued $|w|$-th root of the
+phase on $A$. It is onto by its degree on the separating streamline.
+The $2|w|$ successive sign intervals of the real phase $\Im U$ in
+this root coordinate belong to distinct sign domains. All but one
+of its nodal restrictions project injectively onto the strict lower
+Dirichlet modes of $A$, by unique continuation on the omitted
+domain. Thus $A$ supplies $2|w|-1$ strict modes as well as two
+independent threshold modes. The last shell supplies at least one
+strict and two threshold modes, or the stronger count if it misses
+the vortex. Zero-extend all these spaces and the material modes of
+$D^\circ$ through $k^2$ into $X$. Their direct sum has nonpositive
+shifted energy and vanishes on a spare open set beyond $D_t$, hence
+projects injectively onto the strict lower modes of $X$.
+\end{proof}
+
+\paragraph{Zero winding cannot accompany a solitary native vortex.}
+In fact a zero-free, zero-winding native collar forces the entire
+native vortex count to be zero or at least two, independently of any
+rival. Assume there is just one. Between a close zero-free parallel
+and a large circle the whole fluid zero set consists of compact
+even-valence graphs and isolated points. Each bounded face of a
+connected zero graph must contain a vortex in its fluid. If it
+misses $D$ this follows by a stream extremum. If it contains $D$,
+its fluid part is connected by path detours in a collar of $D$.
+Without extrema its stream stays strictly between its two constant
+boundary values. Take a regular intermediate level circle. Its
+bounded disk lies in the face, since a bounded face of a connected
+plane graph is simply connected. If the circle misses $D$ on its
+bounded side, its disk gives an extremum. If it encloses $D$, its
+nonzero winding differs from that of the close native parallel, so
+Lemma~\ref{lem:symmetric-stream-degree} supplies a vortex in the face.
+
+No graph branches, since there would be two distinct bounded faces.
+Every remaining graph is an analytic Jordan curve. None can enclose
+$D$, since its filled disk would be a matching strict enclosure,
+already excluded by the native collar test. All their disks must
+therefore enclose the sole vortex and form a finite nested family.
+The innermost disk has one weak stream sign relative to its wall,
+since the two signs would force two extrema. Each subsequent
+annulus has no extremum and has constant stream on both boundaries.
+Consequently each of these curves has zero component degree by the
+same consecutive-order division as in
+Lemma~\ref{lem:symmetric-stream-degree}. The total degree change
+from the native parallel to the large circle is then the nonzero
+degree of the sole vortex. Both boundary degrees are zero, a
+contradiction.
+
+\subsection{Exterior winding at a right angle and a 135-degree switch}
+
+\begin{theorem}\label{thm:two-switch-exterior-winding}
+Let a connected planar $C^2$ candidate with exactly one vortex have a
+connected incomparable rival. Suppose their joint exterior $O$ has
+switch openings $\pi/2$ and $3\pi/4$. Write $m_b=bn_b$ for the lower
+vanishing order at the switch of denominator $b\in\{2,4\}$.
+On each open face of the filled union $W$, let $q$ be the complex normal
+derivative pointing into $O$. Its line $[q]\in\mathbb{RP}^1$ extends
+continuously to all of $\partial W$. Let $w$ be the degree of this
+projective map counterclockwise around $W$, and let
+$E=\sum_z(s_z-1)$ over its pure-face conormal zeros, with $s_z$ the
+lower native order there. Then
+\[
+                  |w|+E+n_2+n_4=4,\qquad |w|\ge1 .
+\]
+In particular $(m_2,m_4)$ is $(2,4)$, $(4,4)$ or $(2,8)$.
+\end{theorem}
+\begin{proof}
+Corollary~\ref{cor:one-vortex-switch-angles} gives $V_O=0$, the two
+switches, and the higher orders $m_b+b$. At any pure face point the
+other owner's field is analytic across the wall. Write $s<t$ for its
+two orders. The sample-ray calculation of that corollary applied in
+the exterior half-plane supplies $t-s$ consecutive stream signs there.
+If $t-s\ge2$, adding this point to the two switch fans gives at least
+three sign changes before closing the cyclic list. The exterior
+sign-domain count in the same proof would give an exterior vortex.
+Thus $t=s+1$ at every such point. By the cubic division calculation in
+that proof, $\psi-h$ has a strict sign just outside each pure point.
+The right-angle switch gives the same sign on both faces. Conjugate the
+field for the degree calculation if necessary to make it positive.
+At the other switch the leading stream has signs $+,-,+$ on the three
+successive open intervals of width $\pi/4$.
+
+We first verify that any zero-free Jordan curve in $O$ surrounding $W$
+has field winding zero. No common zero arc can lie in $O$. Indeed on a
+pure face consecutive orders permit only the wall as a common branch.
+At a switch the zeros of a generic real phase are finitely many radial
+graphs, by the simple angular roots and scaled $C^1$ convergence. This
+convergence holds through either exterior bounding ray using the owner
+for which that ray is strictly inside the native half-plane. An open
+common arc on an interior radial graph extends to its end by analyticity
+for positive radius. There are no zeros far away. Compactness off the
+switch disks and the interior analytic branch description in
+Theorem~\ref{thm:planar-chamber-vortex} thus make the nonisolated zeros
+a finite graph relative to $\partial W$, with even interior valences.
+Any component contains a cycle or a path with both ends on $\partial W$,
+allowing equal ends. A crosscut, a loop based on the boundary, or a
+cycle not surrounding $W$ cuts off a bounded fluid region on whose
+whole boundary the stream is constant. Its extremum gives a vortex.
+For a cycle surrounding $W$, the annulus to $\partial W$ has constant
+heights on its two boundaries. Equal heights give an extremum. For
+unequal heights a regular intermediate level has a Jordan component.
+If its disk misses $W$, the disk gives an extremum. If it surrounds
+$W$, the exterior-loop argument of Theorem~\ref{thm:planar-chamber-vortex}
+gives a vortex outside the streamline. All cases contradict $V_O=0$.
+Consequently a compact annulus in $O$ from the proposed zero-free
+curve to a large circle contains only finitely many isolated zeros, all
+of degree zero. On the large circle the field is homotopic to the
+incident plane wave. This proves the winding assertion.
+
+Let $s$ temporarily denote counterclockwise arclength and $n$ outward
+distance on an open face. The analytic stream satisfies
+\[
+            \psi-h=-\tfrac13 n^3\Im(\bar q\partial_s q)+O(n^4).
+\]
+Where $q\ne0$, the orders are $1,2$, so the cubic coefficient is
+nonzero. Hence $[q]$ rotates strictly negatively along the face.
+At a conormal zero of least order $s_z$, its tangential expansion
+starts with a nonzero complex multiple of $(s-s(z))^{s_z-1}$,
+defining the limiting line. At each switch both incident conormal
+lines tend to the line of the common lower-order coefficient by the
+gradient asymptotic on the two face rays. The same asymptotic gives
+$q\ne0$ on both adjacent punctured face segments. Thus there are
+finitely many pure conormal zeros and the continuous projective loop
+has $w\le-1$ in the chosen phase orientation.
+
+Test the projective degree on a target line different from the limiting
+lines at all switches and pure conormal zeros. Take its equation to be
+$u=0$ in real phase coordinates $(u,v)$ of positive determinant.
+At each marked point a shear $v\mapsto v-cu$ cancels the lower-order
+term of $v$ while preserving oriented projective crossings of this
+target. Write the leading angular terms in the resulting coordinates
+as $A\sin(m\theta), B\sin(t\theta)$, measuring $\theta$ from the
+incoming ray and increasing through $O$ toward the outgoing one.
+A positively oriented contour enclosing $W$ sweeps such exterior
+circular detours in increasing $\theta$. Each interior root
+$\theta_j=j\pi/m$ gives exactly one transverse crossing on a small
+circle. At a root not shared by $\sin(t\theta)$ its sign is
+\[
+    \operatorname{sgn}(-u_\theta v)
+      =-\operatorname{sgn}\big(AB\sin((t-m)\theta_j)\big).
+\]
+At a pure conormal zero all $s_z-1$ interior roots have negative
+sign. At $b=2$ all $n_2-1$ signs are negative. At $b=4$ the
+$n_4-1$ nonshared roots in each successive interval have respective
+signs $-,+,-$, giving $-(n_4-1)$ in total. This follows also by
+inserting $t=m+b$ in the leading stream expression: its sign on the
+first interval is $\operatorname{sgn}(AB)$, since
+$(2m+b)\sin(b\theta)-b\sin((2m+b)\theta)$ has that of
+$\sin(b\theta)$ there. The two shared interior directions
+$\pi/4,\pi/2$ give just one crossing each, with signs
+$\epsilon_1,\epsilon_2\in\{-1,1\}$ on a zero-free circle.
+
+To combine the counts, cut out disjoint small disks at the marked
+points and follow the remaining faces at a small outward offset,
+joining the offsets along the disk circles. Choose radii avoiding
+isolated field zeros on the exterior arcs. On the truncated faces
+$U/n\to q$ in tangential $C^1$, and every target crossing there is
+transverse. These offsets therefore contribute $w$: the removed
+face ends stay near nontarget lines. At each junction the simple
+angular root on the actual wall is outside the open exterior arc
+and is the only scalar root near that end. Thus no additional
+crossing appears on taking the offset small. The resulting zero-free
+Jordan contour has degree zero by the preceding winding assertion,
+also after projection to $\mathbb{RP}^1$. Hence
+\[
+       0=w-E-(n_2-1)-(n_4-1)+\epsilon_1+\epsilon_2 .
+\]
+Since $w\le-1$, both $\epsilon_j$ equal $+1$. This gives the claimed
+identity, independent of the initial conjugation.
+\end{proof}
+
 \begin{thebibliography}{99}
 \small\raggedright
 \bibitem{MM} J. W. Moon and L. Moser,
