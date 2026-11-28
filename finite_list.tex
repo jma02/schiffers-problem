@@ -16476,6 +16476,471 @@ reduces to $|m_i|\,|h_o-h_i|$. This bounds the necessary stream-height
 difference using the original prescribed plane wave and the proposed
 annulus.
 
+\section{A bound for the entire list from the global minima}
+Write $\mathcal M$ for the global inclusion minima of the full physical
+fiber. At $M\in\mathcal M$, let $G_M$ be the intersection graph of
+the filled compact admissible native zero walls in $E_M$ as in
+Corollary~\ref{cor:nested-sheet-recovery}; $m_M$ is their number.
+Let $i_M$ be the number of independent sets, including the empty set.
+Let $r_M$ denote the native sheet rank of Theorem~\ref{thm:sheet-rank}
+and put $s_M=r_M-m_M$. Let $c_M$ count the material components
+of $M$, and $c_0$ count the whole components common to every global
+minimum. Set $d_M=\min(s_M,c_M-c_0)$ and
+$\varphi=(1+\sqrt5)/2$.
+
+\begin{theorem}\label{thm:minimum-kraft}
+In every dimension and with disconnected candidates allowed,
+\[
+ \sum_{M\in\mathcal M}2^{-s_M}\le1,\qquad
+ \sum_{M\in\mathcal M}2^{-d_M}\varphi^{-(s_M-d_M)}\le1 .
+\]
+Consequently the full list satisfies
+\[
+ |\mathcal F|\le
+          \max_{M\in\mathcal M} i_M\,2^{d_M}\varphi^{s_M-d_M}
+          \ \le\ \max_{M\in\mathcal M} i_M\,2^{r_M-m_M}.
+\]
+For instance, disjoint pairs of mutually incompatible installations
+give $i_M\le 2^{m_M}(3/4)^{\nu(G_M)}$, where $\nu$ is the maximum
+matching size of the intersection graph. For a single minimum the
+exact count is $i_M$. If $s_M=0$ at even one global minimum, that
+minimum is the only one.
+\end{theorem}
+\begin{proof}
+Fix an anchor $M$ and a global minimum $N$. A positive jump of $M\vee N$
+on a compact native wall at $M$ would let us reopen that whole component
+in $N$ by Theorem~\ref{thm:compact-wall-residual-opening}. The result
+would be physical and strictly smaller than $N$. Consequently every
+minimum column at $M$ belongs to the common kernel of the $m_M$
+independent compact-wall jumps in $V_M$, of dimension $s_M$.
+
+For a binary sequence of genuine ownership queries among global minima,
+ending at $M$, its length is at most $s_M$. Here each query is on an
+exposed open patch as in Section~4. Both child enclosures are strictly
+smaller than the parent. On the free branch the newly free patch proves
+this directly. On the owning branch the retained component is a whole
+component of the child enclosure: its entire connected free collar
+reaches infinity through the exposed patch. If the enclosure were
+unchanged, a discarded minimum free at the patch would supply a proper
+local filling there. Installing this filling alone in the retained
+$M$ would give a physical strict submatch by
+Theorem~\ref{thm:full-source-product}. For each edge, in the newly
+opened region the proof of Theorem~\ref{thm:sheet-rank} marks a native
+chamber coordinate with value one for a discarded candidate and zero
+for every survivor. To see this, take a frontier point of the old
+enclosure free in the new joint exterior, and a discarded material
+interior point sufficiently close, with $U_M\ne0$. The new unbounded
+joint exterior is in $E_M$ and connects that point to infinity for
+each survivor. For the discarded obstacle its material gives value
+one. Discarded columns chosen at later steps vanish on earlier marked
+coordinates. These columns are linearly independent at $M$ and are
+all minimum columns, proving the length bound. Each ordinary retained
+whole component is new along this path.
+
+There is a more economical choice of questions. At any node with two
+or more minima form their filled join. It has a nonsmooth component
+by the product argument of Corollary~\ref{cor:minimum-cubes}.
+The connected frontier of this component is covered by the closures
+of the relative interiors of the original material component traces.
+Indeed take the finite closed cover by owner walls, select the dense
+union of the relative interiors, and use finiteness and closedness.
+A single such component covering the frontier would fill the entire
+carrier, by connected exterior and separation. Thus at least two of
+these closed covering sets meet and belong to distinct material
+components $B,C$. No candidate can own both intersecting components.
+For each one choose a pure patch where an owner supplies the same
+oriented germ and every nonowner is free. This is possible by the
+finite closed cover argument and whole-patch propagation. The patch
+remains exposed after restricting the family to any subfamily
+retaining an owner. Separate the node into the group owning $B$,
+the group owning $C$, and the group owning neither when it exists.
+
+With just the two owning groups, each child can be reached by one
+ordinary split and fixes a new component. With three nonempty groups
+each child can be reached by two genuine ordinary splits: to retain
+one owner first discard the other owner, and to retain neither
+discard them successively. The order can be selected separately for
+each terminal path. In particular, for a leaf $M$, let $h$ be the
+sum of one for a two-group node and two for a three-group node on
+its path. Let $a$ count the number of owning choices. Then
+$h\le s_M$ by the preceding binary realization, and
+$a\le \min(h,c_M-c_0)$ since each such choice fixes a distinct
+component which was not common even to its parent.
+
+For $0<x,y\le1$ with $2xy\le1$ and $x^2(2y+1)\le1$, assign a
+factor $xy$ on each two-group branch. At a three-group node use
+$x^2y,x^2y,x^2$ on the two owners and the remaining group.
+The outgoing factors sum to at most one at each node, so the sum of
+$x^hy^a$ over the leaves is at most one. The term $x^{s_M}y^{d_M}$
+is at most its leaf weight. Take $(x,y)=(1/2,1)$ for the first
+inequality and $(1/\varphi,\varphi/2)$ for the second.
+Every candidate contains a minimum; the upper list above each $M$
+has exactly $i_M$ elements by native wall reconstruction. Summing
+those upper counts and using the weighted inequality proves the result.
+The graph estimate follows since a pair of incompatible vertices in a
+disjoint matching allows three of its four binary choices.
+\end{proof}
+
+\paragraph{When the entire list has exactly two members.}
+There are precisely two candidates in the entire list if and only if
+one of the following holds: it has a unique minimum with exactly one
+compact admissible native zero wall, or it has exactly two minima and
+neither minimum has any such wall. Indeed every singleton wall selection
+gives a distinct strict enlargement, and every candidate contains a
+minimum.
+
+\paragraph{A count with a prescribed number of components.}
+If every minimum satisfies $s_M\le s$ and $c_M-c_0\le c$, define
+$V(0,c)=V(s,0)=1$. For positive $s,c$ take
+\[
+ V(s,c)=\max\{2V(s-1,c-1),                  2V(s-2,c-1)+V(s-2,c)\},
+\]
+omitting the second term when $s=1$. Then $|\mathcal M|\le V(s,c)$.
+This follows by induction on the two available budgets using the same
+branch costs. Once the component budget is exhausted all surviving
+candidates are the identical union of the fixed whole components.
+For example $V(s,1)=s+1$, and $V(3,2)=6$, $V(4,2)=10$.
+If every minimum has just one noncommon component and there are
+several minima, the sharper $|\mathcal M|\le 1+\min_M s_M$ holds.
+Indeed use the first nonzero-coordinate marks of
+Theorem~\ref{thm:sheet-rank} on the residual subspace at $M$.
+Every other minimum owns one of at most $s_M$ possible whole components
+outside $M$; this fixes its entire material with the common components.
+
+\paragraph{Equality and the loss from overlapping upper lists.}
+Write $R=\max_{M\in\mathcal M}r_M$, and let $n(H)$ be the number of
+minima contained in $H$. The exact identity
+\begin{align*}
+ 2^R-|\mathcal F|
+   ={}& 2^R\left(1-\sum_M2^{-s_M}\right)
+       +\sum_M(2^{R-s_M}-2^{m_M})\\
+     &+\sum_M(2^{m_M}-i_M)+\sum_{H\in\mathcal F}(n(H)-1)
+\end{align*}
+has four nonnegative terms. Indeed $\sum_M i_M=\sum_H n(H)$.
+Thus $|\mathcal F|=2^R$ forces every minimum to have rank $R$,
+all its filled compact native walls to be pairwise disjoint, and
+each physical candidate to contain exactly one minimum. The
+inclusion order on the full list is then a disjoint union of Boolean
+lattices: at each minimum any subset of its $m_M$ walls may be
+installed, and a comparison across two such lists would give a
+common upper member. Moreover $c_M-c_0\ge s_M$ for every minimum
+at equality, since otherwise its second summand weight in
+Theorem~\ref{thm:minimum-kraft} would strictly exceed $2^{-s_M}$
+while the first weight sum is already one.
+
+\subsection{What all the tangents at one point charge simultaneously}
+Let $Y$ be the filled join of any family of at least two global minima.
+At a nonsmooth frontier point $p$ put the family into groups by the
+whole material component through $p$. Also use a free group of members
+missing $p$ if it is nonempty. Let $t$ be the number of owning groups,
+$\epsilon$ the indicator of the free group, and $j=t+\epsilon$.
+We may choose $p$ with $t\ge2$: the nonsmooth carrier is covered by
+exposed components as in Theorem~\ref{thm:minimum-kraft}, and two
+distinct such covering components meet on its frontier.
+The $t$ distinct outward normals lie in an open hemisphere. Equal
+oriented normals would identify a whole component by the tangent
+and patch arguments in Section~\ref{sec:joint-frontier}, and
+opposite normals are excluded. Write $a(p)$ for the number of open
+regions of the central arrangement of their $t$ tangent hyperplanes.
+
+\begin{theorem}\label{thm:minimum-cone-cost}
+For each of the $j$ groups, there is a path reaching it that uses
+$j-1$ independent residual-rank coordinates in the sense of the binary-path argument
+of Theorem~\ref{thm:minimum-kraft}. For a terminal minimum $M$ in the
+chosen group, let $Y'$ be the filled join of that group. The native
+chamber cost in the region opened between $Y$ and $Y'$ is at least
+\[
+    \begin{cases}
+       a(p)/2-1+\epsilon, & M\text{ owns a component at }p,\\
+       a(p)-1, & M\text{ is free at }p .
+    \end{cases}
+\]
+In the first alternative the branch fixes a new whole material
+component. In particular each of the $j$ branches costs at least
+$j$ in the sum of the numbers of chambers and newly fixed components.
+
+For the join $Y_*$ of \emph{all} global minima this yields
+\[
+ \sum_{M\in\mathcal M}
+  3^{-[b(M)-b(Y_*)+c_M-c_0]/3}\le1,\qquad
+ |\mathcal F|\le\max_M i_M\,3^{[b(M)-b(Y_*)+c_M-c_0]/3}.
+\]
+If $R=\max_M r_M$ and there are $j$ nonempty groups at a point of
+$Y_*$ as above, then also
+\[
+                 |\mathcal F|\le j\,2^{R-j+1}.
+\]
+One may multiply the factors $j/2^{j-1}$ from one point in each
+of several distinct nonsmooth components of $Y_*$. In particular,
+if some minimum misses such a point, or three different material
+components occur there, the full count is at most $3\cdot 2^{R-2}$.
+\end{theorem}
+\begin{proof}
+Use the common vertical direction of Theorem~\ref{thm:joint-hemisphere}.
+Through $p$ the owning groups have distinct tangent graph slopes.
+In any retained subfamily with two or more slopes, every exposed
+extreme slope of their finite convex hull has a private open face
+arbitrarily near $p$: take a horizontal direction with strict linear
+advantage and use the first-order graph expansions. The local maximum
+is accessible from the common exterior by the joint epigraph theorem.
+There are always at least two extreme slopes. If only one group owns
+$p$ and there are free members, its patch is exposed and separates
+the two. To reach a prescribed group, remove unwanted extreme
+groups successively. If the prescribed group is an owner and a free
+group exists, leave the owner versus free split to the end. This
+gives $j-1$ ordinary splits for each prescribed child, with orders
+allowed to depend on the target. The marked-coordinate proof
+therefore applies to the concatenation along each terminal path.
+
+Choose one representative from each owning group. If $M$ is free,
+in a neighborhood of $p$ its join with each representative is just
+the latter's local material. Its exterior half-chart reaches the
+original common exterior. Within each strict sign cone choose a
+nearby point with nonzero native field and those same strict material
+bits. Different bit patterns give different native chambers, as the
+material indicator of every join is constant on a nonzero chamber.
+The all-fluid pattern occurs by the open hemisphere. Every other
+pattern is inside $Y$ and outside $Y'$: the free-group join misses a
+ball about $p$ reaching the original common exterior. A chamber cannot
+leave that open difference through either frontier since both upper
+solids match $M$ and their frontiers in $E_M$ are zeros of $U_M$.
+
+If $M$ owns a component $B$, restrict to the sign cones in its fluid
+half-space. Central symmetry gives exactly $a(p)/2$ of them.
+For each other owner its pair join with $M$ is locally the union of
+their two material sides by the common exterior epigraph. The
+non-all-fluid patterns again distinguish different chambers in the
+open difference: the owning child is just $B$ locally. If a free
+group exists, let $Z$ be the join of just the owning child and that
+free group. It too is locally just $B$ and so misses the chosen
+non-all-fluid representatives in the $M$ fluid. But $Z$ strictly
+contains the owning child by the last genuine split in the preceding
+argument. That split opens an additional bounded native chamber
+\emph{inside} $Z$, disjoint from the ones already counted. All
+costs on successive branches lie in disjoint open differences.
+
+In rank two a central arrangement of $t$ distinct planes has $2t$
+regions in the normal section. In any rank $d\ge2$ one has
+$a(p)\ge 2^{d-1}(t-d+2)\ge2t$: start with $d$ independent normals
+giving $2^d$ regions. On each further hyperplane their projections
+span a $(d-1)$-dimensional normal space. The induced arrangement has
+at least $2^{d-1}$ regions, each splitting one previous region. Thus
+a two-group or higher split always costs at least $j$ when a newly
+compulsory component is counted with the chambers. Iterate within
+the chosen groups. A leaf $M$ has at most $b(M)-b(Y_*)$ native
+chambers in the full initial enclosure and at most $c_M-c_0$
+new components. Give each of the $j$ branches weight $3^{-j/3}$;
+their sum is at most one since $j\le3^{j/3}$ for integers $j\ge2$.
+Multiplication and summation prove the stated weighted bounds.
+
+For the last bound retain just the rank charge. Give every branch
+at the specified node weight $2^{-(j-1)}$, and continue below using
+the rank comparison tree. Thus $\sum_M2^{-s_M}\le j/2^{j-1}$ when
+the node is the root, and $i_M\le2^{m_M}\le2^{R-s_M}$. At separate
+carriers the choices among local minima are independent by the product
+theorem, so later chosen points retain all their groups after each
+earlier choice. All the specified factors can therefore be charged
+before finishing the comparison below their children.
+\end{proof}
+
+One can use the span of the actual minimum columns in place of $s_M$
+in the rank and weighted inequalities. A bound obtainable at $M$
+uses the span of all binary vectors in the compact-jump kernel that
+pass the sheet tests of Theorem~\ref{thm:sheet-rank}.
+At most $s_M$ other minima together with $M$ generate $Y_*$: take
+any basis of the minimum columns from among the columns themselves.
+Every chamber bit used by some minimum occurs in a basis column, so
+the filled join of these representatives with $M$ contains every
+minimum. In particular, if the span has dimension one, all other
+minima have the same nonzero join with $M$ and share the whole
+component at its first nonzero tree mark. If even one of those
+other minima is connected, it equals this component; minimality then
+makes it the only other minimum.
+
+\subsection{Independent carrier components and the graph of all minima}
+Write $\mathcal M(T)$ for the global inclusion minima contained in a
+matching enclosure $T$. They are exactly the inclusion minima of its
+sublist, since every physical submatch of a member is still inside $T$.
+On $\mathcal M(T)$ put an edge between $A,B$ when $A\vee B$ contains
+exactly two global minima. Additional nonminimal physical candidates
+are allowed in this edge enclosure. Edges between vertices of
+$\mathcal M(T)$ are independent of $T$.
+
+\begin{theorem}\label{prop:minimum-graph-product}
+At an enclosure with the separated-carrier product of
+Theorem~\ref{thm:full-source-product}, the minimum graph is the
+Cartesian graph product of the local minimum graphs at its carriers.
+In particular its number of connected components is the product of
+their respective numbers. Within any product component, distances
+are sums of the local distances and its diameter is the sum of the
+corresponding component diameters. This is the full global graph when
+$T$ is the filled join of all global minima.
+\end{theorem}
+\begin{proof}
+A tuple is minimal exactly when each coordinate is a local minimum.
+For two such tuples the local filled joins lie in the original
+separated full carriers. Their union has connected exterior (use
+Alexander duality on separated compacta with connected complements),
+so it is the global filled join. The minima below it are therefore
+the product of the minima below the local joins. The cardinality is
+two precisely when one coordinate has a local two-minimum edge and
+all other coordinates coincide. A path must perform at least the
+sum of the coordinate distances in single-coordinate steps, and
+concatenating coordinate geodesics realizes this sum.
+\end{proof}
+
+Call the graph hereditarily connected on enclosures if its induced
+subgraph on the minima beneath every pair join is connected. This is
+equivalent to requiring connectivity beneath every enclosure with at
+least two minima: connect any two vertices within their own pair
+join. It is stronger than connectivity of the full graph, since a
+path in that graph could leave the selected enclosure.
+
+\begin{theorem}\label{thm:minimum-graph-obstruction}
+If hereditary connectivity fails, choose an inclusion-minimal pair
+join $W$ on which the minimum graph is disconnected. There is exactly
+one nonsmooth varying carrier $P$, with all other components fixed
+whole. The graph under $W$ has exactly two nonempty connected vertex
+sets $X$ and $Y$ as its connected components. Every cross pair has
+join $W$. On $P$ each side has a fixed nonempty collection of whole
+exposed material components, the same for all its minima. The union
+of the two collections contains $\partial P$, so its filled union
+is $P$. All other material of the minima on $P$ is strictly buried
+in $P^\circ$. At least one side contains two or more minima; every
+minimum of such a side is disconnected.
+
+The split also partitions the entire admissible list in $W$. There
+are two proper matching enclosures $R_X,R_Y\subsetneq W$ such that
+\[
+       \mathcal L(W)=\mathcal L(R_X)\ \dot\cup\ \mathcal L(R_Y),
+       \qquad \mathcal M(R_X)=X,\quad\mathcal M(R_Y)=Y .
+\]
+Every cross pair from these two full sublists generates $W$. The members
+of each sublist retain its fixed exposed components on $P$.
+A nonsingleton side contains a two-minimum edge enclosure whose
+varying carrier is compactly contained in $P^\circ$ and whose fixed
+material includes the side's exposed components. The fixed exposed components still meet the outer frontier.
+\end{theorem}
+\begin{proof}
+Any two minima in different graph components under $W$ generate $W$;
+otherwise the smaller pair join connects them by the choice of $W$.
+Their join is nonsmooth by Theorem~\ref{thm:two-minima-and-all-fillings}
+(or by taking their physical intersection if it were smooth). Suppose
+the two tuples differed on at least two carrier components. Change
+one coordinate at a time. Successive tuples have a proper pair join
+in $W$, because an unchanged differing coordinate is held at a proper
+local filling and does not generate its original carrier. Therefore
+the successive tuples are connected under $W$, a contradiction.
+There is exactly one differing carrier $P$; the other common fillings
+are full since this pair generates $W$, and global minimality of the
+full choices excludes every proper alternative on them. Thus $P$ is
+the unique nonsmooth component.
+
+Choose an exposed switch between a pair of vertices in different
+components. Fix the two local frontier face germs. A minimum in one
+component, paired with a member of a different component, must cover
+one of the two germs. Neither vertex can cover both, by the distinct
+limiting tangent planes, and the two vertices together generate $W$.
+For precision, near the switch the physical pair charts furnish
+one full adjacent face to each owner; the side assignment is fixed
+on a sufficiently short face patch by the pure-owner property.
+Against a fixed member of the first component, all vertices outside
+it must take the opposite face. Hence there are at most two components:
+two vertices from further different components could not both take
+that opposite face and still generate $W$. Write $X,Y$ for the
+resulting components. Finiteness permits the two patches to be shrunk
+simultaneously. Every minimum on each side shares the same whole
+material component at its assigned patch, by Lemma~\ref{lem:patch}
+using the common exterior $E_W$. In particular every minimum on that
+side misses an open subpatch of the other face near the switch.
+If both sides had just one vertex, their join would itself contain
+exactly two minima and give an edge, which is impossible.
+
+This ownership conclusion holds on the entire exterior frontier
+of $P$. At a smooth point of $\partial P$, cross-side minima cannot
+both own the point. For their joint frontier, same-normal contact
+identifies a whole common component. Its connected thin exterior
+collar misses all other material of this pair and meets $E_W$, hence
+belongs wholly to $E_W$. The common component would then equal the
+whole $P$, contrary to nonsmoothness. A cross pair must nonetheless
+cover every frontier point. Thus if one member of $X$ owns a smooth
+point of $\partial P$, every member of $X$ does and no member of $Y$
+does, and vice versa. The same-owner open patch identifies the whole
+material component on its side. Any component meeting a switch owns
+one of its adjacent pure patches by the local two-wall description.
+This proves the fixed exposed collections on $P$. Their union is
+closed and covers $\partial P$, and $P$ is full, so its fill is $P$.
+The remaining components have positive clearance from $\partial P$.
+If one minimum of a nonsingleton side had only its fixed exposed
+components on $P$, it would be contained in all other minima on that
+side. This contradicts their distinct global minimality. Each such
+minimum therefore contains additional, separated, strictly buried
+material.
+
+Every physical $H\subseteq W$ contains at least one global minimum
+and cannot contain minima from both sides, since their join is all
+of the nonadmissible $W$. Suppose $A\in X$ lies in $H$, and fix any
+$B\in Y$. All components added to $A$ in $H$ are compactly contained
+in $W^\circ$. The argument from Theorem~\ref{thm:two-minima-and-all-fillings}
+needs only that $A\vee B=W$ and that $B$ is a global minimum. In
+detail, a new component $K$ has its entire wall in $E_A$ by nested
+recovery. A contact with $\partial W$ would lie on a smooth pure
+$B$ patch, since $A$ is absent there. The one-sided contact and
+common exterior germ identify $K$ as a whole component of $B$. Its
+connected exterior collar misses all other material of $A,B$ and
+meets $E_W$, so $K$ is a full, smooth, separated component of $W$.
+Selecting the strictly smaller filling $A\cap K$ there, while keeping
+all other fillings of $B$, gives a proper physical submatch of $B$,
+a contradiction. The added components therefore lie in $P^\circ$,
+since all other carriers are fixed whole. In particular $H$ retains
+the full exposed components of $A$. The argument is symmetric for $Y$.
+
+Let $R_X$ be the filled join of all physical candidates under $W$
+containing a member of $X$, and similarly define $R_Y$. On the
+opposite switch face, a sufficiently close fixed point is absent
+from all $X$ minima, with positive clearance by finiteness. It is
+also absent from all the strictly buried additions, after selecting
+the point near the visible switch patch. Its free ball meets $E_W$,
+so the filled join $R_X$ misses it. All members of $Y$ own this
+point, hence no member of $Y$ lies in $R_X$. The symmetric argument
+proves the exact split. For a nonsingleton side its graph is
+connected, so it has an edge. The join of its two endpoints retains
+their fixed exposed components whole: each such component has a
+connected exterior collar accessible at its pure $W$ face. All
+other material on $P$ in this pair is compactly contained in
+$P^\circ$. A filled join of this buried material still misses
+$\partial P$: the common positive clearance around $\partial P$
+meets the exterior, and the already separated exposed components do
+not affect its filled join. More explicitly, take the local filled
+join of the buried components alone. Its frontier is contained in
+their union and it is contained in $P$; a contact with $\partial P$
+would therefore be on a buried component. The exposed components have
+accessible collars and cannot lie inside this buried filled set.
+Their separated union with it is full by Alexander duality.
+The two-minimum theorem now places the unique varying carrier
+strictly inside $P^\circ$.
+\end{proof}
+
+Conversely, if an enclosure's minima admit a partition into two
+nonempty groups with at least three distinct minima altogether and
+every cross pair generating that enclosure, there is no edge between
+the groups under that enclosure. Thus this separation criterion is
+an exact obstruction to hereditary connectivity. Checking for it in
+proper pair joins is relevant even if an exterior minimum reconnects
+the two sides in the full graph.
+
+The join and product geometry alone allows the obstruction. In the
+plane choose crossing closed disks $A,B_0$, and inside
+$A^\circ\setminus B_0$ choose much smaller crossing disks $B_1,C_1$.
+The abstract family with members $A$, $B_0\cup B_1$, and
+$B_0\cup C_1$ is an inclusion antichain. The first member's two
+pair joins are both $A\vee B_0$, whereas the join of the last two is
+$B_0\cup(B_1\vee C_1)$ and contains only those two members. Its
+first component is fixed whole and its second is the varying carrier.
+Thus its two-minimum graph has an isolated vertex and one edge. This
+checks the enclosure rules alone. The example supplies no matching
+scattering fields and makes no claim of physical realizability.
+
 \begin{thebibliography}{99}
 \small\raggedright
 \bibitem{MM} J. W. Moon and L. Moser,
