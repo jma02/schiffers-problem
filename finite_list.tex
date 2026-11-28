@@ -14647,6 +14647,715 @@ standing plane plus the real Herglotz correction recovered from the
 normalized column. The result also applies to scalar wall components recovered
 by native continuation when both boundary sources radiate.
 
+\section{Which competitors can cross both walls of a nested pair?}
+Let $D\Subset W^\circ$ be connected matching planar $C^2$ solids,
+$C=W^\circ\setminus D$, and use the total field $U_D$ of the given
+traveling wave. Its stream $\psi$ satisfies
+$\nabla\psi=R\operatorname{Im}(\overline{U_D}\nabla U_D)$ for the
+positive quarter turn $R$. Write $h_D,h_W$ for its constant values
+on the two walls, and $V_C^+,V_C^-$ for the numbers of isolated
+zeros with positive and negative winding in $C$.
+
+\begin{theorem}\label{thm:two-wall-passages}
+Let $e$ count the distinct simple native zero crosscuts with different
+ends on $\partial D$ that reach outside $W$, following each analytic
+tangent through an interior intersection. The number of connected
+candidates $K$ satisfying both $D\not\subseteq K$ and
+$K\not\subseteq W$ is at most $e$. One has
+\[
+   e=0\quad\text{if }h_D\ne h_W,\qquad
+   e\le\min(V_C^+,V_C^-).
+\]
+In particular the same signed vortex budget applies separately in
+every gap of a nested chain that such a candidate crosses.
+\end{theorem}
+\begin{proof}
+A connected rival of this kind is incomparable with $D$. It meets $D$,
+since disjoint connected matching obstacles would glue their exterior
+fields to a global free solution, giving zero scattering. Its join with
+$D$ extends outside $W$. The join has a frontier point outside $W$,
+since a full solid containing its frontier would also contain the join.
+An exposed arc through that point lies on the rival wall in $E_D$
+and returns to $\partial D$ at distinct ends. Such an arc fixes its
+connected owner by Theorem~\ref{thm:reference-crosscuts}. The stream
+is constant on every native zero arc. An arc linking the walls already
+gives $h_D=h_W$.
+
+For each of the $e$ crosscuts take the portion from each endpoint
+up to its first hit on $\partial W$. These are two disjoint passages
+through $C$, since the arc is simple and reaches the exterior of $W$.
+Passages from different records have disjoint open edges except for
+finitely many transverse intersections. At the outer wall the field
+is analytic in a full neighborhood. A distinct tangent branch crosses
+the wall, while coincidence with its tangent would force continuation
+along the whole closed wall and prevent the crosscut from reaching $D$.
+At the inner wall the terminal rays are strictly in the fluid
+half-plane by the one-sided scalar nodal expansion.
+
+Suppose $r=2e>0$. Orient the $r$ passages from the inner boundary
+to the outer boundary. Each complementary face in $C$ has the common
+height $h=h_D=h_W$ on its full boundary. Label faces modulo $r$
+by the signed intersection number of a path from a fixed base face
+with the oriented passages. This is well defined: the intersection
+of a closed loop with a single such passage is its annular winding,
+up to the common orientation convention, by homotopy invariance of
+algebraic crossing number. A sufficiently close inner parallel crosses
+each passage once in the same direction. The terminal rays ensure this
+also when endpoints coincide, with the crossings separated on the
+parallel. Thus for each consecutive pair of residues $j,j+1$ on the
+cycle there is a regular edge segment separating faces of these labels.
+
+On an open subsegment of each such segment the stream takes strict
+opposite signs relative to $h$ on the two sides. Indeed with signed
+normal distance $y$ and arclength $s$ one has $U_D=yq(s)+O(y^2)$.
+Shrink to an interval where $q\ne0$. Its phase cannot be constant on
+an open interval, since then a real physical quadrature would have
+zero Cauchy data on the wall and vanish throughout $E_D$. At a point
+where $\operatorname{Im}(\overline q q')\ne0$, the normal stream
+derivative has a nonzero term of order $y^2$. Integration gives the
+claimed change of sign. Consequently the set of residue labels whose
+faces achieve values above $h$ meets each consecutive pair. At least
+$r/2$ labels are needed (use the $r/2$ disjoint consecutive pairs).
+The labels achieving values below $h$ satisfy the same bound. In a
+face above the boundary height the maximum gives a positive-winding
+vortex. In a face below it the minimum gives a negative-winding one.
+Indeed the local extremum is strict and isolated by
+Theorem~\ref{thm:planar-chamber-vortex}; on a small regular surrounding
+level the tangent current points counterclockwise around a maximum
+and clockwise around a minimum. The phase increases strictly along
+the current. Different labels yield different extrema, as asserted.
+
+There is a simultaneous chamber bound. Collapse the annular ends
+separately. The connected graph on the sphere has $r+q$ faces, where
+$q=\sum_z(r_z-1)$ and $r_z$ counts distinct passage strands at an
+interior intersection. This follows from Euler's formula, starting
+with two vertices and $r$ edges before identifying interior points.
+The whole frontier of each face consists of joint zeros. A nonzero
+point inside it therefore gives a bounded native chamber distinct
+from those in all other faces. Hence $b(D)-b(W)\ge 2e+q$.
+\end{proof}
+
+For a strict chain $D_0\Subset D_1^\circ\Subset\cdots\Subset D_t^\circ$,
+let $M$ count the connected candidates $K$ with $D_0\not\subseteq K$
+and $K\not\subseteq D_t$. All $M$ cross both ends of every gap.
+Moreover they are incomparable with $D_t$, so they own at least $M$
+distinct crosscuts in $E_{D_t}$. Corollary~\ref{cor:crosscuts-charge-vortices}
+places at least $M$ additional vortices there. The fields of the chain
+agree on their common exteriors. Summing on the disjoint open sets gives
+\[
+       V_{D_0}\ge (2t+1)M,\qquad b(D_0)-b(D_t)\ge 2tM .
+\]
+One may instead sum the number of gap crossings over different
+competitors, using the two signed bounds separately on each open gap.
+
+\paragraph{Confining the remaining candidate search to the outer wall.}
+Use all compact embedded native zero ovals of $D$ in the reopening
+operation of Theorem~\ref{thm:compact-wall-residual-opening}, anchored
+at $D$. Let $J=D\vee H_0$ be a join after reopening. Its only novel
+frontier in $E_D$ consists of distinct-end crosscuts. On $E_W$ the
+indicator of $J$ is determined by the subset of the $e$ crosscuts it
+uses. In fact each arc has a fixed material side, since the connected
+joint exterior lies on the infinity side in the exterior disk of $D$.
+Two indicators using the same arcs outside $W$ have zero distributional
+gradient difference on connected $E_W$, and agree at infinity. Thus
+there are at most $2^e$ different residual material indicators outside
+$W$. If $e=0$, every residual candidate in the full fiber lies in $W$.
+
+An exact count follows whenever $e=0$, in particular whenever the two
+wall heights differ or either vortex sign is absent from the shell.
+For a connected reference $D$ write $\mathcal B_0$ for its compact
+native zero disks missing $D$, and $\mathcal B_1$ for its compact
+native zero disks containing $D$. For $X\supseteq D$ let $i(X)$ count
+the pairwise disjoint selections of disks in $\mathcal B_0$ missing $X$,
+including the empty selection. Writing $\mathcal R_W$ for all residual
+candidates among the candidates inside $W$, one has
+\[
+ |\mathcal F(F)|=\sum_{H_0\in\mathcal R_W}i(D\vee H_0)
+                      +\sum_{B\in\mathcal B_1}i(B).
+\]
+Indeed every residual join is connected. A separate component would
+have a whole frontier circle in $E_D$ and thus a positive compact
+jump, which has been reopened. The disjoint disks missing that connected
+join are exactly its eligible detached choices. An eligible enclosing
+disk contains the entire join in its interior, because its wall misses
+the join and $D$ lies inside it. The reopening criterion requires
+$H_0\cap B=D$, forcing $H_0=D$. It then allows precisely the detached
+selections missing this $B$. The claimed localization puts every
+unknown residual filling in the indicated bounded sublist.
+
+\paragraph{The number of scalar nodal arms on both walls.}
+Take a strictly nested matching planar pair $D\Subset W^\circ$ with
+connected $C^2$ Jordan walls. Let $C=W^\circ\setminus D$ and $U=U_D$.
+For either wall $H$ and any real phase $u_\alpha=\Re(e^{i\alpha}U)$
+form the finite integer
+\[
+ B_H(\alpha)=\sum_{p\in H}(\operatorname{ord}_p u_\alpha-1).
+\]
+The orders are taken from the native fluid, so the outer wall quantities
+are known from the field for $W$. A scalar phase of order $m$ has
+$m-1$ nodal arms on the shell side of the wall, by the half-plane
+expansion used in Theorem~\ref{thm:nested-third-wall-vortices}.
+
+\begin{corollary}\label{cor:nested-end-profile}
+If the open shell contains no isolated vortex of nonzero winding, then
+there is one positive integer $g$ such that
+\[
+        B_{\partial D}(\alpha)=B_{\partial W}(\beta)=2g
+                       \qquad\text{for all }\alpha,\beta.
+\]
+Here $g$ is the absolute winding on every regular intermediate
+streamline. On either wall put $s(p)=\min_\alpha\operatorname{ord}_p
+u_\alpha$, and extend the projective
+conormal $[q]=[\partial_\nu\Re U:\partial_\nu\Im U]$ across its
+finitely many common zeros by its limiting line. This is a covering of
+the projective circle, and its number of sheets satisfies
+\[
+               2g=|\deg[q]|+\sum_{p\in H}(s(p)-1).
+\]
+In any chain of strictly nested matching planar candidates, every
+successive pair failing the end-profile identity requires a different
+vortex of the innermost field inside its own intervening shell.
+\end{corollary}
+\begin{proof}
+The only possible local extrema of the stream inside the shell are
+strict extremum vortices. Its two wall constants must therefore be
+different, and the open shell takes values strictly between them.
+Every regular intermediate level is a finite union of circles. An
+inessential circle would give a disk extremum, while two essential
+circles at the same height would give an annular extremum. The level
+is therefore a single separating Jordan circle. Two such circles
+have the same counterclockwise winding by
+Lemma~\ref{lem:symmetric-stream-degree}, since no vortex lies between
+them. On each the physical phase is strictly monotone, because its
+gradient is the nonzero current divided by $|U|^2$ and the current is
+tangent to the level. Its winding has nonzero absolute value $g$,
+and each scalar phase has exactly $2g$ zeros on the level.
+
+At either wall the one-sided sign of the stream gives consecutive
+orders $s,s+1$ for an adapted basis of the two native phases, by the
+wall sign argument of Theorem~\ref{thm:nested-native-stream-budget}.
+Fix any $u_\alpha$. On each of its interior nodal arms sufficiently
+near an endpoint, a complementary phase is nonzero. Indeed one may
+choose as companion the higher-order phase if $u_\alpha$ has order
+$s$, and a lower-order phase otherwise; the interior angular zeros of
+$\sin(s\theta)$ and $\sin((s+1)\theta)$ are disjoint. Along the regular
+part of each arm the stream derivative is, up to an orientation and a
+nonzero constant factor, the companion times $|\nabla u_\alpha|$.
+Thus the stream is strictly monotone from its endpoint on every such
+arm. Regular intermediate levels converge uniformly into each wall's
+collar as their heights approach that wall value, by compactness and
+the strict inequalities in the shell. Every sufficiently close regular
+level therefore meets each of the finitely many wall arms exactly
+once and has no other zeros of $u_\alpha$. This proves the equality.
+
+For the projective form, let $f,h$ be native phases of orders $s,s+1$
+at a wall point. In signed tangential arclength $x$ the differentiated
+half-plane expansions give
+$\partial_\nu h/\partial_\nu f=c x+o(|x|)$ with $c\ne0$. This gives
+a continuous projective extension through a common conormal zero.
+At all points with $q\ne0$ the same expansion, with $s=1$, gives a
+nonzero projective derivative. On each adjacent interval the resulting
+projective coordinate is strictly monotone: derivatives have the
+intermediate-value property and never vanish. Its strict sign crossing
+at a common zero makes the adjacent orientations agree there. Hence
+$[q]$ is a local homeomorphism of compact circles and is a covering.
+The order of $u_\alpha$ at each point is $s(p)$, increased by one
+exactly when the limiting conormal line is annihilated by the stated
+real projection. Counting the preimages of this projective value
+gives the formula. Distinct consecutive shells are disjoint, proving
+the chain assertion.
+\end{proof}
+
+\begin{theorem}\label{thm:vortex-free-shell-full-list}
+In the hypotheses of Corollary~\ref{cor:nested-end-profile}, let
+$N=b(D)-b(W)$. The entire sublist inside $W$ is the disjoint union
+\[
+       \mathcal L(W)=\mathcal L(D)\ \dot\cup\
+       \{D_1,\ldots,D_N\},\qquad
+       D\Subset D_1^\circ\Subset\cdots\Subset D_N^\circ,
+       \quad D_N=W,
+\]
+where $\mathcal L(H)$ denotes the set of all physical candidates contained in $H$,
+including disconnected ones. The boundaries of $D_1,\ldots,D_{N-1}$
+are exactly the one-dimensional common-zero components in the open
+shell. Thus every incomparable subpair of $W$ lies below $D$.
+\end{theorem}
+\begin{proof}
+The one-dimensional common-zero graph in the shell is finite by the
+wall half-plane expansion and analytic continuation used in
+Theorem~\ref{thm:nested-third-wall-vortices}. No arm of it reaches
+either wall: the stream is constant on an arm and all shell values are
+strictly between the two wall values. Equivalently, the consecutive
+wall orders exclude common interior nodal arms of the adapted phases
+in a collar of each endpoint. No interior common-zero crossing is
+possible: its incident arcs force at least four stream-level arms,
+whereas the interior-extremum bound $(*)$ of
+Theorem~\ref{thm:nested-native-stream-budget} excludes all such saddles
+when the shell has no vortex. Thus each component is a smooth analytic
+Jordan circle. It must separate the two walls, since otherwise its
+bounded side is a fluid disk with constant boundary stream and must
+have an interior extremum. Order these circles from inside outwards.
+Each filled disk is physical by restriction of the native total field.
+Isolated zeros do not disconnect any open annulus between consecutive
+circles or walls; hence those punctured annuli give exactly the $N$
+native nonzero chambers in the shell.
+
+For any physical $S\subseteq W$, its filled join $J=D\vee S$ is
+contained in $W$. The matching-join formula expresses it as $D$ with
+the closures of a selection of these native chambers. Each such
+closure is the entire closed annulus. The selection is an initial
+segment: any selected surrounding annulus bars a point in any omitted
+interior annulus from the unbounded complement of $J$. Thus either
+$J=D$ and $S\subseteq D$, or $J=D_j$ for one of the listed disks.
+In the latter case the frontier formula puts $\partial D_j$ in $S$,
+since $D$ misses it. The connected exterior of $S$ then forces
+$S=D_j$ by Jordan separation and $S\subseteq D_j$. This gives the
+full list and proves the last assertion.
+\end{proof}
+
+\subsection{A signed winding bound for a nested shell}
+
+\begin{theorem}\label{thm:signed-vortex-shell-index}
+Let $K\Subset W^\circ$ be connected matching planar $C^2$ Jordan
+solids, $C=W^\circ\setminus K$, $t=k^2$, and $U=U_K$. Write $q_x$
+for the signed winding of an isolated zero in $C$. Assume one sign
+of nonzero winding occurs only finitely often. Then the other sign
+also occurs finitely often. Set $Q=|\sum_x q_x|$. For every nonzero
+real physical phase $u$, let $n(u)$ count its scalar nodal domains
+in $C$. One has
+\[
+ Q+\sum_{q_x\ne0}(\operatorname{ord}_x u-1)
+             \ \le\ n(u)\ \le\ N_C^<(t)+1 .
+\]
+Set $A=\sum_{q_x\ne0}(|q_x|-1)$. In fact
+\[
+ Q+A\le N_C^<(t).
+\]
+For vortices of one sign this charges $2|q_x|-1$ per vortex.
+At the endpoint $Q+A=N_C^<(t)$, the open shell has no common-zero
+curve and the entire admissible sublist inside $W$ is
+\[
+             \mathcal L(W)=\mathcal L(K)\ \dot\cup\ \{W\}.
+\]
+This includes disconnected rivals.
+\end{theorem}
+
+\begin{proof}
+Choose the companion $v$ by a phase rotation so that the local degree
+of $(u,v)$ equals that of $U$. Collapse both wall circles, separately,
+to two vertices on the sphere. Split the scalar graph $\{u=0\}$
+at all its interior critical nodal points $p$ of orders $s_p\ge2$.
+These vertices have valence $2s_p$. At each wall, the one-sided
+Dirichlet harmonic expansion in a conformal chart gives finitely
+many distinct interior terminal arms. Scalar critical wall points
+are isolated along the compact wall. These are the same finite nodal
+graphs used in the planar wall-arc count. For detail, an order-$m$
+half-disk expansion gives exactly $m-1$ arms besides the wall,
+one radial graph for each nonboundary angular root of
+$\sin(m\theta)$. Its rescaled gradient is nonzero on each sufficiently
+small semicircle, also on the wall off the vertex. Thus an infinite
+collection of scalar vertices cannot accumulate at the wall or in
+the open fluid. Include an isolated wall vertex even if no arm meets
+it, and insert a dummy vertex on each detached vertex-free oval.
+If $B$ is the total number of wall ends and $c$ the number of
+components of this graph, Euler's formula gives exactly
+\[
+                 n(u)= B/2+\sum_p(s_p-1)+c-1 .
+\]
+Indeed the complementary faces are precisely the sign domains.
+The edge count is $B/2+\sum_p s_p$ plus the number of dummy
+vertices. Loops, including a returning arc with the same two
+collapsed endpoints, contribute two half-edges.
+
+Orient each regular open nodal edge by $R\nabla u$, with $R$ the
+positive quarter turn. If $v$ vanishes identically there, call the
+edge common. Otherwise each isolated sign change of $v$ along it
+has index half its change of sign, with signs recorded as $\pm1$.
+Indeed $u$ supplies a transverse coordinate, and an odd-order
+trace zero has degree $+1$ or $-1$ according to the oriented sign
+change, while an even-order zero has degree zero. The sum over one
+edge is half its final sign minus half its initial sign. A detached
+regular oval contributes zero in total. At wall ends these signs
+can be taken after the last sign change, even if even-order zeros
+accumulate there. With one vortex sign finite, sign changes alternate
+on each of finitely many edges, so there are only finitely many
+of both signs. Interior vertices add finitely many. This also
+justifies the endpoint accounting without boundary analyticity.
+
+At a scalar vertex off the common edges define $\epsilon_j=+1$ for
+an outward oriented half-edge and $-1$ for an inward half-edge.
+The local endpoint expression $\tfrac12\sum_j\epsilon_j
+\operatorname{sgn}v_j$ is exactly the local winding if this is an
+isolated field zero, and zero if $v(p)\ne0$. In fact on a small
+positive circle $\epsilon_j=-\operatorname{sgn}\partial_\theta u$.
+The crossings of the positive imaginary ray give
+$\sum_{v_j>0}\epsilon_j$, the stated half-sum since the $2s_p$
+orientations alternate. Thus these half-sums cancel the endpoint terms
+from the oriented edges. This computes degree even when the two
+leading harmonic polynomials have different orders. It also shows
+$|q_x|\le\operatorname{ord}_x u$ for every isolated vortex.
+
+Let $P_0$ denote the critical vertices incident to common edges.
+At $p\in P_0$ there are $2a_p\ge2$ common half-edges, since the
+other phase vanishes on the whole analytic branch through that
+point whenever it vanishes on one open half. The active endpoint
+terms there have absolute sum at most $s_p-a_p$. If $B_0$ boundary
+half-edges are common, the remaining boundary budget is
+$(B-B_0)/2$. All cancellations give the stronger inequality
+\[
+ n(u)-Q \ \ge\ c-1+\frac{B_0}{2}
+     +\sum_{p\notin P_0}(s_p-1)+\sum_{p\in P_0}(a_p-1),
+\]
+where the two sums are over critical nodal vertices only.
+There is a further saving at each $p\in P_0$. Take the tangent to
+one common analytic branch as the horizontal axis. If
+$m=\operatorname{ord}_p u$, replace the companion by $v-bu$ if
+needed to give it the other order $l\ne m$. This preserves the
+oriented sign changes, the field zeros and their degrees. The two
+leading harmonics are multiples of $\sin(m\theta)$ and
+$\sin(l\theta)$, since both vanish along the selected branch.
+For $1\le j<m$ with $\sin(lj\pi/m)\ne0$, the two $u$-rays
+with indices $j$ and $2m-j$ are active, have the same incident-edge
+orientation and opposite strict companion signs. These are
+$m-\gcd(m,l)$ disjoint pairs. Each saves one from the absolute
+endpoint budget at $p$, independently at different vertices. Thus
+one may increase the right side by
+$\sum_{p\in P_0}(s_p-\gcd(s_p,l_p))$, with $l_p$ the complementary
+adapted order there.
+Every singular isolated vortex contributes in the first sum.
+The usual Dirichlet projection of all but one scalar nodal restriction
+onto the strict lower eigenspace is injective, proving
+$n(u)\le N_C^<(t)+1$.
+
+Suppose now that $Q+A=N_C^<(t)+1$. Since
+$\operatorname{ord}_x u\ge|q_x|$, every phase attains equality
+throughout, with exactly $A$ units spent at the isolated vortices.
+There cannot be any common curve: at a point of that
+curve select $u$ of the higher adapted order $m>l$. There the extra
+saving $m-\gcd(m,l)$ is positive.
+
+Away from the counted vortices every scalar zero in the open shell
+is regular for every phase. Any other common zero would therefore
+have invertible differential and itself be a vortex. At each counted
+vortex all scalar phases have exactly the same order $s=|q_x|$;
+their leading harmonics must be independent since a cancellation
+would raise the order. At a nonzero point where the current
+$J=\operatorname{Im}(\bar U\nabla U)$ vanished, rotate the phase
+to make $U$ purely imaginary there. The corresponding $u=\Re U$
+would then have a critical zero, again impossible. Hence $J$ vanishes
+in $C$ only at the finitely many vortices. Each has vector-field
+index $+1$: when the leading angular pair is an invertible real
+matrix $M$ times $(\cos(s\theta),\sin(s\theta))$, the leading
+current is $s\det(M)r^{2s-1}e_\theta$.
+
+At equality $c=1$, so every wall vertex is incident to an edge (otherwise
+it would be an isolated component). In particular $B>0$.
+The unsigned budget is now $Q=B/2$, since the interior
+scalar vertices consume exactly $A$. At every wall end the oriented endpoint
+term therefore has the same sign, for each selected scalar phase.
+At any point of either wall use conformal Dirichlet coordinates
+and rotate the phases to take $u$ of higher order $m'$ and $v$ of
+lower order $m$. The two orders are distinct: a scalar Dirichlet
+leading polynomial of a specified order in the half-plane is a
+multiple of $r^j\sin(j\theta)$, so cancelling that term increases
+the order, and no nontrivial phase can vanish to infinite order.
+The internal $u$-rays have angles $j\pi/m'$, $1\le j<m'$.
+Their endpoint orientations alternate. Whenever the lower jet is
+nonzero there, the weighted signs are, up to one common sign,
+\[
+ (-1)^j\sin(mj\pi/m')=-\sin((m'-m)j\pi/m').
+\]
+If $m'-m\ge2$, there are both strict signs: the sampling step
+$(m'-m)\pi/m'$ is smaller than $\pi$ and meets each of the first
+two open half-periods. This contradicts the identical endpoint
+signs. Thus $m'=m+1$ at every point of both walls.
+
+Consecutive orders give a strictly one-sided stream collar at each
+wall, including where its conormal vanishes. Here are details for
+the $C^2$ inner wall. In a local orientation-preserving conformal
+half-chart write the tangent coordinate $x$ and inward coordinate
+$y$. The stream relation $d\psi=*J^\flat$ is conformally invariant
+in two dimensions, up to the orientation convention. Odd reflection
+of the Dirichlet solutions across $y=0$ gives a real equation
+$\Delta f+b f=0$ on a full disk with bounded H\"older even potential
+$b$: the conformal derivative is nonzero and H\"older up to a
+$C^2$ wall. Normalized rescalings of the two solutions converge to
+their leading harmonic polynomials in $C^2$ on smaller disks.
+Indeed the known $C^1$ convergence and the equation with potential
+$r^2b(r\,\cdot)$ give this by interior Schauder estimates.
+For either normalized solution the quotient by $y$ therefore
+converges in $C^1$ up to the wall, by integration of its normal
+derivative. Writing $U=yA$, the quotient $(\psi(x,y)-h)/y^3$,
+where $h$ is the wall height, is up to sign
+\[
+       \int_0^1 t^2\operatorname{Im}
+           (\overline{A(x,ty)}\,\partial_x A(x,ty))\,dt.
+\]
+The rescaled version for the distinct physical orders is bilinear
+in these two real quotients. The consecutive leading jets give,
+up to a nonzero factor, its angular limit on the unit semicircle
+\[
+ \frac{(2m+1)\sin\theta-\sin((2m+1)\theta)}{\sin^3\theta}.
+\]
+It is strictly positive including the two removable endpoint limits.
+Uniform convergence therefore gives a strict sign of $\psi-h$ in
+a one-sided punctured half-neighborhood. These signs agree on
+overlapping charts and the compact connected wall has a strict collar.
+This derivation applies to both walls.
+
+Take the collars disjoint and thin enough to miss every vortex. In
+each choose a regular intermediate stream height between the wall
+height and the values on a fixed close parallel inside that collar.
+Sard's theorem, compactness, and separation of the ends give a
+regular Jordan streamline surrounding $K$ in each collar. On both
+circles the current is tangent and nonzero, so its winding along
+either counterclockwise circle is $+1$. Additivity of vector-field
+index thus gives total index zero between them. Every vortex is
+there and contributes $+1$, and there is no other current zero.
+But $Q+A=N_C^<(t)+1>0$ requires a vortex. This contradiction proves
+the strengthened absolute charge bound.
+
+Finally suppose $Q+A=N_C^<(t)$, so that every scalar phase has
+$n(u)-Q-A\le1$; at least $A$ of its total budget is already used
+at the disjoint isolated vortices. At a point on a common curve select the phase
+of higher order $m>l$. Its saving $m-\gcd(m,l)\le1$ forces
+$(l,m)=(1,2)$, because the proper divisor $\gcd(m,l)$ is at most
+$m/2$. In particular common branches never intersect, and their
+complex conormal is nowhere zero. If such a component ends on the
+walls, it is a proper arc with two terminal half-edges (possibly
+with the same endpoint); the term $B_0/2$ costs one in addition
+to the interior saving at any chosen point of the arc. This is
+impossible. Every remaining common component would be an embedded
+compact analytic oval $\Gamma$. Its projective conormal map
+$p\mapsto [\partial_\nu\Re U(p):\partial_\nu\Im U(p)]$ has
+nonzero derivative everywhere. Indeed the scalar phase whose
+conormal vanishes at a point has order exactly two, so its leading
+term is proportional to $xy$ in tangent-normal coordinates and
+its conormal has a simple zero along $\Gamma$. The projective map
+is therefore a covering. Its degree is even since the nonzero
+normalized complex conormal lifts it to the unit circle. A scalar
+projection annihilates the conormal in at least two distinct points;
+both are higher-order vertices and each saves one. This contradicts
+the deficit bound. Hence there is no common-zero curve in $C$.
+
+For completeness, let $H\subseteq W$ be any admissible candidate
+extending outside $K$. Contact with $\partial W$ forces $H=W$ by
+nested contact with its connected wall. Otherwise $H\Subset W^\circ$
+and $J=K\vee H\Subset W^\circ$ has a frontier point in $E_K$,
+since $J$ strictly contains $K$ and $E_K$ is connected. An open
+smooth free wall arc there belongs to $H$ and lies in the native
+joint-zero set of $U_K$, by exterior agreement. This would put a
+joint-zero arc in $C$. Thus the only such candidate is $W$,
+which proves the sublist formula.
+\end{proof}
+
+The same assertions apply to a nonempty inner candidate $K$ having
+$h$ connected components, with $W$ still a connected Jordan solid.
+The scalar domain count now satisfies $Q+\sum_{q_x\ne0}(\operatorname{ord}_x u-1)\le n(u)+h-1$,
+while $n(u)\le N_C^<(t)+1$. The charge bound and its endpoint read
+\[
+ Q+A\le N_C^<(t)+h-1,\qquad
+ Q+A=N_C^<(t)+h-1\ \Longrightarrow\
+        \mathcal L(W)=\mathcal L(K)\ \dot\cup\ \{W\}.
+\]
+Indeed $C$ is a connected planar domain with $h+1$ wall circles.
+Collapsing each separately gives
+$n(u)=B/2+\sum_p(s_p-1)+c-h$. All signed accounting therefore
+uses $n(u)+h-1$ in place of $n(u)$. At the impossible value
+$Q+A=N_C^<(t)+h$ the index between the outer streamline and the
+$h$ inner streamlines is $1-h\le0$, again contradicting the
+positive index of the enclosed vortices. At the stated endpoint
+the available deficit is again at most one. The proof of the
+sublist formula used only connectedness of $E_K$ and of the
+outer owner.
+
+\begin{corollary}\label{cor:nested-shell-global-residual-count}
+Let $W$ be a connected planar physical candidate and let a physical
+$K\Subset W^\circ$ match it. If no joint-zero arm of $U_K$ from
+$\partial W$ enters the open shell, the full list satisfies
+\[
+ |\mathcal F(F)|=i_W(W)\,|\mathcal L(W)|
+                         +\sum_{B\in\mathcal B_1(W)}i_W(B).
+\]
+Here $\mathcal B_1(W)$ is the set of filled compact native zero ovals
+in $E_W$ strictly enclosing $W$, and $i_W(X)$ counts the pairwise
+disjoint selections of filled native zero ovals missing $X$, including
+the empty selection. All factors outside $|\mathcal L(W)|$ use only
+the exterior field of $W$.
+
+For the vortex-free annulus of Theorem~\ref{thm:vortex-free-shell-full-list},
+insert $|\mathcal L(K)|+b(K)-b(W)$ for $|\mathcal L(W)|$. At the
+signed-charge endpoint of Theorem~\ref{thm:signed-vortex-shell-index}
+and its multicomponent extension, insert $|\mathcal L(K)|+1$ instead.
+In either case, if $W$ isolates the pair, the count reduces to
+$2i_W(W)+\sum_{B\in\mathcal B_1(W)}i_W(B)$.
+\end{corollary}
+\begin{proof}
+The field $U_K$ is analytic in a full neighborhood of $\partial W$
+and equals $U_W$ on $E_W$. The smooth wall follows one resolved
+analytic scalar nodal branch at each point. Any other scalar branch
+at the point is transverse to it and enters the shell. A distinct
+joint-zero arm arriving from $E_W$ therefore continues into the
+shell, since the companion real phase vanishes identically along
+the analytic continuation of that branch. This contradicts the
+hypothesis. Thus there is no exterior joint-zero crosscut at $W$.
+After reopening all compact native walls relative to $W$ with anchor
+$W$, every residual join is $W$: a larger one would have an active
+crosscut on its exposed boundary. The residual candidates are exactly
+$\mathcal L(W)$. Every disk missing $W$ is eligible for each residual
+candidate, while an enclosing disk is eligible only at the anchor.
+The inverse images in Theorem~\ref{thm:compact-wall-residual-opening}
+give the formula. Under the first additional hypothesis every shell
+stream height is strictly between the wall heights, which excludes
+an arm at the outer wall. At signed saturation the open shell has
+no joint-zero curve at all.
+\end{proof}
+
+\section{Angular discrepancies of trapped fluid pockets in any dimension}
+Let $D,K$ be matching admissible sound-soft candidates in any dimension,
+with connected exteriors $E_D,E_K$, allowing disconnected material.
+Let $Q$ range over the bounded connected components of $E_D\cap E_K$.
+Give each point of $\partial^*Q$ to a native wall through it, using any
+measurable tie rule. Denote the selected material-to-fluid conormals by
+$q_D,q_K$. For two independent complex coefficients $a,b$ representing
+real quadratures, let $M_Q(a,b)$ be the angular Fourier moment, with
+kernel $e^{-ik\theta\cdot y}$, of the real density $\Re(aq_D)$ on
+the $D$ portion and $\Re(bq_K)$ on the $K$ portion. Let
+\[
+ L_Q=\{(a,b)\in\mathbb C^2:\Re(aU_D)=\Re(bU_K)\text{ on }Q\},
+ \qquad s_Q=\dim_{\mathbb R} L_Q.
+\]
+Both projections of $L_Q$ are injective by traveling-wave independence,
+so $0\le s_Q\le2$.
+
+\begin{theorem}\label{thm:joint-pocket-angular-independence}
+For every family of bounded coefficients $\{(a_Q,b_Q)\}_Q$ one has
+\[
+       \sum_Q M_Q(a_Q,b_Q)=0
+       \quad\Longleftrightarrow\quad
+       (a_Q,b_Q)\in L_Q\ \text{for every }Q.
+\]
+Thus the four angular columns from each of finitely many selected
+pockets together have complex rank $\sum_Q(4-s_Q)$. In particular all
+nonzero complex pocket discrepancy patterns
+\[
+ H_Q=M_Q(1,1)+iM_Q(-i,-i)
+\]
+are complex-linearly independent, even against a bounded countable
+combination. The single angular sum $\sum_QH_Q$ vanishes exactly when
+the two native fields agree throughout their entire common fluid. The
+kernel and independence assertions hold on every open receiving aperture.
+\end{theorem}
+
+\begin{proof}
+Each pocket has finite perimeter with reduced frontier on the
+smooth walls. The reduced boundaries of distinct pockets are mutually
+disjoint up to surface-null sets: wherever two such points share a
+native wall, both half-space density blowups are contained in that
+wall's fluid tangent half-space and would coincide, contrary to
+disjointness of the pockets. All reduced boundaries therefore have
+total area bounded by the area of the two walls (counted with
+multiplicity if needed). The conormals are bounded by native regularity,
+so bounded coefficients give a compact source series convergent in
+total variation. Its moment is real analytic in the receiving angle.
+
+Take $L=-\Delta-k^2$. Normalize the free outgoing layer $V$ by $LV$
+equal to the negative of the selected densities as a surface measure.
+Zero angular sum makes $V$ vanish near infinity. On $E_K$ define
+\[
+       w_D=\sum_Q\mathbf1_Q\Re(a_QU_D),
+\]
+zero on $D$ and the unbounded fluid. Then $Lw_D=LV$ throughout $E_K$.
+Indeed a point there off $\partial D$ has an open neighborhood with
+one material or fluid assignment. At a point on $\partial D$ a pure
+smooth chart in $E_K$ has a single fluid half-chart, wholly in one
+joint component. Local zero extension of its native Dirichlet phase
+gives precisely its negative material-to-fluid conormal, with zero
+contribution if this is the unbounded fluid. Thus this distributional
+identity holds even for infinitely many pockets accumulating at a
+contact outside $E_K$. The two distributions agree near infinity,
+so unique continuation yields $V=w_D$ on all of connected $E_K$.
+Interchanging owners gives $V=w_K$ on $E_D$. Restricting both formulas
+to each $Q$ proves the forward implication.
+
+Conversely, on each $Q$ with assigned equal phases let $w_Q$ be the
+common real field. It vanishes on its entire boundary since every
+frontier point belongs to at least one native wall. The finite-perimeter
+Gauss--Green formula gives $L(\mathbf1_Qw_Q)$ equal to its negative
+selected conormal measure. This is the single-pocket wall-flux identity,
+valid with independent real coefficient choices because the equal
+functions and their gradients agree on $Q$ and by continuity on its
+closure. Its far field vanishes, proving the converse by summation.
+The four real-source normalized patterns are fixed by antipodal
+conjugation, so complexification preserves rank. The same splitting
+applies to bounded complex multiples $c_QH_Q$: its two real-source
+patterns correspond to using the same coefficient $c_Q$ on both
+owners, then the same coefficient $-ic_Q$ on both owners. Vanishing
+of both forces $c_QU_D=c_QU_K$ separately on each pocket.
+\end{proof}
+
+Finally, if $s_Q=2$, the native phase vectors on $Q$ differ by a constant
+invertible real matrix $A_Q$. In this case both complex fields vanish
+on all pocket walls and have identical complex zero sets in $Q$.
+Consequently a native complex nonzero chamber of either owner meeting
+$Q$ lies wholly in $Q$: a path exiting it in that owner's exterior
+would hit its zero trace on $\partial Q$. These chambers therefore
+coincide as open sets for the two owners even when $A_Q\ne I$. Each
+side has in addition a chamber outside all those pockets in every
+exposed discrepancy room, by a private entrance collar. On this pocket
+the real rank of the two uniform-coefficient discrepancy patterns is
+$\operatorname{rank}(I-A_Q)$, when the same coefficient is used on both owners there. Such ranks
+add when the coefficient can be selected independently on each pocket.
+For one coefficient shared by all pockets, put
+$N_Q=\{a:(a,a)\in L_Q\}$. The rank of the resulting two angular
+columns is $2-\dim_{\mathbb R}\bigcap_Q N_Q$.
+
+\paragraph{A source on the ordinary material intersection.}
+Normalize the measured angular pattern $B$ as the Fourier moment of
+one owner's material-to-fluid conormal measure $\mu_D$; the other owner
+has the same pattern. The exposed conormal measure $\mu_O$ of the filled
+join also has Fourier moment $B$ by its zero-extension source identity.
+Write $\mu_Q$ for the complex selected conormal measure on $\partial^*Q$
+used above, so its moment is $H_Q$. For the ordinary closed intersection
+$X=D\cap K$ put
+\[
+ \mu_X=\mu_D+\mu_K-\mu_O-\sum_Q\mu_Q .
+\]
+This finite measure is supported on $\partial X$, and
+\[
+ \widehat\mu_X(k\theta)=B(\theta)-\sum_Q H_Q(\theta).
+\]
+Indeed outside $X$ a point of either wall has a pure one-owner chart;
+its connected fluid side belongs to exactly one of $O,Q$, so its native
+surface measure cancels. On $D^\circ\cap K^\circ$ both native wall measures vanish. If the walls are transverse, $\mu_X$ is just the native
+conormal on their buried faces bounding $X$, since their seam is
+surface-null. Surface-null seams allow the same description for contacts
+of zero surface area. On coincident contacts with equal outward normals
+the local joint fluid above the two $C^2$ graphs is connected and has
+that common tangent half-space as density blowup. Subtracting its
+selected measure therefore assigns the other owner's conormal to
+$\mu_X$. At contacts with opposite normals the union has density one
+and the intersection density zero. No reduced fluid-component boundary
+occurs there, and both conormals are retained in $\mu_X$. Such contact
+sets can be absent from $\partial^*X$. These rules suffice almost
+everywhere since transverse contacts have codimension two.
+
+By pocket independence, $\widehat\mu_X=B$ on the characteristic sphere
+if and only if the two native determinations agree on every joint-fluid
+component. The same equivalence holds for a prescribed real quadrature
+on replacing both measures by their corresponding real parts. Thus the
+nullity of the resulting two-column difference counts precisely the
+native real combinations extending with their original coefficients
+across all common fluid to $E_D\cup E_K$. In the completely agreeing
+case the original complex field glues there too. Finally the complex
+angular continuation satisfies
+\[
+ |B(z)-\textstyle\sum_Q H_Q(z)|\le
+ \|\mu_X\|_{\rm TV}\exp(k h_X(\Im z)),\qquad z\cdot z=1,
+\]
+for nonempty $X$, directly by the compact support formula. If $X$ is
+empty, the left side is identically zero.
+
 \begin{thebibliography}{99}
 \small\raggedright
 \bibitem{MM} J. W. Moon and L. Moser,
