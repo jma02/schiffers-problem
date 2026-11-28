@@ -14197,6 +14197,456 @@ all contain its unique vortex, and solids in different rooms are
 disjoint. Independent selections give the product.
 \end{proof}
 
+\section{Which parts of a crossing wall must radiate independently?}
+Let two admissible obstacles give the same far field at the prescribed
+traveling wave in dimension $n\ge2$. Let $P$ be a material component of
+their filled union whose frontier has an exposed transverse switch,
+$G=P^\circ$, $\Gamma=\partial P$. Write $E_i$ for the two native
+exteriors. The rooms are the connected components of $G\cap E_i$,
+counted with their owner $i$. Write $s$ for their number. The
+two-owner frontier and room arguments of Sections~\ref{sec:joint-frontier}
+and~\ref{sec:two-candidate-enclosure} apply locally to this component.
+A switch bounds one room on each native side by two transverse
+faces. Pure entrance faces and separated native walls have ordinary
+local graph charts. The resulting room boundaries are Lipschitz. Compactness and these charts give
+finiteness. An exposed common whole wall is a separate component of
+the join and so cannot occur on the switching $P$.
+For a real Dirichlet mode $v$ at $k^2$ on a room $C$ let $q_C(v)$ be its partial conormal on $\Gamma$ as in
+Theorem~\ref{thm:joint-room-synthesis}. Denote by $\mathcal R$ the
+far field of the free outgoing single layer with density
+$\sum_Cq_C(v_C)$. The fixed components outside $P$ need no layer in
+this definition. Let $T_C=\operatorname{span}_{\mathbb R}
+\{\Re U_i|_C,\Im U_i|_C\}$, where $U_i$ is the native total field of
+the prescribed traveling wave. Each $T_C$ has dimension two by
+continuation in the connected native exterior and the asymptotic plane wave.
+
+\begin{theorem}\label{thm:room-radiation-rank}
+From each room take the two angular patterns for its actual real and
+imaginary modes. If the partial far field $F_P$ of this component is
+nonzero, these
+$2s$ patterns have complex rank at least $2s-1$. This holds on the
+varying component of every isolated crossing pair. If $F_P=0$, the
+rank is exactly $2s-2$ and the only relations are the complex
+combinations of the two uniform real-phase relations. Removing the
+two patterns of any one room leaves an independent
+family. More generally, if $m_C$ is the full real multiplicity at $k^2$
+on room $C$, then the patterns of full modal bases have rank at least
+$\sum_Cm_C-\min_Cm_C$. Omitting any one room makes the remaining full
+modal patterns independent. For $F_P\ne0$ the single possible
+relation among the
+$2s$ actual patterns has real coefficients up to a common complex factor
+and has a nonzero coefficient pair in every room.
+\end{theorem}
+\begin{proof}
+The kernel on all room modes identifies with the space of Dirichlet
+modes on $G$ vanishing on both buried native walls. Indeed a
+nonradiating layer vanishes in the connected exterior of $P$ by Rellich
+and continuation. Its restriction $w$ to $G$ has zero trace. In each
+native exterior $E_i$ subtract from that layer the zero-filled sum of
+that owner's room modes. The difference solves the homogeneous
+equation by the room source identity of
+Theorem~\ref{thm:joint-room-synthesis} and vanishes near infinity, hence
+throughout $E_i$. Thus $w|_C=v_C$ in every room, and the native buried
+walls have zero trace, by continuity in $G$ and the native Dirichlet
+trace of the adjacent room modes. Conversely the zero extension of
+such a $w$ has source exactly its outward conormal on $\Gamma$.
+That density is the sum of its restrictions to the entrances, which
+cover $\Gamma$ up to a null set. The restrictions of $w$ to the rooms
+are Dirichlet modes, so the zero extension is their outgoing layer.
+In particular the complex kernel is the complexification of the real
+kernel. Continuation in the connected $G$ makes restriction of either
+kernel to any room injective. This proves the full-mode assertions and
+bounds the real nullity on $\bigoplus_C T_C$ by two.
+
+We show that equality would propagate both real coefficients across
+every switch. The conical comparison needed for this step holds in
+any dimension. Fix a switch $p$ between rooms $C,C'$. For a nonzero
+real null mode $w$ in the actual spaces, let $m$ and $H$ be the order
+and the nonzero homogeneous harmonic leading polynomial of its native
+phase in $C$ at $p$. The one-sided native expansion, restricted to an
+interior subcone of $C$, gives
+\[
+ M(r):=r^{-n/2}\|w\|_{L^2(G\cap B_r(p))}\ \ge c r^m.
+\]
+There are dyadic scales $r_j\downarrow0$ such that
+$M(2r_j)\le 2^{m+1}M(r_j)$, since the opposite strict inequality at every
+sufficiently small dyadic scale contradicts this lower bound by iteration. On $B_{3/2}$ the normalized dilates
+$w(p+r_jx)/M(r_j)$, extended by zero off the dilated $G$, have bounded
+$H^1$ norm. Indeed the $L^2(B_2)$ bound follows from the choice of
+scales, and Dirichlet Caccioppoli applies across the zero boundary
+using a cutoff in $B_2$. Pass to a strong $L^2(B_{4/3})$ limit. Its
+$L^2(B_1)$ norm is one, and it vanishes off the closure of the tangent
+cone of $G$ by normalization and local
+convergence of the two bounding graphs to their planes. The boundary
+of this cone has measure zero. The limit is harmonic in the cone,
+which is connected because its section normal to the seam is the reentrant
+sector complementary to the exterior wedge. The ratios $r_j^m/M(r_j)$
+are bounded and, after subselection, tend to some $b\ge0$. On the
+first room's subcone the limit is $bH$. If $b=0$, interior continuation
+contradicts its unit mass. Consequently the limit equals $bH$
+throughout the cone. Comparing on an interior subcone of $C'$ shows
+that its native phase has exactly the same order $m$ and polynomial
+$H$. The normalized $L^2$ bound excludes a smaller order, while
+the nonzero limiting polynomial excludes a larger one.
+
+Suppose now the real nullity on the actual spaces is two. Restriction
+to either room is then an isomorphism onto its actual real phase space.
+Identify phases by their two real coefficients in $(\Re U_i,\Im U_i)$.
+For any fixed coefficients the native orders and leading polynomials
+at $p$ agree for the two owners, by their equality in the open common
+exterior sector. The two-dimensional space of phases has a member
+$f$ of maximal finite order at $p$, since the subspaces of phases
+vanishing through order $j$ decrease to zero. On the subspace of phases of
+at least that order the degree-$m$ leading-polynomial map is linear
+and injective by maximality (with the zero phase assigned zero
+polynomial). Take $w$ giving $f$ on $C$. The conical comparison shows
+that its restriction to $C'$ has the same leading polynomial and order.
+Injectivity therefore gives the \emph{same} phase $f$ on $C'$.
+
+Glue $w$ inside $G$ to the common exterior phase $f$ outside in a
+small switch chart. Both have zero traces on the Lipschitz interface,
+so the glued field is $H^1$. Away from the seam it satisfies
+Helmholtz because on either exposed face the native field of the opposite
+owner crosses the face, agreeing with the two local pieces. The
+$C^1$ codimension-two seam has locally zero $H^1$ capacity (use
+logarithmic cutoffs in the two normal variables). The weak equation
+therefore holds throughout the chart, so the glued field is real
+analytic. The zero exterior trace on each exposed half and the zero
+trace from the adjacent room on each buried half make it vanish
+on both whole native wall germs.
+
+By the scalar sheet argument in Section~\ref{sec:sheet-rank}, the
+nodal set of this nontrivial analytic scalar field is, outside a set
+of dimension at most $n-3$, locally a union of analytic hypersurfaces
+with distinct tangent planes. Choose a point of the $(n-2)$-dimensional
+seam outside that set. Both $C^1$ walls follow individual analytic
+sheets there. Analytic Dirichlet boundary regularity gives full native
+analytic germs for their \emph{complex} fields, which agree in the
+common exterior and hence give a single germ. Any real null mode now
+agrees on $C$ with a phase of the common germ. It agrees with that
+phase on the connected local part of $G$ and hence on $C'$. The
+independence of the two physical phases makes its coefficient pair
+the same in both rooms. This proves the propagation at every switch.
+
+The adjacency graph of rooms used here is connected. The compact
+Lipschitz hypersurface $\Gamma$ is connected. Both the interior and
+exterior of the single filled component $P$ are connected, so
+Alexander duality applied to $\Gamma$ gives the conclusion. The face
+adjacency graph is connected since $\Gamma$ is connected and each
+seam chart joins exactly its two incident open faces. Following a path in the connected $E_i$ from a room point to infinity
+gives an open entrance to that room, since its first meeting with
+$\Gamma$ is at a pure face in $E_i$. Labeling each face by its unique adjacent room
+therefore gives a connected quotient graph on all rooms.
+
+Under the supposed nullity two, both uniform coefficient tuples
+$(1,0)$ and $(0,1)$ must now lie in the kernel. Their complex
+combination yields the full physical conormal on $\Gamma$. Its
+single-layer far field equals, up to the fixed sign convention, the
+partial far field $F_P$. Conversely zero $F_P$ makes the two uniform
+real tuples nonradiating because Fourier moments of real densities are fixed
+by conjugation with direction reversal, so a zero complex moment
+has zero real-density and imaginary-density moments separately.
+This proves the dichotomy. At a minimal crossing $F_P\ne0$ as
+established after Theorem~\ref{thm:minimal-pair-join}.
+\end{proof}
+
+The kernel identification also gives a criterion for a missing room.
+If the measured partial far field can be synthesized while omitting
+one room and using arbitrary full modes on the others, the difference
+from the actual full synthesis gives a global complex Dirichlet mode
+on $G$ with both native buried traces zero. On the omitted room its
+real and imaginary parts are the actual two independent phases, so the
+global real space of such modes has dimension at least two. If that
+space has dimension at most one, the measured partial pattern has
+strictly positive $L^2$ distance from every such suppressed-room span,
+by finite dimensionality. The theorem's rank bound, for the actual
+patterns, applies with no bound on any of the room multiplicities.
+
+\paragraph{Independence of the complex contributions and the cost of an omission.}
+Normalize each angular pattern by the same nonzero single-layer
+far-field constant, so the two columns $M_{j1},M_{j2}$ of room $j$
+are the Fourier moments of its two real conormal densities.
+Let $g_j=M_{j1}+iM_{j2}$, $g_P=\sum_jg_j$, and write $M$ for
+the linear map from $\mathbb C^{2s}$ to $L^2(\sphere;\mathbb C)$
+with these columns. The sign convention for $F_P$ merely multiplies
+$g_P$ by a fixed nonzero constant. For a nonzero $F_P$, let $\sigma$
+be the least positive singular value of $M$. Then
+\begin{equation}\label{eq:room-source-independence}
+ \Big\|\sum_{j=1}^s c_jg_j\Big\|_2\ge \sigma\|c\|_2
+ \qquad(c\in\mathbb C^s).
+\end{equation}
+If $q$ rooms are removed, the distance from $g_P$ to the complex
+span of both columns of all remaining rooms is at least
+$\sqrt q\,\sigma$. These are tests at the original frequency using
+the boundary current on the proposed enclosure and the partition of
+its exposed faces. They allow an arbitrary change of coefficients
+on every retained room.
+
+Indeed the kernel of $M$ is zero or has a real generator $v$ of
+unit length. For the doubled vector $x=(c_j,ic_j)_j$, one has
+$\|x\|^2=2\|c\|^2$ and
+$|\langle x,v\rangle|\le\|c\|$, by Cauchy--Schwarz applied to
+the pairs of real entries of $v$. Thus
+$\operatorname{dist}(x,\ker M)\ge\|c\|$, proving the inequality.
+For the omission bound the residual coefficient vector equals
+$(1,i)$ at each missing room. Its squared distance from any complex
+multiple of a real null vector, restricted to just those entries,
+is at least $q$ by the same calculation, using the normalized
+restriction of $v$ when nonzero. When the kernel is zero the two
+bounds improve by a factor $\sqrt2$. Analyticity of the angular
+columns gives the same estimates on any nonempty open receiver aperture
+with its own least positive singular value.
+
+For a general crossing component, linear dependence of the $g_j$
+is equivalent to $F_P=0$. In the zero case the only complex relation
+is a multiple of $\sum_jg_j=0$, by the two uniform real relations
+in Theorem~\ref{thm:room-radiation-rank}. Both original fillings on
+$P$ are nonempty since they supply opposite exposed faces at a switch.
+The empty filling now also passes by Theorem~\ref{thm:full-source-product}.
+Keeping the original choices elsewhere gives a third admissible
+candidate in the pair's filled union. Indeed the entirely empty global
+obstacle would have zero pattern. More generally $z$ such zero-pattern
+crossing components and $b$ further components with two different
+passing choices give at least $3^z2^b$ candidates in the join.
+
+There is also a test on the proposed shapes alone. Write $b$ for the
+dimension of the Dirichlet eigenspace on $G$ at $k^2$ restricted to
+modes with zero trace on both sets of buried owner walls. Every
+isolated crossing requires
+\[
+       b\le\min\bigl\{\min_C m_C,\ 1+\sum_C(m_C-2)\bigr\}.
+\]
+Indeed the space of the physical phase pairs has codimension
+$\sum_C(m_C-2)$ in the direct sum of all room eigenspaces. Its
+intersection with the $b$-dimensional real radiation kernel has
+dimension at least $b-\sum_C(m_C-2)$. If this exceeds one at an
+actual match, the component has zero partial pattern and admits the
+empty replacement. In particular, when each room has multiplicity two,
+two independent global Dirichlet modes vanishing on both sets of buried
+walls exclude the proposed isolated crossing. If $P$ is the only
+component of the join, zero partial pattern would give zero measured
+pattern, so this test excludes the match itself.
+
+\paragraph{A test at the switches for the last possible real relation.}
+For each exposed switch point $p$ let $m_p$ be the smallest order at
+$p$ of a nonzero native real phase. Denote the degree-$m_p$ symbol
+map on the two real coefficients by $L_p$, assigning zero to phases
+of higher order. Its value is independent of the owner by comparison
+in the exterior cone. For any real null mode let $a_C\in\mathbb R^2$
+be its coefficients in room $C$. The conical comparison gives
+\[
+                L_p(a_C-a_{C'})=0
+\]
+at each switch between $C,C'$. Where the full field has a common
+analytic germ across a switch chart, continuation gives
+$a_C=a_{C'}$. Any finite subset of these linear tests can be used.
+If their only solutions are uniform coefficient assignments, the
+actual rank of $M$ is $2s-2+\rho_P$, where $\rho_P$ is the real rank
+of the two Fourier moments of the whole real and imaginary conormal
+on $\Gamma$. Indeed all uniform null assignments are exactly that
+two-column kernel. In particular, with two rooms, switches at which
+the symbol kernels have trivial intersection suffice for this formula.
+
+\subsection{Spectral count using both discrepancy fields in the presence of pockets}
+Let $P$ be a varying connected crossing component of Theorem~\ref{thm:room-radiation-rank} and write $T=P^\circ$, $t=k^2$, $D,K$ for the owners, and
+$X=T\cap D^\circ\cap K^\circ$. Count the empty set as contributing zero.
+Let $A$ run through the bounded native nonzero chambers in the rooms of
+$T\setminus D$, and $B$ those in the rooms of $T\setminus K$. The
+open sets $Y$ in the following collection are pairwise disjoint.
+\[
+ A\cap K^\circ,\qquad B\cap D^\circ,\qquad A\cap B.
+\]
+One may count disconnected open cells with their ordinary total Dirichlet
+multiplicities. Together with $X$ the cells cover $T$ up to a null set.
+Choose a real phase separately on every native chamber, with
+complex coefficients $a_A,b_B$, subject to the compatibility requirements
+\[
+ \Re(a_A U_D)=\Re(b_B U_K)\quad\hbox{on each }A\cap B.
+\]
+Let $h$ be the real dimension of this finite-dimensional linear space.
+For example, the Gram matrix of the phase differences integrated
+over the overlaps gives their common nullity. Let $\ell$ be the real
+nullity of the physical entrance columns on $\partial P$.
+
+\begin{corollary}\label{cor:both-owner-spectrum}
+One has
+\[
+ N_T^<(t)\ \ge\ N_X^\le(t)+\sum_Y N_Y^<(t)+h-\ell.
+\]
+In particular $\ell\le1$ for an isolated crossing. Without common-fluid
+pockets $h=2(\#\{A\}+\#\{B\})$. Each native chamber then lies in
+the other owner's interior, since it is open and contained in that
+owner's closed solid. The private cells are the full native chambers.
+
+\end{corollary}
+\begin{proof}
+Let $f_A,g_B$ be the physical real phases extended by zero
+from their respective chambers, where their restrictions lie in $H^1_0$. For a compatible assignment define $w_{AB}$ on the
+whole $T$ by taking the minimum of the positive parts of $f_A,g_B$ minus
+the minimum of their negative parts. This is their common phase on
+$A\cap B$ and zero elsewhere. It belongs to $H^1_0(A\cap B)$ since its positive
+and negative parts are dominated by the corresponding nonnegative
+$H^1_0$ fields from both open sets, and hence vanish quasi-everywhere
+outside the intersection. It solves the threshold equation weakly in
+$A\cap B$. Thus its shifted Dirichlet energy is zero there. So is the
+energy of each full chamber phase. The glued function
+\[
+       w=\sum_A f_A+\sum_B g_B-\sum_{A,B}w_{AB}\in H^1_0(T)
+\]
+restricts to its assigned phase on every full chamber. Its energy is
+zero by counting the component energies once, subtracting every doubly
+counted overlap energy once. Chamber phase independence makes the map
+from compatible assignments to $w$ injective.
+
+Adjoin the entire core eigenspace with eigenvalues $\le t$ and the strict
+eigenmodes of every open cell $Y$. The shifted form cross terms with $w$
+vanish because $w$ solves the threshold equation inside each $Y$ and is
+zero on $X$. To see directness, observe that on any one cell a threshold solution equal
+to a linear combination of strict Dirichlet modes forces all these strict
+coefficients to vanish, by testing the interior equation distributionally.
+The real trial space has nonpositive shifted form. In the kernel of its
+projection onto the strict eigenspace of $T$, every vector is a global
+threshold mode. The same interior equation kills all its strict cell
+coefficients. Thus its restriction to each chamber is the assigned phase,
+and unique continuation identifies a single coefficient throughout every
+connected room, using a first chamber where the phase is specified. The
+global Dirichlet mode's outward conormal on each entrance is therefore
+that room's native phase conormal. Green's identity on $T$ puts these
+room coefficients in the entrance kernel. This mapping is injective by
+unique continuation on $T$ from any one room. Rank-nullity proves the
+assertion. The argument does not require Lipschitz regularity of $X$ or
+of the open cells.
+\end{proof}
+
+\paragraph{A second count when both native fields occupy the same pocket.}
+In the notation of the preceding two-owner count, use the two physical
+phases and all strictly subthreshold modes on every whole connected room
+$C$. Put $d_*=\sum_C(2+N_C^<(t))$. Extend each basis vector by zero
+and form the real symmetric matrix of their shifted Dirichlet form in
+$T$. Write $p_*$ for its number of positive eigenvalues and $B_*$ for
+the submatrix pairing the rooms of one owner against those of the other.
+If $T\setminus(D\cup K)$ is nonempty, then
+\[
+ N_T^<(t)\ \ge\ N_X^\le(t)+d_*-p_*,
+ \qquad p_*\le\operatorname{rank} B_* .
+\]
+The entries of $B_*$ only integrate over joint-fluid pockets. This bound
+retains phases that disagree there.
+
+In fact all $d_*$ functions are independent. Every room has an open
+entrance through the other owner's pure wall, with an interior collar
+lying in that owner's material. In this collar only the given room
+contributes. A linear combination of its modes is analytic on the room,
+so its vanishing in the collar kills the combination. The two diagonal
+owner blocks of the form are nonpositive. The matrix made of the two
+off-diagonal blocks alone has positive index $\operatorname{rank}B_*$
+by singular value decomposition, giving the index bound. Add the core
+modes through $t$ to a nonpositive subspace of dimension $d_*-p_*$.
+
+A vector lost by projection to the strict lower modes of $T$ would be a
+global threshold mode $w$. On the private collar of each room it equals
+one physical phase plus a linear combination of its strictly lower modes.
+Applying $-\Delta-t$ there and continuing the resulting analytic identity
+throughout the room kills the strict coefficients. Unique continuation
+in the room now identifies $w$ with its assigned phase everywhere there.
+In a joint-fluid pocket two rooms are present, one from each owner.
+There the trial expression is the sum of their phases, while each
+of the two phases equals $w$. Thus $w=2w$ on a nonempty open set,
+and hence $w=0$ throughout connected $T$. The projection is injective.
+
+\subsection{A scalar nodal wall either gives a further candidate or carries a phase defect}
+
+Let $P$ be the varying component of the two-candidate enclosure
+of Theorem~\ref{thm:minimal-pair-join}. Use either side $K$ at a
+crossing or the proper candidate at a nested pair. More generally
+one can take a crossing component of any two matching candidates,
+or a strict nest $K\Subset W^\circ$ with connected $W=P$.
+Choose a physical phase pair $u+iv=e^{i\alpha}U_K$ and a compact
+connected regular component $\Gamma\Subset P^\circ\cap E_K$ of the
+real nodal hypersurface $\{u=0\}$.
+
+\begin{corollary}\label{cor:regular-phase-wall-vortices}
+Exactly one of the following holds.
+\begin{enumerate}
+\item The companion vanishes identically on $\Gamma$. Adding its
+closed bounded side to $K$ gives a further admissible candidate
+strictly containing $K$ and contained in the original pair join.
+\item The companion takes both strict signs on $\Gamma$. In the
+plane, $\Gamma$ contains two isolated vortices of $U_K$ of opposite
+winding. In higher dimensions it meets a smooth codimension-two piece
+of the joint zero set on which small normal circles have degree $+1$
+or $-1$.
+\end{enumerate}
+Thus $M$ distinct such ovals of one scalar phase in a planar room $C$
+give at least
+\[
+             \max\{0,M-\min(V_C^+,V_C^-)\}
+\]
+distinct further candidates contained in the pair join, where $V_C^\pm$ count
+isolated phase defects of positive and negative winding in $C$.
+In particular, a room of an isolated pair carrying vortices of at
+most one sign contains no compact regular nodal component of any real
+physical phase.
+\end{corollary}
+\begin{proof}
+Extend the physical current $J=u\nabla v-v\nabla u$ by zero
+through $K$. This field is globally divergence free, by the weak
+Dirichlet equation or integration by parts at its physical wall.
+The flux out of the bounded side of $\Gamma$ consequently vanishes,
+including when that side contains components of $K$. On $\Gamma$ the
+identity is
+\[
+                    \int_\Gamma v\,\partial_\nu u\,dS=0.
+\]
+The continuous normal derivative has constant nonzero sign on the
+connected regular level. Unless $v|_\Gamma$ is identically zero,
+it must therefore change sign.
+
+If it vanishes, every material component of $K$ is strictly inside
+or strictly outside the closed hypersurface. The enlarged solid has
+the wall $\Gamma$ and the old material walls outside it, all disjoint.
+It has connected exterior by collar detours around the disjoint
+filled components. Restriction of $U_K$ gives the original incident
+wave, outgoing correction and zero trace there. The new filled side
+is compact in $P^\circ$. The connected exterior
+of $P$ reaches infinity without crossing $\Gamma$, as does an exterior
+collar accessible from every point of $\partial P$. In a strict nest
+the new filling still misses the outer wall of $P$. At a crossing it
+contains $K$, so it differs from the incomparable other candidate.
+It strictly contains $K$ since $\Gamma$ has positive clearance from $K$. Distinct ovals
+give distinct enlarged solids since their new wall components differ.
+More generally any collection with pairwise disjoint filled sides
+can be installed together. Different selections give distinct obstacles
+because the new wall components recover the selection.
+
+In the plane the real analytic nonconstant trace on the analytic
+Jordan curve $\Gamma$ has isolated zeros, with at least one change
+from positive to negative and one in the reverse direction. Use $u$
+as a local normal coordinate and any consistently oriented tangent
+coordinate $s$. Near a sign-changing zero the trace $v(0,s)$ has
+odd order. The map $(t,s)\mapsto (t,v(t,s))$ has degree of absolute
+value one there. On the boundary of a sufficiently small coordinate
+rectangle one can homotope $v(t,s)$ to $v(0,s)$, then use the opposite signs
+at its two tangent ends. The ambient orientation comparison is
+constant around $\Gamma$ and the two degrees have opposite signs.
+Distinct regular ovals of the same phase are disjoint. In higher
+dimensions use the real-analytic stratification of the trace zero set
+on $\Gamma$. The union of its strata of codimension at least two
+cannot separate $\Gamma$. An arc from each strict sign to the other,
+chosen transverse to the hypersurface strata and disjoint from that
+lower-dimensional union, therefore crosses a smooth hypersurface
+stratum where the sign changes. At a generic such point the analytic
+trace has finite odd transverse order, as is seen by factoring out
+the local defining function to maximal order. The same two-coordinate
+degree computation applies on a normal disk.
+\end{proof}
+
+When an entire physical quadrature exists, the scalar carrier is
+specified by the original far field as a
+standing plane plus the real Herglotz correction recovered from the
+normalized column. The result also applies to scalar wall components recovered
+by native continuation when both boundary sources radiate.
+
 \begin{thebibliography}{99}
 \small\raggedright
 \bibitem{MM} J. W. Moon and L. Moser,
