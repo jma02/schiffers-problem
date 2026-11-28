@@ -16941,6 +16941,640 @@ Thus its two-minimum graph has an isolated vertex and one edge. This
 checks the enclosure rules alone. The example supplies no matching
 scattering fields and makes no claim of physical realizability.
 
+\section{Differential tests for an isolated pair at the prescribed wave}
+\label{sec:room-differential-tests}
+Let $C$ be one bounded discrepancy room at a crossing, or a connected
+fluid region between matching nested walls. This includes the two
+alternatives of Theorem~\ref{thm:minimal-pair-join}. Its native
+total field $U=p+U^s$ has Dirichlet trace zero on $\partial C$.
+The argument below applies in every $n\ge2$. Let $E(C)$ be the real
+Dirichlet eigenspace there at $k^2$, and set $u=\Re U$, $v=\Im U$.
+
+On any fixed open ball with closure inside $C$, let $J_l(C)$ be the real span of all spatial
+derivatives through order $l$ of members of $E(C)$. Write $j_l$ for
+its dimension and $e_l$ for the dimension of those germs that extend
+to single-valued real Helmholtz fields on all of $\mathbb R^n$.
+Define
+\[
+ H_l={n+l\choose l}-{n+l-2\choose l-2},
+\]
+omitting the second term for $l<2$. Let $B(\theta)=-F(\theta)/\gamma$
+be the Fourier moment of the physical frontier source, as normalized
+in Theorem~\ref{thm:nested-real-probe-mass}. For a complex
+constant-coefficient differential polynomial $S$ modulo
+$\sum_j\partial_j^2+k^2$, form the angular function
+\begin{equation}\label{eq:entire-derivative-moment}
+ \mathcal A_S(\theta)=\tfrac12\left[
+ S(ik\theta)B(\theta)+\overline{S(-ik\theta)B(-\theta)}\right].
+\end{equation}
+Let $a_l$ count the real dimension of its kernel for polynomials
+represented in degree at most $l$. Integration of the Gram matrix of
+these angular functions uses just the original measured column.
+
+\begin{theorem}\label{thm:room-differential-rank}
+On every such room one has, for every $l\ge0$,
+\[
+  j_l\ge2H_l,\qquad
+  e_l\ge a_l,\qquad j_l-e_l\ge 2H_l-a_l,\qquad 0\le a_l\le H_l .
+\]
+At a double Dirichlet eigenvalue the first three inequalities are
+equalities. The same $a_l$ applies to every room of every candidate
+in the list. In fact $S\mapsto\Re(S(\partial)U)$ is injective on the
+complex polynomial quotient viewed as a real vector space. Its image
+has an entire continuation precisely for $\mathcal A_S=0$.
+\end{theorem}
+\begin{proof}
+Continue the identity through the native exterior. When
+$\Re(S(\partial)U)=0$, the nondecaying standing part
+at infinity first gives $S(ikd)=0$. The outgoing differentiated
+scattered wave then has identically zero real part. Its imaginary
+flux is zero on every sufficiently large sphere, so its far field
+vanishes. That pattern is $S(ik\theta)F(\theta)$, and $F$ is
+nonzero on an open angular set. Angular analytic continuation makes
+$S(ik\theta)=0$ on the whole sphere. Divide the polynomial by the
+Helmholtz polynomial, monic in its last variable. At fixed real
+transverse frequency with length less than $k$, evaluation at the
+two opposite last frequencies shows that both coefficients of the
+linear remainder vanish on an open set. Thus the remainder vanishes.
+Polynomial division, or counting the dimension of the multiples
+of degree at most $l$, gives the complex dimension $H_l$.
+
+For the extension assertion write $\mu$ for the frontier source
+of the chosen physical obstacle and $\sigma=S(\partial)\mu$.
+In its exterior $S(\partial)U=S(ikd)p-G^+*\sigma$. Consequently
+$\Re(S(\partial)U)$ differs from $-G^+*\Re\sigma$ by an entire
+Helmholtz field: the remaining terms are the differentiated incident
+quadrature and $(G^+-G^-)*\bar\sigma/2$. The difference kernel is
+an entire Herglotz wave and $\sigma$ is a compact distribution.
+An outgoing potential that agrees near infinity with an entire field
+has zero far field by the whole-space radiation uniqueness theorem.
+Conversely, zero far field gives zero exterior potential by Rellich
+and connected continuation. Its normalized Fourier moment is precisely
+\eqref{eq:entire-derivative-moment}. Thus the subspace of $2H_l$
+physical derivative germs has entire subspace of dimension $a_l$.
+The kernels for $S$ and $iS$ can contain the same symbol only for
+$S=0$: the two vanishing moments force $S(ik\theta)B(\theta)=0$.
+This proves $a_l\le H_l$. At multiplicity two the physical
+quadratures are a basis of $E(C)$, giving all the equalities.
+\end{proof}
+
+For example, if $|F(\theta)|\ne |F(-\theta)|$ in even one direction,
+then $a_0=0$. A proposed room with a double eigenvalue and even one
+entire real eigenmode then excludes the pair. At positive order, a
+direction where $B(\theta)\ne0$ and $B(-\theta)=0$ imposes
+$S(ik\theta)=0$. If those directions determine the restrictions
+of degree-$l$ polynomials to the sphere then $a_l=0$. In the plane
+$2l+1$ distinct such directions suffice by the Laurent polynomial
+description of trigonometric polynomials. The dimension tests on
+a proposed room use arbitrary bases of its eigenspace.
+
+There is also a test covering all orders simultaneously. Let the
+real differential-polynomial quotient act on angular functions by
+evaluation at $ik\theta$. Put
+$X=(B+B^*)/2$, $Y=(B-B^*)/(2i)$ on the sphere, where
+$B^*(\theta)=\overline{B(-\theta)}$. For $S=A+iD$ with $A,D$ real polynomials
+the condition is $AX=DY$. Thus the module of entire physical
+derivative combinations has rank zero or one over this quotient.
+Indeed two relations give $(A_1D_2-A_2D_1)X=0$ and the same identity
+with $Y$, and at least one of $X,Y$ is nonzero on an open set.
+A nontrivial relation exists exactly when the projective pair
+$[X:Y]$ is expressible by differential polynomials there, with
+analytic continuation of the cleared identity across its zeros.
+In particular, if the squared intensity ratio
+$|F(\theta)|^2/|F(-\theta)|^2$ on its regular set is not rational
+in the coordinates of $\theta$, then $a_l=0$ for every $l$: taking
+absolute values in \eqref{eq:entire-derivative-moment} would express
+this ratio by squared polynomial moduli. These tests require no
+classification of all domains with multiple eigenvalues.
+
+\paragraph{Effect on the length of the whole list.}
+The same germ argument holds on every bounded native chamber $C$,
+including chambers with irregular walls. Lemma~\ref{lem:cost} puts
+both physical quadratures in $H^1_0(C)$. Put
+\[
+ w(C)=\sup_{l\ge0}\left\lceil
+          (e_l(C)-a_l)/H_l\right\rceil .
+\]
+Then $m(C)=\dim_{\mathbb R}E(C)\ge2+w(C)$. Indeed extend the
+two physical quadratures to a basis of $E(C)$. Each further basis
+element contributes at most $H_l$ independent real derivatives
+modulo the physical span, whereas the entire germs alone contribute
+$e_l(C)-a_l$ dimensions there. In particular each $w(C)$ is a
+nonnegative integer at most $m(C)-2$. Lower bounds on $e_l(C)$
+from explicitly extending germs suffice for a lower bound on $w(C)$.
+
+Let $N=N_\Omega^<(k^2)$ for a connected enclosing domain as in
+Lemma~\ref{lem:cost}. For a minimum $M$, sum over its bounded native
+chambers and set $w_M=\sum_C w(C)$. The ground state on each chamber
+is strictly below the two native phases, and all $m(C)$ threshold
+modes give independent Dirichlet trials by zero extension. Their sum
+with the ground states projects injectively to the strictly lower
+spectrum of $\Omega$ because all trials vanish on the open material
+of $M$. Hence $3b(M)+w_M\le N$. Theorem~\ref{thm:minimum-kraft}
+now gives, with its compact wall counts $i_M,m_M$,
+\[
+ |\mathcal F|\le \max_{M\in\mathcal M}
+       i_M\,2^{\lfloor(N-w_M)/3\rfloor-m_M}.
+\]
+In particular a room with even one entire real eigenmode costs at
+least four enclosing spectral dimensions if the measured intensity
+is asymmetric at an antipodal pair. The same extra cost holds when
+some higher order gives $e_l(C)>a_l$, even if no undifferentiated
+mode has an entire extension.
+
+\subsection{Independence of the conormal traces on each room}
+For $C^2$ physical walls let $n_C$ denote the outward room normal,
+defined on its smooth faces, and let $q_1,q_2$ be the corresponding
+normal derivatives of $u,v$. Use signs from the same room on each face.
+\begin{theorem}\label{thm:room-normal-trace-independence}
+The $2n$ real functions
+\[
+                  (n_C)_j q_1,\qquad (n_C)_j q_2\quad (1\le j\le n)
+\]
+are linearly independent on $\partial C$, at every room multiplicity.
+Every one is the trace of a Helmholtz field $L^2(C)$-orthogonal to
+the entire eigenspace $E(C)$, and its pairing with the outward
+conormal of every member of $E(C)$ is zero.
+\end{theorem}
+\begin{proof}
+For $f=u$ or $v$, $x_j f$ belongs to the domain of the Dirichlet
+Laplacian on $C$: it is in $H^1_0(C)$ and its distributional Laplacian
+is in $L^2(C)$. The identity
+$(-\Delta-k^2)(x_j f)=-2\partial_j f$ and self-adjointness put
+$\partial_j f$ orthogonal to all of $E(C)$. Its trace equals
+$(n_C)_j\partial_{n_C}f$ because $f$ is Dirichlet. The derivatives
+are $H^1(C)$ by native boundary $H^2$ regularity at the $C^2$ wall;
+at an entrance the native solution extends through the face. If a
+linear combination of the traces vanishes, the corresponding
+combination of derivatives lies in $H^1_0(C)$ and solves Helmholtz
+there. It is both in $E(C)$ and orthogonal to it, hence zero.
+Theorem~\ref{thm:room-differential-rank} at order one makes every
+coefficient zero. Green's identity for a derivative and any
+Dirichlet eigenmode gives the conormal pairing statement, with
+weak conormals allowed.
+\end{proof}
+
+For a proposed doublet take any real basis of the room eigenspace
+and compute the $2n$-by-$2n$ Gram matrix of these boundary functions.
+A singular matrix excludes the pair at the specified wave. Changing
+the real basis preserves the test. At higher multiplicity a physical
+two-plane must pass it. For instance, a relation
+$(a\cdot n_C)q_1+(b\cdot n_C)q_2=0$ on the room wall with
+$(a,b)\ne0$ excludes that proposed physical two-plane, even when
+the volume and eigenvalue-multiplicity tests permit the room.
+
+Dilation yields two more independent boundary traces,
+$(x\cdot n_C)q_1$ and $(x\cdot n_C)q_2$, jointly with the translations.
+In a zero-trace relation write $h$ for the combination of all the
+derivatives and $a,b$ for its dilation coefficients. Then
+$h\in H^1_0(C)$ and $(-\Delta-k^2)h=2k^2(au+bv)$.
+Self-adjointness makes the right side orthogonal to $E(C)$, so
+$a=b=0$ and the translation theorem applies.
+
+\paragraph{The complex stabilizer comes from actual rigid symmetries.}
+For a nonempty admissible obstacle with the measured plane-wave
+far field $F$ define
+\[
+ \mathfrak s=\{(t,A)\in\mathbb C^n\oplus\mathfrak{so}(n,\mathbb C):
+ A^t d=0,\quad
+ (A\theta)\cdot\nabla_S F
+        +ik\,t\cdot(\theta-d)F=0\}.
+\]
+Then $\mathfrak s$ is the complexification of the Lie algebra of the
+real Euclidean isometries preserving that obstacle and fixing the
+incident direction. In particular this real Lie algebra is the same
+for every candidate. To see this, put $X=(t+Ax)\cdot\nabla$.
+The incident component of $(X-ik\,t\cdot d)U$ vanishes. Its radiating
+component has precisely the far field in the defining condition:
+rotation differentiates the angular far field and translation
+differentiates the outgoing exponential. Hence $(X-ik\,t\cdot d)U=0$
+in the connected native exterior. On every boundary component,
+\[
+                 ((t+Ax)\cdot\nu)\,\partial_\nu U=0.
+\]
+The complex conormal is nonzero on a dense subset of every wall by
+boundary Cauchy uniqueness. Continuity therefore makes both real
+Killing fields $\Re X,\Im X$ tangent everywhere. Their complete
+real flows preserve the boundary and the solid; both rotational parts
+fix $d$. Conversely equivariance of the scattering problem puts
+every real infinitesimal rigid symmetry fixing $d$ into
+$\mathfrak s$, proving equality after complexification.
+
+A connected symmetry flow fixes each material component, and each
+room of any matched pair, by continuity and finiteness. For its
+volume centroid $c$, differentiation gives $t+Ac=0$. Thus $t\cdot d=0$
+and each real symmetry generator annihilates the full native field.
+The linear part $A$ kills each difference between two such centroids.
+If $h$ is the dimension of the span of all these differences and $d$,
+it follows that $s=\dim_{\mathbb C}\mathfrak s\le
+(n-h)(n-h-1)/2$.
+
+\begin{theorem}\label{thm:room-rigid-rank}
+For a bounded discrepancy room $C$ with Dirichlet multiplicity $m$, let
+$g=n+n(n-1)/2$. Take, for each of its two actual phases, wall
+traces of all $g$ rigid derivatives and of the dilation derivative.
+Their real rank is at least
+$\max\{2n+2,2g+4-2s-m\}$. When $m=2$, the rank is exactly $2g+2-2s\ge4n$.
+\end{theorem}
+\begin{proof}
+Dilation coefficients in any
+zero-trace relation vanish by pairing its $(-\Delta-k^2)$ image with
+the native modes, as above. The remaining field is $\Re(XU)$ for one
+complex Killing field $X$, and is a member of the real room eigenspace.
+Map the relation to its class modulo the span of the two native
+phases. Its kernel consists exactly of $\mathfrak s$ as a real space:
+if $\Re((X-b)U)=0$ on the room, it vanishes on the native exterior,
+where comparison with the growing and bounded plane-wave terms forces
+$A^td=0$ and $b=ik\,t\cdot d$. The remaining differentiated
+outgoing field has zero real part, hence vanishes. The converse follows
+from the preceding stabilizer identity. This proves the estimate by
+rank--nullity. At multiplicity two the quotient is zero, giving equality.
+\end{proof}
+
+At maximal symmetry $s=(n-1)(n-2)/2$, $n\ge3$, take the common
+center as origin. The connected group is $G=SO(n-1)$ about $d$.
+Let $m_{\rm std}$ be the real dimension of the part of the room
+eigenspace transforming as copies of the standard action of $G$ on
+$d^\perp$. Then at arbitrary total multiplicity the rank is at least
+\[
+                 4n-\min\{2(n-1),m_{\rm std}\}.
+\]
+In particular it equals $4n$ when this transverse-vector eigenspace
+is absent. For $n=3$ this means that no threshold mode has azimuthal
+order one. Indeed, remove the zero-trace rigid-derivative kernel's known two
+copies of the axial rotation algebra $\mathfrak{so}(n-1)$ (one for
+each phase). The quotient injects $G$-equivariantly by projection into
+the two copies of
+$\mathfrak{so}(n)/\mathfrak{so}(n-1)\simeq d^\perp$:
+vanishing there leaves only a translation for each phase after
+subtracting known zero derivatives, and their traces are independent.
+It also injects equivariantly into the room eigenspace by mapping a
+tuple to its native field derivative. A zero derivative already
+belongs to the known rotation algebra by the outgoing-field argument.
+The native phases are themselves fixed by $G$, giving equivariance.
+Complete reducibility yields the claimed bound.
+
+\paragraph{A test across the entire candidate list.}
+For a physical candidate $D$, let $Z_D$ be the real space of
+translation, rotation and dilation coefficient tuples in
+Theorem~\ref{thm:room-rigid-rank} whose mixed trace is zero on its
+whole wall. The real form of each complex generator in $\mathfrak s$
+belongs to $Z_D$, with zero dilation coefficients. For any two
+distinct candidates and every associated bounded discrepancy room,
+\[
+  \dim_{\mathbb R}(Z_D\cap Z_K)-2s\le m(C)-2.
+\]
+In fact a common relation restricts to a zero trace on every face
+of $C$. On a buried native face use the native boundary condition;
+on a pure entrance face the field and its gradient agree with the
+other owner's exterior values. Reversing the face normal reverses
+both factors of its normal-velocity trace. The kernel calculation
+in Theorem~\ref{thm:room-rigid-rank} therefore applies to this
+common subspace. If any room has multiplicity two, the intersection
+of the two full-wall kernels is exactly the measured stabilizer.
+
+More strongly, the subspaces of translation and dilation relations
+alone have pairwise trivial intersection across the full list,
+regardless of all room multiplicities. The independent room traces
+prove this on taking any nonempty discrepancy room for the pair.
+Thus a prescribed nonzero relation on this smaller set of boundary
+traces can hold for at most one candidate in the whole fiber.
+
+For translations alone the space of relations on a single full
+wall has dimension at most one. To see it, use even a single closed
+material component, with $q_1,q_2$ its two conormals. In any
+nonzero relation $(a\cdot\nu)q_1+(b\cdot\nu)q_2=0$, the vectors
+$a,b$ must be linearly independent: otherwise one real phase has
+zero Cauchy data on an open patch where the common linear normal
+factor is nonzero. The outward normals cover the sphere by supporting
+planes. If $(a',b')$ is another relation, the complex conormal
+is nonzero on a dense subset, so by continuity
+$(a\cdot\nu)(b'\cdot\nu)=(b\cdot\nu)(a'\cdot\nu)$ on the entire
+wall. This homogeneous polynomial identity then holds on all vectors.
+The two nonproportional linear forms $a\cdot x,b\cdot x$ are coprime,
+forcing $(a',b')$ proportional to $(a,b)$. The possible exceptional
+translation lines are consequently distinct for different obstacles.
+
+\paragraph{The multiplicity cost of an entire room symmetry group.}
+Let $G$ be a connected group of rigid motions preserving a bounded
+discrepancy room $C$. Take its compact closure in the isometries of $C$
+and center coordinates at the room centroid $c$. Write the resulting
+rotations as $g$. Every such $g$ fixes $d$. With the translated angular
+pattern $F_c(\theta)=e^{ik(\theta-d)\cdot c}F(\theta)$, one has
+\[
+ m(C)\ \ge\ 2\dim_{\mathbb C}\operatorname{span}
+       \{(1,F_c(g\theta)):g\in G\}.
+\]
+In particular if $m(C)=2$ or $3$, the whole group preserves every
+physical obstacle in the list. In three dimensions, for rotations
+about the incident axis, if $F_c$ has $r$ distinct nonzero azimuthal
+orders with nonzero coefficients then $m(C)\ge2(1+r)$, counting
+positive and negative orders separately. An infinite set of orders
+excludes the proposed room.
+
+Here is a proof that needs no common exterior for a finite rotated
+family. The real and imaginary parts of the native field belong to
+the finite-dimensional rotation representation $E(C)$. Composition
+with rotations preserves the Dirichlet equation and norm; the
+unitary action is continuous, by density of continuous test
+functions, and hence is differentiable on this finite-dimensional
+space. Each real generator $X=(A(x-c))\cdot\nabla$ therefore
+annihilates $U$ after applying a nonzero univariate polynomial
+$Q(X)$. This identity continues through the connected native exterior.
+On the scattered field $Q(X)$ gives another outgoing field. On the
+incident plane it gives a polynomial in $x$ times that plane. If
+$A^td\ne0$ the leading term of that polynomial is a nonzero multiple
+of $[ik A(x-c)\cdot d]^{\deg Q}$, contradicting decay. All generators therefore fix $d$, and connectedness gives the
+same conclusion for $G$.
+
+For any complex linear combination $D$ of words in the generators
+and the identity, let $D_S$ be the corresponding angular operator
+in centered coordinates. The incident multiplier is the constant
+term $D1$. By the same continuation and outgoing uniqueness,
+$\Re(DU)=0$ on $C$ exactly when $(D1,D_S F_c)=0$.
+The collection of these real functions therefore has dimension twice
+the complex dimension of the angular pairs. All belong to $E(C)$.
+The finite-dimensional space of angular pairs is invariant under
+the infinitesimal rotations. Integrating each linear generator on
+this space shows it contains the group orbit of $(1,F_c)$; conversely
+the span of that orbit is closed within this finite-dimensional
+space and contains all its derivatives. When the orbit span is one
+dimensional its constant first coordinate forces $F_c$ invariant.
+The stabilizer identity above then gives invariance of each physical
+candidate. For a circle action, projection onto each distinct angular
+character gives the stated count. The zero character occurs through
+the first coordinate irrespective of the azimuthal mean of $F_c$.
+
+\subsection{Mixed pressure moments and a uniform bound for prescribed jets}
+For a physical wall with outward material normal $\nu$ let
+$q_1=\partial_\nu\Re U$, $q_2=\partial_\nu\Im U$. At a common choice
+of origin $c$ set
+\[
+ \mathsf P_H[(i,\alpha),(j,\beta)]
+ =\frac12\int_{\partial H}\big[(x_i-c_i)\nu_j+(x_j-c_j)\nu_i\big]
+                 q_\alpha q_\beta\,dS,
+ \qquad 1\le i,j\le n,\quad 1\le\alpha,\beta\le2.
+\]
+Use all wall components of $H$. Under any strict nesting
+$K\Subset W^\circ$ at the given traveling-wave datum, put
+$C=W^\circ\setminus K$, $u_1=\Re U_K$ and $u_2=\Im U_K$. Then
+\begin{equation}\label{eq:full-native-pressure-order}
+ \mathsf P_W-\mathsf P_K
+  =2\operatorname{Gram}_{L^2(C;\mathbb R)}
+       \{\partial_i u_\alpha:1\le i\le n,\ 1\le\alpha\le2\}\succ0.
+\end{equation}
+In particular the strict inequality holds on \emph{all} mixed spatial
+and phase coefficients $a,b\in\mathbb R^n$, including nonparallel
+$a,b$. The matrix difference is independent of $c$. Its spatial partial
+trace is $2k^2\operatorname{Gram}_C(u_1,u_2)$.
+
+The same formula holds on every bounded Lipschitz discrepancy room $C$
+at a crossing, for that room's two native fields. On the left use
+the exposed-entrance integral minus the buried-native-wall integral,
+with each normal pointing out of the corresponding material. On an
+entrance the common conormal of the exposed wall equals the native
+conormal from the room; the physical field extends through that face.
+The device also applies to any bounded smooth shell next to fixed
+material, using the actual native total field.
+
+To verify the normalization use the affine vector field
+$X=(x_i-c_i)e_j$ and integrate the divergence of
+\[
+ (X\cdot\nabla u_\alpha)\nabla u_\beta
+ +(X\cdot\nabla u_\beta)\nabla u_\alpha
+ -X(\nabla u_\alpha\cdot\nabla u_\beta-k^2u_\alpha u_\beta).
+\]
+On a Dirichlet face its outward room flux is
+$(X\cdot n_C)\partial_{n_C}u_\alpha\partial_{n_C}u_\beta$.
+The divergence integrates to
+$\int_C(\partial_i u_\alpha\partial_j u_\beta+
+\partial_j u_\alpha\partial_i u_\beta)$: the remaining term is
+$-\operatorname{div}X$ times their zero shifted Dirichlet pairing.
+The two derivative integrals agree by zero extension of both
+$H^1_0(C)$ functions and commutation of distributional derivatives
+(or by compactly supported smooth approximation). This proves also
+that the skew spatial moment vanishes. A constant $X$ gives zero
+surface difference, proving center independence. For a crossing room,
+$u_\alpha$ is $H^2$ up to its own $C^2$ wall and smooth across the
+other wall in the native fluid. The displayed vector field has an
+integrable weak first derivative, and the Lipschitz divergence formula
+uses just its face traces; the seam is surface-null.
+
+Theorem~\ref{thm:room-differential-rank} gives strict positivity
+of the derivative Gram matrix. The commutator proof of
+Theorem~\ref{thm:room-normal-trace-independence} makes it orthogonal,
+in the combined volume Gram matrix, to the two undifferentiated phases.
+
+For the strictly nested shell the full matrix admits a lower bound
+from the measured column, with no computation of the interior native
+field. Use the true outer wall $W$ and the measured entire fields
+$P_a=\Re(ap)+\tfrac12\bar a H$ of
+Theorem~\ref{thm:nested-real-probe-mass}. Take a smooth real cutoff
+$\eta$ equal to one on a neighborhood of $\partial W$ and zero on a
+neighborhood of $K$, and $D\ge\operatorname{diam}W$. Define
+\[
+ C_\eta=\|\eta\|_\infty+
+   2\|\nabla\eta\|_\infty\|\nabla G^+\|_{L^1(B_D)}+
+   \|\Delta\eta\|_\infty\|G^+\|_{L^1(B_D)}.
+\]
+A single cutoff works uniformly over all inner candidates in any
+prescribed guard compactly inside $W^\circ$. Put $A=C\cap\operatorname{supp}\eta$.
+For any complex polynomial differential operator
+$S(\partial)=\sum_\beta c_\beta\partial^\beta$ let
+\[
+ g_S=\Re(S(\partial)U_K),\qquad
+ P_S=\sum_\beta\partial^\beta P_{c_\beta}
+     =\Re(S(ikd)p)+\tfrac12\bar S(\partial)H.
+\]
+Then, at \emph{every} finite differential order, with the same constant,
+\begin{equation}\label{eq:nested-all-jet-measured-bound}
+       \|P_S\|_{L^2(W^\circ)}\le C_\eta\|g_S\|_{L^2(A)}.
+\end{equation}
+Indeed let $L=-\Delta-k^2$ and $u_\beta=\Re(c_\beta U_K)$, extended
+by zero off $C$ and denoted $u_\beta^0$. The compact distribution
+$Lu_\beta^0$ is the outer conormal measure minus the inner conormal
+measure, in outward material normals. Differentiation commutes with
+$L$. Test $L\sum_\beta\partial^\beta u_\beta^0$ against $\eta v$ with
+$v=G^+*f$, $f\in C_c^\infty(W^\circ)$, using complex bilinear
+pairings and an irrelevant compact cutoff beyond $W$. As $\eta$ is
+constant in both wall collars, only the differentiated outer source
+contributes. Its outgoing layer is exactly $P_S$ in $W^\circ$ by
+the single-layer identity of Theorem~\ref{thm:nested-real-probe-mass};
+transposition of convolution uses the even fundamental solution and
+therefore introduces no extra derivative sign. On moving $L$ onto
+$\eta v$, its value is $\eta f-2\nabla\eta\cdot\nabla v-(\Delta\eta)v$.
+This test vanishes on neighborhoods of both walls. All boundary
+terms in the high derivatives of $u_\beta^0$ thus disappear, giving
+\[
+ \int_{W^\circ}P_S f
+     =\int_A g_S\big(\eta f-2\nabla\eta\cdot\nabla v-(\Delta\eta)v\big).
+\]
+Young's inequality for $G^+,\nabla G^+$ restricted to $B_D$ and
+$L^2$ duality prove \eqref{eq:nested-all-jet-measured-bound}.
+In particular the construction never requires high-order regularity
+up to the actual inner wall.
+
+The real-linear kernel of $S\mapsto P_S$ is exactly the ideal of
+$\sum_i\partial_i^2+k^2$. If $P_S=0$ on a set of positive volume,
+analytic continuation and decay of the smooth Herglotz term at real
+infinity force $S(ikd)=0$. Uniqueness of the Fourier transform of
+a sphere measure then gives $\bar S(ik\theta)\overline{F(-\theta)}=0$.
+Since $F$ is nonzero on an open set, $\bar S$ vanishes on the whole
+imaginary frequency sphere. Divide by the quadratic as a monic
+polynomial in the last variable. The linear remainder vanishes at
+both last-coordinate roots for an open ball of transverse imaginary
+coordinates, and is identically zero. The converse is Helmholtz.
+It follows that the measured real Gram matrix is positive definite
+on every polynomial quotient basis (use the real inner product on
+complex-valued probes). For orders through $m$ its rank is
+$2[\binom{n+m}{m}-\binom{n+m-2}{m-2}]$, omitting the second term
+when $m<2$. Equation~\eqref{eq:nested-all-jet-measured-bound}
+compares the corresponding native and measured matrices in Loewner
+order. In particular with $S(\partial)=(a-ib)\cdot\nabla$ it yields
+\[
+   \mathsf P_W-\mathsf P_K\ \succeq\
+      2C_\eta^{-2}\operatorname{Gram}_{W^\circ;\mathbb R}
+        \{\partial_iP_1,\partial_iP_{-i}\}_{i=1}^n\ \succ0.
+\]
+The translation and rotation moments, or the spatial traces separately
+in each real phase, do not alone impose this full mixed matrix test.
+
+\paragraph{The boundary traces at a resonant room frequency.}
+Let $A_C=-\Delta^D_C$, $E=\ker(A_C-k^2)$, and let $h$ be any real
+linear combination of the $2n$ first derivatives above. Write $b$ for its boundary trace. By
+Theorem~\ref{thm:room-normal-trace-independence} one has $h\perp E$.
+
+There is a quantitative boundary estimate on the same Lipschitz
+rooms. Let $\delta$ be the distance from $k^2$ to the other Dirichlet
+eigenvalues, and write $T_0=\partial_n A_C^{-1}:L^2(C)\to L^2(\partial C)$.
+This map is bounded by Lipschitz Rellich--Ne\v cas regularity: a
+zero-Dirichlet solution with $L^2$ Laplacian has $L^2$ normal trace,
+and the graph is closed by the weak Green formula. For real
+orthonormal eigenmodes $\phi_j$ of eigenvalues $\lambda_j$ the exact
+identity is
+\[
+ \|h\|_{L^2(C)}^2=\sum_{\lambda_j\ne k^2}
+ \frac{|\langle b,\partial_n\phi_j\rangle_{\partial C}|^2}
+      {(\lambda_j-k^2)^2}.
+\]
+Indeed Green's identity gives $(\lambda_j-k^2)(h,\phi_j)
+=-\langle b,\partial_n\phi_j\rangle_{\partial C}$ and $h\perp E$.
+Taking $z=(A_C-k^2)^{-1}_{E^\perp}h$ in the same weak Green identity,
+$\|h\|_2^2=-\langle b,\partial_nz\rangle$. Since
+$\partial_nz=T_0 A_C(A_C-k^2)^{-1}_{E^\perp}h$, we obtain
+\[
+ \|h\|_{L^2(C)}\le\|T_0\|
+ \sup_{\lambda_j\ne k^2}\frac{\lambda_j}{|\lambda_j-k^2|}
+ \|b\|_{L^2(\partial C)}
+ \le \|T_0\|(1+k^2/\delta)\|b\|_{L^2(\partial C)}.
+\]
+In geometric terms $\|T_0\|^{-2}$ is the positive infimum of
+$\|\Delta z\|_2^2/\|\partial_n z\|_{L^2(\partial C)}^2$ over the
+Dirichlet operator domain with nonzero conormal. Thus the Gram of
+the $2n$ boundary columns dominates the full volume derivative Gram
+times $\|T_0\|^{-2}(1+k^2/\delta)^{-2}$. In the nested case the
+measured probe bound above supplies a fully specified positive lower
+matrix. As a geometry-only exclusion at any multiplicity, the map
+$E\otimes\mathbb R^n\to L^2(\partial C)$ taking
+$\phi\otimes a$ to $(a\cdot n)\partial_n\phi$ must be injective on
+$L\otimes\mathbb R^n$ for some real two-plane $L\subset E$. At a
+double eigenvalue one tests just one boundary Gram. In general its
+Gram determinant as a polynomial in a pair of real mode coefficient
+vectors must not vanish identically.
+
+\subsection{Which switches must carry a prescribed combination of room sources?}
+Work on a switching component $P$ of a two-candidate filled join $W$,
+in the geometry and sign convention of Theorem~\ref{thm:room-radiation-rank}.
+Let $C$ run over its $s$ rooms. Write $q_C=(q_{C1},q_{C2})$ for the
+two real partial conormals of the real and imaginary parts of the
+native field at the original incident wave. For $a=(a_C)_C$,
+$a_C\in\mathbb C^2$, set
+\[
+ V_a=S^+\!\left(\sum_C a_C\cdot q_C\right),\qquad M a=V_a^\infty ,
+\]
+where the dot product is bilinear. Call $a$ uniform if $a_C$
+is the same pair in all rooms. For compact $A\subset P$ let
+$\mathcal F(A)$ be the complex vector space of outgoing far fields of
+compactly supported distributions with support in $A$.
+
+\begin{theorem}\label{prop:room-switch-carriers}
+At a switch $p$ between rooms $C,C'$, the restriction of $V_a$ to
+$P^\circ$ has a local Helmholtz continuation across $p$ if and only if
+$a_C=a_{C'}$. Consequently, imposing interior continuation at any
+collection of switch points cuts the coefficient space to dimension
+$2b$, where $b$ counts the connected components of the room graph
+with just the imposed switch edges and all its vertices.
+
+Suppose $H\subseteq W$ is an admissible match and $A=H\cap P$.
+Let $\mathcal G_A$ be the graph on all the rooms joining two of them
+if some point of a switch between them lies outside $A$. Write
+$b_A$ for its number of components. Then
+\begin{equation}\label{eq:room-switch-carriers}
+  M^{-1}(\mathcal F(A))\subseteq
+  \{a:a_C=a_{C'}\text{ on every edge of }\mathcal G_A\},\qquad
+  \dim\frac{\operatorname{im}M+\mathcal F(A)}{\mathcal F(A)}
+     \ge 2(s-b_A).
+\end{equation}
+If $\mathcal G_A$ is connected, the indicated inclusion is equality.
+In particular the only room patterns representable on $A$ then are
+the two uniform moments and their linear combinations.
+
+If $a\in\ker M$, every admissible match in $W$ contains the
+\emph{entire} set of switches between rooms with different
+coefficient pairs. A nonuniform relation consequently excludes
+every admissible common submatch of the two owners.
+\end{theorem}
+\begin{proof}
+The full complex density $q=\sum_C(q_{C1}+iq_{C2})$ has
+$S^+q=I_P$ in $P^\circ$, with the locally analytic incident field
+$I_P$ consisting of the plane wave and the separated component
+corrections, by the zero-filled exterior representation.
+Also $S^+\bar q=\overline{S^+q}+(S^+-S^-)\bar q$.
+The final difference solves Helmholtz on all of space since
+both fundamental solutions have the same unit source. Thus every
+uniform layer extends from the inside through a neighborhood of $P$.
+
+Subtract the uniform layer with value $a_{C'}$. In a switch chart the
+remaining source is $(a_C-a_{C'})\cdot q_C$ on a single closed
+half-wall ending at the seam. When $a_C\ne a_{C'}$, this density
+cannot vanish on any open part of the half-wall: the corresponding
+native combination has both zero traces there and hence vanishes
+in its connected native exterior by Cauchy uniqueness. The two
+native real phases are linearly independent even over $\mathbb C$,
+by their real linear independence. In coordinates straightening the
+two transverse walls, the complement in a small chart of a single
+closed half-wall is connected. A purported Helmholtz continuation
+from either side therefore agrees with the remaining layer on both
+sides by interior continuation. Since the layer belongs to
+$H^1_{\mathrm{loc}}$ and the half-wall is null for volume, it would
+solve homogeneous Helmholtz across the source, a contradiction.
+For zero coefficient difference the localized source vanishes,
+so continuation holds. This proves the first assertion and its
+dimension formula.
+
+By Theorem~\ref{thm:full-source-product}, the physical local source on
+$A$ and the full complex density on $\partial P$ have the same far
+field after a common sign normalization. With the far-field
+fundamental-solution constant removed these are their Fourier
+moments at $k\theta$. Conjugating and reversing $\theta$ gives
+equality for the conjugate sources as well. Every uniform moment
+therefore belongs to $\mathcal F(A)$. For $M a\in\mathcal F(A)$
+and $p\notin A$, Rellich uniqueness and the connected complement of
+$P$ give exterior continuation of $V_a$ through $p$ by the
+$A$-supported source. The same applies to any uniform layer.
+Subtracting a uniform tuple and applying the half-wall argument
+from the exterior proves the inclusion. Rank--nullity for the
+map to the quotient gives the dimension estimate. Uniform tuples
+give equality for a connected graph.
+
+A relation has far field zero, representable on every $A$, proving
+the compulsory incidence. The full room graph is connected by
+Theorem~\ref{thm:room-radiation-rank}, so a nonuniform relation
+marks a switch. A $C^2$ subordinate solid containing that point
+would be tangent there to both containing owners, contrary to
+transversality.
+\end{proof}
+
 \begin{thebibliography}{99}
 \small\raggedright
 \bibitem{MM} J. W. Moon and L. Moser,
