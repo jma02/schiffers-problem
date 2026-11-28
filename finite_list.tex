@@ -12983,6 +12983,875 @@ Since $w\le-1$, both $\epsilon_j$ equal $+1$. This gives the claimed
 identity, independent of the initial conjugation.
 \end{proof}
 
+\section{Which chamber choices force a third obstacle?}
+\subsection{Detecting compact walls by their chamber values}
+Let $D$ be an admissible candidate and $W$ a variational match containing
+it. Work in $V_D(W)$, the subspace of $V_D$ vanishing on the chambers in
+$E_W$. Call a chamber incident to a set if its closure meets that set,
+and include the root with its prescribed value zero. Let $Z\subset E_D$
+be the relatively closed exceptional set of dimension at most $n-3$ in
+the scalar resolution of Section~\ref{sec:sheet-rank}. Take $Z$ empty
+in the plane. Impose the following two families of linear equalities.
+\begin{itemize}
+\item For each component of $\partial D$, all chambers incident to that
+component have the same value.
+\item For each $p\in Z$, all chambers incident to $p$ have the same value.
+\end{itemize}
+Write $T_D(W)$ for their common solution space inside $V_D(W)$. Only
+finitely many different equalities occur since there are finitely many
+chambers.
+
+\begin{theorem}\label{thm:buried-wall-dimension}
+A basis of $T_D(W)$ consists of the bounded-side indicators of the
+compact connected admissible joint-zero walls in $E_D\cap W$ missing
+$Z$. In the plane its dimension is the exact number of compact
+embedded native zero curves contained in $W$.
+If $W=D\vee K$ has an exposed switch, the number of admissible
+candidates in $W$ is at least
+\[
+                    2+\dim T_D(W)+\dim T_K(W).
+\]
+For a minimal pair enclosure with an exposed switch both dimensions
+vanish. For a minimal nested enclosure the smaller member has
+$\dim T_D(W)\le1$, with equality in dimension two.
+\end{theorem}
+\begin{proof}
+For $v\in T_D(W)$ take the compact set in $W$ where closures of two
+native chambers of different values meet. It misses $\partial D$ and
+$Z$ by the equalities, and it misses $D^\circ$. Every regular point of
+a resolved sheet with nonzero jump lies in this compact set because its
+local chambers differ and a jump is impossible in the open $E_W$. Regular
+points are dense on each sheet. The entire sheet consequently projects
+into a compact subset of $E_D\setminus Z$. The resolved lift is closed
+over this compact subset by its finite analytic sheet charts. Its
+connected components are closed there as well. The active sheet is
+therefore compact, since the hyperplane fiber is compact. Nonzero jump
+excludes two different tangent planes over the same spatial point by
+the definition of $V_D$. The projected unoriented sheet is thus a
+compact embedded analytic hypersurface. The full complex field vanishes there, since at a nonzero-field point
+both local sides would belong to a single native chamber. The bounded side lies in $W$, since $E_W$ is
+connected, unbounded and misses the wall.
+
+Conversely each stated wall $\Gamma$ has a connected resolved lift
+with the inward normal, by Corollary~\ref{cor:nested-sheet-recovery}.
+Its bounded-side indicator belongs to $V_D(W)$. It has a single
+value in a collar of each wall component of $D$ and near each point
+of $Z$, so it belongs to $T_D(W)$. Distinct such indicators are
+independent by their jumps on private patches. There are finitely many
+by the same corollary. Subtract from $v$ the indicator of each active
+wall multiplied by the inward jump there. The residual vector has zero
+jump on every regular interface, hence vanishes by the rooted native
+chamber tree.
+
+Adjoining the bounded side of each such wall to $D$ gives a distinct
+admissible enlargement inside $W$. In the switch case the corresponding
+upper families of $D$ and $K$ in $W$ are disjoint, since their common
+upper bound would be $W$ itself and its switch prevents admissibility.
+In the nested case at most one enlargement inside a minimal pair
+enclosure exists. Its one varying component has wall compactly in the
+smaller member's fluid by nested contact, giving equality when $Z$ is
+empty.
+\end{proof}
+
+\subsection{The exact planar rank from a graph of native zero curves}
+Let $D$ be a planar admissible reference, or the filled join of two
+planar admissible $C^2$ candidates. Its material components are filled
+Jordan disks by Theorem~\ref{thm:joint-hemisphere}. Follow each
+joint-zero branch on its
+analytic tangent through interior crossings. Keep compact embedded
+circles and embedded open arcs wholly in $W\cap E_D$ whose two ends
+reach $\partial D$. An arc may return to the same point of $\partial D$.
+Only its interior must be embedded. The boundary expansions, local
+analytic finiteness and behavior at infinity in the proof of
+Theorem~\ref{thm:reference-crosscuts} give a finite collection, also
+with these returning arcs included. Let $o_W$ count the circles. On
+the material components of $D$ form a multigraph $G_W$ with one edge
+per arc, using the components of its two ends. Isolated vertices and
+loop edges are allowed. Write $\beta(G_W)$ for its cycle rank.
+
+\begin{theorem}\label{thm:exact-planar-sheet-rank}
+For every variational match $W$ containing $D$,
+\[
+                        r_D(W)=o_W+\beta(G_W).
+\]
+The subspace obtained by setting the jumps on arcs returning to the
+same point equal to zero has dimension $o_W+\beta(G_W')$, where $G_W'$
+deletes exactly these edges. It contains every chamber vector of an
+admissible rival inside $W$. Loops with two distinct endpoints on the
+same material component are retained in $G_W'$.
+\end{theorem}
+\begin{proof}
+For a nonsmooth pair join the finite nodal-arm description still
+holds. Away from its finitely many switches, follow a native owner's
+half-chart at a pure or shared face. At a switch the connected exterior
+is a wedge with opening less than $\pi$. The two native owners have
+the same rescaled leading scalar harmonic polynomial on the wedge.
+Use a closed angular neighborhood of each bounding ray inside the
+\emph{other} owner's fluid half-plane. Interior estimates there and on
+the middle of the wedge give the differentiated leading expansion on
+the whole wedge. Each simple angular root gives a unique radial graph
+on small circles, and the two bounding roots are already occupied by
+the actual faces. Thus the finitely many possible interior arms are
+transverse to the boundary rays in the sense that none follows a
+bounding ray. Along every interior scalar arm the other quadrature
+is analytic, and having a joint-zero segment makes the entire arm
+joint-zero. This also excludes any accumulation of further scalar
+branches at the switches.
+Orient the records and measure their signed jumps, consistently using
+left value minus right value. Every active resolved scalar branch
+consists of joint zeros, and the space $V_D$ requires zero jumps on
+interior self-crossing branches. An active branch stays in $W$ by the
+support condition. In the plane it has no interior endpoint, by the
+analytic sheet charts at every critical zero. The finite nodal-arm
+description up to the native boundary therefore makes it precisely
+one of the records above. The jump map is injective by the chamber
+tree. Following a loop just outside a material component returns to
+the initial chamber value. It crosses each incident arc end once with
+its endpoint sign. Such a loop may be taken in a boundary collar by
+transversality of the finitely many terminal arms. Hence the arc
+weights form a circulation, with equal incoming and outgoing totals
+at each vertex.
+
+Conversely any real circulation is a linear combination of oriented
+graph cycles, allowing an edge with either traversal direction and
+cycles of length one. For each cycle concatenate its arcs by paths
+inside the corresponding closed components of $D$, with the paths'
+interiors in material when the endpoints differ. This yields a closed
+oriented plane curve, possibly intersecting itself or another curve.
+Its winding number on the complement gives a chamber assignment on
+$E_D$, since no connecting path enters $E_D$ and every arc in the
+fluid lies in the joint-zero set. Root the assignment at zero at infinity.
+Its oriented jump across each regular point of a used arc is the
+signed traversal multiplicity. The other resolved sheets carry zero
+jump. All used arcs are embedded full branches, so the sheet equations
+hold even across intersections with other records. Independently
+add the oriented winding functions for the closed records. The
+result vanishes in the connected $E_W$, which avoids every curve,
+and realizes the prescribed jumps throughout $E_D$. This proves
+surjectivity onto $\R^{o_W}\oplus\ker\partial_{G_W}$. If an arc returned to its starting point with a nonzero physical
+jump, both transverse terminal arms would belong to the same $C^1$
+rival wall there. Their tangent rays are distinct by the simple-root
+description. They lie strictly inside a fluid sector of width at most
+$\pi$ and cannot be opposite. This contradicts smoothness of the rival,
+also at a switch of the reference. All such arcs carry zero jump,
+and removing their one-edge
+cycles gives the last dimension assertion.
+\end{proof}
+
+\subsection{Reopening every selected compact wall at the original incidence}
+Let $D$ be a finite filled join of physical candidates and fix any one
+physical submatch $P\subseteq D$. In particular $D$ may be a nonsmooth
+isolated pair enclosure. In $E_D$ choose distinct compact connected
+admissible zero walls $\Gamma_j$ of $U_D$, with bounded filled sides
+$B_j$, $1\le j\le m$. The whole collection can be used, since it consists precisely
+of the walls recovered by Corollary~\ref{cor:nested-sheet-recovery}
+at $P$ that are wholly in $E_D$, where $U_D=U_P$.
+Measure the jump of each join vector $v_D(K)$
+inward on $\Gamma_j$. Call $K$ residual if all these jumps are zero.
+
+\begin{theorem}\label{thm:compact-wall-residual-opening}
+Every physical candidate has a unique residual candidate obtained by
+replacing each of its positively jumping $B_j$ by $P\cap B_j$.
+For a residual candidate $K_0$, retain precisely the indices satisfying
+\[
+     K_0\cap B_j=P\cap B_j,\qquad
+     \Gamma_j\subset E_{D\vee K_0}.
+\]
+Its inverse images consist exactly of $K_0$ with any pairwise disjoint
+selection of the retained $B_j$ installed as whole components.
+Thus the full list length is the sum, over residual candidates, of the
+independent-set counts of their retained closed-solid intersection graphs.
+At most $2^{r_D-m}$ distinct joins occur for the residual candidates.
+\end{theorem}
+\begin{proof}
+The oriented jump on each $\Gamma_j$ is constant. If nonzero, private
+regular patches lie on $\partial(D\vee K)\cap E_D\subset\partial K$.
+They are dense in $\Gamma_j$, so compact connected embeddedness gives
+$B_j$ as a whole material component of $K$. Its inward side is already
+material, so the jump is $+1$. Every point of its wall is exposed and a
+connected thin external collar is in $E_{D\vee K}$. Distinct active
+solids are disjoint because they are whole components of $K$.
+
+On opening such a $B$, the material $P\cap B$ is a finite union of
+whole components of $P$ compactly in $B^\circ$, since $\partial B$
+misses $D$. Glue $U_P$ inside the opened solid to $U_K$ outside, using
+their agreement with $U_D$ on the exterior collar. The proposed walls
+are separated admissible components with connected exterior, by path
+detours in disjoint collars. The glued solution has zero trace on them,
+the original incident field and an outgoing scattered part. Its material
+cannot be empty since the free incident plane wave has zero scattered
+field while the measured column is nonzero. All active solids can be
+opened at once.
+
+Write $K_0$ for the result and $\mathcal I$ for the active indices. In
+the joint fluid with $D$, opening $B_j$ makes $B_j^\circ\setminus D$
+and a collar across $\Gamma_j$ accessible from infinity. Indeed each
+material component of $D$ inside $B_j$ is compactly buried there.
+Paths in $E_D$ from interior points to infinity first reach this collar.
+Every path using the newly opened fluid to connect exterior points
+can be rerouted along the original connected free exterior collars. Equivalently, for each of the finitely many disjoint
+solids one may replace the segment between the first and last hits of a
+small outer collar parallel by a path in that parallel. Thus
+\[
+       v_D(K_0)=v_D(K)-\sum_{j\in\mathcal I}\mathbf1_{B_j} .
+\]
+The indicator for $B_j$ has unit jump on $\Gamma_j$ and zero jumps on
+the other compact sheets. This proves that $K_0$ is residual, and every
+opened index satisfies the two displayed conditions.
+
+Conversely consider any disjoint collection of eligible solids at
+$K_0$. Their compact walls lie in its unbounded joint fluid with $D$,
+where its field equals $U_D$ and has zero trace on them. The material
+inside them is precisely the designated $P$ material, a positive
+distance from their walls. Filling these solids and restricting $U_{K_0}$
+to the resulting connected exterior therefore verifies a physical match.
+Its free exterior collars are accessible simultaneously by the same path
+detours, so its join vector gains precisely the indicated bounded-side
+indicators. Reopening it returns $K_0$. Its positive jump set recovers
+the selection. Finally the $m$ jump functionals are independent on
+$V_D$, since the bounded-side indicators have the identity jump matrix.
+Indeed $P\cup B_j$ is admissible by Corollary~\ref{cor:nested-sheet-recovery}
+at the anchor $P$. Its join with $D$ is $D\cup B_j$, since a path in
+$E_D$ can detour around $B_j$ in the free exterior collar of its wall.
+The residual join columns are binary vectors in their common kernel,
+giving the count by coordinate projection.
+\end{proof}
+
+At the isolated enclosure $D$ of Theorem~\ref{thm:minimal-pair-join},
+let $A$ be its unique varying material component. Form the intersection
+graph $G$ of the closed $B_j$, and write $G_0$ for its subgraph induced
+by the $B_j$ missing $A$. With $i$ denoting the number of independent
+sets, including the empty one, the full list satisfies
+\[
+                   |\F(F)|\ge i(G)+i(G_0),
+       \qquad |\F(F)|=i(G)+i(G_0)\quad\text{if }r_D=m.
+\]
+Indeed take an anchor $P$ equal to one of the two contained candidates.
+Both have zero jumps, and all the walls are in their common exterior
+with $D$. Every $B_j$ is eligible for $P$. For the other contained
+candidate eligibility holds exactly when $B_j$ misses $A$. Indeed
+its wall misses $D$, so either its bounded side contains all the connected $A$
+or it misses $A$ entirely. At rank $m$ the only residual join is $D$,
+which contains exactly these two candidates. In particular any compact
+wall missing $A$ supplies two more candidates, and a compact wall
+enclosing $A$ supplies at least one more. At $r_D=m$, the two contained
+candidates and the indicated finite installations reconstruct the whole
+list, including its disconnected members. More generally the equality
+holds whenever every actual join column lies in the span of the $m$
+indicators, since the coefficients of a residual column in this span
+are exactly its zero jumps.
+
+
+In the plane this exact count has a graph test that also covers a
+minimal pair enclosure with switches. Use all compact embedded native
+zero curves of $D$, where $D$ is now the minimal enclosure, and the
+arc graph $G'$ of Theorem~\ref{thm:exact-planar-sheet-rank}. One can
+use the greatest variational match as the outer region since it
+contains every candidate, every recorded oval (install it on a
+physical constituent), and every active part of a physical join.
+If $G'$ is a forest, all physical columns lie in the span of the
+bounded-side indicators of the compact walls. Indeed their arc
+circulation vanishes. After reopening all active walls each residual
+column is therefore zero. The two residual obstacles are the two
+inside $D$, and the formula $i(G)+i(G_0)$ is exact even if arcs
+returning to the same spatial point increase the unconstrained
+chamber rank. In particular when there are no compact walls the
+entire admissible list consists of this pair.
+
+\subsection{An exact count inside a crossing enclosure with one remaining chamber direction}
+Let $D,K$ be connected incomparable admissible candidates, $W=D\vee K$,
+in any dimension. For $P\in\{D,K\}$ let $\mathcal B_P$ consist of
+the filled sides of compact admissible native zero walls wholly in
+$E_P\cap W$. Every such solid misses $P$. Otherwise its interior
+contains the connected $P$, including an exposed point of $P$ on
+$\partial W$, which is impossible for a solid contained in $W$.
+Write $m_P=|\mathcal B_P|$, and let $i_P$ count the pairwise disjoint
+subfamilies, including the empty family. On the chamber space
+$V_P(W)$ the $m_P$ inward jumps are independent, since the indicators
+of the solids give the unit jump vectors. Write $A_P$ for their span.
+
+\begin{theorem}\label{thm:crossing-residual-one}
+Suppose the physical join columns at $D$ of the candidates contained
+in $W$ span just one dimension modulo $A_D$. The condition follows
+from $r_D(W)=m_D+1$. Then
+\[
+                   |\mathcal L(W)|=i_D\,|\mathcal L(D)|+i_K .
+\]
+If the same condition holds at $K$, let $i_{K|D}$ count the disjoint
+subfamilies of the members of $\mathcal B_K$ contained in $D$.
+Then
+\[
+ |\mathcal L(W)|= i_D+i_K+
+          i_D\,i_{K|D}\,|\{P\in\mathcal F(F):P\subseteq D\cap K\}| .
+\]
+In particular, if both compact-wall collections are empty, the two
+owners and the admissible candidates buried strictly inside both owners
+exhaust $\mathcal L(W)$. The ordinary intersection need not be a
+variational match for the count.
+\end{theorem}
+\begin{proof}
+The column of $K$ at $D$ has zero jump on every compact wall in
+$\mathcal B_D$, since an active solid would be a whole component of
+$K$, which is connected and meets $D$. This column is nonzero because
+$K$ extends outside $D$. Open all active walls of any $H\subseteq W$
+as in Theorem~\ref{thm:compact-wall-residual-opening}, using $D$ as
+its own anchor. This deletes disjoint components outside $D$. The
+residual $H_0$ is contained in $W$ and has column equal to a scalar
+multiple of $v_D(K)$ by the hypothesis and the independent jumps on
+$A_D$. Binarity leaves just the zero column or $v_D(K)$.
+
+In the first case $H_0\subseteq D$ and every member of $\mathcal B_D$
+is individually eligible for installation. This gives $i_D$ choices
+for each such $H_0$. In the second case $D\vee H_0=W$. On an open
+face of $K$ outside $D$ in $\partial W$, the frontier formula forces
+$H_0$ to own the same smooth patch with exterior side in $E_W$.
+Lemma~\ref{lem:patch} gives all of $K$ as a material component of
+$H_0$. No opened $D$-wall is eligible here, since its wall is contained
+in $W$. Conversely all the candidates between $K$ and $W$ retain $K$
+as a whole component by nested contact at that exposed face. By
+Corollary~\ref{cor:nested-sheet-recovery}, they consist of $K$ plus a
+disjoint subfamily of $\mathcal B_K$. The resulting two families are
+disjoint. A connected $K$ meeting $D$ and extending outside it cannot
+be contained in a submatch of $D$ with separate components added
+outside $D$. This proves the first formula.
+
+Interchange the owners for the second formula. A proper submatch of
+$D$ cannot contain $D$, so the decomposition at $K$ writes it as a
+submatch of $K$ with disjoint added solids. All its parts must be in
+$D$. Conversely every common submatch with a disjoint selection of
+$\mathcal B_K$ in $D$ gives a proper submatch of $D$: the added solids
+are separated from the nonempty base and $D$ is connected.
+Thus $|\mathcal L(D)|=1+i_{K|D}|\{P:P\subseteq D\cap K\}|$, counting
+only admissible matches. Each common submatch has positive clearance
+from both walls by Lemma~\ref{lem:upper-inherits}, since otherwise it
+would contain one connected owner and lie in the other. Substitution
+gives the claim.
+\end{proof}
+
+\subsection{Exchanging whole portions of the original union}
+\begin{theorem}\label{thm:pocket-incident-cluster-exchange}
+Let $D,K$ be distinct admissible candidates with the same measured wave,
+in any dimension. Use the connected components of the ordinary union
+$D\cup K$. Call such a component $C$ variable if $D\cap C\ne K\cap C$.
+For each bounded component $Q$ of $E_D\cap E_K$ where $U_D\ne U_K$,
+join in an undirected graph all the variable components $C$ meeting
+$\partial Q$. Include isolated variable components as vertices.
+If this graph has $c$ connected components, the filled union
+$D\vee K$ contains at least $2^c$ admissible matches, each containing
+$D\cap K$. In particular, if $D,K$ form the pair of
+Theorem~\ref{thm:minimal-pair-join}, this graph is connected.
+The graph uses the two native fields on joint-fluid components.
+\end{theorem}
+\begin{proof}
+The raw union components are finite disjoint compact sets, since
+each candidate has finitely many whole material components. Write
+$K_0=D$, $K_1=K$. Choose $s_C\in\{0,1\}$ freely on each graph
+component, using the same choice at all its vertices. Form $H$ by
+taking $K_{s_C}\cap C$ at a variable component and the common
+material at each fixed component. This union consists of disjoint
+whole original obstacle components and contains $D\cap K$.
+Its exterior is connected by collar detours, or by Alexander
+duality for a finite disjoint union of full solids.
+
+In the exterior of $H$, use $U_{K_{s_C}}$ at all points of a variable
+$C$. On an agreeing component of $E_D\cap E_K$, including the
+unbounded component, use the common field. On a disagreeing
+component $Q$, use the native field selected at its incident variable
+components. They all select the same field by construction. If there
+are none, either native field will do. These rules cover $E_H$, since
+no point of a fixed $C$ is in $E_H$.
+
+For $x\in C$ take a ball meeting no other raw union component. Every
+joint-fluid component meeting that ball has closure meeting $C$. Indeed the
+segment to $x$ first meets the raw union in $C$. Consequently for a
+variable $C$ the patched field on the whole fluid portion of that
+ball equals $U_{K_{s_C}}$. It is analytic at fluid points of $C$
+and has the native zero trace on each selected wall. On a fixed $C$
+the two obstacles coincide in the ball. The local exterior side of
+its smooth wall is connected on a smaller graph box and belongs to
+one joint-fluid component. Either native field chosen there has zero
+trace. All other fluid points have a neighborhood in a single
+joint-fluid component. Thus the patched solution has the required
+equation, zero wall trace and the original incident and outgoing
+fields near infinity. If the selected union were empty, the resulting
+entire outgoing scattered field would vanish, contradicting the
+nonzero measured pattern. Each $H$ is therefore admissible and
+matches. Different choices on a graph component change the material
+on at least one variable $C$, proving the count.
+\end{proof}
+
+
+Thus if the pair is isolated and $m$ components of $D\cup K$ vary,
+the disagreeing pockets must satisfy
+\[
+   \sum_{Q:U_D|_Q\ne U_K|_Q}
+       \max\{0,\#\{C\ {\rm variable}:C\cap\partial Q\ne\varnothing\}-1\}
+   \ \ge\ m-1 .
+\]
+A connected pocket boundary meets only one component of the ordinary
+union. In particular if all bounded joint-fluid pockets have connected
+boundary, the independent choices already give $2^m$ candidates.
+
+The same gluing gives a product for any finite nonempty family of
+candidates $D_1,\ldots,D_s$. Use the components of their ordinary
+union on which the material choice varies across the family. Connect
+all such components incident to a common-fluid pocket on which the
+$s$ native fields are not all equal. For each connected group $T$
+in the resulting graph let $n_T$ count the distinct restrictions
+$D_i\cap\bigcup_{C\in T}C$. Their filled union contains at least
+$\prod_T n_T$ admissible matches. Choose one represented restriction
+in each group and a native index realizing it. On a pocket with
+differing fields, all incident variable components share the same
+chosen index. An agreeing pocket and a fixed material component
+are handled as in the proof above. The resulting geometric tuples
+are distinct. If the original family is the full finite list, every
+member gives one tuple and every tuple gives a member. Its length
+is then exactly this product, even when some of the variable
+components lie inside the same component of the filled union.
+
+\begin{corollary}\label{prop:no-surgery-on-known-walls}
+Let $D,K$ be distinct admissible candidates whose native fields agree
+on every component of $E_D\cap E_K$. Let $m$ count the connected
+components $C$ of $D\cup K$ on which the two solids differ.
+Exactly $2^m$ admissible solids $H$ satisfy
+\[
+ D\cap K\subseteq H\subseteq D\cup K,\qquad
+                  \partial H\subseteq\partial D\cup\partial K.
+\]
+All are matches. On each variable $C$ one chooses all the $D$ material
+or all the $K$ material. Each remaining component is compulsory.
+In particular, when $D,K$ are connected, every third admissible
+candidate between their intersection and their ordinary union needs
+a relatively open wall patch outside both original walls.
+\end{corollary}
+\begin{proof}
+Consider a connected wall component $S$ of $H$. For each oriented
+whole original wall $T$, the points $x\in S\cap T$ where the outward
+normals agree form a closed subset of $S$. These finitely many sets
+cover $S$. To see this, start on the dense union of the relative
+interiors of $S\cap T$ given by the finite closed cover
+$S\subseteq\partial D\cup\partial K$. At such a point $S$ locally
+equals the wall of one owner, say $D$, by invariance of domain.
+At a point off $\partial K$ the inclusions force the $D$ orientation.
+Inside $K$ the $D$ material side belongs to $D\cap K$, and outside
+$K$ the $D$ fluid side lies outside $D\cup K$. If $S$ has the opposite
+orientation to $D$ on a coincident patch, then the whole patch must
+also belong to $\partial K$. Its $K$ orientation must agree with $H$,
+as equal orientations of $D,K$ on that patch would force $H$ to
+coincide with both as a solid. This establishes the cover on the
+dense set and then everywhere by closedness.
+
+Different oriented original walls give disjoint sets in this cover.
+At same-normal contact the native fields agree in the local common
+epigraph, even if it is in a bounded pocket. The equal-normal
+argument and the propagation proof of Lemma~\ref{lem:patch}
+identify the two whole oriented walls, as in the proof of
+\eqref{eq:word-count-common-lower}. Distinct walls of a single
+candidate are already separated. Hence connectedness puts all of
+$S$ in one original wall with the same orientation. By compactness and
+invariance of domain $S$ is that whole wall. Connected exterior and
+separation identify its bounded side with the whole material component.
+
+A shared whole material component must be selected, since it lies in
+$D\cap K$ and misses all the other components. Among private components,
+draw an edge whenever a $D$ component meets a $K$ component. The two
+cannot both be selected as distinct components of $H$. At least one
+must be selected since only those two whole original components can
+cover a point of their intersection. Thus on every connected graph
+component the chosen vertices form one of the two colour classes,
+also for an isolated vertex. These graph components are exactly the
+variable components of $D\cup K$. Conversely every choice satisfies
+the geometric constraints and gives a match by the field gluing in
+Theorem~\ref{thm:pocket-incident-cluster-exchange}, since all pockets
+agree. That argument also rules out an all-empty choice. Distinct
+choices change the material on some variable component.
+\end{proof}
+
+\section{Counting third candidates from the planar field in a discrepancy region}
+\subsection{When the chambers of a nested shell force a third candidate}
+
+Let $D\Subset W^\circ$ be matching connected planar candidates with
+$C^2$ Jordan walls. Put $C=W^\circ\setminus D$, $N=b(D)-b(W)$,
+and let $V$ count the isolated vortices of nonzero winding in the
+open exterior of $D$. The count $N$ is the number of nonzero
+chambers in $C$, by Lemma~\ref{lem:matching-join}.
+
+\begin{theorem}\label{thm:nested-third-wall-vortices}
+There are at least $N-2V+1$ distinct further admissible candidates
+between $D$ and $W$ under inclusion, whenever this number is positive.
+Each is obtained from an embedded analytic zero circle of the original
+traveling-wave field in the open shell. A circle missing $D$ on its
+bounded side adds a disconnected component.
+
+More precisely, in the one-dimensional common zero set in $C$
+continue straight through each intersection, following the same
+analytic tangent branch. Let $e$ count the resulting arcs with ends
+on the walls, including returning arcs. If the pair has no third
+admissible candidate contained in $W$, then
+\[
+                         N+e\ \le\ 2V-1 .
+\]
+For $V=1$ such an isolated shell has a connected nonzero set and
+only isolated field zeros in its open interior. Its phase current is
+nonzero at every nonzero-field point.
+\end{theorem}
+\begin{proof}
+It suffices to consider finite $V$. Collapse the two walls of the
+compact annulus to two distinct points in a sphere. The one-dimensional
+common zero arcs together with both collapsed points form a finite
+embedded graph $G$, ignoring the isolated field zeros. For the
+boundary finiteness, take any nontrivial real quadrature. In a conformal
+Dirichlet half-chart at the native wall its leading term is
+$a r^m\sin(m\theta)$, with the corresponding differentiated
+expansion up to the wall. This is the usual boundary harmonic expansion
+after odd reflection of the equation with bounded potential. In
+particular the scalar conormal zeros are isolated and hence finite,
+and near each the simple angular roots give just $m-1$ interior
+half-branches. The two tangent roots are already occupied by the wall.
+The gradient expansion excludes nearby scalar critical points off the
+center. At the enclosing wall the native solution is analytic through
+the wall. In the remaining compact fluid the scalar zero graph is
+finite by analyticity. On each open scalar edge the other quadrature
+either vanishes identically or has only isolated zeros. This proves
+the asserted graph description even if isolated common zeros approach
+the true wall.
+
+Let $r_p$ be the number of distinct tangent branches at each interior
+crossing of the graph, and put $Q=\sum_p(r_p-1)$. Write $g$ for the
+number of graph components missing both wall vertices, and $a\in\{1,2\}$
+for the number of graph components meeting them. Then
+\[
+                              N=e+Q+g+a-1 .
+\]
+Indeed $E(G)-V(G)=e+Q-2$. Before identifying transverse crossings,
+each through-going closed curve contributes zero, each arc contributes
+one, and the two wall vertices contribute minus two. Identifying the
+$r_p$ strands at $p$ adds $r_p-1$. Euler's formula gives the displayed
+number of faces. Removing a relatively discrete set of isolated
+field zeros does not disconnect an open planar face, and every face
+meets the uncollapsed open shell.
+
+If $z$ of the $g$ compact graph components have no crossing, then
+$g\le Q+z$. Each of these $z$ components is an embedded analytic
+Jordan curve. Its bounded side lies within $W^\circ$ and either
+contains $D$ or misses it. After adjoining its closed bounded side to $D$,
+the connected exterior has the restriction of the original physical
+field as its solution. The resulting $z$ candidates are distinct and
+differ from both given ones.
+
+We claim $e+Q\le V-1$. Use the stream graph in the proof of
+Theorem~\ref{thm:nested-native-stream-budget}, at the finitely many
+heights of all nontrivial common-zero graph components, including
+compact components with interior crossings. Include these arcs
+in the stream graph, tracing all extra level arms at interior stream
+vertices as in that proof. Its interior excess sums to at least $Q$,
+since $2r_p$ common-zero arms are also stream-level arms. Its two
+wall degrees sum to at least $2e$. Thus the shell supplies at least
+$e+Q$ interior extremum vortices. If any vortex is beyond $W$ it
+gives the extra unit.
+
+Otherwise no common-zero arm exits $W$ into its unbounded exterior.
+In fact such an arm lies in a compact graph there, including the
+analytic wall of $W$, since the total field is nonzero far out and
+extends through that wall. Continuing it from the wall until a return
+or a self-intersection gives a bounded face in the fluid exterior of
+$W$, with constant stream on its frontier, forcing an exterior vortex.
+More explicitly the connected graph consisting of the wall and one
+continued excursion has at least two bounded faces, only one of which
+can contain $W^\circ$, since continuation cannot terminate at an interior
+endpoint of the analytic common-zero graph. Every additional common
+branch meeting the outer wall crosses it transversely, since the real
+scalar nodal branches at an interior fluid point have distinct
+tangents and the wall itself occupies one of them. Thus all $2e$
+ends within $C$ are at the inner wall. In the absence of any exterior
+vortex Theorem~\ref{thm:nested-native-stream-budget} supplies at least
+two stream-level arms at the outer wall in its shell side. Include these
+also in the stream graph. Its total wall-degree term is now at least
+$e+1$, proving the claim.
+
+Combining gives
+\[
+ N\le 1+e+2Q+z\le 2V-1-e+z.
+\]
+For an isolated pair $z=0$. If also $V=1$, then $e=Q=0$ and there
+are no one-dimensional common zero components in the open shell.
+The current claim is Theorem~\ref{thm:nested-native-stream-budget}.
+\end{proof}
+
+\subsection{Detached candidates forced by the chambers of a crossing room}
+
+Let $K,L$ be matching connected planar $C^2$ candidates with a
+transverse switch, $W=K\vee L$, and $C$ a component of
+$W^\circ\setminus K$. Theorem~\ref{thm:switch-room-order} makes $C$
+a Jordan domain. Its boundary has one stream height $h$ for the native
+field $U_K$, by Corollary~\ref{cor:one-vortex-switch-angles}.
+Write $N$ for the number of nonzero chambers in $C$ and $V_C$ for
+the number of isolated zeros of nonzero winding there. Follow each
+one-dimensional common zero through its own analytic tangent at
+interior intersections. Let $e$ count the resulting arcs with ends
+on $\partial C$ and $z$ the compact unbranched graph components in $C$.
+
+\begin{theorem}\label{thm:crossing-room-third-candidates}
+Each of the $z$ components supplies a distinct further admissible
+candidate contained in $W$, by adjoining one detached analytic
+Jordan solid to $K$. One has
+\[
+                             z\ge N+e+1-2V_C .
+\]
+For a sharper bound use the two native orders $s_p<t_p$, difference
+$d_p=t_p-s_p$, and $g_p=\gcd(s_p,t_p)$ at the switches on
+$\partial C$. Write $\omega_p=\ell_p/b_p$ for the room angle
+in units of $\pi$, and let $a_p$ count the ends of common-zero arcs
+of $C$ at $p$. Set
+\[
+ B=\left\lceil\frac12\sum_p(d_p\omega_p-1-a_p)\right\rceil,
+ \qquad
+ B\ge\left\lceil\frac12\sum_p(d_p-g_p)\omega_p\right\rceil\ge0 .
+\]
+Then
+\[
+                           z\ge N+e+1-2V_C+2B .
+\]
+In particular at an isolated two-candidate enclosure the left side is
+zero for each owner's rooms, regardless of the number of vortices.
+\end{theorem}
+\begin{proof}
+Collapse the one Jordan boundary of $C$ to a point, obtaining a
+sphere. The one-dimensional common zeros together with that point
+form a finite graph. For precision at a switch, use the native
+owner's conformal Dirichlet half-chart, with the differential of the
+chart taken as a similarity. The one-sided rescaled scalar field of
+order $m$ converges with its first derivatives to a nonzero multiple
+of $r^m\sin(m\theta)$, including up to the native wall. Thus a small
+positive circle has exactly one scalar root near each limiting
+interior angular root, varying as one radial graph, while the tangent
+roots belong to the native wall itself. The other bounding ray in
+the room is strictly inside the native half-plane and its scalar
+root is occupied by the other exposed wall. The rescaled gradient
+also excludes scalar critical points near the vertex off its center.
+This is the one-sided expansion used in
+Theorem~\ref{thm:switch-room-order}; analytic extension through a
+switch is not required. On a native smooth open side the same
+expansion makes its scalar conormal zeros isolated. On the other
+open side the native field is already analytic across that face.
+Together with the finite switch charts and interior analyticity,
+these facts give a finite scalar graph, on each of whose open fluid
+edges the second phase vanishes identically or has only isolated
+zeros. Any isolated zeros approaching a boundary point do not
+disconnect an open face.
+
+Let $r_x$ count the distinct common tangent branches at each
+interior common crossing and put $Q=\sum_x(r_x-1)$. Let $g$ count
+the graph components missing the boundary vertex. Then
+\[
+             N=1+e+Q+g,\qquad g\le Q+z .
+\]
+Indeed edges minus vertices is $e+Q-1$, by identifying the $r_x$
+strands at each interior crossing. Euler's formula gives the number
+of faces. Each branched component missing the boundary requires
+at least one crossing. Each of the $z$ remaining components is an
+embedded analytic Jordan curve with its closed bounded disk compactly
+in $C$, by simple connectedness. Its union with $K$ is admissible. Restricting the original physical
+field to the new connected exterior verifies the same far field. These candidates differ from both connected owners.
+
+Suppose $V_C$ is finite. At each chosen height there are only
+finitely many interior stream-level vertices with at least four arms.
+The sign-domain star argument in the proof of
+Theorem~\ref{thm:nested-native-stream-budget} applies after collapsing
+the single boundary. Every sign component has an interior extremum
+except possibly one component approaching a boundary height of that
+strict sign. At the boundary height $h$ even this exception disappears.
+For any finite selection of levels use the finite stream graph
+from that proof, including the common-zero arcs and the collapsed
+boundary vertex. Trace all arms at interior vertices at these levels.
+If $b_0$ is the number of graph ends at that vertex and
+$S=\sum_x(\ell(x)-1)$ over interior vertices with $2\ell(x)$ level
+arms, edges minus vertices is $S+b_0/2-1$. At least $2+E-V$ faces
+have frontier in a single graph component, by the incidence tree
+of graph neighborhoods and faces. Each has a distinct interior
+stream extremum and hence an ordinary vortex. In particular
+\[
+                  V_C\ge 1+S+b_0/2,\qquad S\ge Q .
+\]
+Counting just the $2e$ common-zero ends proves the first bound.
+
+At a switch the shared angular root directions of the two leading
+Dirichlet sines are spaced by $\pi/g_p$, starting at a boundary
+ray. Both bounding directions are excluded from the interior ends
+because their scalar radial branches are occupied. Therefore
+$a_p\le g_p\omega_p-1$. The sample-ray calculation of
+Corollary~\ref{cor:one-vortex-switch-angles} gives $d_p\omega_p$
+ordered rays of alternating stream sign relative to $h$ inside the
+room wedge. Between each successive pair there is a distinct arm
+of the level $h$ ending at the switch. To verify this without
+assuming analyticity at the vertex, trim the sector to a small
+radius below all its interior branching vertices and extrema at
+height $h$. Choose its outer transverse circle generically in the
+open native fluid. The arc between the two sample rays has an odd
+number of crossings with the level, since every open level edge
+separates opposite signs and the two ray signs differ. Intersections
+are finite by real analyticity on this compact arc. A level component
+returning to the outer arc uses two crossings. None can end on the
+strict-sign radial sides, and local finite-star structure excludes
+a fluid endpoint before the vertex. At least one end therefore
+reaches the switch in this sector. The sectors have disjoint
+interiors. Of the resulting $d_p\omega_p-1$ ends, at most $a_p$
+are common-zero ends already counted. Including these finite
+additional arms gives
+\[
+                  V_C\ge 1+Q+e+B .
+\]
+The two formulas for $N$ and $g$ now give the assertion.
+\end{proof}
+
+The estimate can also retain interior stagnations. At an interior
+nonextremum put $q(x)=r_x-1$ at a common crossing and $q(x)=0$
+elsewhere. For any finite collection $T$ of such points, increase
+the lower bound for $z$ by
+$2\sum_{x\in T}(\ell(x)-1-q(x))$. Indeed the extra level arms at
+these points increase $S$ beyond $Q$ by this sum. The same boundary
+count may include any pure boundary point with $\omega_p=1$, using
+its two Dirichlet orders. Only a finite selection of marks is needed.
+
+The room counts multiply across each owner's rooms and add across
+owners. With $z_C$ as above in the native rooms of the indicated
+owner,
+\[
+ |\mathcal L(W)|\ \ge \prod_{C\text{ a room of }K}(1+z_C)
+ +\prod_{C\text{ a room of }L}(1+z_C).
+\]
+Choose independently no disk or one disk from each room.
+Distinct rooms give disjoint compact additions, all separated from
+the retained connected owner, and detours in the exterior collars
+preserve a connected exterior. The chosen components are recovered from
+the resulting solid. A solid counted on both sides would have $K$
+and $L$ as distinct whole components, impossible since they meet at
+an exposed switch.
+
+\subsection{The full list at a one-vortex crossing}
+\begin{theorem}\label{thm:vortex-free-variational-enclosure}
+Let $W$ be a connected planar variational match containing a physical
+$C^2$ candidate, possibly disconnected. If $b(W)>0$, its exterior
+field has an isolated vortex of nonzero winding in $E_W$. Consequently
+a vortex-free $E_W$ makes $W$ the greatest variational match for
+the prescribed plane wave.
+\end{theorem}
+\begin{proof}
+Let $P\subseteq W$ be the physical candidate. By Lemma~\ref{lem:matching-join},
+a bounded chamber of $W$ is an entire bounded native chamber of $P$.
+The first part of the proof of Theorem~\ref{thm:planar-chamber-vortex}
+constructs a regular Jordan streamline $L$ inside this chamber with
+nonzero phase winding. This construction restricts the current of $P$
+to the chamber and extends it by zero, using the Dirichlet trace and
+local bounds on the native gradients. It works across any number of
+separated physical components. On $L$ the current of the restricted
+field equals the original native current of $P$. The latter has a
+global stream, by zero extension over all of $P$.
+
+The connected $W$ misses $L$ and is on one side. If $W$ is outside
+$L$, its bounded disk lies in $E_W$. The nonconstant stream with
+constant boundary value has an interior extremum and hence a vortex.
+If $W$ is inside $L$, the exterior-loop argument of
+Theorem~\ref{thm:planar-chamber-vortex} gives a vortex between $L$
+and a large circle. This annulus lies wholly in $E_W$ and uses the
+zero phase winding of the incident traveling wave at infinity. This
+proves the implication without boundary regularity of $W$.
+For $b(W)=0$ every variational match is contained in $W$ by
+Theorem~\ref{thm:reference-marks}.
+\end{proof}
+
+\begin{corollary}\label{cor:one-vortex-entire-crossing-list}
+Suppose connected incomparable planar $C^2$ candidates $D,K$ match
+and $D$ has exactly one native vortex. Then $W=D\vee K$ is the
+greatest variational match, and the \emph{full} admissible list has
+length
+\[
+                  |\mathcal F(F)|=(1+m_D)\,|\mathcal L(D)|+i_K
+\]
+with the compact-wall counts of Theorem~\ref{thm:crossing-residual-one}.
+If $K$ also has one vortex, $i_K=1+m_K$ and the second formula of
+that theorem applies. If $W$ is a minimal pair enclosure, the two
+owners exhaust the full list, including all possible disconnected
+rivals.
+\end{corollary}
+\begin{proof}
+Corollary~\ref{cor:one-vortex-switch-angles} puts the sole native
+vortex of $D$ in a discrepancy room, leaving zero in $E_W$. The
+filled union is connected and Theorem~\ref{thm:vortex-free-variational-enclosure}
+makes it the greatest variational match.
+
+By Corollary~\ref{cor:crosscuts-charge-vortices}, $D$ has at most
+one recorded crosscut with distinct endpoints. The exposed arc of
+$K$ requires one. By Theorem~\ref{thm:exact-planar-sheet-rank}, after
+the necessary zero jumps on arcs returning to the same point are
+imposed, at most one direction remains modulo the compact-wall span.
+The column of $K$ gives one, so Theorem~\ref{thm:crossing-residual-one}
+applies. Every filled disk in $\mathcal B_D$ misses $D$. Its boundary
+has a constant stream height and its interior is native fluid. A stream
+extremum there must be the unique native vortex of $D$. Thus no two
+of the disks are disjoint, giving $i_D=1+m_D$. The same proof applies
+at $K$ if it too has only one vortex. Finally a minimal pair enclosure
+contains precisely two admissible matches by Theorem~\ref{thm:minimal-pair-join}.
+\end{proof}
+
+
+There is a symmetric count if each owner has exactly one native
+vortex. Let $N_\cap$ be the number of admissible candidates
+contained in the ordinary intersection $D\cap K$. Then
+\begin{equation}\label{eq:two-one-vortex-entire-list}
+ |\mathcal F(F)|=2+m_D+m_K+(1+m_D)(1+m_K)N_\cap .
+\end{equation}
+In particular the connected candidates are precisely $D,K$ and the
+connected common submatches. Each connected common submatch has at
+least three native vortices. If the joint fluid has a bounded pocket,
+$N_\cap=0$.
+
+To prove the formula it only remains to consider $N_\cap>0$.
+Take a physical common submatch $P$. It has positive clearance from
+both owner walls, so these are two compact joint-zero curves of the
+analytic field $U_P$ in $E_P$. Their distinct tangent branches at
+each meeting give transverse intersections, as in the proof of
+Theorem~\ref{thm:closed-wall-rank-loss}. There are finitely many, and
+each open portion of $\partial K$ in $E_D$ between crossings is a
+native joint-zero crosscut of $U_D$, since $U_P=U_D$ throughout
+$E_D$. There is just one such crosscut available. Consequently the
+two Jordan walls meet at exactly two points. The single crosscut of
+$\partial K$ divides the exterior disk of $D$ on the sphere into the
+part inside $K$ and the part containing infinity. Thus $W=D\cup K$
+and the joint fluid is connected. Each solid of $\mathcal B_K$ lies
+in $W$ and misses $K$, hence is contained in $D$. The corresponding
+independent-set count is $i_{K|D}=1+m_K$. The second formula of
+Theorem~\ref{thm:crossing-residual-one} gives
+\eqref{eq:two-one-vortex-entire-list} in this case. At $N_\cap=0$ the
+same formula already applied without the pocket conclusion.
+
+All optional disks are disjoint from the retained nonempty base, so
+adjoining even one gives a disconnected obstacle. This proves the
+assertion about the connected list. In the common-lower case the
+sole vortex of $U_D$ lies in the discrepancy room on the $K$ side,
+and the sole vortex of $U_K$ lies on the $D$ side. They cannot lie
+on the other owner's wall because $U_P$ vanishes on that entire
+curve, while the vortex is an isolated zero in the corresponding
+native exterior. The two points are therefore distinct. Both retain
+their windings in the exterior field of every common submatch by
+native continuation.
+
+For a connected common submatch $P$, extend its native stream constantly
+through $P$ at height $h_P$. The stream has a single height $h$ on
+$\partial D\cup\partial K$, since the two walls meet. By
+Corollary~\ref{cor:one-vortex-switch-angles}, at least one switch has
+exterior opening $2\pi/3$ or $3\pi/4$, with order difference $3$ or
+$4$, respectively. There are both positive and negative leading signs
+of $\psi-h$ on interior rays of this exterior sector. The field of $P$
+is analytic in a full neighborhood of the switch. On the opposite rays
+of the overlap sector the homogeneous leading stream is multiplied by
+the same parity sign, so both strict signs also occur in
+$D^\circ\cap K^\circ$. On the boundary of $D\cap K$ the stream has
+height $h$. If $h_P\ge h$, its minimum on this compact intersection
+is strictly below both boundary heights, and if $h_P\le h$ its maximum
+is strictly above them. The resulting extremum in
+$(D^\circ\cap K^\circ)\setminus P$ is a third vortex.
+
 \begin{thebibliography}{99}
 \small\raggedright
 \bibitem{MM} J. W. Moon and L. Moser,
