@@ -18345,6 +18345,463 @@ first coordinate one. The assertion for an arbitrary accessible family
 follows by testing its finite subcollections.
 \end{proof}
 
+\section{Three candidates with no common material must trap the same fluid}
+\label{sec:common-material-triples}
+Fix any finite family of physical candidates for the same $k,d,F$,
+and let $X$ be their ordinary closed material intersection. No regularity
+of $X$ is assumed. For $a=(a_1,a_2)\in\mathbb R^2$ write
+$u_{D,a}=a_1\Re U_D+a_2\Im U_D$. With the two normalized angular
+moments $N_1,N_2$ of Theorem~\ref{thm:known-wall-remainder}, set
+$N_a=a_1N_1+a_2N_2$. At least one such moment is nonzero.
+Agreement of a phase on the common fluid of a pair means agreement on
+every connected component, including its trapped pockets.
+
+\begin{theorem}\label{thm:simultaneous-triple-pocket}
+If $X=\varnothing$, then for every $a$ with $N_a\ne0$ there are three
+members and an open ball in their common fluid on which their three
+values $u_{D,a}$ are pairwise distinct everywhere. Each pair of these
+three obstacles traps that same ball in a bounded component of its
+joint fluid. In particular, when there are just three members with empty
+material intersection, each pair has a pocket of phase disagreement
+for every such $a$, simultaneously on a ball with the third member.
+The ball may depend on $a$.
+
+More generally, suppose no common-fluid ball has three distinct phase
+germs for a specified $a$. Either all the members agree on their
+pairwise common fluid in this phase, or
+$H^1(S^n\setminus X;\mathbb F_2)\ne0$. If all agree, the normalized
+moment $N_a$ has a real $H^{-1}$ source on the literal boundary
+$\partial X$, whose signed energy is determined by $F$ alone.
+\end{theorem}
+\begin{proof}
+Put $V_D=S^n\setminus D$, including infinity in the native exterior.
+These connected open sets cover $S^n\setminus X$. On an overlap
+$V_D\cap V_K$ record a bit $e_{DK}$ equal to zero for equal analytic
+phase germs and one otherwise. The bit is constant on each component by
+unique continuation, and is zero near infinity by the common measured
+pattern. Only the bits are extended to the point at infinity. If at most
+two different germs occur at a point, equality partitions all labels
+there into at most two classes. Thus
+$e_{DK}+e_{KH}+e_{HD}=0$ in $\mathbb F_2$ on every triple overlap.
+
+Glue the two sheets over each $V_D$ by these transition bits.
+The result is a double cover of $S^n\setminus X$. If its class is
+zero, a section assigns a constant bit $c_D$ on the connected $V_D$,
+with $e_{DK}=c_D+c_K$ on all overlaps. Each $V_D$ contains infinity,
+where all the bits $e_{DK}$ vanish, so every $c_D$ is the same.
+Consequently all overlaps agree. A nontrivial cover gives the stated
+nonzero mod-two cohomology class by its monodromy.
+
+In the agreeing case there is one Helmholtz solution on
+$\mathbb R^n\setminus X$ with the stated native restrictions. Extend
+it by zero on $X$, writing $u$ for the extension. It is continuous
+and locally $H^1$: in terms of the zero-extended native phases it is
+the maximum of their positive parts minus the maximum of their negative
+parts. Outside $X$, all phases whose domains contain the point have
+the same value, and the other zero extensions contribute zero.
+
+Set $K_0=\Re G_k^+$, let $h_a=a_1h_1+a_2h_2$ with the measured entire
+fields of Theorem~\ref{thm:known-wall-remainder}, and put
+$q=(-\Delta-k^2)(h_a-u)$. Then $q$ is a real compact $H^{-1}$
+distribution supported on $\partial X$. For any one original member
+$D$, $h_a-u_{D,a}^0=K_0*q_{D,a}$, with $q_{D,a}$ its real conormal
+charge. The difference $u-u_{D,a}^0$ is compactly supported, giving
+$K_0*q=h_a-u$ and $\widehat q(k\cdot)=N_a$. Since $u=0$ on $X$,
+the pairing of $q$ with $u$ is zero. Indeed on a compact cutoff
+equal to one near $X$, signed truncations of $u$ away from zero
+are supported off $X$ and converge in $H^1$. Hence the signed
+energy is $\langle q,h_a\rangle$, determined by $N_a$ and the known
+plane and Herglotz terms of $h_a$. It equals the energy of the
+original real charge of any member.
+
+For $X=\varnothing$ the base is $S^n$, which has no nontrivial
+double cover for $n\ge2$. Universal agreement would give $q=0$,
+contradicting $N_a\ne0$. Thus three distinct germs occur at the
+same fluid point. The three analytic differences have nowhere dense
+zero sets on a small ball there, so a smaller ball has three
+distinct values everywhere. A component of the common fluid of any
+of the three pairs containing this ball cannot reach infinity,
+where the fields agree.
+\end{proof}
+
+For an actual triple with $X=\varnothing$, the kernel of the
+phase-disagreement map for \emph{each} pair (testing all its joint
+fluid) is exactly $\{a:N_a=0\}$. Indeed a nonradiating real
+conormal charge has zero outgoing layer throughout the connected
+native exterior. Its imaginary-kernel layer is zero everywhere by the
+angular formula, so $u_{D,a}=h_a$ throughout each $E_D$ when $N_a=0$.
+If $H^1(S^n\setminus X;\mathbb F_2)=0$ but $X$ is nonempty, all
+three pairwise kernels still coincide. Agreement of one pair leaves
+at most two germs at any point of the triple overlap, and the
+double-cover proof forces agreement of all pairs for that phase.
+In the plane the cohomology condition holds in particular when $X$
+is empty or connected, by compact-set Alexander duality on the sphere
+(\href{https://pi.math.cornell.edu/~hatcher/AT/ATch3.pdf}{Hatcher,
+Section~3.3}).
+
+\begin{corollary}\label{cor:two-candidates-compulsory-overlap}
+Suppose two candidates agree for at least one phase with $N_a\ne0$
+throughout their joint fluid. Every other candidate meets their
+ordinary material intersection. In particular this holds if the two
+have connected common fluid $E_D\cap E_K$. If the other candidates under
+consideration all miss that intersection, the two exhaust this list.
+More generally, make a hypergraph on any proposed family of shapes by
+recording the triples for which a single common-fluid point lies in
+a bounded fluid component for each of the three pairs. Every subfamily
+of actual candidates with no recorded triple has a common material
+point. Thus its size is at most the maximum number of its shapes
+containing a single point.
+\end{corollary}
+\begin{proof}
+A third candidate missing the specified intersection would give an
+empty threefold intersection. Theorem~\ref{thm:simultaneous-triple-pocket}
+requires disagreement of the given pair for the specified phase. For
+the hypergraph assertion apply the theorem to the whole subfamily
+and any radiating phase.
+\end{proof}
+
+This also gives a numerical bound for the full list. Join two members
+in a graph if their common fluid has any bounded component. Write
+$d_D$ for the degree of $D$ and $s=\max_x\#\{D:x\in D\}$ for
+the maximum material multiplicity. Then
+\[
+    \sum_D\min\{1,2/(1+d_D)\}\le s .
+\]
+For each permutation of the members keep every vertex with at most
+one earlier neighbor. The induced graph is a
+forest, since the last vertex of a cycle would have two earlier
+neighbors. Thus no kept triple has the three required pockets and
+all kept solids have a point in common. The fraction of permutations
+retaining a vertex is its displayed summand, by relative order in
+the closed neighborhood. Summing the counts proves the inequality.
+There is a count directly in terms of simultaneous trapping. If the
+list has length $L>s\ge2$ and $t$ of its triples trap a common fluid
+ball pair by pair, then
+\[
+                  \binom L3\le t\binom{s+1}3 .
+\]
+Every $(s+1)$-member subfamily has empty material intersection, so
+it contains a recorded triple. Count the incidences with such subsets,
+using $\binom{L-3}{s-2}$ subsets per recorded triple. In particular,
+at material multiplicity two, every triple must trap a common ball.
+
+The material requirement is quantitative when the cohomology group in
+the theorem vanishes. Let $E_a$ be the measured signed energy
+$\langle q_{D,a},h_a\rangle$, and $M_a=\sup_\theta |N_a(\theta)|$.
+If there is no triple of distinct germs for this $a$ and $M_a>0$, then
+\[
+  \operatorname{cap}_{\sqrt2 k}(\partial X)
+    \ \ge\ \frac{M_a^2}{(E_a)_++C_n k^{n-2}M_a^2}.
+\]
+This follows by applying the signed compact-source estimate in
+\eqref{eq:wall-budget-room-rejection} to the source just constructed.
+Thus for a pair with one agreeing radiating phase, a proposed third
+shape whose threefold intersection has this topology and too little
+screened capacity is excluded using the original column. No scattering
+solution for the third shape is needed.
+
+\paragraph{A rank test using the original material components.}
+In the preceding topological tests it suffices that the vector space
+\[
+ \mathcal T=\ker\left[H^1(S^n\setminus X;\mathbb F_2)
+                 \longrightarrow\prod_D H^1(V_D;\mathbb F_2)\right]
+\]
+vanish, since the double cover is trivial over every native exterior.
+Suppose more generally that at most two distinct \emph{complex} native
+germs occur at each common-fluid point among all owners fluid there.
+For each pair and each of its joint-fluid components, take the kernel
+of $a\mapsto u_{D,a}-u_{K,a}$ on that component. Let $r$ count the
+distinct lines in $\mathbb R^2$ so obtained, and let $e=1$ if a zero
+kernel occurs, $e=0$ otherwise. Then
+\[
+                         r+e\le\dim_{\mathbb F_2}\mathcal T .
+\]
+Indeed there are at most countably many component kernels. Choose a
+phase outside all the lines. Its transition bit is one at every
+disagreement of the complex fields. For each line, adding the bit
+array of a nonzero phase on that line gives precisely the indicator
+of the overlap components with that kernel. These arrays have disjoint
+nonempty supports. No nonzero sum of them can be trivial in cohomology:
+the constant chart bits of a trivialization must all agree at infinity
+as in the proof above. When $e=1$, the generic array itself detects
+a component where every line indicator vanishes, giving the extra
+dimension. Every cohomology class used here lies in $\mathcal T$.
+
+In the plane, if $X$ has $b\ge1$ connected components $X_j$, form the
+binary matrix $I$ with one row per material component of each owner and
+entry one when that component contains $X_j$. Then
+$\dim\mathcal T=b-\operatorname{rank}_{\mathbb F_2}I$.
+In fact natural Alexander duality identifies the maps from the first
+homology of the native exteriors into that of $S^2\setminus X$ with
+restriction of locally constant functions on the solids, modulo
+constants, to $X$. The row span contains the all-ones vector, and its
+codimension is the asserted dimension of the annihilator. In particular
+full column rank forces agreement for every phase for which three
+distinct germs never occur, even for disconnected $X$.
+
+There is also a placement restriction on any further candidate $H$.
+If a pair disagrees on a pocket $Q$ for a specified phase and $H$
+agrees with each of them on its respective joint fluid in that phase,
+then $Q$ is contained in the interior of one material component of $H$.
+A single open fluid patch of $H$ in $Q$ would give equality of the two
+phases there and hence throughout the connected $Q$.
+
+\subsection{Signed energy and radiation rank on the raw material overlap}
+Let $D,K$ be two $C^2$ physical matches, $W=D\vee K$, $X=D\cap K$, and
+let $Q$ run through the bounded components of $E_D\cap E_K$. Retain
+one measurable ownership rule on coincident reduced pocket walls. In
+the material-to-fluid convention $G_k^+*q_D=p-T_D$, write $T_D$ for
+the zero-extended total field, and set
+\[
+ q_*=q_D+q_K-q_W=r+s,\qquad r=q_X,\qquad s=\sum_Qq_Q,
+ \qquad t=T_D+T_K-T_W.
+\]
+Here $q_X$ is the intersection measure defined after Theorem~\ref{thm:joint-pocket-angular-independence}, with its contact rule.
+Thus $G_k^+*q_*=p-t$, $t|_X=0$, and $t|_{\overline Q}$ is the trace
+of $U_D+U_K$ from $Q$. Write subscripts $1,2$ for real and imaginary
+parts and $K_0=\Re G_k^+$, $Y_0=\Im G_k^+$. Define
+\[
+ h_1=\cos(kd\cdot x)+Y_0*q_{*2},\qquad
+ h_2=\sin(kd\cdot x)-Y_0*q_{*1}.
+\]
+The normalized measured column $B=\widehat q_*(k\cdot)$ determines
+both entire waves and each pairing $\langle q_{*a},h_b\rangle$ as in
+Theorem~\ref{thm:known-wall-remainder}. Let $M_a=\widehat r_a(k\cdot)$;
+these are the antipodal real-source splits of $B-\sum_QH_Q$.
+
+\begin{theorem}\label{thm:raw-overlap-energy}
+The signed energy matrix of the raw intersection charge is
+\begin{align*}
+ E^X_{ab}=\langle r_a,K_0*r_b\rangle
+   &=\langle q_{*a},h_b\rangle-\langle s_a,h_b\rangle
+     -\langle s_b,h_a\rangle+\langle s_a,K_0*s_b\rangle
+     +\langle s_b,t_a\rangle .
+\end{align*}
+It is determined by $B$ and the labelled pocket geometries and spatial
+conormals, with no need for the conormal on the buried wall of $X$.
+If a compact set $A$ covers $\operatorname{supp}r$ and
+$c=\operatorname{cap}_{\sqrt2 k}(A)>0$, $C_n k^{n-2}c<1$, then
+\[
+ (c^{-1}-C_nk^{n-2})|z_1M_1(\theta)+z_2M_2(\theta)|^2
+ \le z^*E^Xz\qquad(z\in\mathbb C^2,\ \theta\in S^{n-1}).
+\]
+Let $\rho=\operatorname{rank}_{\mathbb R}(M_1,M_2)$. Every nonempty
+connected component $V$ of $X^\circ$ satisfies
+\[
+ \dim\ker(-\Delta^D_V-k^2)\ \ge\ 2-\rho.
+\]
+In particular, one nonresonant overlap component forces both measured
+raw-intersection quadratures to radiate independently.
+\end{theorem}
+\begin{proof}
+Globally $K_0*q_{*a}=h_a-t_a$. Expand the energy of $q_*-s$ and use
+symmetry of $K_0$. The terms involving $t_b$ against $-q_{*a}+s_a$
+cancel since $r_a$ is supported on $\partial X$ and $t|_X=0$.
+For the remaining trace pairing, each $Q$ has an open pure $D$ wall
+in $E_K$: follow a path to infinity in $E_K$ from $Q$ and take its
+first exit from $Q$. A pure wall chart there has its joint-fluid
+half in $Q$. The same statement holds for $K$. On these respective
+charts each native field has its zero Dirichlet and given Neumann
+data. Cauchy uniqueness, then interior continuation on $Q$, determine
+both fields and hence the full trace of their sum. The capacity test
+is \eqref{eq:wall-budget-room-rejection} in its signed form.
+
+For $a\in\mathbb R^2$ with $a_1M_1+a_2M_2=0$, the real-charge
+potential $v_a=G_k^+*(a_1r_1+a_2r_2)$ vanishes throughout the
+connected $E_X=E_D\cup E_K$ by Rellich and continuation. Its imaginary
+part vanishes everywhere by its angular formula. The bounded wall
+densities on the two smooth compact walls give a continuous single
+layer in $H^1_{\rm loc}$; it vanishes on $\partial X$. Its restriction
+to $V$ solves Helmholtz and belongs to $H^1_0(V)$: the positive and
+negative truncations at levels $\epsilon$ have compact support inside
+$V$ and tend to the positive and negative parts in $H^1(V)$.
+
+To see injectivity on $V$, take an interior ball in $V$ tangent to
+$\partial V$, using the distance from any center to the complement.
+Every native wall through the contact has the ball's outward normal:
+the ball lies in both solids. Locally $V$ lies below the lower of the
+one or two native graphs and occupies that whole connected subgraph.
+If the graphs separate anywhere nearby, a pure open buried wall patch
+there has $r$ equal to its owner's conormal. If they coincide in this
+chart, the contact rule makes $r$ equal to one of the two native
+conormals almost everywhere. On any of these patches the Neumann
+trace of each nontrivial real native phase cannot vanish on an open
+subset, by boundary Cauchy uniqueness and the traveling incidence.
+On a coincident patch there is an open subset where both traces are
+nonzero by continuity. If $v_a$ vanished on $V$, its single layer
+would vanish on both sides of this patch and its charge there would
+be zero. This excludes $a\ne0$ in either case, giving the stated
+injection. Also $E^Xa=0$ for each angular null vector: $K_0*(a\cdot r)$
+vanishes on $\partial X$. The raw charge trace supplies a further
+necessary identity $a\cdot(h-K_0*s)=a\cdot t$ throughout $E_X$.
+\end{proof}
+
+\subsection{Which smooth obstacles can be obtained by replacing entire room currents?}
+Fix a component $P$ with an exposed switch in the
+filled join of a matching pair $W=D\vee K$. Use the connected rooms of
+$P^\circ\cap E_D$ and $P^\circ\cap E_K$ with their native owner
+labels as in Theorem~\ref{thm:room-radiation-rank}. For each room
+$C$ take any complex Dirichlet mode $v_C$ at $k^2$, allowing zero,
+and write $v_C^0$ for its zero extension. Its free source
+$(-\Delta-k^2)v_C^0$ is on the complete room boundary, and has
+zero far field. For the actual native mode this is precisely the
+exchange of its opposing exposed and buried conormals. All such
+full-room source replacements leave the exterior pattern unchanged.
+
+\begin{theorem}\label{prop:room-replacement-rigidity}
+Write $T_W$ for the zero-extended total of $W$.
+If $T_W+\sum_Cv_C^0$ on a neighborhood of $P$ is the zero-filled
+field of a smooth admissible matching subobstacle, its filling on
+$P$ equals exactly the $D$ filling or exactly the $K$ filling.
+This holds at every room multiplicity and does not assume agreement
+of the two fields on bounded common-fluid pockets. In particular the
+affine space of all the indicated nonradiating source replacements
+adds no third smooth filling on a switching carrier.
+\end{theorem}
+\begin{proof}
+On an open pure entrance face only the adjacent room contributes on
+the inside, and outside is the common exterior field. An admissible
+submatch owning a point of the face owns a patch by smooth nested
+contact. Its zero extension vanishes on an open material collar on
+the room side. Therefore that room's mode vanishes everywhere by
+continuation. If the submatch is absent at a point of the face, its
+field is homogeneous across a small ball there. The native field of
+the room's owner also continues across this face and agrees on the
+open exterior side. Thus the chosen mode equals the actual native
+field on the room. Each room has an entrance face, and the physical
+phase is nontrivial on every open subset, so the two options cannot
+both occur in the same room.
+
+In a transverse switch chart exactly two private fluid sectors, one
+from each owner, meet the common exterior sector and the simultaneous
+material sector. The last sector has identically zero field in the
+specified affine space. If both incident rooms use their zero option,
+the three sectors other than the common exterior are all material
+and the frontier has the reentrant corner of the filled join. If
+both use their native fields, the only material is the simultaneous
+material sector and the frontier has the transverse corner of the
+ordinary intersection. Indeed an analytic native field which is
+nontrivial on a sector cannot have any open material subset there,
+while a zero field on an open sector must be material for a matching
+obstacle. In either forbidden case the two limiting tangent planes
+are distinct. Thus exactly one room at each switch uses its native
+field. The connected bipartite room adjacency graph in
+Theorem~\ref{thm:room-radiation-rank} forces all rooms of one owner
+to use their native fields and all rooms of the other owner to
+vanish. This reproduces its entire filling, including on any pocket.
+\end{proof}
+
+\section{Testing a proposed range of nested enlargements with one component charge}\label{sec:partial-charge-nested}
+
+Let $K\cup P$ be a known matching sound-soft array, where $K$ is the
+component to be enlarged and $P$ is the union of all its other
+components. Write $U$ for its total field at the prescribed $k,d$ and
+$q_K=\partial_{\nu_K}U$ with solid-outward normal. For every real unit
+receiver $\theta$ and complex $a$, form
+\[
+ B_K(\theta)=\int_{\partial K}e^{-ik\theta\cdot x}q_K\,dS,
+ \qquad P_{K,a,\theta}=-\Im\{\bar a B_K(\theta)\}.
+\]
+The known full array and its measured exterior field determine the
+charge on this component, either by boundary continuation or by its
+forward solve. The far pattern by itself gives the sum of the component
+moments. For a nonzero partial moment the choice
+$a=i B_K(\theta)/|B_K(\theta)|$ gives $P_{K,a,\theta}=|B_K(\theta)|$.
+In general a component's forward power may have either sign.
+
+Fix bounded smooth guards $K\Subset G\subset L$, with $G$ disjoint from
+$P$, writing domains or their closures according to the indicated trace.
+Put $F_G=G^\circ\setminus K$, $F_L=L^\circ\setminus(K\cup P)$,
+$\lambda=\lambda_1(F_L)$ and
+\[
+ H=|U-ae^{ik\theta\cdot x}|^2,\qquad
+ X=k^2H^2-\tfrac34\lambda(H-|a|^2)^2.
+\]
+If $W\cup P$ is another match with $G\subset W\subset L$, obtained by
+replacing $K$ by the smooth enclosing component $W$ disjoint from $P$,
+then its unknown shape must satisfy the common necessary bound
+\[
+ P_{K,a,\theta}^2\le \mathsf c(K,G)
+       \left(\int_{F_G}X+\int_{F_L\setminus F_G}X_+\right),
+ \qquad X_+=\max(X,0).
+\]
+Here $\mathsf c(K,G)$ is the Laplace condenser capacity of the gap
+$G^\circ\setminus K$ with values zero and one on its respective walls.
+Thus a single strict violation eliminates every such outward move from
+any fixed member of the candidate list, with the common components held
+fixed. The outer guard may include parts of the other solid components
+since the observable integral and the comparison eigenvalue use $F_L$.
+
+Indeed $C=W^\circ\setminus K$ contains no other wall. Exterior uniqueness
+and the matching assumption give $U=0$ on $\partial W$ as well as
+$\partial K$. Green's identity with $p=e^{ik\theta\cdot x}$ gives
+$\int_{\partial W}\bar p\,\partial_{\nu_W}U=B_K(\theta)$. For
+$s=U-ap$, its complex power on either wall with the corresponding
+solid-outward normal is therefore $\int\bar s\partial_\nu s=
+-\bar a B_K(\theta)$, using $\int\nu=0$ separately on each wall.
+Its current $J=\Im(\bar s\nabla s)$ is divergence free and has
+outer flux $P_{K,a,\theta}$. Testing the field equation with
+$H\bar s$, the real boundary terms cancel because $H=|a|^2$ on both
+walls. Since $H|\nabla s|^2=|J|^2+|\nabla H|^2/4$, the result is
+\[
+ \int_C |J|^2=k^2\int_C H^2-\tfrac34\int_C|\nabla H|^2.
+\]
+For the unit-jump harmonic condenser $h$ of $C$,
+$P_{K,a,\theta}=\int_C J\cdot\nabla h$. Cauchy--Schwarz and
+$H-|a|^2\in H^1_0(C)$ yield
+$P_{K,a,\theta}^2\le\mathsf c(K,W)\int_C X$, since
+$\lambda_1(C)\ge\lambda_1(F_L)$. The actual integral on the right is
+nonnegative. Extend a condenser lift for $G$ by one beyond $G$ to get
+$\mathsf c(K,W)\le\mathsf c(K,G)$. Finally
+$F_G\subset C\subset F_L$ implies
+$\int_C X\le\int_{F_G}X+\int_{F_L\setminus F_G}X_+$, as claimed.
+
+There is a further cost already visible at the original wall. For a
+real skew-symmetric matrix field $A\in C_c^\infty(G^\circ)$ put
+$Z_i=\sum_j\partial_j A_{ij}$ and let
+\[
+ \delta_G=\sup_A\frac{|\int_{F_G}J\cdot Z|^2}{\int_{F_G}|Z|^2},
+\]
+omitting zero denominators. Then the same upper bound on the signed
+integral holds with left side $P_{K,a,\theta}^2/\mathsf c(K,G)+\delta_G$
+after dividing the displayed guard inequality by $\mathsf c(K,G)$.
+Indeed $Z$ is divergence free and $\int_C Z\cdot\nabla h=0$, since
+it misses the outer wall and $h=0$ on the inner one. Orthogonal
+projection gives both terms in the bound for $\int_C|J|^2$.
+If $a\ne0$, $\delta_G>0$. On $\partial K$ the tangential current is
+$k|a|^2\theta_{\rm tan}$, nonzero on an open patch of the bounded
+closed wall. Extension by zero into $K$ gives a nonzero surface part
+of the distributional curl on this patch, detected by some such $A$.
+
+\paragraph{Why the measured chambers alone do not supply a discriminating guard.}
+Take the interior $O$ of the closure of $K$ together with all native
+nonzero chambers whose closures meet $K$. A smooth zero wall strictly
+enclosing $K$ and missing the rest of the array encloses all these
+chambers. Finiteness of the chambers and density of their union in
+the fluid give $K\Subset O$. Suppose $O$ is bounded, is contained in
+$H_F^\circ$, and its closure misses the other components. Even without
+a smooth enclosing wall, the preceding inequality already holds on
+$C_0=O\setminus K$, with
+$\lambda=\lambda_1(H_F^\circ\setminus(K\cup P))$. More precisely, if
+$c_O=\inf\int|\nabla\eta|^2$ over smooth compactly supported cutoffs
+in $O$ equal to one near $K$, then
+\[
+            P_{K,a,\theta}^2/c_O+\delta_O\le\int_{C_0}X .
+\]
+Here $\delta_O$ uses $C_0$ in the same test as above. In fact $U$
+vanishes continuously on $\partial C_0$. Signed truncation gives
+$\Re U,\Im U\in H^1_0(C_0)$ and the same zero-trace conclusion for
+$H-|a|^2$ and $H\bar s+|a|^2\bar a\bar p$.
+Testing the equation for $s$ with this last function yields the same
+current identity on $C_0$: the added plane term has zero integrated
+Helmholtz pairing by the equation for $p$, the zero trace of $U$ and
+$|\nabla p|^2=k^2|p|^2$. For every cutoff in $c_O$ the physical
+flux identity gives $-\int_{C_0}J\cdot\nabla\eta=P_{K,a,\theta}$.
+Its gradient is orthogonal to each $Z$ since it vanishes on $K$
+and $Z$ is divergence free. Bessel's inequality and the variational
+definitions give the claim. Thus this automatic choice cannot
+distinguish a smooth enclosing wall from the rough chamber frontier.
+
 \begin{thebibliography}{99}
 \small\raggedright
 \bibitem{MM} J. W. Moon and L. Moser,
