@@ -20827,34 +20827,6 @@ coefficients, compact-set Alexander duality gives
 \[
  \dim\check H^{n-2}(Z)=
    b_1(D^\circ)+b_1(S^n\setminus W)+\sum_{i=1}^t b_1(C_i)
-   \ \ge\ b_1(D^\circ)+b_1(S^n\setminus W)+t .                     \tag{4}
-\]
-Indeed the three indicated types of open sets are precisely the
-disjoint pieces of $S^n\setminus Z$, and each $C_i$ has a nonzero
-period. This also holds for infinite-dimensional cohomology. In three
-dimensions, suppose the endpoint boundaries are two spheres and the
-remaining zeros form a finite graph attached to those spheres at
-finitely many vertices (allow disjoint closed components). Collapsing
-each sphere to its own vertex preserves the first Betti number, by
-the relative homology sequence for each connected simply connected
-subcomplex. The resulting finite graph must therefore have cycle
-rank at least $t$. In particular a sole arc joining the two endpoint
-spheres is impossible. Two such arcs give one cycle after the
-contraction, so this argument cannot rule out that configuration.
-
-\paragraph{The entire joint zero set in a strict shell.}
-A conclusion at level zero uses no regularity of either conormal.
-For $D\Subset W^\circ$ put
-\[
- Z=\partial D\cup\partial W\cup
-    \{x\in W^\circ\setminus D:U_D(x)=0\}.
-\]
-Continuity on the closed shell makes $Z$ compact. Put $t=b(D)-b(W)$,
-and write $C_1,\ldots,C_t$ for the shell chambers. With rational
-coefficients, compact-set Alexander duality gives
-\[
- \dim\check H^{n-2}(Z)=
-   b_1(D^\circ)+b_1(S^n\setminus W)+\sum_{i=1}^t b_1(C_i)
    \ \ge\ b_1(D^\circ)+b_1(S^n\setminus W)+t .
 \]
 Indeed the three indicated types of open sets are precisely the
@@ -20869,6 +20841,369 @@ subcomplex. The resulting finite graph must therefore have cycle
 rank at least $t$. In particular a sole arc joining the two endpoint
 spheres is impossible. Two such arcs give one cycle after the
 contraction, so this argument cannot rule out that configuration.
+
+\section{Counting the full list from the walls proposed by one real quadrature}
+Fix a finite family $\mathcal P$ of proposed admissible solids. For instance,
+take all the $C^2$ members of the list supplied by one real exterior
+quadrature in Theorem~\ref{thm:one-real-exterior-list}. This contains
+every $C^2$ obstacle matching the full datum, at either real angular rank.
+Remove all walls of $\mathcal P$ from $\mathbb R^n$. For each bounded
+connected open component $T$ of what remains, give $T$ weight one,
+increased to two if the Dirichlet eigenspace of $T$ at $k^2$ has
+dimension at least two. Write $b_*$ for their total weight, possibly
+infinite. The weights depend only on the proposed shapes and $k$.
+
+\begin{theorem}\label{thm:four-wall-regions}
+In any dimension the number $L_{\mathcal P}$ of matching $C^2$
+obstacles in $\mathcal P$ satisfies
+\[
+ b_*\le2\implies L_{\mathcal P}\le1,\qquad
+ b_*\le4\implies L_{\mathcal P}\le2 .
+\]
+A chain of $l$ matches costs at least $2l-1$ units. At $b_*\le3$
+every pair of matches is nested. In the plane this holds at $b_*\le4$.
+The results include disconnected obstacles.
+\end{theorem}
+\begin{proof}
+Each proposed solid is the closure of the union of the components
+in its interior. The same holds for the filled union of any pair,
+since its boundary lies on the original walls.
+Write $s(D)$ for the sum of the weights in $D$. For matching
+$D\subsetneq K$, let $A$ be a component of $K^\circ\setminus D$.
+The real and imaginary parts of $U_D$ on $A$ are independent
+Dirichlet modes at $k^2$. Their traces vanish on $\partial D$ and
+on the added wall by exterior field agreement, and signed truncation
+puts them in $H^1_0(A)$. If a proposed wall meets $A$, its two local
+sides give distinct open pieces of $A$ even after all the other walls
+are removed. If no wall meets $A$, it is one entire component $T$ and
+has weight two by its two modes. Thus $s(K)\ge s(D)+2$.
+Nonempty material costs at least one unit.
+
+For incomparable matches $D,K$, each private material
+$D^\circ\setminus K$, $K^\circ\setminus D$ has an open piece.
+Their interiors also overlap. For an inadmissible join this follows
+at the exposed transverse switch. For an admissible join it follows
+from the nonempty physical intersection
+in Theorem~\ref{thm:laminar-physical-fiber}. If the joint fluid
+$E_D\cap E_K$ is connected, both native fields agree there. The
+opposite owner's two quadratures are Dirichlet modes on each
+connected private piece, by the trace argument above. Each side
+costs at least two units, so with the overlap the total is at least
+five. If the joint fluid has a bounded component, it contributes
+a fourth piece separate from the two private sides and the overlap.
+
+At $b_*=4$ an incomparable pair therefore accounts for exactly four
+components of weight one. Their filled join $W$ contains all four,
+hence every proposed shape. Each of the two owners has weight two.
+The join is inadmissible, since an admissible pair join equals the
+ordinary union and has connected exterior by
+Theorem~\ref{thm:laminar-physical-fiber}.
+A further match comparable to either owner would have weight zero
+or four. The former is impossible and the latter gives $W$. A third
+match must therefore be incomparable with both. Applying the same
+four-piece count to each of the other two pairs shows that both
+also have join $W$. At an exposed transverse switch of the first
+pair the third would have to supply each owner's exposed wall patch
+in its join with the opposite owner. Its wall would have two different
+limiting tangent planes at the switch. This proves the count even for
+a proposed family containing only part of the physical list.
+
+For the planar assertion put $A=S^2\setminus(D^\circ\cup K^\circ)$
+and let $O$ be the unbounded joint fluid, including infinity.
+Its closure is open and closed in $A$. Indeed at each frontier point
+Theorem~\ref{thm:joint-hemisphere} gives a common vertical direction
+in which both incident solids are subgraphs. Locally the open epigraph
+of the maximum is connected and belongs to $O$, and its closed
+epigraph is precisely $A$ in a smaller chart. Thus if there is a
+bounded fluid pocket, $A$ is disconnected and compact-set Alexander
+duality gives $H_1(D^\circ\cup K^\circ;\mathbb Q)\ne0$.
+Each individual interior has zero first homology, by the same duality
+and connectedness of the closure of its exterior. The open
+Mayer--Vietoris sequence gives
+$\widetilde H_0(D^\circ\cap K^\circ;\mathbb Q)\ne0$.
+The overlap consequently costs at least two distinct bounded components.
+With the two private sides and pocket this costs at least five.
+\end{proof}
+
+For an arbitrary finite $b_*\ge1$ the same wall regions control
+every branch of the comparison tree, independently of angular rank.
+Write $L_{\mathcal P,c}$ for its number of connected matching obstacles.
+
+\begin{theorem}\label{thm:wall-region-tree}
+Set $t=\lfloor(b_*-1)/2\rfloor$. In every dimension,
+\[
+        L_{\mathcal P}\le2^t,\qquad L_{\mathcal P,c}\le1+t .
+\]
+More generally, at most $\sum_{j=0}^{\min(c,t)}\binom tj$ of the
+matches have at most $c$ material components.
+\end{theorem}
+\begin{proof}
+Run the tree of Theorem~\ref{thm:main} on the matching members of
+$\mathcal P$. On any branch ending at $D$, consider a step where the
+unbounded joint exterior increases from $O$ to $O'$. Each frontier
+lies on proposed walls. A component of the nonempty bounded open set
+$O'\setminus\overline O$ has both phases of $U_D$ as Dirichlet modes,
+by Lemma~\ref{lem:common} and continuity up to $\partial D$.
+As in Theorem~\ref{thm:four-wall-regions}, it costs two units if it
+is a single uncut region, and at least two if other walls divide it.
+
+At a step with $O'=O$ take the shared terminal material component
+$B$ and discarded candidate $D_j$ from Lemma~\ref{lem:witness}.
+The full exterior collar of $B$ gives zero trace for $U_{D_j}$ on
+$\partial B\cap E_{D_j}$. The nonempty room in $B^\circ\setminus D_j$
+at the separating patch therefore also costs at least two units.
+All the growing-exterior regions have disjoint interiors outside $D$,
+and the stationary steps take place in different material components
+of $D$. No connected cut region meets two of the charged open sets,
+since all their boundaries are on proposed walls.
+
+Finally the nonempty matching solid $H$ constructed in
+Lemma~\ref{lem:witness} lies inside $D$ and uses $D_j$ as its filling
+in each of these stationary components $B$. Its interior misses every
+charged set and contains a further bounded cut region. In fact its
+wall uses only component walls of $D$ and the discarded proposals.
+It need not itself belong to $\mathcal P$. A branch of length $h$
+therefore requires $2h+1\le b_*$, giving the binary-tree bound.
+At the split retain bit one for owners of the selected patch and
+zero for the others. Each one fixes a different material component of
+the terminal owner by Lemma~\ref{lem:patch}. Pad the prefix-free leaf
+codes to length $t$ with zeros. Owners with at most $c$ components
+use words with at most $c$ ones, proving the refined bounds.
+\end{proof}
+
+\begin{corollary}\label{cor:five-planar-wall-regions}
+In the plane suppose $b_*\le5$ and the proposed family contains the
+full $C^2$ list. If three or more candidates match, the full list is
+either a strictly nested chain of three or consists of exactly
+$D\cap K,D,K,D\cup K$ for two incomparable obstacles $D,K$.
+For a pool of connected obstacles, any three matching members must
+form a chain. At this threshold an incomparable pair with a nonsmooth
+filled union exhausts the matching members of the pool.
+\end{corollary}
+\begin{proof}
+Any incomparable pair $D,K$ uses five units by the planar proof of
+Theorem~\ref{thm:four-wall-regions}. If the joint fluid is connected
+these are two units on each private side and one in the overlap.
+If it has a pocket, there are two in the open overlap, one on each
+private side and one in the pocket. Thus $s(D)=s(K)=3$ and their join
+$W$ contains every bounded cut region. Every incomparable pair in
+the pool has this same join, the closure of the union of all bounded
+cut regions. A further match of weight three would be incomparable
+with both. Any other match has weight one or five by the strict
+inclusion cost, and is comparable to both. A weight-five match
+equals $W$.
+
+Suppose $W$ has an exposed transverse switch. The two adjacent wall
+patches exclude a third weight-three match just as in the four-region
+proof. If a weight-one match $H$ existed, it would be contained in
+both owners. They agree with $U_H$ in their respective exteriors,
+so both phases are Dirichlet on each private room, even at a face
+inside trapped fluid. Hence the private sides cost four units.
+The core must contain an additional open piece outside $H$ besides
+$H^\circ$. Indeed the switch cannot belong to $H$: a smooth solid
+inside both owners at a transverse meeting would have an interior
+tangent half-plane contained in two distinct inward half-planes.
+A neighborhood of the switch therefore has open core disjoint from
+$H$. These two core pieces are distinguished by the proposed wall
+of $H$ and require at least two further units. This excludes $H$,
+and nonsmoothness excludes $W$ itself.
+
+For an admissible join, Theorem~\ref{thm:laminar-physical-fiber}
+gives the physical intersection and ordinary union $W$. When the
+family contains all physical matches, these are the weight-one and
+weight-five members. Three size-three owners would give three
+disjoint complements of weight two in $W$, because each pair has
+ordinary union $W$. That would require six units. There is at most
+one weight-one member since it would be incomparable with a second
+of the same weight. This gives precisely the four stated sets.
+Two connected incomparable owners cannot have an admissible join:
+each component of that join is filled by one of its owners, and a
+disjoint pair cannot match. The connected conclusion follows for an
+arbitrary partial pool. If there is no incomparable pair, the
+strict chain cost $2l-1\le5$ finishes the proof.
+\end{proof}
+
+One may use the volume of each connected cut region to avoid solving
+its Dirichlet problem. Raise its weight to two whenever $|T|\ge W_{n,k}$.
+Indeed two modes at $k^2$ imply $\lambda_3(T)\le k^2$, since the ground
+state on a connected region is simple. These enlarged weights give
+sufficient conditions for the same bounds.
+
+There is a finite count even if proposed walls have infinitely many
+contacts. At points off all the walls record membership in every
+individual material component and every pair join, including singletons.
+Group connected cut regions with the same record, retaining records
+inside at least one proposal or one pair join. Give each group weight
+one, raised to two if any of its components has two independent modes
+at $k^2$. Use the sum of these weights in the dimension-independent
+bounds above. A wall cutting a private room creates two records there.
+An uncut private room is an entire component of its record. The two
+private sides, the core and a trapped pocket have four distinct records,
+the pocket being distinguished from outside the pair join by its join
+membership. At equality all four records lie wholly in that join.
+For the stronger planar comparability conclusion at four units, also
+give weight two to every record with disconnected realization.
+
+To prove the tree bound for these records, take the terminal owner $D$
+on a branch. For each growing step choose a point of $O'$ in the
+interior of a discarded $K_t$, as in Theorem~\ref{thm:sheet-rank}.
+In $E_D$ cut only along the boundaries of $D\vee K$ for matching
+members $K$ of the pool. Choose the point off the walls and take its
+connected region in this cut. It is inside $D\vee K_t$ and outside
+$D\vee K$ for every survivor $K$, because $O'$ is connected to
+infinity in $E_D\cap E_K$. The region is bounded. Its frontier is
+on $\partial D$ or on a pair-join frontier where $U_D$ has zero
+trace by Lemma~\ref{lem:common}. Both its native modes are therefore
+Dirichlet. Any additional proposal wall cutting this region produces
+two distinct material records. Otherwise the region is a whole
+weight-two cell. Different growing steps cannot charge the same
+record: the donor at the later step survived the earlier one, so its
+pair-join bit distinguishes the two. All growth charges are outside $D$.
+Stationary rooms are inside distinct individual components $B$ of
+$D$, and are outside their respective donors. Every interior point
+of the witness $H$ is either outside such a $B$ or inside its donor
+away from the walls. Its reserve record is thus distinct from all
+charged records. This proves the same height bound using only the
+individual component and pair-join records.
+
+\section{Recognizing planar ambiguity chambers from the direction of the current}
+For a complex Helmholtz solution $U$ write
+$J_U=\operatorname{Im}(\overline U\nabla U)$. Put
+$R(x_1,x_2)=(-x_2,x_1)$.
+\begin{theorem}\label{thm:planar-current-lines}
+Let $U$ be any local continuation of the total field of a nonempty
+planar sound-soft obstacle illuminated by the prescribed traveling
+plane. On a connected open patch carrying $U$ let $V$ be another
+solution at the same wavenumber with independent real and imaginary
+parts. If $\det(J_U,J_V)=0$ on a nonempty open subset, then throughout
+the patch
+\[
+        V=c_+ U+c_-\overline U,\qquad
+         c_+,c_-\in\mathbb C,\quad |c_+|^2\ne |c_-|^2 .
+\]
+Conversely every such real change of basis preserves the unoriented
+current line wherever it is defined. In particular, directions on any
+open patch in the common unbounded exterior determine whether two
+physical candidates have the same full complex far field for the
+prescribed plane.
+\end{theorem}
+\begin{proof}
+Both currents are real analytic and neither vanishes identically.
+Indeed a solution with zero current has constant phase near each
+nonzero point and dependent quadratures by continuation. Work first
+on a disk where both currents are nonzero. Write
+$U=\rho e^{i\alpha}$, $V=\tau e^{i\beta}$, and choose a stream
+coordinate $\psi$ with $\nabla\psi=RJ_U$, using
+$\operatorname{div}J_U=0$. Then $(\alpha,\psi)$ are orthogonal
+coordinates. Parallelism gives $\beta=f(\alpha)$ locally with
+$f'\ne0$. Since $J_V=(\tau^2 f'/\rho^2)J_U$, the divergence equation
+for $V$ makes this multiplier a function of $\psi$. Thus
+\[
+ V=s(\psi)\rho G(\alpha),\qquad s>0,\qquad
+ G=e^{if}/\sqrt{|f'|}.
+\]
+Here $\operatorname{Im}(\overline G G')=\operatorname{sgn}f'$ is
+constant, so $G''/G$ is real. Substituting into the Helmholtz
+equation gives
+\[
+       \partial_\psi(s'\rho^4)=-s(1+G''/G).
+\]
+Indeed $\Delta\rho+k^2\rho=\rho|\nabla\alpha|^2$,
+$\operatorname{div}(\rho^2\nabla\alpha)=0$ and
+$\Delta\psi=\nabla\log\rho^2\cdot\nabla\psi$. After division by
+$\rho G|\nabla\alpha|^2$, the coefficients of $s''$ and $s'$ are
+$\rho^4$ and $\partial_\psi\rho^4$ respectively.
+
+If $s'$ were nonzero on a subinterval, integration in $\psi$ would
+express $\rho^4$ there as the sum of two products of a function of
+$\alpha$ with a function of $\psi$. Consequently the matrix
+\[
+ M_{ij}=\partial_\alpha^i\partial_\psi^j\rho^4,
+                      \qquad 0\le i,j\le2
+\]
+would have zero determinant. The coordinate derivatives are
+$\rho^2 J_U\cdot\nabla/|J_U|^2$ and
+$RJ_U\cdot\nabla/|J_U|^2$, respectively. After multiplication by
+a power of $|J_U|^2$ this determinant is analytic in the real jets
+of $U$. Its vanishing would propagate along the continuation chain
+back to the exterior near infinity, including across zeros of $J_U$.
+
+To evaluate it there put $x=r\omega$, $a=d\cdot\omega-1$,
+$b=Rd\cdot\omega$, and $h=r^{-1/2}F(\omega)e^{ik(r-d\cdot x)}$.
+The outgoing expansion gives $\rho^4=1+2(h+\bar h)+O(r^{-1})$
+with the same remainder order after any fixed number of spatial
+derivatives. This follows by applying the large-argument \href{https://dlmf.nist.gov/10.17}{Hankel expansions} and their derivatives to a layer representation on a fixed
+circle enclosing the obstacle. The corresponding coordinate vector
+fields are $d/k+O(r^{-1/2})$ and $Rd/k+O(r^{-1/2})$, with all
+needed derivatives of their errors also $O(r^{-1/2})$.
+Thus for $i+j>0$,
+\[
+ M_{ij}=2\left[(\mathrm i a)^i(\mathrm i b)^j h+
+       \overline{(\mathrm i a)^i(\mathrm i b)^j h}\right]+O(r^{-1}).
+\]
+Expanding the determinant at its
+constant $(0,0)$ entry gives
+\[
+ \det M(r\omega)=-16a^3b^3 |F(\omega)|^2/r+O(r^{-3/2}).
+\]
+Indeed the leading lower two-by-two minor is
+$-4a^3b^3[(h+\bar h)^2-(h-\bar h)^2]$. The other products
+have three factors of order $r^{-1/2}$. A nonempty sound-soft
+obstacle scatters this plane, so some $\omega\ne\pm d$ has
+$F(\omega)\ne0$. This contradicts the asserted identity.
+
+It follows that $s$ is constant and $G''+G=0$. Its two exponentials
+give $V=c_+U+c_-\overline U$, first on the disk and then throughout
+the patch. Independence of the phases gives the nonzero real
+determinant $|c_+|^2-|c_-|^2$. Conversely this determinant is
+exactly the constant relating the two currents. For two physical
+fields in the unbounded exterior, subtracting their incident parts
+in the basis identity gives
+$(1-c_+)e^{ikd\cdot x}-c_-e^{-ikd\cdot x}=o(1)$. Evaluating
+along the incident axis at phases $0$ and $\pi/2$ forces
+$c_+=1,c_-=0$. The far fields agree. The converse follows from
+exterior uniqueness.
+\end{proof}
+
+\begin{corollary}\label{cor:planar-current-packing}
+At $x$ let $c(x)$ count distinct unoriented nonzero current lines
+of all analytic continuations of the measured total field to $x$.
+In the plane $c(x)=m(x)$ almost everywhere, with $m$ from
+Theorem~\ref{thm:rough-count}. Its bounds on the entire variational
+list therefore hold with $c$ in place of $m$. For instance, if
+$T\subset G_F$ is measurable, $c\le1$ almost everywhere outside
+$T$ in $G_F$, and $|G_F|+|T|<2W_{2,k}$, the full list has length
+at most two. If a finite family has empty ordinary material
+intersection, there is an open disk where three of its native
+currents are pairwise transverse.
+\end{corollary}
+\begin{proof}
+Finite chains of overlapping rational balls from the exterior give a
+countable atlas of continuations as in Theorem~\ref{thm:rough-count}.
+A branch's current vanishes on a null set. On the overlap of two
+charts with unequal real solution planes their current determinant
+is a nontrivial real analytic function by
+Theorem~\ref{thm:planar-current-lines}. Discarding the countable union
+of these null sets identifies the distinct planes with the distinct
+lines at each remaining point. The displayed example uses
+$\int_{G_F}\min(2,c)\le |G_F|+|T|$ and $q=2$.
+For the last assertion apply Theorem~\ref{thm:three-native-planes}
+and shrink its ball to avoid all three zero determinants.
+\end{proof}
+
+This also tests a proposed planar difference room with exactly
+two independent Dirichlet modes at $k^2$. Choose a real basis
+$u,v$, form $U_0=u+iv$ and calculate $\det M$ on any disk where
+$J_{U_0}\ne0$. If the determinant is identically zero there, the
+room cannot occur between nested physical candidates. Indeed the
+two native quadratures would furnish another basis of the same
+eigenspace. A real invertible basis change multiplies $J$ by its
+determinant $\delta$, replaces $\psi$ by $\delta\psi$ up to a
+constant, replaces $\alpha$ by a local diffeomorphism of $\alpha$,
+and multiplies $\rho^4$ by a positive function of $\alpha$.
+These operations multiply the jet matrix on the left and the right
+by invertible triangular matrices. The far-field calculation rules
+out a vanishing determinant for the native basis on any disk.
 
 \begin{thebibliography}{99}
 \small\raggedright
