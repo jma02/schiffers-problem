@@ -21,7 +21,7 @@ def times(z, w):
     return z[0] * w[0] - z[1] * w[1], z[0] * w[1] + z[1] * w[0]
 
 
-def angle_centers():
+def angle_centers(count=13):
     # Machin's identity and the alternating-series remainder.
     def arctan(x):
         return sum((-1) ** i * x ** (2 * i + 1) / (2 * i + 1) for i in range(16))
@@ -33,8 +33,8 @@ def angle_centers():
     x = (pi + F("1e-15")) / 13
     assert F(".96") * (x - x**3 / 6 + x**5 / 120) < F(".229744")
     output = []
-    for j in range(-6, 7):
-        angle = 2 * pi * j / 13
+    for j in range(-(count // 2), count // 2 + 1):
+        angle = 2 * pi * j / count
         value = [F(1), F(0)]
         term = (F(1), F(0))
         for m in range(1, 31):
@@ -47,14 +47,14 @@ def angle_centers():
     return output  # Euclidean error smaller than 1e-9 for each.
 
 
-def radial_coefficients(name):
+def radial_coefficients(name, scale=K):
     record = json.loads((HERE / name).read_text(), parse_float=Decimal)[0]
     wall = [F(x) for x in record["wall"]]
     degree = (len(wall) - 1) // 2
     assert len(wall) == 2 * degree + 1 and record["limit"] == Decimal(".2")
-    out = {0: ((J + wall[0]) / K, F(0))}
+    out = {0: ((J + wall[0]) / scale, F(0))}
     for m in range(1, degree + 1):
-        a, b = wall[m] / (2 * K), wall[degree + m] / (2 * K)
+        a, b = wall[m] / (2 * scale), wall[degree + m] / (2 * scale)
         out[m] = (a, -b)
         out[-m] = (a, b)
     return out
@@ -75,7 +75,15 @@ def ray_coefficients(radial, shift, point):
     return out
 
 
-def verify_track(coefficients, centers, outer):
+def verify_track(
+    coefficients,
+    centers,
+    outer,
+    *,
+    scale=K,
+    budget=LOW_MODE_BUDGET,
+    clearance=PASS_RADIUS,
+):
     todo = [(F(1), outer, 0)]
     accepted = depth = 0
     while todo:
@@ -89,9 +97,9 @@ def verify_track(coefficients, centers, outer):
             value_roundoff += 2 * power / GRID
             peak = (hi if n - 1 >= 0 else lo) ** (n - 1)
             slope += abs(n) * (abs(a) + abs(b) + F(2, GRID)) * peak
-        perturb = (LOW_MODE_BUDGET * hi**3 + ROOT_ERROR * hi) / K
+        perturb = (budget * hi**3 + ROOT_ERROR * hi) / scale
         radius = (
-            PASS_RADIUS + F("1e-9") + perturb + value_roundoff + slope * (hi - lo) / 2
+            clearance + F("1e-9") + perturb + value_roundoff + slope * (hi - lo) / 2
         )
         if all((re - a) ** 2 + (im - b) ** 2 > radius**2 for a, b in centers):
             accepted += 1

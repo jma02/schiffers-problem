@@ -12,7 +12,7 @@ whose central Dirichlet eigenvalues satisfy $\lambda_2=\lambda_3=1$ in dimension
 | [Band 18, grid 224](counterexample_peripheral_band18_224.json) | 0.007008 | $6.862\,10^{-16}$ | $2.745\,10^{-14}$ | $4.803\,10^{-14}$ | $6.242\,10^{-15}$ |
 | [Band 18, grid 320](counterexample_peripheral_band18_320.json) | 0.007008 | $7.276\,10^{-16}$ | $2.911\,10^{-14}$ | $5.093\,10^{-14}$ | $6.618\,10^{-15}$ |
 
-The enclosed doublet concerns the interior of the insertion. The exterior plane-wave trace on the displaced wall remains to be established.
+The enclosed doublet concerns the interior of the insertion. For the two band-20 insertions and the surrounding thirteen-obstacle geometry, a [subsequent continuation argument](complex-wall-escape-for-the-band20-doublets.md) proves the exterior plane-wave trace on each enclosed doublet is nonzero somewhere.
 
 ## Rational data for the printed walls
 
