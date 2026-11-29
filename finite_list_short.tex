@@ -1,0 +1,387 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdftitle={A finite list of sound-soft obstacles for one prescribed plane wave}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathcal F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\sphere}{\mathbb S^{n-1}}
+\DeclareMathOperator{\interior}{int}
+\title{A finite list of sound-soft obstacles\\for one prescribed plane wave}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+At any prescribed positive wavenumber and incident direction in dimension
+\(n\ge2\), a full complex far-field pattern is realized by only finitely
+many bounded sound-soft obstacles with \(C^{1,\mathrm{Dini}}\) boundary
+and connected exterior. If there are \(L\) obstacles, one inclusion-minimal
+member has at least \(\lceil\log_2 L\rceil\) bounded connected components
+of the set where its exterior total field is nonzero. Among \(L_c>0\)
+connected obstacles, one has at least \(L_c-1\) such components.
+Each bounded component supplies two independent Dirichlet eigenfunctions
+at the measurement frequency squared. This gives bounds on the list
+length in terms of a volume or a Dirichlet eigenvalue count. The proof
+allows disconnected obstacles that share entire material components.
+\end{abstract}
+
+\section{The inverse problem and the bounds}
+
+Fix \(n\ge2\). Let \(D\) be a nonempty compact solid in \(\R^n\), equal to the closure of
+its interior, with connected exterior \(E_D=\R^n\setminus D\). We assume
+its boundary is locally a one-sided \(C^1\) graph whose gradient has a
+modulus of continuity \(\omega\) satisfying
+\(\int_0^1\omega(r)\,dr/r<\infty\). We call such solids admissible.
+This includes all \(C^2\) obstacles and all \(C^{1,\alpha}\) obstacles,
+\(0<\alpha\le1\). The graph charts and moduli may vary with the individual
+obstacle. Compactness gives finitely many boundary components for each
+obstacle.
+
+Fix \(k>0\) and \(d\in\sphere\). The exterior solution
+\[
+ U_D(x)=e^{ikd\cdot x}+w_D(x),\qquad
+ (\Delta+k^2)U_D=0\ \text{in }E_D,\qquad U_D|_{\partial D}=0
+\]
+has outgoing scattered field \(w_D\). Its far field \(F_D\) is the
+coefficient of \(r^{-(n-1)/2}e^{ikr}\) in \(w_D(r\theta)\) for
+\(\theta\in\sphere\). Given an attainable pattern \(F\), write
+\(\F(F)=\{D:F_D=F\}\). Call a connected component of
+\(\{x\in E_D:U_D(x)\ne0\}\) a \emph{chamber}, and let \(b(D)\) count its
+bounded chambers. Here both real quadratures of the total field enter the definition.
+
+\begin{theorem}\label{thm:main}
+The family \(\F(F)\) is finite. If it has \(L\) members, there is an
+inclusion-minimal \(H\in\F(F)\) with \(b(H)\ge\lceil\log_2 L\rceil\).
+If it has \(L_c>0\) connected members, one of those members has at
+least \(L_c-1\) bounded chambers.
+\end{theorem}
+
+All candidates have the same unbounded chamber \(\A_F\). As we show
+below, its points are precisely those reached by continuing the
+total-field germ at infinity along real paths on which the continued
+field stays nonzero. Rellich's lemma determines this initial germ
+from \(F\). Set
+\[
+ H_F=\R^n\setminus\A_F,\qquad
+ v_k=|B_1|\left(\frac{j_{n/2-1,1}}{k}\right)^n,\qquad
+ m_F=\left\lceil\frac{|H_F|}{2v_k}\right\rceil-1,
+\]
+where \(j_{\nu,1}\) is the first positive zero of \(J_\nu\). Thus \(v_k\)
+is the volume of a ball with first Dirichlet eigenvalue \(k^2\).
+
+\begin{corollary}\label{cor:bound}
+The bounds \(L\le2^{m_F}\) and \(L_c\le1+m_F\) hold. In particular
+\(|H_F|\le2v_k\) implies \(L=1\). If \(\Omega\) is a bounded connected
+open set containing \(H_F\), the integer
+\(\lfloor N_\Omega^{<}(k^2)/3\rfloor\) may replace \(m_F\), where
+\(N_\Omega^{<}\) counts Dirichlet eigenvalues strictly below its argument
+with multiplicity.
+\end{corollary}
+
+Schiffer's question asks whether one prescribed incident plane wave determines
+the obstacle uniquely. Theorem~\ref{thm:main} bounds the number of possible
+obstacles for each wave and each attainable pattern. Whether a list can have
+more than one member remains open. The classical spectral argument bounds
+the number of directions at which a fixed pair of distinct obstacles can
+agree at a specified frequency \cite[Sec.~2]{CK}. Colton and Sleeman gave
+a sufficient number of illuminations for obstacles in an a priori enclosure
+\cite{CS}. Liu's almost-sure separation theorem fixes two distinct obstacles
+before varying the wave \cite[Theorem~2.1]{Liu}. Stefanov and Uhlmann
+proved local uniqueness at fixed energy and incidence by estimating the
+volume between nearby obstacles \cite{SU}. Gintides used the two real
+quadratures and the Faber--Krahn inequality in planar local uniqueness
+results \cite{Gintides}.
+
+Ramm claimed global uniqueness for connected smooth boundaries in three
+dimensions \cite{Ramm16,Ramm24}. The far-source inference in
+\cite[Lemma~4]{Ramm16} and \cite[eqs.~(2.2)--(2.4)]{Ramm24}
+uses directional decay where a Rellich argument requires angular control.
+Indeed, for \(a\neq0\) perpendicular to \(d\), the outgoing dipole
+\(a\cdot\nabla_y(e^{ik|y|}/|y|)\) is \(O(|y|^{-2})\) on every
+line \(y=-td+\eta\) as \(t\to\infty\) with fixed \(\eta\perp d\),
+yet its far field is \(ik\,a\cdot\theta\).
+
+The proof compares a finite subfamily on the boundary of its common
+unbounded exterior. Keeping the obstacles that are fluid at an exposed
+wall patch opens a chamber. Keeping the owners of the patch either
+opens a chamber elsewhere or fixes an entire material component.
+In the latter case a discarded obstacle supplies a replacement inside
+that component. Along one path of the comparison tree all these
+chambers can be realized simultaneously by one obstacle.
+
+\section{The common exterior and the cost of a chamber}
+
+For a finite family \(S\subset\F(F)\) write \(O(S)\) for the unbounded
+component of \(\bigcap_{D\in S} E_D\). Rellich's lemma and unique
+continuation give the same total field on \(O(S)\) for every member.
+A physical field belongs locally to \(H^1\) up to its own wall and has a
+continuous representative with value zero there. Indeed the harmonic lifts
+\(e^{ks}\Re U_D(x)\) and \(e^{ks}\Im U_D(x)\) on \(E_D\times\R\) have
+zero Sobolev trace on a locally Lipschitz graph, where the usual boundary
+H\"older estimate for the homogeneous Dirichlet problem applies.
+
+\begin{lemma}\label{lem:common}
+The unbounded chamber is the same for all members of \(\F(F)\), and its
+complement \(H_F\) is compact. For \(D\in S\), the field \(U_D\) vanishes
+on \(\partial O(S)\cap E_D\).
+\end{lemma}
+\begin{proof}
+For any one candidate \(D_0\), a sufficiently large ball contains \(D_0\)
+and has \(|w_{D_0}|<1\) everywhere outside it. Thus the whole far exterior
+is in a single nonzero chamber. For a second candidate, start a path in
+the first candidate's unbounded chamber beyond both solids. Up to a first
+hit on the second solid the path lies in their unbounded common exterior.
+At such a hit the first field would have value zero by continuity of the
+second. Hence the path stays in the unbounded chamber of the second
+candidate. Interchanging the candidates gives equality. The same first-hit
+argument applied to a path of nonvanishing analytic continuation of the
+far-field germ proves the intrinsic description of \(\A_F\). Conversely
+the physical field supplies that continuation along every path in the
+unbounded chamber. Its complement is closed and lies in the ball just
+constructed.
+
+Every point of \(\partial O(S)\) lies on at least one candidate wall.
+It cannot be inside any member's material, nor inside all their exteriors,
+since a connected ball in the intersection meeting \(O(S)\) belongs to
+\(O(S)\). At a point in \(E_D\), take the trace from \(O(S)\) of a member
+whose wall contains the point. This proves the last assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:cost}
+For each \(D\in\F(F)\) and bounded chamber \(A\) of \(D\),
+\(\lambda_3^D(A)\le k^2\) and \(|A|\ge 2v_k\).
+Consequently \(b(D)\le m_F\) and \(3b(D)\le N_\Omega^{<}(k^2)\)
+for every \(\Omega\) as in Corollary~\ref{cor:bound}.
+\end{lemma}
+\begin{proof}
+The two real quadratures vanish on \(\partial A\). At a frontier point of
+the chamber in \(E_D\) this follows by continuity and connectedness of small
+balls in the nonzero set, and on \(\partial D\) it is the boundary condition.
+To see that each quadrature \(u\) belongs to \(H^1_0(A)\), note that the signed truncations
+\((u-\epsilon)_+-(-u-\epsilon)_+\) have compact support in \(A\) and
+converge to \(u\) in \(H^1(A)\). Here the weak gradient vanishes almost
+everywhere on the zero level set. Testing inside \(A\) gives the weak
+Dirichlet eigenfunction equation at \(k^2\). The quadratures are independent.
+Any real dependence would continue throughout \(E_D\) and give a nontrivial
+standing incident wave tending to zero at infinity. Since the first
+Dirichlet eigenvalue of a bounded connected open set is simple, it is
+strictly below \(k^2\), and \(\lambda_3^D(A)\le k^2\).
+Each nonzero real quadrature changes sign by orthogonality to the positive
+ground state. Its positive and negative parts have Rayleigh quotient \(k^2\).
+Applying Faber--Krahn to their two sign sets gives \(|A|\ge2v_k\).
+
+All bounded chambers and the material \(D\) are disjoint subsets of \(H_F\),
+and \(|D|>0\). Thus \(2v_k b(D)<|H_F|\). For the spectral bound,
+extend a ground state and the two quadratures of each chamber by zero to
+\(\Omega\). Their span has dimension \(3b(D)\) and Rayleigh quotient at most
+\(k^2\) everywhere. Projection onto the strictly lower eigenspaces of
+\(\Omega\) is injective on this span. A nonzero kernel vector would attain
+the threshold and be a \(k^2\)-eigenfunction vanishing on the open material
+interior of \(D\). This contradicts unique continuation in connected \(\Omega\).
+\end{proof}
+
+\section{Propagation of an exposed boundary patch}
+
+\begin{lemma}\label{lem:patch}
+Suppose that two candidates share an open patch of their boundaries, with
+the same exterior side there in the unbounded common exterior \(G\).
+Then the two connected boundary components containing the patch coincide.
+\end{lemma}
+\begin{proof}
+On the first component take the set of points of local coincidence with
+the indicated orientation and exposure to \(G\). At a limit point the two
+walls have the same tangent plane and outward normal. Write them as
+\(x_n=f_i(y)\), \(i=1,2\), with fluid above, on a common cylinder.
+The region above their maximum is connected and meets \(G\) through a
+nearby coincidence point, so it lies in \(G\).
+
+We show that the walls coincide near the limit point. Work on the base
+disk of the cylinder and let \(Z\) be the relative closure of the interior
+of \(\{f_1=f_2\}\). The limit point projects into \(Z\). If disagreement
+points occur arbitrarily near it, choose one, \(a\), close enough that its
+distance \(\rho>0\) to \(Z\) is attained at an interior point \(p\) of the
+base disk, with \(B_\rho(a)\) inside that disk. Disagreements are dense in
+\(B_\rho(a)\), since the ball misses \(Z\). At \(p\) both graph values and
+both differentials agree by continuity from the open coincidence set.
+Denote their differential there by \(T\).
+
+Translate the lifted point \((p,f_i(p),0)\) to the origin. On each lifted
+fluid side the nontrivial harmonic function \(W_i(x,s)=e^{ks}\Re U_i(x)\)
+has an expansion
+\[
+ W_i(X)=P_i(X)+o(|X|^{m_i}),\qquad
+ \nabla W_i(X)=\nabla P_i(X)+o(|X|^{m_i-1}),
+\]
+where \(P_i\) is a nonzero homogeneous harmonic polynomial of degree
+\(m_i\ge1\). We use the boundary expansion of Kenig and Zhao
+\cite[Theorem 1.1, estimates (1.1)--(1.3)]{KZ}. The lifted graph has the
+same Dini modulus. For each lift, choose a sufficiently small graph
+radius with positive transformed spherical height. Such radii exist by
+nontriviality and integration in the radial variable after the change
+of coordinates in \cite[Sec.~2]{KZ}. Local finite energy then gives a
+finite modified frequency at that radius, as required in the theorem.
+Estimate (1.3) is pointwise throughout the fluid neighborhood with an
+error modulus tending to zero. We use it at the single fixed center
+\((p,f_i(p),0)\) for the two lifts. On an open cone pointing into the
+common epigraph the functions agree, so evaluation on rays gives the same
+degree \(m\) and polynomial \(P\). The zero trace implies
+\(P(v,Tv,\tau)=0\) for every \((v,\tau)\).
+
+For each \(v\cdot(a-p)>0\), the points \(p+hv\) are inside \(B_\rho(a)\)
+for all small \(h>0\). Choose disagreement points
+\(y_h=p+hv+o(h)\) there. At lift coordinate \(h\tau\) the field of the
+lower graph has value zero at both graph heights over \(y_h\).
+Its value at the upper one follows by approaching from the common
+epigraph. Hence the mean of its vertical derivative over the intervening
+segment is zero. Divide the mean by \(h^{m-1}\). All scaled points of the
+segment approach \((v,Tv,\tau)\), and either lower field has the same
+gradient expansion. Thus \(\partial_{x_n}P(v,Tv,\tau)=0\).
+This polynomial identity holds on an open subset of the tangent plane
+and hence on the whole plane. Since the vertical direction is transverse,
+both Cauchy traces of \(P\) vanish on the plane. The harmonic equation
+forces \(P=0\), a contradiction.
+
+The set of exposed coincidence points is therefore open and closed on the
+first component, so is the whole component. It is likewise open and closed
+on the second component, proving equality.
+\end{proof}
+
+\section{Counting obstacles}
+
+Consider any finite nonempty subfamily \(S\). The set \(O=O(S)\) is regular
+open, i.e., \(O=\interior\overline O\). Each \(E_D\) is regular open, finite
+intersections preserve this property, and so does passage to a connected
+component. Indeed a point in the interior of its closure has a connected
+neighborhood in the intersection meeting that component.
+
+If \(S\) has at least two members, there is a point \(p\in\partial O\)
+in the fluid of some \(D_j\in S\). Otherwise \(O\) would be relatively
+closed as well as open in every connected \(E_D\), and all members would
+have the same exterior. Take a ball about \(p\) contained in \(E_{D_j}\).
+The intersections of the candidate walls with the frontier \(\partial O\)
+give a finite closed cover there. Choose a point \(q\) of this frontier in
+the ball outside the relative boundaries of the covering sets, which are
+nowhere dense. Near \(q\) each wall either contains the entire local
+frontier or misses it. In a graph box for a wall containing it the fluid
+side is connected, meets \(O\), and misses \(\partial O\). It therefore
+lies entirely in \(O\), and the other side is material. The frontier is the
+whole graph patch. Split the family into members containing the patch
+and members with fluid at \(q\), calling the children \(S_0,S_1\),
+respectively. Both are nonempty.
+
+Repeating the split gives a finite binary tree with one leaf per member.
+Along each path the unbounded joint exterior increases by inclusion.
+On the \(S_1\) branch it increases strictly, since a ball at \(q\) is free
+for every remaining member and meets \(O\). On the \(S_0\) branch all
+remaining members share an entire connected wall component \(\Gamma\)
+by Lemma~\ref{lem:patch}. They fill the closure of its bounded side \(B\).
+Indeed generalized Jordan--Brouwer separation and connectedness of each \(E_D\) put
+that exterior entirely on the unbounded side of \(\Gamma\).
+The graph condition then makes \(\overline B\) one whole material
+component. A later split on the same path cannot select it again, since
+every surviving member already contains it.
+
+\begin{lemma}\label{lem:witness}
+For any path of length \(h\) ending at \(D\) there is an admissible
+\(H\in\F(F)\) contained in \(D\) with \(b(H)\ge h\).
+\end{lemma}
+\begin{proof}
+First consider an edge along which the exterior grows from \(O\) to
+\(O'\supsetneq O\). By regular openness there is a ball in
+\(O'\setminus\overline O\). At some point of the ball \(U_D\) is nonzero.
+Its entire chamber lies in \(O'\setminus\overline O\), since a path
+leaving the difference would hit a frontier on which \(U_D=0\) by
+Lemma~\ref{lem:common}. This chamber is bounded because \(O\) contains
+the far exterior. The growth regions of distinct edges have disjoint
+interiors, so these chambers of \(D\) are distinct.
+
+An edge on which the exterior stays fixed must retain \(S_0\).
+Let \(\overline B\) be its shared material component. A thin connected
+outside collar around \emph{all} of \(\Gamma=\partial B\) is free of
+every member of \(S_0\). A short flow transverse to the compact \(C^1\)
+hypersurface gives such a collar, since the other walls of the finitely many
+members are a positive distance away. This collar meets \(O\) at the
+chosen patch and hence lies in \(O(S_0)=O\). Choose a discarded member
+\(D_j\in S_1\). Its field agrees with \(U_D\) on the collar, so it vanishes
+at every point of \(\Gamma\cap E_{D_j}\). In its fluid neighborhood of
+\(q\) choose a point just inside \(B\) where \(U_{D_j}\ne0\). Its entire
+chamber is in \(B\), since it cannot cross \(\Gamma\). This is the
+chamber associated with that edge.
+
+To realize all the chambers in one field, replace each of these distinct
+components \(\overline B\) of \(D\) by the material of its chosen \(D_j\)
+inside \(\overline B\). Choose the collars pairwise disjoint and clear of
+the other components of \(D\). Write \(B^+\) for the neighborhood obtained
+by adjoining a collar to \(\overline B\), with its outer boundary strictly
+inside the free collar. The collar lies in the parent exterior, so it is free also for the
+chosen discarded member \(D_j\). Each of its components meeting
+\(\overline B\) therefore lies wholly inside \(\overline B\).
+The result \(H\) is contained in \(D\). To see that its exterior is connected, from a
+new fluid point in \(B^+\) follow a path in \(E_{D_j}\) towards infinity
+up to its first exit from \(B^+\), then continue in \(E_D\).
+On \(E_D\) use \(U_D\), and on each \(B^+\cap E_{D_j}\) use \(U_{D_j}\).
+These open sets cover the new fluid and the fields agree on the collar
+overlaps. Hence the glued field solves the soft scattering problem there
+with far field \(F\). If \(H\) were empty, its scattered field would be
+entire and outgoing, hence zero. The original nonempty \(D\) cannot have
+zero far field, since the incident wave alone never vanishes. Thus \(H\)
+is nonempty and admissible.
+
+The old chambers of \(D\) stay chambers of \(H\), because to leave \(E_D\) a
+path in \(E_H\) must cross the old zero boundary. The chamber inserted
+inside each \(B\) also persists, since the field inside \(B\) is that of the
+discarded member, and \(\Gamma\) has zero trace wherever it is fluid. These chambers for the
+fixed-exterior edges lie in disjoint pieces of the original material,
+separate from the chambers for the growing edges. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:bound}]
+Lemmas~\ref{lem:cost} and~\ref{lem:witness} bound the depth of every
+finite comparison tree by \(m_F\). A binary tree of this depth has at most
+\(2^{m_F}\) leaves. Since the same bound holds for every finite subfamily,
+the full family is finite. Take a longest path in the tree for that whole
+family. Its length is at least \(\lceil\log_2 L\rceil\). The witness \(H\)
+may be replaced by any inclusion-minimal member contained in it. Its field
+agrees with \(U_H\) throughout the connected \(E_H\), and any chamber of
+\(H\) persists by the same zero-boundary argument.
+
+Now run the tree on the connected candidates alone. At each split \(S_0\)
+is a singleton because every member in it equals the solid bounded by its shared
+wall. Following the other branch until a single member remains therefore
+gives \(L_c-1\) strict increases of the exterior. All the corresponding
+chambers belong to that last connected candidate itself. The volume and
+spectral bounds follow in both cases from Lemma~\ref{lem:cost}.
+\end{proof}
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{CK} D. Colton and R. Kress,
+\href{https://doi.org/10.1137/17M1144763}{Looking back on inverse scattering theory},
+\emph{SIAM Rev.} \textbf{60} (2018), 779--807.
+\bibitem{CS} D. Colton and B. D. Sleeman,
+\href{https://doi.org/10.1093/imamat/31.3.253}{Uniqueness theorems for the inverse problem of acoustic scattering},
+\emph{IMA J. Appl. Math.} \textbf{31} (1983), 253--259.
+\bibitem{Gintides} D. Gintides,
+\href{https://doi.org/10.1088/0266-5611/21/4/001}{Local uniqueness for the inverse scattering problem in acoustics via the Faber--Krahn inequality},
+\emph{Inverse Problems} \textbf{21} (2005), 1195--1205.
+\bibitem{KZ} C. Kenig and Z. Zhao,
+\href{https://doi.org/10.4171/RMI/1380}{Expansion of harmonic functions near the boundary of Dini domains},
+\emph{Rev. Mat. Iberoam.} \textbf{38} (2022), 2117--2152.
+\bibitem{Liu} H. Liu,
+\href{https://doi.org/10.3934/cac.2024014}{Solving Schiffer's problem in inverse scattering theory almost surely},
+\emph{Commun. Anal. Comput.} \textbf{2} (2024), 294--299.
+\bibitem{Ramm16} A. G. Ramm,
+\href{https://doi.org/10.1016/j.aml.2016.02.006}{Uniqueness of the solution to inverse obstacle scattering with non-over-determined data},
+\emph{Appl. Math. Lett.} \textbf{58} (2016), 81--86.
+\bibitem{Ramm24} A. G. Ramm,
+\href{https://doi.org/10.62072/acm.2024.070305}{Inverse obstacle scattering with non-overdetermined data},
+\emph{Ann. Commun. Math.} \textbf{7} (2024), 264--266.
+\bibitem{SU} P. Stefanov and G. Uhlmann,
+\href{https://doi.org/10.1090/S0002-9939-03-07363-5}{Local uniqueness for the fixed energy fixed angle inverse problem in obstacle scattering},
+\emph{Proc. Amer. Math. Soc.} \textbf{132} (2004), 1351--1354.
+\end{thebibliography}
+\end{document}
