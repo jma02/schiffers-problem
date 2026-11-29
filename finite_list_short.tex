@@ -4,7 +4,7 @@
 \usepackage{microtype,tikz}
 \usetikzlibrary{arrows.meta,positioning}
 \usepackage[font=small,labelfont=bf]{caption}
-\usepackage{placeins}
+\usepackage{float,needspace,placeins}
 \usepackage[hidelinks,pdftitle={A finite list of sound-soft obstacles for one prescribed plane wave}]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -17,11 +17,11 @@
 \definecolor{fieldblue}{HTML}{20576B}
 \definecolor{materialgray}{HTML}{D2D4D4}
 \definecolor{fluidwash}{HTML}{E4F0F1}
-\title{A finite list of sound-soft obstacles\\for one prescribed plane wave}
-\author{}
-\date{}
 \begin{document}
-\maketitle
+\begin{center}
+  {\LARGE A finite list of sound-soft obstacles\\
+   for one prescribed plane wave\par}
+\end{center}
 \begin{abstract}
 Send one plane wave towards a bounded sound-soft obstacle and measure its
 complex far field in every observation direction. We prove that only
@@ -88,7 +88,7 @@ that wall lies in the fluid of \(K\). Take a point between the two walls
 where \(U_K\ne0\). Any path from that point to infinity crosses
 \(\partial W\), so its chamber is bounded (Figure~\ref{fig:nested}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
   \filldraw[fill=fluidwash,draw=fieldblue,thick]
@@ -290,13 +290,14 @@ an open patch, with the same fluid side there, and that this side lies in
 coincide.
 \end{lemma}
 
-The analytic issue in this lemma is what happens at the edge of a
-shared patch, where both fields might have vanishing gradient. If the
-two walls started to separate there, the field of the lower wall would
-vanish at both ends of each short segment between the graphs. This
-would force a second zero boundary condition on the leading harmonic
-polynomial of the field. Section~\ref{sec:continuing-wall} proves the
-lemma, including that case.
+The analytic issue is what happens at the edge of a shared patch,
+where both field gradients might vanish. If the two walls started to
+separate there, the real part of the lower wall's field would vanish
+at both ends of each short vertical segment between the graphs. Its
+vertical derivative would then vanish at some intermediate height.
+Section~\ref{sec:continuing-wall} shows how these zeros force both the
+leading harmonic polynomial and its normal derivative to vanish on the
+tangent plane.
 
 \paragraph{Finding the patch.}
 
@@ -383,7 +384,7 @@ at every point of \(\Gamma\cap E_{D_j}\). In its fluid neighborhood of
 chamber is in \(B\), since it cannot cross \(\Gamma\). This is the
 chamber associated with that edge (Figure~\ref{fig:replacement}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,font=\small,
   heading/.style={font=\small\bfseries},
@@ -483,6 +484,7 @@ occupy disjoint pieces of the original material. The others lie in
 the original exterior. This accounts for all \(h\) steps.
 \end{proof}
 
+\Needspace{10\baselineskip}
 \subsection{From path length to list length}
 \begin{proof}[Proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:bound}]
 For a path of \(h\) steps ending at \(D\), the matching obstacle \(H\)
@@ -509,7 +511,7 @@ chambers belong to that last connected candidate itself
 spectral bounds follow in both cases from Lemma~\ref{lem:cost}.
 \end{proof}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[font=\small,>=Stealth,
   family/.style={inner sep=3pt}, gain edge/.style={->,thick,draw=fieldblue},
@@ -581,7 +583,7 @@ differ are dense in it. At \(p\) the values and first derivatives of the
 graphs agree by continuity from the interior of the equality set. Write
 \(t_0=f_1(p)=f_2(p)\) and \(T=Df_1(p)=Df_2(p)\).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[font=\small, line cap=round, line join=round]
   \begin{scope}
@@ -614,9 +616,11 @@ graphs agree by continuity from the interior of the equality set. Write
 \end{tikzpicture}
 \caption{At left, the directions entering the ball from \(p\) form an open
 half-space. At right, a possible separation of the walls, with the gap
-enlarged. The lower wall's field vanishes at both endpoints of the
-vertical segment, so its vertical derivative vanishes somewhere between
-them.}\label{fig:wall-contact}
+enlarged. On the vertical segment above \(y_h\), the real part of the
+lower wall's field vanishes at both endpoints. Rolle's theorem gives an
+intermediate height \(\xi_h\) where its vertical derivative vanishes.
+Multiplying by \(e^{ks}\) at fixed \(s\) gives the same statement for
+the real harmonic lift used below.}\label{fig:wall-contact}
 \end{figure}
 
 \smallskip\noindent
