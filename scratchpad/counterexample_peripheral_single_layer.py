@@ -1,7 +1,7 @@
 """Kress single-layer shape derivative for separated sound-soft walls.
 
 A zero interior continuation relates the conormal of the total field to the
-negative density. Two regular incident dipoles border the shape-control system.
+negative density. Two auxiliary fields border the shape-control system.
 """
 
 import numpy as np
@@ -36,7 +36,7 @@ def single(x, bdy, k, one=False):
 
 
 class LayerShape(Bordered):
-    def __init__(self, *a, **kw):
+    def __init__(self, *a, local_aux=False, **kw):
         if a[1] % 2:
             raise ValueError(
                 "Kress shape solve requires an even number of nodes per owner"
@@ -44,7 +44,15 @@ class LayerShape(Bordered):
         super().__init__(*a, **kw)
         self.m = np.arange(-37, 38)
         self.anchor_m = np.array([1, -1])
+        self.poles = np.array([0.60, 0.62j]) if local_aux else None
         self.adapt_sources = False
+
+    def auxiliary(self, z):
+        if self.poles is not None:
+            return hankel1(0, p.K * abs(z[:, None] - self.poles))
+        return jv(self.anchor_m, p.K * abs(z)[:, None]) * np.exp(
+            1j * np.angle(z)[:, None] * self.anchor_m
+        )
 
     def evaluate(self, x):
         from counterexample_combined_layer_check import Boundary
@@ -62,19 +70,22 @@ class LayerShape(Bordered):
             [[single(b.points, c, p.K, b is c) for c in curves] for b in curves]
         )
         self.sources = pts
-        aux = jv(self.anchor_m, p.K * abs(pts)[:, None]) * np.exp(
-            1j * np.angle(pts)[:, None] * self.anchor_m
-        )
+        aux = self.auxiliary(pts)
         T = (
             hankel1(self.m, p.K * abs(pts)[:, None])
             * np.exp(-1j * np.angle(pts)[:, None] * self.m)
         ).T * (0.25j * weights)
         D = np.zeros((len(self.m), 2), complex)
-        D[self.anchor_m + 37, np.arange(2)] = 1
+        if self.poles is None:
+            D[self.anchor_m + 37, np.arange(2)] = 1
+        else:
+            D = hankel1(self.m[:, None], p.K * abs(self.poles)) * np.exp(
+                -1j * self.m[:, None] * np.angle(self.poles)
+            )
         U0 = (1j**self.m) * np.exp(-1j * self.m * p.ALPHA)
         G = jv(self.anchor_m, 1.84)
         P = G[:, None] * T[self.anchor_m + 37]
-        auG = np.diag(G)
+        auG = G[:, None] * D[self.anchor_m + 37]
         inG = G * U0[self.anchor_m + 37]
         wave = p.incident(pts)
         if self.reference_guard is None:
@@ -99,14 +110,7 @@ class LayerShape(Bordered):
         self.guard = gg @ self.central
         r = p.R0[:, None] * np.exp(1j * np.linspace(0, 2 * np.pi, 9, endpoint=False))
         y = (p.CENTERS[:, None] + 0.23 * r).ravel()
-        test = (
-            p.incident(y)
-            + (
-                jv(self.anchor_m, p.K * abs(y)[:, None])
-                * np.exp(1j * np.angle(y)[:, None] * self.anchor_m)
-            )
-            @ loads
-        )
+        test = p.incident(y) + self.auxiliary(y) @ loads
         for b, v in zip(curves, q.reshape(p.COUNT, -1)):
             test += single(y, b, p.K) @ v
         self.wallpoint_error = max(abs(test))

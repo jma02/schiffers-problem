@@ -79,6 +79,7 @@ def examine(record, n, moment_band, angles, offset, fit_degree=None, count_roots
         [(int(i), float(sp[i] / sp.sum())) for i in peak],
         flush=True,
     )
+    print("flux harmonic 26 amplitude", abs(wt[26]), flush=True)
     if count_roots:
         from scipy.optimize import brentq
 

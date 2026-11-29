@@ -30,16 +30,17 @@ def solve(args):
         owner = np.linalg.lstsq(
             basis, (p.LIMIT * np.arctanh(displacement / p.LIMIT)).T, rcond=None
         )[0].T
-    model = LayerShape(degree, args.nodes, 56, owner_offset=0.371)
+    model = LayerShape(
+        degree, args.nodes, 56, owner_offset=0.371, local_aux=args.local_aux
+    )
     controls = Constraints(model, wall, args.modes, weighted=not args.unweighted)
     x = np.r_[owner.ravel(), wall]
-    controls.evaluate(x)
     if "mode_guard" in record:
         pair = np.array(record["mode_guard"])
         model.reference_guard = pair[0] + 1j * pair[1]
         model.last = None
         x = model.unload(x)
-        controls.evaluate(x)
+    controls.evaluate(x)
     origin = controls.F.copy()
     label = np.r_[
         [-1] * 4, [mode for mode in args.modes for _ in range(1 if mode == 0 else 2)]
@@ -59,7 +60,7 @@ def solve(args):
         for attempt in range(12):
             controls.evaluate(x)
             residual = controls.F - target
-            if max(abs(residual) / tolerance) < 1:
+            if attempt >= args.min_steps and max(abs(residual) / tolerance) < 1:
                 break
             J = controls.J
             scales = np.linalg.norm(J, axis=1)
@@ -117,6 +118,12 @@ if __name__ == "__main__":
     cli.add_argument("--limit", type=float, default=0.20)
     cli.add_argument("--coefficient-limit", type=float, default=0.70)
     cli.add_argument("--initial-step", type=float, default=0.05)
+    cli.add_argument("--min-steps", type=int, default=0)
+    cli.add_argument(
+        "--local-aux",
+        action="store_true",
+        help="use two temporary point loads between the free wall and the peripheral solids",
+    )
     cli.add_argument("--tail-from", type=int, default=1000)
     cli.add_argument("--tail-tolerance", type=float, default=1e-13)
     cli.add_argument("--tolerance", type=float, default=7e-11)

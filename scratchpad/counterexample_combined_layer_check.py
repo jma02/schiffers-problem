@@ -182,7 +182,9 @@ def candidate_geometry(record, n, offset):
     return curves, insert, k, alpha
 
 
-def comparison(record, n, central_n, offset, figure_path=None, currents=False):
+def comparison(
+    record, n, central_n, offset, figure_path=None, currents=False, current_order=13
+):
     curves, insert, k, alpha = candidate_geometry(record, n, offset)
     base = Scattering(curves, k, alpha)
     central = Boundary(insert(grid(central_n, offset + 0.113)))
@@ -204,10 +206,17 @@ def comparison(record, n, central_n, offset, figure_path=None, currents=False):
         radial, slope, value = radial_minima(base, insert(theta), theta)
         signed = (value * slope.conjugate()).imag / abs(slope)
         if currents:
-            report_current(theta, radial, slope, signed, value)
+            report_current(theta, radial, slope, signed, value, current_order)
         if figure_path:
             plot_candidate(
-                figure_path, curves, insert(theta), theta, signed, far, forced_far
+                figure_path,
+                curves,
+                insert(theta),
+                theta,
+                signed,
+                trace,
+                far,
+                forced_far,
             )
     return dict(
         nodes=n,
@@ -218,6 +227,10 @@ def comparison(record, n, central_n, offset, figure_path=None, currents=False):
         wall_max=float(max(abs(trace))),
         guard_rms=float(np.sqrt(np.mean(abs(guard) ** 2))),
         phase_ratio=float(sv[-1] / sv[0]),
+        insert_area=float(np.pi * np.mean(abs(insert(theta)) ** 2)),
+        max_owner_curvature=float(
+            max(np.max(abs(curve.curvature)) for curve in curves)
+        ),
     )
 
 
@@ -225,20 +238,20 @@ def radial_minima(base, wall, theta):
     direction = np.exp(1j * theta)
     radius = abs(wall)
     step = 1e-5 / base.k
-    for _ in range(5):
+    for iteration in range(5):
         value = base.total(radius * direction)
         slope = (
             base.total((radius + step) * direction)
             - base.total((radius - step) * direction)
         ) / (2 * step)
         move = (value * slope.conjugate()).real / abs(slope) ** 2
-        if max(abs(move)) < 1e-14:
+        if max(abs(move)) < 1e-14 or iteration == 4:
             break
         radius -= move
     return radius, slope, value
 
 
-def report_current(theta, radius, slope, signed, value):
+def report_current(theta, radius, slope, signed, value, current_order):
     modes = np.fft.fftfreq(len(theta), 1 / len(theta))
 
     def derivative(v):
@@ -253,7 +266,7 @@ def report_current(theta, radius, slope, signed, value):
         value.conjugate()
         * ((radius + rp**2 / radius) * slope - rp / radius * derivative(value))
     ).imag
-    low = abs(modes) <= 13
+    low = abs(modes) <= current_order
     coeff = np.fft.fft(current) / len(theta)
     a, b, delta = linear.min(), max(abs(quadratic)), max(abs(current))
     bound = (
@@ -273,6 +286,8 @@ def report_current(theta, radius, slope, signed, value):
             free_trace_rms=float(np.sqrt(np.mean(abs(value) ** 2))),
             zero_crossings=int(np.count_nonzero(signed * np.roll(signed, 1) < 0)),
             normal_flux_check=float(max(abs(direct - current))),
+            controlled_order=current_order,
+            low_max=float(2 * max(abs(coeff[1 : current_order + 1]))),
             high_tail_rms=float(np.linalg.norm(coeff[~low])),
             mode13_energy_fraction=float(
                 2 * abs(coeff[13]) ** 2 / np.linalg.norm(coeff) ** 2
@@ -282,7 +297,7 @@ def report_current(theta, radius, slope, signed, value):
     )
 
 
-def plot_candidate(path, curves, wall, theta, signed, far, change):
+def plot_candidate(path, curves, wall, theta, signed, trace, far, change):
     """Show the physical geometry and the obstruction after the best radial shift."""
     import matplotlib.pyplot as plt
 
@@ -315,19 +330,32 @@ def plot_candidate(path, curves, wall, theta, signed, far, change):
         )
         far_ax = fig.add_subplot(grid_spec[1, 1])
         scale = np.sqrt(np.mean(abs(far) ** 2))
-        far_ax.semilogy(
-            angle, abs(far) / scale, lw=1.2, color=ink, label="Original field"
-        )
-        far_ax.semilogy(
-            angle,
-            abs(change) / scale,
-            lw=1.2,
-            color=orange,
-            label="Change after insertion",
-        )
-        far_ax.set(ylabel="Relative magnitude", xlabel="Observation angle (degrees)")
-        far_ax.set_title("Scattered radiation at infinity", fontsize=12, loc="left")
-        far_ax.legend(frameon=False, fontsize=8, loc="center left")
+        if np.linalg.norm(change) < 1e-13 * np.linalg.norm(far):
+            wall_power = int(np.floor(np.log10(max(abs(trace)))))
+            far_ax.plot(angle, abs(trace) / (10.0**wall_power), color=orange, lw=1.2)
+            far_ax.set(
+                ylabel="Magnitude ($10^{" + str(wall_power) + "}$)",
+                xlabel="Angle around the insert (degrees)",
+            )
+            far_ax.set_title(
+                "Original wave on the stored boundary", fontsize=12, loc="left"
+            )
+        else:
+            far_ax.semilogy(
+                angle, abs(far) / scale, lw=1.2, color=ink, label="Original field"
+            )
+            far_ax.semilogy(
+                angle,
+                abs(change) / scale,
+                lw=1.2,
+                color=orange,
+                label="Change after insertion",
+            )
+            far_ax.set(
+                ylabel="Relative magnitude", xlabel="Observation angle (degrees)"
+            )
+            far_ax.set_title("Scattered radiation at infinity", fontsize=12, loc="left")
+            far_ax.legend(frameon=False, fontsize=8, loc="center left")
         for ax in [signed_ax, far_ax]:
             ax.set_xlim(0, 360)
             ax.set_xticks([0, 90, 180, 270, 360])
@@ -373,6 +401,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("record", nargs="?")
     parser.add_argument("--index", type=int, default=-1)
+    parser.add_argument("--current-order", type=int, default=13)
     parser.add_argument(
         "--current",
         action="store_true",
@@ -401,6 +430,7 @@ if __name__ == "__main__":
                     0.19 + 0.157 * j,
                     args.figure if j == len(args.nodes) - 1 else None,
                     args.current,
+                    args.current_order,
                 ),
                 flush=True,
             )

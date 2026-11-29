@@ -74,9 +74,15 @@ def dipole_slope(theta, z, k, native_coeff):
     )
 
 
-def experiment(owner_n, nt, ns, offsets, bands, solve_band=None, save=None):
+def experiment(
+    owner_n, nt, ns, offsets, bands, solve_band=None, save=None, record_file=None
+):
     record = json.loads(
-        (HERE / "counterexample_peripheral_exact_doublet_candidate.json").read_text()
+        (
+            Path(record_file)
+            if record_file
+            else HERE / "counterexample_peripheral_exact_doublet_candidate.json"
+        ).read_text()
     )[0]
     curves, insert, k, alpha = candidate_geometry(record, owner_n, 0.275)
     owners = np.concatenate([curve.points for curve in curves])
@@ -103,7 +109,14 @@ def experiment(owner_n, nt, ns, offsets, bands, solve_band=None, save=None):
     dip = np.array(
         [np.mean(u_guard * np.exp(-1j * m * t)) / special.j1(1.84) for m in (1, -1)]
     )
-    q = dipole_slope(t, inner.points, k, dip)
+    if record_file:
+        step = 1e-5 / k
+        xp, xm = inner.points + step * inner.normal, inner.points - step * inner.normal
+        q = ((incident(xp) - incident(xm)) + (evaluation(xp) - evaluation(xm)) @ mu) / (
+            2 * step
+        )
+    else:
+        q = dipole_slope(t, inner.points, k, dip)
     tests = basis(t, max(bands))
     # Zero mean of the admissible current is handled by omitting the constant
     # test. The constant source direction is checked explicitly as a null control.
@@ -226,6 +239,32 @@ def experiment(owner_n, nt, ns, offsets, bands, solve_band=None, save=None):
                 + single(1.84 / k * np.exp(1j * t), sites, k) @ weights
             )
             sv = linalg.svdvals(np.stack([guard.real, guard.imag]))
+
+            # At the new minimum, first-order radial motion removes the parallel
+            # component. Evaluate the moved physical curve from on/off-wall
+            # Green fields when the changes are small compared with clearance.
+            def corrected(z):
+                return (
+                    incident(z)
+                    + evaluation(z) @ (mu + response_sites @ weights)
+                    + single(z, sites, k) @ weights
+                )
+
+            r = abs(inner.points)
+            direction = np.exp(1j * t)
+            for _ in range(4):
+                z = r * direction
+                field = corrected(z)
+                dr = 1e-5 / k
+                grad = (
+                    corrected(z + dr * direction) - corrected(z - dr * direction)
+                ) / (2 * dr)
+                move = (field * grad.conjugate()).real / abs(grad) ** 2
+                move = np.clip(move, -eps * 0.08, eps * 0.08)
+                if max(abs(move)) < 1e-14:
+                    break
+                r -= move
+            radial = corrected(r * direction)
             stats = dict(
                 epsilon=eps,
                 band=b,
@@ -241,6 +280,9 @@ def experiment(owner_n, nt, ns, offsets, bands, solve_band=None, save=None):
                 ),
                 native_rms=float(np.sqrt(np.mean(abs(refined) ** 2))),
                 native_max=float(max(abs(refined))),
+                radial_rms=float(np.sqrt(np.mean(abs(radial) ** 2))),
+                radial_max=float(max(abs(radial))),
+                radial_motion=float(max(abs(r - abs(inner.points)))),
                 guard_rms=float(np.sqrt(np.mean(abs(guard) ** 2))),
                 guard_rank=float(sv[-1] / sv[0]),
             )
@@ -270,5 +312,11 @@ if __name__ == "__main__":
     p.add_argument("--bands", nargs="+", type=int, default=[3, 7, 11, 13])
     p.add_argument("--solve-band", type=int)
     p.add_argument("--save")
+    p.add_argument(
+        "--record",
+        help="Use this physical geometry and its own native conormal for the moment tests",
+    )
     a = p.parse_args()
-    experiment(a.owner_n, a.targets, a.sites, a.eps, a.bands, a.solve_band, a.save)
+    experiment(
+        a.owner_n, a.targets, a.sites, a.eps, a.bands, a.solve_band, a.save, a.record
+    )

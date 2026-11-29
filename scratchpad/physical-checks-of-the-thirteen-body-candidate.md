@@ -1,8 +1,23 @@
 # Checking the thirteen-body candidate against the actual one-wave data
 
-Take thirteen smooth obstacles surrounding an empty central region in the plane. Illuminate the assembly with one traveling plane wave of unit amplitude, wavenumber 12.092744389588 and direction angle \(0.38\pi/13\). The proposed competitor adds a detached central solid. All components have positive separation and the exteriors are connected. In this configuration the far field can change by only about **seven parts in ten billion**, even when the original total field has readily resolved nonzero values on the proposed surface.
+Take thirteen smooth obstacles surrounding an empty central region in the plane. Illuminate them with a traveling plane wave of unit amplitude, wavenumber 12.092744389588 and direction angle \(0.38\pi/13\). Add a detached solid of area 0.3154 in the middle. Exact equality of the far fields requires that the original total field vanish everywhere on this solid's boundary. Conversely, an exact zero there makes the original field solve both scattering problems. This gives a direct test on a specified curve.
 
-The [geometry and field plot](thirteen-body-counterexample-search.pdf) shows why this particular insertion fails. Even after choosing the radius separately on each ray, an oscillating component of the original complex field remains.
+Adjusting the thirteen surrounding walls and the central boundary reduced the RMS field on the inserted wall from \(9.23\times10^{-6}\) to \(3.73\times10^{-12}\). The original field still has RMS 2.994 on a circle inside the insert. Both quadratures remain appreciable. The computed zeros near the wall are isolated. [Geometry and boundary traces](single-wave-fitted-wall.pdf) · [Fitted boundary coefficients](counterexample_peripheral_band20_304_fit40.json)
+
+| Angular orders targeted on the surrounding obstacles | Original field RMS on the stored insert | Relative change of the far field |
+| --- | ---: | ---: |
+| Initial dipole tuning | \(9.23\times10^{-6}\) | \(7.11\times10^{-10}\) |
+| Current harmonics 1–13 | \(1.33\times10^{-8}\) | \(2.43\times10^{-11}\) |
+| Current harmonics 1–16 | \(6.93\times10^{-11}\) | At numerical precision |
+| Current harmonics 1–18, degree-18 insert | \(9.78\times10^{-12}\) | At numerical precision |
+| Same thirteen walls, degree-40 insert | \(5.48\times10^{-12}\) | At numerical precision |
+| Current harmonics 1–20, degree-40 insert | \(3.73\times10^{-12}\) | At numerical precision |
+
+We sought the radius minimizing the magnitude of the complex total field separately on each ray. The degree-40 inserts represent that graph more accurately. With orders 1–18 targeted, the signed error on the graph crossed zero 44 times. With orders 1–20 targeted, independent 304- and 348-node meshes located 52 zeros and found a nonzero Jacobian determinant of the real and imaginary field at every one. Harmonic 26 carries 99.43% of the remaining normal-current power. Targeting harmonic 26 on its own reduces its coefficient to numerical precision while raising the full complex wall RMS to 0.00110. At every stage the exterior remains connected and every component is separated by positive distance. [Angular checks and continuation records](counterexample_peripheral_shape_search.md)
+
+For the best printed wall, a rational spectral certificate puts the second Dirichlet eigenvalue strictly below \(k^2\) and the third strictly above. This rules out exact invisibility for that wall even if one changes all thirteen disjoint surrounding obstacles. Nevertheless, an exact double eigenvalue at \(k^2\) occurs on a smooth wall within physical Hausdorff distance \(5.319\times10^{-17}\) of it. That nearby wall supplies two interior modes at the required frequency. The exterior plane wave must still excite those modes with the correct boundary values all around the insert. The preceding order-18 fit gives the same strict exclusion and has a doublet within \(1.2931\times10^{-16}\). [Proof and rational certificate](exact-doublets-near-the-band16-and-band18-insertions.md)
+
+In a separate model we added 1,015 positive point scatterers near the central boundary. The RMS on its fitted curve fell to \(7.12\times10^{-15}\), comparable with numerical uncertainty. Each point models the leading response of a tiny sound-soft disk. Transferring the result to ordinary disks requires estimates for the remaining terms. [Point-scatterer model and checks](passive-satellite-collars-and-an-explicit-insertion.md)
 
 ## Two independent forward solvers
 
@@ -22,9 +37,9 @@ There is a separate rigorous result for this particular geometry. Within physica
 
 On the tuned shape, using 72, 96, 128 and 160 nodes per peripheral component, twice as many on the insert, and a different offset on each mesh gave relative differences \(7.113237,7.113235,7.113235,7.113237\) in units of \(10^{-10}\). A separate oversampled point-source solve with 112 sources per peripheral component gave \(7.11326\times10^{-10}\). These digits measure numerical reproducibility. No scattering error enclosure in interval arithmetic is asserted.
 
-For an exact match, Rellich's lemma and continuation through the connected common exterior would force the original total to vanish everywhere on the added wall. The first two stored shapes were optimized by moving the peripheral walls as well as the added wall. In the second fit the remaining signed error after radial minimization has about 95% of its squared norm in angular harmonic 13. The scattered wave and its prospective wall meet at isolated transverse zeros. Those observations motivate controlling that harmonic directly and checking what remains at other orders.
+In the second shape fit about 95% of the squared signed error after radial minimization was in harmonic 13. This motivated using the surrounding obstacles to cancel successive angular harmonics of the normal current of the native wave. [Initial geometry and measured residual](thirteen-body-counterexample-search.pdf)
 
-We then changed the surrounding shapes to cancel successive angular harmonics of the normal current. With orders 1–13 controlled, separate refinement gave a wall RMS of \(1.33\times10^{-8}\) and a relative far-field difference of \(2.43\times10^{-11}\). With orders 1–16 controlled, the wall RMS fell to about \(6.9\times10^{-11}\). For these tiny differences the solver also solves a separate outgoing problem forced by minus the native total on the inserted boundary and zero on all original boundaries. This avoids subtracting two order-one far fields. Evaluation of the native trace still carries numerical uncertainty. [Finite-band experiments and candidate coefficients](counterexample_peripheral_shape_search.md)
+For tiny far-field changes the solver also solves a separate outgoing problem forced by minus the native total on the inserted boundary and zero on all original boundaries. This avoids subtracting two order-one far fields. Evaluation of the native trace still carries numerical uncertainty. At order 18, both methods return relative differences of order \(10^{-15}\). The boundary traces in the table remain well above that scale.
 
 The following commands repeat the boundary integral checks from the repository root. Each uses one thread for the dense linear algebra.
 
@@ -32,4 +47,6 @@ The following commands repeat the boundary integral checks from the repository r
 OPENBLAS_NUM_THREADS=1 python scratchpad/counterexample_combined_layer_check.py scratchpad/counterexample_peripheral_shape_candidates.json --index 0
 OPENBLAS_NUM_THREADS=1 python scratchpad/counterexample_combined_layer_check.py scratchpad/counterexample_peripheral_shape_candidates.json --index 1
 OPENBLAS_NUM_THREADS=1 python scratchpad/counterexample_combined_layer_check.py scratchpad/counterexample_peripheral_exact_doublet_candidate.json --nodes 72 96 128 160
+OPENBLAS_NUM_THREADS=1 python scratchpad/counterexample_combined_layer_check.py scratchpad/counterexample_peripheral_band18_320_fit40.json --nodes 352 --current --current-order 18
+OPENBLAS_NUM_THREADS=1 python scratchpad/counterexample_combined_layer_check.py scratchpad/counterexample_peripheral_band20_304_fit40.json --nodes 368 --current --current-order 20
 ```
