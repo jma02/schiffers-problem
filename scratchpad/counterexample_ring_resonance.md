@@ -10,6 +10,8 @@ The numerical full complex far fields differ by approximately **\(1.49\times10^{
 
 ## Solving and checking the two exterior problems
 
+A separate point-source solver reproduced the far-field difference and resolved a peak of 135.516 for the original field on the added boundary. Its verification includes a short exact exclusion based solely on rotational symmetry and the size of the insertion. [Geometry and fields](corrugated-ring-comparison.pdf) · [Independent calculation and exact exclusion](independent-point-source-check-of-the-corrugated-ring.md)
+
 Each disk carries outgoing cylindrical harmonics, normalized by their Hankel values on that disk. Graf's addition formula gives the incident regular coefficients at every other center. The central noncircular wall equation is tested in Fourier modes of its polar angle. Both native and augmented problems use the original incoming plane wave. Direct sums of the outgoing waves check the wall traces at fresh angular nodes. The numerical search varied the mean radius first against the smallest singular value in the dipole symmetry sector, then against the full complex far-field difference. Here the geometry and wavenumber are frozen across the refinement rows. The 15 peripheral disks have local orders \(|m|\le44\).
 
 | Central order | Relative far-field difference | Maximum tested trace on augmented insert |

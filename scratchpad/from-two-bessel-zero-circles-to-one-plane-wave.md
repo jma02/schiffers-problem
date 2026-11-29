@@ -44,6 +44,10 @@ At \(t=1\) we independently solved the two exterior Dirichlet problems on the fi
 
 Run `OPENBLAS_NUM_THREADS=1 python scratchpad/counterexample_bessel_to_plane.py` from the repository. The script prints the held-out boundary values, the count of active bounds and four independent forward-solve refinements.
 
+We also took the endpoint coefficients as a new starting point, changed the training mesh to 149 angles and relaxed the coefficient limits from \((0.27,0.55)\) to \((0.36,0.72)\), then to \((0.48,0.90)\). After 85 evaluations at each stage, independent 400-source forward solves gave relative differences of 0.589 and 0.592. The largest held-out errors in the respective forward solves were \(1.3\times10^{-6}\) and \(2.9\times10^{-5}\).
+
+Starting instead from large consecutive Bessel zeros changes the continuation equations. The [high-root calculation](high-dipole-roots-and-the-plane-wave-endpoint.md) derives the limiting perturbation coefficients and identifies where their expansion loses uniformity before the plane-wave endpoint.
+
 ## What would certify a successful continuation?
 
 Suppose a sequence \(t_j\uparrow1\) produced two wall graphs converging in \(C^2\) to distinct smooth admissible obstacles. If their physical far-field differences tended to zero, continuity would give an exact plane-wave counterexample. One can prove the continuity by fixing an enclosing circle, using its outgoing Dirichlet-to-Neumann map and pulling each problem back to its limit domain. The coefficients converge in operator norm and the limiting exterior Dirichlet problems are invertible. One could also use one common outgoing ansatz with error estimates tending to zero in the full \(H^{1/2}\) trace norms of both walls. A small sampled residual at a single geometry supplies neither limit.
