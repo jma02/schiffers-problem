@@ -75,7 +75,7 @@ def matrix_block(x, curve, k, same=False):
 
 
 class Scattering:
-    def __init__(self, boundaries, k, alpha):
+    def __init__(self, boundaries, k, alpha, difference_data=None):
         self.boundaries = boundaries
         self.k = k
         self.alpha = alpha
@@ -89,10 +89,18 @@ class Scattering:
                 for target in boundaries
             ]
         )
-        weights = linalg.solve(matrix, -self.incident(positions), check_finite=False)
-        self.densities = np.split(
-            weights, np.cumsum([len(b.points) for b in boundaries[:-1]])
-        )
+        rhs = -self.incident(positions)
+        partitions = np.cumsum([len(b.points) for b in boundaries[:-1]])
+        if difference_data is None:
+            self.densities = np.split(
+                linalg.solve(matrix, rhs, check_finite=False), partitions
+            )
+        else:
+            weights = linalg.solve(
+                matrix, np.column_stack([rhs, difference_data]), check_finite=False
+            )
+            self.densities = np.split(weights[:, 0], partitions)
+            self.difference_densities = np.split(weights[:, 1], partitions)
 
     def incident(self, z):
         return np.exp(1j * self.k * (z * np.exp(-1j * self.alpha)).real)
@@ -103,10 +111,12 @@ class Scattering:
             u += matrix_block(z, curve, self.k) @ density
         return u
 
-    def far(self, t):
+    def far(self, t, densities=None):
         direction = np.exp(-1j * t[:, None])
         result = np.zeros(len(t), complex)
-        for curve, density in zip(self.boundaries, self.densities):
+        for curve, density in zip(
+            self.boundaries, self.densities if densities is None else densities
+        ):
             phase = np.exp(-1j * self.k * (direction * curve.points).real)
             factor = -1j * self.k * (1 + (direction * curve.normal).real)
             result += 0.25j * (phase * factor) @ (curve.weight * density)
@@ -136,7 +146,7 @@ def disk_check():
     return far_error, err
 
 
-def comparison(record, n, central_n, offset):
+def candidate_geometry(record, n, offset):
     # The numerical state defines the native radial walls and the extra wall.
     # Form the geometry here from its coefficients, independently of the fit.
     count = 13
@@ -169,26 +179,161 @@ def comparison(record, n, central_n, offset):
         ) / k
         return radii * np.exp(1j * theta)
 
+    return curves, insert, k, alpha
+
+
+def comparison(record, n, central_n, offset, figure_path=None, currents=False):
+    curves, insert, k, alpha = candidate_geometry(record, n, offset)
     base = Scattering(curves, k, alpha)
-    augmented = Scattering(
-        curves + [Boundary(insert(grid(central_n, offset + 0.113)))], k, alpha
-    )
+    central = Boundary(insert(grid(central_n, offset + 0.113)))
+    # The exact difference is an outgoing field with zero data on the shared
+    # owners and minus the native total on the new wall. This avoids subtracting
+    # two order-one far fields when the residual is very small.
+    difference_data = np.r_[
+        np.zeros(sum(len(c.points) for c in curves)), -base.total(central.points)
+    ]
+    augmented = Scattering(curves + [central], k, alpha, difference_data)
     theta = grid(1800, 0.327)
     far = base.far(theta)
     trace = base.total(insert(theta))
     guard = base.total(1.84 / k * np.exp(1j * theta))
     sv = linalg.svdvals(np.stack([guard.real, guard.imag]))
+    changed_far = augmented.far(theta) - far
+    forced_far = augmented.far(theta, augmented.difference_densities)
+    if figure_path or currents:
+        radial, slope, value = radial_minima(base, insert(theta), theta)
+        signed = (value * slope.conjugate()).imag / abs(slope)
+        if currents:
+            report_current(theta, radial, slope, signed, value)
+        if figure_path:
+            plot_candidate(
+                figure_path, curves, insert(theta), theta, signed, far, forced_far
+            )
     return dict(
         nodes=n,
         insert_nodes=central_n,
-        relative_far=float(
-            np.linalg.norm(augmented.far(theta) - far) / np.linalg.norm(far)
-        ),
+        relative_far=float(np.linalg.norm(changed_far) / np.linalg.norm(far)),
+        forced_relative_far=float(np.linalg.norm(forced_far) / np.linalg.norm(far)),
         wall_rms=float(np.sqrt(np.mean(abs(trace) ** 2))),
         wall_max=float(max(abs(trace))),
         guard_rms=float(np.sqrt(np.mean(abs(guard) ** 2))),
         phase_ratio=float(sv[-1] / sv[0]),
     )
+
+
+def radial_minima(base, wall, theta):
+    direction = np.exp(1j * theta)
+    radius = abs(wall)
+    step = 1e-5 / base.k
+    for _ in range(5):
+        value = base.total(radius * direction)
+        slope = (
+            base.total((radius + step) * direction)
+            - base.total((radius - step) * direction)
+        ) / (2 * step)
+        move = (value * slope.conjugate()).real / abs(slope) ** 2
+        if max(abs(move)) < 1e-14:
+            break
+        radius -= move
+    return radius, slope, value
+
+
+def report_current(theta, radius, slope, signed, value):
+    modes = np.fft.fftfreq(len(theta), 1 / len(theta))
+
+    def derivative(v):
+        return np.fft.ifft(1j * modes * np.fft.fft(v))
+
+    rp = derivative(radius).real
+    phase_prime = (slope.conjugate() * derivative(slope)).imag / abs(slope) ** 2
+    linear = (radius + rp**2 / radius) * abs(slope)
+    quadratic = rp / radius * phase_prime
+    current = linear * signed + quadratic * signed**2
+    direct = -(
+        value.conjugate()
+        * ((radius + rp**2 / radius) * slope - rp / radius * derivative(value))
+    ).imag
+    low = abs(modes) <= 13
+    coeff = np.fft.fft(current) / len(theta)
+    a, b, delta = linear.min(), max(abs(quadratic)), max(abs(current))
+    bound = (
+        2 * delta / (a + np.sqrt(a * a - 4 * b * delta))
+        if 4 * b * delta < a * a
+        else np.inf
+    )
+    print(
+        "radial-minimum normal current",
+        dict(
+            mean=float(current.mean()),
+            peak=float(delta),
+            linear_min=float(a),
+            quadratic_max=float(b),
+            implied_trace_bound=float(bound),
+            actual_trace_peak=float(max(abs(value))),
+            free_trace_rms=float(np.sqrt(np.mean(abs(value) ** 2))),
+            zero_crossings=int(np.count_nonzero(signed * np.roll(signed, 1) < 0)),
+            normal_flux_check=float(max(abs(direct - current))),
+            high_tail_rms=float(np.linalg.norm(coeff[~low])),
+            mode13_energy_fraction=float(
+                2 * abs(coeff[13]) ** 2 / np.linalg.norm(coeff) ** 2
+            ),
+        ),
+        flush=True,
+    )
+
+
+def plot_candidate(path, curves, wall, theta, signed, far, change):
+    """Show the physical geometry and the obstruction after the best radial shift."""
+    import matplotlib.pyplot as plt
+
+    angle = np.rad2deg(theta)
+    ink, teal, orange = "#263d4c", "#007669", "#ab4e29"
+    with plt.rc_context(
+        {"font.size": 10, "axes.spines.top": False, "axes.spines.right": False}
+    ):
+        fig = plt.figure(figsize=(10.1, 4.9), layout="constrained")
+        grid_spec = fig.add_gridspec(2, 2, width_ratios=[1, 1.32])
+        geometry = fig.add_subplot(grid_spec[:, 0], aspect="equal")
+        for curve in curves:
+            geometry.fill(curve.points.real, curve.points.imag, color=ink)
+        geometry.fill(wall.real, wall.imag, color="#c4e4db", edgecolor=teal)
+        geometry.text(0, 0, "added\nsolid", ha="center", va="center", color=ink)
+        geometry.set(
+            xlim=(-1.28, 1.28), ylim=(-1.28, 1.28), xlabel="$x_1$", ylabel="$x_2$"
+        )
+        geometry.set_title("Thirteen surrounding obstacles", fontsize=12, loc="left")
+        signed_ax = fig.add_subplot(grid_spec[0, 1])
+        signed_ax.axhline(0, color=ink, lw=0.6)
+        power = int(np.floor(np.log10(max(abs(signed)))))
+        signed_ax.plot(angle, signed / (10.0**power), lw=1.2, color=teal)
+        signed_ax.set(
+            ylabel="Signed field ($10^{" + str(power) + "}$)",
+            xlabel="Angle around the insert (degrees)",
+        )
+        signed_ax.set_title(
+            "Field left after moving the wall along each ray", fontsize=12, loc="left"
+        )
+        far_ax = fig.add_subplot(grid_spec[1, 1])
+        scale = np.sqrt(np.mean(abs(far) ** 2))
+        far_ax.semilogy(
+            angle, abs(far) / scale, lw=1.2, color=ink, label="Original field"
+        )
+        far_ax.semilogy(
+            angle,
+            abs(change) / scale,
+            lw=1.2,
+            color=orange,
+            label="Change after insertion",
+        )
+        far_ax.set(ylabel="Relative magnitude", xlabel="Observation angle (degrees)")
+        far_ax.set_title("Scattered radiation at infinity", fontsize=12, loc="left")
+        far_ax.legend(frameon=False, fontsize=8, loc="center left")
+        for ax in [signed_ax, far_ax]:
+            ax.set_xlim(0, 360)
+            ax.set_xticks([0, 90, 180, 270, 360])
+            ax.grid(axis="y", alpha=0.16)
+        fig.savefig(path, bbox_inches="tight")
+        plt.close(fig)
 
 
 def check_wall_fits(path, nodes):
@@ -228,6 +373,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("record", nargs="?")
     parser.add_argument("--index", type=int, default=-1)
+    parser.add_argument(
+        "--current",
+        action="store_true",
+        help="Check the mean-free normal current on the radially minimized graph",
+    )
+    parser.add_argument(
+        "--figure", help="Plot the last mesh of the supplied thirteen-body geometry"
+    )
     parser.add_argument("--nodes", nargs="+", type=int, default=[48, 72, 96, 128])
     parser.add_argument(
         "--wall-fits", help="JSON archive of crossing and nested endpoint fits"
@@ -240,4 +393,14 @@ if __name__ == "__main__":
         data = json.loads(Path(args.record).read_text())
         record = data[args.index] if isinstance(data, list) else data
         for j, n in enumerate(args.nodes):
-            print(comparison(record, n, 2 * n, 0.19 + 0.157 * j), flush=True)
+            print(
+                comparison(
+                    record,
+                    n,
+                    2 * n,
+                    0.19 + 0.157 * j,
+                    args.figure if j == len(args.nodes) - 1 else None,
+                    args.current,
+                ),
+                flush=True,
+            )

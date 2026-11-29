@@ -15,39 +15,72 @@ from counterexample_peripheral_shapes import Model, kernels, incident
 
 
 class Bordered(Model):
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, adapt_sources=False, oversample=1, **kwargs):
         super().__init__(*args, **kwargs)
+        self.adapt_sources = adapt_sources
+        self.test_n = self.owner_n * oversample
+        self.source_ratio = kwargs.get("source_ratio", 0.60)
+        self.source_t = phys.grid(self.owner_n, 0.69)
+        self.source_B = phys.polar_basis(self.source_t, self.degree)
+        if oversample > 1:
+            tt = phys.grid(self.test_n, kwargs.get("owner_offset", 0.21))
+            self.B = phys.polar_basis(tt, self.degree)
+            self.owner_rad = np.exp(1j * tt)
+        self.test_modes = (
+            np.rint(np.fft.fftfreq(self.owner_n) * self.owner_n).astype(int)
+            % self.test_n
+        )
         c = phys.CENTERS
-        self.channel = np.repeat(np.column_stack((c, c.conj())), self.owner_n, axis=0)
+        self.channel = np.repeat(np.column_stack((c, c.conj())), self.test_n, axis=0)
         self.P = self.projection @ self.guard_kernel
         self.guard_inc = self.projection @ incident(self.guard_z)
+
+    def test(self, A):
+        if self.test_n == self.owner_n:
+            return A
+        shaped = A.reshape((phys.COUNT, self.test_n) + A.shape[1:])
+        F = np.fft.fft(shaped, axis=1) / self.test_n
+        return F[:, self.test_modes].reshape((self.owner_n * phys.COUNT,) + A.shape[1:])
 
     def evaluate(self, x):
         if self.last is not None and np.array_equal(x, self.last):
             return
         self.last = x.copy()
         m = x[: self.outer].reshape(phys.COUNT, self.width)
+        if self.adapt_sources:
+            sr, _ = self.points(m, self.source_B, np.exp(1j * self.source_t))
+            cc = np.repeat(phys.CENTERS, self.owner_n)
+            self.sources = cc + self.source_ratio * (sr - cc)
+            self.guard_kernel = kernels(self.guard_z, self.sources)
+            self.P = self.projection @ self.guard_kernel
         owner, dr = self.points(m, self.B, self.owner_rad)
         od = np.tile(self.owner_rad, phys.COUNT)
         A, dA = kernels(owner, self.sources, od)
         wave = incident(owner)
         if self.reference_guard is None:
             self.reference_guard = (
-                self.P @ lu_solve(lu_factor(A), -wave) + self.guard_inc
+                self.P @ lu_solve(lu_factor(self.test(A)), -self.test(wave))
+                + self.guard_inc
             )
-        H = np.block([[A, self.channel], [self.P, np.zeros((2, 2), complex)]])
+        H = np.block(
+            [
+                [self.test(A), self.test(self.channel)],
+                [self.P, np.zeros((2, 2), complex)],
+            ]
+        )
         lu = lu_factor(H)
-        f = lu_solve(lu, np.r_[-wave, self.reference_guard - self.guard_inc])
+        f = lu_solve(lu, np.r_[-self.test(wave), self.reference_guard - self.guard_inc])
         weights, loads = f[:-2], f[-2:]
         grad = (
             1j * phys.K * np.real(od * np.exp(-1j * phys.ALPHA)) * wave + dA @ weights
         )
-        rhs = np.zeros((len(f), self.outer), complex)
+        self.wallpoint_error = max(abs(wave + A @ weights + self.channel @ loads))
+        rhs = np.zeros((len(wave), self.outer), complex)
         for j in range(phys.COUNT):
-            rows = slice(j * self.owner_n, (j + 1) * self.owner_n)
+            rows = slice(j * self.test_n, (j + 1) * self.test_n)
             cols = slice(j * self.width, (j + 1) * self.width)
             rhs[rows, cols] = -(grad[rows] * dr[j])[:, None] * self.B
-        df = lu_solve(lu, rhs)
+        df = lu_solve(lu, np.vstack((self.test(rhs), np.zeros((2, self.outer)))))
         dw, dloads = df[:-2], df[-2:]
         radius = (phys.FIRST_DIPOLE + self.wall_basis @ x[self.outer :]) / phys.K
         z = radius * self.rad
