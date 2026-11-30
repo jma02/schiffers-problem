@@ -2,13 +2,21 @@
 
 Appendix A of the [short paper](../finite_list_short.pdf) gives three planar tests. Run the commands from the repository root. The reference environment used Python 3.11, NumPy 2.4.2, SciPy 1.17.0 and Matplotlib 3.10.8.
 
+## One incident wave and full angular coverage
+
+```sh
+python numerics/finite_list_measurement.py
+```
+
+The opening figure draws a continuous receiver circle and plots the real and imaginary far-field amplitudes of the radius-0.45 disk for one plane wave. The script also prints the range-corrected scattered field at distances 10, 100 and 1,000 along the marked 60-degree ray so its approach to the far field can be checked.
+
 ## Disk and resonant annulus
 
 ```sh
 python numerics/finite_list_disks.py
 ```
 
-This regenerates Figure 5, solves for the resonant outer radius and prints the exterior amplitude bound, the RMS field on the outer wall and the relative far-field difference at four angular cutoffs. It checks the finest-cutoff RMS values against direct evaluation at 2,048 angles. The uniform exterior bound follows analytically in the paper.
+This regenerates the two disk-test panels, solves for the resonant outer radius and prints the exterior amplitude bound, the RMS field on the outer wall and the relative far-field difference at four angular cutoffs. It checks the finest-cutoff RMS values against direct evaluation at 2,048 angles. The uniform exterior bound follows analytically in the paper.
 
 ## Two obstacles compared with three
 
@@ -18,4 +26,4 @@ python numerics/finite_list_insert.py --verify 1400 1900 2400
 python numerics/finite_list_insert.py --verify 1680 2100 2580 --adapt
 ```
 
-The first command draws Figure 6 from the [stored geometry and incident wave](../scratchpad/counterexample_direct_far_candidate.json). The second recomputes the refinement table. In the output, the `independent` record's `relative_far_rms` and `wall_rms` give the two reported columns. The third command repeats the far-field calculation with a different boundary parametrization. Its final `far_relative` is the cross-check quoted below the table. The forward solves keep the geometry fixed and use dense complex matrices. The [original fit](../scratchpad/counterexample_direct_far_control.md) describes how the parameters were chosen.
+The first command draws the full geometry and central detail from the [stored geometry and incident wave](../scratchpad/counterexample_direct_far_candidate.json). The second recomputes the refinement table. In the output, the `independent` record's `relative_far_rms` and `wall_rms` give the two reported columns. The third command repeats the far-field calculation with a different boundary parametrization. Its final `far_relative` is the cross-check quoted below the table. The forward solves keep the geometry fixed and use dense complex matrices. The [original fit](../scratchpad/counterexample_direct_far_control.md) describes how the parameters were chosen.

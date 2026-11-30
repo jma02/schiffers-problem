@@ -50,10 +50,31 @@ field \(U_D\) vanishes on the wall. It satisfies
  U_D(x)=e^{ikd\cdot x}+w_D(x),\qquad
  (\Delta+k^2)U_D=0\ \text{in }E_D,\qquad U_D|_{\partial D}=0
 \]
-where \(w_D\) is the outgoing scattered field. Its far field \(F_D\) is the
-coefficient of \(r^{-(n-1)/2}e^{ikr}\) in \(w_D(r\theta)\) for
-\(\theta\in\sphere\). One measurement gives this complex coefficient for
-every \(\theta\).
+where \(w_D\) is the outgoing scattered field. Imagine receivers surrounding
+the obstacle in every direction (Figure~\ref{fig:measurement}). A receiver at
+\(x=r\theta\) records the complex total field. Subtracting the known incident
+wave gives \(w_D(r\theta)\). As the wave travels outward, its amplitude decays
+and its phase advances. Correcting for both effects gives its \emph{far field},
+\[
+ F_D(\theta)=\lim_{r\to\infty} r^{(n-1)/2}e^{-ikr}\,w_D(r\theta).
+\]
+One measurement means one fixed incident direction \(d\) and wavenumber \(k\).
+The data are the function \(\theta\mapsto F_D(\theta)\). Its modulus tells
+how strongly the obstacle scatters toward each receiver, and its argument
+gives the phase relative to the outgoing wave \(e^{ikr}\).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{numerics/finite_list_measurement.pdf}
+\caption{Parallel wavefronts travel toward the disk from the left. The
+whole circle represents receivers in every direction (a sphere in three
+dimensions). The dots show a few positions and the radius is schematic.
+At right is the far field for a disk of radius \(9/20\) at \(k=1\).
+Along the marked \(60^\circ\) ray, the range-corrected reading at \(r=10\)
+is \(-0.7504+0.1379i\). Its far-field limit is \(-0.7552+0.1325i\),
+shown by the two points on the curves.}
+\label{fig:measurement}
+\end{figure}
 
 We take \(D\) to be a nonempty compact set equal to the closure of its
 interior, with connected exterior. Locally the wall is a one-sided
@@ -742,8 +763,9 @@ Chapter~10, Bessel Functions.
 \section{Numerical experiments}\label{sec:numerics}
 
 \subsection*{When does the area bound certify uniqueness?}
-Illuminate the disk \(D_a=\{|x|\le a\}\), \(a=9/20\), by \(e^{ix_1}\) at
-\(k=1\). With \(c_m(a)=J_m(a)/H_m^{(1)}(a)\), its outgoing scattered field is
+Figure~\ref{fig:measurement} uses the disk
+\(D_a=\{|x|\le a\}\), \(a=9/20\), illuminated by \(e^{ix_1}\) at \(k=1\).
+With \(c_m(a)=J_m(a)/H_m^{(1)}(a)\), its outgoing scattered field is
 \[
  w_a(r,\theta)=-\sum_{m=0}^\infty (2-\delta_{m0})i^m
        c_m(a)H_m^{(1)}(r)\cos(m\theta).
@@ -809,7 +831,8 @@ We solved the exterior Dirichlet problem separately for each configuration
 using a combined-field boundary integral equation with logarithmic
 quadrature. For the two- and three-component far fields \(F_2,F_3\),
 the middle column reports \(\|F_3-F_2\|_2/\|F_2\|_2\) sampled at 1,321
-uniform observation angles. The last column measures the RMS total field
+uniform observation angles around the full receiver circle of
+Figure~\ref{fig:measurement}. The last column measures the RMS total field
 of the two-component obstacle at 1,009 points uniformly spaced in the
 angular parametrization of the proposed oval wall.
 \begin{center}
