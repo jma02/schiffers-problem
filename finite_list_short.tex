@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1.05in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage{microtype,tikz}
+\usepackage{microtype,tikz,graphicx}
 \usetikzlibrary{arrows.meta,positioning}
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage{float,needspace,placeins}
@@ -119,7 +119,9 @@ to different fields. Adding their volumes would then count some of the
 same space twice. The main step is to follow a sequence of comparisons
 and construct \emph{one matching obstacle} with a different chamber for
 every step. Once those chambers sit in one field they are disjoint,
-and the volume and spectral estimates apply to all of them at once.
+and the volume and spectral estimates apply to all of them at once. Appendix~\ref{sec:numerics}
+illustrates the resulting bound and compares two computed patterns that
+are close at a single incidence.
 
 \subsection*{A bound in terms of the data}
 All candidates have the same unbounded chamber, denoted by \(\A_F\).
@@ -713,6 +715,9 @@ common fluid side there lies in \(G\), so \(q\in C\), as required.
 \bibitem{CS} D. Colton and B. D. Sleeman,
 \href{https://doi.org/10.1093/imamat/31.3.253}{Uniqueness theorems for the inverse problem of acoustic scattering},
 \emph{IMA J. Appl. Math.} \textbf{31} (1983), 253--259.
+\bibitem{DLMF} F. W. J. Olver et al., eds.,
+\href{https://dlmf.nist.gov/10}{NIST Digital Library of Mathematical Functions},
+Chapter~10, Bessel Functions.
 \bibitem{Gintides} D. Gintides,
 \href{https://doi.org/10.1088/0266-5611/21/4/001}{Local uniqueness for the inverse scattering problem in acoustics via the Faber--Krahn inequality},
 \emph{Inverse Problems} \textbf{21} (2005), 1195--1205.
@@ -732,4 +737,97 @@ common fluid side there lies in \(G\), so \(q\in C\), as required.
 \href{https://doi.org/10.1090/S0002-9939-03-07363-5}{Local uniqueness for the fixed energy fixed angle inverse problem in obstacle scattering},
 \emph{Proc. Amer. Math. Soc.} \textbf{132} (2004), 1351--1354.
 \end{thebibliography}
+\clearpage
+\appendix
+\section{Numerical experiments}\label{sec:numerics}
+
+\subsection*{When does the area bound certify uniqueness?}
+Illuminate the disk \(D_a=\{|x|\le a\}\), \(a=9/20\), by \(e^{ix_1}\) at
+\(k=1\). With \(c_m(a)=J_m(a)/H_m^{(1)}(a)\), its outgoing scattered field is
+\[
+ w_a(r,\theta)=-\sum_{m=0}^\infty (2-\delta_{m0})i^m
+       c_m(a)H_m^{(1)}(r)\cos(m\theta).
+\]
+Figure~\ref{fig:disk-tests} compares the sampled maximum of \(|w_a|\) with
+an upper bound valid at every angle. For \(r\ge a\), Nicholson's integral
+gives \(|H_m^{(1)}(r)|\le|H_m^{(1)}(a)|\) and
+\(|H_0^{(1)}(r)|\le|H_{1/2}^{(1)}(r)|=\sqrt{2/(\pi r)}\).
+Using \(|c_0(a)|\le1\) for the zeroth term and
+\(|J_m(a)|\le(a/2)^m/m!\) for the others \cite[\S\S10.9, 10.16]{DLMF} gives
+\[
+ |w_a(r,\theta)|\le \sqrt{2/(\pi r)}+2(e^{a/2}-1)<0.966
+ \qquad (r\ge3).
+\]
+The incident amplitude is one, so \(|x|>3\) belongs to the unbounded
+nonzero chamber. Hence \(|H_F|\le9\pi\approx28.27<2v_1\approx36.34\).
+Corollary~\ref{cor:bound} certifies uniqueness among all admissible shapes.
+
+\subsection*{Does a resonant gap produce a second candidate?}
+Keep \(a=9/20\) and choose \(b=3.97032583448\ldots\) to satisfy
+\(J_1(b)Y_1(a)-Y_1(b)J_1(a)=0\). The annulus \(a<r<b\) has two Dirichlet
+modes at \(k=1\), with angular factors \(\cos\theta\) and \(\sin\theta\).
+For the incident cylindrical dipole \(J_1(r)e^{i\theta}\), both disks have
+the same nonzero outgoing coefficient \(-c_1(a)=-c_1(b)\). The inner disk's
+total field then vanishes on the outer circle.
+
+The prescribed plane wave also excites other angular orders. Its
+root-mean-square (RMS) total field on the outer circle is \(0.935192\),
+and the relative far-field difference \(\|F_b-F_a\|_2/\|F_a\|_2\) is
+\(2.218305\). Cutoffs at orders 12 and 24 agree to the six decimals shown.
+The gap supports two modes, yet the plane wave detects the larger disk.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.98\linewidth]{numerics/finite_list_disks.pdf}
+\caption{The left panel shows the maximum over 1,025 angles on a half-circle (the field is
+symmetric), using orders through 24. The dot marks the bound at \(r=3\).
+The right panel shows the field on the proposed outer wall for each illumination.}
+\label{fig:disk-tests}
+\end{figure}
+
+\clearpage
+\subsection*{How close can two different obstacles look?}
+Theorem~\ref{thm:main} counts exact matches. To see the scale of a
+discrepancy for one plane wave, compare the two surrounding solids in
+Figure~\ref{fig:numerical-insert} with the same solids plus the central
+oval. The oval has area \(3.1424\), about \(1.27\) times the lower bound
+\(2v_k\) on chamber area at the chosen wavenumber \(k=3.8317059703\).
+We adjusted the surrounding walls and incident angle to reduce the
+far-field difference, then fixed the geometry and the unit-amplitude
+wave at angle \(4.0622053449\) radians for the following computations.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{numerics/finite_list_insert.pdf}
+\caption{The two surrounding solids and the additional oval. The detail
+shows the proposed change to the obstacle at the center. Both configurations
+have passages from the central fluid to infinity.}
+\label{fig:numerical-insert}
+\end{figure}
+
+We solved the exterior Dirichlet problem separately for each configuration
+using a combined-field boundary integral equation with logarithmic
+quadrature. For the two- and three-component far fields \(F_2,F_3\),
+the middle column reports \(\|F_3-F_2\|_2/\|F_2\|_2\) sampled at 1,321
+uniform observation angles. The last column measures the RMS total field
+of the two-component obstacle at 1,009 points uniformly spaced in the
+angular parametrization of the proposed oval wall.
+\begin{center}
+\begin{tabular}{rcc}
+Nodes per surrounding wall & Relative far-field difference & RMS on oval \\
+\hline
+1,400 & \(3.48\times10^{-6}\) & 0.04283 \\
+1,900 & \(4.28\times10^{-6}\) & 0.04263 \\
+2,400 & \(4.54\times10^{-6}\) & 0.04265
+\end{tabular}
+\end{center}
+A different boundary parametrization at 2,580 nodes gave
+\(4.53\times10^{-6}\). For the computed patterns, their midpoint is
+within \(2.3\) parts per million of each, measured relative to the RMS
+of \(F_2\). Exact agreement would require the original total field to
+vanish on the entire oval. Its computed wall RMS is about 0.043 for
+unit incident amplitude. The reported discrepancies are numerical estimates
+based on mesh refinement. The
+\href{https://github.com/jma02/schiffers-problem/tree/main/numerics}{reproduction
+scripts and frozen geometry} accompany the figures and table.
 \end{document}
