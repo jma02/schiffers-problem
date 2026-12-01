@@ -1,6 +1,7 @@
 """Planar sound-soft scattering by the opening figure's obstacle at k=1."""
 
 from functools import cache
+from pathlib import Path
 
 import numpy as np
 from scipy.linalg import lstsq
@@ -53,6 +54,63 @@ def _wall_residual(boundary, sources, weights):
     return np.max(np.abs(np.exp(1j * wall[:, 0]) + _green(wall, sources) @ weights))
 
 
+def ring_experiment(angles, reference):
+    """Convert complex pressure samples on one enclosing circle to the far field."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    radius = 2.0
+    sources, weights = _setup_solution()
+    counts = [5, 9, 17, 33]
+    errors = []
+    for count in counts:
+        theta = _angles(count, 0)
+        sensors = radius * np.column_stack((np.cos(theta), np.sin(theta)))
+        incident = np.exp(1j * sensors[:, 0])
+        total = incident + _green(sensors, sources) @ weights
+        # Odd sensor counts give one unambiguous symmetric band of Fourier orders.
+        orders = np.arange(-(count // 2), count // 2 + 1)
+        trace_modes = np.fft.fftshift(np.fft.fft(total - incident)) / count
+        order = np.abs(orders)
+        outgoing = trace_modes / hankel1(order, radius)
+        far_modes = np.sqrt(2 / np.pi) * np.exp(-1j * np.pi * (order / 2 + 0.25)) * outgoing
+        recovered = np.exp(1j * np.outer(angles, orders)) @ far_modes
+        errors.append(np.max(np.abs(recovered - reference)))
+        print(f"{count:2d} receivers at r=2: maximum complex far-field error {errors[-1]:.4e}")
+        if count == 9:
+            display_angles, display_total, display_recovered = theta, total, recovered
+
+    assert np.all(np.diff(errors) < 0) and errors[-1] < 1e-10
+    teal, rust = "#20576B", "#994F28"
+    with plt.rc_context({"font.family": "STIXGeneral", "mathtext.fontset": "stix",
+                         "font.size": 9, "pdf.fonttype": 42}):
+        fig, (raw, far) = plt.subplots(1, 2, figsize=(6.35, 2.12), layout="constrained")
+        raw.plot(np.rad2deg(display_angles), display_total.real, "o", ms=4,
+                 color=teal, label=r"$t=0$")
+        raw.plot(np.rad2deg(display_angles), display_total.imag, "s", ms=3.8,
+                 mfc="none", color=rust, label=r"$t=T/4$")
+        raw.set(title="Nine microphones at radius 2", ylabel="Total pressure", ylim=(-1.5, 1.5))
+        raw.legend(loc="lower left", ncol=2, frameon=False, handletextpad=0.2)
+        for values, color, style, name in [(reference.real, teal, "-", "Real"),
+                                           (reference.imag, rust, "--", "Imaginary")]:
+            far.plot(np.rad2deg(angles), values, color=color, ls=style, label=name)
+        marks = np.arange(0, len(angles) - 1, 48)
+        for values in (display_recovered.real, display_recovered.imag):
+            far.scatter(np.rad2deg(angles[marks]), values[marks], s=15,
+                        facecolors="none", edgecolors="black", linewidths=0.6, zorder=3)
+        far.set(title="Far field recovered from the ring", ylabel="Far-field value",
+                ylim=(-1.1, 0.45))
+        far.legend(loc="center right", frameon=False, handlelength=1.6)
+        for axis in (raw, far):
+            axis.set(xlim=(-7, 365), xticks=[0, 90, 180, 270, 360],
+                     xlabel="Listening angle (degrees)")
+            axis.spines[["top", "right"]].set_visible(False)
+        fig.savefig(Path(__file__).with_name("finite_list_ring.pdf"),
+                    metadata={"CreationDate": None, "ModDate": None})
+        plt.close(fig)
+
+
 def main():
     angles = np.linspace(0, 2 * np.pi, 721)
     solution = _setup_solution()
@@ -90,6 +148,7 @@ def main():
     disk_error = np.max(np.abs(_far_field(angles, *disk) - disk_exact))
     print(f"Maximum error against the analytic disk pattern: {disk_error:.3e}")
     assert disk_error < 1e-11
+    ring_experiment(angles, pattern)
 
 
 if __name__ == "__main__":

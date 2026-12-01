@@ -13,6 +13,8 @@ In the opening figure the plane travels from left to right at wavenumber 1. The 
 
 The disk has radius 0.45 and the wavenumber is 1. The incident and scattered pressure snapshots use the same source phase and scale. The angular plot gives the real and imaginary parts of the far field around the entire disk. [Fields and angular pattern](finite_list_measurement.pdf)
 
+The second script also puts 5, 9, 17, or 33 microphones at radius 2 around the opening figure's obstacle. After subtracting the incident pressure, it expands the ring samples in angular Fourier modes and propagates them outward. With nine microphones the largest error against the point-source far field at 721 angles is about 0.0000029. [Pressure readings on a finite ring and the recovered far field](finite_list_ring.pdf)
+
 Along the disk's 60-degree ray the numerical pressure peaks approach those predicted from its single far-field coefficient. The first script checks the complex relative error at the plotted radii between 10 and 20. [Experiment setup and pressure along one ray](finite_list_setup.pdf)
 
 At the marked 60-degree receiver, two samples a quarter period apart recover the real and imaginary parts of the total field. The script prints both the total and incident fields at distance 10 and the corrected scattered readings at distances 10, 100 and 1,000. It checks the time samples, sound-soft wall condition, angular cutoff and far-field normalization. [One receiver through a cycle and at increasing distances](finite_list_range.pdf)
