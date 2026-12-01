@@ -1,0 +1,33 @@
+# A cut inequality for the phase of the measured Cauchy data
+
+The two quadratures of one traveling plane give a scalar test on every measurable part of an auxiliary surface. It can reject an entire interval of buried fillings without computing their resonant eigenfunctions. Its limitation at the resonant wall itself is explicit.
+
+Let \(Q\) have smooth connected boundary \(\Gamma\), with smooth possible fillings bracketed by \(L\subseteq K\subseteq P\Subset Q\). The empty lower endpoint is allowed. Assume the fluids are connected and \(k^2<\lambda_1^D(Q\setminus L)\). Use the trace \(f\) and outward derivative \(g\) of the **same physical total** on \(\Gamma\). A verified continuation from the unbounded common fluid must supply those data for every filling under test. Other obstacles may be present outside the guard.
+
+Let \(T_J\) map Dirichlet values on \(\Gamma\) to their outward derivatives for the Helmholtz problem on \(Q\setminus J\) with zero inner trace. Compute the kernel \(B(x,y)\) of \(T_P-T_L\) and the functions
+\[
+ c(x)=\operatorname{Im}\{\overline{f(x)}[g-T_L f](x)\},\qquad
+ m(x,y)=\operatorname{Im}\{\overline{f(x)}f(y)\}.
+\]
+Every compatible filling obeys, for every measurable \(E\subseteq\Gamma\),
+\[
+ \int_E c\ \le\int_{E\times E^c} B(x,y)\,[m(x,y)]_+\,dS_xdS_y,
+ \qquad \int_\Gamma c=0. \tag{1}
+\]
+The complementary cut gives the lower bound. This works when the trace phases cover the whole circle. On a finite partition of the surface, integrate the capacities \(B[m]_+\) over each ordered pair of cells and use the measured integrals of \(c\) as balances. One finite network flow test checks all unions of cells. A failed cut certifies exclusion. [Gale's finite network feasibility theorem](https://msp.org/pjm/1957/7-2/pjm-v7-n2-s.pdf#page=45)
+
+**Proof.** Write \(A=T_K-T_L\). Each difference kernel is smooth on the smooth report, including at the diagonal, since the operators coincide in a collar and the inner boundaries are separated from the report. Equivalently, factor the correction through a disjoint smooth interior surface. Green reciprocity gives symmetry. For nonnegative outer data the lift on the smaller solid is nonnegative by the first eigenvalue inequality. Subtract the two lifts on the common fluid. The difference has nonnegative inner values and zero outer value, hence nonpositive outward derivative there. This proves \(A(x,y)\ge0\) and the same comparison for \(P,K\) gives \(A(x,y)\le B(x,y)\). In an actual filling, \(c(x)=\int A(x,y)m(x,y)\,dS_y\). Antisymmetry cancels the integral over \(E\times E\) exactly, giving (1).
+
+The cuts characterize exactly what this scalar current can certify using **only** kernel symmetry and the pointwise kernel interval. Indeed consider all symmetric measurable \(A=B a\) with \(0\le a\le1\). Their possible currents form a weak-star compact convex set in \(L^\infty(\Gamma)\), by weak-star compactness on the product and continuity of the integral map against \(L^1\) tests. At a bounded real test \(w\) its support function is
+\[
+  \tfrac12\int_{\Gamma^2} B(x,y)[(w(x)-w(y))m(x,y)]_+\,dS_xdS_y.
+\]
+The extremizing indicator is symmetric. Integrate (1) over the superlevel cuts of \(w\), using the zero total to subtract a constant. The result is exactly this support bound by layer cake and antisymmetry. Truncation gives all \(L^1\) tests, and convex separation gives the converse.
+
+**An exact check on the cut.** With unit capacities and four patches carrying phases \((1,i,1,i)\), the proposed currents \((7,-7,1,-1)/4\) have zero sum and each lies strictly within its individual signed capacity range. But patches 1 and 4 together have current \(3/2\), while their only positive edge to the complement has capacity 1. The joint test rejects them. This is a finite transfer model.
+
+There is also an obstruction using the actual plane. In two dimensions take \(Q=B_R\), \(L=\varnothing\), \(P=B_a\), \(0<a<R\), and \(\pi/2<kR<j_{0,1}\). The free total gives \(f(\theta)=e^{ikR\cos\theta}\) and \(g=T_Lf\). There is a *strictly positive* smooth symmetric kernel \(0<A<B\) with \(Af=0\). The three values at \(0,\pi,\pi/2\) enclose zero strictly in their triangle. Average \(f\) against strictly positive densities proportional to \(e^{M\cos(\theta-\theta_j)}\), one for each angle, with \(M\) large and mass one. The three averages still enclose zero, so a positive convex combination supplies a strictly positive smooth \(h\) with \(\int hf=0\). The kernel \(B\) is strictly positive everywhere. Indeed the empty-disk Poisson kernel is positive on the inner circle for every outer source point, and transfer of those positive inner values across the annulus gives a strictly positive outer conormal difference by the boundary point lemma. Compactness permits \(A=\epsilon h(x)h(y)<B\). Thus every cut and even the full two-column relation pass in this kernel model. An actual nonempty soft filling reproducing the free total would have the nowhere-zero plane on its boundary by Rellich and continuation, which is impossible. This identifies the missing geometric realization even with the prescribed illumination and strict pointwise positivity.
+
+**Scope at a minimal pair.** For a strictly buried replacement the guard can lie inside the varying component, wherever the common exterior branch reaches its whole report. A guard containing a whole resonant discrepancy chamber in \(Q\setminus L\) necessarily fails the strict eigenvalue hypothesis by domain monotonicity. At the exposed Dirichlet wall itself \(f=0\) also makes the current identically zero. For an attached or crossing configuration (1) applies only to a separately localized filling with a certified report and bracket. The minimal-pair theorem supplies neither for both crossing owners. A proof of unrestricted uniqueness still needs a geometric constraint on the interior response at resonance or a proof that a successful guard always exists. [Minimal-pair theorem](../../finite_list.tex#L9385)
+
+The earlier work proves the pointwise positive operator bounds and a completely positive matrix completion, and gives a normalized positive transfer test. Equation (1) eliminates the unknown kernel for this one measured current and specifies exactly the resulting family of inequalities. The existing full resonant conormal criterion is stronger when a proposed geometry is known. [Pointwise comparison and matrix completion](../order-of-the-two-measured-conormals.md) · [Positive collar transfer](../../Schiffer_Ansh/scratchpad/buried-wall-positive-angular-transfer.md) · [Exact conormal gluing across exposed patches](../one-wave-conormal-test-on-every-exposed-patch.md)
