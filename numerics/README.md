@@ -9,7 +9,7 @@ python numerics/finite_list_measurement.py
 python numerics/finite_list_setup_field.py
 ```
 
-In the opening figure the plane travels from left to right at wavenumber 1. The continuous ring represents all listening directions. The two plotted curves give the complex far field of the pictured obstacle as the listening angle goes around the ring. The second script computes this pattern with interior point sources, checks the wall pressure at independent points, and compares the result with another discretization and the exact disk solution. [One plane wave and its angular pattern](finite_list_directions.pdf)
+In the opening figure the plane travels from left to right at wavenumber 1. The continuous ring represents all listening directions. The two angular curves give the real and imaginary parts of the complex far field. At 60 degrees the corrected scattered tone has amplitude 0.716 and peaks 0.488 cycles after the outgoing reference. The second script computes the pattern with interior point sources, checks the wall pressure at independent points, and compares the result with another discretization and the exact disk solution. [One plane wave, its angular pattern, and the tone heard at 60 degrees](finite_list_directions.pdf)
 
 The disk has radius 0.45 and the wavenumber is 1. The incident and scattered pressure snapshots use the same source phase and scale. The angular plot gives the real and imaginary parts of the far field around the entire disk. [Fields and angular pattern](finite_list_measurement.pdf)
 

@@ -44,16 +44,20 @@ outward along that ray, the scattered tone grows weaker and its peaks
 arrive later. After correcting for distance, its amplitude and phase
 approach a limit recorded by one complex number, \(F_D(60^\circ)\).
 Now go around the circle with the source still fixed. The resulting
-function of the listening angle is the \emph{far-field pattern}.
+function of the listening angle is the \emph{far-field pattern}. Each
+of its values tells us how large the scattered pressure peaks are in
+that direction after correcting for spreading, and
+when those peaks occur relative to an outgoing reference tone.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{numerics/finite_list_directions.pdf}
-\caption{One illumination and all listening directions. The ring represents
-a receiver in every direction, with a few positions marked. The two curves
-give the real and imaginary parts of the far field computed for this same
-obstacle at \(k=1\). The highlighted receiver contributes the two dots at
-\(60^\circ\), or one complex value \(F_D(60^\circ)\approx-0.714+0.054i\).}
+\caption{The source stays fixed. The ring represents a microphone at every
+angle, with a few positions marked. The two dots at \(60^\circ\) give one complex reading for the pictured
+obstacle at \(k=1\), namely \(F_D(60^\circ)\approx-0.714+0.054i\).
+The pressure trace shows what those dots predict. With travel time and
+spreading accounted for, the scattered tone peaks at \(0.716\), nearly
+half a cycle after the outgoing reference peaks.}
 \label{fig:setup}
 \end{figure}
 

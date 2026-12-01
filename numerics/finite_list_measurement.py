@@ -24,7 +24,7 @@ def corrected_readings(modes, radii, angle):
     return np.sqrt(radii) * np.exp(-1j * radii) * values
 
 
-def draw_receiver_circle(geometry, angle):
+def draw_receiver_circle(geometry, angle, angle_prefix=r"\theta="):
     geometry.set(xlim=(-2.14, 1.27), ylim=(-1.32, 1.16))
     geometry.set_axis_off()
     teal, rust = "#20576B", "#994F28"
@@ -48,40 +48,70 @@ def draw_receiver_circle(geometry, angle):
     geometry.plot([0, np.cos(angle)], [0, np.sin(angle)], color=rust, lw=1.45)
     geometry.plot(np.cos(angle), np.sin(angle), "o", ms=5.2, mec="white",
                   mew=0.75, mfc=rust, zorder=5)
-    geometry.text(0.47, 0.17, r"$\theta=60^\circ$", color=rust, fontsize=8.9,
+    angle_label = rf"{angle_prefix}{np.rad2deg(angle):g}^\circ"
+    geometry.text(0.47, 0.17, f"${angle_label}$", color=rust, fontsize=8.9,
                   ha="left", va="center")
 
 
 def draw_full_aperture(angles, angle):
-    fig = plt.figure(figsize=(6.35, 2.42))
-    geometry = fig.add_axes((0.01, 0.125, 0.411, 0.765), aspect="equal")
-    draw_receiver_circle(geometry, angle)
-    geometry.set_title("One incoming plane wave", fontsize=10.8, pad=5)
+    fig = plt.figure(figsize=(6.35, 2.20))
+    geometry = fig.add_axes((0.004, 0.159, 0.279, 0.681), aspect="equal")
+    draw_receiver_circle(geometry, angle, angle_prefix="")
     examples = np.arange(12) * np.pi / 6
     geometry.scatter(np.cos(examples), np.sin(examples), s=9,
                      facecolor="white", edgecolor="#20576B", linewidth=0.7, zorder=3)
 
-    graph = fig.add_axes((0.513, 0.236, 0.457, 0.628))
+    graph = fig.add_axes((0.342, 0.244, 0.274, 0.52))
     degrees = np.rad2deg(angles)
     pattern = setup_pattern(angles)
     marked = setup_pattern(angle)
     theta = np.rad2deg(angle)
+    teal, rust = "#20576B", "#994F28"
     graph.axhline(0, color="#9A9E9E", lw=0.6)
-    graph.axvline(theta, color="#994F28", lw=0.85, ls=":")
-    for values, value, style, color, label in [
-        (pattern.real, marked.real, "-", "#20576B", "Real part"),
-        (pattern.imag, marked.imag, "--", "#994F28", "Imaginary part"),
+    graph.axvline(theta, color=rust, lw=0.85, ls=":")
+    for values, value, style, color in [
+        (pattern.real, marked.real, "-", teal),
+        (pattern.imag, marked.imag, "--", rust),
     ]:
-        graph.plot(degrees, values, style, color=color, lw=1.8, label=label)
-        graph.plot(theta, value, "o", color=color, ms=5.5, mec="white", mew=0.7)
+        graph.plot(degrees, values, style, color=color, lw=1.65)
+        graph.plot(theta, value, "o", color=color, ms=5.2, mec="white", mew=0.65)
+    graph.text(193, -0.39, "Real part", ha="center", color=teal, fontsize=8.6)
+    graph.text(193, 0.295, "Imaginary part", ha="center", color=rust, fontsize=8.6)
     graph.set(xlim=(0, 360), ylim=(-0.95, 0.44), yticks=[-0.8, -0.4, 0, 0.4],
-              xlabel=r"Listening angle $\theta$ (degrees)", ylabel=r"$F_D(\theta)$")
-    graph.set_xticks([0, 60, 180, 270, 360])
-    graph.set_title("Far field of the pictured obstacle", fontsize=10.8, pad=5)
-    graph.spines[["top", "right"]].set_visible(False)
-    graph.tick_params(length=3, labelsize=8.7, pad=2)
-    graph.legend(loc="center", bbox_to_anchor=(0.57, 0.50), ncol=2,
-                 handlelength=1.8, columnspacing=0.9, frameon=False, fontsize=8.7)
+              xticks=[0, 60, 180, 270, 360], xlabel=r"Listening angle $\theta$ (degrees)")
+
+    tone = fig.add_axes((0.703, 0.244, 0.281, 0.52))
+    cycles = np.linspace(0, 1, 501)
+    # In retarded cycles, the leading spread-corrected pressure is Re(F exp(-2πiτ)).
+    clock = np.exp(-2j * np.pi * cycles)
+    signal = (marked * clock).real
+    peak_cycles = np.angle(marked) / (2 * np.pi) % 1
+    sample_cycles = np.array([0.0, 0.25])
+    samples = (marked * np.exp(-2j * np.pi * sample_cycles)).real
+    assert np.allclose(samples, (marked.real, marked.imag), atol=1e-14, rtol=0)
+    assert np.isclose((marked * np.exp(-2j * np.pi * peak_cycles)).real, abs(marked))
+    tone.axhline(0, color="#9A9E9E", lw=0.6)
+    tone.plot(cycles, clock.real, color="#626768", ls=(0, (3, 2)), lw=1.15)
+    tone.plot(cycles, signal, color="#263B42", lw=1.8)
+    tone.scatter(sample_cycles, samples, s=23, c=[teal, rust], edgecolors="white",
+                 linewidths=0.65, zorder=4, clip_on=False)
+    tone.text(0.5, -1.07, "Outgoing reference", color="#515657", ha="center",
+              va="top", fontsize=8.3)
+    tone.text(peak_cycles, abs(marked) + 0.10, "Scattered", color="#263B42",
+              ha="center", fontsize=8.3)
+    tone.set(xlim=(0, 1), ylim=(-1.41, 1.18), yticks=[-1, 0, 1],
+             xlabel=r"Retarded time $t/T-kr/(2\pi)$")
+    tone.set_xticks([0, 0.25, 0.5, 0.75, 1], ["0", "¼", "½", "¾", "1"])
+    for axis in (graph, tone):
+        axis.spines[["top", "right"]].set_visible(False)
+        axis.tick_params(length=2.6, labelsize=8.0, pad=2)
+        axis.xaxis.label.set_size(8.8)
+    for center, title in [(0.145, "One incoming plane wave"),
+                          (0.477, "Far field by listening angle"),
+                          (0.843, f"Scaled pressure at {theta:g}°")]:
+        fig.text(center, 0.957, title, ha="center", va="top", fontsize=10.4)
+    fig.text(0.843, 0.827, rf"Peak {abs(marked):.3f}, delay {peak_cycles:.3f}$\,T$",
+             ha="center", va="center", fontsize=8.6)
     fig.savefig(Path(__file__).with_name("finite_list_directions.pdf"),
                 metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
