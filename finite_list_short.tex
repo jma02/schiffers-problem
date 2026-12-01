@@ -50,37 +50,39 @@ field \(U_D\) vanishes on the wall. It satisfies
  U_D(x)=e^{ikd\cdot x}+w_D(x),\qquad
  (\Delta+k^2)U_D=0\ \text{in }E_D,\qquad U_D|_{\partial D}=0
 \]
-where \(w_D\) is the outgoing scattered field. Keep the source fixed and
-place receivers on a large circle around the obstacle, or on a sphere in
-three dimensions (Figure~\ref{fig:measurement}). A receiver at \(r\theta\)
-records the amplitude and phase of the total pressure. Subtract the known
-incident wave to get \(w_D(r\theta)\). Far along this ray, the complex
-coefficient \(F_D(\theta)\), called the \emph{far field}, appears in the leading
-term of the scattered wave,
+where \(w_D\) is the outgoing scattered field. Keep the source fixed.
+Imagine listening all around the obstacle, on a large circle in the plane
+or on a sphere in three dimensions (Figure~\ref{fig:measurement}).
+A receiver at \(r\theta\) records the amplitude and phase of the total
+pressure relative to the source. Subtract the known incident pressure to
+isolate the scattered wave. Far along the ray \(\theta\), this wave has the form
 \[
  w_D(r\theta)=\frac{e^{ikr}}{r^{(n-1)/2}}\bigl(F_D(\theta)+O(r^{-1})\bigr).
 \]
+The factor in front describes how an outgoing wave spreads and advances
+in phase. The complex coefficient \(F_D(\theta)\) gives the amplitude and
+phase left after those effects are removed. The \emph{far-field pattern}
+is the function \(\theta\mapsto F_D(\theta)\) over all receiver directions.
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{numerics/finite_list_measurement.pdf}
 \caption{One plane wave travels from left to right. The entire circle
 represents observation directions. The dots pick out a few receivers and
 the radius is schematic. The curves give the real and imaginary parts of
-the far field for a disk of radius \(9/20\) at \(k=1\). The receiver on
-the \(60^\circ\) ray contributes the single value \(-0.7552+0.1325i\),
-shown by the two marked points.}
+the far field for a disk of radius \(9/20\) at \(k=1\). The two marked
+points give the real and imaginary parts of the one far-field value
+\(-0.7552+0.1325i\) in the \(60^\circ\) direction.}
 \label{fig:measurement}
 \end{figure}
 
-For example, doubling the range from \(r\) to \(2r\) in three dimensions
-halves the leading amplitude and advances its phase by \(kr\).
-In any dimension, undoing both effects gives
-\(F_D(\theta)=\lim_{r\to\infty} r^{(n-1)/2} e^{-ikr} w_D(r\theta)\).
-Its magnitude gives the strength sent in direction \(\theta\), and its argument
-gives the phase shift wherever the amplitude is nonzero. One measurement
-collects these numbers for \emph{every} receiver direction \(\theta\) at the
-same incident direction \(d\) and wavenumber \(k\). Two candidates match
-when both curves in Figure~\ref{fig:measurement} agree at every angle.
+For example, doubling the receiver distance divides the leading scattered
+amplitude by \(\sqrt{2}\) in the plane and by \(2\) in three dimensions.
+The phase advances by \(kr\) in both cases. Undoing these changes gives
+\(F_D(\theta)=\lim_{r\to\infty}r^{(n-1)/2}e^{-ikr}w_D(r\theta)\).
+Throughout the paper, \emph{one measurement} means one incident direction
+\(d\), one wavenumber \(k\), and this whole angular pattern. In the planar
+example, two candidates match when both curves in Figure~\ref{fig:measurement}
+agree at every angle.
 
 We take \(D\) to be a nonempty compact set equal to the closure of its
 interior, with connected exterior. Locally the wall is a one-sided
@@ -780,23 +782,26 @@ With \(c_m(a)=J_m(a)/H_m^{(1)}(a)\), its outgoing scattered field is
        c_m(a)H_m^{(1)}(r)\cos(m\theta).
 \]
 Figure~\ref{fig:range} follows the receiver on the \(60^\circ\) ray of
-Figure~\ref{fig:measurement}. At \(r=10\) it records a scattered field of
-\(0.2228+0.0925i\), after the incident wave has been subtracted.
-Multiplying by \(\sqrt{r}\,e^{-ir}\) undoes the spreading and phase
-advance in this two-dimensional experiment. The corrected value is
-\(-0.7504+0.1379i\) at \(r=10\) and \(-0.7547+0.1331i\) at \(r=100\).
-The limiting value is the same one marked on the angular curves. We
-compute that limit independently by taking the leading outgoing term
-of each Hankel function in the disk series \cite[\S10.17]{DLMF}.
+Figure~\ref{fig:measurement}. At \(r=10\) the receiver records
+\(0.5065-0.8664i\). The known incident pressure there is
+\(e^{i10\cos60^\circ}=e^{5i}\). Subtracting it leaves the scattered pressure
+\(0.2228+0.0925i\). Multiplying by \(\sqrt{r}\,e^{-ir}\) gives the
+range-corrected reading \(-0.7504+0.1379i\). Move the receiver out to
+\(r=100\) on the same ray and its corrected reading becomes
+\(-0.7547+0.1331i\). The right panel shows how these readings approach
+the far-field value marked in Figure~\ref{fig:measurement}. We compute
+that limit independently from the leading outgoing term of each Hankel
+function \cite[\S10.17]{DLMF}.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{numerics/finite_list_range.pdf}
-\caption{Left, a snapshot of the scattered pressure \(\Re w_a\) in the
-fluid around the disk. The marked receiver is ten units from the center.
-Right, the pressure along its ray as the distance varies. The dashed
-curve predicts these oscillations using just the far-field value at
-\(60^\circ\), through \(\Re(e^{ir}F_D(60^\circ)/\sqrt r)\).}
+\caption{Left, a snapshot of the scattered pressure \(\Re w_a\) around
+the disk. The receiver marked on the circle is at \(r=10\), \(\theta=60^\circ\).
+Middle, the pressure along that ray and its prediction from
+\(\Re(e^{ir}F_D(60^\circ)/\sqrt r)\). Right, each point gives the real and
+imaginary parts of \(\sqrt r\,e^{-ir}w_a(r,60^\circ)\) at one distance.
+As the receiver moves outward the points approach the star.}
 \label{fig:range}
 \end{figure}
 

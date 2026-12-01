@@ -18,6 +18,11 @@ def far_field(modes, angles):
     return factor * (disk_coefficients(RADIUS, modes) @ angular_basis(modes, angles))
 
 
+def corrected_readings(modes, radii, angle):
+    values = scattered_field(modes, radii, np.array([angle]))[:, 0]
+    return np.sqrt(radii) * np.exp(-1j * radii) * values
+
+
 def draw_measurement(ax, angle):
     ax.set_aspect("equal")
     ax.axis("off")
@@ -70,8 +75,8 @@ def draw_measurement(ax, angle):
 
 
 def draw_range_experiment(modes, angle, far_value):
-    fig = plt.figure(figsize=(6.35, 2.48))
-    field = fig.add_axes((0.07, 0.24, 0.39, 0.64), aspect="equal")
+    fig = plt.figure(figsize=(6.35, 2.38))
+    field = fig.add_axes((0.067, 0.27, 0.220, 0.61), aspect="equal")
     radial_edges = np.linspace(RADIUS, 16, 257)
     angle_edges = np.linspace(0, 2 * np.pi, 481)
     radial_centers = (radial_edges[:-1] + radial_edges[1:]) / 2
@@ -89,11 +94,12 @@ def draw_range_experiment(modes, angle, far_value):
     field.plot(x, y, marker="o", ms=4, markerfacecolor="white", markeredgecolor="black")
     field.set(xlim=(-11, 11), ylim=(-11, 11), xticks=[-10, 0, 10],
               yticks=[-10, 0, 10], ylabel=r"$x_2$", xlabel=r"$x_1$")
-    color_axis = fig.add_axes((0.452, 0.31, 0.012, 0.50))
-    fig.colorbar(mesh, cax=color_axis, ticks=[-1, 0, 1])
-    field.set_title(r"Scattered pressure  $\mathrm{Re}\,w_a$", fontsize=10.5)
+    field.yaxis.labelpad = 0
+    color_axis = fig.add_axes((0.092, 0.060, 0.17, 0.031))
+    fig.colorbar(mesh, cax=color_axis, ticks=[-1, 0, 1], orientation="horizontal")
+    field.set_title(r"Scattered pressure $\mathrm{Re}\,w_a$", fontsize=9.1)
 
-    ray = fig.add_axes((0.602, 0.24, 0.385, 0.64))
+    ray = fig.add_axes((0.358, 0.27, 0.244, 0.61))
     radii = np.linspace(RADIUS, 24, 650)
     values = scattered_field(modes, radii, np.array([angle]))[:, 0]
     prediction = np.exp(1j * radii) * far_value / np.sqrt(radii)
@@ -104,13 +110,34 @@ def draw_range_experiment(modes, angle, far_value):
     receiver = scattered_field(modes, np.array([10.0]), np.array([angle]))[0, 0]
     ray.plot(10, receiver.real, marker="o", ms=4, markerfacecolor="white",
              markeredgecolor="black")
-    ray.set(xlim=(0, 24), ylim=(-1.22, 0.67), xticks=[0, 5, 10, 15, 20],
-            yticks=[-1, -0.5, 0, 0.5], xlabel="Distance from center  $r$")
-    ray.set_title(r"Along the $60^\circ$ ray", fontsize=10.5)
-    ray.legend(loc="lower right", frameon=False, fontsize=8.6)
-    ray.spines[["top", "right"]].set_visible(False)
-    for axis in (ray, field, color_axis):
-        axis.tick_params(length=2.5)
+    ray.set(xlim=(0, 24), ylim=(-1.22, 0.67), xticks=[0, 10, 20],
+            yticks=[-1, -0.5, 0, 0.5], xlabel=r"Distance $r$")
+    ray.set_title(r"Along the $60^\circ$ ray", fontsize=9.1)
+    ray.legend(loc="lower right", frameon=False, fontsize=7.5, handlelength=1.7)
+
+    corrected = fig.add_axes((0.709, 0.27, 0.269, 0.61))
+    distances = np.geomspace(1, 1000, 251)
+    path = corrected_readings(modes, distances, angle)
+    corrected.plot(path.real, path.imag, color="#20576B", lw=1.5)
+    markers = np.array([1, 3, 10])
+    points = corrected_readings(modes, markers, angle)
+    corrected.scatter(points.real, points.imag, s=16, color="#20576B", zorder=3)
+    for radius, point, offset in zip(markers, points, [(-9, 5), (-13, 7), (5, -1)]):
+        corrected.annotate(f"$r={radius}$", (point.real, point.imag), xytext=offset,
+                           textcoords="offset points", fontsize=8.1)
+    corrected.scatter(far_value.real, far_value.imag, marker="*", s=58,
+                      color="#994F28", zorder=4)
+    corrected.annotate(r"$F_D(60^\circ)$", (far_value.real, far_value.imag),
+                       xytext=(6, -3), textcoords="offset points", fontsize=8.2,
+                       color="#733A1B")
+    corrected.set(xlim=(-0.762, -0.693), ylim=(0.128, 0.165),
+                  xticks=[-0.75, -0.73, -0.71], yticks=[0.13, 0.14, 0.15, 0.16],
+                  xlabel="Real part", ylabel="Imaginary part")
+    corrected.set_title("After range correction", fontsize=9.1)
+    for axis in (ray, corrected):
+        axis.spines[["top", "right"]].set_visible(False)
+    for axis in (ray, field, corrected, color_axis):
+        axis.tick_params(length=2.0, labelsize=7.7, pad=2)
     fig.savefig(Path(__file__).with_name("finite_list_range.pdf"), dpi=240,
                 metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
@@ -123,12 +150,11 @@ def main():
     pattern = far_field(modes, angles)
     marked = far_field(modes, np.array([angle]))[0]
     radii = np.array([10, 100, 1000])
-    scaled = (
-        np.sqrt(radii)
-        * np.exp(-1j * radii)
-        * scattered_field(modes, radii, np.array([angle]))[:, 0]
-    )
+    scaled = corrected_readings(modes, radii, angle)
     print("60-degree far field:", marked)
+    incident_at_ten = np.exp(1j * radii[0] * np.cos(angle))
+    total_at_ten = incident_at_ten + scattered_field(modes, radii[:1], np.array([angle]))[0, 0]
+    print(f"r=10: total {total_at_ten:.8f}, incident {incident_at_ten:.8f}")
     for radius, value in zip(radii, scaled):
         print(f"r={radius}: scaled scattered field {value:.8f}")
     # Direct finite-range Hankel evaluation checks phase and normalization.
