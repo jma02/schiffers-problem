@@ -50,19 +50,18 @@ field \(U_D\) vanishes on the wall. It satisfies
  U_D(x)=e^{ikd\cdot x}+w_D(x),\qquad
  (\Delta+k^2)U_D=0\ \text{in }E_D,\qquad U_D|_{\partial D}=0
 \]
-where \(w_D\) is the outgoing scattered field. Keep the source fixed.
-Imagine listening all around the obstacle, on a large circle in the plane
-or on a sphere in three dimensions (Figure~\ref{fig:measurement}).
-A receiver at \(r\theta\) records the amplitude and phase of the total
-pressure relative to the source. Subtract the known incident pressure to
-isolate the scattered wave. Far along the ray \(\theta\), this wave has the form
+where \(w_D\) is the outgoing scattered field. Keep the source fixed and
+listen on a large circle or sphere (Figure~\ref{fig:measurement}).
+At \(r\theta\), the size of the pressure oscillation and the timing of
+its peaks relative to the source give one complex reading \(U_D(r\theta)\).
+Subtract the known incident wave. Far along this ray the remainder is
 \[
  w_D(r\theta)=\frac{e^{ikr}}{r^{(n-1)/2}}\bigl(F_D(\theta)+O(r^{-1})\bigr).
 \]
-The factor in front describes how an outgoing wave spreads and advances
-in phase. The complex coefficient \(F_D(\theta)\) gives the amplitude and
-phase left after those effects are removed. The \emph{far-field pattern}
-is the function \(\theta\mapsto F_D(\theta)\) over all receiver directions.
+The factor in front accounts for spreading and phase advance with distance.
+The coefficient \(F_D(\theta)\) gives the scattered amplitude and phase in
+direction \(\theta\). Its values around the circle or sphere form the
+\emph{far-field pattern}.
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{numerics/finite_list_measurement.pdf}
@@ -82,7 +81,9 @@ The phase advances by \(kr\) in both cases. Undoing these changes gives
 Throughout the paper, \emph{one measurement} means one incident direction
 \(d\), one wavenumber \(k\), and this whole angular pattern. In the planar
 example, two candidates match when both curves in Figure~\ref{fig:measurement}
-agree at every angle.
+agree at every angle. Figure~\ref{fig:range} follows one receiver
+outward along the marked ray and shows its reading approaching the
+plotted value after the distance correction.
 
 We take \(D\) to be a nonempty compact set equal to the closure of its
 interior, with connected exterior. Locally the wall is a one-sided
