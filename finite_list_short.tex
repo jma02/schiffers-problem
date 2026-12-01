@@ -118,6 +118,15 @@ at \emph{every} listening angle, or equivalently give the same complex
 pattern. We prove the list is finite. Whether it always has just one
 member remains open for smooth walls.
 
+For the asymmetric obstacle in Figure~\ref{fig:setup} we can answer the
+question completely. Its exact pattern at \(k=1\) identifies it, even if a
+competitor is much larger or has several pieces. Outside the circle of
+radius two, the scattered pressure is too weak to cancel the incoming wave.
+A matching solid cannot reach that circle, and inside it there is too little
+room for a chamber. Appendix~\ref{sec:setup-uniqueness} proves both claims.
+The same reasoning gives uniqueness for any planar solid contained in a
+closed disk of radius \(1/k\) (Appendix~\ref{sec:shifted}).
+
 We take \(D\) to be a nonempty compact set equal to the closure of its
 interior, with connected exterior. Locally the wall is a one-sided
 \(C^1\) graph whose gradient has a modulus of continuity \(\omega\)
@@ -138,6 +147,7 @@ microphones can still hear scattering. A path can cross a zero of the
 real part whenever the imaginary part is nonzero. Write \(b(D)\) for
 the number of bounded chambers.
 
+\Needspace{5\baselineskip}
 \begin{theorem}[The one-wave list]\label{thm:main}
 The family \(\F(F)\) is finite. If it has \(L\) members, there is an
 inclusion-minimal \(H\in\F(F)\) with \(b(H)\ge\lceil\log_2 L\rceil\).
@@ -1009,6 +1019,7 @@ We adjusted the surrounding walls and incident angle to reduce the
 far-field difference, then fixed the geometry and the unit-amplitude
 wave at angle \(4.0622053449\) radians for the following computations.
 
+\Needspace{11\baselineskip}
 We solved the exterior Dirichlet problem separately for each configuration
 using a combined-field boundary integral equation with logarithmic
 quadrature. For the two- and three-component far fields \(F_2,F_3\),
@@ -1035,4 +1046,208 @@ unit incident amplitude. The reported discrepancies are numerical estimates
 based on mesh refinement. The
 \href{https://github.com/jma02/schiffers-problem/tree/main/numerics}{reproduction
 scripts and frozen geometry} accompany the figures and table.
+
+\section{Why the opening experiment has just one candidate}\label{sec:setup-uniqueness}
+
+The wall used to generate Figure~\ref{fig:setup} is
+\[
+ y(t)=f(t)(\cos t,0.86\sin t),\qquad
+ f(t)=0.38\,[1+0.20\cos(3t+0.3)+0.12\sin(2t)] .
+\]
+Thus the whole solid lies within radius \(0.38(1+0.20+0.12)=0.5016\).
+At \(k=1\), the first row of the estimate below gives
+\( |w_D|<0.80\) everywhere on and outside radius two.
+The incoming wave has amplitude one, so the total pressure is nonzero
+throughout that exterior. If a competitor reached radius two, take its
+farthest wall point from the origin. The ray pointing outward from this
+point is in the common exterior. The matching fields agree along the ray,
+yet at its endpoint the competitor requires zero pressure. This rules out
+every such competitor.
+
+Inside the circle a different matching solid would force a bounded chamber
+for at least one candidate by Theorem~\ref{thm:main}. All bounded chambers
+lie inside the circle by Lemma~\ref{lem:common}. Even the lowest Dirichlet
+eigenvalue of the whole disk, \((j_{0,1}/2)^2\), exceeds one. No smaller
+open subset can carry a Dirichlet mode at one. This proves uniqueness from
+the exact pattern for any one prescribed incident direction.
+
+\paragraph{A bound using only the size of the true obstacle.}
+Measure length in units of \(1/k\), so the wavenumber is one.
+Suppose the true planar solid lies strictly inside a disk of radius \(a\),
+centered at the origin after translation. The table gives upper bounds on
+its scattered amplitude in the entire region \(|x|\ge R\). The same
+bounds hold for every incident direction.
+\begin{center}
+\begin{tabular}{cccccc}
+\(a\) & \(R\) & \(\lambda\) & \(T_0\) upper bound & \(T_2\) upper bound
+& \(|w_D|\) upper bound\\
+\hline
+0.51 & 2 & 1 & 0.989 & 0.320 & 0.80\\
+0.92 & 3.8 & 1.5 & 1.341778 & 0.228809 & 0.999
+\end{tabular}
+\end{center}
+The second row also implies uniqueness for every true planar obstacle
+strictly inside a disk of radius \(0.92/k\), with no size restriction on
+its rivals. Indeed \(3.8<j_{1,1}\), so the disk of radius \(3.8\) has
+second eigenvalue greater than one. Lemma~\ref{lem:cost} requires two
+independent modes at one in any bounded chamber.
+
+\paragraph{Derivation of the table.}
+On the circle of radius \(a\), write \(p_m,g_m\) for the Fourier coefficients
+of the incident and scattered pressures. Put \(n=|m|\) and
+\(H_n=J_n+iY_n\). The incident plane has \(|p_m|=J_n(a)\) at these
+radii. For a prescribed pressure on the circle, the regular Helmholtz
+solution in the filled disk minimizes the energy
+\(\int_{B_a}(|\nabla v|^2-|v|^2)\). Indeed a perturbation with zero
+boundary value has positive energy since \(a<j_{0,1}\), and the cross term
+vanishes by the equation. Extending the physical total pressure by zero through the
+solid gives another admissible field with the same boundary value.
+
+For angular order \(n\), the radial factors of the regular and outgoing
+waves are \(J_n(r)\) and \(H_n(r)\). Their logarithmic derivatives on the
+circle, multiplied by \(a\), differ by
+\[
+ t_m=a\left(\frac{J_n'(a)}{J_n(a)}-\frac{H_n'(a)}{H_n(a)}\right)
+       =\frac{-2i}{\pi J_n(a)H_n(a)} .
+\]
+Green's identity writes the physical energy minus the minimum as
+\(-2\pi\sum_m t_mg_m\overline{(p_m+g_m)}\). The incident contributions
+cancel since the plane is regular throughout the disk.
+This energy difference is real and nonnegative. Multiply the sum by
+\(1+i\lambda\) and take its real part. With
+\[
+ q_n=\frac{J_n(a)}{\lambda J_n(a)-Y_n(a)},\qquad
+ A_m=\Re((1+i\lambda)t_m)=\frac{2}{\pi |H_n(a)|^2q_n},
+ \qquad T_j=\sum_{m\in\mathbb Z} q_{|m|}|H_{|m|}(R)|^j ,
+\]
+Cauchy--Schwarz therefore gives
+\[
+ \sum_m A_m|g_m|^2
+ \le \sum_m\frac{|(1+i\lambda)t_mp_m|^2}{A_m}
+ =\frac{2(1+\lambda^2)}{\pi}T_0 .
+\]
+At radius \(r\ge R\) the outgoing coefficient is \(g_m H_n(r)/H_n(a)\).
+Nicholson's integral gives \(|H_n(r)|\le |H_n(R)|\).
+A second Cauchy--Schwarz inequality bounds the pressure at every angle by
+\[
+                    |w_D(r,\theta)|\le\sqrt{(1+\lambda^2)T_0T_2}.
+\]
+
+For completeness, the entries for \(T_0,T_2\) use the Bessel series through
+order \(n=8\) with rational interval bounds. Here is how the remaining
+orders are covered. The Wronskian gives
+\[
+ \frac{2}{\pi |H_n(a)|^2q_n}
+ =a\frac{J_n'(a)}{J_n(a)}-a\Re\frac{H_n'(a)}{H_n(a)}
+    +\frac{2\lambda}{\pi |H_n(a)|^2}\ge n-a \qquad(n\ge1).
+\]
+Indeed the alternating series gives \(J_n'(a)>0\) at \(0<a\le1\) for
+\(n\ge1\), and the recurrence for \(H_n'\), together with
+\(|H_{n-1}(a)|\le|H_n(a)|\), gives the remaining lower bound.
+The zeroth weight is positive in both rows by direct evaluation.
+For \(n\ge8\) the same order monotonicity and the three-term recurrence
+give
+\[
+ \frac{|H_n(a)|}{|H_{n+1}(a)|}\le s=\frac1{16/a-1},\qquad
+ \frac{|H_{n+1}(R)/H_{n+1}(a)|}{|H_n(R)/H_n(a)|}
+      \le h=\frac{16/R+1}{16/a-1}.
+\]
+Thus the tails of \(T_0,T_2\) after order eight are bounded by geometric
+series with respective ratios \(s^2,h^2<1\), using \(n-a\ge9-a\).
+The accompanying \texttt{scratchpad/quantitative\_m2\_cert.py} evaluates
+both rows with outward rounding. The Bessel identities and series used here
+are given in \cite[\S\S10.5--10.9]{DLMF}.
+
+\section{Moving the enclosing disk extends the size bound}\label{sec:shifted}
+
+\begin{corollary}[One wave for a small planar obstacle]\label{cor:small-plane}
+Suppose the true planar obstacle lies in a closed disk of radius
+\(1/k\). Its full complex far field for any one prescribed incident plane
+wave determines it among all planar obstacles in the class of Theorem~\ref{thm:main}.
+\end{corollary}
+
+\begin{proof}
+Set \(k=1\), center the unit disk at the origin, and take incidence in the
+direction \(d=(1,0)\). These choices just fix units and coordinates.
+The downstream direction matters because the first two angular modes can
+reinforce each other there. We give them more room by comparing with a
+disk of radius \(3.8\) centered at \(1.5d\) (Figure~\ref{fig:shift}).
+The estimate below gives \(|w_D|<0.983\) on its entire closed exterior.
+The farthest-point argument of Appendix~\ref{sec:setup-uniqueness}, now
+measuring distance from \(1.5d\), puts every matching solid inside that
+disk. Its second eigenvalue is still \((j_{1,1}/3.8)^2>1\). Two different
+candidates would force a bounded chamber there with two independent modes
+at one, a contradiction.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=.59cm,y=.59cm,font=\small,>=Stealth]
+  \draw[fieldblue,very thick] (1.5,0) circle (3.8);
+  \filldraw[fill=materialgray!42,draw=black!70,dashed] (0,0) circle (1);
+  \draw[->] (-4.7,0)--(-2.6,0) node[midway,above]{wave};
+  \fill (0,0) circle (.065) node[below]{\(0\)};
+  \fill[fieldblue] (1.5,0) circle (.065) node[below]{\(1.5d\)};
+  \draw[->,fieldblue] (1.5,0)--(4.187,2.687) node[midway,above left]{\(3.8\)};
+  \draw (-1.95,-1.9)--(-.76,-.65);
+  \node[anchor=east] at (-1.95,-1.9){true solid fits here};
+\end{tikzpicture}
+\caption{The true obstacle fits in the dashed unit disk. Every rival must
+fit in the larger disk because the total field cannot vanish anywhere
+on or outside its blue circle. Distances are in units of \(1/k\).}
+\label{fig:shift}
+\end{figure}
+
+It remains to bound the field outside the shifted disk. First suppose the
+true obstacle lies strictly inside the unit disk. In the energy
+inequality of Appendix~\ref{sec:setup-uniqueness} take \(a=1\) and
+\(\lambda=7/4\). Complete the square before applying Cauchy--Schwarz.
+In the coefficients \(g_m\) its center is
+\(-\overline{(1+i\lambda)t_m}\,p_m/(2A_m)\). Propagating this center
+to \((r,\theta)\) gives
+\[
+ C=-\frac{\lambda+i}{2}\sum_{m\in\mathbb Z}
+       i^{|m|}q_{|m|}H_{|m|}(r)e^{im\theta},\qquad
+ |w_D-C|\le\frac{\sqrt{1+\lambda^2}}2
+ \sqrt{T_0\sum_m q_{|m|}|H_{|m|}(r)|^2}.
+\]
+Thus it suffices to bound a known function \(C\) and the displayed radius.
+Put \(s=3.8-1.5=2.3\). For \(r\ge s\), write
+\(M_0=\sqrt{2/\pi}\) and \(M_n=\sqrt{s}|H_n(s)|\) for \(n\ge1\).
+Then \(\sqrt r\,|H_n(r)|\le M_n\). For order zero compare with
+\(H_{1/2}\). For \(n\ge1\), substitute \(y=2r\sinh t\) in Nicholson's
+integral for \(r|H_n(r)|^2\). The resulting integrand is proportional to
+\(K_0(y)\cosh(2nt)/\cosh t\), which decreases with \(r\) at fixed \(y\).
+
+Keep the modes of orders zero and one together and bound the remaining
+ones separately. With \(u=\cos\theta\), the Wronskian gives
+\[
+ r|q_0H_0(r)+2iq_1uH_1(r)|^2
+ \le Q(u)=q_0^2M_0^2+\frac{8q_0q_1}{\pi}u+4q_1^2M_1^2u^2 .
+\]
+Hence
+\[
+ |w_D|\le \frac{\sqrt{1+\lambda^2}}{2\sqrt r}
+       \left(B+\sqrt{Q(u)}\right),\qquad
+ B=\sqrt{T_0\sum_m q_{|m|}M_{|m|}^2}+2\sum_{n\ge2}q_nM_n .
+\]
+Outside the disk, \(u\le (r^2+1.5^2-3.8^2)/(3r)\). This upper limit
+increases with \(r\). The quadratic \(Q\) is convex, so on each radial
+interval we need only its values at \(-1\) and at the largest allowed
+cosine. For \(2.3\le r\le5.3\), use eight equal closed intervals,
+taking the right endpoint for the cosine and the left endpoint for the
+factor \(1/\sqrt r\). For \(r\ge5.3\) use all cosines and \(r=5.3\)
+in that factor. The series bounds of Appendix~\ref{sec:setup-uniqueness}
+at \(a=1\) and \(s=2.3\) give \(B<1.213236\).
+The largest bound on the eight intervals is below \(0.981260\),
+and the entire remaining exterior gives less than \(0.945909\).
+The rational computations, including the tails of all three sums, are in
+\texttt{scratchpad/unconditional-round/161-shifted-enclosure.py}.
+
+If the true obstacle touches the unit circle, apply the same bounds to
+\(tD\), \(t<1\), and let \(t\uparrow1\). At a fixed exterior test point
+\(x\) the scattered field for \(tD\) equals the scattered field for \(D\)
+at \(x/t\) and wavenumber \(t\). Exterior Dirichlet scattering depends
+continuously on positive wavenumber, so the same upper bounds hold in
+the limit. Both are strictly below \(0.983\).
+\end{proof}
 \end{document}

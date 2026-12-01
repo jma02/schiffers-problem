@@ -115,6 +115,21 @@ def certify():
     return result
 
 
+def certify_paper_table():
+    """Check the simpler two-sum pressure bound used in the short paper."""
+    rows = [
+        (F("0.51"), F(1), F(2), F("0.989"), F("0.320"), F("0.80")),
+        (F("0.92"), F("1.5"), F("3.8"), F("1.341778"), F("0.228809"), F("0.999")),
+    ]
+    for radius, lam, outer, t0_upper, t2_upper, claimed in rows:
+        result = enclose_bound(radius, lam, outer)
+        t0, _, t2 = result["sums"]
+        assert t0 < t0_upper and t2 < t2_upper
+        assert (1 + lam**2) * t0_upper * t2_upper < claimed**2
+        print(f"  Paper table: a={radius}, R={outer}, "
+              f"|scattered pressure| < {upward_decimal(claimed, 3)}")
+
+
 def upward_decimal(value, places=12):
     """Print a nonnegative rational upper bound without rounding it down."""
     assert value >= 0
@@ -131,3 +146,4 @@ if __name__ == "__main__":
         print(f"  T{j} <= {upward_decimal(total)}  (orders > {K}: <= {upward_decimal(tail, 18)})")
     print(f"  scattered-field bound <= {upward_decimal(result['bound'])} < 999/1000 < 1")
     print("  CERTIFIED: P < j_{1,1}; all soft rivals identified by one wave")
+    certify_paper_table()
