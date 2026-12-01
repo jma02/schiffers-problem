@@ -8,7 +8,7 @@ Appendix A of the [short paper](../finite_list_short.pdf) gives three planar tes
 python numerics/finite_list_measurement.py
 ```
 
-The opening figure draws a continuous receiver circle and plots the real and imaginary far-field amplitudes of the radius-0.45 disk for one plane wave. A [second figure](finite_list_range.pdf) follows the marked 60-degree ray. It shows the scattered pressure around the disk, compares the pressure along the ray with the far-field prediction, and plots the range-corrected complex readings as they approach their limit. The script prints both the total and incident pressure at distance 10 and the corrected readings at distances 10, 100 and 1,000. It checks the sound-soft wall condition, angular cutoff and far-field normalization.
+The opening figure draws a continuous receiver circle and plots the real and imaginary far-field amplitudes of the radius-0.45 disk for one plane wave. A [second figure](finite_list_range.pdf) shows the scattered pressure around the disk, the total pressure heard over one period at the marked 60-degree receiver, and the range-corrected complex readings along that ray. Two samples a quarter period apart recover the real and imaginary parts of the total field. The script prints both the total and incident fields at distance 10 and the corrected readings at distances 10, 100 and 1,000. It checks the time samples, sound-soft wall condition, angular cutoff and far-field normalization.
 
 ## Disk and resonant annulus
 

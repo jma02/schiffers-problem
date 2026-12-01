@@ -99,21 +99,28 @@ def draw_range_experiment(modes, angle, far_value):
     fig.colorbar(mesh, cax=color_axis, ticks=[-1, 0, 1], orientation="horizontal")
     field.set_title(r"Scattered pressure $\mathrm{Re}\,w_a$", fontsize=9.1)
 
-    ray = fig.add_axes((0.358, 0.27, 0.244, 0.61))
-    radii = np.linspace(RADIUS, 24, 650)
-    values = scattered_field(modes, radii, np.array([angle]))[:, 0]
-    prediction = np.exp(1j * radii) * far_value / np.sqrt(radii)
-    ray.axhline(0, color="#9b9e9f", lw=0.55)
-    ray.plot(radii, values.real, color="#20576B", lw=1.9, label="Disk solution")
-    ray.plot(radii, prediction.real, color="#994F28", lw=1.25, ls=(0, (3.4, 2.3)),
-             label="Far-field prediction")
-    receiver = scattered_field(modes, np.array([10.0]), np.array([angle]))[0, 0]
-    ray.plot(10, receiver.real, marker="o", ms=4, markerfacecolor="white",
-             markeredgecolor="black")
-    ray.set(xlim=(0, 24), ylim=(-1.22, 0.67), xticks=[0, 10, 20],
-            yticks=[-1, -0.5, 0, 0.5], xlabel=r"Distance $r$")
-    ray.set_title(r"Along the $60^\circ$ ray", fontsize=9.1)
-    ray.legend(loc="lower right", frameon=False, fontsize=7.5, handlelength=1.7)
+    trace = fig.add_axes((0.358, 0.27, 0.244, 0.61))
+    total = np.exp(1j * 10 * np.cos(angle)) + scattered_field(
+        modes, np.array([10.0]), np.array([angle])
+    )[0, 0]
+    cycles = np.linspace(0, 1, 401)
+    pressure = (total * np.exp(-2j * np.pi * cycles)).real
+    trace.axhline(0, color="#9b9e9f", lw=0.55)
+    trace.plot(cycles, pressure, color="#20576B", lw=1.65)
+    sample_cycles = np.array([0, 0.25])
+    samples = (total * np.exp(-2j * np.pi * sample_cycles)).real
+    assert np.allclose(samples, [total.real, total.imag], atol=1e-14, rtol=0)
+    trace.scatter(sample_cycles, samples, s=21, color="#994F28", zorder=3)
+    for x_sample, reading, label, offset in zip(
+        sample_cycles, samples, (r"$\mathrm{Re}\,U$", r"$\mathrm{Im}\,U$"),
+        ((4, 5), (2, -12)),
+    ):
+        trace.annotate(label, (x_sample, reading), xytext=offset,
+                       textcoords="offset points", color="#733A1B", fontsize=8.3)
+    trace.set(xlim=(-0.045, 1.02), ylim=(-1.30, 1.20), yticks=[-1, 0, 1],
+              xlabel="Time (periods)")
+    trace.set_xticks([0, 0.25, 0.5, 0.75, 1], ["0", "¼", "½", "¾", "1"])
+    trace.set_title("One receiver, one period", fontsize=9.1)
 
     corrected = fig.add_axes((0.709, 0.27, 0.269, 0.61))
     distances = np.geomspace(1, 1000, 251)
@@ -134,9 +141,9 @@ def draw_range_experiment(modes, angle, far_value):
                   xticks=[-0.75, -0.73, -0.71], yticks=[0.13, 0.14, 0.15, 0.16],
                   xlabel="Real part", ylabel="Imaginary part")
     corrected.set_title("After range correction", fontsize=9.1)
-    for axis in (ray, corrected):
+    for axis in (trace, corrected):
         axis.spines[["top", "right"]].set_visible(False)
-    for axis in (ray, field, corrected, color_axis):
+    for axis in (trace, field, corrected, color_axis):
         axis.tick_params(length=2.0, labelsize=7.7, pad=2)
     fig.savefig(Path(__file__).with_name("finite_list_range.pdf"), dpi=240,
                 metadata={"CreationDate": None, "ModDate": None})

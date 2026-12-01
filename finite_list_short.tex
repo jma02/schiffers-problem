@@ -36,11 +36,9 @@ if the list is long. Each region has a minimum volume set by the wavelength.
 
 \section{What one measurement determines}
 
-Schiffer's question asks whether a single prescribed incident plane wave
-determines a sound-soft obstacle. Even the possibility of two different
-smooth obstacles producing exactly the same pattern remains open. Here
-we fix the wave and the measured pattern and ask how many obstacles
-could have produced it.
+Schiffer's question asks whether one prescribed plane wave determines a
+sound-soft obstacle. Uniqueness for smooth walls remains open. Here we
+bound how many obstacles can produce the same measured pattern.
 
 Let \(D\) denote the solid material and \(E_D=\R^n\setminus D\) the
 surrounding fluid, with \(n\ge2\). Fix the wavenumber \(k>0\) and
@@ -50,27 +48,28 @@ field \(U_D\) vanishes on the wall. It satisfies
  U_D(x)=e^{ikd\cdot x}+w_D(x),\qquad
  (\Delta+k^2)U_D=0\ \text{in }E_D,\qquad U_D|_{\partial D}=0
 \]
-where \(w_D\) is the outgoing scattered field. Keep the source fixed and
-listen on a large circle or sphere (Figure~\ref{fig:measurement}).
-At \(r\theta\), the size of the pressure oscillation and the timing of
-its peaks relative to the source give one complex reading \(U_D(r\theta)\).
-Subtract the known incident wave. Far along this ray the remainder is
+where \(w_D\) is the outgoing scattered field. Listen around the obstacle
+with the source held fixed (Figure~\ref{fig:measurement}). At \(x=r\theta\)
+the real pressure is \(p(x,t)=\Re(U_D(x)e^{-2\pi it/T})\), with source
+period \(T\). On a clock synchronized to the source, the readings at
+\(0\) and \(T/4\) give the real and imaginary parts of \(U_D(x)\).
+Subtract the known incident wave \(e^{ikd\cdot x}\).
+Far along the ray in direction \(\theta\), the remainder is
 \[
  w_D(r\theta)=\frac{e^{ikr}}{r^{(n-1)/2}}\bigl(F_D(\theta)+O(r^{-1})\bigr).
 \]
-The factor in front accounts for spreading and phase advance with distance.
-The coefficient \(F_D(\theta)\) gives the scattered amplitude and phase in
-direction \(\theta\). Its values around the circle or sphere form the
+Removing the spreading factor \(r^{-(n-1)/2}\) and the travel phase
+\(e^{ikr}\) leaves the limiting amplitude \(|F_D(\theta)|\) and phase
+\(\arg F_D(\theta)\). The function \(\theta\mapsto F_D(\theta)\) is the
 \emph{far-field pattern}.
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{numerics/finite_list_measurement.pdf}
-\caption{One plane wave travels from left to right. The entire circle
-represents observation directions. The dots pick out a few receivers and
-the radius is schematic. The curves give the real and imaginary parts of
-the far field for a disk of radius \(9/20\) at \(k=1\). The two marked
-points give the real and imaginary parts of the one far-field value
-\(-0.7552+0.1325i\) in the \(60^\circ\) direction.}
+\caption{One plane wave travels from left to right past a disk of radius
+\(9/20\) at \(k=1\). The whole circle represents observation directions.
+The dots mark a few receiver positions. At
+\(60^\circ\), reading both curves gives one complex far-field value,
+\(-0.7552+0.1325i\).}
 \label{fig:measurement}
 \end{figure}
 
@@ -79,11 +78,13 @@ amplitude by \(\sqrt{2}\) in the plane and by \(2\) in three dimensions.
 The phase advances by \(kr\) in both cases. Undoing these changes gives
 \(F_D(\theta)=\lim_{r\to\infty}r^{(n-1)/2}e^{-ikr}w_D(r\theta)\).
 Throughout the paper, \emph{one measurement} means one incident direction
-\(d\), one wavenumber \(k\), and this whole angular pattern. In the planar
-example, two candidates match when both curves in Figure~\ref{fig:measurement}
-agree at every angle. Figure~\ref{fig:range} follows one receiver
-outward along the marked ray and shows its reading approaching the
-plotted value after the distance correction.
+\(d\), one wavenumber \(k\), and the ideal pattern at every observation
+angle. A single receiver synchronized to the source can visit successive
+angles. Finitely many positions give samples of this function. In the
+planar example, two candidates match when both curves in Figure~\ref{fig:measurement}
+agree at every angle. Figure~\ref{fig:range} shows one cycle at the
+marked receiver and how the distance-corrected readings approach the
+plotted value along its ray.
 
 We take \(D\) to be a nonempty compact set equal to the closure of its
 interior, with connected exterior. Locally the wall is a one-sided
@@ -782,10 +783,13 @@ With \(c_m(a)=J_m(a)/H_m^{(1)}(a)\), its outgoing scattered field is
  w_a(r,\theta)=-\sum_{m=0}^\infty (2-\delta_{m0})i^m
        c_m(a)H_m^{(1)}(r)\cos(m\theta).
 \]
-Figure~\ref{fig:range} follows the receiver on the \(60^\circ\) ray of
-Figure~\ref{fig:measurement}. At \(r=10\) the receiver records
-\(0.5065-0.8664i\). The known incident pressure there is
-\(e^{i10\cos60^\circ}=e^{5i}\). Subtracting it leaves the scattered pressure
+At the marked receiver on the \(60^\circ\) ray, \(r=10\). Its real
+pressure is \(0.5065\) when the source clock reads zero and
+\(-0.8664\) a quarter period later (Figure~\ref{fig:range}). Thus the
+complex total field there is \(0.5065-0.8664i\). Its magnitude is the
+peak pressure, about \(1.00\), and its phase puts that peak at
+\(t=0.834T\) in the plotted cycle. In empty space its
+value would be \(e^{i10\cos60^\circ}=e^{5i}\). Subtracting it leaves
 \(0.2228+0.0925i\). Multiplying by \(\sqrt{r}\,e^{-ir}\) gives the
 range-corrected reading \(-0.7504+0.1379i\). Move the receiver out to
 \(r=100\) on the same ray and its corrected reading becomes
@@ -799,8 +803,9 @@ function \cite[\S10.17]{DLMF}.
 \includegraphics[width=\linewidth]{numerics/finite_list_range.pdf}
 \caption{Left, a snapshot of the scattered pressure \(\Re w_a\) around
 the disk. The receiver marked on the circle is at \(r=10\), \(\theta=60^\circ\).
-Middle, the pressure along that ray and its prediction from
-\(\Re(e^{ir}F_D(60^\circ)/\sqrt r)\). Right, each point gives the real and
+Middle, the total pressure heard at that fixed receiver over one source
+period. The two dots give the real and imaginary parts of its complex
+reading. Right, each point gives the real and
 imaginary parts of \(\sqrt r\,e^{-ir}w_a(r,60^\circ)\) at one distance.
 As the receiver moves outward the points approach the star.}
 \label{fig:range}
