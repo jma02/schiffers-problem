@@ -50,31 +50,37 @@ field \(U_D\) vanishes on the wall. It satisfies
  U_D(x)=e^{ikd\cdot x}+w_D(x),\qquad
  (\Delta+k^2)U_D=0\ \text{in }E_D,\qquad U_D|_{\partial D}=0
 \]
-where \(w_D\) is the outgoing scattered field. Imagine receivers surrounding
-the obstacle in every direction (Figure~\ref{fig:measurement}). A receiver at
-\(x=r\theta\) records the complex total field. Subtracting the known incident
-wave gives \(w_D(r\theta)\). As the wave travels outward, its amplitude decays
-and its phase advances. Correcting for both effects gives its \emph{far field},
+where \(w_D\) is the outgoing scattered field. Keep the source fixed and
+place receivers on a large circle around the obstacle, or on a sphere in
+three dimensions (Figure~\ref{fig:measurement}). A receiver at \(r\theta\)
+records the amplitude and phase of the total pressure. Subtract the known
+incident wave to get \(w_D(r\theta)\). Far along this ray, the complex
+coefficient \(F_D(\theta)\), called the \emph{far field}, appears in the leading
+term of the scattered wave,
 \[
- F_D(\theta)=\lim_{r\to\infty} r^{(n-1)/2}e^{-ikr}\,w_D(r\theta).
+ w_D(r\theta)=\frac{e^{ikr}}{r^{(n-1)/2}}\bigl(F_D(\theta)+O(r^{-1})\bigr).
 \]
-One measurement means one fixed incident direction \(d\) and wavenumber \(k\).
-The data are the function \(\theta\mapsto F_D(\theta)\). Its modulus tells
-how strongly the obstacle scatters toward each receiver, and its argument
-gives the phase relative to the outgoing wave \(e^{ikr}\).
-
-\begin{figure}[t]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{numerics/finite_list_measurement.pdf}
-\caption{Parallel wavefronts travel toward the disk from the left. The
-whole circle represents receivers in every direction (a sphere in three
-dimensions). The dots show a few positions and the radius is schematic.
-At right is the far field for a disk of radius \(9/20\) at \(k=1\).
-Along the marked \(60^\circ\) ray, the range-corrected reading at \(r=10\)
-is \(-0.7504+0.1379i\). Its far-field limit is \(-0.7552+0.1325i\),
-shown by the two points on the curves.}
+\caption{One plane wave travels from left to right. The entire circle
+represents observation directions. The dots pick out a few receivers and
+the radius is schematic. The curves give the real and imaginary parts of
+the far field for a disk of radius \(9/20\) at \(k=1\). The receiver on
+the \(60^\circ\) ray contributes the single value \(-0.7552+0.1325i\),
+shown by the two marked points.}
 \label{fig:measurement}
 \end{figure}
+
+For example, doubling the range from \(r\) to \(2r\) in three dimensions
+halves the leading amplitude and advances its phase by \(kr\).
+In any dimension, undoing both effects gives
+\(F_D(\theta)=\lim_{r\to\infty} r^{(n-1)/2} e^{-ikr} w_D(r\theta)\).
+Its magnitude gives the strength sent in direction \(\theta\), and its argument
+gives the phase shift wherever the amplitude is nonzero. One measurement
+collects these numbers for \emph{every} receiver direction \(\theta\) at the
+same incident direction \(d\) and wavenumber \(k\). Two candidates match
+when both curves in Figure~\ref{fig:measurement} agree at every angle.
 
 We take \(D\) to be a nonempty compact set equal to the closure of its
 interior, with connected exterior. Locally the wall is a one-sided
@@ -102,8 +108,11 @@ least \(L_c-1\) bounded chambers.
 
 \subsection*{Why should two candidates produce a bounded chamber?}
 Suppose, for a moment, that two matching solids \(K,W\) are strictly
-nested, with \(K\subset\interior W\). Outside \(W\), equality of the
-far fields gives equality of the total fields. Consequently the field
+nested, with \(K\subset\interior W\). Equal far fields give equal total
+fields outside \(W\). Indeed the angular pattern fixes the coefficient
+of each outgoing spherical wave outside a large ball. The scattered
+fields therefore agree there, and the Helmholtz equation continues their
+equality throughout the connected exterior of \(W\). Consequently the field
 \(U_K\) vanishes on the entire outer wall \(\partial W\), even though
 that wall lies in the fluid of \(K\). Take a point between the two walls
 where \(U_K\ne0\). Any path from that point to infinity crosses
@@ -762,7 +771,7 @@ Chapter~10, Bessel Functions.
 \appendix
 \section{Numerical experiments}\label{sec:numerics}
 
-\subsection*{When does the area bound certify uniqueness?}
+\subsection*{What does a distant receiver see?}
 Figure~\ref{fig:measurement} uses the disk
 \(D_a=\{|x|\le a\}\), \(a=9/20\), illuminated by \(e^{ix_1}\) at \(k=1\).
 With \(c_m(a)=J_m(a)/H_m^{(1)}(a)\), its outgoing scattered field is
@@ -770,6 +779,28 @@ With \(c_m(a)=J_m(a)/H_m^{(1)}(a)\), its outgoing scattered field is
  w_a(r,\theta)=-\sum_{m=0}^\infty (2-\delta_{m0})i^m
        c_m(a)H_m^{(1)}(r)\cos(m\theta).
 \]
+Figure~\ref{fig:range} follows the receiver on the \(60^\circ\) ray of
+Figure~\ref{fig:measurement}. At \(r=10\) it records a scattered field of
+\(0.2228+0.0925i\), after the incident wave has been subtracted.
+Multiplying by \(\sqrt{r}\,e^{-ir}\) undoes the spreading and phase
+advance in this two-dimensional experiment. The corrected value is
+\(-0.7504+0.1379i\) at \(r=10\) and \(-0.7547+0.1331i\) at \(r=100\).
+The limiting value is the same one marked on the angular curves. We
+compute that limit independently by taking the leading outgoing term
+of each Hankel function in the disk series \cite[\S10.17]{DLMF}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{numerics/finite_list_range.pdf}
+\caption{Left, a snapshot of the scattered pressure \(\Re w_a\) in the
+fluid around the disk. The marked receiver is ten units from the center.
+Right, the pressure along its ray as the distance varies. The dashed
+curve predicts these oscillations using just the far-field value at
+\(60^\circ\), through \(\Re(e^{ir}F_D(60^\circ)/\sqrt r)\).}
+\label{fig:range}
+\end{figure}
+
+\subsection*{When does the area bound certify uniqueness?}
 Figure~\ref{fig:disk-tests} compares the sampled maximum of \(|w_a|\) with
 an upper bound valid at every angle. For \(r\ge a\), Nicholson's integral
 gives \(|H_m^{(1)}(r)|\le|H_m^{(1)}(a)|\) and
@@ -784,6 +815,7 @@ The incident amplitude is one, so \(|x|>3\) belongs to the unbounded
 nonzero chamber. Hence \(|H_F|\le9\pi\approx28.27<2v_1\approx36.34\).
 Corollary~\ref{cor:bound} certifies uniqueness among all admissible shapes.
 
+\Needspace{9\baselineskip}
 \subsection*{Does a resonant gap produce a second candidate?}
 Keep \(a=9/20\) and choose \(b=3.97032583448\ldots\) to satisfy
 \(J_1(b)Y_1(a)-Y_1(b)J_1(a)=0\). The annulus \(a<r<b\) has two Dirichlet
@@ -807,16 +839,10 @@ The right panel shows the field on the proposed outer wall for each illumination
 \label{fig:disk-tests}
 \end{figure}
 
-\clearpage
+\Needspace{9\baselineskip}
 \subsection*{How close can two different obstacles look?}
-Theorem~\ref{thm:main} counts exact matches. To see the scale of a
-discrepancy for one plane wave, compare the two surrounding solids in
-Figure~\ref{fig:numerical-insert} with the same solids plus the central
-oval. The oval has area \(3.1424\), about \(1.27\) times the lower bound
-\(2v_k\) on chamber area at the chosen wavenumber \(k=3.8317059703\).
-We adjusted the surrounding walls and incident angle to reduce the
-far-field difference, then fixed the geometry and the unit-amplitude
-wave at angle \(4.0622053449\) radians for the following computations.
+Theorem~\ref{thm:main} counts exact matches. To see how closely two different
+solids can agree, we add a central oval to a two-component obstacle.
 
 \begin{figure}[H]
 \centering
@@ -826,6 +852,12 @@ shows the proposed change to the obstacle at the center. Both configurations
 have passages from the central fluid to infinity.}
 \label{fig:numerical-insert}
 \end{figure}
+
+The oval has area \(3.1424\), about \(1.27\) times the lower bound
+\(2v_k\) on chamber area at the chosen wavenumber \(k=3.8317059703\).
+We adjusted the surrounding walls and incident angle to reduce the
+far-field difference, then fixed the geometry and the unit-amplitude
+wave at angle \(4.0622053449\) radians for the following computations.
 
 We solved the exterior Dirichlet problem separately for each configuration
 using a combined-field boundary integral equation with logarithmic

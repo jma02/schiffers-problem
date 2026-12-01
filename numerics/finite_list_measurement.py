@@ -1,4 +1,4 @@
-"""Draw the one-wave measurement and the complex far field of the reference disk."""
+"""Draw the one-wave measurement and compare finite-range disk data with its far field."""
 
 from pathlib import Path
 
@@ -69,6 +69,53 @@ def draw_measurement(ax, angle):
     ax.text(0.84, 0.29, r"$60^\circ$", fontsize=8.0, ha="center", va="center")
 
 
+def draw_range_experiment(modes, angle, far_value):
+    fig = plt.figure(figsize=(6.35, 2.48))
+    field = fig.add_axes((0.07, 0.24, 0.39, 0.64), aspect="equal")
+    radial_edges = np.linspace(RADIUS, 16, 257)
+    angle_edges = np.linspace(0, 2 * np.pi, 481)
+    radial_centers = (radial_edges[:-1] + radial_edges[1:]) / 2
+    angle_centers = (angle_edges[:-1] + angle_edges[1:]) / 2
+    pressure = scattered_field(modes, radial_centers, angle_centers).real
+    mesh = field.pcolormesh(
+        np.outer(radial_edges, np.cos(angle_edges)),
+        np.outer(radial_edges, np.sin(angle_edges)),
+        pressure, shading="flat", cmap="RdBu_r", vmin=-1, vmax=1, rasterized=True,
+    )
+    field.add_patch(Circle((0, 0), RADIUS, fc="#565656", ec="black", lw=0.55))
+    field.add_patch(Circle((0, 0), 10, fill=False, ec="#414141", lw=0.65, ls=":"))
+    x, y = 10 * np.cos(angle), 10 * np.sin(angle)
+    field.plot([0, x], [0, y], color="black", lw=0.8)
+    field.plot(x, y, marker="o", ms=4, markerfacecolor="white", markeredgecolor="black")
+    field.set(xlim=(-11, 11), ylim=(-11, 11), xticks=[-10, 0, 10],
+              yticks=[-10, 0, 10], ylabel=r"$x_2$", xlabel=r"$x_1$")
+    color_axis = fig.add_axes((0.452, 0.31, 0.012, 0.50))
+    fig.colorbar(mesh, cax=color_axis, ticks=[-1, 0, 1])
+    field.set_title(r"Scattered pressure  $\mathrm{Re}\,w_a$", fontsize=10.5)
+
+    ray = fig.add_axes((0.602, 0.24, 0.385, 0.64))
+    radii = np.linspace(RADIUS, 24, 650)
+    values = scattered_field(modes, radii, np.array([angle]))[:, 0]
+    prediction = np.exp(1j * radii) * far_value / np.sqrt(radii)
+    ray.axhline(0, color="#9b9e9f", lw=0.55)
+    ray.plot(radii, values.real, color="#20576B", lw=1.9, label="Disk solution")
+    ray.plot(radii, prediction.real, color="#994F28", lw=1.25, ls=(0, (3.4, 2.3)),
+             label="Far-field prediction")
+    receiver = scattered_field(modes, np.array([10.0]), np.array([angle]))[0, 0]
+    ray.plot(10, receiver.real, marker="o", ms=4, markerfacecolor="white",
+             markeredgecolor="black")
+    ray.set(xlim=(0, 24), ylim=(-1.22, 0.67), xticks=[0, 5, 10, 15, 20],
+            yticks=[-1, -0.5, 0, 0.5], xlabel="Distance from center  $r$")
+    ray.set_title(r"Along the $60^\circ$ ray", fontsize=10.5)
+    ray.legend(loc="lower right", frameon=False, fontsize=8.6)
+    ray.spines[["top", "right"]].set_visible(False)
+    for axis in (ray, field, color_axis):
+        axis.tick_params(length=2.5)
+    fig.savefig(Path(__file__).with_name("finite_list_range.pdf"), dpi=240,
+                metadata={"CreationDate": None, "ModDate": None})
+    plt.close(fig)
+
+
 def main():
     angle = np.pi / 3
     modes = np.arange(25)
@@ -88,6 +135,9 @@ def main():
     assert np.all(np.diff(abs(scaled - marked)) < 0)
     assert abs(scaled[-1] - marked) < 8e-5
     assert np.max(abs(pattern - far_field(np.arange(37), angles))) < 1e-13
+    wall_angles = np.linspace(0, 2 * np.pi, 361)
+    wall_trace = scattered_field(modes, np.array([RADIUS]), wall_angles)[0]
+    assert np.max(abs(wall_trace + np.exp(1j * RADIUS * np.cos(wall_angles)))) < 1e-13
 
     plt.rcParams.update(
         {
@@ -134,6 +184,7 @@ def main():
         metadata={"CreationDate": None, "ModDate": None},
     )
     plt.close(fig)
+    draw_range_experiment(modes, angle, marked)
 
 
 if __name__ == "__main__":
