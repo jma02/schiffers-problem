@@ -100,10 +100,16 @@ samples this ideal pattern. The receivers can also stay at one finite
 radius enclosing the obstacle. Once we know the scattered pressure
 everywhere on that circle or sphere, the outgoing wave equation fixes
 the wave beyond it, including its far field. Figure~\ref{fig:ring}
-shows this calculation with a sampled circle. Schiffer's question asks whether two different
-sound-soft obstacles can give the same complex value at \emph{every}
-listening angle. We prove the list is finite. Whether it always has just
-one member remains open for smooth walls.
+shows how nine microphones sample one such circle.
+
+Phase matters for identifying the obstacle. Move a disk a quarter
+wavelength downstream. The far-field peak height stays the same in every
+direction, but the echo traveling back toward the source now peaks half a
+cycle later (Figure~\ref{fig:translation}). Schiffer's question asks whether
+two different sound-soft obstacles can agree in both peak height and phase
+at \emph{every} listening angle, or equivalently give the same complex
+pattern. We prove the list is finite. Whether it always has just one
+member remains open for smooth walls.
 
 We take \(D\) to be a nonempty compact set equal to the closure of its
 interior, with connected exterior. Locally the wall is a one-sided
@@ -827,10 +833,11 @@ Its large-\(r\) coefficient follows from the Hankel expansion
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{numerics/finite_list_ring.pdf}
-\caption{From pressure at a fixed distance to the far field of the obstacle
-in Figure~\ref{fig:setup}. Left, the two readings at each microphone.
-Right, the circles show the reconstruction at selected output angles.
-The lines give the independent point-source prediction. Across 721 test
+\caption{One incident plane wave and nine microphones. Left, the
+microphones surround the obstacle at radius~2. Middle, each microphone
+records the total pressure at two times separated by a quarter period.
+Right, the circles give the far field reconstructed from those readings,
+and the curves give the point-source prediction. Across 721 test
 angles the largest complex error was \(2.9\times10^{-6}\) with nine
 microphones and \(5.9\times10^{-12}\) with seventeen. These errors refer
 to this simulated obstacle and noiseless array.}

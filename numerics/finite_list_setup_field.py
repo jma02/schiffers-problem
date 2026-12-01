@@ -59,6 +59,7 @@ def ring_experiment(angles, reference):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    from matplotlib.patches import Circle
 
     radius = 2.0
     sources, weights = _setup_solution()
@@ -79,19 +80,36 @@ def ring_experiment(angles, reference):
         errors.append(np.max(np.abs(recovered - reference)))
         print(f"{count:2d} receivers at r=2: maximum complex far-field error {errors[-1]:.4e}")
         if count == 9:
+            display_sensors = sensors
             display_angles, display_total, display_recovered = theta, total, recovered
 
     assert np.all(np.diff(errors) < 0) and errors[-1] < 1e-10
     teal, rust = "#20576B", "#994F28"
     with plt.rc_context({"font.family": "STIXGeneral", "mathtext.fontset": "stix",
-                         "font.size": 9, "pdf.fonttype": 42}):
-        fig, (raw, far) = plt.subplots(1, 2, figsize=(6.35, 2.12), layout="constrained")
+                         "font.size": 9, "axes.titlesize": 10.5, "pdf.fonttype": 42}):
+        fig, (geometry, raw, far) = plt.subplots(
+            1, 3, figsize=(6.35, 2.18), width_ratios=(0.84, 1.06, 1.14),
+            layout="constrained")
+        geometry.set(title="Microphone positions", aspect="equal",
+                     anchor="N", xlim=(-2.22, 2.55), ylim=(-2.75, 2.26))
+        geometry.set_axis_off()
+        geometry.add_patch(Circle((0, 0), radius, fill=False, ec=teal, lw=0.9))
+        radius_end = display_sensors[1]
+        geometry.plot([0, radius_end[0]], [0, radius_end[1]], color=teal, lw=0.7)
+        geometry.text(0.63, 1.06, r"$r=2$", ha="center", va="center")
+        geometry.fill(*setup_boundary(_angles(360, 0)), color="#343A3C", zorder=3)
+        geometry.scatter(*display_sensors.T, color=teal, s=15, zorder=4)
+        geometry.text(2.14, 0, r"$0^\circ$", ha="left", va="center", fontsize=8)
+        geometry.text(-1.95, -2.5, "Incident plane", ha="left", va="center")
+        geometry.annotate("", xy=(1.91, -2.5), xytext=(0.66, -2.5),
+                          arrowprops=dict(arrowstyle="-|>", color=rust, lw=1.3))
         raw.plot(np.rad2deg(display_angles), display_total.real, "o", ms=4,
                  color=teal, label=r"$t=0$")
         raw.plot(np.rad2deg(display_angles), display_total.imag, "s", ms=3.8,
                  mfc="none", color=rust, label=r"$t=T/4$")
-        raw.set(title="Nine microphones at radius 2", ylabel="Total pressure", ylim=(-1.5, 1.5))
-        raw.legend(loc="lower left", ncol=2, frameon=False, handletextpad=0.2)
+        raw.set(title="Nine pressure readings", ylabel="Total pressure", ylim=(-1.5, 1.5))
+        raw.legend(loc="upper center", ncol=2, frameon=False, handletextpad=0.2,
+                   columnspacing=1.0, borderaxespad=0.12)
         for values, color, style, name in [(reference.real, teal, "-", "Real"),
                                            (reference.imag, rust, "--", "Imaginary")]:
             far.plot(np.rad2deg(angles), values, color=color, ls=style, label=name)
@@ -99,7 +117,7 @@ def ring_experiment(angles, reference):
         for values in (display_recovered.real, display_recovered.imag):
             far.scatter(np.rad2deg(angles[marks]), values[marks], s=15,
                         facecolors="none", edgecolors="black", linewidths=0.6, zorder=3)
-        far.set(title="Far field recovered from the ring", ylabel="Far-field value",
+        far.set(title="Recovered far field", ylabel="Far-field value",
                 ylim=(-1.1, 0.45))
         far.legend(loc="center right", frameon=False, handlelength=1.6)
         for axis in (raw, far):
