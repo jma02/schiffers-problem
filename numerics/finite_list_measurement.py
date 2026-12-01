@@ -23,55 +23,50 @@ def corrected_readings(modes, radii, angle):
     return np.sqrt(radii) * np.exp(-1j * radii) * values
 
 
-def draw_measurement(ax, angle):
-    ax.set_aspect("equal")
-    ax.axis("off")
-    ax.set(xlim=(-3.05, 1.95), ylim=(-1.9, 1.95))
-    teal = "#20576B"
-    receiver_radius = 1.45  # The sensor ring and wavefronts are schematic.
-    ax.add_patch(Circle((0, 0), receiver_radius, fill=False, ec=teal, lw=1.4))
-    examples = np.radians([0, 30, 90, 120, 150, 180, 210, 240, 270, 300, 330])
-    ax.scatter(
-        receiver_radius * np.cos(examples),
-        receiver_radius * np.sin(examples),
-        marker="o",
-        s=10,
-        edgecolors=teal,
-        facecolors="white",
-        linewidths=0.7,
-        zorder=3,
-    )
-    ax.text(0, -1.8, "Receivers in every direction", color=teal, ha="center")
+def draw_wave_maps(fig, modes, angle):
+    # Both maps show the same square at source phase zero, in physical units.
+    incident = fig.add_axes((0.005, 0.18, 0.242, 0.71), aspect="equal")
+    scattered = fig.add_axes((0.262, 0.18, 0.242, 0.71), aspect="equal")
+    extent = 12
+    samples = np.linspace(-extent, extent, 420)
+    pressure_style = dict(cmap="RdBu_r", vmin=-1, vmax=1)
+    incident.imshow(np.broadcast_to(np.cos(samples), (samples.size, samples.size)),
+                    extent=(-extent, extent, -extent, extent), origin="lower",
+                    **pressure_style)
+    incident.annotate(r"$d$", xy=(6.5, 0), xytext=(-6.5, 0), va="center",
+                      color="black", bbox=dict(fc="white", ec="none", pad=1.5),
+                      arrowprops=dict(arrowstyle="-|>", lw=1.5, color="black"))
 
-    # Parallel phase fronts and a single arrow identify one incoming plane wave.
-    for x in [-2.8, -2.49, -2.18, -1.87]:
-        ax.plot([x, x], [-0.60, 0.60], color="#688A94", lw=0.85)
-    ax.annotate(
-        "",
-        (-0.59, 0),
-        (-2.85, 0),
-        arrowprops=dict(arrowstyle="-|>", color="black", lw=1.2),
-    )
-    ax.text(
-        -2.31, 0.88, "Incident\nplane wave", ha="center", va="bottom", linespacing=1.05
-    )
-    ax.text(-1.00, 0.10, r"$d$", ha="center")
-    ax.add_patch(Circle((0, 0), 0.36, fc="#D2D4D4", ec="#45494A", lw=0.85, zorder=2))
-    ax.text(0, 0, r"$D$", ha="center", va="center", zorder=3)
-    direction = np.array([np.cos(angle), np.sin(angle)])
-    receiver = receiver_radius * direction
-    ax.annotate(
-        "",
-        receiver * 0.96,
-        direction * 0.38,
-        arrowprops=dict(arrowstyle="-|>", color="#994F28", lw=1.1),
-    )
-    ax.scatter(*receiver, s=24, color="#994F28", zorder=4)
-    ax.text(*(receiver + [0.10, 0.10]), r"$r\theta_*$", color="#733A1B", va="bottom")
-    ax.plot([0.40, 0.99], [0, 0], color="#838687", lw=0.6, ls=":")
-    arc = np.linspace(0, angle, 80)
-    ax.plot(0.61 * np.cos(arc), 0.61 * np.sin(arc), color="#53585B", lw=0.7)
-    ax.text(0.84, 0.29, r"$60^\circ$", fontsize=8.0, ha="center", va="center")
+    r_edges = np.linspace(RADIUS, np.sqrt(2) * extent, 280)
+    phi_edges = np.linspace(0, 2 * np.pi, 481)
+    r_mid = (r_edges[:-1] + r_edges[1:]) / 2
+    phi_mid = (phi_edges[:-1] + phi_edges[1:]) / 2
+    wave = scattered_field(modes, r_mid, phi_mid)
+    mesh = scattered.pcolormesh(np.outer(r_edges, np.cos(phi_edges)),
+                                np.outer(r_edges, np.sin(phi_edges)), wave.real,
+                                shading="flat", rasterized=True, **pressure_style)
+    scattered.add_patch(Circle((0, 0), RADIUS, fc="#282828", ec="black", lw=0.4))
+    ring = 10
+    scattered.add_patch(Circle((0, 0), ring, fill=False, ec="#244a54", lw=1.1))
+    examples = np.radians(np.arange(0, 360, 30))
+    scattered.scatter(ring * np.cos(examples), ring * np.sin(examples),
+                      s=6, fc="white", ec="#244a54", lw=0.55)
+    x, y = ring * np.cos(angle), ring * np.sin(angle)
+    scattered.plot([0, x], [0, y], color="#71300f", lw=0.95)
+    scattered.plot(x, y, marker="o", ms=4.4, mfc="#994F28", mec="white", mew=0.5)
+    scattered.annotate(r"$60^\circ$", (x, y), (4, 0), textcoords="offset points",
+                       color="#59280E", ha="left", va="center", fontsize=8.2,
+                       bbox=dict(fc="white", ec="none", pad=0.6))
+    for axis, title in [(incident, "Incident plane wave"), (scattered, "Scattered wave")]:
+        axis.set(xlim=(-extent, extent), ylim=(-extent, extent), xticks=[], yticks=[])
+        axis.set_title(title, fontsize=10, pad=3)
+        for spine in axis.spines.values():
+            spine.set_visible(False)
+
+    scale = fig.colorbar(mesh, cax=fig.add_axes((0.131, 0.120, 0.24, 0.032)),
+                         ticks=[-1, 0, 1], orientation="horizontal")
+    scale.ax.tick_params(labelsize=7.8, length=2, pad=1)
+    scale.ax.set_xlabel("Pressure at source phase zero", fontsize=8.2, labelpad=0)
 
 
 def draw_range_experiment(modes, angle, far_value):
@@ -81,11 +76,12 @@ def draw_range_experiment(modes, angle, far_value):
     angle_edges = np.linspace(0, 2 * np.pi, 481)
     radial_centers = (radial_edges[:-1] + radial_edges[1:]) / 2
     angle_centers = (angle_edges[:-1] + angle_edges[1:]) / 2
-    pressure = scattered_field(modes, radial_centers, angle_centers).real
+    incident = np.exp(1j * np.outer(radial_centers, np.cos(angle_centers)))
+    pressure = (incident + scattered_field(modes, radial_centers, angle_centers)).real
     mesh = field.pcolormesh(
         np.outer(radial_edges, np.cos(angle_edges)),
         np.outer(radial_edges, np.sin(angle_edges)),
-        pressure, shading="flat", cmap="RdBu_r", vmin=-1, vmax=1, rasterized=True,
+        pressure, shading="flat", cmap="RdBu_r", vmin=-1.5, vmax=1.5, rasterized=True,
     )
     field.add_patch(Circle((0, 0), RADIUS, fc="#565656", ec="black", lw=0.55))
     field.add_patch(Circle((0, 0), 10, fill=False, ec="#414141", lw=0.65, ls=":"))
@@ -96,8 +92,8 @@ def draw_range_experiment(modes, angle, far_value):
               yticks=[-10, 0, 10], ylabel=r"$x_2$", xlabel=r"$x_1$")
     field.yaxis.labelpad = 0
     color_axis = fig.add_axes((0.092, 0.060, 0.17, 0.031))
-    fig.colorbar(mesh, cax=color_axis, ticks=[-1, 0, 1], orientation="horizontal")
-    field.set_title(r"Scattered pressure $\mathrm{Re}\,w_a$", fontsize=9.1)
+    fig.colorbar(mesh, cax=color_axis, ticks=[-1.5, 0, 1.5], orientation="horizontal")
+    field.set_title(r"Total pressure $\mathrm{Re}\,U_a$", fontsize=9.1)
 
     trace = fig.add_axes((0.358, 0.27, 0.244, 0.61))
     total = np.exp(1j * 10 * np.cos(angle)) + scattered_field(
@@ -180,10 +176,10 @@ def main():
             "pdf.fonttype": 42,
         }
     )
-    fig = plt.figure(figsize=(6.35, 1.95))
-    setup = fig.add_axes((0.005, 0.03, 0.485, 0.96))
-    draw_measurement(setup, angle)
-    graph = fig.add_axes((0.585, 0.235, 0.390, 0.685))
+    fig = plt.figure(figsize=(6.35, 2.20))
+    draw_wave_maps(fig, modes, angle)
+    graph = fig.add_axes((0.590, 0.238, 0.390, 0.615))
+    graph.set_title("Complex far-field pattern", fontsize=10, pad=4)
     degrees = np.degrees(angles)
     teal, rust = "#20576B", "#994F28"
     graph.axhline(0, color="#9b9e9f", lw=0.55)
@@ -199,7 +195,7 @@ def main():
         xticks=[0, 90, 180, 270, 360],
         yticks=[-1, -0.5, 0, 0.5],
         xlabel="Observation angle (degrees)",
-        ylabel="Far field",
+        ylabel="Far-field value",
     )
     graph.spines[["top", "right"]].set_visible(False)
     graph.tick_params(length=3)
@@ -213,7 +209,7 @@ def main():
         columnspacing=1.0,
     )
     fig.savefig(
-        Path(__file__).with_suffix(".pdf"),
+        Path(__file__).with_suffix(".pdf"), dpi=240,
         metadata={"CreationDate": None, "ModDate": None},
     )
     plt.close(fig)
