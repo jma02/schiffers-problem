@@ -53,11 +53,12 @@ when those peaks occur relative to an outgoing reference tone.
 \centering
 \includegraphics[width=\linewidth]{numerics/finite_list_directions.pdf}
 \caption{The source stays fixed. The ring represents a microphone at every
-angle, with a few positions marked. The two dots at \(60^\circ\) give one complex reading for the pictured
-obstacle at \(k=1\), namely \(F_D(60^\circ)\approx-0.714+0.054i\).
-The pressure trace shows what those dots predict. With travel time and
-spreading accounted for, the scattered tone peaks at \(0.716\), nearly
-half a cycle after the outgoing reference peaks.}
+angle, with a few positions marked. In the middle panel, the dots at
+\(60^\circ\) give the real and imaginary parts of
+\(F_D(60^\circ)\approx-0.714+0.054i\) at \(k=1\). On the right, the
+matching dots show those two pressures when the outgoing reference peaks
+and a quarter period later. With travel time and spreading accounted for,
+the scattered tone peaks at \(0.716\), nearly half a cycle after the reference.}
 \label{fig:setup}
 \end{figure}
 
@@ -77,8 +78,12 @@ Place a receiver a distance
  \qquad
  F_D(\theta)=\lim_{r\to\infty} r^{(n-1)/2}e^{-ikr}w_D(r\theta).
 \]
-Multiplying by \(r^{(n-1)/2}\) compensates for spreading. Multiplying by
-\(e^{-ikr}\) removes the phase accumulated on the outward trip. To read
+For example, along a ray with \(F_D(\theta)\ne0\), moving a distant
+receiver from \(r\) to \(4r\) roughly halves the scattered pressure
+amplitude in two dimensions and reduces it to a quarter in three.
+Multiplying by \(r^{(n-1)/2}\)
+compensates for this spreading, and \(e^{-ikr}\) removes the phase
+accumulated on the outward trip. To read
 the formula in the other direction, write \(F_D(\theta)=A e^{i\phi}\).
 For a source with period \(T\), the distant receiver hears
 a scattered pressure of approximately
