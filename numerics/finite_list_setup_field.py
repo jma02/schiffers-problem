@@ -129,6 +129,51 @@ def ring_experiment(angles, reference):
         plt.close(fig)
 
 
+def compare_receiver_radii(angles, reference):
+    """Show the far-field limit at every listening angle for the same source."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    sources, weights = _setup_solution()
+    unit_directions = np.column_stack((np.cos(angles), np.sin(angles)))
+    degrees = np.rad2deg(angles)
+    radii = (1, 4, 16)
+    with plt.rc_context({"font.family": "STIXGeneral", "mathtext.fontset": "stix",
+                         "font.size": 9, "axes.titlesize": 10, "pdf.fonttype": 42}):
+        fig, axes = plt.subplots(1, 3, figsize=(6.35, 2.0))
+        fig.subplots_adjust(left=0.08, right=0.97, top=0.86, bottom=0.32, wspace=0.34)
+        styles = [("#9c4929", "--"), ("#35758b", "-."), ("#424659", ":")]
+        errors = []
+        for radius, (color, dash) in zip(radii, styles):
+            scattered = _green(radius * unit_directions, sources) @ weights
+            corrected = np.sqrt(radius) * np.exp(-1j * radius) * scattered
+            errors.append(np.max(np.abs(corrected - reference)))
+            components = (scattered.real, corrected.real, corrected.imag)
+            for axis, values in zip(axes, components):
+                axis.plot(degrees, values, color=color, ls=dash, lw=1.45,
+                          label=f"$r={radius}$")
+        # Mark the independently calculated limiting coefficient at sparse angles.
+        for axis, values in zip(axes[1:], (reference.real, reference.imag)):
+            axis.plot(degrees[::60], values[::60], ls="none", marker="o", ms=3.4,
+                      mfc="white", mec="#181818", mew=0.8, label="Far-field limit")
+        for axis, title in zip(axes, ("Raw scattered pressure",
+                                      "Corrected real part", "Corrected imaginary part")):
+            axis.set(title=title, xlim=(-5, 365), xticks=(0, 180, 360))
+            axis.spines[["top", "right"]].set_visible(False)
+            axis.tick_params(length=3)
+        axes[1].set_xlabel("Listening angle (degrees)", labelpad=1)
+        handles, labels = axes[-1].get_legend_handles_labels()
+        fig.legend(handles, labels, loc="lower center", ncol=4, frameon=False,
+                   handlelength=1.8, columnspacing=1.5)
+        fig.savefig(Path(__file__).with_name("finite_list_receiver_radii.pdf"),
+                    metadata={"CreationDate": None, "ModDate": None})
+        plt.close(fig)
+    for radius, error in zip(radii, errors):
+        print(f"r={radius}: maximum complex range-correction error {error:.6f}")
+    assert np.all(np.diff(errors) < 0) and errors[-1] < 0.009
+
+
 def main():
     angles = np.linspace(0, 2 * np.pi, 721)
     solution = _setup_solution()
@@ -167,6 +212,7 @@ def main():
     print(f"Maximum error against the analytic disk pattern: {disk_error:.3e}")
     assert disk_error < 1e-11
     ring_experiment(angles, pattern)
+    compare_receiver_radii(angles, pattern)
 
 
 if __name__ == "__main__":

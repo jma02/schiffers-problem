@@ -11,6 +11,8 @@ python numerics/finite_list_setup_field.py
 
 In the opening figure the plane travels from left to right at wavenumber 1. The continuous ring represents all listening directions. The two angular curves give the real and imaginary parts of the complex far field. At 60 degrees the corrected scattered tone has amplitude 0.716 and peaks 0.488 cycles after the outgoing reference. The second script computes the pattern with interior point sources, checks the wall pressure at independent points, and compares the result with another discretization and the exact disk solution. [One plane wave, its angular pattern, and the tone heard at 60 degrees](finite_list_directions.pdf)
 
+For the same obstacle and incident wave, the second script moves a full circle of receivers from radius 1 to 4 to 16. After correcting each scattered reading for spreading and travel time, the maximum difference from the limiting pattern at 721 angles falls from 0.121 to 0.0326 to 0.00828. [How the receiver circles approach the far field](finite_list_receiver_radii.pdf)
+
 The disk has radius 0.45 and the wavenumber is 1. The incident and scattered pressure snapshots use the same source phase and scale. The angular plot gives the real and imaginary parts of the far field around the entire disk. [Fields and angular pattern](finite_list_measurement.pdf)
 
 The second script also puts 5, 9, 17, or 33 microphones at radius 2 around the opening figure's obstacle. After subtracting the incident pressure, it expands the ring samples in angular Fourier modes and propagates them outward. With nine microphones the largest error against the point-source far field at 721 angles is about 0.0000029. [Pressure readings on a finite ring and the recovered far field](finite_list_ring.pdf)

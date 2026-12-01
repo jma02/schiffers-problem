@@ -99,7 +99,9 @@ the scattered wave directly at the microphone gives a peak of \(0.0715\).
 Throughout the paper, \emph{one measurement} means one incident direction
 \(d\), one wavenumber \(k\), and the whole complex function
 \(\theta\mapsto F_D(\theta)\). The listening directions fill a circle
-in the plane and a sphere in three dimensions. A synchronized receiver
+in the plane and a sphere in three dimensions. Figure~\ref{fig:receiver-radii}
+shows how the readings around a circle approach this pattern as its radius
+grows. A synchronized receiver
 can visit successive positions in a steady experiment. A finite array
 samples this ideal pattern. The receivers can also stay at one finite
 radius enclosing the obstacle. Once we know the scattered pressure
@@ -821,8 +823,23 @@ amplitude falls from \(0.225\) to \(0.0715\) to \(0.0226\).
 After correcting for spreading and travel time, the complex readings are
 \(-0.7091+0.0602i\), \(-0.7133+0.0547i\), and \(-0.7137+0.0542i\).
 They approach the single value \(F_D(60^\circ)=-0.7138+0.0541i\)
-shown in the opening figure (rounded). Listening along each ray in
-turn gives the whole angular pattern from the same incident wave.
+shown in the opening figure (rounded). Now move the entire microphone
+circle outward with the source fixed. Figure~\ref{fig:receiver-radii}
+shows the same limit at every listening angle.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{numerics/finite_list_receiver_radii.pdf}
+\caption{Three receiver circles around the obstacle in Figure~\ref{fig:setup}.
+At the same instant the scattered pressure can even have opposite signs
+on different circles (left). After correcting for spreading and travel
+time, the readings approach the same two angular curves (middle and
+right). The open circles mark the far-field values calculated directly
+from the fitted point sources. Over 721 angles the largest complex error
+falls from \(0.121\) at radius~1 to \(0.0326\) at radius~4 and
+\(0.00828\) at radius~16.}
+\label{fig:receiver-radii}
+\end{figure}
 
 \subsection*{Can the microphones stay at one distance?}
 Place nine microphones around this same obstacle at radius \(2\). Each
