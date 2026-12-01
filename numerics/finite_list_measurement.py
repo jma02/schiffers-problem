@@ -10,6 +10,7 @@ from matplotlib.patches import Circle
 import numpy as np
 
 from finite_list_disks import RADIUS, angular_basis, disk_coefficients, scattered_field
+from finite_list_setup_field import setup_boundary, setup_pattern
 
 
 def far_field(modes, angles):
@@ -23,12 +24,9 @@ def corrected_readings(modes, radii, angle):
     return np.sqrt(radii) * np.exp(-1j * radii) * values
 
 
-def draw_setup_experiment(modes, angle, far_value):
-    fig = plt.figure(figsize=(6.35, 2.36))
-    geometry = fig.add_axes((0.012, 0.11, 0.417, 0.77), aspect="equal")
+def draw_receiver_circle(geometry, angle):
     geometry.set(xlim=(-2.14, 1.27), ylim=(-1.32, 1.16))
     geometry.set_axis_off()
-    geometry.set_title("General obstacle (schematic)", fontsize=10.5, pad=5)
     teal, rust = "#20576B", "#994F28"
     for x in np.linspace(-2.03, -1.13, 5):
         geometry.plot([x, x], [-0.72, 0.72], color="#7798A4", lw=1)
@@ -41,9 +39,7 @@ def draw_setup_experiment(modes, angle, far_value):
     geometry.add_patch(Circle((0, 0), 1, fill=False, ec=teal, lw=1.25))
     geometry.text(0, -1.23, "Observation directions", ha="center", fontsize=9.0)
     phi = np.linspace(0, 2 * np.pi, 301)
-    radius = 0.38 * (1 + 0.20 * np.cos(3 * phi + 0.3) + 0.12 * np.sin(2 * phi))
-    geometry.fill(radius * np.cos(phi), 0.86 * radius * np.sin(phi),
-                  color="#343A3C", zorder=4)
+    geometry.fill(*setup_boundary(phi), color="#343A3C", zorder=4)
     geometry.text(-0.025, 0, r"$D$", color="white", fontsize=12,
                   ha="center", va="center", zorder=5)
     geometry.plot([0, 1], [0, 0], lw=0.8, ls=":", color="#85898A")
@@ -55,6 +51,48 @@ def draw_setup_experiment(modes, angle, far_value):
     geometry.text(0.47, 0.17, r"$\theta=60^\circ$", color=rust, fontsize=8.9,
                   ha="left", va="center")
 
+
+def draw_full_aperture(angles, angle):
+    fig = plt.figure(figsize=(6.35, 2.42))
+    geometry = fig.add_axes((0.01, 0.125, 0.411, 0.765), aspect="equal")
+    draw_receiver_circle(geometry, angle)
+    geometry.set_title("One incoming plane wave", fontsize=10.8, pad=5)
+    examples = np.arange(12) * np.pi / 6
+    geometry.scatter(np.cos(examples), np.sin(examples), s=9,
+                     facecolor="white", edgecolor="#20576B", linewidth=0.7, zorder=3)
+
+    graph = fig.add_axes((0.513, 0.236, 0.457, 0.628))
+    degrees = np.rad2deg(angles)
+    pattern = setup_pattern(angles)
+    marked = setup_pattern(angle)
+    theta = np.rad2deg(angle)
+    graph.axhline(0, color="#9A9E9E", lw=0.6)
+    graph.axvline(theta, color="#994F28", lw=0.85, ls=":")
+    for values, value, style, color, label in [
+        (pattern.real, marked.real, "-", "#20576B", "Real part"),
+        (pattern.imag, marked.imag, "--", "#994F28", "Imaginary part"),
+    ]:
+        graph.plot(degrees, values, style, color=color, lw=1.8, label=label)
+        graph.plot(theta, value, "o", color=color, ms=5.5, mec="white", mew=0.7)
+    graph.set(xlim=(0, 360), ylim=(-0.95, 0.44), yticks=[-0.8, -0.4, 0, 0.4],
+              xlabel=r"Listening angle $\theta$ (degrees)", ylabel=r"$F_D(\theta)$")
+    graph.set_xticks([0, 60, 180, 270, 360])
+    graph.set_title("Far field of the pictured obstacle", fontsize=10.8, pad=5)
+    graph.spines[["top", "right"]].set_visible(False)
+    graph.tick_params(length=3, labelsize=8.7, pad=2)
+    graph.legend(loc="center", bbox_to_anchor=(0.57, 0.50), ncol=2,
+                 handlelength=1.8, columnspacing=0.9, frameon=False, fontsize=8.7)
+    fig.savefig(Path(__file__).with_name("finite_list_directions.pdf"),
+                metadata={"CreationDate": None, "ModDate": None})
+    plt.close(fig)
+
+
+def draw_setup_experiment(modes, angle, far_value):
+    fig = plt.figure(figsize=(6.35, 2.36))
+    geometry = fig.add_axes((0.012, 0.11, 0.417, 0.77), aspect="equal")
+    draw_receiver_circle(geometry, angle)
+    geometry.set_title("General obstacle (schematic)", fontsize=10.5, pad=5)
+    teal, rust = "#20576B", "#994F28"
     pressure = fig.add_axes((0.535, 0.232, 0.450, 0.652))
     radii = np.linspace(RADIUS, 20, 1001)
     exact = scattered_field(modes, radii, np.array([angle]))[:, 0]
@@ -233,6 +271,7 @@ def main():
             "pdf.fonttype": 42,
         }
     )
+    draw_full_aperture(angles, angle)
     draw_setup_experiment(modes, angle, marked)
     fig = plt.figure(figsize=(6.35, 2.20))
     draw_wave_maps(fig, modes, angle)

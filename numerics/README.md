@@ -6,11 +6,14 @@ Appendix A of the [short paper](../finite_list_short.pdf) gives the planar exper
 
 ```sh
 python numerics/finite_list_measurement.py
+python numerics/finite_list_setup_field.py
 ```
 
-The opening diagram shows a plane wave illuminating a general obstacle and the full circle of listening directions. Beside it, the numerical disk example compares the scattered pressure along the marked ray with the pressure predicted from its single far-field coefficient. The script checks the complex relative error at the plotted radii between 10 and 20. [Experiment setup and pressure plot](finite_list_setup.pdf)
+In the opening figure the plane travels from left to right at wavenumber 1. The continuous ring represents all listening directions. The two plotted curves give the complex far field of the pictured obstacle as the listening angle goes around the ring. The second script computes this pattern with interior point sources, checks the wall pressure at independent points, and compares the result with another discretization and the exact disk solution. [One plane wave and its angular pattern](finite_list_directions.pdf)
 
 The disk has radius 0.45 and the wavenumber is 1. The incident and scattered pressure snapshots use the same source phase and scale. The angular plot gives the real and imaginary parts of the far field around the entire disk. [Fields and angular pattern](finite_list_measurement.pdf)
+
+Along the disk's 60-degree ray the numerical pressure peaks approach those predicted from its single far-field coefficient. The first script checks the complex relative error at the plotted radii between 10 and 20. [Experiment setup and pressure along one ray](finite_list_setup.pdf)
 
 At the marked 60-degree receiver, two samples a quarter period apart recover the real and imaginary parts of the total field. The script prints both the total and incident fields at distance 10 and the corrected scattered readings at distances 10, 100 and 1,000. It checks the time samples, sound-soft wall condition, angular cutoff and far-field normalization. [One receiver through a cycle and at increasing distances](finite_list_range.pdf)
 

@@ -36,26 +36,24 @@ if the list is long. Each region has a minimum volume set by the wavelength.
 
 \section{What one measurement determines}
 
-Send a steady tone from the left and keep the source fixed. Imagine a
-microphone in every direction around the obstacle, all using the same clock.
-Each hears the incoming plane wave plus the sound scattered towards it.
-The incoming wave is known, so we can subtract it. Far from the obstacle
-the remaining tone gets weaker as it travels. Its strength and its timing
-depend on which way we listen. The \emph{far-field pattern} records those
-two quantities for every direction. Schiffer's question is whether two
-different sound-soft obstacles can give exactly the same pattern.
-We prove that the list of possibilities is finite. Whether it always
-has just one member remains open for smooth walls.
+Send one steady plane wave from the left. Imagine a circle of microphones
+around the obstacle, all using the source clock. Each hears the known
+incoming tone plus a scattered tone. Pick the microphone at \(60^\circ\)
+in Figure~\ref{fig:setup} and subtract the incoming tone. As we move
+outward along that ray, the scattered tone grows weaker and its peaks
+arrive later. After correcting for distance, its amplitude and phase
+approach a limit recorded by one complex number, \(F_D(60^\circ)\).
+Now go around the circle with the source still fixed. The resulting
+function of the listening angle is the \emph{far-field pattern}.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{numerics/finite_list_setup.pdf}
-\caption{Left, the ideal planar experiment. One plane wave travels in
-direction \(d\). Every point on the circle represents a possible receiver,
-and the marked ray selects one listening direction \(\theta\).
-Right, a computation for a disk along the \(60^\circ\) ray at one instant.
-Farther out, a single complex number \(F_D(60^\circ)\) predicts both the
-height and the position of the scattered pressure peaks.}
+\includegraphics[width=\linewidth]{numerics/finite_list_directions.pdf}
+\caption{One illumination and all listening directions. The ring represents
+a receiver in every direction, with a few positions marked. The two curves
+give the real and imaginary parts of the far field computed for this same
+obstacle at \(k=1\). The highlighted receiver contributes the two dots at
+\(60^\circ\), or one complex value \(F_D(60^\circ)\approx-0.714+0.054i\).}
 \label{fig:setup}
 \end{figure}
 
@@ -82,16 +80,17 @@ For a source with period \(T\), the distant receiver hears
 a scattered pressure of approximately
 \(A\,r^{-(n-1)/2}\cos(kr-2\pi t/T+\phi)\). Thus \(A\) sets the height
 of the peaks and \(\phi\) shifts them relative to the outgoing reference
-tone \(\cos(kr-2\pi t/T)\), as in Figure~\ref{fig:setup}.
+tone \(\cos(kr-2\pi t/T)\).
 
 Throughout the paper, \emph{one measurement} means one incident direction
 \(d\), one wavenumber \(k\), and the whole complex function
 \(\theta\mapsto F_D(\theta)\). The listening directions fill a circle
 in the plane and a sphere in three dimensions. A synchronized receiver
-can visit successive positions in a steady experiment. Any finite set of
-positions samples the ideal pattern. Appendix~\ref{sec:numerics} shows
-the pattern for a disk, follows one receiver through a cycle, and shows
-how moving the disk changes the phase.
+can visit successive positions in a steady experiment. A finite array
+samples this ideal pattern. Schiffer's question asks whether two different
+sound-soft obstacles can give the same complex value at \emph{every}
+listening angle. We prove the list is finite. Whether it always has just
+one member remains open for smooth walls.
 
 We take \(D\) to be a nonempty compact set equal to the closure of its
 interior, with connected exterior. Locally the wall is a one-sided
@@ -783,9 +782,20 @@ Chapter~10, Bessel Functions.
 \section{Numerical experiments}\label{sec:numerics}
 
 \subsection*{What does a distant receiver see?}
-Take the disk \(D_a=\{|x|\le a\}\), \(a=9/20\), illuminated by
-\(e^{ix_1}\) at \(k=1\). In Figure~\ref{fig:measurement} we keep this
-incident wave fixed and read the pattern all the way around the disk.
+For the smooth obstacle pictured in Figure~\ref{fig:setup}, we fit a sum
+of outgoing point-source fields, with all sources inside the solid, to
+cancel \(e^{ix_1}\) on its wall. We plotted the resulting far field at
+721 angles from \(0^\circ\) to \(360^\circ\), including the repeated
+endpoint. With 200 sources the maximum residual in the total pressure at
+997 separate wall points was below \(3\times10^{-11}\). At larger radii
+on the marked ray we can also read the scattered wave directly. The
+corrected readings at \(r=10,100,1000\) differ from the plotted complex
+value by about \(0.0077,0.00077,0.000077\), respectively.
+
+For the disk \(D_a=\{|x|\le a\}\), \(a=9/20\), we can also calculate
+the field explicitly. In Figure~\ref{fig:measurement} we keep the
+same plane wave \(e^{ix_1}\) at \(k=1\)
+and read the pattern all the way around the disk.
 The forward receiver is at \(0^\circ\) and the backscatter receiver at
 \(180^\circ\). Two obstacles match only if both curves agree at every angle.
 
