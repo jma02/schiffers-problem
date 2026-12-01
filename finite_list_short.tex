@@ -36,57 +36,62 @@ if the list is long. Each region has a minimum volume set by the wavelength.
 
 \section{What one measurement determines}
 
-Schiffer's question asks whether one prescribed plane wave determines a
-sound-soft obstacle. Think of one steady tone coming from the left.
-Keep the source fixed and imagine a distant microphone in every direction
-around the obstacle. Each hears the incoming tone plus the sound scattered
-towards it. How loud is that scattered sound, and where in its cycle is it
-relative to the source? The far-field pattern gives both answers as a
-function of direction. We bound how many obstacles can produce that same
-pattern. Whether the answer is always one for smooth walls remains open.
+Send a steady tone from the left and keep the source fixed. Imagine a
+microphone in every direction around the obstacle, all using the same clock.
+Each hears the incoming plane wave plus the sound scattered towards it.
+The incoming wave is known, so we can subtract it. Far from the obstacle
+the remaining tone gets weaker as it travels. Its strength and its timing
+depend on which way we listen. The \emph{far-field pattern} records those
+two quantities for every direction. Schiffer's question is whether two
+different sound-soft obstacles can give exactly the same pattern.
+We prove that the list of possibilities is finite. Whether it always
+has just one member remains open for smooth walls.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{numerics/finite_list_measurement.pdf}
-\caption{One plane wave meets a disk of radius \(9/20\) at \(k=1\).
-The two pressure snapshots have the same scale. The black disk scatters
-sound towards receivers all around the circle of radius~10. The dots
-mark sample positions. Following the marked ray farther out gives the
-two values plotted at \(60^\circ\), or \(F_D(60^\circ)=-0.7552+0.1325i\).}
-\label{fig:measurement}
+\includegraphics[width=\linewidth]{numerics/finite_list_setup.pdf}
+\caption{Left, the ideal planar experiment. One plane wave travels in
+direction \(d\). Every point on the circle represents a possible receiver,
+and the marked ray selects one listening direction \(\theta\).
+Right, a computation for a disk along the \(60^\circ\) ray at one instant.
+Farther out, a single complex number \(F_D(60^\circ)\) predicts both the
+height and the position of the scattered pressure peaks.}
+\label{fig:setup}
 \end{figure}
 
 Let \(D\) denote the solid material and \(E_D=\R^n\setminus D\) the
 surrounding fluid, with \(n\ge2\). Fix the wavenumber \(k>0\) and
-incident direction \(d\in\sphere\). Sound-soft means that the total
-field \(U_D\) vanishes on the wall. It satisfies
+incident direction \(d\in\sphere\). Write \(w_D\) for the outgoing
+scattered field. The total field \(U_D\) vanishes on the sound-soft wall
+and satisfies
 \[
  U_D(x)=e^{ikd\cdot x}+w_D(x),\qquad
- (\Delta+k^2)U_D=0\ \text{in }E_D,\qquad U_D|_{\partial D}=0
+ (\Delta+k^2)U_D=0\ \text{in }E_D,\qquad U_D|_{\partial D}=0.
 \]
-where \(w_D\) is the outgoing scattered field. A receiver at \(x=r\theta\)
-records the total field. Subtracting the known incident wave gives
-\(w_D(r\theta)\). Far along that receiver's ray,
+Place a receiver a distance
+\(r\) from the origin along the unit vector \(\theta\). Far along that ray,
 \[
  w_D(r\theta)=\frac{e^{ikr}}{r^{(n-1)/2}}\bigl(F_D(\theta)+O(r^{-1})\bigr),
  \qquad
  F_D(\theta)=\lim_{r\to\infty} r^{(n-1)/2}e^{-ikr}w_D(r\theta).
 \]
-The factor \(r^{(n-1)/2}\) compensates for spreading, and \(e^{-ikr}\)
-removes the phase accumulated in traveling that distance. What remains
-is one complex number for each receiver direction \(\theta\).
-
+Multiplying by \(r^{(n-1)/2}\) compensates for spreading. Multiplying by
+\(e^{-ikr}\) removes the phase accumulated on the outward trip. To read
+the formula in the other direction, write \(F_D(\theta)=A e^{i\phi}\).
+For a source with period \(T\), the distant receiver hears
+a scattered pressure of approximately
+\(A\,r^{-(n-1)/2}\cos(kr-2\pi t/T+\phi)\). Thus \(A\) sets the height
+of the peaks and \(\phi\) shifts them relative to the outgoing reference
+tone \(\cos(kr-2\pi t/T)\), as in Figure~\ref{fig:setup}.
 
 Throughout the paper, \emph{one measurement} means one incident direction
 \(d\), one wavenumber \(k\), and the whole complex function
-\(\theta\mapsto F_D(\theta)\). In the plane the receivers cover a circle,
-with the forward receiver at \(0^\circ\) and the backscatter receiver at \(180^\circ\) in
-Figure~\ref{fig:measurement}. In three dimensions they cover a sphere.
-A synchronized receiver can visit successive positions in a steady
-experiment. A finite set of positions samples the ideal pattern.
-Two candidates match only if both plotted curves agree at every angle.
-Appendix~\ref{sec:numerics} follows the signal at the marked receiver
-and shows how moving the disk changes the measured phase.
+\(\theta\mapsto F_D(\theta)\). The listening directions fill a circle
+in the plane and a sphere in three dimensions. A synchronized receiver
+can visit successive positions in a steady experiment. Any finite set of
+positions samples the ideal pattern. Appendix~\ref{sec:numerics} shows
+the pattern for a disk, follows one receiver through a cycle, and shows
+how moving the disk changes the phase.
 
 We take \(D\) to be a nonempty compact set equal to the closure of its
 interior, with connected exterior. Locally the wall is a one-sided
@@ -778,8 +783,25 @@ Chapter~10, Bessel Functions.
 \section{Numerical experiments}\label{sec:numerics}
 
 \subsection*{What does a distant receiver see?}
-Figure~\ref{fig:measurement} uses the disk
-\(D_a=\{|x|\le a\}\), \(a=9/20\), illuminated by \(e^{ix_1}\) at \(k=1\).
+Take the disk \(D_a=\{|x|\le a\}\), \(a=9/20\), illuminated by
+\(e^{ix_1}\) at \(k=1\). In Figure~\ref{fig:measurement} we keep this
+incident wave fixed and read the pattern all the way around the disk.
+The forward receiver is at \(0^\circ\) and the backscatter receiver at
+\(180^\circ\). Two obstacles match only if both curves agree at every angle.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{numerics/finite_list_measurement.pdf}
+\caption{The incident and scattered pressures at the same instant, on
+the same scale. The circle at radius 10 shows the observation directions.
+The two dots on the graph give the real and imaginary parts of the
+far-field value on the marked ray, \(F_D(60^\circ)=-0.7552+0.1325i\).
+Far along that ray, the scattered tone has peak pressure about
+\(0.7667/\sqrt r\), and its peak follows the outgoing reference tone
+by \(170.0^\circ/360^\circ\), nearly half a period.}
+\label{fig:measurement}
+\end{figure}
+
 With \(c_m(a)=J_m(a)/H_m^{(1)}(a)\), its outgoing scattered field is
 \[
  w_a(r,\theta)=-\sum_{m=0}^\infty (2-\delta_{m0})i^m

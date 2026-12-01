@@ -23,6 +23,63 @@ def corrected_readings(modes, radii, angle):
     return np.sqrt(radii) * np.exp(-1j * radii) * values
 
 
+def draw_setup_experiment(modes, angle, far_value):
+    fig = plt.figure(figsize=(6.35, 2.36))
+    geometry = fig.add_axes((0.012, 0.11, 0.417, 0.77), aspect="equal")
+    geometry.set(xlim=(-2.14, 1.27), ylim=(-1.32, 1.16))
+    geometry.set_axis_off()
+    geometry.set_title("General obstacle (schematic)", fontsize=10.5, pad=5)
+    teal, rust = "#20576B", "#994F28"
+    for x in np.linspace(-2.03, -1.13, 5):
+        geometry.plot([x, x], [-0.72, 0.72], color="#7798A4", lw=1)
+    geometry.text(-1.59, 0.82, "Plane fronts", ha="center", fontsize=9.0)
+    geometry.annotate("", xy=(-0.81, 0), xytext=(-2.08, 0),
+                      arrowprops=dict(arrowstyle="-|>", color=teal, lw=1.6))
+    geometry.text(-1.44, 0.08, r"$d$", ha="center", fontsize=12, color=teal,
+                  bbox=dict(facecolor="white", edgecolor="none", pad=0.4))
+
+    geometry.add_patch(Circle((0, 0), 1, fill=False, ec=teal, lw=1.25))
+    geometry.text(0, -1.23, "Observation directions", ha="center", fontsize=9.0)
+    phi = np.linspace(0, 2 * np.pi, 301)
+    radius = 0.38 * (1 + 0.20 * np.cos(3 * phi + 0.3) + 0.12 * np.sin(2 * phi))
+    geometry.fill(radius * np.cos(phi), 0.86 * radius * np.sin(phi),
+                  color="#343A3C", zorder=4)
+    geometry.text(-0.025, 0, r"$D$", color="white", fontsize=12,
+                  ha="center", va="center", zorder=5)
+    geometry.plot([0, 1], [0, 0], lw=0.8, ls=":", color="#85898A")
+    arc = np.linspace(0, angle, 70)
+    geometry.plot(0.47 * np.cos(arc), 0.47 * np.sin(arc), lw=0.9, color=rust)
+    geometry.plot([0, np.cos(angle)], [0, np.sin(angle)], color=rust, lw=1.45)
+    geometry.plot(np.cos(angle), np.sin(angle), "o", ms=5.2, mec="white",
+                  mew=0.75, mfc=rust, zorder=5)
+    geometry.text(0.47, 0.17, r"$\theta=60^\circ$", color=rust, fontsize=8.9,
+                  ha="left", va="center")
+
+    pressure = fig.add_axes((0.535, 0.232, 0.450, 0.652))
+    radii = np.linspace(RADIUS, 20, 1001)
+    exact = scattered_field(modes, radii, np.array([angle]))[:, 0]
+    prediction = np.exp(1j * radii) * far_value / np.sqrt(radii)
+    # Check complex pressure, including the phase, across the plotted outer radii.
+    outer = radii >= 10
+    relative_error = np.max(np.abs(exact[outer] - prediction[outer]) / np.abs(prediction[outer]))
+    assert relative_error < 0.01
+    pressure.axhline(0, lw=0.6, color="#A5A8A8")
+    pressure.plot(radii, exact.real, color=teal, lw=2, label="Exact disk solution")
+    pressure.plot(radii, prediction.real, color=rust, lw=1.35,
+                  ls=(0, (3.2, 2.3)), label="Far-field prediction")
+    pressure.set(xlim=(0, 20.1), ylim=(-1.17, 0.52), xticks=[0, 5, 10, 15, 20],
+                 yticks=[-1, -0.5, 0, 0.5], xlabel=r"Distance from disk center $r$",
+                 ylabel=r"Scattered pressure at $t=0$")
+    pressure.set_title(r"Disk scattering at $60^\circ$ ($a=0.45$, $k=1$)", fontsize=10.5, pad=5)
+    pressure.spines[["top", "right"]].set_visible(False)
+    pressure.tick_params(length=3, labelsize=8.7, pad=2)
+    pressure.legend(loc="lower right", frameon=False, fontsize=8.8,
+                    handlelength=2.5, labelspacing=0.32)
+    fig.savefig(Path(__file__).with_name("finite_list_setup.pdf"),
+                metadata={"CreationDate": None, "ModDate": None})
+    plt.close(fig)
+
+
 def draw_wave_maps(fig, modes, angle):
     # Both maps show the same square at source phase zero, in physical units.
     incident = fig.add_axes((0.005, 0.18, 0.242, 0.71), aspect="equal")
@@ -176,6 +233,7 @@ def main():
             "pdf.fonttype": 42,
         }
     )
+    draw_setup_experiment(modes, angle, marked)
     fig = plt.figure(figsize=(6.35, 2.20))
     draw_wave_maps(fig, modes, angle)
     graph = fig.add_axes((0.590, 0.238, 0.390, 0.615))

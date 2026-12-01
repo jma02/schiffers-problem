@@ -8,7 +8,11 @@ Appendix A of the [short paper](../finite_list_short.pdf) gives the planar exper
 python numerics/finite_list_measurement.py
 ```
 
-The [opening figure](finite_list_measurement.pdf) shows the incident and scattered pressure at the same source phase and on the same scale. The disk has radius 0.45. The circle of radius 10 marks all observation directions, and the two curves give the limiting real and imaginary parts at each angle. A [second figure](finite_list_range.pdf) shows the total pressure around the disk, the total pressure heard over one period at the marked 60-degree receiver, and the range-corrected complex readings along that ray. Two samples a quarter period apart recover the real and imaginary parts of the total field. The script prints both the total and incident fields at distance 10 and the corrected readings at distances 10, 100 and 1,000. It checks the time samples, sound-soft wall condition, angular cutoff and far-field normalization.
+The opening diagram shows a plane wave illuminating a general obstacle and the full circle of listening directions. Beside it, the numerical disk example compares the scattered pressure along the marked ray with the pressure predicted from its single far-field coefficient. The script checks the complex relative error at the plotted radii between 10 and 20. [Experiment setup and pressure plot](finite_list_setup.pdf)
+
+The disk has radius 0.45 and the wavenumber is 1. The incident and scattered pressure snapshots use the same source phase and scale. The angular plot gives the real and imaginary parts of the far field around the entire disk. [Fields and angular pattern](finite_list_measurement.pdf)
+
+At the marked 60-degree receiver, two samples a quarter period apart recover the real and imaginary parts of the total field. The script prints both the total and incident fields at distance 10 and the corrected scattered readings at distances 10, 100 and 1,000. It checks the time samples, sound-soft wall condition, angular cutoff and far-field normalization. [One receiver through a cycle and at increasing distances](finite_list_range.pdf)
 
 ## Moving the disk with the source fixed
 
