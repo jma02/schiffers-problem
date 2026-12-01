@@ -1,0 +1,44 @@
+# A source aperture that excludes every macroscopic protrusion
+
+Fix a nonempty bounded sound-soft \(C^2\) solid \(K\) with connected exterior, \(k>0\), a volume \(a>0\), and dimension \(n\ge2\). For each incident direction \(d\), let \(U_d\) be its native total pressure, extended by zero on \(K\). Consider all compact enclosures \(H\supset K\) of excess volume at least \(a\). Write \(I_a(d)\) for the infimum of \(\max_{\partial H}|U_d|\) over those enclosures. The same lower estimates apply to filled unions with a trial obstacle. Their frontier in the native fluid lies on the exposed trial wall.
+
+**Every sufficiently small angular cap of radius \(\rho\) contains a subcap of radius \(\eta\rho\) on which every such enclosure has wall error at least \(c\rho^N\).** The constants \(c,\eta>0\), a maximum radius, and the positive integer \(N\) depend on \(K,k,a\). They are uniform in the center and radius of the cap and in all trial walls. Thus one can prescribe a tolerance on steering the source and still allow a comparable tolerance on the eventual choice of incidence. The statement is about the pressure of a single incident plane throughout.
+
+More precisely, there is a compact subanalytic set \(J\subset S^{n-1}\) of dimension at most \(n-2\) with
+\[
+                    I_a(d)\ge c_0\,\operatorname{dist}(d,J)^N .          \tag{1}
+\]
+An empty \(J\) gives a positive uniform lower bound instead. Distances are chordal. This set is built from finitely many paths through the native fluid and can include directions with positive wall error. On an individual great circle the [volume estimate](93-moving-plane.md) identifies exactly the directions where the infimum vanishes.
+
+## Paths through the native fluid
+
+We use the previously proved dimension bound
+\[
+   \dim\{(x,d)\in E_K\times S^{n-1}:U_d(x)=0\}\le 2n-3 .
+\]
+The nontrivial input is the angular continuation argument for a single great circle. Briefly, every \(x\) has a proper angular zero set, by mixed reciprocity for an exterior pole and Rellich's lemma. A stratum of dimension \(2n-2\) would therefore have full spatial projection rank at a regular point. Take a great circle transverse to the angular fiber of dimension \(n-2\) there. The slice would be a graph of zeros over an open spatial set, excluded by that continuation argument. The dimension bound is local in the native fluid and needs no analyticity of its physical wall. [Joint-zero dimension theorem and its proof, sections 1–2](../../Schiffer_Ansh/scratchpad/soft-joint-incidence-divisor-audit.md)
+
+Choose \(R\) large enough that \(|U_d|\ge1/2\) outside \(B_R\) for all directions. Uniform scattered decay follows from the fixed-host exterior solution operator on the compact sphere of incidences. At each baseline direction the native zero set has zero spatial volume. Select finitely many closed cubes in \(B_R\cap E_K\) on which the baseline pressure is bounded away from zero and which leave strictly less than \(a\) of its fluid volume uncovered. Interior compact exhaustion gives these cubes, with overlaps allowed. Their pressure minimum stays positive on a neighborhood of the baseline direction. Finitely many such neighborhoods cover the incident sphere. Each comes with its own finite family of cubes and positive bound.
+
+Connect the interior of each cube to the exterior of \(\overline B_R\) by a polygonal path with positive clearance from \(K\). We can give each whole path a small translation, keeping the two endpoint conditions. For a segment \(x(t)\), the map
+\[
+          (z,t,d)\longmapsto(x(t)+z,d)
+\]
+is a submersion, with \(z\) ranging over a small open translation ball. The preimage of the joint zero set has dimension at most \(2n-2\). On compact subcharts it is subanalytic, since the fixed Green representation is jointly analytic in interior position and incidence. The projection to the \(n\) translation coordinates has fibers of dimension at most \(n-2\) for generic translations. This follows by constant-rank stratification, also if the image of a stratum has dimension below \(n\). One common translation for all segments of a path works by finite intersection. Consequently the set of directions at which a translated compact segment meets any zero is compact subanalytic of dimension at most \(n-2\). Taking the finite union over paths and segments gives \(J\).
+
+On each segment times the direction sphere apply the compact subanalytic Łojasiewicz inequality to \(|U_d(x(t))|\) and \(\operatorname{dist}(d,J)\). The latter vanishes at every zero of the former. Thus the pressure on all the segments is bounded below by a common positive constant times this distance to an integer power. If \(J\) is empty use their positive minimum instead. For a given \(d\), use the cubes of a neighborhood containing it. A trial reaching outside \(B_R\) has error at least \(1/2\) at an outermost point. Any other trial with excess volume at least \(a\) intersects one of these cubes. A segment within the cube and its chosen path reach outside the trial, so they cross its frontier. The pressure bound there proves (1). [Bierstone and Milman, Theorem 6.4](https://www.numdam.org/articles/10.1007/BF02699126/)
+
+## Finding a whole subcap
+
+Here is the geometric detail behind the uniform fraction \(\eta\). In a Euclidean chart of dimension \(p=n-1\), a compact subanalytic set of dimension less than \(p\) leaves a ball of radius at least a fixed fraction of \(r\) in every sufficiently small ball \(B(x,r)\). Otherwise there would be sequences of centers and radii for which the supremum of \(\operatorname{dist}(y,J)/r\) over \(B(x,r/2)\) tends to zero. The centers have a limit after taking a subsequence, and the radii must tend to zero since \(J\) has empty interior. Use a chart extending past that limit. Compact subanalytic curve selection applied to the graph of this definable supremum supplies a one-parameter definable path \((x(t),r(t))\) with the same limit and vanishing supremum. In particular the uniformly bounded rescaled sets
+\[
+       \{(t,z):\,0<t<t_0,\ |z|\le 1,\ x(t)+r(t)z\in J\}
+\]
+have fibers of dimension at most \(p-1\) and total dimension at most \(p\). Their frontier at \(t=0\) has dimension at most \(p-1\), by subanalytic stratification. Yet vanishing of the supremum would place every point of the half-unit ball in that frontier. This proves the uniform hole claim. Use half the available clearance so the same distance bound holds throughout the chosen subball. Finitely many restricted sphere charts have uniform two-sided metric bounds, giving the subcap and the stated lower bound through (1).
+
+One also gets a full-sphere area estimate. A compact subanalytic \(J\) of dimension at most \(p-1\) admits finitely many bounded-derivative parametrizations of dimensions at most \(p-1\). A grid of mesh \(\delta\) in each parameter domain gives \(O(\delta^{-(p-1)})\) balls of radius \(O(\delta)\) covering \(J\), hence spherical area \(O(\delta)\) for its \(\delta\)-neighborhood. It follows from (1) that the outer spherical measure of \(\{d:I_a(d)\le\epsilon\}\) is \(O(\epsilon^{1/N})\). [Pila and Wilkie, Reparameterization Theorem 2.3](https://www.math.ens.psl.eu/~chatzidakis/papiers/o-min-21/Pila-WIlkie.pdf#page=8)
+
+This also applies to every exact match protruding from the fixed host using the same \(a\) depending only on \(n,k\): its filled union omits from the unbounded common exterior at least one whole bounded nonzero chamber of the host. Its Dirichlet ground-energy bound gives chamber volume at least that of the ball with first eigenvalue \(k^2\). Equal far fields force zero native pressure on the exposed trial wall. Thus each direction in the subcap excludes all such protruding rivals, while an exceptional prescribed direction or a rival buried in \(K\) still requires a different argument. The quantitative lower bound is in native wall pressure. Converting it to a shape-uniform lower bound in measured far-field error would be a separate inverse estimate. [Finite-list chamber argument](../../finite_list_short.tex) · [Near-coincident measured columns for an exact shell doublet](91-boundary-work.md)
+
+
+For the **finite list from a first measurement**, take this construction for every member, with \(a\) the same ground-state ball volume. Their finitely many sets \(J\) still have a compact subanalytic union of dimension at most \(n-2\). The subcap can therefore be chosen for all members at once. Throughout it, whichever first candidate is the true one, every obstacle giving its new full column is contained in that candidate. In particular the new column as a single measurement has a greatest candidate under inclusion, namely the original true solid. The competing obstacles in this last assertion may come from outside the first list. The choice of subcap depends on that list and the pressure margin applies to each of its members separately.
