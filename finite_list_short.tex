@@ -90,6 +90,11 @@ a scattered pressure of approximately
 \(A\,r^{-(n-1)/2}\cos(kr-2\pi t/T+\phi)\). Thus \(A\) sets the height
 of the peaks and \(\phi\) shifts them relative to the outgoing reference
 tone \(\cos(kr-2\pi t/T)\).
+For the obstacle in Figure~\ref{fig:setup}, the value at \(60^\circ\)
+therefore predicts what a microphone on that ray hears. At \(r=100\)
+the predicted peak is \(0.716/\sqrt{100}=0.0716\), nearly half a
+period after the reference tone peaks at that same microphone. Computing
+the scattered wave directly at the microphone gives a peak of \(0.0715\).
 
 Throughout the paper, \emph{one measurement} means one incident direction
 \(d\), one wavenumber \(k\), and the whole complex function
@@ -124,9 +129,12 @@ For an attainable pattern \(F\), write \(\F(F)=\{D:F_D=F\}\) for the
 candidate list. In the fluid of a candidate \(D\), start at a point
 where \(U_D\ne0\) and follow paths along which \(U_D\) stays nonzero.
 The points reachable this way form a \emph{chamber}, a connected
-component of \(\{x\in E_D:U_D(x)\ne0\}\). Crossing a zero of the real
-part is allowed whenever the imaginary part is nonzero. Write \(b(D)\)
-for the number of bounded chambers.
+component of \(\{x\in E_D:U_D(x)\ne0\}\). At a point where \(U_D=0\),
+the scattered tone cancels the incident tone throughout the whole cycle.
+A microphone placed there would hear silence even though distant
+microphones can still hear scattering. A path can cross a zero of the
+real part whenever the imaginary part is nonzero. Write \(b(D)\) for
+the number of bounded chambers.
 
 \begin{theorem}[The one-wave list]\label{thm:main}
 The family \(\F(F)\) is finite. If it has \(L\) members, there is an
