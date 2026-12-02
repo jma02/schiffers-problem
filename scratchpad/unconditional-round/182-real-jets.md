@@ -42,7 +42,7 @@ For \(kR=43/20\) the scattered amplitude is less than \(98250/100000\) at \(kr\g
 | \((3/16,1)\) | \(247/64\) | 8 | 7,199 | 56,536 |
 | \((5/16,1)\) | \(257/64\) | 11 | 5 | 172,166 |
 
-The resulting polygon has at most two Dirichlet eigenvalues at or below one, certified on 8,580 cut cells at spacing \(1/12\). A distinct matching rival would give a bounded connected discrepancy inside this polygon with two independent real eigenfunctions at eigenvalue one. Its simple ground state would lie strictly lower. Zero extension would put three independent vectors of Rayleigh quotient at most one in the polygon, contradicting the certified index. The five-family polygon obtained by dropping the \(3/16\) slopes also has index at most two, checked independently on 15,130 cells of spacing \(1/16\). [Weighted spectral estimate](178-cut-cells.md) · [Discrepancy argument](179-radius.md)
+The resulting polygon has at most two Dirichlet eigenvalues at or below one, certified on 8,580 cut cells at spacing \(1/12\). A distinct matching rival would give a bounded connected discrepancy inside this polygon with two independent real eigenfunctions at eigenvalue one. Its simple ground state would lie strictly lower. Their zero extensions and that of the ground state would span a three-dimensional subspace on which every Rayleigh quotient is at most one, contradicting the certified index. The five-family polygon obtained by dropping the \(3/16\) slopes also has index at most two, checked independently on 15,130 cells of spacing \(1/16\). [Weighted spectral estimate](178-cut-cells.md) · [Discrepancy argument](179-radius.md)
 
 Run the combined certificate from the repository root.
 

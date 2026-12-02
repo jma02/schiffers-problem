@@ -26,8 +26,8 @@ NORMALS = [
 CASES = {
     F(54, 25): ([686, 552, 464, 519, 471, 495, 488, 472], F(1, 8)),
     F(433, 200): (
-        [689, 554, 466, 520, 473, 497, 489, 473, 460, 462, 468, 513],
-        F(1, 12),
+        [704, 554, 466, 520, 473, 497, 489, 473, 460, 462, 468, 513],
+        F(1, 16),
     ),
 }
 
@@ -45,7 +45,18 @@ def certify(a):
     guards = []
     for (nx, ny), cap in zip(NORMALS, caps):
         facet = (nx, ny, cap / 128)
-        energy.walls.certify(a, facet, guards=guards, ranked=True)
+        if a == F(433, 200) and guards:
+            # The two open strips overlap. Their common seam lies inside the
+            # already certified first support; each test retains the previous
+            # nonaxial guards and the previous rear axial bound.
+            core = [(1, 0, 689 / 128)] + guards[1:]
+            added = guards[:1] + [(-1, 0, -43 / 8)] + guards[1:]
+            energy.walls.certify(a, facet, guards=core, ranked=True)
+            energy.walls.certify(a, facet, guards=added, ranked=True)
+        else:
+            energy.walls.certify(
+                a, facet, guards=guards, ranked="deep" if a == F(433, 200) else True
+            )
         guards.extend(energy.grid.reflected([facet]))
     count, cells = energy.grid.cut_count(guards, mesh)
     assert count <= 2
@@ -55,5 +66,5 @@ def certify(a):
 
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("radius", type=F, nargs="?", default=F(54, 25), choices=CASES)
+    parser.add_argument("radius", type=F, nargs="?", default=F(433, 200), choices=CASES)
     certify(parser.parse_args().radius)

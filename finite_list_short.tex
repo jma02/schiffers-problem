@@ -126,9 +126,9 @@ radius two, the scattered pressure is too weak to cancel the incoming wave.
 A matching solid cannot reach that circle, and inside it there is too little
 room for a chamber. Appendix~\ref{sec:setup-uniqueness} proves both claims.
 Using the way a competing wall bends at first contact gives uniqueness for any planar
-solid contained in a closed disk of radius \(2.16/k\)
+solid contained in a closed disk of radius \(2.165/k\)
 (Corollary~\ref{cor:polygon}). Since the wavelength is \(2\pi/k\),
-the largest such disk spans about \(0.688\) wavelengths across its diameter.
+the largest such disk spans about \(0.689\) wavelengths across its diameter.
 
 We take \(D\) to be a nonempty compact set equal to the closure of its
 interior, with connected exterior. Locally the wall is a one-sided
@@ -1256,9 +1256,9 @@ the limit. Both are strictly below \(0.983\).
 
 \section{What a supporting line tells us about a rival}\label{sec:polygon}
 
-\begin{corollary}[One-wave uniqueness through \(kR=2.16\)]\label{cor:polygon}
+\begin{corollary}[One-wave uniqueness through \(kR=2.165\)]\label{cor:polygon}
 Let a planar obstacle in the class of Theorem~\ref{thm:main} be contained in a
-closed disk of radius \(R\). If \(kR\le54/25\), its exact complex far field for
+closed disk of radius \(R\). If \(kR\le433/200\), its exact complex far field for
 any one prescribed incident plane wave determines it among all planar
 obstacles in that class. Only the true obstacle has a size restriction.
 \end{corollary}
@@ -1271,7 +1271,7 @@ At first contact the rival wall is tangent to the line and stays on its inner
 side. We first give the calculation at \(kR=2.15\), where it confines every
 rival to the polygon in Figure~\ref{fig:polygon}. We count how many
 independent Dirichlet modes can fit there. The final paragraph shows how
-retaining both pressure phases extends the calculation to \(kR=2.16\).
+retaining both pressure phases extends the calculation to \(kR=2.165\).
 
 \paragraph{The field at first contact.}
 Suppose the supporting line leaves the true disk strictly on its inner
@@ -1422,7 +1422,7 @@ first and second derivatives at each exterior point. This also covers
 a true obstacle touching its enclosing circle.
 The script \texttt{183-refined-support.py} reproduces this calculation.
 
-\paragraph{Using both phases to reach \(kR=2.16\).}
+\paragraph{Using both phases to reach \(kR=2.165\).}
 The same measurement gives the two real fields \(\Re U\) and \(\Im U\).
 The filled-disk energy inequality applies to every real combination of
 them. There is more information in keeping the inequalities for two
@@ -1437,10 +1437,10 @@ the norm of a vector affine in \(\rho\). This minimum is concave in
 \(\rho\), so strict positivity at both ends excludes a whole curvature
 interval. Covering \([0,1]\) this way and checking the supporting lines in
 order gives a polygon with at most two Dirichlet eigenvalues through one
-on \(3{,}798\) cut cells at spacing \(1/8\). This again excludes the
+on \(15{,}114\) cut cells at spacing \(1/16\). This again excludes the
 three modes a rival would require. The multipliers, line positions,
 and interval and spectral checks can be reproduced by running
-\texttt{182-refined.py 2.16}.
+\texttt{182-refined.py 2.165}.
 \end{proof}
 
 \clearpage
@@ -1456,7 +1456,7 @@ determines it among all obstacles in the class of Theorem~\ref{thm:main}.
 
 There is no bound on the number of disks or their overall diameter. The
 separation estimate is conservative: for two disks it requires distance
-at least \(2^{128}/k\). At local radius \(2.16/k\) the same conclusion
+at least \(2^{128}/k\). At local radius \(2.165/k\) the same conclusion
 holds for a sufficiently small positive separation sum, uniformly in the
 number and contents of the disks. At this radius every accepted
 closed box in the two-phase proof has a strict margin. The finitely many

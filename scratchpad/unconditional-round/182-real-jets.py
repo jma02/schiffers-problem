@@ -134,13 +134,27 @@ def row_bank(a, facet_key=None, expanded=False, adapt=False):
         zero_tail = const(trace.tail_bounds(a, F(5, 2), order)[0, 0])
         budget += (lam + 1 + Iv(eta)).sqr() * inv * 0.25 * zero_tail
         assert budget.lo > 0
-        result.append((mu, t, h, g, jets.conj(phase), budget, center_tail, inv))
+        result.append(
+            (
+                mu,
+                t,
+                h,
+                g,
+                jets.conj(phase),
+                budget,
+                center_tail,
+                inv,
+                Lx * 0.5,
+                Ly * 0.5,
+                (lam + 1 + Iv(eta)) * 0.5,
+            )
+        )
 
     def stacked(i):
         f = cpack if i in (0, 4) else pack
         return f([row[i] for row in result])
 
-    return tuple(stacked(i) for i in range(8))
+    return tuple(stacked(i) for i in range(11))
 
 
 def symbols(ri, ti, nr, nt, nx, ny):
@@ -194,7 +208,7 @@ def proxy(bank, data):
     R, B, C, inc, _, _ = data
     mid = jets.midpoint
     R, B, C = (np.stack([mid(z) for z in group], axis=-1) for group in (R, B, C))
-    mu, t, h, g, phase, budget, _, _ = bank
+    mu, t, h, g, phase, budget, _, _ = bank[:8]
     E = np.stack([mid(z) for z in inc], axis=-1)[:, None, :]
     mean = E + np.einsum("bnj,kn->bkj", C, mid(mu))
     mean = np.stack([mean.real, mean.imag], axis=-1).reshape(*mean.shape[:2], 8)
@@ -277,10 +291,10 @@ def dual(prepared, idx, rho):
     return sel, co
 
 
-def endpoint(bank, data, tails, idx, row, coef, rho):
+def endpoint(bank, data, tails, idx, row, coef, rho, square=False):
     _, _, _, _, growth, raw = data
     base, delta, cn, sn, beta, eta, r, plane, nx, ny = raw
-    mu, t, h, g, phase, budget, ct, inv = bank
+    mu, t, h, g, phase, budget, ct, inv = bank[:8]
     l, z, y = [boxed(v) for v in coef.T]
     s = [l, z, y * (1 - Iv(rho)), y * (-rho)]
     ell, z, y, v = [c[:, None] for c in s]
@@ -294,17 +308,44 @@ def endpoint(bank, data, tails, idx, row, coef, rho):
     rs = base[idx] * (P + Q.timesi()) + delta[idx] * Q
     bs = base[idx] * (T + V.timesi()) + delta[idx] * V
     src = rs * cn[idx] - bs * sn[idx]
-    val = (
+    ip = (
         plane[idx]
         * (s[0] + s[1].timesi() * ny - s[2] * Iv(ny).sqr() + s[3].timesi() * nx)
-    ).re + signed_sum((src * mu[row]).re)
+    ).re
+    grow = sum((Iv(c.absup()) * v for c, v in zip(s, growth)), Iv(0))
+    if square:
+        # Add twice the witness to the physical quadratic inequality before
+        # completing the square. This combines the near-resonant monopole
+        # terms ahead of M_0^{-1}, preserving their cancellation on a box.
+        lx, ly, length = bank[8:]
+        ca = src * phase[row, None]
+        sa = (rs * sn[idx] + bs * cn[idx]) * phase[row, None]
+        xr = ca.re + lx[row]
+        xi = ly[row] - ca.im + g[row] * xr
+        yr = sa.re
+        yi = g[row] * yr - sa.im
+        cost = positive_sum(
+            (
+                (xr * t[row]).sqr()
+                + (xi * h[row]).sqr()
+                + (yr * t[row]).sqr()
+                + (yi * h[row]).sqr()
+            ).hi
+        )
+        half = length[row]
+        tail = inv[row] * (
+            grow.sqr() * tails[2, 4][idx]
+            + 2 * half * grow * tails[1, 2][idx]
+            + half.sqr() * tails[0, 0][idx]
+        )
+        return (2 * ip - cost - tail).lo > 0
+    val = ip + signed_sum((src * mu[row]).re)
     var = Iv(0)
     for val_sym in (rs, bs):
         q = val_sym * phase[row, None]
         var += positive_sum(
             ((q.re * t[row]).sqr() + ((q.im - g[row] * q.re) * h[row]).sqr()).hi
         )
-    grow = sum((Iv(c.absup()) * v for c, v in zip(s, growth)), Iv(0))
     e = ct[row] * grow * tails[1, 2][idx]
     var += inv[row] * grow.sqr() * tails[2, 4][idx]
     return (val - e - (var * budget[row]).sqrt()).lo > 0
@@ -317,13 +358,13 @@ def test(a, facet, ri, ti, nr, nt, ranked):
     ix = np.searchsorted(list(map(float, anchors)), lower, side="right") - 1
     tails = {
         k: wall.choice([jets.tail_table(a, r)[k] for r in anchors], ix)
-        for k in [(1, 2), (2, 4)]
+        for k in [(1, 2), (2, 4), (0, 0)]
     }
     bank = row_bank(
         a,
         f"{nx:g},{ny:g}" if ranked else None,
-        expanded=ranked in ("expanded", "adaptive"),
-        adapt=ranked == "adaptive",
+        expanded=ranked in ("expanded", "adaptive", "deep", "square"),
+        adapt=ranked in ("adaptive", "deep", "square"),
     )
     data = symbols(ri, ti, nr, nt, nx, ny)
     prepared = proxy(bank, data)
@@ -331,7 +372,14 @@ def test(a, facet, ri, ti, nr, nt, ranked):
     lo = np.zeros(len(ri))
     hi = np.ones(len(ri))
     passed = np.ones(len(ri), bool)
-    for depth in range(8):
+    max_curve_depth = 12 if ranked in ("deep", "square") else 7
+
+    def check(ii, row, coef, rho):
+        return endpoint(
+            bank, data, tails, ii, row, coef, rho, square=ranked == "square"
+        )
+
+    for depth in range(max_curve_depth + 1):
         if not len(idx):
             break
         divide = []
@@ -341,14 +389,10 @@ def test(a, facet, ri, ti, nr, nt, ranked):
             ii = idx[sl]
             mid = (lo[sl] + hi[sl]) * 0.5
             row, coef = dual(prepared, ii, mid)
-            good = endpoint(bank, data, tails, ii, row, coef, lo[sl]) & endpoint(
-                bank, data, tails, ii, row, coef, hi[sl]
-            )
+            good = check(ii, row, coef, lo[sl]) & check(ii, row, coef, hi[sl])
             bad = np.flatnonzero(~good)
-            if len(bad) and depth < 7:
-                midpass = endpoint(
-                    bank, data, tails, ii[bad], row[bad], coef[bad], mid[bad]
-                )
+            if len(bad) and depth < max_curve_depth:
+                midpass = check(ii[bad], row[bad], coef[bad], mid[bad])
                 divide.extend(start + bad[midpass])
                 failed.extend(ii[bad[~midpass]])
             else:

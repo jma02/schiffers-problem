@@ -36,8 +36,8 @@ def certify(radius=RADIUS):
         walls.certify(
             radius, facet, guards=AXIAL + grid.reflected(REAR[:1]), ranked=True
         )
-    cells = grid.reflected(AXIAL + REAR + FRONT)
-    count, n = grid.cut_count(cells, F(1, 12))
+    polygon = grid.reflected(AXIAL + REAR + FRONT)
+    count, n = grid.cut_count(polygon, F(1, 12))
     assert count <= 2
     print(f"{n} cut cells at h=1/12; at most {count} Dirichlet eigenvalues <= 1.")
     print(f"Certified one-wave uniqueness for kR <= {radius}.")
