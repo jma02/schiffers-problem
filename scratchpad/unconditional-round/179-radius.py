@@ -23,24 +23,24 @@ FACETS = [
 ]
 
 
-def certify():
+def certify(radius=RADIUS, far_limit=1):
     jets.wall.verify_constants()
-    far = jets.far_bound(RADIUS)
-    assert far < 1
+    far = jets.far_bound(radius)
+    assert far < far_limit <= 1
     print(
         f"Scattered amplitude below {(far * 100000).__ceil__()}/100000 for kr >= 32.",
         flush=True,
     )
     guards = []
     for index, facet in enumerate(FACETS):
-        jets.certify_facet(RADIUS, facet, guards=guards if index == 3 else ())
+        jets.certify_facet(radius, facet, guards=guards if index == 3 else ())
         guards.extend(grid.reflected([facet]))
     count, cells = grid.cut_count(guards, F(1, 8))
     assert count <= 2
     print(
         f"{cells} cut cells at spacing 1/8, at most {count} Dirichlet eigenvalues <= 1."
     )
-    print(f"Certified one-wave uniqueness for kR <= {RADIUS}.")
+    print(f"Certified one-wave uniqueness for kR <= {radius}.")
 
 
 if __name__ == "__main__":

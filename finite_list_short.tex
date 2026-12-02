@@ -125,8 +125,9 @@ radius two, the scattered pressure is too weak to cancel the incoming wave.
 A matching solid cannot reach that circle, and inside it there is too little
 room for a chamber. Appendix~\ref{sec:setup-uniqueness} proves both claims.
 Using the way a competing wall bends at first contact gives uniqueness for any planar
-solid contained in a closed disk of radius \(2.125/k\)
-(Corollary~\ref{cor:polygon}).
+solid contained in a closed disk of radius \(2.13/k\)
+(Corollary~\ref{cor:polygon}). Since the wavelength is \(2\pi/k\),
+the largest such disk spans about \(0.678\) wavelengths across its diameter.
 
 We take \(D\) to be a nonempty compact set equal to the closure of its
 interior, with connected exterior. Locally the wall is a one-sided
@@ -1254,9 +1255,9 @@ the limit. Both are strictly below \(0.983\).
 
 \section{What a supporting line tells us about a rival}\label{sec:polygon}
 
-\begin{corollary}[One-wave uniqueness through \(kR=2.125\)]\label{cor:polygon}
+\begin{corollary}[One-wave uniqueness through \(kR=2.13\)]\label{cor:polygon}
 Let a planar obstacle in the class of Theorem~\ref{thm:main} be contained in a
-closed disk of radius \(R\). If \(kR\le17/8\), its exact complex far field for
+closed disk of radius \(R\). If \(kR\le213/100\), its exact complex far field for
 any one prescribed incident plane wave determines it among all planar
 obstacles in that class. Only the true obstacle has a size restriction.
 \end{corollary}
@@ -1296,8 +1297,8 @@ the normal and the tangent preserves the nonnegative sign.
  \filldraw[fill=fluidwash,draw=fieldblue,very thick]
    (-4.4375,2.14453125)--(.8,3.78125)--(5.5625,2.29296875)--(5.5625,-2.29296875)
    --(.8,-3.78125)--(-4.4375,-2.14453125)--cycle;
- \filldraw[fill=white,draw=black!65,dashed] (0,0) circle (2.125);
- \draw[->] (0,0)--(1.5026,1.5026) node[midway,above left]{\(2.125\)};
+ \filldraw[fill=white,draw=black!65,dashed] (0,0) circle (2.13);
+ \draw[->] (0,0)--(1.5061,1.5061) node[midway,above left]{\(2.13\)};
  \fill (0,0) circle (.07);
  \node[fieldblue] at (3.75,0) {\(P\)};
  \draw[->] (-7.2,0)--(-5,0) node[midway,above]{wave};
@@ -1372,7 +1373,7 @@ grid modes below or at this threshold. Hence \(\lambda_3(P)>1\).
 
 \paragraph{Checking all possible contacts.}
 Appendix~\ref{sec:shifted} gives one weighted ball for the outgoing Fourier
-coefficients of every true obstacle in the disk. Take \(a=17/8\).
+coefficients of every true obstacle in the disk. Take \(a=213/100\).
 The regular filled-disk energy comparison applies since \(a<j_{0,1}\);
 the alternating Bessel series verifies \(J_1>0\) through \(12/5\) and
 \(J_0(12/5)>0\). For any multiplier with positive weights \(q_n\) from
@@ -1400,20 +1401,20 @@ are \(d_h,d_v>0\) and its linear coefficient exceeds
 \(-2\sqrt{d_hd_v}\), it is positive for every \(s\ge0\).
 
 The region \(r<5/2\) misses all six exterior half-planes. At \(r\ge32\)
-evaluating the first 17 angular orders at 32 and bounding the tail gives \(|U-e^{ix}|<0.96187\). In between, closed polar
+evaluating the first 17 angular orders at 32 and bounding the tail gives \(|U-e^{ix}|<0.96572\). In between, closed polar
 boxes cover every radius and angle. An approximate solve chooses the
 multiplier and row combinations for each box. Outward-rounded intervals
 then verify the quadratic or the two-reading test on the whole box,
 using the Hankel expansion through order 16 and a geometric bound on
 the remaining sums including their first four polynomial moments. All
-boxes pass with at most ten successive subdivisions. The estimates are
+boxes pass with at most eleven successive subdivisions. The estimates are
 uniform for true obstacles strictly inside the disk. Dilation as in
 Appendix~\ref{sec:shifted} preserves them in the limit, including the
 first and second derivatives at each exterior point. This also covers
 a true obstacle touching its enclosing circle.
 \end{proof}
 
-The full reproduction script is \texttt{179-radius.py} in
+The full reproduction script is \texttt{181-radius.py} in
 \texttt{scratchpad/unconditional-round/}. An independent computation on
 8,664 triangles fitted to the same hexagon also gives at most two modes
 at or below one (\texttt{177-fitted-grid.py}).
@@ -1421,7 +1422,7 @@ at or below one (\texttt{177-fitted-grid.py}).
 \clearpage
 \begin{corollary}[Several separated disks]\label{cor:separated}
 Suppose the true planar obstacle is contained in a union of finitely many
-closed disks of radius \(17/(8k)\) with centers \(c_i\), and
+closed disks of radius \(2.13/k\) with centers \(c_i\), and
 \[
              \max_i\sum_{j\ne i}(k|c_i-c_j|)^{-1/2}\le2^{-64}.
 \]
