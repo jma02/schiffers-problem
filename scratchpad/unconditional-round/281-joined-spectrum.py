@@ -5,6 +5,7 @@ from fractions import Fraction as F
 from importlib import import_module
 from itertools import pairwise
 from pathlib import Path
+from math import ceil, floor
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 front = import_module("279-forward-curve")
@@ -24,15 +25,15 @@ def graph(x):
     return rear.graph(x) if x < JOIN else front.graph(x)
 
 
-def rows(lift=F(0)):
-    assert lift >= 0
+def rows(lift=F(0), right=RIGHT, tangent_grid=8):
+    assert tangent_grid > 0 and RIGHT <= right <= axial.axial.SIDE_CAP[1] + axial.RIGHT[axial.HIGH]
     wall.guard.configure()
     fitted = wall.guard.previous.fitted_spline()
     assert tuple(fitted) == (wall.guard.roof.HEIGHTS, wall.guard.roof.SLOPES, wall.guard.roof.SECOND)
     front.graph.cache_clear()
     rear.graph.cache_clear()
     knots = set(front.cuts()) | set(front.base.cuts()) | set(rear.KNOTS)
-    cuts = sorted({LEFT, RIGHT, *(x for x in knots if LEFT < x < RIGHT)})
+    cuts = sorted({LEFT, right, *(x for x in knots if LEFT < x < right)})
     assert LEFT == -F(37635, 8192) and RIGHT == F(48527, 8192) and JOIN in cuts
     assert rear.graph(JOIN)[:2] == front.graph(JOIN)[:2]
     for l, r in pairwise(cuts):
@@ -42,11 +43,12 @@ def rows(lift=F(0)):
         for t in (l, r):
             dx = t - x
             assert graph(t)[:2] == (y + slope * dx + second * dx**2 / 2, slope + second * dx)
-            assert graph(t)[0] > 0
+            assert graph(t)[0] + lift > 0
 
-    facets = [(-1, 0, -LEFT), (1, 0, RIGHT)]
+    facets = [(-1, 0, -LEFT), (1, 0, right)]
     facets.extend((u, v, wall.WIDE * c) for u, v, c in wall.guard.ORIGINAL_ROWS())
-    nodes = sorted({*cuts, *(F(j, 8) for j in range(-38, 50) if LEFT < F(j, 8) < RIGHT)})
+    interior_grid = range(ceil(LEFT * tangent_grid), floor(right * tangent_grid) + 1)
+    nodes = sorted({*cuts, *(F(j, tangent_grid) for j in interior_grid)})
     for x in nodes:
         y, slope, _ = graph(x)
         facets.append((-slope, 1, y - x * slope + lift))
