@@ -1271,18 +1271,19 @@ the limit. Both are strictly below \(0.983\).
 \section{What a supporting line tells us about a rival}\label{sec:polygon}
 
 \begin{corollary}[One-wave uniqueness through \(kR=2.295\)]\label{cor:polygon}
-Let a planar obstacle in the class of Theorem~\ref{thm:main} be contained in a
-closed disk of radius \(R\). If \(kR\le459/200\), its exact complex far field for
-any one prescribed incident plane wave determines it among all planar
-obstacles in that class. Only the true obstacle has a size restriction.
+Let a bounded planar sound-soft obstacle have one-sided Lipschitz boundary
+and connected exterior. If it fits in a closed disk of radius \(R\) with
+\(kR\le459/200\), its exact complex far field for any one prescribed
+incident plane wave determines it among all such obstacles. Only the
+true obstacle has a size restriction.
 \end{corollary}
 
 \begin{proof}
 Measure length in units of \(1/k\), center the disk at zero and take the
 incident wave to be \(e^{ix}\). Suppose a rival gives the same pattern.
 Slide a line toward it from infinity, with outward normal \(v\).
-At first contact the rival wall is tangent to the line and stays on its inner
-side. We first give the calculation at \(kR=2.15\) and count the modes
+At first contact the rival stays on the inner side of the line.
+We first give the calculation at \(kR=2.15\) and count the modes
 in its polygon. Using both pressure phases and then fitting the slope and
 curvature of a comparison wall gives a fixed enclosure at \(kR=2.225\).
 At \(kR=2.295\) the forward tip needs more room. We adjust the slope
@@ -1294,20 +1295,24 @@ Suppose the supporting line leaves the true disk strictly on its inner
 side. The open half-plane beyond the line belongs to the unbounded common
 exterior. The true pressure \(U\) is analytic near the contact and agrees
 with the rival pressure on the exterior side of the local wall graph by
-continuation from that half-plane. It vanishes along the graph. With
-\(\tau=(v_y,-v_x)\), at the contact we therefore have
+continuation from that half-plane. Its zero Dirichlet trace makes \(U\) zero along the Lipschitz wall arc.
+With \(\tau=(v_y,-v_x)\), the three necessary readings are
 \begin{equation}\label{eq:support-bend}
-             U=U_\tau=0,\qquad U_{\tau\tau}=s U_v
-             \quad\text{for some real }s\ge0 .
+       U=U_\tau=0,\qquad (1-\rho)U_{\tau\tau}-\rho U_v=0,
+       \qquad 0\le\rho\le1 .
 \end{equation}
-To see the sign, use unit tangent and normal coordinates \(t,z\).
-The wall has \(z=f(t)\) with a local maximum at the contact.
-If the gradient of \(U\) is nonzero, some real quadrature has nonzero
-normal derivative. Its zero set is an analytic graph there by the implicit
-function theorem, so \(f\) is analytic on this arc. Twice differentiating
-\(U(t,f(t))=0\) gives \(U_{tt}=-f''(0)U_z\). If the gradient vanishes,
-Taylor expansion along the \(C^1\) graph gives \(U_{tt}=0\). Rescaling
-the normal and the tangent preserves the nonnegative sign.
+If some real quadrature has nonzero gradient, its zero set is a regular
+analytic curve. The wall arc lies on that curve and contains a whole
+neighborhood of the contact along it: a continuous injection of an
+open interval into a coordinate on the curve is strictly monotone.
+In tangent and normal coordinates the wall is therefore a graph
+\(z=f(t)\) with a local maximum at the contact. Differentiating its
+zero boundary value twice gives \(U_{tt}=-f''(0)U_z\). This has the
+form \(U_{\tau\tau}=sU_v\) with \(s\ge0\), corresponding to
+\(\rho=s/(1+s)\). If both gradients vanish, use \(\rho=1\). This is
+the case that allows corners. The field and its first derivatives
+vanish there regardless of the second derivative in the supporting
+direction.
 
 \begin{figure}[H]
 \centering
@@ -1481,7 +1486,9 @@ curvatures must satisfy
 \]
 The left side is a real quadratic. If its constant and leading coefficients
 are \(d_h,d_v>0\) and its linear coefficient exceeds
-\(-2\sqrt{d_hd_v}\), it is positive for every \(s\ge0\).
+\(-2\sqrt{d_hd_v}\), it is positive for every finite \(s\ge0\).
+The same test excludes the singular endpoint: a vanishing normal
+derivative would imply \(d_v\le0\) by Cauchy--Schwarz.
 
 The region \(r<5/2\) misses all sixteen exterior half-planes. At \(r\ge32\)
 evaluating the first 17 angular orders at 32 and bounding the tail gives \(|U-e^{ix}|<0.98250\). In between, closed polar
@@ -1503,8 +1510,8 @@ The filled-disk energy inequality applies to every real combination of
 them. There is more information in keeping the inequalities for two
 perpendicular phases than in adding them with equal weights. Combining
 them with conservation of outgoing energy gives an ellipsoid for the
-real and imaginary parts of the outgoing coefficients. Put
-\(\rho=s/(1+s)\) in \eqref{eq:support-bend}. At a proposed contact the
+real and imaginary parts of the outgoing coefficients. By
+\eqref{eq:support-bend}, at a proposed contact the
 three readings \(U,U_\tau,(1-\rho)U_{\tau\tau}-\rho U_v\) must vanish
 together. To exclude it, take a real linear combination of the readings.
 Its minimum over the ellipsoid is the reading at the center minus
@@ -1632,9 +1639,13 @@ The tangents to \(T\), their reflections, the vertical caps and the
 preliminary enclosure give the blue polygon in Figure~\ref{fig:polygon}.
 The square-average comparison on 30,142 upper cells of width \(1/32\)
 bounds its even and odd Dirichlet mode counts by two and zero through
-one. A chamber of disagreement requires three modes. The rational curve,
-interval checks and replay instructions are in
-\texttt{291-native-radius.md}.
+one. A chamber of disagreement requires three modes. This step works
+for Lipschitz walls because the total field has finite local energy
+and is continuous up to its zero boundary values: the truncation
+argument in Lemma~\ref{lem:cost} applies to the chamber. Extension by
+zero through the Lipschitz solid also gives the native energy inequalities.
+The curve and interval checks are in \texttt{291-native-radius.md},
+and \texttt{300-lipschitz-contacts.md} gives the details at this regularity.
 \end{proof}
 
 \Needspace{7\baselineskip}
