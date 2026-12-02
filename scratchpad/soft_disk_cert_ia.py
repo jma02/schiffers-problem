@@ -201,7 +201,8 @@ class Cx:
 
     def abslo(self):
         a, b = self.re.mig(), self.im.mig()
-        return np.maximum(dn(np.sqrt(dn(dn(a * a) + dn(b * b)))), 0.0)
+        squared_lower = np.maximum(0.0, dn(dn(a * a) + dn(b * b)))
+        return np.maximum(0.0, dn(np.sqrt(squared_lower)))
 
     def __getitem__(self, k):
         return Cx(self.re[k], self.im[k])
