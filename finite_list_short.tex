@@ -1456,8 +1456,13 @@ determines it among all obstacles in the class of Theorem~\ref{thm:main}.
 
 There is no bound on the number of disks or their overall diameter. The
 separation estimate is conservative: for two disks it requires distance
-at least \(2^{128}/k\). Its purpose is to give an explicit regime in
-which the one-disk proof applies locally.
+at least \(2^{128}/k\). At local radius \(2.16/k\) the same conclusion
+holds for a sufficiently small positive separation sum, uniformly in the
+number and contents of the disks. At this radius every accepted
+closed box in the two-phase proof has a strict margin. The finitely many
+margins allow a common positive error in the four field readings, and the
+isolated scattered modulus stays strictly below one beyond radius 32.
+The interaction estimate below makes both errors arbitrarily small.
 
 \begin{figure}[H]
 \centering
@@ -1516,7 +1521,13 @@ it would again require three modes.
 The supporting-line proof uses a filled disk whose first Dirichlet
 eigenvalue exceeds \(k^2\). Once \(kR\) reaches the first zero
 of \(J_0\), about \(2.4048\), that energy estimate loses positivity.
-The next disk eigenvalue still gives a bound on the list.
+Just below that threshold a curvature check at the farthest rival wall
+confines all candidates to radius \(32/k\) for \(kR\le2.4048255\).
+That disk has 240 modes through \(k^2\). Every chamber produced in the
+comparison tree lies inside it, giving at most \(2^{80}\) candidates,
+including at most 81 connected ones
+(\texttt{184-far-guard.md}). Beyond the first resonance the next disk
+eigenvalue still gives a bound on the list.
 Write \(j\) for the first positive zero of \(J_1\), about \(3.8317\).
 
 \begin{proposition}\label{prop:resonant-enclosure}

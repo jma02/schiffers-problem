@@ -1,4 +1,4 @@
-"""Rational trace weights, derivative tails, and far bounds for 0 < kR <= 12/5.
+"""Rational trace weights, derivative tails, and far bounds below the first disk resonance.
 
 Run ``python3 -IB scratchpad/unconditional-round/162-trace.py``. The trace_data
 interface uses NumPy intervals for 164-compatible callers. The other public
@@ -93,7 +93,8 @@ def tail_bounds(a, radius=F(5, 2), order=16):
     A directional derivative with both terms must account for both factors.
     """
     a, radius = F(a), F(radius)
-    assert 0 < a <= F(12, 5) and a < radius and order >= 8
+    assert 0 < a < F(5, 2) and a < radius and order >= 8
+    assert j_interval(0, a)[0] > 0
     cx = ratio_previous(order, a)
     cr = ratio_previous(order, radius)
     inverse_ratio = 1 / (2 * order / a - cx)
@@ -131,11 +132,11 @@ def weight_rows(a, multipliers, order=16):
     A multiplier is omitted if positivity of any denominator is unverified.
     """
     a = F(a)
-    # J_1(x) >= (x/2)(1-x²/8) > 0 up to 12/5 by alternating series.
+    # J_1(x) >= (x/2)(1-x²/8) > 0 up to 5/2 by alternating series.
     # Thus J_0'=-J_1<0 there. The positive endpoint leaves every smaller
     # filled disk strictly below its first Dirichlet resonance.
-    assert 0 < a <= F(12, 5) and order >= 8
-    assert j_interval(0, F(12, 5))[0] > 0
+    assert 0 < a < F(5, 2) and order >= 8
+    assert j_interval(0, a)[0] > 0
     rows = bessel_rows(a, order)
     result = []
     for lam in map(F, multipliers):

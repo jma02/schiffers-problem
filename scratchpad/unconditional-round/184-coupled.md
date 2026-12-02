@@ -19,4 +19,4 @@ Run the complete guard and spectrum checks from the repository root.
 OPENBLAS_NUM_THREADS=1 uv run --offline --no-project --python 3.11 --with numpy python -IB scratchpad/unconditional-round/184-coupled.py
 ```
 
-For two contacts varying independently across these new caps, two floating-point searches over both positions and both normalized curvatures found the smallest projected trace deficit near \(+3.024\), at \((3.3193,\pm2.4879)\) with both curvatures zero. Positive deficit means exclusion. This value uses orders up to 16 and leaves the continuum two-contact step open.
+For two contacts varying independently across these new caps, two floating-point searches over both positions and both normalized curvatures found the smallest projected trace deficit near \(+3.024\), at \((3.3193,\pm2.4879)\) with both curvatures zero. Positive deficit means exclusion. This value uses orders up to 16 and leaves the continuum two-contact step open. The single-contact verifiers establish uniqueness at this same native radius independently. [Real quadrature verifier](182-radius.py) · [Refined support verifier](183-refined-support.py)
