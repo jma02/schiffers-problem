@@ -161,7 +161,11 @@ def eval_boxes(zc, hz, sc, hs, tc, ht, force_value=False, debug=False):
     Mrz_s = U(np.sum(E * Bp * hp, 0)) + tMrz
     Mtz_s = U(np.sum(E * Bp * NN[:, None] * hr, 0)) + tMtz
     Mzz_s = U(np.sum(E * Bpp * hr, 0)) + tMzz
-    S = np.minimum(1.0, np.minimum(up(tc + ht), up(PIHI - dn(tc - ht))))
+    # The dyadic mesh ends slightly above pi. Bound distance to pi on
+    # both sides, including when a Taylor center lies beyond pi.
+    theta_hi = up(tc + ht)
+    dist_pi = np.maximum(up(PIHI - dn(tc - ht)), up(theta_hi - PI_LO))
+    S = np.minimum(1.0, np.minimum(theta_hi, dist_pi))
     Mrr = U(1.0 + Mrr_s)
     Mrt = U(S * (1 + rhi) + Mrt_s)
     Mtt = U(rhi + rhi * rhi * S * S + Mtt_s)

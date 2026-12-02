@@ -31,10 +31,11 @@ def rim_constants(a, guard):
     return float(product.hi)
 
 
-def exterior_margin():
-    a, guard, far = 3.0, 3.75, 32.0
+def exterior_margin(a=3.0, guard=3.75, far=32.0, threshold=1 / 32):
+    """Certify exterior pressure above a dyadic threshold for this centered disk."""
+    assert 0 < a < guard < far and 0 < threshold < 1
     # For all r >= far the scattered modulus is bounded by the same number.
-    assert disk.far_bound(a, a, np.array([far]))[0] < 15 / 16
+    assert disk.far_bound(a, a, np.array([far]))[0] < dn(1 - threshold)
     # All angle/radius endpoints, midpoints and bisections are dyadic.
     se = np.linspace(guard - a, far - a, 17)
     te = np.linspace(0.0, disk.THMAX, 33)
@@ -43,7 +44,7 @@ def exterior_margin():
     hs = np.full_like(sc, (se[1] - se[0]) / 2)
     ht = np.full_like(tc, (te[1] - te[0]) / 2)
     count = 0
-    for _ in range(24):
+    for _ in range(40):
         _, parts, margin, _, _, _ = disk.eval_boxes(
             np.full_like(sc, a),
             np.zeros_like(sc),
@@ -54,7 +55,7 @@ def exterior_margin():
             force_value=True,
         )
         count += len(sc)
-        keep = ~(dn(margin) > 1 / 32)
+        keep = ~(dn(margin) > threshold)
         if not keep.any():
             return count
         sc, hs, tc, ht = (x[keep] for x in (sc, hs, tc, ht))
