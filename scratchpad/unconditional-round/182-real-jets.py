@@ -43,7 +43,7 @@ def signed_sum(a):
 
 
 @lru_cache(maxsize=8)
-def row_bank(a, facet_key=None, expanded=False, adapt=False):
+def row_bank(a, facet_key=None, expanded=False, adapt=False, extra=()):
     # Stored matrices are two real rows of a square root of M^{-1}. For
     # x+iy multiplying a physical coefficient, the real reading row is (x,-y)
     # after multiplying by exp(-i phi). The orthogonal cos/sin rotation drops
@@ -106,6 +106,7 @@ def row_bank(a, facet_key=None, expanded=False, adapt=False):
             for lam in (4, 5, 6, 8, 12, 20, 40)
             for k in (range(8) if eta else (0,))
         ]
+    candidates.extend(extra)
     for lam, eta, k in candidates:
         assert 0 <= eta < 1 and lam >= 1
         aa, bb = lam - s * (1 + Iv(eta)), lam - s * (1 - Iv(eta))
@@ -351,7 +352,7 @@ def endpoint(bank, data, tails, idx, row, coef, rho, square=False):
     return (val - e - (var * budget[row]).sqrt()).lo > 0
 
 
-def test(a, facet, ri, ti, nr, nt, ranked):
+def test(a, facet, ri, ti, nr, nt, ranked, extra=(), rho_min=0.0):
     nx, ny, _ = facet
     anchors = tuple(F(i, 8) for i in range(20, 33)) + tuple(map(F, (5, 6, 8, 12, 16)))
     lower = wall.START + (wall.END - wall.START) * ri / nr
@@ -365,11 +366,14 @@ def test(a, facet, ri, ti, nr, nt, ranked):
         f"{nx:g},{ny:g}" if ranked else None,
         expanded=ranked in ("expanded", "adaptive", "deep", "square"),
         adapt=ranked in ("adaptive", "deep", "square"),
+        extra=extra,
     )
     data = symbols(ri, ti, nr, nt, nx, ny)
     prepared = proxy(bank, data)
     idx = np.arange(len(ri))
-    lo = np.zeros(len(ri))
+    # A curved supporting boundary can impose a positive minimum curvature.
+    assert 0 <= rho_min <= 1 and F(float(rho_min)) == F(rho_min)
+    lo = np.full(len(ri), float(rho_min))
     hi = np.ones(len(ri))
     passed = np.ones(len(ri), bool)
     max_curve_depth = 12 if ranked in ("deep", "square") else 7
@@ -412,7 +416,7 @@ def certify(a, facet, guards=(), limit=13, ranked=False):
     return certify_annulus(a, facet, guards=guards, limit=limit, ranked=ranked)
 
 
-def certify_annulus(a, facet, guards=(), limit=13, ranked=False):
+def certify_annulus(a, facet, guards=(), limit=13, ranked=False, extra=()):
     """Exclude supporting-contact positions from the given half-plane at r <= 32."""
 
     nx, ny, edge = facet
@@ -438,7 +442,7 @@ def certify_annulus(a, facet, guards=(), limit=13, ranked=False):
             index = np.flatnonzero(~old_ok)
             # At coarse polar levels, let the polar mesh subdivide first.
             if len(index) and depth >= 4:
-                passed = test(a, facet, rr[index], tt[index], nr, nt, ranked)
+                passed = test(a, facet, rr[index], tt[index], nr, nt, ranked, extra)
                 index = index[~passed]
             bad.extend(j + index)
         print(

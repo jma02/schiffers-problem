@@ -126,10 +126,10 @@ radius two, the scattered pressure is too weak to cancel the incoming wave.
 A matching solid cannot reach that circle, and inside it there is too little
 room for a chamber. Appendix~\ref{sec:setup-uniqueness} proves both claims.
 Using the way a competing wall bends at first contact gives uniqueness for any planar
-solid contained in a closed disk of radius \(2.172/k\)
+solid contained in a closed disk of radius \(2.18/k\)
 (Corollary~\ref{cor:polygon}). Since the wavelength is \(2\pi/k\),
-the largest such disk spans about \(0.691\) wavelengths across its diameter.
-For a disk of radius \(2.33/k\), one wave still leaves at most two
+the largest such disk spans about \(0.694\) wavelengths across its diameter.
+For a disk of radius \(2.35/k\), one wave still leaves at most two
 candidates (Appendix~\ref{sec:resonant-enclosure}). At every planar
 size the list also has a bound that can be given before measuring the
 pattern. Its base-two logarithm is at most a constant times
@@ -1265,9 +1265,9 @@ the limit. Both are strictly below \(0.983\).
 
 \section{What a supporting line tells us about a rival}\label{sec:polygon}
 
-\begin{corollary}[One-wave uniqueness through \(kR=2.172\)]\label{cor:polygon}
+\begin{corollary}[One-wave uniqueness through \(kR=2.18\)]\label{cor:polygon}
 Let a planar obstacle in the class of Theorem~\ref{thm:main} be contained in a
-closed disk of radius \(R\). If \(kR\le543/250\), its exact complex far field for
+closed disk of radius \(R\). If \(kR\le109/50\), its exact complex far field for
 any one prescribed incident plane wave determines it among all planar
 obstacles in that class. Only the true obstacle has a size restriction.
 \end{corollary}
@@ -1277,10 +1277,9 @@ Measure length in units of \(1/k\), center the disk at zero and take the
 incident wave to be \(e^{ix}\). Suppose a rival gives the same pattern.
 Slide a line toward it from infinity, with outward normal \(v\).
 At first contact the rival wall is tangent to the line and stays on its inner
-side. We first give the calculation at \(kR=2.15\), where it confines every
-rival to the polygon in Figure~\ref{fig:polygon}. We count how many
-independent Dirichlet modes can fit there. The final paragraph shows how
-retaining both pressure phases extends the calculation to \(kR=2.172\).
+side. We first give the calculation at \(kR=2.15\) and count the modes
+in its polygon. The final paragraph uses both pressure phases to reach
+\(kR=2.18\). Figure~\ref{fig:polygon} shows the enclosure at that endpoint.
 
 \paragraph{The field at first contact.}
 Suppose the supporting line leaves the true disk strictly on its inner
@@ -1306,14 +1305,23 @@ the normal and the tangent preserves the nonnegative sign.
 \centering
 \begin{tikzpicture}[x=.48cm,y=.48cm,font=\small,>=Stealth]
  \filldraw[fill=fluidwash,draw=fieldblue,very thick]
-     (-4.46875,-1.63281)--(-1.62500,-3.05469)--(-1.00000,-3.28906)--(-0.87500,-3.32812)--
-     (0.38636,-3.64347)--(1.50000,-3.53906)--(2.06250,-3.43359)--(5.70703,-2.29468)--
-     (5.70703,2.29468)--(2.06250,3.43359)--(1.50000,3.53906)--(0.38636,3.64347)--
-     (-0.87500,3.32812)--(-1.00000,3.28906)--(-1.62500,3.05469)--(-4.46875,1.63281)--cycle;
- \filldraw[fill=white,draw=black!65,dashed] (0,0) circle (2.15);
- \draw[->] (0,0)--(1.5203,1.5203) node[midway,above left]{\(2.15\)};
+     (-4.37500,-0.75781)--(-2.81250,-2.32031)--(-2.37500,-2.64844)--(-2.25000,-2.73438)--
+     (-2.12500,-2.81250)--(-1.75000,-3.02344)--(-1.55000,-3.12344)--(-0.75000,-3.39844)--
+     (-0.31250,-3.52148)--(0.08333,-3.58333)--(0.62500,-3.61719)--(1.00000,-3.61719)--
+     (1.62500,-3.53906)--(1.87500,-3.49219)--(2.37500,-3.36719)--(4.00000,-2.85938)--
+     (5.48438,-2.30273)--(5.48438,2.30273)--(4.00000,2.85938)--(2.37500,3.36719)--
+     (1.87500,3.49219)--(1.62500,3.53906)--(1.00000,3.61719)--(0.62500,3.61719)--
+     (0.08333,3.58333)--(-0.31250,3.52148)--(-0.75000,3.39844)--(-1.55000,3.12344)--
+     (-1.75000,3.02344)--(-2.12500,2.81250)--(-2.25000,2.73438)--(-2.37500,2.64844)--
+     (-2.81250,2.32031)--(-4.37500,0.75781)--cycle;
+ \fill[fieldblue!16] (0,0)--(5.48438,-2.30273)--(5.48438,2.30273)--cycle;
+ \draw[fieldblue,densely dashed] (0,0)--(6.33,-2.658);
+ \draw[fieldblue,densely dashed] (0,0)--(6.33,2.658);
+ \draw[fieldblue,ultra thick] (5.48438,-2.30273)--(5.48438,2.30273);
+ \filldraw[fill=white,draw=black!65,dashed] (0,0) circle (2.18);
+ \draw[->] (0,0)--(1.5415,1.5415) node[midway,above left]{\(2.18\)};
  \fill (0,0) circle (.07);
- \node[fieldblue] at (3.75,0) {\(P\)};
+ \node[fieldblue] at (3.82,0) {cone};
  \draw[->] (-7.2,0)--(-5,0) node[midway,above]{wave};
 \end{tikzpicture}\hspace{.25in}
 \begin{tikzpicture}[x=.48cm,y=.48cm,font=\small,>=Stealth]
@@ -1325,14 +1333,15 @@ the normal and the tangent preserves the nonnegative sign.
  \fill (0,0) circle (.09);
  \node at (0,-1.5){rival};
 \end{tikzpicture}
-\caption{Left, the disk at \(kR=2.15\) and the certified enclosure \(P\)
-of every rival, to scale. Right, a possible first contact.
+\caption{Left, the disk at \(kR=2.18\) and the certified enclosure of every rival,
+to scale. When the polygon expands about the center, its right face can
+touch a rival only between the two dashed rays. Right, a possible first contact.
 With the outward normal pointing up, the height of the wall has a local
 maximum. This gives the sign in \eqref{eq:support-bend}.}
 \label{fig:polygon}
 \end{figure}
 
-\paragraph{The enclosing polygon.}
+\paragraph{The enclosing polygon at \(kR=2.15\).}
 First the two vertical lines confine every rival to
 \(-143/32<x<1461/256\). Each additional cut has the form
 \(tx+|y|<b\). The table gives the cuts in proof order.
@@ -1431,7 +1440,7 @@ first and second derivatives at each exterior point. This also covers
 a true obstacle touching its enclosing circle.
 The script \texttt{183-refined-support.py} reproduces this calculation.
 
-\paragraph{Using both phases to reach \(kR=2.172\).}
+\paragraph{Using both phases to reach \(kR=2.18\).}
 The same measurement gives the two real fields \(\Re U\) and \(\Im U\).
 The filled-disk energy inequality applies to every real combination of
 them. There is more information in keeping the inequalities for two
@@ -1450,14 +1459,25 @@ the lowest angular order. To start the finite subdivision at \(r=32\),
 use the rival's farthest point. There both the pressure and its angular
 derivative must vanish. The derivative forces the contact into one of
 two narrow angular regions, and the pressure test excludes both.
-Twenty-two successive supporting-line checks give a polygon with at
-most two Dirichlet eigenvalues through one, verified on \(45{,}034\) cut
-cells at spacing \(1/28\). This again excludes the three modes a rival
-would require. The support bounds and checks are reproduced by
-\texttt{197-radius.py}.
+At \(kR=2.18\), expand one polygon about the disk center until it
+contains the entire putative rival. If the required expansion factor is
+at least one, the last wall point to enter must touch some face.
+For a face \(v\cdot x=b\), that point must maximize \(v\cdot x/b\)
+over all the polygon's faces at its location. Thus only the cone from
+the center through that face needs checking. The true disk lies strictly
+inside the unexpanded polygon, so the open half-plane beyond the contact
+lies in the common exterior. The pressure and curvature tests rule out
+every such point on all 18 upper or axial faces and their reflections.
+One further supporting line trims the resulting enclosure.
+Its Dirichlet eigenfunctions split into even and odd parts under reflection
+in the incident axis. On \(22{,}524\) upper-half grid cells at spacing
+\(1/28\), the verified counts through one are at most two even modes
+and zero odd modes. Hence a disagreement cannot fit. Reflection is used
+for the enclosure and its spectral count. Both obstacles may be asymmetric. The calculation is reproduced by
+\texttt{204-face-cones.py} and \texttt{205-symmetric-count.py}.
 \end{proof}
 
-\clearpage
+\Needspace{7\baselineskip}
 \begin{corollary}[Several separated disks]\label{cor:separated}
 Suppose the true planar obstacle is contained in a union of finitely many
 closed disks of radius \(2.15/k\) with centers \(c_i\), and
@@ -1530,26 +1550,29 @@ of all these disjoint polygons belongs to the unbounded common exterior.
 Any connected disagreement must therefore lie in a single polygon, where
 it would again require three modes.
 
-\clearpage
+\Needspace{9\baselineskip}
 \section{How far away could a matching rival lie?}\label{sec:resonant-enclosure}
 
-\paragraph{At most two candidates through \(kR=2.33\).}
-At \(kR=2.27\), the supporting lines enclose every rival in a rectangle
-of scaled width \(101/8\) and height \(37/4\). At most five separated
-Dirichlet modes lie at or below one. Three candidates would give two
-disjoint chambers of a single field, which require six modes.
-At \(kR=2.33\), the rectangle alone allows too many modes. The
-supporting lines cut off its rear corners in coordinates with incidence
-along positive \(x\). The resulting polygon has at most five modes on
-two meshes, with 15,174 cells of width \(1/12\) and 26,790 of width \(1/16\)
-(\texttt{196-beveled-list.py}). A second candidate must also be too large
-to fit in \emph{any} disk of radius \(3.79/k\). For each possible separation
-of the two disk centers up to \((2.33+3.79)/k\), their union admits at most
-two modes. Disjoint disks permit continuation of the scattered wave across
-the native disk using the other field, giving an entire outgoing wave and
-hence zero scattering. The same check with both radii \(3.32/k\) gives
-uniqueness within that size class even with different disk centers
-(\texttt{199-disk-union.py}).
+\paragraph{At most two candidates through \(kR=2.35\).}
+Three distinct candidates would give two disjoint chambers of a single
+field. Each chamber contributes three independent trial functions
+(Lemma~\ref{lem:cost}), so an enclosure with at most five modes through
+one suffices. At \(kR=2.35\), the face-cone test puts every candidate
+inside a polygon given by seven upper or axial supports and their reflections.
+The count on \(21{,}718\) cells of width \(1/14\) is at most five
+(\texttt{206-contact-cones.py}). The polygon also contains a five-dimensional trial space
+in which every nonzero function has Rayleigh quotient below one (\texttt{207-inner-modes.py}). This explains why a more precise
+spectral calculation on this same polygon cannot rule out the last rival.
+
+A second candidate must also be too large to fit in \emph{any} disk of
+radius \(3.80/k\). Two enclosing disks with scaled radii \(2.35\) and
+\(3.80\) have at most two modes in their union for every center separation
+up to tangency. A disagreement would require three. When the disks are
+disjoint, either field continues the other across its disk, giving an
+entire outgoing scattered wave and hence zero scattering. The same
+argument with both radii \(3.34/k\) proves uniqueness within that size
+class even when the centers differ (\texttt{199-disk-union.py},
+\texttt{206-independent-disks.py}).
 
 \paragraph{Larger enclosing disks.}
 The supporting-line proof uses a filled disk whose first Dirichlet
@@ -1603,10 +1626,14 @@ The square enclosing it has \(O(\epsilon^{-4})\) Dirichlet modes through
 one, which gives the list-length bound of Proposition~\ref{prop:resonant-enclosure}
 by Theorem~\ref{thm:main} and Lemma~\ref{lem:cost}.
 
-For \(kR\le2.5\) and measured \(S\le5\cdot10^{-7}\), the guard improves
-to \(3.83/k\), which admits at most two modes and gives uniqueness.
-See \texttt{185-resonant-enclosure.md} for the constants and verifier.
-\clearpage
+The measured strength can also exclude the last rival. At
+\(kR\le2.33\), \(S\le0.67\) bounds the scattered modulus strictly below
+one throughout \(kr\ge3.83\). Every rival must then fit inside the
+\(3.83/k\) disk, which admits only one mode through \(k^2\). The same
+test works for \(kR\le2.40\) at \(S\le0.51\), and a post-resonance
+estimate works for \(kR\le2.5\) at \(S\le5\cdot10^{-7}\)
+(\texttt{203-echo-test.py}, \texttt{185-resonant-enclosure.md}).
+\Needspace{9\baselineskip}
 \section{A uniform one-wave list bound at every planar size}\label{sec:all-size-list}
 
 The finite-list theorem fixes the measured pattern. Here we fix only how
@@ -1758,7 +1785,7 @@ constants. Its Python script evaluates the bound for a specified native
 radius. Excluding the last possible pair at an arbitrary size remains open.
 
 
-\clearpage
+\Needspace{9\baselineskip}
 \section{Counting the area available for a disagreement}
 
 The disk from Theorem~\ref{thm:all-size-list} encloses every candidate.

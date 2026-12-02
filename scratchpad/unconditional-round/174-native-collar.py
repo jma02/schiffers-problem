@@ -52,7 +52,7 @@ def pressure_cover():
             force_value=True,
         )
         count += len(r)
-        keep = dn(lower) <= MARGIN.hi
+        keep = ~(dn(lower) > MARGIN.hi)
         if not np.any(keep):
             return count
         r, dr, t, dt = (v[keep] for v in (r, dr, t, dt))

@@ -21,7 +21,7 @@ from scipy.special import jv, yv, hankel1, jvp, h1vp
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import soft_disk_cert as C                      # noqa: E402
-from soft_disk_cert_ia import Iv, sincos, ln, bessel_all  # noqa: E402
+from soft_disk_cert_ia import Cx, Iv, sincos, ln, bessel_all  # noqa: E402
 
 rng = np.random.default_rng(1)
 NS = 30
@@ -57,6 +57,8 @@ def derivs(z, s, t):
 
 
 def check1():
+    assert Cx(Iv(-1, 1), Iv(-2, 0)).abslo() == 0
+    assert 0 < Cx(Iv(3, 4), Iv(4, 6)).abslo() <= 5
     x = np.concatenate([np.geomspace(0.003, 11.99, 600), np.linspace(12, 80, 600)])
     X = Iv(x)
     J, Y = bessel_all(X, 20)

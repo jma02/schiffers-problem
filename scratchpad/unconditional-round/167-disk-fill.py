@@ -54,7 +54,7 @@ def exterior_margin():
             force_value=True,
         )
         count += len(sc)
-        keep = dn(margin) <= 1 / 32
+        keep = ~(dn(margin) > 1 / 32)
         if not keep.any():
             return count
         sc, hs, tc, ht = (x[keep] for x in (sc, hs, tc, ht))
