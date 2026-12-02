@@ -126,14 +126,14 @@ radius two, the scattered pressure is too weak to cancel the incoming wave.
 A matching solid cannot reach that circle, and inside it there is too little
 room for a chamber. Appendix~\ref{sec:setup-uniqueness} proves both claims.
 Using the way a competing wall bends at first contact gives uniqueness for any planar
-solid contained in a closed disk of radius \(2.17/k\)
+solid contained in a closed disk of radius \(2.172/k\)
 (Corollary~\ref{cor:polygon}). Since the wavelength is \(2\pi/k\),
 the largest such disk spans about \(0.691\) wavelengths across its diameter.
-For a disk of radius \(2.30/k\), one wave still leaves at most two
+For a disk of radius \(2.33/k\), one wave still leaves at most two
 candidates (Appendix~\ref{sec:resonant-enclosure}). At every planar
 size the list also has a bound that can be given before measuring the
 pattern. Its base-two logarithm is at most a constant times
-\(\max(1,kR)^8\) (Theorem~\ref{thm:all-size-list}).
+\(\max(1,kR)^6\) (Corollary~\ref{cor:area-all-size}).
 
 We take \(D\) to be a nonempty compact set equal to the closure of its
 interior, with connected exterior. Locally the wall is a one-sided
@@ -1265,9 +1265,9 @@ the limit. Both are strictly below \(0.983\).
 
 \section{What a supporting line tells us about a rival}\label{sec:polygon}
 
-\begin{corollary}[One-wave uniqueness through \(kR=2.17\)]\label{cor:polygon}
+\begin{corollary}[One-wave uniqueness through \(kR=2.172\)]\label{cor:polygon}
 Let a planar obstacle in the class of Theorem~\ref{thm:main} be contained in a
-closed disk of radius \(R\). If \(kR\le217/100\), its exact complex far field for
+closed disk of radius \(R\). If \(kR\le543/250\), its exact complex far field for
 any one prescribed incident plane wave determines it among all planar
 obstacles in that class. Only the true obstacle has a size restriction.
 \end{corollary}
@@ -1280,7 +1280,7 @@ At first contact the rival wall is tangent to the line and stays on its inner
 side. We first give the calculation at \(kR=2.15\), where it confines every
 rival to the polygon in Figure~\ref{fig:polygon}. We count how many
 independent Dirichlet modes can fit there. The final paragraph shows how
-retaining both pressure phases extends the calculation to \(kR=2.17\).
+retaining both pressure phases extends the calculation to \(kR=2.172\).
 
 \paragraph{The field at first contact.}
 Suppose the supporting line leaves the true disk strictly on its inner
@@ -1431,7 +1431,7 @@ first and second derivatives at each exterior point. This also covers
 a true obstacle touching its enclosing circle.
 The script \texttt{183-refined-support.py} reproduces this calculation.
 
-\paragraph{Using both phases to reach \(kR=2.17\).}
+\paragraph{Using both phases to reach \(kR=2.172\).}
 The same measurement gives the two real fields \(\Re U\) and \(\Im U\).
 The filled-disk energy inequality applies to every real combination of
 them. There is more information in keeping the inequalities for two
@@ -1450,11 +1450,11 @@ the lowest angular order. To start the finite subdivision at \(r=32\),
 use the rival's farthest point. There both the pressure and its angular
 derivative must vanish. The derivative forces the contact into one of
 two narrow angular regions, and the pressure test excludes both.
-Nineteen successive supporting-line checks now give a polygon with at
-most two Dirichlet eigenvalues through one, verified on \(9{,}894\) cut
-cells at spacing \(1/13\). This again excludes the three modes a rival
+Twenty-two successive supporting-line checks give a polygon with at
+most two Dirichlet eigenvalues through one, verified on \(45{,}034\) cut
+cells at spacing \(1/28\). This again excludes the three modes a rival
 would require. The support bounds and checks are reproduced by
-\texttt{187-sliver-radius.py}.
+\texttt{197-radius.py}.
 \end{proof}
 
 \clearpage
@@ -1533,19 +1533,23 @@ it would again require three modes.
 \clearpage
 \section{How far away could a matching rival lie?}\label{sec:resonant-enclosure}
 
-\paragraph{At most two candidates through \(kR=2.30\).}
-At \(kR=2.27\), in units of \(1/k\), the supporting-line tests enclose every rival in a
-rectangle of width \(101/8\) and height \(37/4\). This rectangle has
-at most five Dirichlet modes through one: the modes indexed by
-\((4,1),(3,2),(1,3)\) already lie above one by separation of variables.
-If there were three candidates, the comparison tree would give two
-disjoint chambers of one field inside the rectangle. Together they need
-six modes. At \(kR=2.30\), cutting the corners of a larger rectangle
-gives the same five-mode bound, checked on 6,670 cells of width \(1/8\)
-(\texttt{186-list-two.py}). A second candidate would have to reach
-at least \(3.8317/k\) from the center of the true disk: a disk of
-scaled radius below the first zero of \(J_1\) has fewer than three
-Dirichlet modes through one and cannot contain a disagreement.
+\paragraph{At most two candidates through \(kR=2.33\).}
+At \(kR=2.27\), the supporting lines enclose every rival in a rectangle
+of scaled width \(101/8\) and height \(37/4\). At most five separated
+Dirichlet modes lie at or below one. Three candidates would give two
+disjoint chambers of a single field, which require six modes.
+At \(kR=2.33\), the rectangle alone allows too many modes. The
+supporting lines cut off its rear corners in coordinates with incidence
+along positive \(x\). The resulting polygon has at most five modes on
+two meshes, with 15,174 cells of width \(1/12\) and 26,790 of width \(1/16\)
+(\texttt{196-beveled-list.py}). A second candidate must also be too large
+to fit in \emph{any} disk of radius \(3.79/k\). For each possible separation
+of the two disk centers up to \((2.33+3.79)/k\), their union admits at most
+two modes. Disjoint disks permit continuation of the scattered wave across
+the native disk using the other field, giving an entire outgoing wave and
+hence zero scattering. The same check with both radii \(3.30/k\) gives
+uniqueness within that size class even with different disk centers
+(\texttt{199-disk-union.py}).
 
 \paragraph{Larger enclosing disks.}
 The supporting-line proof uses a filled disk whose first Dirichlet
@@ -1599,13 +1603,9 @@ The square enclosing it has \(O(\epsilon^{-4})\) Dirichlet modes through
 one, which gives the list-length bound of Proposition~\ref{prop:resonant-enclosure}
 by Theorem~\ref{thm:main} and Lemma~\ref{lem:cost}.
 
-When the measured \(S\) is small, the same estimates confine the rival
-to a disk of radius \(3.83/k\). That disk admits at most two modes
-through \(k^2\), so the list has one member. For example,
-\(kR\le2.5\) and \(S\le5\cdot10^{-7}\) suffice. For general \(S\)
-the larger guard can contain many modes. The proof with all constants
-and the standard-library verifier are in \texttt{185-resonant-enclosure.md}
-and \texttt{185-resonant-enclosure.py} in the same reproduction directory.
+For \(kR\le2.5\) and measured \(S\le5\cdot10^{-7}\), the guard improves
+to \(3.83/k\), which admits at most two modes and gives uniqueness.
+See \texttt{185-resonant-enclosure.md} for the constants and verifier.
 \clearpage
 \section{A uniform one-wave list bound at every planar size}\label{sec:all-size-list}
 
@@ -1756,5 +1756,119 @@ from that menu may depend on the first pattern.
 The companion note \texttt{191-all-size-planar-list.md} gives all the
 constants. Its Python script evaluates the bound for a specified native
 radius. Excluding the last possible pair at an arbitrary size remains open.
+
+
+\clearpage
+\section{Counting the area available for a disagreement}
+
+The disk from Theorem~\ref{thm:all-size-list} encloses every candidate.
+Using its whole area charges the same price for a thin region as for a
+filled disk of the same radius. We can instead measure how much area the
+wave can enclose. As before, \(H_F\) is the complement of the common
+unbounded nonzero chamber and \(L=|\F(F)|\).
+
+\begin{corollary}\label{cor:area-all-size}
+Under the assumptions of Theorem~\ref{thm:all-size-list},
+\[
+ k^2|H_F|<5.4\cdot10^{20}A^6,\qquad \log_2 L<1.6\cdot10^{19}A^6.
+\]
+\end{corollary}
+
+\begin{proof}
+Work at \(k=1\) and write \(U=p+w\), where \(p=e^{id\cdot x}\) is the
+incident wave. Its current \(\Im(\bar p\nabla p)=d\) is constant.
+On each bounded chamber \(C\), however, the total current
+\(J=\Im(\overline U\nabla U)\) obeys
+\(\int_C J\cdot\nabla\phi=0\) for every smooth real test \(\phi\).
+This follows by testing the Dirichlet equation on \(C\) with \(\phi U\)
+and taking the imaginary part. Thus on almost every line normal to
+a fixed unit vector \(e\), the integral of \(J\cdot e\) over the bounded
+chambers is zero. Indeed the distributional derivative of that line
+integral is zero, and the chambers have bounded support.
+
+Take \(e_1,e_2\) orthogonal with \(d\cdot e_i=1/\sqrt 2=\alpha\).
+Outside the square \(|e_i\cdot x|\le Q\), each point lies on a line
+of at least one family missing the square. Choose \(Q\) larger than
+the native disk radius. Up to area zero, the part of \(H_F\) there
+consists of bounded chambers. On each of the lines just described, inside
+a disk \(B_G\) enclosing all the bounded chambers, the total hidden length is at most the integral
+of \((1-2J\cdot e_i/\alpha)_+\) over the full chord. Pointwise
+\[
+ (1-2J\cdot e_i/\alpha)_+
+ \le (2+1/\alpha)|w|^2+(2/\alpha^2+1/\alpha)|\partial_{e_i}w|^2 .
+\]
+This follows by expanding \(J\) around \(d\) and completing squares.
+Integrate both line families. The Helmholtz equation gives
+\(\int|\nabla(\chi w)|^2=\int(\chi^2+|\nabla\chi|^2)|w|^2\);
+take \(\chi=1\) on the annulus \(Q<r<G\), falling to zero over a unit
+distance at each end. Hence
+\[
+ |H_F|\le 4Q^2+(12+4\sqrt2)\int_{Q-1<r<G+1}|w|^2\,dx .
+\]
+Take \(Q=2(m+1)+1\), \(G=64(m+1)^2\) from the preceding proof. The angular
+mean of \(|w|^2\) is at most \([S^2+(1+S)^2]/r\) for \(r\ge Q-1\), by
+orthogonality of the low modes and the tail estimate. Thus the integral
+is at most \(2\pi [S^2+(1+S)^2](G+1)\). Substitution of
+\(S\le\sqrt{2m+1}+2\) and \(m=64\lceil(64A)^2\rceil\) gives the
+stated area bound. Each chamber costs at least \(2\pi j_{0,1}^2\)
+in these units. The comparison tree places \(\lceil\log_2 L\rceil\)
+such chambers in \(H_F\) at once.
+\end{proof}
+
+\paragraph{What a distant wall would have to do.}
+\begin{corollary}\label{cor:far-wall}
+Under the assumptions of Theorem~\ref{thm:all-size-list}, there is a radius
+\(g(A)/k\) about the native disk center containing every matching solid and
+every bounded chamber, where \(g(A)/A^4\to0\).
+Consequently \(k^2|H_F|=o(A^6)\) and \(\log_2 L=o(A^6)\).
+\end{corollary}
+The area conclusion follows from the same current estimate with the
+smaller enclosing radius. Isolated zeros farther out have zero area.
+
+Here is the reason for the radius improvement. At radii \(r=m^2t\)
+with \(t\) bounded above and away from zero, remove the outgoing phase
+and magnify an angular window by writing \(u=m(\theta-\theta_0)\).
+The angular coefficient bound gives subsequential limits of the form
+\[
+ t^{-1/2}\int_{-1}^1 a(v)e^{ivu+iv^2/(2t)}\,dv,\qquad a\in L^2[-1,1].
+\]
+At fixed \(t\) this is analytic in \(u\) and tends to zero at both ends.
+Away from the forward window a curve of zero pressure would follow a
+level of the relative phase of the incident and scattered waves.
+In the scaled coordinates its slope \(dt/du\) tends to zero when
+\(m|\theta_0|\to\infty\), measuring angles from incidence in
+\([-\pi,\pi]\). The scattered modulus would equal one on an interval
+of a limiting time slice. Analyticity and decay rule this out.
+
+In the forward window, put \(Y=tm\theta\) and divide by the incident wave.
+The resulting limit
+\[
+ V(t,Y)=1+t^{-1/2}\int_{-1}^1 a(v)e^{i(Y+v)^2/(2t)}\,dv
+\]
+obeys \(2iV_t+V_{YY}=0\). For large \(t\) its real slices have no zeros.
+At a real zero of transverse order \(l\), this equation determines the
+leading polynomial in \(Y-Y_0\) and \(t-t_0\). Its roots are the roots
+of a Hermite polynomial rotated by \(-\pi/4\), on the scale
+\(\sqrt{t-t_0}\). Those of the conjugate equation rotate by \(+\pi/4\).
+Only a central root can therefore persist for both equations. Such a root
+continues analytically to earlier and later real times. Real zeros stay
+in a bounded transverse interval on every compact time interval, so a
+persistent curve would have a last time, contradicting this continuation.
+The two complexified zero sets thus meet only at isolated points near
+each real zero.
+
+Even a sequence of shrinking physical wall patches would force a persistent
+common root. On a small complex transverse circle about the limit point,
+the roots of each field and its conjugate are described by two polynomials
+with coefficients analytic in real time. Their resultant vanishes on an
+accumulating set of times along the wall, hence on a fixed time interval.
+At a nearby fixed time the two limiting fields have no common root
+inside that circle, contradicting uniform convergence there. The full
+arguments are in \texttt{195-distant-walls.md} and
+\texttt{198-forward-walls.md} in the reproduction directory.
+Keeping the angular estimates quantitative also gives
+\(\log_2 L=O(A^6/[\log(2+A)]^{1/8})\). The sublevel estimate and
+proof are in \texttt{192-logarithmic-area.md}. Excluding the last
+candidate pair at general size remains open.
 
 \end{document}
