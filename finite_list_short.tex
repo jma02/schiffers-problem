@@ -64,8 +64,10 @@ the scattered tone peaks at \(0.716\), nearly half a cycle after the reference.}
 \end{figure}
 
 Let \(D\) denote the solid material and \(E_D=\R^n\setminus D\) the
-surrounding fluid, with \(n\ge2\). Fix the wavenumber \(k>0\) and
-incident direction \(d\in\sphere\). Write \(w_D\) for the outgoing
+surrounding fluid, with \(n\ge2\). Fix the wavelength \(\lambda\) and
+incident direction \(d\in\sphere\). The wavenumber \(k=2\pi/\lambda\)
+is the phase change in radians per unit distance along \(d\).
+Write \(w_D\) for the outgoing
 scattered field. The total field \(U_D\) vanishes on the sound-soft wall
 and satisfies
 \[
@@ -126,14 +128,14 @@ radius two, the scattered pressure is too weak to cancel the incoming wave.
 A matching solid cannot reach that circle, and inside it there is too little
 room for a chamber. Appendix~\ref{sec:setup-uniqueness} proves both claims.
 Using the way a competing wall bends at first contact gives uniqueness for any planar
-solid contained in a closed disk of radius \(2.21/k\)
+solid contained in a closed disk of radius \(2.22/k\)
 (Corollary~\ref{cor:polygon}). Since the wavelength is \(2\pi/k\),
-the largest such disk spans about \(0.703\) wavelengths across its diameter.
+the largest such disk spans about \(0.707\) wavelengths across its diameter.
 For a disk of radius \(2.365/k\), one wave still leaves at most two
 candidates (Appendix~\ref{sec:resonant-enclosure}). At every planar
 size the list also has a bound that can be given before measuring the
-pattern. Its base-two logarithm is at most a constant times
-\(\max(1,kR)^6\) (Corollary~\ref{cor:area-all-size}).
+pattern. For \(A=\max(1,kR)\), its base-two logarithm is
+\(O(A^6/\log(2+A))\) (Corollary~\ref{cor:far-wall}).
 
 We take \(D\) to be a nonempty compact set equal to the closure of its
 interior, with connected exterior. Locally the wall is a one-sided
@@ -1265,9 +1267,9 @@ the limit. Both are strictly below \(0.983\).
 
 \section{What a supporting line tells us about a rival}\label{sec:polygon}
 
-\begin{corollary}[One-wave uniqueness through \(kR=2.21\)]\label{cor:polygon}
+\begin{corollary}[One-wave uniqueness through \(kR=2.22\)]\label{cor:polygon}
 Let a planar obstacle in the class of Theorem~\ref{thm:main} be contained in a
-closed disk of radius \(R\). If \(kR\le221/100\), its exact complex far field for
+closed disk of radius \(R\). If \(kR\le111/50\), its exact complex far field for
 any one prescribed incident plane wave determines it among all planar
 obstacles in that class. Only the true obstacle has a size restriction.
 \end{corollary}
@@ -1278,8 +1280,9 @@ incident wave to be \(e^{ix}\). Suppose a rival gives the same pattern.
 Slide a line toward it from infinity, with outward normal \(v\).
 At first contact the rival wall is tangent to the line and stays on its inner
 side. We first give the calculation at \(kR=2.15\) and count the modes
-in its polygon. Using both pressure phases gives the polygon in Figure~\ref{fig:polygon}.
-A curved comparison wall then gives the final bound \(kR=2.21\).
+in its polygon. Using both pressure phases and then fitting the slope and
+curvature of a comparison wall gives the final enclosure at \(kR=2.22\)
+shown in Figure~\ref{fig:polygon}.
 
 \paragraph{The field at first contact.}
 Suppose the supporting line leaves the true disk strictly on its inner
@@ -1304,25 +1307,34 @@ the normal and the tangent preserves the nonnegative sign.
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=.48cm,y=.48cm,font=\small,>=Stealth]
+ % Vertices of the spectral polygon in 223-curved-refinement.py, rounded for display.
  \filldraw[fill=fluidwash,draw=fieldblue,very thick]
-     (-4.39062,-0.74219)--(-2.81250,-2.32031)--(-2.37500,-2.64844)--(-2.25000,-2.73438)--
-     (-2.09375,-2.83203)--(-1.78125,-3.00781)--(-1.55000,-3.12344)--(-0.75000,-3.39844)--
-     (-0.31250,-3.52148)--(0.12500,-3.58984)--(0.64062,-3.62207)--(0.96875,-3.62207)--
-     (1.15625,-3.60449)--(1.51562,-3.55957)--(1.87500,-3.49219)--(2.25000,-3.39844)--
-     (4.12500,-2.81250)--(5.48438,-2.30273)--(5.48438,2.30273)--(4.12500,2.81250)--
-     (2.25000,3.39844)--(1.87500,3.49219)--(1.51562,3.55957)--(1.15625,3.60449)--
-     (0.96875,3.62207)--(0.64062,3.62207)--(0.12500,3.58984)--(-0.31250,3.52148)--
-     (-0.75000,3.39844)--(-1.55000,3.12344)--(-1.78125,3.00781)--(-2.09375,2.83203)--
-     (-2.25000,2.73438)--(-2.37500,2.64844)--(-2.81250,2.32031)--(-4.39062,0.74219)--cycle;
- \fill[fieldblue!16] (0,0)--(5.48438,-2.30273)--(5.48438,2.30273)--cycle;
- \draw[fieldblue,densely dashed] (0,0)--(6.33,-2.658);
- \draw[fieldblue,densely dashed] (0,0)--(6.33,2.658);
- \draw[fieldblue,ultra thick] (5.48438,-2.30273)--(5.48438,2.30273);
- \filldraw[fill=white,draw=black!65,dashed] (0,0) circle (2.20);
- \draw[->] (0,0)--(1.5556,1.5556) node[midway,above left]{\(2.20\)};
+     (-4.59412,-0.72998)--(-4.26929,-1.05480)--(-3.10616,-2.04315)--(-2.87500,-2.23661)--
+     (-2.63159,-2.43594)--(-2.37500,-2.63795)--(-2.12500,-2.80960)--(-1.87500,-2.95901)--
+     (-1.62500,-3.08878)--(-1.37695,-3.20010)--(-1.12790,-3.29673)--(-0.87522,-3.38093)--
+     (-0.62433,-3.45246)--(-0.37352,-3.51312)--(-0.12494,-3.56148)--(0.12503,-3.59792)--
+     (0.37500,-3.62205)--(0.62536,-3.63369)--(0.87589,-3.63252)--(1.12454,-3.61823)--
+     (1.37500,-3.59035)--(1.62246,-3.54947)--(1.86927,-3.49596)--(2.12607,-3.42924)--
+     (2.37500,-3.35656)--(2.62171,-3.27826)--(2.87292,-3.19310)--(3.12138,-3.10450)--
+     (3.37500,-3.01034)--(3.62500,-2.91438)--(3.87500,-2.81602)--(4.12500,-2.71564)--
+     (4.37500,-2.61350)--(4.62500,-2.50936)--(4.87500,-2.40274)--(5.12983,-2.29062)--
+     (5.37500,-2.17846)--(5.62500,-2.05686)--(5.70496,-2.01520)--(5.70496,2.01520)--
+     (5.62500,2.05686)--(5.37500,2.17846)--(5.12983,2.29062)--(4.87500,2.40274)--
+     (4.62500,2.50936)--(4.37500,2.61350)--(4.12500,2.71564)--(3.87500,2.81602)--
+     (3.62500,2.91438)--(3.37500,3.01034)--(3.12138,3.10450)--(2.87292,3.19310)--
+     (2.62171,3.27826)--(2.37500,3.35656)--(2.12607,3.42924)--(1.86927,3.49596)--
+     (1.62246,3.54947)--(1.37500,3.59035)--(1.12454,3.61823)--(0.87589,3.63252)--
+     (0.62536,3.63369)--(0.37500,3.62205)--(0.12503,3.59792)--(-0.12494,3.56148)--
+     (-0.37352,3.51312)--(-0.62433,3.45246)--(-0.87522,3.38093)--(-1.12790,3.29673)--
+     (-1.37695,3.20010)--(-1.62500,3.08878)--(-1.87500,2.95901)--(-2.12500,2.80960)--
+     (-2.37500,2.63795)--(-2.63159,2.43594)--(-2.87500,2.23661)--(-3.10616,2.04315)--
+     (-4.26929,1.05480)--(-4.59412,0.72998)--cycle;
+ \filldraw[fill=white,draw=black!65,dashed] (0,0) circle (2.22);
+ \draw[->] (0,0)--(1.5698,1.5698) node[midway,above left]{\(2.22\)};
  \fill (0,0) circle (.07);
- \node[fieldblue] at (3.82,0) {cone};
- \draw[->] (-7.2,0)--(-5,0) node[midway,above]{wave};
+ \node at (0,-.85) {true disk};
+ \node[fieldblue,font=\scriptsize] at (3.95,0) {enclosure};
+ \draw[->] (-7.2,0)--(-4.9,0) node[midway,above]{wave};
 \end{tikzpicture}\hspace{.25in}
 \begin{tikzpicture}[x=.48cm,y=.48cm,font=\small,>=Stealth]
  \fill[materialgray] (-2.45,-1.5) parabola bend (0,0) (2.45,-1.5)
@@ -1336,9 +1348,10 @@ the normal and the tangent preserves the nonnegative sign.
  \fill (0,0) circle (.09);
  \node at (0,-1.5){rival};
 \end{tikzpicture}
-\caption{Left, the disk at \(kR=2.20\) and the certified enclosure of every rival,
-to scale. When the polygon expands about the center, its right face can
-touch a rival only between the two dashed rays. Right, a supporting line
+\caption{Left, the dashed disk of radius \(2.22/k\) contains the true
+solid. The blue polygon encloses every possible rival and has room for only
+two Dirichlet modes through \(k^2\). Both shapes are drawn to scale.
+Right, a supporting line
 (dashed) and a curved support (blue) at a wall point. To stay below
 the blue curve, the rival must bend inward at least as fast there.}
 \label{fig:polygon}
@@ -1493,11 +1506,11 @@ excludes every value of the angular mean at once. Applying this test
 on the preceding polygon gives uniqueness through \(kR=2.195\).
 At \(kR=2.20\) we move seven supporting lines and retain 24 positive
 angular orders in the new test. The certificate closes all 165 pieces
-on 1,071,941 polar boxes. The revised polygon in Figure~\ref{fig:polygon}
+on 1,071,941 polar boxes. The resulting polygon at \(kR=2.20\)
 has 37,174 upper-half cells at spacing \(1/36\). It admits at most two
 even modes and zero odd modes through one (\texttt{208-fitted-polygon.py}).
 
-\paragraph{A curved comparison wall at \(kR=2.21\).}
+\paragraph{A curved comparison wall at \(kR=2.22\).}
 Slide a concave graph \(y=Y(x)\) down toward the rival. At first contact
 a regular wall arc \(y=W(x)\) lies below the translated graph, with
 \(W'=Y'\) and \(W''\le Y''\). Where \(Y''<0\), this gives more information
@@ -1505,13 +1518,20 @@ than a line because it sets a positive lower bound on the bend.
 For \(v=(-Y',1)\) and \(\tau=(1,Y')\), differentiation along the wall gives
 \(U_{\tau\tau}=sU_v\) with \(s\ge -Y''/(1+(Y')^2)\).
 At a critical zero both derivatives vanish and the same test applies.
-We obtain \(Y\) by averaging the upper boundary formed by selected
-polygon faces over a horizontal interval of length two, then adding
-\(11/512\). The comparison is quadratic on each of finitely many
-intervals. The verified test on 97 panels confines the rival between
-this graph and its reflection. Tangents to the graphs enclose it in
-a polygon with at most two modes through one on 16,874 upper-half
-cells. An unequal rival would require three (\texttt{216-curved-graph.py}).
+At \(kR=2.21\), averaging the upper polygon boundary over an interval
+of length two gives a piecewise quadratic comparison graph
+(\texttt{216-curved-graph.py}). At \(2.22\), we fit its slope and
+curvature together. Near \(x=35/16\) the fitted height changes by less
+than \(0.002\), while the second derivative changes from about
+\(-0.094\) to \(-0.132\). A rival touching here would have to turn
+more sharply. The calculation checks the whole graph and its
+reflection, including the short interval next to the front face.
+The supporting-face and curved-wall exclusions cover 2,084,934 polar
+boxes after the initial coarse bounds. The enclosing polygon admits at
+most two even modes and no odd modes through one on 16,904 upper-half
+cells. A distinct rival would require three modes.
+The rational spline, interval tests and spectral check can be replayed
+with \texttt{223-curved-refinement.py}.
 \end{proof}
 
 \Needspace{7\baselineskip}
@@ -1629,6 +1649,19 @@ All 47 terminal polygons admit at most two modes, whereas a discrepancy
 needs three (\texttt{219-opposite-supports.py}). Thus some axis gives the
 pair. The outward half-planes miss both solids and reach infinity, so
 both contacts can be read from the true exterior field.
+
+In this radius range, any distinct second incident direction separates
+the last pair, even one fixed before the experiment. The separation
+grows at least linearly with the angle for that pair. Indeed four
+independent real Dirichlet fields in a connected discrepancy would
+give a nonzero combination with vanishing value and gradient at one
+interior point. Its alternating nodal sectors meet at least three nodal
+domains, requiring two lower modes in addition to the four. The polygon
+has only five modes in all. Two distinct matching directions supply
+four such fields by taking both quadratures. A match whose first angular
+derivative also agrees supplies four by taking the total field and its
+incidence derivative. The independence and the argument for the reverse
+direction are detailed in \texttt{228-simple-agreement.md}.
 
 \paragraph{Larger enclosing disks.}
 The supporting-line proof uses a filled disk whose first Dirichlet
@@ -1912,10 +1945,15 @@ such chambers in \(H_F\) at once.
 Under the assumptions of Theorem~\ref{thm:all-size-list}, there is a radius
 \(g(A)/k\) about the native disk center containing every matching solid and
 every bounded chamber, where \(g(A)/A^4\to0\).
-Consequently \(k^2|H_F|=o(A^6)\) and \(\log_2 L=o(A^6)\).
+The hidden area and the full list also satisfy
+\[
+                 k^2|H_F|+\log_2 L\le C\frac{A^6}{\log(2+A)}
+\]
+for an absolute constant \(C\).
 \end{corollary}
-The area conclusion follows from the same current estimate with the
-smaller enclosing radius. Isolated zeros farther out have zero area.
+The smaller radius alone gives \(k^2|H_F|=o(A^6)\) by the current
+estimate. Isolated zeros farther out have zero area. The logarithmic
+rate uses one further property of the scattered wave.
 
 Here is the reason for the radius improvement. At radii \(r=m^2t\)
 with \(t\) bounded above and away from zero, remove the outgoing phase
@@ -1958,9 +1996,29 @@ At a nearby fixed time the two limiting fields have no common root
 inside that circle, contradicting uniform convergence there. The full
 arguments are in \texttt{195-distant-walls.md} and
 \texttt{198-forward-walls.md} in the reproduction directory.
-Keeping the angular estimates quantitative also gives
-\(\log_2 L=O(A^6/[\log(2+A)]^{1/8})\). The sublevel estimate and
-proof are in \texttt{192-logarithmic-area.md}. Excluding the last
-candidate pair at general size remains open.
+
+For the area rate, consider one circle \(r=m^2t\) at a time. Wherever
+the total pressure is very small, the outgoing wave must have modulus
+close to one to cancel the unit incident wave. Write \(W=e^{-ir}w\)
+in the magnified angular variable \(u=m\theta\). The intervals on which
+\(|W|>1/2\) have combined length at most \(C/t\) by the angular energy
+bound. At their endpoints \(1-|W|^2=3/4\). On each interval this
+function extends analytically as
+\(1-W(z)\overline{W(\bar z)}\). Its growth is controlled by the
+outgoing angular orders alone. Jensen's formula and polynomial
+interpolation then bound the length on which \(|U|\le m^{-1/4}\) by
+\((C/t)e^{-ct\log m}\) per circle, summed over the intervals. Integrating
+with the area element \(m^3t\,dt\,du\) costs \(O(m^3/\log m)\).
+The chamber current bounds the area at larger pressures and the
+contribution of the inner circles. Since \(m\) is of order \(A^2\),
+this gives the stated rate. The estimates, including the cutoff at
+\(t=1/\log(2+m)\), are in \texttt{226-modulus-area.md}.
+
+For comparison, one can construct a plane plus an outgoing wave satisfying
+the exact optical identity whose pressure is this small throughout a
+region of area of order \(m^3/\log m\)
+(\texttt{227-forward-cancellation.md}). An actual rival would need a
+wall of exactly zero pressure. Excluding such a wall at every size
+remains open.
 
 \end{document}
