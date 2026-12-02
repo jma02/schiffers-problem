@@ -1,0 +1,26 @@
+# Independent audit of the 2.295 fitted comparison
+
+At native radius \(459/200\), the fitted contact search covers the axial slab \(-37635/8192\le x\le49679/8192\). It includes the interval of length \(3/64\) beyond the right cap used at 2.29. At mesh width \(1/32\), the reconstructed supporting half-planes give upper parity counts \([2,0]\) through \(4097/4096\) on 30,142 upper grid cells. This count suffices for the discrepancy-chamber argument, which requires at least three modes through one for any rival. [Axial slab](288-axial-caps.md) · [Uniqueness argument](291-native-radius.md) · [Independent verifier](295-independent-audit.py)
+
+## Contact geometry
+
+The audit reconstructs the graph by translating the rational spline of step 237 by \(1/8\) along the incident direction. It starts with the height and slope at the left cap, adds the three tail curvature adjustments of steps 233 and 237 and the interval curvatures of steps 271, 279, 280, 287 and 291, then integrates twice. The 280 correction ends with zero height and slope. The 279 correction starts at \(x=1/2\), so the combined graph has one tangent at that join. The final interval starts at the old right cap, where the one-sided curvatures change. The audit checks the reconstructed heights and slopes at both endpoints of each panel and the second derivatives on their interiors. It compares the full rational tangent list against the spectral input. [Spline fit and knots](291-fitted-curve.md)
+
+For a panel with graph \(Y\) and curvature \(c\le0\), the tangent intercept \(Y-xY'\) has derivative \(-xc\). Its minimum occurs at an endpoint or at zero. The largest squared slope occurs at an endpoint. Together these bounds give a squared distance from the native center greater than 11.0972 for every upper tangent, exceeding \((459/200)^2\). An outward vertical translation increases the intercept. Reflecting the entire experiment across the incident axis gives the lower wall, with its point, tangent and outward normal reflected as well.
+
+Strict axial containment puts a maximum of the excess \(y-Y(x)\) away from the two caps. If a quadrature has nonzero gradient there, its analytic zero wall has slope \(Y'\) and second derivative at most each available one-sided curvature. Its normalized contact parameter is therefore at least \(-c/(1+Y'^2-c)\). When the full field gradient vanishes, the second tangential derivative vanishes, allowing every parameter in the same interval. The audit checks the exact downward rounding of the lower parameter bound for every manifest piece. [Wall contact equations](216-curved-graph.md) · [Normalized parameter](244-paired-graph.py)
+
+The preliminary polygon \(W\) gives an upper limit on the vertical excess. On each affine portion of its roof the difference between the roof and \(Y\) is convex. Testing the two endpoints of each piece and all intervening face intersections therefore gives the exact maximum excess on the piece. The audit checks that maximum against the saved search bound and separately reproduces its upward \(1/1024\) rounding. It verifies the cover by sorting exact subintervals within each of the 106 panels and checking that successive endpoints coincide from start to finish. [Preliminary polygon](276-envelope.md) · [Fitted physical comparison](291-fitted-curve.md)
+
+## Physical and spectral replay
+
+For each of the 186 rectangles, the audit intercepts the live call to the contact checker. It compares the actual multiplier array with the frozen rows, checks the native radius and zero lower offset, the polygon scale \(69/64\), the active graph and both subinterval endpoints. Of these rectangles, 13 use the previous multiplier bank, 111 the fitted bank and 62 the supplement. The outward replay uses the same interval and projective algorithms as the release. It compares the panel, subdivision, two abscissas, upper offset, three counts and method separately on every rectangle. Accepted spatial tiles include those pruned by a strict preliminary-polygon inequality. Each pruned tile adds zero terminal curvature intervals and zero projective nodes. [Release manifest](291-fitted-replay.tsv) · [Physical verifier](291-fitted-walls.py)
+
+From the repository root, the following commands regenerate a physical transcript and independently check that transcript, the rational geometry, the multiplier routing and the spectrum. The diagnostic summary goes to standard error when the transcript is generated.
+
+All 186 fresh evaluations matched the release in every field. They returned 23,116 accepted spatial tiles, 149,061 terminal curvature intervals and 37,657,456 projective nodes. In manifest order, the headerless tab-separated transcript with a final newline has SHA-256 digest `ae23a3a0755871772378f27f30a97c2d9756d9ce167b5adc43c1b9bdb58fa3b8`.
+
+```sh
+OPENBLAS_NUM_THREADS=1 uv run --offline --no-project --with-requirements requirements.txt python -IB scratchpad/unconditional-round/295-independent-audit.py --replay-jobs 8 > /tmp/schiffer-295.tsv
+OPENBLAS_NUM_THREADS=1 uv run --offline --no-project --with-requirements requirements.txt python -IB scratchpad/unconditional-round/295-independent-audit.py --transcript /tmp/schiffer-295.tsv --spectrum
+```
