@@ -5,7 +5,9 @@ from fractions import Fraction as F
 from importlib import util
 from pathlib import Path
 
-spec = util.spec_from_file_location("radius", Path(__file__).with_name("181-radius.py"))
+spec = util.spec_from_file_location(
+    "radius", Path(__file__).with_name("183-refined-support.py")
+)
 radius = util.module_from_spec(spec)
 spec.loader.exec_module(radius)
 jets = radius.jets
@@ -41,23 +43,19 @@ def constants():
 
 
 def facet(index):
-    earlier = []
-    if index == 3:
-        for x, y, cap in FACETS[:3]:
-            earlier.append((x, y, cap))
-            if y:
-                earlier.append((x, -y, cap))
-    jets.certify_facet(RADIUS, FACETS[index], guards=earlier, jet_error=float(EPSILON))
+    radius.verify_facet(index, jet_error=float(EPSILON))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("part", nargs="?", choices=["constants", "0", "1", "2", "3"])
+    parser.add_argument(
+        "part", nargs="?", choices=["constants"] + [str(i) for i in range(len(FACETS))]
+    )
     args = parser.parse_args()
     if args.part is None or args.part == "constants":
         constants()
     if args.part is None:
-        for i in range(4):
+        for i in range(len(FACETS)):
             facet(i)
     elif args.part != "constants":
         facet(int(args.part))
