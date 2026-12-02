@@ -319,11 +319,20 @@ def far_bound(a):
 
 
 def certify_facet(a, facet, max_depth=13, box_limit=1000000, guards=(), jet_error=0.0):
+    assert far_bound(F(a)) < 1
+    return certify_annulus(a, facet, max_depth, box_limit, guards, jet_error)
+
+
+def certify_annulus(
+    a, facet, max_depth=13, box_limit=1000000, guards=(), jet_error=0.0, *, multipliers=None
+):
+    """Exclude supporting contacts from the specified half-plane through radius 32."""
     a = F(a)
-    rows, _ = trace.trace_data(a, LAM, radius=F(5, 2), order=wall.ORDER)
+    rows, _ = trace.trace_data(
+        a, LAM if multipliers is None else multipliers, radius=F(5, 2), order=wall.ORDER
+    )
     nx, ny, edge = facet
     assert F(edge) > 0 and F(edge) ** 2 > F(5, 2) ** 2 * (F(nx) ** 2 + F(ny) ** 2)
-    assert far_bound(a) < 1
     nr, nt = 64, 128
     ri, ti = np.indices((nr, nt)).reshape(2, -1)
     if ny == 0:

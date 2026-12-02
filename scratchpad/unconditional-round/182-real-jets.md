@@ -29,6 +29,12 @@ For \(n>16\), \(s_n=Y_n(a)/J_n(a)<0\). The verifier checks positivity of the fin
 \]
 Together with \(|L_n|\le(\lambda+1+\eta)|a_j^{\rm inc}|\), this bounds the omitted contributions to the center, budget and squared dual norm by the existing scalar tails multiplied respectively by \((\lambda+1+\eta)/(2(1-\eta))\), \((\lambda+1+\eta)^2/(4(1-\eta))\) and \(1/(1-\eta)\). The center and variance retain the growth factors for the combined jet, up to angular powers two and four. [Scalar tails](162-trace.py) · [Hessian and fourth moment bounds](172-jet-cert.py)
 
+A second interval test adds twice the real contact functional to the quadratic inequality before completing the square. Let $p$ be the incident contribution to the functional and $A_j$ its real coefficient row in the rotated phase coordinates. A necessary condition at a contact is
+\[
+  2p-\sum_j (L_j/2+A_j^{t})^{t} M_j^{-1}(L_j/2+A_j^{t})\le0 .
+\]
+The left side is the infimum of the energy plus twice the functional over all coefficients. At a hypothetical contact the functional vanishes, and the physical energy is nonpositive. For fixed weights, the left side is concave in $\rho$. Its two endpoint lower bounds therefore suffice again. Grouping $L_0/2+A_0^t$ before applying $M_0^{-1}$ preserves cancellation when a positive monopole matrix is close to singular. For omitted orders the triangle inequality gives the same scalar variance-tail, mixed center-tail and budget-tail bounds displayed above.
+
 ## Support polygon and spectral index
 
 For \(kR=43/20\) the scattered amplitude is less than \(98250/100000\) at \(kr\ge32\). The displayed supporting half-planes lie strictly beyond the radius \(5/2\). Between those radii the following complete polar subdivisions exclude every contact beyond each boundary. The axial bounds use no guards. Each negative slope uses both axial bounds. Each positive slope uses both axial bounds and the two reflections of the slope \(-5/16\). Reflection across the incidence axis gives the lower half-plane for every oblique normal. Boundary contact of the native obstacle with its enclosing circle follows by dilation and exterior-field continuity, as in the preceding certificates. [Native enclosure argument](179-radius.md)

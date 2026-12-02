@@ -126,9 +126,11 @@ radius two, the scattered pressure is too weak to cancel the incoming wave.
 A matching solid cannot reach that circle, and inside it there is too little
 room for a chamber. Appendix~\ref{sec:setup-uniqueness} proves both claims.
 Using the way a competing wall bends at first contact gives uniqueness for any planar
-solid contained in a closed disk of radius \(2.165/k\)
+solid contained in a closed disk of radius \(2.17/k\)
 (Corollary~\ref{cor:polygon}). Since the wavelength is \(2\pi/k\),
-the largest such disk spans about \(0.689\) wavelengths across its diameter.
+the largest such disk spans about \(0.691\) wavelengths across its diameter.
+For a disk of radius \(2.30/k\), one wave still leaves at most two
+candidates (Appendix~\ref{sec:resonant-enclosure}).
 
 We take \(D\) to be a nonempty compact set equal to the closure of its
 interior, with connected exterior. Locally the wall is a one-sided
@@ -1256,9 +1258,9 @@ the limit. Both are strictly below \(0.983\).
 
 \section{What a supporting line tells us about a rival}\label{sec:polygon}
 
-\begin{corollary}[One-wave uniqueness through \(kR=2.165\)]\label{cor:polygon}
+\begin{corollary}[One-wave uniqueness through \(kR=2.17\)]\label{cor:polygon}
 Let a planar obstacle in the class of Theorem~\ref{thm:main} be contained in a
-closed disk of radius \(R\). If \(kR\le433/200\), its exact complex far field for
+closed disk of radius \(R\). If \(kR\le217/100\), its exact complex far field for
 any one prescribed incident plane wave determines it among all planar
 obstacles in that class. Only the true obstacle has a size restriction.
 \end{corollary}
@@ -1271,7 +1273,7 @@ At first contact the rival wall is tangent to the line and stays on its inner
 side. We first give the calculation at \(kR=2.15\), where it confines every
 rival to the polygon in Figure~\ref{fig:polygon}. We count how many
 independent Dirichlet modes can fit there. The final paragraph shows how
-retaining both pressure phases extends the calculation to \(kR=2.165\).
+retaining both pressure phases extends the calculation to \(kR=2.17\).
 
 \paragraph{The field at first contact.}
 Suppose the supporting line leaves the true disk strictly on its inner
@@ -1422,7 +1424,7 @@ first and second derivatives at each exterior point. This also covers
 a true obstacle touching its enclosing circle.
 The script \texttt{183-refined-support.py} reproduces this calculation.
 
-\paragraph{Using both phases to reach \(kR=2.165\).}
+\paragraph{Using both phases to reach \(kR=2.17\).}
 The same measurement gives the two real fields \(\Re U\) and \(\Im U\).
 The filled-disk energy inequality applies to every real combination of
 them. There is more information in keeping the inequalities for two
@@ -1435,12 +1437,17 @@ together. To exclude it, take a real linear combination of the readings.
 Its minimum over the ellipsoid is the reading at the center minus
 the norm of a vector affine in \(\rho\). This minimum is concave in
 \(\rho\), so strict positivity at both ends excludes a whole curvature
-interval. Covering \([0,1]\) this way and checking the supporting lines in
-order gives a polygon with at most two Dirichlet eigenvalues through one
-on \(15{,}114\) cut cells at spacing \(1/16\). This again excludes the
-three modes a rival would require. The multipliers, line positions,
-and interval and spectral checks can be reproduced by running
-\texttt{182-refined.py 2.165}.
+interval. One can also add the linear combination to the energy
+inequality before completing squares. This preserves cancellations in
+the lowest angular order. To start the finite subdivision at \(r=32\),
+use the rival's farthest point. There both the pressure and its angular
+derivative must vanish. The derivative forces the contact into one of
+two narrow angular regions, and the pressure test excludes both.
+Nineteen successive supporting-line checks now give a polygon with at
+most two Dirichlet eigenvalues through one, verified on \(9{,}894\) cut
+cells at spacing \(1/13\). This again excludes the three modes a rival
+would require. The support bounds and checks are reproduced by
+\texttt{187-sliver-radius.py}.
 \end{proof}
 
 \clearpage
@@ -1456,13 +1463,14 @@ determines it among all obstacles in the class of Theorem~\ref{thm:main}.
 
 There is no bound on the number of disks or their overall diameter. The
 separation estimate is conservative: for two disks it requires distance
-at least \(2^{128}/k\). At local radius \(2.165/k\) the same conclusion
+at least \(2^{128}/k\). At local radius \(2.17/k\) the same conclusion
 holds for a sufficiently small positive separation sum, uniformly in the
-number and contents of the disks. At this radius every accepted
-closed box in the two-phase proof has a strict margin. The finitely many
-margins allow a common positive error in the four field readings, and the
-isolated scattered modulus stays strictly below one beyond radius 32.
-The interaction estimate below makes both errors arbitrarily small.
+number and contents of the disks. The isolated scattered modulus is
+strictly below one beyond radius 256. Between radii 32 and 256 the
+pressure and angular derivative exclude a farthest point, and every
+supporting-line test inside radius 32 has a strict margin. These finitely
+many tests tolerate a common positive error in the measured field and its
+derivatives. The interaction estimate below makes that error arbitrarily small.
 
 \begin{figure}[H]
 \centering
@@ -1518,6 +1526,21 @@ it would again require three modes.
 \clearpage
 \section{How far away could a matching rival lie?}\label{sec:resonant-enclosure}
 
+\paragraph{At most two candidates through \(kR=2.30\).}
+At \(kR=2.27\), in units of \(1/k\), the supporting-line tests enclose every rival in a
+rectangle of width \(101/8\) and height \(37/4\). This rectangle has
+at most five Dirichlet modes through one: the modes indexed by
+\((4,1),(3,2),(1,3)\) already lie above one by separation of variables.
+If there were three candidates, the comparison tree would give two
+disjoint chambers of one field inside the rectangle. Together they need
+six modes. At \(kR=2.30\), cutting the corners of a larger rectangle
+gives the same five-mode bound, checked on 6,670 cells of width \(1/8\)
+(\texttt{186-list-two.py}). A second candidate would have to reach
+at least \(3.8317/k\) from the center of the true disk: a disk of
+scaled radius below the first zero of \(J_1\) has fewer than three
+Dirichlet modes through one and cannot contain a disagreement.
+
+\paragraph{Larger enclosing disks.}
 The supporting-line proof uses a filled disk whose first Dirichlet
 eigenvalue exceeds \(k^2\). Once \(kR\) reaches the first zero
 of \(J_0\), about \(2.4048\), that energy estimate loses positivity.
