@@ -25,3 +25,9 @@ The replay tested 503 spatial tiles and accepted 254, with 6,998 terminal curvat
 ~~~sh
 OPENBLAS_NUM_THREADS=1 uv run --offline --no-project --with-requirements requirements.txt python -IB scratchpad/unconditional-round/250-forward-projective.py --jobs 2
 ~~~
+
+A second aperture at the same reporting radius covers \(x_R\le x\le x_R+1/16\) and \(3/4\le |y|\le7/8\), again for the full curvature interval. This region includes the second low point of the single-row screen, now at the singular endpoint \(\rho=1\). The same certificate closed 32 spatial tiles, 1,037 curvature leaves and 78,734 projective chart nodes, at spatial depth five. This second result covers the local horizontal interval specified here.
+
+~~~sh
+OPENBLAS_NUM_THREADS=1 uv run --offline --no-project --with-requirements requirements.txt python -IB scratchpad/unconditional-round/250-forward-projective.py --box 46735/8192 47247/8192 3/4 7/8 --jobs 2
+~~~
