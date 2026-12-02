@@ -1595,6 +1595,18 @@ argument with both radii \(3.34/k\) proves uniqueness within that size
 class even when the centers differ (\texttt{199-disk-union.py},
 \texttt{206-independent-disks.py}).
 
+Where would we see the second wall? At \(kR\le2.36\) any rival has two
+parallel supporting lines on opposite sides of the true disk, each more
+than \(3.10/k\) from its center. The same measured pressure must vanish
+along both wall arcs, at points more than \(6.20/k\) apart. To see why,
+test 28 axes. If an axis fails to give such a pair, the rival lies on
+one specified side of the line at distance \(3.10/k\) for at least one
+of its two normals. Cut the enclosing polygon on either side in turn.
+All 47 terminal polygons admit at most two modes, whereas a discrepancy
+needs three (\texttt{219-opposite-supports.py}). Thus some axis gives the
+pair. The outward half-planes miss both solids and reach infinity, so
+both contacts can be read from the true exterior field.
+
 \paragraph{Larger enclosing disks.}
 The supporting-line proof uses a filled disk whose first Dirichlet
 eigenvalue exceeds \(k^2\). Once \(kR\) reaches the first zero
