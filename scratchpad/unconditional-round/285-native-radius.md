@@ -20,6 +20,8 @@ The true disk and every rival now lie in \(P\), which has at most two even Diric
 
 The largest admitted disk has diameter \(2.285/\pi\approx0.727\) wavelengths. The list has at most two members through \(kR=2.367\). At arbitrary size the general conclusion remains finiteness. [Two-member bound](231-list-two.md)
 
+There is also a ceiling on this way of increasing the radius. Write \(j_{\nu,1}\) for the first positive zero of \(J_\nu\). The native disk of scaled radius \(A=kR\) already has a radial ground state at \(j_{0,1}^2/A^2\) and two independent angular modes at \(j_{1,1}^2/A^2\), with angular factors \(\cos\theta\) and \(\sin\theta\). When \(A\ge j_{1,1}\approx3.8317\), these three functions all have Rayleigh quotient at most one on their span. Extending them by zero into any enclosure of the disk gives the same three-dimensional trial space there. Thus any proof at that size using the same chamber must exploit more information than the total number of modes in an enclosure containing the entire native disk. [Circular membrane eigenfunctions, Lecture 14](https://www.math.hmc.edu/~ajb/PCMI/lecture14.pdf) · [Bessel zeros](https://dlmf.nist.gov/10.21)
+
 ## Replay
 
 Run from the repository root.
