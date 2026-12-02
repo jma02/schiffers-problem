@@ -2,7 +2,7 @@
 
 Let a planar sound-soft obstacle with connected exterior and one-sided \(C^{1,\mathrm{Dini}}\) walls lie in a disk of radius \(R\). Fix any one incident plane wave, let \(a=kR\), and write \(j=j_{1,1}\simeq3.8317\) for the first positive zero of \(J_1\). If \(a<j\), **every obstacle giving the same complex far field lies strictly inside the concentric disk of dimensionless radius \(42000/\epsilon^2\)**, where \(\epsilon=\min(1,j-a)\). The bound applies to unrestricted rivals. Here and below a dimensionless radius is a physical radius multiplied by \(k\).
 
-The [rational verifier](185-resonant-enclosure.py) gives substantially smaller enclosures at selected electrical sizes. Each entry bounds the scattered pressure by a number strictly below one at and beyond the indicated radius. Only the outer radius is divided by \(k\) to return to physical units.
+The [rational verifier](185-resonant-enclosure.py) gives substantially smaller enclosures at selected electrical sizes. Each entry bounds the scattered pressure by a number strictly below one at and beyond the indicated radius. Divide the second column by \(k\) to obtain the physical radius.
 
 | Upper bound on \(kR\) | Certified outer radius in units of \(1/k\) |
 |---:|---:|

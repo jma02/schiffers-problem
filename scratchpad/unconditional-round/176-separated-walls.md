@@ -58,4 +58,4 @@ Inside any occupied 32-disk a line supporting the local portion of a rival has a
 
 Both obstacles now lie strictly inside the union of the translated polygons. Its outside is connected, hence belongs to their common exterior. If the obstacles differ, a bounded connected discrepancy domain exists after choosing which candidate's field to use, and it lies in a single polygon. Its two independent real pressure phases and its strictly lower Dirichlet ground state demand three modes at or below one inside that polygon, in contradiction to the verified count of two. This proves the claim.
 
-The global size restriction has disappeared for widely separated pieces. For an arbitrary connected obstacle the single-disk bound is still \(2.15/k\). For nearby pieces the incoming field on one piece may differ substantially from the illuminating plane. Neither part of this proof bounds that error for general obstacles.
+The global size restriction has disappeared for widely separated pieces. For nearby pieces the incoming field on one piece may differ substantially from the illuminating plane. Neither part of this proof bounds that error for general obstacles.

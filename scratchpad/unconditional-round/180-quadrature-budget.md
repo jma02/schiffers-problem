@@ -1,6 +1,6 @@
 # A shared monopole and the two real trace inequalities
 
-The [proof at electrical radius 17/8](179-radius.md) encloses each supporting wall point using necessary inequalities on the outgoing coefficients of one physical traveling wave. Those coefficients are identical at every such point. Two further exact constraints retain some of this shared information. The numerical test below concerns \(kR=2.15\); a uniform identification certificate there is still missing.
+The [proof at electrical radius 17/8](179-radius.md) encloses each supporting wall point using necessary inequalities on the outgoing coefficients of one physical traveling wave. Those coefficients are identical at every such point. Two further exact constraints retain some of this shared information. The numerical test below concerns \(kR=2.15\). The later [two-phase proof](182-real-jets.md) certifies this radius using the phase inequalities derived here.
 
 ## Native energy in a real harmonic basis
 
@@ -74,4 +74,4 @@ In a floating-point pilot, bins of side \(0.5\) left weak enclosures around mono
 | \(-1.00-0.15i\) | 2 | 2 |
 | \(-1.15-0.15i\) | 2 | 2 |
 
-The spectral statements hold for the entered polygons. The sampled supporting positions and padding do not prove that those polygons contain the rival, and the tested monopoles cover only part of the allowed range. The next missing certificate is a continuous wall exclusion over both physical polar cells and a covering of the full shared-coefficient range. The separate-phase restriction (2) can be used even without a monopole bin. [Verified spectral checker](178-cut-cells.py) · [Completed uniform radius](179-radius.md)
+The spectral statements hold for the entered polygons. The sampled supporting positions and padding do not prove that those polygons contain the rival, and the tested monopoles cover only part of the allowed range. Completing the shared-monopole approach would require a continuous wall exclusion over both physical polar cells and a covering of the full shared-coefficient range. The separate-phase restriction (2) can be used even without a monopole bin. [Verified spectral checker](178-cut-cells.py) · [Completed two-phase proof](182-real-jets.md)

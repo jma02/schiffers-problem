@@ -126,9 +126,9 @@ radius two, the scattered pressure is too weak to cancel the incoming wave.
 A matching solid cannot reach that circle, and inside it there is too little
 room for a chamber. Appendix~\ref{sec:setup-uniqueness} proves both claims.
 Using the way a competing wall bends at first contact gives uniqueness for any planar
-solid contained in a closed disk of radius \(2.15/k\)
+solid contained in a closed disk of radius \(2.16/k\)
 (Corollary~\ref{cor:polygon}). Since the wavelength is \(2\pi/k\),
-the largest such disk spans about \(0.684\) wavelengths across its diameter.
+the largest such disk spans about \(0.688\) wavelengths across its diameter.
 
 We take \(D\) to be a nonempty compact set equal to the closure of its
 interior, with connected exterior. Locally the wall is a one-sided
@@ -1256,9 +1256,9 @@ the limit. Both are strictly below \(0.983\).
 
 \section{What a supporting line tells us about a rival}\label{sec:polygon}
 
-\begin{corollary}[One-wave uniqueness through \(kR=2.15\)]\label{cor:polygon}
+\begin{corollary}[One-wave uniqueness through \(kR=2.16\)]\label{cor:polygon}
 Let a planar obstacle in the class of Theorem~\ref{thm:main} be contained in a
-closed disk of radius \(R\). If \(kR\le43/20\), its exact complex far field for
+closed disk of radius \(R\). If \(kR\le54/25\), its exact complex far field for
 any one prescribed incident plane wave determines it among all planar
 obstacles in that class. Only the true obstacle has a size restriction.
 \end{corollary}
@@ -1268,9 +1268,10 @@ Measure length in units of \(1/k\), center the disk at zero and take the
 incident wave to be \(e^{ix}\). Suppose a rival gives the same pattern.
 Slide a line toward it from infinity, with outward normal \(v\).
 At first contact the rival wall is tangent to the line and stays on its inner
-side. We use this observation twice. It first confines the rival to the
-polygon in Figure~\ref{fig:polygon}. We then count how many independent
-Dirichlet modes can fit in that polygon.
+side. We first give the calculation at \(kR=2.15\), where it confines every
+rival to the polygon in Figure~\ref{fig:polygon}. We count how many
+independent Dirichlet modes can fit there. The final paragraph shows how
+retaining both pressure phases extends the calculation to \(kR=2.16\).
 
 \paragraph{The field at first contact.}
 Suppose the supporting line leaves the true disk strictly on its inner
@@ -1315,8 +1316,8 @@ the normal and the tangent preserves the nonnegative sign.
  \fill (0,0) circle (.09);
  \node at (0,-1.5){rival};
 \end{tikzpicture}
-\caption{Left, the disk containing the true obstacle and the certified
-enclosure \(P\) of every rival, to scale. Right, a possible first contact.
+\caption{Left, the disk at \(kR=2.15\) and the certified enclosure \(P\)
+of every rival, to scale. Right, a possible first contact.
 With the outward normal pointing up, the height of the wall has a local
 maximum. This gives the sign in \eqref{eq:support-bend}.}
 \label{fig:polygon}
@@ -1419,13 +1420,28 @@ uniform for true obstacles strictly inside the disk. Dilation as in
 Appendix~\ref{sec:shifted} preserves them in the limit, including the
 first and second derivatives at each exterior point. This also covers
 a true obstacle touching its enclosing circle.
-\end{proof}
+The script \texttt{183-refined-support.py} reproduces this calculation.
 
-The script \texttt{183-refined-support.py} reproduces the scalar
-calculation. A second certificate at the
-same radius applies the filled-disk energy inequality separately to the
-two real pressure phases. It arrives at a different polygon with at most
-two modes (\texttt{182-radius.py}).
+\paragraph{Using both phases to reach \(kR=2.16\).}
+The same measurement gives the two real fields \(\Re U\) and \(\Im U\).
+The filled-disk energy inequality applies to every real combination of
+them. There is more information in keeping the inequalities for two
+perpendicular phases than in adding them with equal weights. Combining
+them with conservation of outgoing energy gives an ellipsoid for the
+real and imaginary parts of the outgoing coefficients. Put
+\(\rho=s/(1+s)\) in \eqref{eq:support-bend}. At a proposed contact the
+three readings \(U,U_\tau,(1-\rho)U_{\tau\tau}-\rho U_v\) must vanish
+together. To exclude it, take a real linear combination of the readings.
+Its minimum over the ellipsoid is the reading at the center minus
+the norm of a vector affine in \(\rho\). This minimum is concave in
+\(\rho\), so strict positivity at both ends excludes a whole curvature
+interval. Covering \([0,1]\) this way and checking the supporting lines in
+order gives a polygon with at most two Dirichlet eigenvalues through one
+on \(3{,}798\) cut cells at spacing \(1/8\). This again excludes the
+three modes a rival would require. The multipliers, line positions,
+and interval and spectral checks can be reproduced by running
+\texttt{182-refined.py 2.16}.
+\end{proof}
 
 \clearpage
 \begin{corollary}[Several separated disks]\label{cor:separated}
