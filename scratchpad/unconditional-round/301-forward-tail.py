@@ -21,7 +21,7 @@ PARTS = 8
 REPLAY = directory / "301-forward-tail.tsv"
 
 
-def prepare(cell):
+def prepare(cell, *, radius=F(23, 10)):
     data = ordinary_prepare(cell)
     xl, xr, bottom, top = cell
     y, slope, _ = curve.graph((xl + xr) / 2)
@@ -31,8 +31,8 @@ def prepare(cell):
     yy = pair.interval(min(yl, yr) + bottom, y + abs(slope) * (xr - xl) / 2 + top)
     radial_lower = (xx.sqr() + yy.sqr()).sqrt().lo
     anchor = F(int(float(radial_lower) * 64), 64)
-    assert 2 < anchor < 24 and float(anchor) <= radial_lower
-    assert pair.A == curve.RADIUS == F(23, 10) and pair.w.wall.ORDER == 24
+    assert 2 < anchor < 24 and radius < anchor and float(anchor) <= radial_lower
+    assert pair.A == curve.RADIUS == radius and pair.w.wall.ORDER == 24
     tails = pair.w.jets.tail_table(pair.A, anchor).copy()
     length = pair.const(1 + max(sl * sl, sr * sr)).sqrt()
     first = length * tails[2, 2].sqrt()

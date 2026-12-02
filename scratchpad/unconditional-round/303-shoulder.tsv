@@ -1,0 +1,13 @@
+panel	part	parts	left	right	min_offset	max_offset	spatial	curvature	projective	method
+46	0	4	-1/8	-3/32	1/8	251/512	20	93	56238	directional
+46	1	4	-3/32	-1/16	1/8	125/256	20	94	55958	directional
+46	2	4	-1/16	-1/32	1/8	249/512	20	93	55683	directional
+46	3	4	-1/32	0	1/8	31/64	20	91	53866	directional
+47	0	4	0	3/128	1/8	493/1024	24	87	34854	directional
+47	1	4	3/128	3/64	1/8	123/256	24	87	34430	directional
+47	2	4	3/64	9/128	1/8	491/1024	24	87	33706	directional
+47	3	4	9/128	3/32	1/8	245/512	24	87	32935	directional
+48	0	4	3/32	13/128	1/8	487/1024	13	51	22711	directional
+48	1	4	13/128	7/64	1/8	487/1024	13	51	22559	directional
+48	2	4	7/64	15/128	1/8	243/512	13	51	22320	directional
+48	3	4	15/128	1/8	1/8	243/512	13	51	22180	directional
