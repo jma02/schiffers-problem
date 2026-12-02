@@ -131,7 +131,7 @@ Using the way a competing wall bends at first contact gives uniqueness for any p
 solid contained in a closed disk of radius \(2.22/k\)
 (Corollary~\ref{cor:polygon}). Since the wavelength is \(2\pi/k\),
 the largest such disk spans about \(0.707\) wavelengths across its diameter.
-For a disk of radius \(2.365/k\), one wave still leaves at most two
+For a disk of radius \(2.367/k\), one wave still leaves at most two
 candidates (Appendix~\ref{sec:resonant-enclosure}). At every planar
 size the list also has a bound that can be given before measuring the
 pattern. For \(A=\max(1,kR)\), its base-two logarithm is
@@ -1610,17 +1610,18 @@ it would again require three modes.
 \Needspace{9\baselineskip}
 \section{How far away could a matching rival lie?}\label{sec:resonant-enclosure}
 
-\paragraph{At most two candidates through \(kR=2.365\).}
+\paragraph{At most two candidates through \(kR=2.367\).}
 Three distinct candidates would give two disjoint chambers of a single
 field. Each chamber contributes three independent trial functions
 (Lemma~\ref{lem:cost}), so an enclosure with at most five modes through
-one suffices. At \(kR=2.365\) every candidate lies inside a polygon
-bounded by seven upper or axial supporting lines and their reflections.
-We first confine its wall with two coarse supports. We then check the
-seven lines using the freedom in the energy assigned to the lowest
-angular coefficient. Together these checks cover 1,142,681 polar
-boxes (\texttt{220-list-two.py}). The spectral count on 14,246 upper-half
-cells of width \(1/16\) gives at most three even and two odd modes. Five modes actually fit. A scaled copy of a
+one suffices. Seven upper or axial supports and their reflections give
+such a polygon at \(kR=2.365\) (\texttt{220-list-two.py}). At \(2.367\),
+increase its face distances by a factor of \(257/256\) and add a further
+\(1/32\) to the caps of two oblique faces. Starting from a coarse rectangle,
+check successively smaller copies of the polygon. Each successful check
+bounds where the next wall contact could occur. The final count on
+18,169 upper-half cells of width \(1/18\) gives at most three even and
+two odd modes (\texttt{231-list-two.py}). Five modes actually fit. A scaled copy of a
 previous polygon lies inside this one and admits five trial functions whose
 span has Rayleigh quotient strictly below \(0.912\)
 (\texttt{207-inner-modes.py}, \texttt{214-list-two.py}). To rule out the last rival we must therefore
@@ -1632,13 +1633,14 @@ union of these disks has at most two modes for every center separation
 up to tangency. A disagreement would require three. For disjoint disks,
 either field continues the other across its disk, giving an entire
 outgoing scattered wave and hence zero scattering.
-At true radius \(2.365/k\) the rival radius must exceed \(3.808/k\).
+At true radius \(2.367/k\) the rival radius must exceed \(3.807/k\).
+At \(2.365/k\) this improves to \(3.808/k\).
 There is little room to raise that last bound by disk counts alone. At radii \(2.36/k\) and \(3.815/k\), disks with centers \(3.45/k\)
 apart already admit three modes strictly below \(k^2\)
 (\texttt{221-two-disks.py}). With equal disk radii, \(3.34/k\) suffices
 for uniqueness even with different centers (\texttt{206-independent-disks.py}).
 
-Where would we see the second wall? At \(kR\le2.365\) any rival has two
+Where would we see the second wall? At \(kR\le2.367\) any rival has two
 parallel supporting lines on opposite sides of the true disk, each more
 than \(3.10/k\) from its center. The same measured pressure must vanish
 along both wall arcs, at points more than \(6.20/k\) apart. To see why,
@@ -1646,11 +1648,11 @@ test 28 axes. If an axis fails to give such a pair, the rival lies on
 one specified side of the line at distance \(3.10/k\) for at least one
 of its two normals. Cut the enclosing polygon on either side in turn.
 All 47 terminal polygons admit at most two modes, whereas a discrepancy
-needs three (\texttt{219-opposite-supports.py}). Thus some axis gives the
+needs three (\texttt{231-list-two.py}, option \texttt{--opposite-supports}). Thus some axis gives the
 pair. The outward half-planes miss both solids and reach infinity, so
 both contacts can be read from the true exterior field.
 
-In this radius range, any distinct second incident direction separates
+Through \(kR=2.367\), any distinct second incident direction separates
 the last pair, even one fixed before the experiment. The separation
 grows at least linearly with the angle for that pair. Indeed four
 independent real Dirichlet fields in a connected discrepancy would
