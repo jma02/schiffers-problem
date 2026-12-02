@@ -44,7 +44,7 @@ def selected_rows():
     return rows
 
 
-def verify(piece, method="directional", lower=F(1, 8)):
+def verify(piece, method="directional", lower=F(1, 8), *, rows=None):
     i, j, n = piece
     assert i in PANELS and n == 4 and 0 <= j < n
     assert method in ("ordinary", "directional")
@@ -63,22 +63,21 @@ def verify(piece, method="directional", lower=F(1, 8)):
 
     with (
         patch.object(wall.curve, "RADIUS", RADIUS),
-        patch.object(wall, "ROWS", selected_rows()),
+        patch.object(wall, "ROWS", selected_rows() if rows is None else rows),
         moments,
         patch.object(rear, "run", run_with_floor),
     ):
         return wall.verify(piece, "fitted")
 
 
-def manifest():
-    selected_rows()
+def manifest(path=directory / "303-shoulder.tsv", lower=F(1, 8)):
     wall.curve.wall.guard.configure()
     cuts = wall.curve.cuts()
     assert cuts[46:50] == [F(-1, 8), F(0), F(3, 32), F(1, 8)]
     caps = wall.curve.wall.guard.ORIGINAL_ROWS()
     records = {}
     approved = [(i, j, 4) for i in PANELS for j in range(4)]
-    with (directory / "303-shoulder.tsv").open() as stream:
+    with path.open() as stream:
         for row in csv.DictReader(stream, delimiter="\t"):
             job = tuple(int(row[k]) for k in ("panel", "part", "parts"))
             assert job == approved[len(records)]
@@ -102,7 +101,7 @@ def manifest():
                 if v > 0
             )
             top = F(((roof - floor) * 1024).__ceil__(), 1024)
-            assert F(row["min_offset"]) == F(1, 8) <= top == F(row["max_offset"])
+            assert F(row["min_offset"]) == lower <= top == F(row["max_offset"])
             assert row["method"] == "directional"
             work = tuple(int(row[k]) for k in ("spatial", "curvature", "projective"))
             assert min(work) > 0
@@ -122,6 +121,7 @@ if __name__ == "__main__":
         help="repeat the lower-offset diagnostic",
     )
     options = parser.parse_args()
+    selected_rows()
     saved = manifest()
     if options.audit:
         totals = [sum(v[k] for v in saved.values()) for k in (3, 4, 5)]
