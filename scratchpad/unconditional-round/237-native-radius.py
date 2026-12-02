@@ -18,6 +18,7 @@ engine = roof.old
 RADIUS = F(89, 40)
 INTERMEDIATE = F(2223, 1000)
 RIGHT = F(719, 128)
+TIP = F(179, 32)
 FIRST_GRAPH = base.graph
 FIRST_BANK = roof.bank_for_panel
 FIRST_SPLINE = roof.HEIGHTS, roof.SLOPES, roof.SECOND
@@ -42,10 +43,14 @@ def fitted_spline(name="237-spline.json"):
     return height, slope, second
 
 
-def graph(x):
+def curve(x, start):
     y, slope, second = FIRST_GRAPH(x)
-    d = max(x - RIGHT, F(0))
+    d = max(x - start, F(0))
     return y - d**2 / 2, slope - d, second - (1 if d else 0)
+
+
+def graph(x):
+    return curve(x, TIP if active[1] else RIGHT)
 
 
 def configure(a, fitted, weights):
@@ -68,8 +73,8 @@ def configure(a, fitted, weights):
             x = engine.panel(i)[0]
             j = min(max(bisect_right(roof.main_cuts(), x) - 1, 0), 98)
             selected = list(rows.get(str(j), ()))
-            if j == 19 and not band:
-                selected.extend(rows.get("19-extra", ()))
+            if not band:
+                selected.extend(rows.get(f"{j}-extra", ()))
             extra = [tuple(k / 4 for k in row) for row in selected]
             return roof.lib.augment(a, FIRST_BANK.__wrapped__(i, band), extra)
 
@@ -111,6 +116,10 @@ def count_parts(kind, i, intermediate):
         return 4 if i > 11 else 1
     if i == 19:
         return 40
+    if i in (88, 90):
+        return 32
+    if i == 98:
+        return 8
     if 17 <= i <= 29 or 66 <= i <= 97:
         return 16
     if 30 <= i <= 65:
@@ -184,7 +193,7 @@ def spectrum(intermediate):
     rows = roof.expanded_rows()
     for j in range(-20, 25):
         x = F(j, 4)
-        y, slope, _ = graph(x)
+        y, slope, _ = curve(x, RIGHT)
         row = (-slope, F(1), y - slope * x)
         if row not in rows:
             rows.append(row)
