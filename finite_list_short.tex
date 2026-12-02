@@ -126,10 +126,10 @@ radius two, the scattered pressure is too weak to cancel the incoming wave.
 A matching solid cannot reach that circle, and inside it there is too little
 room for a chamber. Appendix~\ref{sec:setup-uniqueness} proves both claims.
 Using the way a competing wall bends at first contact gives uniqueness for any planar
-solid contained in a closed disk of radius \(2.18/k\)
+solid contained in a closed disk of radius \(2.195/k\)
 (Corollary~\ref{cor:polygon}). Since the wavelength is \(2\pi/k\),
-the largest such disk spans about \(0.694\) wavelengths across its diameter.
-For a disk of radius \(2.35/k\), one wave still leaves at most two
+the largest such disk spans about \(0.699\) wavelengths across its diameter.
+For a disk of radius \(2.355/k\), one wave still leaves at most two
 candidates (Appendix~\ref{sec:resonant-enclosure}). At every planar
 size the list also has a bound that can be given before measuring the
 pattern. Its base-two logarithm is at most a constant times
@@ -1265,9 +1265,9 @@ the limit. Both are strictly below \(0.983\).
 
 \section{What a supporting line tells us about a rival}\label{sec:polygon}
 
-\begin{corollary}[One-wave uniqueness through \(kR=2.18\)]\label{cor:polygon}
+\begin{corollary}[One-wave uniqueness through \(kR=2.195\)]\label{cor:polygon}
 Let a planar obstacle in the class of Theorem~\ref{thm:main} be contained in a
-closed disk of radius \(R\). If \(kR\le109/50\), its exact complex far field for
+closed disk of radius \(R\). If \(kR\le439/200\), its exact complex far field for
 any one prescribed incident plane wave determines it among all planar
 obstacles in that class. Only the true obstacle has a size restriction.
 \end{corollary}
@@ -1278,8 +1278,8 @@ incident wave to be \(e^{ix}\). Suppose a rival gives the same pattern.
 Slide a line toward it from infinity, with outward normal \(v\).
 At first contact the rival wall is tangent to the line and stays on its inner
 side. We first give the calculation at \(kR=2.15\) and count the modes
-in its polygon. The final paragraph uses both pressure phases to reach
-\(kR=2.18\). Figure~\ref{fig:polygon} shows the enclosure at that endpoint.
+in its polygon. Using both pressure phases gives the polygon in Figure~\ref{fig:polygon}.
+We then retain the lowest angular coefficient as a variable to reach \(kR=2.195\).
 
 \paragraph{The field at first contact.}
 Suppose the supporting line leaves the true disk strictly on its inner
@@ -1318,8 +1318,8 @@ the normal and the tangent preserves the nonnegative sign.
  \draw[fieldblue,densely dashed] (0,0)--(6.33,-2.658);
  \draw[fieldblue,densely dashed] (0,0)--(6.33,2.658);
  \draw[fieldblue,ultra thick] (5.48438,-2.30273)--(5.48438,2.30273);
- \filldraw[fill=white,draw=black!65,dashed] (0,0) circle (2.18);
- \draw[->] (0,0)--(1.5415,1.5415) node[midway,above left]{\(2.18\)};
+ \filldraw[fill=white,draw=black!65,dashed] (0,0) circle (2.195);
+ \draw[->] (0,0)--(1.5521,1.5521) node[midway,above left]{\(2.195\)};
  \fill (0,0) circle (.07);
  \node[fieldblue] at (3.82,0) {cone};
  \draw[->] (-7.2,0)--(-5,0) node[midway,above]{wave};
@@ -1333,7 +1333,7 @@ the normal and the tangent preserves the nonnegative sign.
  \fill (0,0) circle (.09);
  \node at (0,-1.5){rival};
 \end{tikzpicture}
-\caption{Left, the disk at \(kR=2.18\) and the certified enclosure of every rival,
+\caption{Left, the disk at \(kR=2.195\) and the certified enclosure of every rival,
 to scale. When the polygon expands about the center, its right face can
 touch a rival only between the two dashed rays. Right, a possible first contact.
 With the outward normal pointing up, the height of the wall has a local
@@ -1475,6 +1475,22 @@ in the incident axis. On \(22{,}524\) upper-half grid cells at spacing
 and zero odd modes. Hence a disagreement cannot fit. Reflection is used
 for the enclosure and its spectral count. Both obstacles may be asymmetric. The calculation is reproduced by
 \texttt{204-face-cones.py} and \texttt{205-symmetric-count.py}.
+
+\paragraph{Keeping the lowest angular coefficient free.}
+The outgoing wave has one complex coefficient for its angular mean.
+Completing squares in every coefficient at once requires a positive
+quadratic cost for this mean. Near the limiting supports, that
+requirement loses information. Instead fix its two real coordinates and
+complete squares only in the other angular orders. A proposed wall
+would still have to satisfy all three contact readings. Multiply them
+by coefficients affine in the two free coordinates and add them to the
+energy inequality. The result is a quadratic polynomial in those
+coordinates. A verified positive definite matrix for that polynomial
+excludes every value of the angular mean at once. Applying this test
+at \(kR=2.195\) closes all 73 pieces, including the final trim,
+with 759,782 polar boxes in total. The polygon is
+unchanged, so the verified count of at most two modes still applies
+(\texttt{208-conditional-monopole.py}).
 \end{proof}
 
 \Needspace{7\baselineskip}
@@ -1553,19 +1569,22 @@ it would again require three modes.
 \Needspace{9\baselineskip}
 \section{How far away could a matching rival lie?}\label{sec:resonant-enclosure}
 
-\paragraph{At most two candidates through \(kR=2.35\).}
+\paragraph{At most two candidates through \(kR=2.355\).}
 Three distinct candidates would give two disjoint chambers of a single
 field. Each chamber contributes three independent trial functions
 (Lemma~\ref{lem:cost}), so an enclosure with at most five modes through
-one suffices. At \(kR=2.35\), the face-cone test puts every candidate
-inside a polygon given by seven upper or axial supports and their reflections.
-The count on \(21{,}718\) cells of width \(1/14\) is at most five
-(\texttt{206-contact-cones.py}). The polygon also contains a five-dimensional trial space
-in which every nonzero function has Rayleigh quotient below one (\texttt{207-inner-modes.py}). This explains why a more precise
-spectral calculation on this same polygon cannot rule out the last rival.
+one suffices. At \(kR=2.355\), the contact test puts every candidate
+inside a polygon given by seven upper or axial supporting lines and their
+reflections. The verifier checked 652,904 polar boxes. The spectral count
+on 10,919 upper-half cells of width \(1/14\) gives at most three even and
+two odd modes (\texttt{212-list-two.py}). Five modes actually fit. A
+smaller polygon inside this one already admits five trial functions whose
+span has Rayleigh quotient strictly below one
+(\texttt{207-inner-modes.py}). To rule out the last rival we must therefore
+use more information about its wall or the measured field.
 
 A second candidate must also be too large to fit in \emph{any} disk of
-radius \(3.80/k\). Two enclosing disks with scaled radii \(2.35\) and
+radius \(3.80/k\). Two enclosing disks with scaled radii \(2.355\) and
 \(3.80\) have at most two modes in their union for every center separation
 up to tangency. A disagreement would require three. When the disks are
 disjoint, either field continues the other across its disk, giving an
@@ -1633,6 +1652,15 @@ one throughout \(kr\ge3.83\). Every rival must then fit inside the
 test works for \(kR\le2.40\) at \(S\le0.51\), and a post-resonance
 estimate works for \(kR\le2.5\) at \(S\le5\cdot10^{-7}\)
 (\texttt{203-echo-test.py}, \texttt{185-resonant-enclosure.md}).
+
+Strong echoes can also certify uniqueness. For example, at \(kR\le3\)
+compare the measured far field with that of a centered disk of scaled
+radius three. A weighted distance at most \(1/96\) in its 85 Fourier
+coefficients of orders \(-42,\ldots,42\) guarantees a singleton for
+the full pattern. Those readings bound the error in continuing the
+pressure to radius \(245/64\), where the disk pressure has a verified
+positive margin. Versions at \(kR=3.5,3.75,3.8\) require increasingly
+precise higher orders (\texttt{211-finite-readings.md}).
 \Needspace{9\baselineskip}
 \section{A uniform one-wave list bound at every planar size}\label{sec:all-size-list}
 
