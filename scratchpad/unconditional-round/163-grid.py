@@ -49,18 +49,27 @@ def polygon_count(rows, h=F(1, 2)):
     n = len(nodes)
     # Integer B has diagonal 4 and -1 for adjacent cells. Construct a witness
     # for the slightly stronger shift, then check its residual in integers.
-    scale = 2**44
     threshold = h * h / (1 - h * h / 9)
-    shift = ceil(scale * (threshold + h * h / 1000))
-    diagonal = 4 - shift / scale
-    matrix = [{i: diagonal} for i in range(n)]
-    residual = [{i: -(4 * scale - shift) * scale**2} for i in range(n)]
+    matrix = [{i: 4} for i in range(n)]
     for i, (x, y) in enumerate(cells):
         for p in ((x + 1, y), (x, y + 1)):
             if p in nodes:
-                j = nodes[p]
-                matrix[i][j] = -1.0
-                residual[i][j] = scale**3
+                matrix[i][nodes[p]] = -1
+    return shifted_count(matrix, 1, threshold, h * h / 1000), n
+
+
+def shifted_count(integer_matrix, denominator, threshold, slack):
+    """Verified upper inertia bound for an integer symmetric upper triangle / denominator."""
+    n = len(integer_matrix)
+    scale = 2**44
+    assert denominator > 0 and scale % denominator == 0 and slack > 0
+    shift = ceil(scale * (threshold + slack))
+    matrix, residual = [], []
+    for i, row in enumerate(integer_matrix):
+        scaled = {j: v * (scale // denominator) for j, v in row.items()}
+        scaled[i] -= shift
+        matrix.append({j: v / scale for j, v in scaled.items()})
+        residual.append({j: -v * scale**2 for j, v in scaled.items()})
 
     # Approximate LDL is used only to choose dyadic coefficients. The witness
     # comprises unit lower triangular L and diagonal D, both scaled by scale.
@@ -98,7 +107,7 @@ def polygon_count(rows, h=F(1, 2)):
     norm = F(max(row_sums), scale**3)
     if norm >= F(shift, scale) - threshold:
         raise ArithmeticError("factor witness did not meet the exact residual bound")
-    return negatives, n
+    return negatives
 
 
 def example():

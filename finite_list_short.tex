@@ -125,7 +125,7 @@ radius two, the scattered pressure is too weak to cancel the incoming wave.
 A matching solid cannot reach that circle, and inside it there is too little
 room for a chamber. Appendix~\ref{sec:setup-uniqueness} proves both claims.
 Using the way a competing wall bends at first contact gives uniqueness for any planar
-solid contained in a closed disk of radius \(2.05/k\)
+solid contained in a closed disk of radius \(2.125/k\)
 (Corollary~\ref{cor:polygon}).
 
 We take \(D\) to be a nonempty compact set equal to the closure of its
@@ -1254,9 +1254,9 @@ the limit. Both are strictly below \(0.983\).
 
 \section{What a supporting line tells us about a rival}\label{sec:polygon}
 
-\begin{corollary}[One-wave uniqueness through \(kR=2.05\)]\label{cor:polygon}
+\begin{corollary}[One-wave uniqueness through \(kR=2.125\)]\label{cor:polygon}
 Let a planar obstacle in the class of Theorem~\ref{thm:main} be contained in a
-closed disk of radius \(R\). If \(kR\le41/20\), its exact complex far field for
+closed disk of radius \(R\). If \(kR\le17/8\), its exact complex far field for
 any one prescribed incident plane wave determines it among all planar
 obstacles in that class. Only the true obstacle has a size restriction.
 \end{corollary}
@@ -1294,10 +1294,10 @@ the normal and the tangent preserves the nonnegative sign.
 \centering
 \begin{tikzpicture}[x=.48cm,y=.48cm,font=\small,>=Stealth]
  \filldraw[fill=fluidwash,draw=fieldblue,very thick]
-   (-4.5,1.6875)--(.7,3.6375)--(5.625,2.40625)--(5.625,-2.40625)
-   --(.7,-3.6375)--(-4.5,-1.6875)--cycle;
- \filldraw[fill=white,draw=black!65,dashed] (0,0) circle (2.05);
- \draw[->] (0,0)--(1.45,1.45) node[midway,above left]{\(2.05\)};
+   (-4.4375,2.14453125)--(.8,3.78125)--(5.5625,2.29296875)--(5.5625,-2.29296875)
+   --(.8,-3.78125)--(-4.4375,-2.14453125)--cycle;
+ \filldraw[fill=white,draw=black!65,dashed] (0,0) circle (2.125);
+ \draw[->] (0,0)--(1.5026,1.5026) node[midway,above left]{\(2.125\)};
  \fill (0,0) circle (.07);
  \node[fieldblue] at (3.75,0) {\(P\)};
  \draw[->] (-7.2,0)--(-5,0) node[midway,above]{wave};
@@ -1322,12 +1322,14 @@ maximum. This gives the sign in \eqref{eq:support-bend}.}
 The interval calculation below excludes supporting contacts beyond the
 following lines, including contacts on the lines themselves:
 \[
-  -9/2<x<45/8,\qquad x/4+|y|<61/16,\qquad -3x/8+|y|<27/8 .
+  -71/16<x<89/16,\qquad -5x/16+|y|<113/32,\qquad 5x/16+|y|<129/32 .
 \]
-Denote their open intersection by \(P\). For the last two oblique
-half-planes \(U=U_\tau=0\) suffices. On the other four we use all of
-\eqref{eq:support-bend}. Reflection of the entire experiment in the
-incident axis gives the lower oblique sides.
+Denote their open intersection by \(P\). First check the two vertical
+sides and the pair with coefficient \(-5/16\). A contact for either
+remaining side must then lie inside all four established bounds, which
+reduces the region to check. Each step uses \eqref{eq:support-bend}.
+Reflecting the entire experiment across the incident axis gives each
+lower side from its upper partner.
 
 \paragraph{Why the enclosure suffices.}
 If the obstacles differ, one has a nonempty bounded component of its
@@ -1340,25 +1342,37 @@ and the simple ground state has a lower eigenvalue
 (Lemma~\ref{lem:cost}). Extending these three functions by zero would
 force \(\lambda_3(P)\le1\).
 
-Cover \(P\) by grid squares of width \(h=1/8\). For any Dirichlet test
-function on \(P\), extended by zero, let \(m_i\) be its cell averages.
-Neumann Poincar\'e on each square and Jensen's inequality for translations yield
+We certify this eigenvalue count on 3,976 grid squares of width \(h=1/8\)
+whose interiors meet \(P\). Boundary squares matter here. A Dirichlet
+function extended by zero can change only on the part of a square inside
+\(P\). Accounting for that fraction sharpens the usual grid estimate.
+
+Let \(m_i\) be the square averages of the extended function \(u\).
+For an adjacent pair in coordinate direction \(e\), let \(\ell_{i,e}(z)\)
+be the length of the set of \(s\in[0,h]\) with \(z-se\) in square \(i\).
+This weight rises linearly from zero to \(h\) in the first square and
+falls to zero in the second. Its integral on the pair is \(h^3\).
+Write \(\theta_{i,e}=h^{-3}\int_P\ell_{i,e}\).
+Integrating the derivative along these segments gives
+\(h^2(m_{i+e}-m_i)=\int_P\ell_{i,e}\partial_e u\).
+Cauchy--Schwarz, followed by summation using \(\sum_i\ell_{i,e}=h\)
+almost everywhere, gives
 \[
- \|u\|_2^2-h^2\sum_i|m_i|^2\le\frac{h^2}{\pi^2}\|\nabla u\|_2^2,
- \qquad \sum_{i\in\mathbb Z^2}\sum_{j=1}^2|m_{i+e_j}-m_i|^2\le\|\nabla u\|_2^2 .
+ \sum_{i,e:\,\theta_{i,e}>0}\frac{|m_{i+e}-m_i|^2}{\theta_{i,e}}
+     \le\|\nabla u\|_2^2 .
 \]
-Cell averaging is consequently injective on any
-subspace of Rayleigh quotient at most one. Its image has discrete
-quotient at most \(h^2/(1-h^2/9)\) for the grid matrix with diagonal four
-and entry minus one at adjacent cells. Keeping all 3,768 cells that can
-meet \(P\), the verified matrix count is at most two at or below this
-threshold. The checker uses a dyadic triangular factorization at a slightly
-larger shift and bounds its residual by integer arithmetic. This proves
-\(\lambda_3(P)>1\).
+Neumann Poincar\'e on each square also gives
+\(\|u\|_2^2-h^2\sum_i|m_i|^2\le h^2\|\nabla u\|_2^2/\pi^2\).
+Thus a three-dimensional subspace with Rayleigh quotients at most one
+would give three grid modes at or below \(h^2/(1-h^2/9)\).
+The weights are integrals of affine functions on rational polygons.
+The verifier rounds each edge weight downward and certifies, by an
+integer residual bound on a triangular factorization, at most two
+grid modes below or at this threshold. Hence \(\lambda_3(P)>1\).
 
 \paragraph{Checking all possible contacts.}
 Appendix~\ref{sec:shifted} gives one weighted ball for the outgoing Fourier
-coefficients of every true obstacle in the disk. Take \(a=41/20\).
+coefficients of every true obstacle in the disk. Take \(a=17/8\).
 The regular filled-disk energy comparison applies since \(a<j_{0,1}\);
 the alternating Bessel series verifies \(J_1>0\) through \(12/5\) and
 \(J_0(12/5)>0\). For any multiplier with positive weights \(q_n\) from
@@ -1386,7 +1400,7 @@ are \(d_h,d_v>0\) and its linear coefficient exceeds
 \(-2\sqrt{d_hd_v}\), it is positive for every \(s\ge0\).
 
 The region \(r<5/2\) misses all six exterior half-planes. At \(r\ge32\)
-the scalar bound gives \(|U-e^{ix}|<0.95921\). In between, closed polar
+evaluating the first 17 angular orders at 32 and bounding the tail gives \(|U-e^{ix}|<0.96187\). In between, closed polar
 boxes cover every radius and angle. An approximate solve chooses the
 multiplier and row combinations for each box. Outward-rounded intervals
 then verify the quadratic or the two-reading test on the whole box,
@@ -1399,7 +1413,73 @@ first and second derivatives at each exterior point. This also covers
 a true obstacle touching its enclosing circle.
 \end{proof}
 
-The full reproduction script is \texttt{172-walls.py} in
-\texttt{scratchpad/unconditional-round/}. Its companion note derives
-the Fourier multipliers and records the interval and spectral checks.
+The full reproduction script is \texttt{179-radius.py} in
+\texttt{scratchpad/unconditional-round/}. An independent computation on
+8,664 triangles fitted to the same hexagon also gives at most two modes
+at or below one (\texttt{177-fitted-grid.py}).
+
+\clearpage
+\begin{corollary}[Several separated disks]\label{cor:separated}
+Suppose the true planar obstacle is contained in a union of finitely many
+closed disks of radius \(17/(8k)\) with centers \(c_i\), and
+\[
+             \max_i\sum_{j\ne i}(k|c_i-c_j|)^{-1/2}\le2^{-64}.
+\]
+Its exact complex far field for any one prescribed incident plane wave
+determines it among all obstacles in the class of Theorem~\ref{thm:main}.
+\end{corollary}
+
+There is no bound on the number of disks or their overall diameter. The
+separation estimate is conservative: for two disks it requires distance
+at least \(2^{128}/k\). Its purpose is to give an explicit regime in
+which the one-disk proof applies locally.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=.82cm,y=.82cm,font=\small,>=Stealth]
+ \foreach \offset in {0,6.8} {
+  \begin{scope}[shift={(\offset,0)}]
+   \draw[black!55,dashed] (0,0) circle (1.7);
+   \filldraw[fill=fluidwash,draw=fieldblue,thick]
+     (-1.1,.53)--(.2,.94)--(1.38,.57)--(1.38,-.57)
+     --(.2,-.94)--(-1.1,-.53)--cycle;
+  \end{scope}
+ }
+ \filldraw[fill=materialgray,draw=black!65] plot[smooth cycle] coordinates
+    {(-.48,.07) (-.33,.34) (.11,.28) (.37,.01) (.06,-.22) (-.34,-.29)};
+ \filldraw[fill=materialgray,draw=black!65] (6.59,.12) ellipse (.21 and .27);
+ \filldraw[fill=materialgray,draw=black!65] (7.05,-.10) ellipse (.16 and .22);
+ \draw[->,fieldblue] (1.38,.36)--(2.18,.36);
+ \node[align=center] at (3.47,0) {common\\exterior};
+\end{tikzpicture}
+\caption{The gray solid may occupy several disks. The pressure stays
+nonzero outside the dashed circles. A short outward ray from a local
+supporting line reaches this common exterior. This confines each part of a
+rival to its own blue hexagon. Circle sizes and separation are schematic.}
+\end{figure}
+
+Scale to \(k=1\). On each reporting circle of radius \(9/4\) use the
+trace norm \(\|g\|_+^2=\sum_n(1+|n|)|g_n|^2\).
+The filled-disk energy comparison bounds the local outgoing trace by
+512 times the norm of the incoming trace. Between disks the outgoing
+kernel and its first two derivatives decay as distance to the power
+\(-1/2\). The sum in the hypothesis bounds all interactions incident on
+a given disk, even after repeated scattering. Summing the resulting
+geometric series shows that each of the four readings at a possible
+wall contact changes by less than \(2^{-20}\) from its value for the
+isolated disk. Including this error in each interval test still excludes
+all six supporting lines. The complete norm bounds, kernel estimates
+and perturbed interval tests are in \texttt{176-separated-walls.md}
+and \texttt{176-separated-walls.py}.
+
+Outside the union of the disks of radius 32 the scattered modulus is
+less than one, so the true pressure never vanishes there. This region
+is connected to infinity, and a matching rival cannot enter it: at its
+first wall point the true pressure would have to vanish. Inside each
+disk we can now slide a supporting line toward the local part of a
+rival. Its outward ray leads back to the common exterior, so the same
+contact conditions confine this part to the local hexagon. The outside
+of all these disjoint hexagons belongs to the unbounded common exterior.
+Any connected disagreement must therefore lie in a single hexagon, where
+it would again require three modes.
 \end{document}

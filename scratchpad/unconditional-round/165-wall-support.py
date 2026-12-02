@@ -149,7 +149,7 @@ def choice(items, selected):
     )
 
 
-def cert_margin(rows, tails, plane, modes, nx, ny):
+def cert_margin(rows, tails, plane, modes, nx, ny, jet_error=0.0):
     selected, a, z = witnesses(rows, plane, modes, ny)
     lam = choice([r[0] for r in rows], selected)
     t0 = choice([r[2] for r in rows], selected)
@@ -171,6 +171,8 @@ def cert_margin(rows, tails, plane, modes, nx, ny):
         * ((t0 * (var + grow.sqr() * tails[2, 2])).sqrt() + grow * tails[1, 1])
         / 2
     )
+    if jet_error:
+        unc = unc + Iv(jet_error) * (Iv(a.absup()) + Iv(z.absup()))
     return (Iv(value.abs2().sqrt().lo) - unc).lo
 
 

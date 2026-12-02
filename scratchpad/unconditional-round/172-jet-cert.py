@@ -187,7 +187,7 @@ def approximate_rows(rows, data):
     return pick, np.array(solutions)[pick, np.arange(len(pick))]
 
 
-def certify_joint(rows, tails, data):
+def certify_joint(rows, tails, data, jet_error=0.0):
     _, _, C, growth, _, geometry = data
     radial, beta, eta, r, plane, nx, ny = geometry
     selected, fit = approximate_rows(rows, data)
@@ -257,6 +257,10 @@ def certify_joint(rows, tails, data):
     for i in range(3):
         source = inflate(sources[i], grow[i] * tails[1, orders[i]])
         mu[i] = mu[i] - source * Cx(lam, Iv(1)) * 0.5
+        if jet_error:
+            # Independent additive errors in the four physical readings.
+            cost = sum((Iv(c.absup()) for c in coeff[i]), Iv(0)) * Iv(jet_error)
+            mu[i] = inflate(mu[i], cost)
         for j in range(i + 1):
             err = grow[i] * grow[j] * tails[2, orders[i] + orders[j]]
             if j == i:
@@ -273,9 +277,9 @@ def certify_joint(rows, tails, data):
     return (rem.hi < 0) | ((dh > 0) & (dv > 0) & (cross < root))
 
 
-def certify_boxes(a, rows, facet, ri, ti, nr, nt, old_test=True):
+def certify_boxes(a, rows, facet, ri, ti, nr, nt, old_test=True, jet_error=0.0):
     nx, ny, _ = facet
-    anchors = (F(5, 2), F(3), F(4), F(6), F(8), F(12), F(16))
+    anchors = tuple(F(i, 8) for i in range(20, 33)) + tuple(map(F, (5, 6, 8, 12, 16)))
     lower = wall.START + (wall.END - wall.START) * ri / nr
     idx = np.searchsorted([float(r) for r in anchors], lower, side="right") - 1
     tables = [tail_table(a, r) for r in anchors]
@@ -283,20 +287,43 @@ def certify_boxes(a, rows, facet, ri, ti, nr, nt, old_test=True):
     passed = np.zeros(len(ri), dtype=bool)
     if old_test:
         p, modes = wall.coefficients(ri, ti, nr, nt, nx, ny)
-        passed = wall.cert_margin(rows, tails, p, modes, nx, ny) > 0
+        passed = wall.cert_margin(rows, tails, p, modes, nx, ny, jet_error) > 0
     if not passed.all():
         keep = ~passed
         data = jets(ri[keep], ti[keep], nr, nt, nx, ny)
-        passed[keep] = certify_joint(rows, {k: v[keep] for k, v in tails.items()}, data)
+        passed[keep] = certify_joint(
+            rows, {k: v[keep] for k, v in tails.items()}, data, jet_error
+        )
     return passed
 
 
-def certify_facet(a, facet, max_depth=13, box_limit=1000000):
+@lru_cache(maxsize=32)
+def far_bound(a):
+    """Scattered-field triangle bound using the fixed circle at radius 32."""
+    radius, order = F(32), wall.ORDER
+    hankel = wall.load_file("164-hankel")
+    values = hankel.point_enclosure(float(radius), order)
+    square = [
+        sum(F(max(-low, high), hankel.SCALE) ** 2 for low, high in pair)
+        for pair in values
+    ]
+    tails = trace.tail_bounds(a, radius, order)
+    bounds = []
+    for lam, row in trace.weight_rows(a, LAM, order):
+        q = [hi for _, hi in row]
+        t0 = sum(q, tails[0, 0])
+        t1 = sum((w * trace.usqrt(h2) for w, h2 in zip(q, square)), tails[1, 0])
+        t2 = sum((w * h2 for w, h2 in zip(q, square)), tails[2, 0])
+        bounds.append(trace.usqrt(1 + lam * lam) * (t1 + trace.usqrt(t0 * t2)) / 2)
+    return min(bounds)
+
+
+def certify_facet(a, facet, max_depth=13, box_limit=1000000, guards=(), jet_error=0.0):
     a = F(a)
     rows, _ = trace.trace_data(a, LAM, radius=F(5, 2), order=wall.ORDER)
     nx, ny, edge = facet
     assert F(edge) > 0 and F(edge) ** 2 > F(5, 2) ** 2 * (F(nx) ** 2 + F(ny) ** 2)
-    assert trace.far_bound(a, LAM, radius=F(32), order=wall.ORDER) < 1
+    assert far_bound(a) < 1
     nr, nt = 64, 128
     ri, ti = np.indices((nr, nt)).reshape(2, -1)
     if ny == 0:
@@ -304,13 +331,17 @@ def certify_facet(a, facet, max_depth=13, box_limit=1000000):
         ri, ti = ri[keep], ti[keep]  # Reflection fixes the axial supporting half-plane.
     for depth in range(max_depth + 1):
         keep = wall.geometry(ri, ti, nr, nt, nx, ny).hi >= edge
+        for gx, gy, cap in guards:
+            keep &= wall.geometry(ri, ti, nr, nt, gx, gy).lo < cap
         ri, ti = ri[keep], ti[keep]
         if len(ri) > box_limit:
             raise ValueError(f"box limit at depth {depth}: {len(ri)}")
         bad = []
         for start in range(0, len(ri), 512):
             sl = slice(start, start + 512)
-            ok = certify_boxes(a, rows, facet, ri[sl], ti[sl], nr, nt)
+            ok = certify_boxes(
+                a, rows, facet, ri[sl], ti[sl], nr, nt, jet_error=jet_error
+            )
             bad.extend(start + np.flatnonzero(~ok))
         print(
             f"support {facet} level {depth}, {len(ri)} boxes, {len(bad)} unresolved",
