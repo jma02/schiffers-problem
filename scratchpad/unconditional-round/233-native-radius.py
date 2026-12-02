@@ -46,6 +46,25 @@ def verify_geometry():
     print("Rational identities and tangent separation checked on all 199 panels.")
 
 
+def subdivided_panel(index):
+    previous.set_graph_region(False)
+    engine = previous.old
+    original = engine.CUTS
+    left, right = original[index : index + 2]
+    step = (right - left) / 16
+    try:
+        for j in range(16):
+            engine.CUTS = list(original)
+            engine.CUTS[index : index + 2] = [left + step * j, left + step * (j + 1)]
+            engine.panel.cache_clear()
+            previous.bank_for_panel.cache_clear()
+            engine.certify_panel(index)
+    finally:
+        engine.CUTS = original
+        engine.panel.cache_clear()
+        previous.bank_for_panel.cache_clear()
+
+
 def pieces():
     for i in range(18):
         for j in range(len(previous.poly.strip_guards(i))):
@@ -85,11 +104,14 @@ if __name__ == "__main__":
     parser.add_argument("--strip", type=int)
     parser.add_argument("--part", type=int)
     parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument("--subdivide", action="store_true")
     args = parser.parse_args()
     if args.part is not None and args.strip is None:
         parser.error("--part requires --strip")
     if args.strip is not None and args.row is None:
         parser.error("--strip requires --row")
+    if args.subdivide and args.panel is None:
+        parser.error("--subdivide requires --panel")
     if args.workers < 1:
         parser.error("--workers must be positive")
     configure()
@@ -98,7 +120,10 @@ if __name__ == "__main__":
     elif args.trim:
         check(("trim",))
     elif args.panel is not None:
-        check(("panel", args.panel))
+        if args.subdivide:
+            subdivided_panel(args.panel)
+        else:
+            check(("panel", args.panel))
     elif args.band is not None:
         check(("band", args.band))
     elif args.coarse:

@@ -28,3 +28,5 @@ The [verifier](233-native-radius.py) has independent switches `--coarse`, `--row
 ```sh
 OPENBLAS_NUM_THREADS=1 uv run --offline --no-project --with-requirements requirements.txt python -IB scratchpad/unconditional-round/233-native-radius.py --workers 32
 ```
+
+Panel 20 has a second complete replay. Dividing its abscissa range into 16 equal closed intervals and rebuilding the Taylor formula and curvature floor on each interval closes the panel in 11,960 boxes through depth 9. The unsplit entry in the table uses 93,712 boxes through depth 12. The finer partition checks both ends of every subinterval. Run `--panel 20 --subdivide` to reproduce this alternative.
