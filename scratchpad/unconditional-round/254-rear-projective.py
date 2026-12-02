@@ -71,7 +71,7 @@ def check_cell(cell):
     return leaves, count
 
 
-def run(panel, part=0, parts=1, widen=F(1)):
+def run(panel, part=0, parts=1, widen=F(1), *, max_depth=15):
     """Certify one entire 245 panel or its given equal subdivision."""
     widen = F(widen)
     assert isinstance(part, int) and isinstance(parts, int)
@@ -115,7 +115,7 @@ def run(panel, part=0, parts=1, widen=F(1)):
                 count += 1
                 curves += res[0]
                 nodes += res[1]
-            elif k == 15:
+            elif k == max_depth:
                 raise RuntimeError(f"unresolved {cell}")
             else:
                 todo.extend((z, k + 1) for z in front.split(cell))

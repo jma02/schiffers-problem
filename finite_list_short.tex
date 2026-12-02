@@ -129,9 +129,9 @@ A matching solid cannot reach that circle, and inside it there is too little
 room for a chamber. Appendix~\ref{sec:setup-uniqueness} proves both claims.
 The way a competing wall bends restricts the angular mean of the measured
 wave. Checking these restrictions together gives uniqueness
-for any planar solid contained in a closed disk of radius \(2.295/k\)
+for any planar solid contained in a closed disk of radius \(2.30/k\)
 (Corollary~\ref{cor:polygon}). Since the wavelength is \(2\pi/k\),
-the largest such disk spans about \(0.731\) wavelengths across its diameter.
+the largest such disk spans about \(0.732\) wavelengths across its diameter.
 For a disk of radius \(2.367/k\), one wave still leaves at most two
 candidates (Appendix~\ref{sec:resonant-enclosure}). At every planar
 size the list also has a bound that can be given before measuring the
@@ -1270,10 +1270,10 @@ the limit. Both are strictly below \(0.983\).
 
 \section{What a supporting line tells us about a rival}\label{sec:polygon}
 
-\begin{corollary}[One-wave uniqueness through \(kR=2.295\)]\label{cor:polygon}
+\begin{corollary}[One-wave uniqueness through \(kR=2.30\)]\label{cor:polygon}
 Let a bounded planar sound-soft obstacle have one-sided Lipschitz boundary
 and connected exterior. If it fits in a closed disk of radius \(R\) with
-\(kR\le459/200\), its exact complex far field for any one prescribed
+\(kR\le23/10\), its exact complex far field for any one prescribed
 incident plane wave determines it among all such obstacles. Only the
 true obstacle has a size restriction.
 \end{corollary}
@@ -1286,9 +1286,9 @@ At first contact the rival stays on the inner side of the line.
 We first give the calculation at \(kR=2.15\) and count the modes
 in its polygon. Using both pressure phases and then fitting the slope and
 curvature of a comparison wall gives a fixed enclosure at \(kR=2.225\).
-At \(kR=2.295\) the forward tip needs more room. We adjust the slope
-and curvature on both sides of the disk. The enclosure in Figure~\ref{fig:polygon} works for
-every measurement at this radius.
+At \(kR=2.30\) we allow more room downstream. A sharper bound
+upstream keeps the enclosure small enough for the three-mode argument.
+Figure~\ref{fig:polygon} shows the resulting enclosure.
 
 \paragraph{The field at first contact.}
 Suppose the supporting line leaves the true disk strictly on its inner
@@ -1317,66 +1317,65 @@ direction.
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=.48cm,y=.48cm,font=\small,>=Stealth]
- % Vertices of the exact polygon for native radius 2.295.
+ % Vertices of the exact polygon for native radius 2.30.
  \filldraw[fill=fluidwash,draw=fieldblue,very thick]
-     (-4.59412,-0.28179)--(-4.54706,-0.33225)--(-4.48456,-0.39920)--(-4.43378,-0.45357)--
-     (-4.38672,-0.50393)--(-4.31250,-0.58332)--(-4.18750,-0.71686)--(-4.06250,-0.85022)--
-     (-3.93750,-0.98340)--(-3.81250,-1.11641)--(-3.68750,-1.24923)--(-3.56250,-1.38187)--
-     (-3.43750,-1.51433)--(-3.31250,-1.64662)--(-3.18750,-1.77872)--(-3.06250,-1.90617)--
-     (-2.98438,-1.98292)--(-2.92188,-2.04373)--(-2.81250,-2.14709)--(-2.70312,-2.24492)--
-     (-2.64062,-2.29844)--(-2.56250,-2.36406)--(-2.46250,-2.44349)--(-2.40000,-2.49063)--
-     (-2.31250,-2.55529)--(-2.18750,-2.64229)--(-2.06250,-2.72391)--(-1.93750,-2.80045)--
-     (-1.81250,-2.87179)--(-1.68750,-2.93899)--(-1.56250,-3.00205)--(-1.43750,-3.06106)--
-     (-1.31250,-3.11602)--(-1.21875,-3.15531)--(-1.15625,-3.18091)--(-1.06250,-3.21844)--
-     (-0.98438,-3.24826)--(-0.92188,-3.27181)--(-0.81250,-3.31170)--(-0.70312,-3.34984)--
-     (-0.64062,-3.37093)--(-0.56250,-3.39702)--(-0.46250,-3.42810)--(-0.40000,-3.44666)--
-     (-0.31250,-3.47181)--(-0.24219,-3.48998)--(-0.17969,-3.50590)--(-0.06250,-3.53251)--
-     (0.04688,-3.55429)--(0.10938,-3.56542)--(0.18750,-3.57878)--(0.26562,-3.59049)--
-     (0.32812,-3.59953)--(0.43750,-3.61361)--(0.56250,-3.62701)--(0.63281,-3.63322)--
-     (0.69531,-3.63858)--(0.78125,-3.64438)--(0.84375,-3.64794)--(0.93750,-3.65227)--
-     (1.06250,-3.65527)--(1.18750,-3.65545)--(1.31250,-3.65183)--(1.43750,-3.64433)--
-     (1.56250,-3.63221)--(1.68750,-3.61497)--(1.75781,-3.60197)--(1.82031,-3.59003)--
-     (1.93750,-3.56282)--(2.04688,-3.53169)--(2.10938,-3.51156)--(2.18750,-3.48561)--
-     (2.26562,-3.45809)--(2.32812,-3.43587)--(2.43750,-3.39600)--(2.56250,-3.34988)--
-     (2.63281,-3.32384)--(2.69531,-3.30067)--(2.81250,-3.25714)--(2.93750,-3.21071)--
-     (3.06250,-3.16376)--(3.18750,-3.11671)--(3.31250,-3.06966)--(3.43750,-3.02201)--
-     (3.56250,-2.97420)--(3.68750,-2.92624)--(3.81250,-2.87828)--(3.93750,-2.83012)--
-     (4.06250,-2.78186)--(4.18750,-2.73350)--(4.31250,-2.68508)--(4.43750,-2.63642)--
-     (4.56250,-2.58744)--(4.68750,-2.53814)--(4.81250,-2.48834)--(4.93750,-2.43802)--
-     (5.06250,-2.38489)--(5.18750,-2.33095)--(5.31250,-2.27594)--(5.43750,-2.21964)--
-     (5.56250,-2.16100)--(5.67188,-2.10300)--(5.73047,-2.07034)--(5.74609,-2.06121)--
-     (5.78998,-2.03451)--(5.85248,-1.98136)--(5.88373,-1.95052)--(5.92371,-1.90895)--
-     (5.97748,-1.84285)--(6.00873,-1.79455)--(6.04089,-1.74088)--(6.06433,-1.69397)--
-     (6.06433,1.69397)--(6.04089,1.74088)--(6.00873,1.79455)--(5.97748,1.84285)--
-     (5.92371,1.90895)--(5.88373,1.95052)--(5.85248,1.98136)--(5.78998,2.03451)--
-     (5.74609,2.06121)--(5.73047,2.07034)--(5.67188,2.10300)--(5.56250,2.16100)--
-     (5.43750,2.21964)--(5.31250,2.27594)--(5.18750,2.33095)--(5.06250,2.38489)--
-     (4.93750,2.43802)--(4.81250,2.48834)--(4.68750,2.53814)--(4.56250,2.58744)--
-     (4.43750,2.63642)--(4.31250,2.68508)--(4.18750,2.73350)--(4.06250,2.78186)--
-     (3.93750,2.83012)--(3.81250,2.87828)--(3.68750,2.92624)--(3.56250,2.97420)--
-     (3.43750,3.02201)--(3.31250,3.06966)--(3.18750,3.11671)--(3.06250,3.16376)--
-     (2.93750,3.21071)--(2.81250,3.25714)--(2.69531,3.30067)--(2.63281,3.32384)--
-     (2.56250,3.34988)--(2.43750,3.39600)--(2.32812,3.43587)--(2.26562,3.45809)--
-     (2.18750,3.48561)--(2.10938,3.51156)--(2.04688,3.53169)--(1.93750,3.56282)--
-     (1.82031,3.59003)--(1.75781,3.60197)--(1.68750,3.61497)--(1.56250,3.63221)--
-     (1.43750,3.64433)--(1.31250,3.65183)--(1.18750,3.65545)--(1.06250,3.65527)--
-     (0.93750,3.65227)--(0.84375,3.64794)--(0.78125,3.64438)--(0.69531,3.63858)--
-     (0.63281,3.63322)--(0.56250,3.62701)--(0.43750,3.61361)--(0.32812,3.59953)--
-     (0.26562,3.59049)--(0.18750,3.57878)--(0.10938,3.56542)--(0.04688,3.55429)--
-     (-0.06250,3.53251)--(-0.17969,3.50590)--(-0.24219,3.48998)--(-0.31250,3.47181)--
-     (-0.40000,3.44666)--(-0.46250,3.42810)--(-0.56250,3.39702)--(-0.64062,3.37093)--
-     (-0.70312,3.34984)--(-0.81250,3.31170)--(-0.92188,3.27181)--(-0.98438,3.24826)--
-     (-1.06250,3.21844)--(-1.15625,3.18091)--(-1.21875,3.15531)--(-1.31250,3.11602)--
-     (-1.43750,3.06106)--(-1.56250,3.00205)--(-1.68750,2.93899)--(-1.81250,2.87179)--
-     (-1.93750,2.80045)--(-2.06250,2.72391)--(-2.18750,2.64229)--(-2.31250,2.55529)--
-     (-2.40000,2.49063)--(-2.46250,2.44349)--(-2.56250,2.36406)--(-2.64062,2.29844)--
-     (-2.70312,2.24492)--(-2.81250,2.14709)--(-2.92188,2.04373)--(-2.98438,1.98292)--
-     (-3.06250,1.90617)--(-3.18750,1.77872)--(-3.31250,1.64662)--(-3.43750,1.51433)--
-     (-3.56250,1.38187)--(-3.68750,1.24923)--(-3.81250,1.11641)--(-3.93750,0.98340)--
-     (-4.06250,0.85022)--(-4.18750,0.71686)--(-4.31250,0.58332)--(-4.38672,0.50393)--
-     (-4.43378,0.45357)--(-4.48456,0.39920)--(-4.54706,0.33225)--(-4.59412,0.28179)--cycle;
- \filldraw[fill=white,draw=black!65,dashed] (0,0) circle (2.295);
- \draw[->] (0,0)--(1.62281,1.62281) node[midway,above left]{\(2.295\)};
+     (-4.38983,0.00000)--(-4.38672,-0.00474)--(-4.31250,-0.11775)--(-4.18750,-0.30792)--
+     (-4.06250,-0.49790)--(-3.93750,-0.68771)--(-3.81250,-0.87734)--(-3.68750,-1.06679)--
+     (-3.56250,-1.25605)--(-3.43750,-1.44514)--(-3.31250,-1.61387)--(-3.18750,-1.76223)--
+     (-3.06250,-1.90022)--(-2.98438,-1.97997)--(-2.92188,-2.04247)--(-2.81250,-2.14503)--
+     (-2.70312,-2.24216)--(-2.64062,-2.29533)--(-2.56250,-2.36053)--(-2.46250,-2.43886)--
+     (-2.40000,-2.48514)--(-2.31250,-2.54843)--(-2.18750,-2.63357)--(-2.06250,-2.71344)--
+     (-1.93750,-2.78834)--(-1.81250,-2.85797)--(-1.68750,-2.92339)--(-1.56250,-2.98461)--
+     (-1.43750,-3.04254)--(-1.31250,-3.09715)--(-1.21875,-3.13627)--(-1.15625,-3.16178)--
+     (-1.06250,-3.19922)--(-0.98438,-3.22934)--(-0.92188,-3.25322)--(-0.81250,-3.29409)--
+     (-0.70312,-3.33310)--(-0.64062,-3.35465)--(-0.56250,-3.38129)--(-0.46250,-3.41353)--
+     (-0.40000,-3.43298)--(-0.31250,-3.45955)--(-0.24219,-3.47845)--(-0.17969,-3.49498)--
+     (-0.06250,-3.52212)--(0.04688,-3.54443)--(0.10938,-3.55588)--(0.18750,-3.56964)--
+     (0.26562,-3.58207)--(0.32812,-3.59174)--(0.43750,-3.60726)--(0.56250,-3.62273)--
+     (0.63281,-3.63036)--(0.69531,-3.63698)--(0.78125,-3.64456)--(0.84375,-3.64944)--
+     (0.93750,-3.65579)--(1.06250,-3.66130)--(1.18750,-3.66382)--(1.31250,-3.66235)--
+     (1.43750,-3.65682)--(1.56250,-3.64646)--(1.68750,-3.63076)--(1.75781,-3.61846)--
+     (1.82031,-3.60712)--(1.93750,-3.58079)--(2.04688,-3.54978)--(2.10938,-3.52943)--
+     (2.18750,-3.50308)--(2.26562,-3.47520)--(2.32812,-3.45271)--(2.43750,-3.41240)--
+     (2.56250,-3.36565)--(2.63281,-3.33918)--(2.69531,-3.31563)--(2.81250,-3.27138)--
+     (2.93750,-3.22418)--(3.06250,-3.17646)--(3.18750,-3.12865)--(3.31250,-3.08083)--
+     (3.43750,-3.03242)--(3.56250,-2.98384)--(3.68750,-2.93512)--(3.81250,-2.88639)--
+     (3.93750,-2.83753)--(4.06250,-2.78864)--(4.18750,-2.73971)--(4.31250,-2.69079)--
+     (4.43750,-2.64158)--(4.56250,-2.59201)--(4.68750,-2.54208)--(4.81250,-2.49159)--
+     (4.93750,-2.44043)--(5.06250,-2.38630)--(5.18750,-2.33121)--(5.31250,-2.27488)--
+     (5.43750,-2.21698)--(5.56250,-2.15645)--(5.67188,-2.10040)--(5.73047,-2.06895)--
+     (5.74609,-2.06014)--(5.78998,-2.03446)--(5.85248,-1.98385)--(5.88373,-1.95460)--
+     (5.92371,-1.91521)--(5.97748,-1.85281)--(6.00873,-1.80695)--(6.04089,-1.75594)--
+     (6.08777,-1.66465)--(6.11121,-1.61021)--(6.11121,1.61021)--(6.08777,1.66465)--
+     (6.04089,1.75594)--(6.00873,1.80695)--(5.97748,1.85281)--(5.92371,1.91521)--
+     (5.88373,1.95460)--(5.85248,1.98385)--(5.78998,2.03446)--(5.74609,2.06014)--
+     (5.73047,2.06895)--(5.67188,2.10040)--(5.56250,2.15645)--(5.43750,2.21698)--
+     (5.31250,2.27488)--(5.18750,2.33121)--(5.06250,2.38630)--(4.93750,2.44043)--
+     (4.81250,2.49159)--(4.68750,2.54208)--(4.56250,2.59201)--(4.43750,2.64158)--
+     (4.31250,2.69079)--(4.18750,2.73971)--(4.06250,2.78864)--(3.93750,2.83753)--
+     (3.81250,2.88639)--(3.68750,2.93512)--(3.56250,2.98384)--(3.43750,3.03242)--
+     (3.31250,3.08083)--(3.18750,3.12865)--(3.06250,3.17646)--(2.93750,3.22418)--
+     (2.81250,3.27138)--(2.69531,3.31563)--(2.63281,3.33918)--(2.56250,3.36565)--
+     (2.43750,3.41240)--(2.32812,3.45271)--(2.26562,3.47520)--(2.18750,3.50308)--
+     (2.10938,3.52943)--(2.04688,3.54978)--(1.93750,3.58079)--(1.82031,3.60712)--
+     (1.75781,3.61846)--(1.68750,3.63076)--(1.56250,3.64646)--(1.43750,3.65682)--
+     (1.31250,3.66235)--(1.18750,3.66382)--(1.06250,3.66130)--(0.93750,3.65579)--
+     (0.84375,3.64944)--(0.78125,3.64456)--(0.69531,3.63698)--(0.63281,3.63036)--
+     (0.56250,3.62273)--(0.43750,3.60726)--(0.32812,3.59174)--(0.26562,3.58207)--
+     (0.18750,3.56964)--(0.10938,3.55588)--(0.04688,3.54443)--(-0.06250,3.52212)--
+     (-0.17969,3.49498)--(-0.24219,3.47845)--(-0.31250,3.45955)--(-0.40000,3.43298)--
+     (-0.46250,3.41353)--(-0.56250,3.38129)--(-0.64062,3.35465)--(-0.70312,3.33310)--
+     (-0.81250,3.29409)--(-0.92188,3.25322)--(-0.98438,3.22934)--(-1.06250,3.19922)--
+     (-1.15625,3.16178)--(-1.21875,3.13627)--(-1.31250,3.09715)--(-1.43750,3.04254)--
+     (-1.56250,2.98461)--(-1.68750,2.92339)--(-1.81250,2.85797)--(-1.93750,2.78834)--
+     (-2.06250,2.71344)--(-2.18750,2.63357)--(-2.31250,2.54843)--(-2.40000,2.48514)--
+     (-2.46250,2.43886)--(-2.56250,2.36053)--(-2.64062,2.29533)--(-2.70312,2.24216)--
+     (-2.81250,2.14503)--(-2.92188,2.04247)--(-2.98438,1.97997)--(-3.06250,1.90022)--
+     (-3.18750,1.76223)--(-3.31250,1.61387)--(-3.43750,1.44514)--(-3.56250,1.25605)--
+     (-3.68750,1.06679)--(-3.81250,0.87734)--(-3.93750,0.68771)--(-4.06250,0.49790)--
+     (-4.18750,0.30792)--(-4.31250,0.11775)--(-4.38672,0.00474)--cycle;
+ \filldraw[fill=white,draw=black!65,dashed] (0,0) circle (2.30);
+ \draw[->] (0,0)--(1.62635,1.62635) node[midway,above left]{\(2.30\)};
  \fill (0,0) circle (.07);
  \node at (0,-.85) {true disk};
  \node[fieldblue,font=\scriptsize] at (3.95,0) {enclosure};
@@ -1394,7 +1393,7 @@ direction.
  \fill (0,0) circle (.09);
  \node at (0,-1.5){rival};
 \end{tikzpicture}
-\caption{Left, the dashed disk of radius \(2.295/k\) contains the true solid.
+\caption{Left, the dashed disk of radius \(2.30/k\) contains the true solid.
 The blue polygon contains every obstacle producing the same far field.
 It has room for only two Dirichlet modes through \(k^2\). Both are drawn
 to scale. Right, a supporting line
@@ -1614,38 +1613,38 @@ the entire experiment across the incident axis gives the lower bound
 Both solids are therefore in the centered polygon, which excludes a
 distinct rival through \(kR=2.25\) (\texttt{261-native-radius.md}).
 
-\paragraph{The final enclosure at \(kR=2.295\).}
-A supporting line perpendicular to the incident direction bounds how far
-a rival can reach along the horizontal axis. The estimates on the two
-sides put every rival strictly between
-\[
-             -37635/8192<x<49679/8192 .
-\]
-The forward cap is \(3/64\) farther along the incident direction than in
-the \(2.29\) proof. On this longer interval we fit a concave upper curve
-\(T\) from quadratic pieces that agree in height and slope at every join.
+\paragraph{The final enclosure at \(kR=2.30\).}
+Two supporting lines perpendicular to the incident direction put every rival in
+the strip \(-37763/8192<x<50063/8192\). On that strip take a concave
+upper curve \(T\) made of quadratic pieces with matching heights and slopes.
 
-Suppose a rival reaches or crosses the curve. The function \(y-T(x)\)
-then attains a nonnegative maximum on its closure, strictly between the
-vertical caps. At this point the pressure vanishes and its tangential
-derivative vanishes. The rival must also bend inward at least as fast
-as the translated curve. The interval calculations exclude these three
-conditions together on all 106 panels. They allow every vertical offset
-up to the preliminary enclosure, every admissible curvature and every
-complex angular mean of the outgoing wave. Reflecting the experiment in
-the horizontal axis gives the lower comparison for an arbitrary obstacle.
+If a rival reaches this curve, \(y-T(x)\) attains a nonnegative maximum on its
+closure. The strict axial bounds place the maximum between the ends of the
+curve. There the true pressure vanishes along the rival wall. At a regular
+contact the wall must bend inward at least as fast as the translated curve.
+At a critical contact both pressure gradients vanish and we use \(\rho=1\)
+in~\eqref{eq:support-bend}. The interval calculation excludes both possibilities
+on all 108 panels. It covers every vertical offset up to the preliminary
+enclosure, every admissible curvature and every complex angular mean of the
+outgoing wave.
 
-The tangents to \(T\), their reflections, the vertical caps and the
-preliminary enclosure give the blue polygon in Figure~\ref{fig:polygon}.
-The square-average comparison on 30,142 upper cells of width \(1/32\)
-bounds its even and odd Dirichlet mode counts by two and zero through
-one. A chamber of disagreement requires three modes. This step works
-for Lipschitz walls because the total field has finite local energy
-and is continuous up to its zero boundary values: the truncation
-argument in Lemma~\ref{lem:cost} applies to the chamber. Extension by
-zero through the Lipschitz solid also gives the native energy inequalities.
-The curve and interval checks are in \texttt{291-native-radius.md},
-and \texttt{300-lipschitz-contacts.md} gives the details at this regularity.
+Reflecting the experiment across the incident axis gives the lower bound
+\(y>-T(x)\) as well. Near the upstream end, \(T(x)<0\), so the upper
+and lower bounds together exclude that entire slice of the strip.
+The blue polygon in Figure~\ref{fig:polygon} is the intersection of the
+tangent half-planes, their reflections, the axial strip and the preliminary
+enclosure. Its upstream tip is at \(x\approx-4.390\).
+
+On 29,829 upper squares of side \(1/32\), the square-average comparison
+bounds the even and odd Dirichlet mode counts by two and zero through
+\(4097/4096>1\). Two different obstacles with the same pressure pattern
+would enclose a chamber requiring three modes through one.
+For Lipschitz walls, continuity and the zero boundary values give the
+chamber eigenfunctions by the truncation argument of Lemma~\ref{lem:cost}.
+Zero extension of the total field through the solid gives the native energy
+inequalities. The curve, exact panel bounds and replay instructions are in
+\texttt{296-native-radius.md}. The Lipschitz argument is in
+\texttt{300-lipschitz-contacts.md}.
 \end{proof}
 
 \Needspace{7\baselineskip}

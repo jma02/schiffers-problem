@@ -6,7 +6,7 @@ import json
 import sys
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from fractions import Fraction as F
-from functools import cache
+from functools import cache, partial
 from importlib import import_module
 from itertools import pairwise
 from pathlib import Path
@@ -26,6 +26,7 @@ BANK_FILES = {
     "rear": "298-rear-rows.json",
     "high": "298-fringe-rows.json",
     "center": "296-center-rows.json",
+    "tail": "296-center-rows.json",
 }
 
 
@@ -44,9 +45,15 @@ def extra_rows(method):
 
 
 def verify(piece, method="fitted"):
+    if method == "tail":
+        return import_module("301-forward-tail").verify(piece)
     rows = ROWS if method == "fitted" else extra_rows(method)
-    with patch.multiple(reference, curve=curve, ROWS=rows), patch.object(
-        pair, "setup", initialize_energy
+    rear = curve.wall.rear
+    runner = partial(rear.run, max_depth=23) if method == "center" else rear.run
+    with (
+        patch.multiple(reference, curve=curve, ROWS=rows),
+        patch.object(pair, "setup", initialize_energy),
+        patch.object(rear, "run", runner),
     ):
         return reference.verify(piece, "fitted")
 
