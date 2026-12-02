@@ -11,8 +11,8 @@ reflection = import_module("205-symmetric-count")
 RADIUS = F(167, 50)
 
 
-def refined_count(left, right, h):
-    moments = disks.union_moments(RADIUS, RADIUS, left, right, h)
+def refined_count(left, right, h, small=RADIUS, large=RADIUS):
+    moments = disks.union_moments(small, large, left, right, h)
     upper = {p: tuple(F(t, disks.MOMENT_SCALE) for t in values)
              for p, values in moments.items() if p[1] >= 0}
     even, seam = reflection.upper_system(upper, h, F(1))

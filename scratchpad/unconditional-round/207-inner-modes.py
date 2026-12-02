@@ -51,6 +51,11 @@ def mesh(facets, ellipse, sectors, layers):
             end = lo
         assert end > 0
         rim.append((end * x, end * y))
+    return mesh_from_rim(rim, layers)
+
+
+def mesh_from_rim(rim, layers):
+    """Triangulate rational radial sectors using concentric homothetic rings."""
     # Coordinates now have denominator TICKS*layers. Every triangle joins consecutive rays.
     points = [(0, 0)]
     for k in range(1, layers + 1):

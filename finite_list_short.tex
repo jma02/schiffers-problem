@@ -126,10 +126,10 @@ radius two, the scattered pressure is too weak to cancel the incoming wave.
 A matching solid cannot reach that circle, and inside it there is too little
 room for a chamber. Appendix~\ref{sec:setup-uniqueness} proves both claims.
 Using the way a competing wall bends at first contact gives uniqueness for any planar
-solid contained in a closed disk of radius \(2.20/k\)
+solid contained in a closed disk of radius \(2.21/k\)
 (Corollary~\ref{cor:polygon}). Since the wavelength is \(2\pi/k\),
-the largest such disk spans about \(0.700\) wavelengths across its diameter.
-For a disk of radius \(2.36/k\), one wave still leaves at most two
+the largest such disk spans about \(0.703\) wavelengths across its diameter.
+For a disk of radius \(2.365/k\), one wave still leaves at most two
 candidates (Appendix~\ref{sec:resonant-enclosure}). At every planar
 size the list also has a bound that can be given before measuring the
 pattern. Its base-two logarithm is at most a constant times
@@ -1265,9 +1265,9 @@ the limit. Both are strictly below \(0.983\).
 
 \section{What a supporting line tells us about a rival}\label{sec:polygon}
 
-\begin{corollary}[One-wave uniqueness through \(kR=2.20\)]\label{cor:polygon}
+\begin{corollary}[One-wave uniqueness through \(kR=2.21\)]\label{cor:polygon}
 Let a planar obstacle in the class of Theorem~\ref{thm:main} be contained in a
-closed disk of radius \(R\). If \(kR\le11/5\), its exact complex far field for
+closed disk of radius \(R\). If \(kR\le221/100\), its exact complex far field for
 any one prescribed incident plane wave determines it among all planar
 obstacles in that class. Only the true obstacle has a size restriction.
 \end{corollary}
@@ -1279,7 +1279,7 @@ Slide a line toward it from infinity, with outward normal \(v\).
 At first contact the rival wall is tangent to the line and stays on its inner
 side. We first give the calculation at \(kR=2.15\) and count the modes
 in its polygon. Using both pressure phases gives the polygon in Figure~\ref{fig:polygon}.
-We then retain the lowest angular coefficient as a variable and adjust the polygon to reach \(kR=2.20\).
+A curved comparison wall then gives the final bound \(kR=2.21\).
 
 \paragraph{The field at first contact.}
 Suppose the supporting line leaves the true disk strictly on its inner
@@ -1328,16 +1328,19 @@ the normal and the tangent preserves the nonnegative sign.
  \fill[materialgray] (-2.45,-1.5) parabola bend (0,0) (2.45,-1.5)
       --(2.45,-2.25)--(-2.45,-2.25)--cycle;
  \draw[thick] (-2.45,-1.5) parabola bend (0,0) (2.45,-1.5);
- \draw[black!65,dashed] (-3.2,0)--(3.3,0);
+ \draw[black!55,dashed] (-3.2,0)--(3.3,0);
+ \draw[fieldblue,thick] (-2.45,-.62) parabola bend (0,0) (2.45,-.62);
+ \node[fieldblue,anchor=west,font=\scriptsize] at (.55,1.2){comparison curve};
+ \draw[fieldblue,thin,->] (1.55,.95)--(1.9,-.32);
  \draw[->,fieldblue,thick] (0,0)--(0,2) node[above]{outward};
  \fill (0,0) circle (.09);
  \node at (0,-1.5){rival};
 \end{tikzpicture}
 \caption{Left, the disk at \(kR=2.20\) and the certified enclosure of every rival,
 to scale. When the polygon expands about the center, its right face can
-touch a rival only between the two dashed rays. Right, a possible first contact.
-With the outward normal pointing up, the height of the wall has a local
-maximum. This gives the sign in \eqref{eq:support-bend}.}
+touch a rival only between the two dashed rays. Right, a supporting line
+(dashed) and a curved support (blue) at a wall point. To stay below
+the blue curve, the rival must bend inward at least as fast there.}
 \label{fig:polygon}
 \end{figure}
 
@@ -1493,6 +1496,22 @@ angular orders in the new test. The certificate closes all 165 pieces
 on 1,071,941 polar boxes. The revised polygon in Figure~\ref{fig:polygon}
 has 37,174 upper-half cells at spacing \(1/36\). It admits at most two
 even modes and zero odd modes through one (\texttt{208-fitted-polygon.py}).
+
+\paragraph{A curved comparison wall at \(kR=2.21\).}
+Slide a concave graph \(y=Y(x)\) down toward the rival. At first contact
+a regular wall arc \(y=W(x)\) lies below the translated graph, with
+\(W'=Y'\) and \(W''\le Y''\). Where \(Y''<0\), this gives more information
+than a line because it sets a positive lower bound on the bend.
+For \(v=(-Y',1)\) and \(\tau=(1,Y')\), differentiation along the wall gives
+\(U_{\tau\tau}=sU_v\) with \(s\ge -Y''/(1+(Y')^2)\).
+At a critical zero both derivatives vanish and the same test applies.
+We obtain \(Y\) by averaging the upper boundary formed by selected
+polygon faces over a horizontal interval of length two, then adding
+\(11/512\). The comparison is quadratic on each of finitely many
+intervals. The verified test on 97 panels confines the rival between
+this graph and its reflection. Tangents to the graphs enclose it in
+a polygon with at most two modes through one on 16,874 upper-half
+cells. An unequal rival would require three (\texttt{216-curved-graph.py}).
 \end{proof}
 
 \Needspace{7\baselineskip}
@@ -1571,31 +1590,35 @@ it would again require three modes.
 \Needspace{9\baselineskip}
 \section{How far away could a matching rival lie?}\label{sec:resonant-enclosure}
 
-\paragraph{At most two candidates through \(kR=2.36\).}
+\paragraph{At most two candidates through \(kR=2.365\).}
 Three distinct candidates would give two disjoint chambers of a single
 field. Each chamber contributes three independent trial functions
 (Lemma~\ref{lem:cost}), so an enclosure with at most five modes through
-one suffices. At \(kR=2.36\), the contact test puts every candidate
-inside a polygon given by seven upper or axial supporting lines and their
-reflections. The verifier checked 833,941 polar boxes. The spectral count
-on 14,246 upper-half cells of width \(1/16\) gives at most three even and
-two odd modes (\texttt{214-list-two.py}). Five modes actually fit. A scaled copy of a
+one suffices. At \(kR=2.365\) every candidate lies inside a polygon
+bounded by seven upper or axial supporting lines and their reflections.
+We first confine its wall with two coarse supports. We then check the
+seven lines using the freedom in the energy assigned to the lowest
+angular coefficient. Together these checks cover 1,142,681 polar
+boxes (\texttt{220-list-two.py}). The spectral count on 14,246 upper-half
+cells of width \(1/16\) gives at most three even and two odd modes. Five modes actually fit. A scaled copy of a
 previous polygon lies inside this one and admits five trial functions whose
 span has Rayleigh quotient strictly below \(0.912\)
 (\texttt{207-inner-modes.py}, \texttt{214-list-two.py}). To rule out the last rival we must therefore
 use more information about its wall or the measured field.
 
 A second candidate must also be too large to fit in \emph{any} disk of
-radius \(3.80/k\). Two enclosing disks with scaled radii \(2.36\) and
-\(3.80\) have at most two modes in their union for every center separation
-up to tangency. A disagreement would require three. When the disks are
-disjoint, either field continues the other across its disk, giving an
-entire outgoing scattered wave and hence zero scattering. The same
-argument with both radii \(3.34/k\) proves uniqueness within that size
-class even when the centers differ (\texttt{199-disk-union.py},
-\texttt{206-independent-disks.py}).
+radius \(3.805/k\). Even if the true disk has radius \(2.37/k\), the
+union of these disks has at most two modes for every center separation
+up to tangency. A disagreement would require three. For disjoint disks,
+either field continues the other across its disk, giving an entire
+outgoing scattered wave and hence zero scattering.
+At true radius \(2.365/k\) the rival radius must exceed \(3.808/k\).
+There is little room to raise that last bound by disk counts alone. At radii \(2.36/k\) and \(3.815/k\), disks with centers \(3.45/k\)
+apart already admit three modes strictly below \(k^2\)
+(\texttt{221-two-disks.py}). With equal disk radii, \(3.34/k\) suffices
+for uniqueness even with different centers (\texttt{206-independent-disks.py}).
 
-Where would we see the second wall? At \(kR\le2.36\) any rival has two
+Where would we see the second wall? At \(kR\le2.365\) any rival has two
 parallel supporting lines on opposite sides of the true disk, each more
 than \(3.10/k\) from its center. The same measured pressure must vanish
 along both wall arcs, at points more than \(6.20/k\) apart. To see why,
