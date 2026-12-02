@@ -31,4 +31,21 @@ Run from the repository root with NumPy available.
 uv run --offline --no-project --python 3.11 --with numpy python -IB scratchpad/unconditional-round/175-paired-contacts.py
 ```
 
-A floating-point pilot instead used the two normals \((5/8,\pm1)\). A tentative enclosure clipped by \(5x/8+y\le4.4268\) had third grid eigenvalue near one at spacing \(1/16\). For two independent contact positions in that enclosure and two nonnegative curvatures, two searches minimizing the projected trace deficit with orders through 16 gave a minimum near \(+0.473\), at reflected contacts \((3.2334,\pm2.4059)\) and zero curvature. Positive values indicate exclusion. These searches leave the continuous two-point minimum, the angular-order tail, and the clipped spectral enclosure unverified. The established radius \(17/8\) uses a separate certificate. [Verified radius](179-radius.md)
+## Conditional spectral counts for tilted cuts
+
+Let \(P_m\) be given by \(-143/32\le x\le23/4\) and \((i/16)x+|y|\le j/64\) for the first \(m\) pairs in this ordered list:
+\[
+ (-5,236),(5,268),(-8,256),(-4,232),(4,260),(0,238),
+ (2,247),(-10,271),(-2,235),(6,281),(-12,293).
+\]
+The cut-cell verifier at spacing \(1/8\) bounds the number of Dirichlet eigenvalues at or below one by two in each of
+\[
+ P_6\cap\{5x/8+y\le71/16\},\qquad P_{11}\cap\{5x/8+y\le73/16\}.
+\]
+The two checks use 3,842 and 3,798 cells respectively. Reflection gives the same counts for the lower cuts. Thus **if** a rival is contained in the indicated polygon, unequal obstacles would require two supporting contacts with outward normals \((5/8,\pm1)\) strictly beyond the corresponding levels. The whole radius-\(43/20\) native disk lies strictly behind every guard and cut. [Cut-cell inequality](178-cut-cells.md)
+
+```sh
+uv run --offline --no-project --python 3.11 --with numpy python -IB scratchpad/unconditional-round/175-paired-contacts.py --clips
+```
+
+A floating-point pilot used a tentative tighter enclosure and the nearby level \(4.4268\). Two searches over independent contact positions and nonnegative curvatures gave a minimum projected trace deficit near \(+0.473\) with angular orders through 16. Both found reflected contacts \((3.2334,\pm2.4059)\) and zero curvature. Positive deficits indicate exclusion. A proof at radius \(43/20\) still needs physical support bounds placing every rival in the chosen polygon and a uniform positive lower bound over both contact positions, both curvatures and all angular orders. The established radius \(17/8\) uses a separate certificate. [Verified radius](179-radius.md)

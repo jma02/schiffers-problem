@@ -80,5 +80,25 @@ def evaluate():
     assert signs[0].lo > 0 > signs[1].hi
 
 
+def certify_clips():
+    """Conditional spectra of the two explicit enclosing polygons."""
+    grid = import_module("178-cut-cells")
+    axial = [(1, 0, F(23,4)), (-1, 0, F(143,32))]
+    sides = [(-5,236), (5,268), (-8,256), (-4,232), (4,260), (0,238),
+             (2,247), (-10,271), (-2,235), (6,281), (-12,293)]
+    for count_sides, level, expected_cells in [(6,71,3842), (11,73,3798)]:
+        facets = axial + [(F(i,16), 1, F(j,64)) for i,j in sides[:count_sides]]
+        polygon = grid.reflected(facets) + [(F(5,8), 1, F(level,16))]
+        count, cells = grid.cut_count(polygon, F(1,8))
+        assert count <= 2 and cells == expected_cells
+        print(f"Clip at {level}/16 with {count_sides} symmetric oblique or horizontal "
+              f"constraints: at most {count} eigenvalues <= 1 ({cells} cells).")
+
+
 if __name__ == "__main__":
-    evaluate()
+    if sys.argv[1:] == ["--clips"]:
+        certify_clips()
+    elif not sys.argv[1:]:
+        evaluate()
+    else:
+        raise SystemExit("Use --clips for the conditional spectral checks.")
