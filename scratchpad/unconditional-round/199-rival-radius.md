@@ -7,7 +7,7 @@ Suppose one sound-soft obstacle fits in a closed disk of radius \(2.33/k\). Any 
 \]
 Here \(\operatorname{rad}\) is the minimum enclosing radius over *all* centers, and the width is the length of the projection of the entire solid onto the specified line. The native class has at most one distinct rival. The radius and diameter conclusions use the two enclosing disks alone. The width also uses the previously certified outer polygon for the rival. [Two-candidate bound and outer polygon](196-beveled-list.md)
 
-A separate symmetric computation gives **injectivity on the class of planar obstacles with minimum enclosing radius at most \(3.30/k\)**. Two members of that class cannot match, even if their enclosing disks have different unknown centers. This is a class prior on both obstacles. For a native disk of radius \(2.33/k\), the asymmetric conclusion permits at most one rival of unrestricted size, and forces its minimum radius above \(3.79/k\). Both cases allow arbitrary numbers of material components within the one-sided \(C^{1,\mathrm{Dini}}\), connected-exterior class of the comparison theorem.
+A separate symmetric computation gives **injectivity on the class of planar obstacles with minimum enclosing radius at most \(3.32/k\)**. Two members of that class cannot match, even if their enclosing disks have different unknown centers. This is a class prior on both obstacles. For a native disk of radius \(2.33/k\), the asymmetric conclusion permits at most one rival of unrestricted size, and forces its minimum radius above \(3.79/k\). Both cases allow arbitrary numbers of material components within the one-sided \(C^{1,\mathrm{Dini}}\), connected-exterior class of the comparison theorem.
 
 ## Two moving disk centers
 
@@ -22,7 +22,7 @@ In grid ticks \(P=2^{16}\), a rectangle \([x,y]\times[u,v]\) in a cell has integ
 | Enclosing radii | Grid | Maximum separation step | Intervals | Upper count on every interval |
 |---|---:|---:|---:|---:|
 | \(2.33,3.79\) | \(1/8\) | \(1/4\) | 25 | 2 |
-| \(3.30,3.30\) | \(1/8\) | \(1/8\) | 53 | 2 |
+| \(3.32,3.32\) | \(1/8\), refined to \(1/14\) | \(1/8\), refined to \(1/32\) | 69 accepted | 2 |
 
 The first run uses 3,008 to 4,198 occupied cells per interval. For a simpler single-domain check at \((2.33,3.60)\), the convex hull of the disks at tangency contains their hull at every smaller separation. Indeed the smaller disk at each intermediate center is contained in the convex hull of its two endpoint translates, and its translate centered at zero is inside the larger disk. For every rational unit normal \(n\), the upper support at tangency is \(\max(b,a+(a+b)n_x)\). Forty such supports give a polygon with certified count two on 6,680 cells at \(h=1/10\). [Single-polygon verifier](199-rival-radius.py)
 
@@ -36,13 +36,15 @@ If a rival has projection width at most \(w=13/4\), enclose it in a strip of thi
 
 Make Neumann cuts at \(x=\pm17/7\). Each outside piece is a rectangle of length \(\ell=\rho-17/7<5.874\), with one Neumann end and the other three sides Dirichlet. Its first eigenvalue exceeds one, since already \((3.14/(2\cdot5.874))^2+(3.14/3.25)^2>1\). In the central slab the remaining region is the union of the native disk and the strip, truncated by the two cuts. The [strip verifier](199-strip.py) sweeps \(s\) from zero to \(791/200\) in 16 intervals of length at most \(1/4\). At \(h=1/7\) the Neumann cuts lie on grid lines. The squares are extended by zero to fill the slab across the Dirichlet walls. Grid edges crossing the two Neumann cuts are omitted: the remaining tent integrals still sum to at most the full gradient energy, and the Poincaré inequality on each full square still holds. On each substrip a rectangle covers the whole slab width if any of the allowed strips meets it. Otherwise the disk half-chord gives the section. The exact grid upper count is at most two on each interval. Neumann bracketing now excludes three independent chamber modes in the entire region and proves the directional bound.
 
+For the symmetric endpoint, 49 of the 54 initial separation intervals passed directly. The five from \(21/4\) to \(47/8\) passed after subdivision into 20 intervals. Each refinement covers its entire parent interval.
+
 ## Replay
 
 From the repository root, all four commands run with the standard Python library. The default asymmetric command checks all 25 center-separation intervals. The next three reproduce the symmetric prior, directional width and single-hull fallback.
 
 ```sh
 python3 -IB scratchpad/unconditional-round/199-disk-union.py
-python3 -IB scratchpad/unconditional-round/199-disk-union.py --native 3.30 --rival 3.30 --step 1/8
+python3 -IB scratchpad/unconditional-round/199-disk-union.py --native 3.32 --rival 3.32 --step 1/8 --refine-h 1/14
 python3 -IB scratchpad/unconditional-round/199-strip.py
 python3 -IB scratchpad/unconditional-round/199-rival-radius.py
 ```

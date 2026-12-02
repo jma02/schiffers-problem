@@ -95,12 +95,18 @@ def count_interval(small, large, left, right, h):
     return count
 
 
-def certify(small, large, step, h):
+def certify(small, large, step, h, refine_h=None):
     left = F(0)
     while left < small + large:
         right = min(left + step, small + large)
         if count_interval(small, large, left, right, h) > 2:
-            return False
+            if refine_h is None:
+                return False
+            substep = (right - left) / 4
+            for j in range(4):
+                lo = left + j * substep
+                if count_interval(small, large, lo, lo + substep, refine_h) > 2:
+                    return False
         left = right
     return True
 
@@ -111,13 +117,17 @@ if __name__ == "__main__":
     parser.add_argument("--rival", type=F, default=F(379, 100))
     parser.add_argument("--h", type=F, default=F(1, 8))
     parser.add_argument("--step", type=F, default=F(1, 4))
+    parser.add_argument("--refine-h", type=F,
+                        help="retry inconclusive intervals in four parts at this smaller mesh size")
     parser.add_argument("--interval", type=F, nargs=2)
     args = parser.parse_args()
+    if args.refine_h is not None and (args.interval or not 0 < args.refine_h < args.h):
+        parser.error("--refine-h requires a sweep and a positive mesh smaller than --h")
     if args.interval:
         passed = count_interval(args.native, args.rival, *args.interval, args.h) <= 2
     else:
         if args.step <= 0:
             parser.error("step must be positive")
-        passed = certify(args.native, args.rival, args.step, args.h)
+        passed = certify(args.native, args.rival, args.step, args.h, args.refine_h)
     if not passed:
         raise SystemExit("grid did not exclude a third eigenvalue")
