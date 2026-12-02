@@ -1,0 +1,893 @@
+piece	polar_boxes	max_depth
+row 0 0 0	451	6
+row 0 0 1	522	6
+row 0 0 2	534	6
+row 0 0 3	571	6
+row 0 0 4	568	6
+row 0 0 5	555	6
+row 0 0 6	611	6
+row 0 0 7	563	6
+row 0 0 8	141	5
+row 0 0 9	11	4
+row 0 0 10	4	2
+row 0 0 11	1	1
+row 0 0 12	0	0
+row 0 0 13	0	0
+row 0 0 14	0	0
+row 0 0 15	0	0
+row 1 0	1	1
+row 1 1	6	3
+row 1 2	1013	6
+row 1 3	3637	7
+row 1 4	6734	7
+row 1 5	8815	7
+row 1 6 0	1627	7
+row 1 6 1	1641	8
+row 1 6 2	1737	8
+row 1 6 3	1821	8
+row 1 6 4	1880	8
+row 1 6 5	1962	8
+row 1 6 6	2069	8
+row 1 6 7	2180	8
+row 1 7 0	2290	8
+row 1 7 1	2370	8
+row 1 7 2	2490	8
+row 1 7 3	2595	8
+row 1 7 4	2714	8
+row 1 7 5	2749	8
+row 1 7 6	2769	8
+row 1 7 7	2828	8
+row 1 8 0	2847	8
+row 1 8 1	2846	8
+row 1 8 2	2830	8
+row 1 8 3	2820	8
+row 1 8 4	2815	8
+row 1 8 5	2869	8
+row 1 8 6	2904	8
+row 1 8 7	2942	8
+row 1 9 0	3066	8
+row 1 9 1	3298	8
+row 1 9 2	3417	8
+row 1 9 3	3407	8
+row 1 9 4	3410	8
+row 1 9 5	3425	8
+row 1 9 6	3084	8
+row 1 9 7	2331	8
+row 1 10	7377	8
+row 1 11	2642	6
+row 1 12	857	6
+row 1 13	130	5
+row 1 14	6	3
+row 2 0	4863	8
+row 3 0	3161	7
+row 4 0	3444	8
+row 5 0	11441	7
+row 6 0	11793	8
+row 7 0	5330	8
+row 8 0	3193	8
+row 9 0	1541	7
+row 10 0	1288	7
+row 11 0	4440	7
+row 12 0	6803	7
+row 13 0	3442	7
+row 14 0 0	4976	8
+row 14 0 1	5230	8
+row 14 0 2	5251	8
+row 14 0 3	5241	8
+row 14 0 4	5281	8
+row 14 0 5	5248	8
+row 14 0 6	5299	8
+row 14 0 7	5271	8
+row 14 1 0	5292	8
+row 14 1 1	5316	8
+row 14 1 2	5335	8
+row 14 1 3	5383	8
+row 14 1 4	5456	8
+row 14 1 5	5546	8
+row 14 1 6	5630	8
+row 14 1 7	5737	8
+row 14 2 0	5875	8
+row 14 2 1	5999	8
+row 14 2 2	6139	8
+row 14 2 3	6322	8
+row 14 2 4	6357	8
+row 14 2 5	5997	8
+row 14 2 6	5901	8
+row 14 2 7	5597	8
+row 14 3 0	5414	8
+row 14 3 1	5258	8
+row 14 3 2	5168	8
+row 14 3 3	5008	8
+row 14 3 4	4874	8
+row 14 3 5	4832	8
+row 14 3 6	4815	8
+row 14 3 7	4844	8
+row 14 4 0	4912	8
+row 14 4 1	4234	8
+row 14 4 2	3846	8
+row 14 4 3	3540	8
+row 14 4 4	3279	8
+row 14 4 5	3015	8
+row 14 4 6	2746	8
+row 14 4 7	2613	7
+row 14 5	14259	7
+row 14 6	7918	7
+row 14 7	4790	6
+row 14 8	3559	6
+row 14 9	3321	5
+row 14 10	1460	5
+row 14 11	208	4
+row 14 12	11	3
+row 15 0	2993	7
+row 16 0	2888	7
+row 17 0	3	2
+row 17 1	665	8
+row 17 2	9279	8
+row 17 3	16121	8
+row 17 4	22404	8
+row 17 5 0	4061	8
+row 17 5 1	4220	8
+row 17 5 2	4375	8
+row 17 5 3	4503	8
+row 17 5 4	4599	8
+row 17 5 5	4719	8
+row 17 5 6	4825	8
+row 17 5 7	4933	8
+row 17 6 0	2984	8
+row 17 6 1	3002	8
+row 17 6 2	3026	8
+row 17 6 3	3059	8
+row 17 6 4	3084	8
+row 17 6 5	3123	8
+row 17 6 6	3154	8
+row 17 6 7	3182	8
+row 17 6 8	3219	9
+row 17 6 9	3286	9
+row 17 6 10	3360	9
+row 17 6 11	3451	9
+row 17 6 12	3542	9
+row 17 6 13	3620	9
+row 17 6 14	3717	9
+row 17 6 15	3823	9
+row 17 7 0	6804	9
+row 17 7 1	7210	9
+row 17 7 2	7578	9
+row 17 7 3	7981	9
+row 17 7 4	8376	9
+row 17 7 5	8715	9
+row 17 7 6	8795	9
+row 17 7 7	7469	9
+row 17 8	29669	9
+row 17 9	10290	8
+row 17 10	4093	7
+row 17 11	2260	6
+row 17 12	1259	6
+row 17 13	387	6
+panel 0 0	9	3
+panel 1 0	11	3
+panel 2 0	17	3
+panel 3 0	24	3
+panel 4 0	27	4
+panel 5 0	35	4
+panel 6 0	43	4
+panel 7 0	62	4
+panel 8 0	83	4
+panel 9 0	99	5
+panel 10 0	166	5
+panel 11 0	495	6
+panel 12 0	132	6
+panel 12 1	138	6
+panel 12 2	159	6
+panel 12 3	165	6
+panel 13 0	296	6
+panel 13 1	300	6
+panel 13 2	309	6
+panel 13 3	316	6
+panel 14 0	151	5
+panel 14 1	158	5
+panel 14 2	158	5
+panel 14 3	164	5
+panel 15 0	147	5
+panel 15 1	146	5
+panel 15 2	139	5
+panel 15 3	149	6
+panel 16 0	84	5
+panel 16 1	87	5
+panel 16 2	88	6
+panel 16 3	92	6
+panel 16 4	94	6
+panel 16 5	99	6
+panel 16 6	99	6
+panel 16 7	99	6
+panel 17 0	271	6
+panel 17 1	270	6
+panel 17 2	263	6
+panel 17 3	252	6
+panel 17 4	263	6
+panel 17 5	257	6
+panel 17 6	268	6
+panel 17 7	261	6
+panel 18 0	206	6
+panel 18 1	218	7
+panel 18 2	231	7
+panel 18 3	262	7
+panel 18 4	300	7
+panel 18 5	328	7
+panel 18 6	366	7
+panel 18 7	411	8
+panel 19 0	225	7
+panel 19 1	226	8
+panel 19 2	242	8
+panel 19 3	258	8
+panel 19 4	272	8
+panel 19 5	283	8
+panel 19 6	296	8
+panel 19 7	309	8
+panel 19 8	334	8
+panel 19 9	336	8
+panel 19 10	342	8
+panel 19 11	352	8
+panel 19 12	359	8
+panel 19 13	370	8
+panel 19 14	391	8
+panel 19 15	410	8
+panel 19 16	425	9
+panel 19 17	443	9
+panel 19 18	482	9
+panel 19 19	508	9
+panel 19 20	554	9
+panel 19 21	595	9
+panel 19 22	645	10
+panel 19 23	760	10
+panel 20 0	845	9
+panel 20 1	859	9
+panel 20 2	870	9
+panel 20 3	871	9
+panel 20 4	892	9
+panel 20 5	920	9
+panel 20 6	940	9
+panel 20 7	945	9
+panel 20 8	957	9
+panel 20 9	979	9
+panel 20 10	971	9
+panel 20 11	982	9
+panel 20 12	997	9
+panel 20 13	996	9
+panel 20 14	990	9
+panel 20 15	988	9
+panel 20 16	964	9
+panel 20 17	977	9
+panel 20 18	963	9
+panel 20 19	927	9
+panel 20 20	926	9
+panel 20 21	945	9
+panel 20 22	928	9
+panel 20 23	939	9
+panel 21 0	2841	10
+panel 21 1	2621	9
+panel 21 2	2520	9
+panel 21 3	2285	9
+panel 21 4	2122	9
+panel 21 5	1970	9
+panel 21 6	1835	9
+panel 21 7	1725	9
+panel 22 0	4020	10
+panel 22 1	4349	10
+panel 22 2	3794	11
+panel 22 3	3742	10
+panel 22 4	3540	10
+panel 22 5	2987	10
+panel 22 6	2772	10
+panel 22 7	2547	10
+panel 23 0	2337	9
+panel 23 1	2209	9
+panel 23 2	2099	9
+panel 23 3	1913	9
+panel 23 4	1718	9
+panel 23 5	1583	9
+panel 23 6	1424	9
+panel 23 7	1316	9
+panel 24 0	4087	11
+panel 24 1	4381	11
+panel 24 2	4489	11
+panel 24 3	4008	12
+panel 24 4	3590	11
+panel 24 5	3285	10
+panel 24 6	3231	10
+panel 24 7	3301	10
+panel 25 0	1712	9
+panel 25 1	1611	9
+panel 25 2	1528	9
+panel 25 3	1457	9
+panel 25 4	1360	9
+panel 25 5	1226	9
+panel 25 6	1118	9
+panel 25 7	1002	9
+panel 26 0	793	10
+panel 26 1	812	10
+panel 26 2	781	10
+panel 26 3	805	10
+panel 26 4	729	10
+panel 26 5	742	10
+panel 26 6	759	10
+panel 26 7	711	9
+panel 26 8	709	9
+panel 26 9	694	9
+panel 26 10	697	9
+panel 26 11	690	9
+panel 26 12	698	9
+panel 26 13	711	9
+panel 26 14	674	9
+panel 26 15	663	9
+panel 26 16	661	9
+panel 26 17	666	9
+panel 26 18	645	9
+panel 26 19	629	9
+panel 26 20	623	9
+panel 26 21	624	9
+panel 26 22	629	9
+panel 26 23	594	9
+panel 27 0	1454	9
+panel 27 1	1373	9
+panel 27 2	1316	9
+panel 27 3	1202	9
+panel 27 4	1164	9
+panel 27 5	1029	9
+panel 27 6	976	9
+panel 27 7	940	9
+panel 28 0	587	9
+panel 28 1	594	9
+panel 28 2	594	9
+panel 28 3	589	9
+panel 28 4	581	9
+panel 28 5	574	9
+panel 28 6	546	9
+panel 28 7	547	9
+panel 28 8	559	9
+panel 28 9	557	9
+panel 28 10	532	9
+panel 28 11	532	9
+panel 28 12	527	9
+panel 28 13	495	9
+panel 28 14	493	9
+panel 28 15	487	9
+panel 28 16	470	9
+panel 28 17	481	9
+panel 28 18	479	9
+panel 28 19	468	9
+panel 28 20	439	9
+panel 28 21	434	9
+panel 28 22	432	9
+panel 28 23	407	9
+panel 29 0	1449	10
+panel 29 1	1406	10
+panel 29 2	1340	9
+panel 29 3	1321	9
+panel 30 0	1744	10
+panel 30 1	1622	10
+panel 30 2	1572	10
+panel 30 3	1580	10
+panel 31 0	2345	10
+panel 31 1	2267	9
+panel 31 2	2276	10
+panel 31 3	2201	10
+panel 32 0	474	9
+panel 32 1	473	9
+panel 32 2	461	9
+panel 32 3	425	9
+panel 33 0	1608	9
+panel 33 1	1544	9
+panel 33 2	1493	9
+panel 33 3	1462	9
+panel 34 0	3621	10
+panel 34 1	2648	10
+panel 34 2	2264	9
+panel 34 3	2157	9
+panel 35 0	1763	9
+panel 35 1	1780	9
+panel 35 2	1783	9
+panel 35 3	1947	10
+panel 36 0	451	9
+panel 36 1	447	9
+panel 36 2	428	9
+panel 36 3	414	9
+panel 37 0	2193	9
+panel 37 1	2289	9
+panel 37 2	2387	10
+panel 37 3	2877	10
+panel 38 0	1560	10
+panel 38 1	1680	10
+panel 38 2	1924	10
+panel 38 3	2126	10
+panel 39 0	1666	10
+panel 39 1	1751	10
+panel 39 2	1811	10
+panel 39 3	1939	11
+panel 40 0	2465	9
+panel 40 1	2529	9
+panel 40 2	2566	10
+panel 40 3	2649	10
+panel 41 0	125	9
+panel 41 1	128	9
+panel 41 2	126	9
+panel 41 3	125	9
+panel 41 4	131	9
+panel 41 5	132	9
+panel 41 6	136	9
+panel 41 7	133	9
+panel 41 8	133	9
+panel 41 9	131	9
+panel 41 10	134	9
+panel 41 11	132	9
+panel 41 12	128	9
+panel 41 13	128	9
+panel 41 14	129	9
+panel 41 15	132	9
+panel 41 16	127	9
+panel 41 17	130	9
+panel 41 18	129	9
+panel 41 19	129	9
+panel 41 20	126	9
+panel 41 21	125	9
+panel 41 22	125	9
+panel 41 23	127	9
+panel 42 0	1796	9
+panel 42 1	1733	9
+panel 42 2	1698	9
+panel 42 3	1715	9
+panel 43 0	1780	9
+panel 43 1	1710	9
+panel 43 2	1612	9
+panel 43 3	1652	9
+panel 44 0	1106	9
+panel 44 1	1064	9
+panel 44 2	1070	9
+panel 44 3	1043	9
+panel 45 0	372	9
+panel 45 1	401	9
+panel 45 2	371	9
+panel 45 3	414	9
+panel 46 0	1236	9
+panel 46 1	1212	9
+panel 46 2	1218	9
+panel 46 3	1360	9
+panel 47 0	334	9
+panel 47 1	342	9
+panel 47 2	330	9
+panel 47 3	337	9
+panel 48 0	895	9
+panel 48 1	895	9
+panel 48 2	870	9
+panel 48 3	873	9
+panel 49 0	1185	9
+panel 49 1	1127	9
+panel 49 2	1145	9
+panel 49 3	1156	9
+panel 50 0	1273	9
+panel 50 1	1195	9
+panel 50 2	1055	9
+panel 50 3	1035	9
+panel 51 0	196	8
+panel 51 1	200	8
+panel 51 2	188	8
+panel 51 3	184	8
+panel 52 0	898	8
+panel 52 1	859	8
+panel 52 2	833	8
+panel 52 3	857	9
+panel 53 0	504	8
+panel 53 1	504	8
+panel 53 2	501	8
+panel 53 3	519	8
+panel 54 0	502	8
+panel 54 1	519	8
+panel 54 2	510	8
+panel 54 3	517	8
+panel 55 0	993	9
+panel 55 1	1016	9
+panel 55 2	1051	9
+panel 55 3	1101	9
+panel 56 0	1047	9
+panel 56 1	1075	9
+panel 56 2	1114	9
+panel 56 3	1151	9
+panel 57 0	1126	9
+panel 57 1	1171	9
+panel 57 2	1222	9
+panel 57 3	1295	9
+panel 58 0	1505	9
+panel 58 1	1576	9
+panel 58 2	1650	9
+panel 58 3	1729	9
+panel 59 0	1879	9
+panel 59 1	1933	9
+panel 59 2	1990	9
+panel 59 3	2037	9
+panel 60 0	2097	9
+panel 60 1	2102	9
+panel 60 2	2106	9
+panel 60 3	2077	9
+panel 61 0	2016	9
+panel 61 1	1992	9
+panel 61 2	1991	9
+panel 61 3	1949	9
+panel 62 0	283	9
+panel 62 1	290	9
+panel 62 2	287	9
+panel 62 3	296	9
+panel 63 0	1506	9
+panel 63 1	1484	9
+panel 63 2	1437	9
+panel 63 3	1406	9
+panel 64 0	2083	9
+panel 64 1	2077	9
+panel 64 2	2009	9
+panel 64 3	1907	9
+panel 65 0	1053	9
+panel 65 1	985	9
+panel 65 2	946	9
+panel 65 3	914	9
+panel 66 0	588	9
+panel 66 1	605	9
+panel 66 2	613	9
+panel 66 3	629	9
+panel 67 0	1972	9
+panel 67 1	2096	9
+panel 67 2	2250	9
+panel 67 3	2379	9
+panel 68 0	430	9
+panel 68 1	425	9
+panel 68 2	420	9
+panel 68 3	426	9
+panel 68 4	427	9
+panel 68 5	431	9
+panel 68 6	432	9
+panel 68 7	416	9
+panel 69 0	940	9
+panel 69 1	934	9
+panel 69 2	935	9
+panel 69 3	931	9
+panel 69 4	937	9
+panel 69 5	919	9
+panel 69 6	925	9
+panel 69 7	914	9
+panel 70 0	1377	9
+panel 70 1	1399	9
+panel 70 2	1425	9
+panel 70 3	1439	9
+panel 70 4	1453	9
+panel 70 5	1458	10
+panel 70 6	1495	10
+panel 70 7	1509	10
+panel 71 0	1503	9
+panel 71 1	1500	9
+panel 71 2	1506	9
+panel 71 3	1480	9
+panel 71 4	1492	9
+panel 71 5	1488	9
+panel 71 6	1494	9
+panel 71 7	1493	9
+panel 72 0	333	9
+panel 72 1	333	9
+panel 72 2	331	9
+panel 72 3	321	9
+panel 72 4	326	9
+panel 72 5	318	9
+panel 72 6	323	9
+panel 72 7	319	9
+panel 73 0	1589	10
+panel 73 1	1615	10
+panel 73 2	1647	10
+panel 73 3	1693	10
+panel 73 4	1702	10
+panel 73 5	1740	10
+panel 73 6	1745	10
+panel 73 7	1762	10
+panel 74 0	2049	10
+panel 74 1	2059	10
+panel 74 2	2047	10
+panel 74 3	2030	10
+panel 74 4	2019	10
+panel 74 5	1994	10
+panel 74 6	1959	10
+panel 74 7	1945	10
+panel 75 0	2526	10
+panel 75 1	2544	10
+panel 75 2	2545	10
+panel 75 3	2550	10
+panel 75 4	2531	10
+panel 75 5	2526	10
+panel 75 6	2514	10
+panel 75 7	2495	10
+panel 76 0	2781	10
+panel 76 1	2781	10
+panel 76 2	2788	10
+panel 76 3	2775	10
+panel 76 4	2742	10
+panel 76 5	2738	10
+panel 76 6	2755	10
+panel 76 7	2706	10
+panel 77 0	2928	10
+panel 77 1	2865	10
+panel 77 2	2806	10
+panel 77 3	2763	10
+panel 77 4	2740	10
+panel 77 5	2676	10
+panel 77 6	2646	10
+panel 77 7	2633	10
+panel 78 0	3283	10
+panel 78 1	3219	10
+panel 78 2	3167	10
+panel 78 3	3115	10
+panel 78 4	3117	10
+panel 78 5	3128	10
+panel 78 6	3173	10
+panel 78 7	3222	10
+panel 79 0	4005	10
+panel 79 1	3898	10
+panel 79 2	3865	10
+panel 79 3	3833	10
+panel 79 4	3707	10
+panel 79 5	3598	10
+panel 79 6	3481	10
+panel 79 7	3432	10
+panel 80 0	3519	10
+panel 80 1	3529	10
+panel 80 2	3444	10
+panel 80 3	3354	10
+panel 80 4	3272	10
+panel 80 5	3246	10
+panel 80 6	3216	10
+panel 80 7	3205	10
+panel 81 0	4693	10
+panel 81 1	4602	10
+panel 81 2	4543	10
+panel 81 3	4534	10
+panel 81 4	4558	10
+panel 81 5	4616	10
+panel 81 6	4680	10
+panel 81 7	4782	10
+panel 82 0	5020	10
+panel 82 1	4976	10
+panel 82 2	4780	10
+panel 82 3	4594	10
+panel 82 4	4448	10
+panel 82 5	4344	10
+panel 82 6	4253	10
+panel 82 7	4200	10
+panel 83 0	5578	10
+panel 83 1	5639	10
+panel 83 2	5576	10
+panel 83 3	5502	10
+panel 83 4	5511	10
+panel 83 5	5592	10
+panel 83 6	5712	10
+panel 83 7	5881	10
+panel 84 0	5676	10
+panel 84 1	5554	10
+panel 84 2	5502	10
+panel 84 3	5514	10
+panel 84 4	5616	10
+panel 84 5	5568	10
+panel 84 6	5564	10
+panel 84 7	5637	10
+panel 85 0	9763	11
+panel 85 1	9609	11
+panel 85 2	10011	11
+panel 85 3	9967	11
+panel 85 4	9656	11
+panel 85 5	9352	11
+panel 85 6	8443	11
+panel 85 7	8077	11
+panel 86 0	10374	11
+panel 86 1	10422	11
+panel 86 2	10195	11
+panel 86 3	10405	11
+panel 86 4	10640	11
+panel 86 5	10422	11
+panel 86 6	10614	11
+panel 86 7	11127	11
+panel 87 0	9493	10
+panel 87 1	9393	10
+panel 87 2	9345	10
+panel 87 3	9277	10
+panel 87 4	9263	10
+panel 87 5	9279	10
+panel 87 6	9295	10
+panel 87 7	9535	10
+panel 88 0	15799	11
+panel 88 1	14342	11
+panel 88 2	12909	11
+panel 88 3	12230	11
+panel 88 4	12616	11
+panel 88 5	13515	11
+panel 88 6	14573	11
+panel 88 7	15157	11
+panel 89 0	9905	10
+panel 89 1	9961	10
+panel 89 2	10037	10
+panel 89 3	10129	10
+panel 89 4	10237	10
+panel 89 5	10364	10
+panel 89 6	10479	10
+panel 89 7	10661	10
+panel 90 0	9664	10
+panel 90 1	9591	10
+panel 90 2	9815	11
+panel 90 3	10357	11
+panel 90 4	11043	11
+panel 90 5	12212	11
+panel 90 6	13178	11
+panel 90 7	14406	11
+panel 91 0	1478	8
+panel 91 1	1489	8
+panel 91 2	1507	8
+panel 91 3	1525	8
+panel 91 4	1547	8
+panel 91 5	1558	8
+panel 91 6	1579	8
+panel 91 7	1596	8
+panel 92 0	1633	8
+panel 92 1	1654	8
+panel 92 2	1680	8
+panel 92 3	1704	8
+panel 92 4	1737	8
+panel 92 5	1773	8
+panel 92 6	1811	8
+panel 92 7	1829	8
+panel 93 0	1795	8
+panel 93 1	1834	8
+panel 93 2	1858	8
+panel 93 3	1906	8
+panel 93 4	1951	8
+panel 93 5	1997	8
+panel 93 6	2041	8
+panel 93 7	2082	8
+panel 94 0	2037	8
+panel 94 1	2086	8
+panel 94 2	2138	8
+panel 94 3	2181	8
+panel 94 4	2230	8
+panel 94 5	2281	8
+panel 94 6	2332	8
+panel 94 7	2384	8
+panel 95 0	2178	8
+panel 95 1	2246	8
+panel 95 2	2308	8
+panel 95 3	2364	8
+panel 95 4	2425	8
+panel 95 5	2495	9
+panel 95 6	2729	9
+panel 95 7	3053	9
+panel 96 0	2074	8
+panel 96 1	2179	8
+panel 96 2	2287	8
+panel 96 3	2383	8
+panel 96 4	2478	8
+panel 96 5	2512	8
+panel 96 6	2429	8
+panel 96 7	2488	8
+panel 97 0	1935	8
+panel 97 1	2007	8
+panel 97 2	2080	8
+panel 97 3	2160	9
+panel 97 4	2446	9
+panel 97 5	2730	9
+panel 97 6	3031	9
+panel 97 7	3297	9
+panel 98 0	1054	9
+panel 98 1	1059	9
+panel 98 2	1076	9
+panel 98 3	1091	9
+panel 98 4	1097	9
+panel 98 5	1107	9
+panel 98 6	1146	9
+panel 98 7	1167	9
+band 0 0	18	3
+band 1 0	17	3
+band 2 0	27	3
+band 3 0	33	3
+band 4 0	38	3
+band 5 0	70	4
+band 6 0	89	4
+band 7 0	98	4
+band 8 0	115	4
+band 9 0	127	4
+band 10 0	135	4
+band 11 0	192	5
+band 12 0	354	6
+band 13 0	131	6
+band 14 0	640	6
+band 15 0	311	5
+band 16 0	220	5
+band 17 0	108	5
+band 18 0	822	6
+band 19 0	539	6
+band 20 0	678	7
+band 21 0	3149	8
+band 22 0	2705	8
+band 23 0	2464	8
+band 24 0	1986	8
+band 25 0	2072	8
+band 26 0	1460	7
+band 27 0	1335	7
+band 28 0	944	7
+band 29 0	1005	7
+band 30 0	481	7
+band 31 0	484	7
+band 32 0	988	7
+band 33 0	276	7
+band 34 0	726	7
+band 35 0	991	7
+band 36 0	662	7
+band 37 0	192	6
+band 38 0	821	7
+band 39 0	462	7
+band 40 0	324	7
+band 41 0	680	7
+band 42 0	110	6
+band 43 0	562	6
+band 44 0	678	7
+band 45 0	580	7
+band 46 0	186	6
+band 47 0	651	7
+band 48 0	173	6
+band 49 0	466	6
+band 50 0	632	7
+band 51 0	621	7
+band 52 0	107	6
+band 53 0	540	6
+band 54 0	328	6
+band 55 0	324	6
+band 56 0	614	6
+band 57 0	613	6
+band 58 0	627	6
+band 59 0	630	7
+band 60 0	639	7
+band 61 0	657	7
+band 62 0	661	7
+band 63 0	123	6
+band 64 0	595	7
+band 65 0	629	6
+band 66 0	498	6
+band 67 0	201	6
+band 68 0	640	6
+band 69 0	206	6
+band 70 0	500	7
+band 71 0	720	7
+band 72 0	794	7
+band 73 0	154	7
+band 74 0	986	7
+band 75 0	1317	7
+band 76 0	1650	7
+band 77 0	1796	7
+band 78 0	1864	7
+band 79 0	1733	7
+band 80 0	2034	7
+band 81 0	2032	7
+band 82 0	1998	7
+band 83 0	1982	7
+band 84 0	1949	7
+band 85 0	1921	7
+band 86 0	1885	7
+band 87 0	1948	7
+band 88 0	1950	7
+band 89 0	1923	7
+band 90 0	1892	7
+band 91 0	1863	7
+band 92 0	1845	7
+band 93 0	1812	7
+band 94 0	1783	7
+band 95 0	1759	7
+band 96 0	1728	7
+band 97 0	1687	7
+band 98 0	1278	7
+band 99 0	374	7
+band 100 0	2984	8
+band 100 1	3011	8
+band 100 2	3061	8
+band 100 3	3104	8
+band 100 4	3157	8
+band 100 5	3197	8
+band 100 6	3253	8
+band 100 7	3310	8
