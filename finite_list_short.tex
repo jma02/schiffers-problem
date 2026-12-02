@@ -129,9 +129,9 @@ A matching solid cannot reach that circle, and inside it there is too little
 room for a chamber. Appendix~\ref{sec:setup-uniqueness} proves both claims.
 The way a competing wall bends restricts the angular mean of the measured
 wave. Checking these restrictions together gives uniqueness
-for any planar solid contained in a closed disk of radius \(2.25/k\)
+for any planar solid contained in a closed disk of radius \(2.26/k\)
 (Corollary~\ref{cor:polygon}). Since the wavelength is \(2\pi/k\),
-the largest such disk spans about \(0.716\) wavelengths across its diameter.
+the largest such disk spans about \(0.719\) wavelengths across its diameter.
 For a disk of radius \(2.367/k\), one wave still leaves at most two
 candidates (Appendix~\ref{sec:resonant-enclosure}). At every planar
 size the list also has a bound that can be given before measuring the
@@ -1270,9 +1270,9 @@ the limit. Both are strictly below \(0.983\).
 
 \section{What a supporting line tells us about a rival}\label{sec:polygon}
 
-\begin{corollary}[One-wave uniqueness through \(kR=2.25\)]\label{cor:polygon}
+\begin{corollary}[One-wave uniqueness through \(kR=2.26\)]\label{cor:polygon}
 Let a planar obstacle in the class of Theorem~\ref{thm:main} be contained in a
-closed disk of radius \(R\). If \(kR\le9/4\), its exact complex far field for
+closed disk of radius \(R\). If \(kR\le113/50\), its exact complex far field for
 any one prescribed incident plane wave determines it among all planar
 obstacles in that class. Only the true obstacle has a size restriction.
 \end{corollary}
@@ -1285,9 +1285,9 @@ At first contact the rival wall is tangent to the line and stays on its inner
 side. We first give the calculation at \(kR=2.15\) and count the modes
 in its polygon. Using both pressure phases and then fitting the slope and
 curvature of a comparison wall gives a fixed enclosure at \(kR=2.225\).
-At \(kR=2.25\) we can keep the same polygon. At each proposed wall
-contact, all the pressure readings must come from a wave with the same
-angular mean (Figure~\ref{fig:polygon}).
+At \(kR=2.26\) we move the comparison curve slightly forward along the
+incident direction. The enclosure in Figure~\ref{fig:polygon} works for
+every measurement at this radius.
 
 \paragraph{The field at first contact.}
 Suppose the supporting line leaves the true disk strictly on its inner
@@ -1312,29 +1312,55 @@ the normal and the tangent preserves the nonnegative sign.
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=.48cm,y=.48cm,font=\small,>=Stealth]
- % Centered spectral polygon of 237.
+ % Vertices of the two-mode polygon in 265-shifted-spectrum.py.
  \filldraw[fill=fluidwash,draw=fieldblue,very thick]
-     (-4.59412,-0.69638)--(-2.86488,-2.24725)--(-2.64133,-2.43879)--(-2.37500,-2.64828)--
-     (-2.12500,-2.82021)--(-1.87500,-2.96861)--(-1.62500,-3.09776)--(-1.37697,-3.20831)--
-     (-1.12767,-3.30423)--(-0.87700,-3.38692)--(-0.62442,-3.45810)--(-0.37148,-3.51846)--
-     (-0.12476,-3.56543)--(0.12513,-3.60120)--(0.37500,-3.62483)--(0.62589,-3.63614)--
-     (0.87564,-3.63484)--(1.12583,-3.62046)--(1.37500,-3.59244)--(1.62268,-3.55051)--
-     (1.86929,-3.49564)--(2.12408,-3.42780)--(2.37500,-3.35294)--(2.62383,-3.27206)--
-     (2.87272,-3.18558)--(3.12245,-3.09400)--(3.37500,-2.99725)--(3.62500,-2.89792)--
-     (3.87500,-2.79564)--(4.12500,-2.69082)--(4.37500,-2.58359)--(4.62500,-2.47358)--
-     (4.87500,-2.36007)--(5.12798,-2.23240)--(5.39299,-2.08336)--(5.65244,-1.90928)--
-     (5.70496,-1.85915)--(5.70496,1.85915)--(5.65244,1.90928)--(5.39299,2.08336)--
-     (5.12798,2.23240)--(4.87500,2.36007)--(4.62500,2.47358)--(4.37500,2.58359)--
-     (4.12500,2.69082)--(3.87500,2.79564)--(3.62500,2.89792)--(3.37500,2.99725)--
-     (3.12245,3.09400)--(2.87272,3.18558)--(2.62383,3.27206)--(2.37500,3.35294)--
-     (2.12408,3.42780)--(1.86929,3.49564)--(1.62268,3.55051)--(1.37500,3.59244)--
-     (1.12583,3.62046)--(0.87564,3.63484)--(0.62589,3.63614)--(0.37500,3.62483)--
-     (0.12513,3.60120)--(-0.12476,3.56543)--(-0.37148,3.51846)--(-0.62442,3.45810)--
-     (-0.87700,3.38692)--(-1.12767,3.30423)--(-1.37697,3.20831)--(-1.62500,3.09776)--
-     (-1.87500,2.96861)--(-2.12500,2.82021)--(-2.37500,2.64828)--(-2.64133,2.43879)--
-     (-2.86488,2.24725)--(-4.59412,0.69638)--cycle;
- \filldraw[fill=white,draw=black!65,dashed] (0,0) circle (2.25);
- \draw[->] (0,0)--(1.59099,1.59099) node[midway,above left]{\(2.25\)};
+     (-4.59412,-0.58428)--(-2.81250,-2.18212)--(-2.70312,-2.27823)--(-2.64062,-2.33229)--
+     (-2.56250,-2.39923)--(-2.46250,-2.48082)--(-2.40000,-2.53029)--(-2.31250,-2.59912)--
+     (-2.18750,-2.69126)--(-2.06250,-2.77723)--(-1.93750,-2.85731)--(-1.81250,-2.93151)--
+     (-1.68750,-3.00090)--(-1.56250,-3.06547)--(-1.43750,-3.12562)--(-1.31250,-3.18133)--
+     (-1.21875,-3.22018)--(-1.15625,-3.24514)--(-1.06250,-3.28121)--(-0.98438,-3.30905)--
+     (-0.92188,-3.33088)--(-0.81250,-3.36696)--(-0.70312,-3.40034)--(-0.64062,-3.41831)--
+     (-0.56250,-3.44033)--(-0.46250,-3.46636)--(-0.40000,-3.48183)--(-0.31250,-3.50271)--
+     (-0.24219,-3.51787)--(-0.17969,-3.53118)--(-0.06250,-3.55348)--(0.04688,-3.57173)--
+     (0.10938,-3.58105)--(0.18750,-3.59224)--(0.26562,-3.60153)--(0.32812,-3.60858)--
+     (0.43750,-3.61892)--(0.56250,-3.62765)--(0.63281,-3.63082)--(0.69531,-3.63345)--
+     (0.78125,-3.63518)--(0.84375,-3.63566)--(0.93750,-3.63517)--(1.06250,-3.63129)--
+     (1.18750,-3.62410)--(1.31250,-3.61353)--(1.43750,-3.59947)--(1.56250,-3.58186)--
+     (1.68750,-3.56070)--(1.75781,-3.54686)--(1.82031,-3.53435)--(1.93750,-3.50828)--
+     (2.04688,-3.48142)--(2.10938,-3.46500)--(2.18750,-3.44420)--(2.26562,-3.42213)--
+     (2.32812,-3.40422)--(2.43750,-3.37159)--(2.56250,-3.33263)--(2.63281,-3.30977)--
+     (2.69531,-3.28936)--(2.81250,-3.24994)--(2.93750,-3.20651)--(3.06250,-3.16183)--
+     (3.18750,-3.11599)--(3.31250,-3.06908)--(3.43750,-3.02120)--(3.56250,-2.97242)--
+     (3.68750,-2.92275)--(3.81250,-2.87235)--(3.93750,-2.82121)--(4.06250,-2.76944)--
+     (4.18750,-2.71703)--(4.31250,-2.66401)--(4.43750,-2.61039)--(4.56250,-2.55609)--
+     (4.68750,-2.50108)--(4.81250,-2.44521)--(4.93750,-2.38845)--(5.06250,-2.32853)--
+     (5.18750,-2.26544)--(5.31250,-2.19892)--(5.43750,-2.12862)--(5.56250,-2.05350)--
+     (5.67188,-1.98011)--(5.73047,-1.93748)--(5.74609,-1.92553)--(5.78998,-1.89141)--
+     (5.82996,-1.85519)--(5.82996,1.85519)--(5.78998,1.89141)--(5.74609,1.92553)--
+     (5.73047,1.93748)--(5.67188,1.98011)--(5.56250,2.05350)--(5.43750,2.12862)--
+     (5.31250,2.19892)--(5.18750,2.26544)--(5.06250,2.32853)--(4.93750,2.38845)--
+     (4.81250,2.44521)--(4.68750,2.50108)--(4.56250,2.55609)--(4.43750,2.61039)--
+     (4.31250,2.66401)--(4.18750,2.71703)--(4.06250,2.76944)--(3.93750,2.82121)--
+     (3.81250,2.87235)--(3.68750,2.92275)--(3.56250,2.97242)--(3.43750,3.02120)--
+     (3.31250,3.06908)--(3.18750,3.11599)--(3.06250,3.16183)--(2.93750,3.20651)--
+     (2.81250,3.24994)--(2.69531,3.28936)--(2.63281,3.30977)--(2.56250,3.33263)--
+     (2.43750,3.37159)--(2.32812,3.40422)--(2.26562,3.42213)--(2.18750,3.44420)--
+     (2.10938,3.46500)--(2.04688,3.48142)--(1.93750,3.50828)--(1.82031,3.53435)--
+     (1.75781,3.54686)--(1.68750,3.56070)--(1.56250,3.58186)--(1.43750,3.59947)--
+     (1.31250,3.61353)--(1.18750,3.62410)--(1.06250,3.63129)--(0.93750,3.63517)--
+     (0.84375,3.63566)--(0.78125,3.63518)--(0.69531,3.63345)--(0.63281,3.63082)--
+     (0.56250,3.62765)--(0.43750,3.61892)--(0.32812,3.60858)--(0.26562,3.60153)--
+     (0.18750,3.59224)--(0.10938,3.58105)--(0.04688,3.57173)--(-0.06250,3.55348)--
+     (-0.17969,3.53118)--(-0.24219,3.51787)--(-0.31250,3.50271)--(-0.40000,3.48183)--
+     (-0.46250,3.46636)--(-0.56250,3.44033)--(-0.64062,3.41831)--(-0.70312,3.40034)--
+     (-0.81250,3.36696)--(-0.92188,3.33088)--(-0.98438,3.30905)--(-1.06250,3.28121)--
+     (-1.15625,3.24514)--(-1.21875,3.22018)--(-1.31250,3.18133)--(-1.43750,3.12562)--
+     (-1.56250,3.06547)--(-1.68750,3.00090)--(-1.81250,2.93151)--(-1.93750,2.85731)--
+     (-2.06250,2.77723)--(-2.18750,2.69126)--(-2.31250,2.59912)--(-2.40000,2.53029)--
+     (-2.46250,2.48082)--(-2.56250,2.39923)--(-2.64062,2.33229)--(-2.70312,2.27823)--
+     (-2.81250,2.18212)--(-4.59412,0.58428)--cycle;
+ \filldraw[fill=white,draw=black!65,dashed] (0,0) circle (2.26);
+ \draw[->] (0,0)--(1.59806,1.59806) node[midway,above left]{\(2.26\)};
  \fill (0,0) circle (.07);
  \node at (0,-.85) {true disk};
  \node[fieldblue,font=\scriptsize] at (3.95,0) {enclosure};
@@ -1352,7 +1378,7 @@ the normal and the tangent preserves the nonnegative sign.
  \fill (0,0) circle (.09);
  \node at (0,-1.5){rival};
 \end{tikzpicture}
-\caption{Left, the dashed disk of radius \(2.25/k\) contains the true solid.
+\caption{Left, the dashed disk of radius \(2.26/k\) contains the true solid.
 The blue polygon contains every obstacle producing the same far field.
 It has room for only two Dirichlet modes through \(k^2\). Both are drawn
 to scale. Right, a supporting line
@@ -1541,7 +1567,7 @@ The verifier covers both ends of every panel. Its 1,376 spatial pieces
 close on 2,600,756 polar boxes. To count modes, move the start of the
 last bend from \(179/32\) to \(719/128\), which only raises the upper
 curve. Its tangents and their reflections give the unshifted polygon
-used in Figure~\ref{fig:polygon}. On a mesh of spacing \(1/24\), the 16,817
+used at \(kR=2.25\). On a mesh of spacing \(1/24\), the 16,817
 upper-half cells give at most two even modes and no odd modes through
 one. A disagreement would require three modes. The rational spline,
 verifier and counts for every piece accompany
@@ -1567,10 +1593,27 @@ inequalities exclude every possible mean throughout this range. Reflecting
 the entire experiment across the incident axis gives the lower bound
 \(y>-Y(x)\) as well.
 
-Both solids are therefore in the fixed polygon of Figure~\ref{fig:polygon}.
-The two-mode count already established for that polygon excludes a
-distinct rival. The interval calculations, including the infinite angular
-tail and the panel endpoints, are recorded in \texttt{261-native-radius.md}.
+Both solids are therefore in the centered polygon, which excludes a
+distinct rival through \(kR=2.25\) (\texttt{261-native-radius.md}).
+
+\paragraph{Moving the curve forward at \(kR=2.26\).}
+A rival can extend farther in the direction of travel as the true disk
+grows. Keep the left axial bound and move the right one forward by
+\(1/8\). Use the graph \(y=Y(x-1/8)\) on this longer interval. Its
+shape and curvature travel together. The graph sits higher near the
+forward tip and lower near the rear. The same curve applies to every
+possible angular mean. The preliminary enclosure and the extended axial
+bounds hold through \(kR=2.27\).
+
+The simultaneous energy inequalities now exclude every wall contact
+above this graph on 102 closed intervals. Reflection gives the lower
+wall. The native disk also fits between the axial bounds and inside
+all the tangent half-planes. The resulting polygon is the one drawn in
+Figure~\ref{fig:polygon}. Its spectral calculation uses 29,918 upper
+cells with spacing \(1/32\) and bounds the even and odd mode counts by
+two and zero, respectively. A chamber of disagreement would require
+three. The geometry and the physical and spectral verifiers are listed
+in \texttt{265-native-radius.md}.
 \end{proof}
 
 \Needspace{7\baselineskip}
@@ -1648,6 +1691,15 @@ it would again require three modes.
 
 \Needspace{9\baselineskip}
 \section{How far away could a matching rival lie?}\label{sec:resonant-enclosure}
+
+\paragraph{What a second obstacle would require through \(kR=2.27\).}
+At this radius the preliminary polygon \((69/64)Q\) contains every
+rival. Its Dirichlet spectrum has at most three modes through one
+(\texttt{262-envelope.py}). A chamber of disagreement would use all
+three. Its ground state lies below one, and the two independent real
+phases of the pressure are eigenfunctions at one. Thus its eigenvalues
+would have to satisfy \(\lambda_1<\lambda_2=\lambda_3=1<\lambda_4\).
+Double second eigenvalues do occur, for instance on a disk.
 
 \paragraph{At most two candidates through \(kR=2.367\).}
 Three distinct candidates would give two disjoint chambers of a single
