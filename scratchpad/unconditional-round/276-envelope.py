@@ -11,6 +11,8 @@ from importlib import import_module
 from pathlib import Path
 from unittest.mock import patch
 
+import numpy as np
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 old = import_module("262-envelope")
 axial = import_module("255-axial-caps")
@@ -32,6 +34,50 @@ def bank(a, i):
         pars = list(dict.fromkeys(tuple(row) for row in [*initial, *NEW_ROWS[str(i)]]))
     base = pair.lib.BASE_BANK(a, 0, 1)
     return pars, pair.lib.augment(a, tuple(v[:0] for v in base), pars)
+
+
+def axial_cell(cell, rear):
+    data = front.prepare(cell)
+    gram, linear = data[0]
+    if rear:
+        # A pressure-and-tangency multiplier is independent of curvature.
+        normal = gram[:, :4, :4].copy()
+        diagonal = np.arange(4)
+        normal[:, diagonal, diagonal] *= 1.001
+        candidate = np.concatenate(
+            [np.linalg.solve(normal, linear[:, :4]), np.zeros((len(linear), 2, 3))],
+            axis=1,
+        )
+        passed, charts = front.projective_test(data, candidate, (0.0, 1.0))
+        if passed:
+            return True, 1, charts
+        if max(cell[1] - cell[0], cell[3] - cell[2]) > F(1, 64):
+            return False, 0, charts
+
+    work = [(0.0, 1.0, 0)]
+    leaves = nodes = 0
+    while work:
+        lo, hi, depth = work.pop()
+        mid = (lo + hi) / 2
+        transfer = front.transfer(mid)
+        projected = transfer @ gram @ transfer.T
+        rhs = transfer @ linear
+        diagonal = np.arange(6)
+        for ridge in (0.02,) if depth < 3 else (0.02, 0.001, 1e-12):
+            normal = projected.copy()
+            normal[:, diagonal, diagonal] *= 1 + ridge
+            candidate = np.linalg.solve(normal, rhs)
+            passed, charts = front.projective_test(data, candidate, (lo, hi))
+            nodes += charts
+            if passed:
+                break
+        if passed:
+            leaves += 1
+        elif depth == 11:
+            return False, leaves, nodes
+        else:
+            work.extend([(mid, hi, depth + 1), (lo, mid, depth + 1)])
+    return True, leaves, nodes
 
 
 def project(a, i, cells):
@@ -80,6 +126,11 @@ def verify(task):
     physical.configure()
     polygon = physical.roof.poly
     outer = polygon.outer
+    expected = [
+        (u, v, SCALE * physical.roof.DILATION * h) for u, v, h in polygon.FACETS
+    ]
+    assert physical.wider_rows() == expected
+    assert all(h > 0 and h * h > a * a * (u * u + v * v) for u, v, h in expected)
     guards = polygon.grid.reflected(
         [
             outer.FINAL_RIGHT,
@@ -100,7 +151,13 @@ def verify(task):
         if raw:
             result = [[str(q) for q in z] for z in cells]
         else:
-            result = project(a, piece[1], cells)
+            if a == MAX_RADIUS and piece[1] in (0, 14):
+                with patch.object(
+                    front, "verify", lambda cell: axial_cell(cell, piece[1] == 0)
+                ):
+                    result = project(a, piece[1], cells)
+            else:
+                result = project(a, piece[1], cells)
     return [piece, boxes, depth, residual, result]
 
 

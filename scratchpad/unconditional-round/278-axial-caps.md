@@ -7,7 +7,7 @@ Normalize \(k=1\), center the native disk at the origin, and let its incident pl
 | \(57/25=2.28\) | \(x_L\) | \(48527/8192\) | \(x_R+7/32\) |
 | \(229/100=2.29\) | \(x_L\) | \(49295/8192\) | \(x_R+5/16\) |
 
-The preliminary polygon is already certified at 2.28, so the first slab holds unconditionally for every rival of a native obstacle in the prescribed disk. The 2.29 slab uses strict containment in \(W\) as a hypothesis. Both bounds cover contacts at arbitrary ordinates of the polygon and rivals with any number of components. A two-mode uniqueness argument also needs control of the transverse walls. [Preliminary enclosure at 2.28](276-envelope.md) · [Axial contact geometry](255-axial-caps.md) · [Earlier comparison at 2.27](264-axial-caps.md)
+The preliminary polygon is certified through 2.30, so each slab holds for every rival at its stated native radius. Both bounds cover contacts at arbitrary ordinates of the polygon and rivals with any number of components. A two-mode uniqueness argument also needs control of the transverse walls. [Preliminary enclosure through 2.30](276-envelope.md) · [Axial contact geometry](255-axial-caps.md) · [Earlier comparison at 2.27](264-axial-caps.md)
 
 ## Verifying the upper bounds
 
