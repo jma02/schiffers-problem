@@ -128,14 +128,16 @@ radius two, the scattered pressure is too weak to cancel the incoming wave.
 A matching solid cannot reach that circle, and inside it there is too little
 room for a chamber. Appendix~\ref{sec:setup-uniqueness} proves both claims.
 Using the way a competing wall bends at first contact gives uniqueness for any planar
-solid contained in a closed disk of radius \(2.22/k\)
+solid contained in a closed disk of radius \(2.221/k\)
 (Corollary~\ref{cor:polygon}). Since the wavelength is \(2\pi/k\),
 the largest such disk spans about \(0.707\) wavelengths across its diameter.
 For a disk of radius \(2.367/k\), one wave still leaves at most two
 candidates (Appendix~\ref{sec:resonant-enclosure}). At every planar
 size the list also has a bound that can be given before measuring the
 pattern. For \(A=\max(1,kR)\), its base-two logarithm is
-\(O(A^6/\log(2+A))\) (Corollary~\ref{cor:far-wall}).
+\(O(A^6/\log(2+A))\) (Corollary~\ref{cor:far-wall}). The number of
+connected candidates itself is \(O(A^2\log(2+A))\)
+(Corollary~\ref{cor:connected-traces}).
 
 We take \(D\) to be a nonempty compact set equal to the closure of its
 interior, with connected exterior. Locally the wall is a one-sided
@@ -1267,9 +1269,9 @@ the limit. Both are strictly below \(0.983\).
 
 \section{What a supporting line tells us about a rival}\label{sec:polygon}
 
-\begin{corollary}[One-wave uniqueness through \(kR=2.22\)]\label{cor:polygon}
+\begin{corollary}[One-wave uniqueness through \(kR=2.221\)]\label{cor:polygon}
 Let a planar obstacle in the class of Theorem~\ref{thm:main} be contained in a
-closed disk of radius \(R\). If \(kR\le111/50\), its exact complex far field for
+closed disk of radius \(R\). If \(kR\le2221/1000\), its exact complex far field for
 any one prescribed incident plane wave determines it among all planar
 obstacles in that class. Only the true obstacle has a size restriction.
 \end{corollary}
@@ -1281,7 +1283,7 @@ Slide a line toward it from infinity, with outward normal \(v\).
 At first contact the rival wall is tangent to the line and stays on its inner
 side. We first give the calculation at \(kR=2.15\) and count the modes
 in its polygon. Using both pressure phases and then fitting the slope and
-curvature of a comparison wall gives the final enclosure at \(kR=2.22\)
+curvature of a comparison wall gives the final enclosure at \(kR=2.221\)
 shown in Figure~\ref{fig:polygon}.
 
 \paragraph{The field at first contact.}
@@ -1329,8 +1331,8 @@ the normal and the tangent preserves the nonnegative sign.
      (-1.37695,3.20010)--(-1.62500,3.08878)--(-1.87500,2.95901)--(-2.12500,2.80960)--
      (-2.37500,2.63795)--(-2.63159,2.43594)--(-2.87500,2.23661)--(-3.10616,2.04315)--
      (-4.26929,1.05480)--(-4.59412,0.72998)--cycle;
- \filldraw[fill=white,draw=black!65,dashed] (0,0) circle (2.22);
- \draw[->] (0,0)--(1.5698,1.5698) node[midway,above left]{\(2.22\)};
+ \filldraw[fill=white,draw=black!65,dashed] (0,0) circle (2.221);
+ \draw[->] (0,0)--(1.5705,1.5705) node[midway,above left]{\(2.221\)};
  \fill (0,0) circle (.07);
  \node at (0,-.85) {true disk};
  \node[fieldblue,font=\scriptsize] at (3.95,0) {enclosure};
@@ -1348,7 +1350,7 @@ the normal and the tangent preserves the nonnegative sign.
  \fill (0,0) circle (.09);
  \node at (0,-1.5){rival};
 \end{tikzpicture}
-\caption{Left, the dashed disk of radius \(2.22/k\) contains the true
+\caption{Left, the dashed disk of radius \(2.221/k\) contains the true
 solid. The blue polygon encloses every possible rival and has room for only
 two Dirichlet modes through \(k^2\). Both shapes are drawn to scale.
 Right, a supporting line
@@ -1510,7 +1512,7 @@ on 1,071,941 polar boxes. The resulting polygon at \(kR=2.20\)
 has 37,174 upper-half cells at spacing \(1/36\). It admits at most two
 even modes and zero odd modes through one (\texttt{208-fitted-polygon.py}).
 
-\paragraph{A curved comparison wall at \(kR=2.22\).}
+\paragraph{A curved comparison wall at \(kR=2.221\).}
 Slide a concave graph \(y=Y(x)\) down toward the rival. At first contact
 a regular wall arc \(y=W(x)\) lies below the translated graph, with
 \(W'=Y'\) and \(W''\le Y''\). Where \(Y''<0\), this gives more information
@@ -1526,12 +1528,18 @@ than \(0.002\), while the second derivative changes from about
 \(-0.094\) to \(-0.132\). A rival touching here would have to turn
 more sharply. The calculation checks the whole graph and its
 reflection, including the short interval next to the front face.
-The supporting-face and curved-wall exclusions cover 2,084,934 polar
-boxes after the initial coarse bounds. The enclosing polygon admits at
-most two even modes and no odd modes through one on 16,904 upper-half
-cells. A distinct rival would require three modes.
-The rational spline, interval tests and spectral check can be replayed
-with \texttt{223-curved-refinement.py}.
+At \(2.221\) we retain the fitted reference curve \(S\) and use the
+lower graph
+\[
+ Y(x)=S(x)-(x-19/4)_+^2/16-(x-43/8)_+^2/8 .
+\]
+The two added bends tighten the test near the front of the obstacle.
+All 2,110,868 polar boxes close. The tangents of \(S\) still enclose
+both reflected graphs, so the same polygon has at most two even modes
+and no odd modes through one on 16,904 upper-half cells.
+A distinct rival would require three.
+The rational inputs, checker and counts for each piece are in
+\texttt{233-native-radius.py} and \texttt{233-replay.tsv}.
 \end{proof}
 
 \Needspace{7\baselineskip}
@@ -2022,5 +2030,82 @@ region of area of order \(m^3/\log m\)
 (\texttt{227-forward-cancellation.md}). An actual rival would need a
 wall of exactly zero pressure. Excluding such a wall at every size
 remains open.
+
+\clearpage
+\section{Counting connected rivals outside the true disk}\label{sec:connected-traces}
+
+\begin{corollary}\label{cor:connected-traces}
+Suppose the true planar obstacle fits in a disk of radius \(R\). Put
+\(A=\max(1,kR)\). At most \(C A^2\log(2+A)\) connected obstacles
+produce the measured pattern, for an absolute constant \(C\).
+Of these, at most \(C A^2\) fail to contain the true obstacle.
+The true obstacle may have several components.
+\end{corollary}
+
+A connected candidate has one closed wall. Take a circle of radius
+\(b\) around the true disk and a path from that circle to the far
+exterior. A candidate contained in the circle can be counted by the
+chamber argument. Every larger candidate leaves a trace of its wall
+on the circle or the path (Figure~\ref{fig:connected-traces}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
+ \begin{scope}
+  \fill[materialgray] (0,0) circle (.3);
+  \draw[thick,dashed] (0,0) circle (.85);
+  \draw[fieldblue,very thick] (.5,0) ellipse (.98 and .58);
+  \draw[->,black!65] (.32,1.18)--(.28,.81);
+  \node[anchor=south] at (.35,1.13) {reporting circle};
+  \node[fieldblue] at (.27,-1.14) {wall crosses the circle};
+ \end{scope}
+ \begin{scope}[xshift=5.1cm]
+  \fill[materialgray] (0,0) circle (.3);
+  \draw[thick,dashed] (0,0) circle (.85);
+  \draw[fieldblue,very thick] (0,0) ellipse (1.35 and 1.04);
+  \draw[->,thick] (.85,0)--(2.1,0) node[right]{path};
+  \filldraw[fill=white,draw=fieldblue,thick] (1.35,0) circle (.055);
+  \node[fieldblue] at (.2,-1.33) {wall surrounds the circle};
+ \end{scope}
+\end{tikzpicture}
+\caption{The gray disk contains the true obstacle. The two blue walls
+illustrate the alternatives for a larger connected rival. In either
+case the true total pressure vanishes on an open wall arc at the contact.}
+\label{fig:connected-traces}
+\end{figure}
+
+For the crossing case, follow the rival wall from a farthest point to
+its first contact with the circle. The fluid collar of this arc stays
+outside the true disk, so its field agrees there with the native field.
+In the surrounding case the fields agree on the entire exterior of
+the rival. A connected rival disjoint from the true disk would instead
+give an entire outgoing scattered wave by gluing the two exterior
+solutions, which is impossible for a sound-soft obstacle and a traveling
+plane.
+
+At a native zero of order \(q\), a real pressure component of that order
+has \(q\) possible smooth nodal lines. A wall chooses one line and one
+fluid side. Continuation of a shared patch determines its whole connected
+wall, so at most \(2q\) candidates can use that point. This is why
+counting zeros on one-dimensional traces suffices.
+
+In units with \(k=1\), take \(b\) of order \(A\). The small candidates
+cost \(O(b^2)\). To count the traces, connect radial segments by
+circles at successively doubled radii. The outgoing angular mean square
+decreases with radius. Analytic continuation and Jensen's formula bound
+the zeros in each inner annulus by its radius plus a logarithm of the
+ratio of the pressure bounds on neighboring circles. These logarithms
+telescope. On the far annuli one ray suffices for all of them, and a
+wall must have scattered modulus one on that ray. Counting these roots
+gives \(O(A^2\log(2+A))\) in total. The proof and a version using the
+measured circular mean square are in \texttt{236-connected-wall-count.md}.
+
+A candidate missing true material cannot surround the reporting circle.
+For these candidates the initial circle alone suffices. There one can bound
+each low angular coefficient by the measured wave norm on that very
+circle and control the higher orders by the native forcing estimate.
+The resulting zero count is \(O(A^2)\). In particular, at most
+\(1+C A^2\) members of the full list can be both connected and minimal
+under inclusion.
 
 \end{document}

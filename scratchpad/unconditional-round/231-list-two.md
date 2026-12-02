@@ -14,7 +14,7 @@ The spectral calculation at mesh \(1/18\) on 18,169 upper-half cells gives upper
 
 At this same radius a second candidate would have to be too large to fit into any disk of radius \(3.807/k\). The independent disk calculation checks 78 intervals of center separations. The rival also has two opposite supporting lines more than \(3.10/k\) from the true disk center along one of 28 tested axes. The branching calculation ends in 47 enclosures with at most two modes each. Both supporting lines remain more than \(2.40/k\) from the center for a whole interval of angles of length \(1/6\) radian. To reproduce these two calculations, add `--rival-radius` or `--opposite-supports` to the command below. [Disk comparison](221-two-disks.md) · [Opposite supports](219-opposite-supports.md)
 
-Five modes still leave room for one three-mode chamber. Excluding that chamber would prove one-wave uniqueness at this radius. The current radius for which one wave always suffices is \(2.22/k\). [One-wave certificate](223-curved-refinement.md)
+Five modes still leave room for one three-mode chamber. Excluding that chamber would prove one-wave uniqueness at this radius. One wave always suffices through \(2.221/k\). [One-wave certificate](233-native-radius.md)
 
 ~~~sh
 OPENBLAS_NUM_THREADS=1 uv run --offline --no-project --with-requirements requirements.txt python -IB scratchpad/unconditional-round/231-list-two.py --jobs 12
