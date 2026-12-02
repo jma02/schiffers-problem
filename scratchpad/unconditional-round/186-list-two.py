@@ -37,16 +37,16 @@ def rectangle():
 def certify():
     walls.wall.verify_constants()
     assert outer.certify_far_guard(RADIUS)
-    walls.certify_annulus(RADIUS, HORIZONTAL, ranked="adaptive")
     multipliers = tuple(sorted(set(jets.LAM) | set(map(F, (9, 11, 14, 18, 28, 36, 64)))))
     stages = [
         ([RIGHT, REAR], []),
+        ([HORIZONTAL], [RIGHT, REAR]),
         ([LEFT], [HORIZONTAL, REAR]),
         ([FRONT], [HORIZONTAL, RIGHT]),
         (MIDDLE, [HORIZONTAL, REAR, FRONT]),
         ([FINAL_RIGHT, FINAL_REAR], [HORIZONTAL, RIGHT, *MIDDLE]),
     ]
-    done = {HORIZONTAL}
+    done = set()
     for targets, previous in stages:
         assert set(previous) <= done
         guards = grid.reflected(previous)
