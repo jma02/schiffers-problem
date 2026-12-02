@@ -124,8 +124,9 @@ competitor is much larger or has several pieces. Outside the circle of
 radius two, the scattered pressure is too weak to cancel the incoming wave.
 A matching solid cannot reach that circle, and inside it there is too little
 room for a chamber. Appendix~\ref{sec:setup-uniqueness} proves both claims.
-The same reasoning gives uniqueness for any planar solid contained in a
-closed disk of radius \(1/k\) (Appendix~\ref{sec:shifted}).
+Using the tangent at a competing wall gives uniqueness for any planar
+solid contained in a closed disk of radius \(1.90/k\)
+(Corollary~\ref{cor:polygon}).
 
 We take \(D\) to be a nonempty compact set equal to the closure of its
 interior, with connected exterior. Locally the wall is a one-sided
@@ -1249,5 +1250,120 @@ If the true obstacle touches the unit circle, apply the same bounds to
 at \(x/t\) and wavenumber \(t\). Exterior Dirichlet scattering depends
 continuously on positive wavenumber, so the same upper bounds hold in
 the limit. Both are strictly below \(0.983\).
+\end{proof}
+
+\section{Using the tangent at a competing wall}\label{sec:polygon}
+
+\begin{corollary}[One-wave uniqueness through \(kR=1.90\)]\label{cor:polygon}
+Let a planar obstacle in the class of Theorem~\ref{thm:main} be contained
+in a closed disk of radius \(R\). If \(kR\le 19/10\), its exact complex far
+field for any one prescribed incident plane wave determines it among all
+planar obstacles in that class. Only the true obstacle has a size restriction.
+\end{corollary}
+
+\begin{proof}
+Use \(k=1\), center the disk at the origin and write the incident wave as
+\(e^{ix}\) in coordinates \(X=(x,y)\). Take a direction \(v\) and push a
+line perpendicular to \(v\) toward a rival from infinity. At first contact
+the rival wall is tangent to that line. If the contact lies beyond the true
+disk, the true field \(U\) is analytic there and vanishes on the rival wall
+nearby. Indeed the exterior side of the local wall graph connects to the
+open half-plane beyond the supporting line, where the fields agree by
+Rellich's lemma. Consequently at first contact both \(U\) and
+\(\partial_\tau U\) must vanish, with \(\tau=(v_y,-v_x)\).
+
+For every true obstacle in the radius-\(1.90\) disk the estimate below
+excludes such contacts in the six closed half-planes outside the sides
+of the polygon
+\[
+ P=\bigl\{(x,y):\ \tfrac12 x+|y|<5,\quad
+            -\tfrac14 x+|y|<3,\quad -\tfrac12 x+|y|<25/8\bigr\}.
+\]
+Every matching solid lies strictly inside \(P\). It is enough to check
+the three upper half-planes. Reflecting any experiment across the incident
+axis gives the other three with the same bounds.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=.5cm,y=.5cm,font=\small,>=Stealth]
+  \filldraw[fill=fluidwash,draw=fieldblue,very thick]
+    (-6.25,0)--(-.5,2.875)--(2.66667,3.66667)--(10,0)
+    --(2.66667,-3.66667)--(-.5,-2.875)--cycle;
+  \filldraw[fill=white,draw=black!75,dashed] (0,0) circle (1.9);
+  \fill (0,0) circle (.06);
+  \draw[->] (0,0)--(1.3435,1.3435) node[midway,above left]{\(1.90\)};
+  \draw[->] (-9,0)--(-6.7,0) node[midway,above]{wave};
+  \node[fieldblue] at (4.4,0){\(P\)};
+\end{tikzpicture}
+\caption{The true solid fits in the dashed disk. Any rival reaching or
+crossing a side of the polygon would need a first contact with a parallel
+line on or beyond that side. The six half-plane tests exclude every such
+contact. The drawing shows the certified polygon to scale.}
+\label{fig:polygon}
+\end{figure}
+
+If the two solids differ, one has a nonempty bounded component of its
+exterior outside the closure of their common unbounded exterior (interchange
+the solids if necessary). This component is contained in \(P\), since the
+whole exterior of the polygon is common fluid connected to infinity.
+The total field on it has zero boundary trace. The argument of
+Lemma~\ref{lem:cost} supplies two independent real Dirichlet eigenfunctions
+at one and a lower ground state. Thus a rival would require
+\(\lambda_3(P)\le1\). The second check below gives \(\lambda_3(P)>1\).
+
+\paragraph{Checking for wall contacts.}
+Apply the completed square of Appendix~\ref{sec:shifted} to
+\(lU+z\partial_\tau U\), where \(l,z\) are any complex numbers. Put
+\(\beta=\tau\cdot e_r,\ \eta=\tau\cdot e_\theta,\ w_0=1,\ w_n=2\)
+for \(n\ge1\), and use \(q_n,T_0,H_n\) from Appendix~\ref{sec:setup-uniqueness}
+at \(a=1.90\). Define
+\[
+ R_n=lH_n(r)+z\beta H_n'(r),\qquad B_n=z\eta nH_n(r)/r .
+\]
+The functional lies in a complex disk of center \(M\) and radius \(V\),
+where
+\begin{align*}
+ M&=(l+iz\tau_x)e^{ix}-\frac{\lambda+i}{2}
+ \sum_{n\ge0} w_n q_n i^n\bigl(R_n\cos(n\theta)-B_n\sin(n\theta)\bigr),\\
+ V^2&=\frac{1+\lambda^2}{4}T_0\sum_{n\ge0} w_nq_n(|R_n|^2+|B_n|^2).
+\end{align*}
+Indeed the evaluation and the derivative act on the same Fourier
+coefficients. Adding the squared moduli of the multipliers for \(n\) and
+\(-n\) cancels the angular cross term. The energy comparison applies since
+\(J_0(t)\ge1-t^2/4>0\) for \(0\le t\le1.90\).
+
+One choice with \(|M|>V\) throughout a box excludes a contact everywhere
+in it. For \(r<2.5\) all six exterior half-planes are empty. For \(r\ge32\)
+the scalar estimate gives \(|U-e^{ix}|<0.840\). Between those radii an
+interval computation covers the full angle circle, bisecting the radial
+and angular intervals when necessary. It tests orders through 16 directly.
+The higher orders obey the geometric tail estimates of
+Appendix~\ref{sec:setup-uniqueness}, with the extra polynomial factors in
+\(n/r\) from the derivative also summed. All remaining boxes passed after
+at most nine subdivisions. The choices of \(l,z,\lambda\) can vary by box.
+The verified bounds hold uniformly over the true obstacle. Thus dilation
+as in Appendix~\ref{sec:shifted}, now with convergence of the first exterior
+derivatives as well, includes an obstacle touching its enclosing circle.
+
+\paragraph{Checking the spectrum.}
+Extend a Dirichlet test function \(u\) on \(P\) by zero. Let \(m_i\) be
+its averages on squares of side \(h=1/8\). The Neumann Poincar\'e
+inequality on each square and Jensen's inequality for translations give
+\[
+ \|u\|_2^2-h^2\sum_i|m_i|^2\le\frac{h^2}{\pi^2}\|\nabla u\|_2^2,\qquad
+ \sum_{i,\,j=1,2}|m_{i+e_j}-m_i|^2\le\|\nabla u\|_2^2 ,
+\]
+where the second sum is over all cells and the two coordinate steps.
+On a subspace of Rayleigh quotient at most one, averaging is therefore
+injective. Its image has quotient at most \(h^2/(1-h^2/9)\) for the
+grid matrix with diagonal four and entry minus one at adjacent cells.
+Including every square that can meet \(P\) gives 4,236 cells. The matrix
+has at most two eigenvalues below or equal to this threshold. The
+check uses a dyadic triangular factorization at a slightly larger shift.
+Its diagonal has two negative entries, and integer arithmetic bounds its
+residual norm by less than the difference between the shifts. This proves
+the asserted continuum count. The reproduction scripts are
+\texttt{165-wall-support.py} and \texttt{163-grid.py} in
+\texttt{scratchpad/unconditional-round/}.
 \end{proof}
 \end{document}

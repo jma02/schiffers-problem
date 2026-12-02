@@ -41,10 +41,10 @@ If the measured field has a real quadrature extending through the hidden region,
 Every bounded chamber needed by the finite-list argument requires scattered intensity above any fixed fraction of the incident intensity. At half intensity the integrated excess exceeds \(|C|/72\), uniformly over all chambers \(C\). A proposed pair can also be tested by matching its normal derivative across every exposed patch, allowing different physical continuations in trapped pockets. [Uniform intensity bound and best plane fit](uniform-excess-at-every-subunit-intensity.md) · [Half-intensity proof](a-universal-half-intensity-gap-for-one-wave.md) · [Exact test for a proposed rival](one-wave-conormal-test-on-every-exposed-patch.md) · [Planar contour count](winding-on-small-level-contours-and-the-finite-list.md)
 
 **One prescribed wave identifies every planar sound-soft obstacle contained
-in a closed disk of radius \(1/k\).** Only the true obstacle has a size
-restriction. Moving the comparison disk downstream gives a bound below one
-on the scattered amplitude throughout its exterior. This improves the
-concentric-disk threshold of \(0.92/k\). [Proof and exact certificate](unconditional-round/161-shifted-enclosure.md) · [Concentric-disk estimate](quantitative-trace.md)
+in a closed disk of radius \(1.90/k\).** Only the true obstacle has a size
+restriction. Testing the pressure together with its tangential derivative at
+a rival wall confines all candidates to a polygon with at most two Dirichlet
+eigenvalues below or equal to the squared wavenumber. [Proof and reproducible bounds](unconditional-round/165-wall-support.md) · [Pressure-only rectangle at 1.36](unconditional-round/164-rectangle.md) · [Shifted disk at 1](unconditional-round/161-shifted-enclosure.md)
 
 **One-wave uniqueness for generic references:** fix any single \(k,d\)
 in advance. In every dimension \(N\ge2\), a residual set of nonempty
@@ -647,7 +647,7 @@ Experiment 33 removes that core entirely throughout \(0<ka\le1\).
 | Planar hard reference whose exterior Neumann arcs (common gradient lines of \(\Re u,\Im u\)) enclose no bounded region; rival arbitrary hard | The rival lies inside the reference. For the disk this plus two interior conditions gives uniqueness; numerically all hold for \(ka\le10\), certified only for \(ka\le1\). [Neumann arcs](neumann-arcs.md) |
 | Hard reference in \(N=2,3\) with no relatively open analytic boundary patch; \(k<k_0(D)\); rival arbitrary hard | **Every** prescribed direction identifies it with one wave. Explicit class, not residual; \(k_0\) depends on \(D\). [Low-frequency identification](low-frequency-identification.md) |
 | 3D soft reference with \(k\,\operatorname{cap}(\bar D)/(4\pi)\le1/6\); rival arbitrary soft | One prescribed wave suffices with no diameter bound, even on the reference. [Capacity proof](capacity-control.md) |
-| Planar sound-soft reference in a closed disk of radius \(R\) with \(kR\le1\), arbitrary admissible soft rival | One prescribed wave suffices. [Proof and exact certificate](unconditional-round/161-shifted-enclosure.md) · [Earlier 0.92 estimate](quantitative-trace.md) |
+| Planar sound-soft reference in a closed disk of radius \(R\) with \(kR\le1.90\), arbitrary admissible soft rival | One prescribed wave suffices. [Proof and certificates](unconditional-round/165-wall-support.md) · [Earlier 0.92 estimate](quantitative-trace.md) |
 | The reference is a 2D soft disk, \(0<ka<j_{1,1}=3.8317\); rival arbitrary soft | One prescribed wave identifies it; computer-assisted (no exterior zeros, then \(\lambda_2\) monotonicity). [Soft disk](soft-disk-2d.md) |
 | 3D soft reference in sufficiently dilute balls of radii \(a\), \(ka\le1/10\); rival arbitrary soft | One prescribed wave suffices with no total capacity or component-count restriction. [Coupled estimate](cluster-enclosure.md) |
 | A known regular \(p\)-parameter shape family | Almost every preselected \(2p+1\) incidence/observation pairs distinguish the entire family, for either condition. Not every prescribed list. [Dimension argument](finite-models.md) |
