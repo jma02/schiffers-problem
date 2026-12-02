@@ -126,10 +126,10 @@ radius two, the scattered pressure is too weak to cancel the incoming wave.
 A matching solid cannot reach that circle, and inside it there is too little
 room for a chamber. Appendix~\ref{sec:setup-uniqueness} proves both claims.
 Using the way a competing wall bends at first contact gives uniqueness for any planar
-solid contained in a closed disk of radius \(2.195/k\)
+solid contained in a closed disk of radius \(2.20/k\)
 (Corollary~\ref{cor:polygon}). Since the wavelength is \(2\pi/k\),
-the largest such disk spans about \(0.699\) wavelengths across its diameter.
-For a disk of radius \(2.355/k\), one wave still leaves at most two
+the largest such disk spans about \(0.700\) wavelengths across its diameter.
+For a disk of radius \(2.36/k\), one wave still leaves at most two
 candidates (Appendix~\ref{sec:resonant-enclosure}). At every planar
 size the list also has a bound that can be given before measuring the
 pattern. Its base-two logarithm is at most a constant times
@@ -1265,9 +1265,9 @@ the limit. Both are strictly below \(0.983\).
 
 \section{What a supporting line tells us about a rival}\label{sec:polygon}
 
-\begin{corollary}[One-wave uniqueness through \(kR=2.195\)]\label{cor:polygon}
+\begin{corollary}[One-wave uniqueness through \(kR=2.20\)]\label{cor:polygon}
 Let a planar obstacle in the class of Theorem~\ref{thm:main} be contained in a
-closed disk of radius \(R\). If \(kR\le439/200\), its exact complex far field for
+closed disk of radius \(R\). If \(kR\le11/5\), its exact complex far field for
 any one prescribed incident plane wave determines it among all planar
 obstacles in that class. Only the true obstacle has a size restriction.
 \end{corollary}
@@ -1279,7 +1279,7 @@ Slide a line toward it from infinity, with outward normal \(v\).
 At first contact the rival wall is tangent to the line and stays on its inner
 side. We first give the calculation at \(kR=2.15\) and count the modes
 in its polygon. Using both pressure phases gives the polygon in Figure~\ref{fig:polygon}.
-We then retain the lowest angular coefficient as a variable to reach \(kR=2.195\).
+We then retain the lowest angular coefficient as a variable and adjust the polygon to reach \(kR=2.20\).
 
 \paragraph{The field at first contact.}
 Suppose the supporting line leaves the true disk strictly on its inner
@@ -1305,21 +1305,21 @@ the normal and the tangent preserves the nonnegative sign.
 \centering
 \begin{tikzpicture}[x=.48cm,y=.48cm,font=\small,>=Stealth]
  \filldraw[fill=fluidwash,draw=fieldblue,very thick]
-     (-4.37500,-0.75781)--(-2.81250,-2.32031)--(-2.37500,-2.64844)--(-2.25000,-2.73438)--
-     (-2.12500,-2.81250)--(-1.75000,-3.02344)--(-1.55000,-3.12344)--(-0.75000,-3.39844)--
-     (-0.31250,-3.52148)--(0.08333,-3.58333)--(0.62500,-3.61719)--(1.00000,-3.61719)--
-     (1.62500,-3.53906)--(1.87500,-3.49219)--(2.37500,-3.36719)--(4.00000,-2.85938)--
-     (5.48438,-2.30273)--(5.48438,2.30273)--(4.00000,2.85938)--(2.37500,3.36719)--
-     (1.87500,3.49219)--(1.62500,3.53906)--(1.00000,3.61719)--(0.62500,3.61719)--
-     (0.08333,3.58333)--(-0.31250,3.52148)--(-0.75000,3.39844)--(-1.55000,3.12344)--
-     (-1.75000,3.02344)--(-2.12500,2.81250)--(-2.25000,2.73438)--(-2.37500,2.64844)--
-     (-2.81250,2.32031)--(-4.37500,0.75781)--cycle;
+     (-4.39062,-0.74219)--(-2.81250,-2.32031)--(-2.37500,-2.64844)--(-2.25000,-2.73438)--
+     (-2.09375,-2.83203)--(-1.78125,-3.00781)--(-1.55000,-3.12344)--(-0.75000,-3.39844)--
+     (-0.31250,-3.52148)--(0.12500,-3.58984)--(0.64062,-3.62207)--(0.96875,-3.62207)--
+     (1.15625,-3.60449)--(1.51562,-3.55957)--(1.87500,-3.49219)--(2.25000,-3.39844)--
+     (4.12500,-2.81250)--(5.48438,-2.30273)--(5.48438,2.30273)--(4.12500,2.81250)--
+     (2.25000,3.39844)--(1.87500,3.49219)--(1.51562,3.55957)--(1.15625,3.60449)--
+     (0.96875,3.62207)--(0.64062,3.62207)--(0.12500,3.58984)--(-0.31250,3.52148)--
+     (-0.75000,3.39844)--(-1.55000,3.12344)--(-1.78125,3.00781)--(-2.09375,2.83203)--
+     (-2.25000,2.73438)--(-2.37500,2.64844)--(-2.81250,2.32031)--(-4.39062,0.74219)--cycle;
  \fill[fieldblue!16] (0,0)--(5.48438,-2.30273)--(5.48438,2.30273)--cycle;
  \draw[fieldblue,densely dashed] (0,0)--(6.33,-2.658);
  \draw[fieldblue,densely dashed] (0,0)--(6.33,2.658);
  \draw[fieldblue,ultra thick] (5.48438,-2.30273)--(5.48438,2.30273);
- \filldraw[fill=white,draw=black!65,dashed] (0,0) circle (2.195);
- \draw[->] (0,0)--(1.5521,1.5521) node[midway,above left]{\(2.195\)};
+ \filldraw[fill=white,draw=black!65,dashed] (0,0) circle (2.20);
+ \draw[->] (0,0)--(1.5556,1.5556) node[midway,above left]{\(2.20\)};
  \fill (0,0) circle (.07);
  \node[fieldblue] at (3.82,0) {cone};
  \draw[->] (-7.2,0)--(-5,0) node[midway,above]{wave};
@@ -1333,7 +1333,7 @@ the normal and the tangent preserves the nonnegative sign.
  \fill (0,0) circle (.09);
  \node at (0,-1.5){rival};
 \end{tikzpicture}
-\caption{Left, the disk at \(kR=2.195\) and the certified enclosure of every rival,
+\caption{Left, the disk at \(kR=2.20\) and the certified enclosure of every rival,
 to scale. When the polygon expands about the center, its right face can
 touch a rival only between the two dashed rays. Right, a possible first contact.
 With the outward normal pointing up, the height of the wall has a local
@@ -1487,10 +1487,12 @@ by coefficients affine in the two free coordinates and add them to the
 energy inequality. The result is a quadratic polynomial in those
 coordinates. A verified positive definite matrix for that polynomial
 excludes every value of the angular mean at once. Applying this test
-at \(kR=2.195\) closes all 73 pieces, including the final trim,
-with 759,782 polar boxes in total. The polygon is
-unchanged, so the verified count of at most two modes still applies
-(\texttt{208-conditional-monopole.py}).
+on the preceding polygon gives uniqueness through \(kR=2.195\).
+At \(kR=2.20\) we move seven supporting lines and retain 24 positive
+angular orders in the new test. The certificate closes all 165 pieces
+on 1,071,941 polar boxes. The revised polygon in Figure~\ref{fig:polygon}
+has 37,174 upper-half cells at spacing \(1/36\). It admits at most two
+even modes and zero odd modes through one (\texttt{208-fitted-polygon.py}).
 \end{proof}
 
 \Needspace{7\baselineskip}
@@ -1569,22 +1571,22 @@ it would again require three modes.
 \Needspace{9\baselineskip}
 \section{How far away could a matching rival lie?}\label{sec:resonant-enclosure}
 
-\paragraph{At most two candidates through \(kR=2.355\).}
+\paragraph{At most two candidates through \(kR=2.36\).}
 Three distinct candidates would give two disjoint chambers of a single
 field. Each chamber contributes three independent trial functions
 (Lemma~\ref{lem:cost}), so an enclosure with at most five modes through
-one suffices. At \(kR=2.355\), the contact test puts every candidate
+one suffices. At \(kR=2.36\), the contact test puts every candidate
 inside a polygon given by seven upper or axial supporting lines and their
-reflections. The verifier checked 652,904 polar boxes. The spectral count
-on 10,919 upper-half cells of width \(1/14\) gives at most three even and
-two odd modes (\texttt{212-list-two.py}). Five modes actually fit. A
-smaller polygon inside this one already admits five trial functions whose
-span has Rayleigh quotient strictly below one
-(\texttt{207-inner-modes.py}). To rule out the last rival we must therefore
+reflections. The verifier checked 833,941 polar boxes. The spectral count
+on 14,246 upper-half cells of width \(1/16\) gives at most three even and
+two odd modes (\texttt{214-list-two.py}). Five modes actually fit. A scaled copy of a
+previous polygon lies inside this one and admits five trial functions whose
+span has Rayleigh quotient strictly below \(0.912\)
+(\texttt{207-inner-modes.py}, \texttt{214-list-two.py}). To rule out the last rival we must therefore
 use more information about its wall or the measured field.
 
 A second candidate must also be too large to fit in \emph{any} disk of
-radius \(3.80/k\). Two enclosing disks with scaled radii \(2.355\) and
+radius \(3.80/k\). Two enclosing disks with scaled radii \(2.36\) and
 \(3.80\) have at most two modes in their union for every center separation
 up to tangency. A disagreement would require three. When the disks are
 disjoint, either field continues the other across its disk, giving an

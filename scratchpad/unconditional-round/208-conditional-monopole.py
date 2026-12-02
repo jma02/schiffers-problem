@@ -64,7 +64,12 @@ def bank(a, nx, ny):
     key = f"{nx:g},{ny:g}"
     with Path(__file__).with_name("208-weights.json").open() as file:
         trained = json.load(file)
-    for group in ("base", "higher") if a > F(219, 100) else ("base",):
+    groups = ["base"]
+    if a > F(219, 100):
+        groups.append("higher")
+    if w.wall.ORDER == 24:
+        groups.append("fitted")
+    for group in groups:
         params.extend(
             (l / 32, e / 256, k / 16) for l, e, k in trained[group].get(key, ())
         )
@@ -378,9 +383,12 @@ def excludes(a, facet, ri, ti, nr, nt):
 
 
 def certify_support(a, facet, guards):
+    ordinary = polygon.walls
     nx, ny, cap = facet
     assert F(cap) > 0 and F(cap) ** 2 > F(25, 4) * (F(nx) ** 2 + F(ny) ** 2)
-    scalar, _ = w.trace.trace_data(a, w.jets.LAM, radius=F(5, 2), order=w.wall.ORDER)
+    scalar, _ = ordinary.trace.trace_data(
+        a, ordinary.jets.LAM, radius=F(5, 2), order=ordinary.wall.ORDER
+    )
     nr, nt = 64, 128
     ri, ti = np.indices((nr, nt)).reshape(2, -1)
     if not ny:
@@ -388,17 +396,21 @@ def certify_support(a, facet, guards):
         ri, ti = ri[selected], ti[selected]
     extra = polygon.extra_weights(tuple(map(F, facet)))
     for depth in range(15):
-        keep = w.wall.geometry(ri, ti, nr, nt, nx, ny).hi >= cap
+        keep = ordinary.wall.geometry(ri, ti, nr, nt, nx, ny).hi >= cap
         for gx, gy, h in guards:
-            keep &= w.wall.geometry(ri, ti, nr, nt, gx, gy).lo < h
+            keep &= ordinary.wall.geometry(ri, ti, nr, nt, gx, gy).lo < h
         ri, ti = ri[keep], ti[keep]
         assert len(ri) <= 1_000_000
         remain = []
         for j in range(0, len(ri), 512):
             rr, tt = ri[j : j + 512], ti[j : j + 512]
-            ix = np.flatnonzero(~w.jets.certify_boxes(a, scalar, facet, rr, tt, nr, nt))
+            ix = np.flatnonzero(
+                ~ordinary.jets.certify_boxes(a, scalar, facet, rr, tt, nr, nt)
+            )
             if len(ix) and depth >= 4:
-                ix = ix[~w.test(a, facet, rr[ix], tt[ix], nr, nt, "square", extra)]
+                ix = ix[
+                    ~ordinary.test(a, facet, rr[ix], tt[ix], nr, nt, "square", extra)
+                ]
             if len(ix) and depth >= 7:
                 ix = ix[~excludes(a, facet, rr[ix], tt[ix], nr, nt)]
             remain.extend(j + ix)
