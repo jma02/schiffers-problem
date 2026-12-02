@@ -1,0 +1,4 @@
+panel	part	parts	left	right	max_offset	spatial_leaves	curvature_leaves	projective_nodes	min_offset
+68	0	1	2	17/8	523/1024	84	426	104184	1/16
+98	0	1	11/2	179/32	889/1024	315	2763	379310	1/16
+104	0	1	47503/8192	47759/8192	249/256	182	1369	152518	7/32
