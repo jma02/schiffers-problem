@@ -1,0 +1,385 @@
+piece	boxes	maximum_depth
+wide 0 0 0	263	5
+wide 0 0 1	304	5
+wide 0 0 2	331	5
+wide 0 0 3	338	5
+wide 0 0 4	339	5
+wide 0 0 5	345	5
+wide 0 0 6	334	5
+wide 0 0 7	371	5
+wide 0 0 8	161	5
+wide 0 0 9	11	4
+wide 0 0 10	4	2
+wide 0 0 11	1	1
+wide 0 0 12	0	0
+wide 0 0 13	0	0
+wide 0 0 14	0	0
+wide 0 0 15	0	0
+wide 1 0	1	1
+wide 1 1	4	2
+wide 1 2	266	5
+wide 1 3	1217	6
+wide 1 4	2361	6
+wide 1 5	3729	7
+wide 1 6 0	848	7
+wide 1 6 1	894	7
+wide 1 6 2	926	7
+wide 1 6 3	982	7
+wide 1 6 4	1064	7
+wide 1 6 5	1138	7
+wide 1 6 6	1172	7
+wide 1 6 7	1199	7
+wide 1 7 0	1226	7
+wide 1 7 1	1257	7
+wide 1 7 2	1282	7
+wide 1 7 3	1307	7
+wide 1 7 4	1327	7
+wide 1 7 5	1349	7
+wide 1 7 6	1365	7
+wide 1 7 7	1395	7
+wide 1 8 0	1416	7
+wide 1 8 1	1443	7
+wide 1 8 2	1462	7
+wide 1 8 3	1496	7
+wide 1 8 4	1535	8
+wide 1 8 5	1560	8
+wide 1 8 6	1613	8
+wide 1 8 7	1678	8
+wide 1 9 0	1692	8
+wide 1 9 1	1706	8
+wide 1 9 2	1713	8
+wide 1 9 3	1707	8
+wide 1 9 4	1737	8
+wide 1 9 5	1767	8
+wide 1 9 6	1785	8
+wide 1 9 7	1804	7
+wide 1 10	8594	7
+wide 1 11	3020	6
+wide 1 12	1029	6
+wide 1 13	130	5
+wide 1 14	6	3
+wide 2 0	1678	7
+wide 3 0	1566	6
+wide 4 0	1300	6
+wide 5 0	4806	7
+wide 6 0	5105	7
+wide 7 0	1870	7
+wide 8 0	1448	6
+wide 9 0	712	6
+wide 10 0	613	6
+wide 11 0	1911	6
+wide 12 0	3302	6
+wide 13 0	1512	6
+wide 14 0 0	4756	8
+wide 14 0 1	4985	8
+wide 14 0 2	5039	8
+wide 14 0 3	5009	8
+wide 14 0 4	5053	8
+wide 14 0 5	5072	8
+wide 14 0 6	5041	8
+wide 14 0 7	5039	8
+wide 14 1 0	5068	8
+wide 14 1 1	5100	8
+wide 14 1 2	5144	8
+wide 14 1 3	5157	8
+wide 14 1 4	5194	8
+wide 14 1 5	5228	8
+wide 14 1 6	5266	8
+wide 14 1 7	5297	8
+wide 14 2 0	5344	8
+wide 14 2 1	5362	8
+wide 14 2 2	5424	9
+wide 14 2 3	6471	9
+wide 14 2 4	6841	9
+wide 14 2 5	6992	9
+wide 14 2 6	6962	9
+wide 14 2 7	6920	9
+wide 14 3 0	7041	9
+wide 14 3 1	6988	9
+wide 14 3 2	6462	9
+wide 14 3 3	5156	9
+wide 14 3 4	4665	9
+wide 14 3 5	4157	9
+wide 14 3 6	3849	8
+wide 14 3 7	3689	8
+wide 14 4 0	3506	8
+wide 14 4 1	3315	8
+wide 14 4 2	3126	8
+wide 14 4 3	2916	8
+wide 14 4 4	2696	8
+wide 14 4 5	2474	8
+wide 14 4 6	2220	8
+wide 14 4 7	2069	7
+wide 14 5	10580	7
+wide 14 6	6101	7
+wide 14 7	3859	6
+wide 14 8	3083	5
+wide 14 9	3019	5
+wide 14 10	1659	5
+wide 14 11	219	5
+wide 14 12	12	4
+wide 15 0	2020	6
+wide 16 0	1454	6
+wide 17 0	1	1
+wide 17 1	8	4
+wide 17 2	2048	7
+wide 17 3	6513	7
+wide 17 4	9596	7
+wide 17 5 0	1866	7
+wide 17 5 1	1897	7
+wide 17 5 2	1932	8
+wide 17 5 3	1998	8
+wide 17 5 4	2098	8
+wide 17 5 5	2204	8
+wide 17 5 6	2337	8
+wide 17 5 7	2461	8
+wide 17 6 0	1595	8
+wide 17 6 1	1620	8
+wide 17 6 2	1657	8
+wide 17 6 3	1699	8
+wide 17 6 4	1737	8
+wide 17 6 5	1780	8
+wide 17 6 6	1813	8
+wide 17 6 7	1832	8
+wide 17 6 8	1872	8
+wide 17 6 9	1911	8
+wide 17 6 10	1918	8
+wide 17 6 11	1948	8
+wide 17 6 12	1974	8
+wide 17 6 13	2017	8
+wide 17 6 14	2037	8
+wide 17 6 15	2103	8
+wide 17 7 0	3567	8
+wide 17 7 1	3699	8
+wide 17 7 2	3841	8
+wide 17 7 3	3960	8
+wide 17 7 4	4076	8
+wide 17 7 5	4230	8
+wide 17 7 6	4331	8
+wide 17 7 7	4461	8
+wide 17 8	30566	8
+wide 17 9	14183	8
+wide 17 10	5043	7
+wide 17 11	2530	6
+wide 17 12	1496	6
+wide 17 13	432	6
+graph 0 0	20	3
+graph 1 0	19	3
+graph 2 0	29	3
+graph 3 0	34	3
+graph 4 0	56	4
+graph 5 0	78	4
+graph 6 0	80	4
+graph 7 0	87	4
+graph 8 0	110	5
+graph 9 0	124	5
+graph 10 0	205	5
+graph 11 0	694	6
+graph 12 0	1162	7
+graph 13 0	425	7
+graph 14 0	360	7
+graph 14 1	527	7
+graph 14 2	889	7
+graph 14 3	1229	8
+graph 15 0	241	6
+graph 15 1	384	6
+graph 15 2	463	6
+graph 15 3	476	6
+graph 16 0	385	6
+graph 16 1	373	6
+graph 16 2	359	6
+graph 16 3	348	6
+fringe 0 0	46	3
+fringe 1 0	36	3
+fringe 2 0	65	3
+fringe 3 0	70	3
+fringe 4 0	129	4
+fringe 5 0	174	4
+fringe 6 0	171	4
+fringe 7 0	217	5
+fringe 8 0	219	5
+fringe 9 0	175	4
+fringe 10 0	222	5
+fringe 11 0	602	6
+fringe 12 0	732	6
+fringe 13 0	471	6
+fringe 14 0	446	6
+fringe 14 1	443	6
+fringe 14 2	446	7
+fringe 14 3	608	7
+fringe 15 0	194	5
+fringe 15 1	184	5
+fringe 15 2	245	6
+fringe 15 3	332	6
+fringe 16 0	286	6
+fringe 16 1	337	6
+fringe 16 2	363	6
+fringe 16 3	373	6
+fringe 17 0	219	6
+fringe 17 1	223	6
+fringe 17 2	224	6
+fringe 17 3	223	6
+fringe 18 0	463	6
+fringe 18 1	468	6
+fringe 18 2	469	6
+fringe 18 3	462	6
+fringe 19 0	652	7
+fringe 19 1	643	7
+fringe 19 2	623	7
+fringe 19 3	613	7
+fringe 21 0	5783	10
+fringe 21 1	2553	9
+fringe 21 2	2055	8
+fringe 21 3	1668	8
+fringe 22 0	1349	8
+fringe 22 1	1121	8
+fringe 22 2	914	8
+fringe 22 3	773	8
+fringe 23 0	792	8
+fringe 23 1	739	7
+fringe 23 2	693	7
+fringe 23 3	637	7
+fringe 24 0	633	7
+fringe 24 1	584	7
+fringe 24 2	573	7
+fringe 24 3	528	7
+fringe 25 0	644	7
+fringe 25 1	638	7
+fringe 25 2	603	7
+fringe 25 3	611	7
+fringe 26 0	530	7
+fringe 26 1	486	7
+fringe 26 2	453	7
+fringe 26 3	463	7
+fringe 27 0	501	7
+fringe 27 1	504	7
+fringe 27 2	485	7
+fringe 27 3	452	7
+fringe 28 0	400	7
+fringe 28 1	367	7
+fringe 28 2	366	7
+fringe 28 3	350	7
+fringe 29 0	405	7
+fringe 29 1	428	7
+fringe 29 2	407	7
+fringe 29 3	404	7
+fringe 30 0	241	7
+fringe 30 1	247	7
+fringe 30 2	242	7
+fringe 30 3	253	7
+fringe 31 0	267	7
+fringe 31 1	260	7
+fringe 31 2	260	7
+fringe 31 3	262	7
+fringe 32 0	489	7
+fringe 32 1	475	7
+fringe 32 2	475	7
+fringe 32 3	470	7
+fringe 33 0	185	7
+fringe 33 1	186	7
+fringe 33 2	183	7
+fringe 33 3	183	7
+fringe 34 0	439	8
+fringe 34 1	430	7
+fringe 34 2	422	7
+fringe 34 3	427	7
+fringe 35 0	1001	8
+fringe 35 1	901	8
+fringe 35 2	763	8
+fringe 35 3	674	8
+fringe 36 0	1264	9
+fringe 36 1	823	9
+fringe 36 2	711	8
+fringe 36 3	641	8
+fringe 37 0	262	8
+fringe 37 1	249	8
+fringe 37 2	243	8
+fringe 37 3	239	8
+fringe 38 0	1614	8
+fringe 38 1	1538	8
+fringe 38 2	1390	8
+fringe 38 3	1228	8
+fringe 39 0	1229	9
+fringe 39 1	997	9
+fringe 39 2	928	8
+fringe 39 3	825	8
+fringe 40 0	572	8
+fringe 40 1	516	8
+fringe 40 2	487	8
+fringe 40 3	438	8
+fringe 41 0	903	7
+fringe 41 1	887	7
+fringe 41 2	885	7
+fringe 41 3	853	7
+fringe 42 0	164	7
+fringe 42 1	164	7
+fringe 42 2	163	7
+fringe 42 3	163	7
+fringe 43 0	552	7
+fringe 43 1	502	7
+fringe 43 2	481	7
+fringe 43 3	482	7
+fringe 44 0	752	7
+fringe 44 1	703	7
+fringe 44 2	634	7
+fringe 44 3	593	7
+fringe 45 0	544	7
+fringe 45 1	520	7
+fringe 45 2	513	7
+fringe 45 3	504	7
+fringe 46 0	166	7
+fringe 46 1	189	7
+fringe 46 2	167	7
+fringe 46 3	196	7
+fringe 47 0	594	7
+fringe 47 1	555	7
+fringe 47 2	528	7
+fringe 47 3	612	7
+fringe 48 0	119	7
+fringe 48 1	115	7
+fringe 48 2	107	7
+fringe 48 3	107	7
+fringe 49 0	292	7
+fringe 49 1	277	7
+fringe 49 2	262	7
+fringe 49 3	302	7
+fringe 50 0	330	7
+fringe 50 1	341	7
+fringe 50 2	353	7
+fringe 50 3	356	7
+fringe 51 0	416	7
+fringe 51 1	422	7
+fringe 51 2	406	7
+fringe 51 3	428	7
+fringe 52 0	101	7
+fringe 52 1	92	7
+fringe 52 2	102	7
+fringe 52 3	86	6
+fringe 53 0	280	7
+fringe 53 1	288	7
+fringe 53 2	287	7
+fringe 53 3	294	7
+fringe 54 0	196	6
+fringe 54 1	184	6
+fringe 54 2	190	6
+fringe 54 3	186	6
+fringe 55 0	188	6
+fringe 55 1	191	6
+fringe 55 2	183	6
+fringe 55 3	186	6
+fringe 56 0	322	6
+fringe 56 1	307	6
+fringe 56 2	316	6
+fringe 56 3	319	6
+fringe 57 0	310	6
+fringe 57 1	309	6
+fringe 57 2	307	6
+fringe 57 3	310	6
+fringe 58 0	276	6
+fringe 58 1	297	6
+fringe 58 2	287	6
+fringe 58 3	296	6
+fringe 59 0	292	6
+fringe 59 1	293	6
+fringe 59 2	311	6
+fringe 59 3	298	6
