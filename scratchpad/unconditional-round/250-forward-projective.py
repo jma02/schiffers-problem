@@ -194,9 +194,12 @@ def projective_test(data, V, endpoints):
         cost = paired.enclose(*paired.product(paired.transpose(product), product))
         linear = paired.enclose(*paired.product(paired.transpose(paired.bounds(W)), D))
         norm = Iv(np.zeros((len(ROWS), 3)))
-        for i, growth in enumerate((1, 2, 4, 2)):
+        separate = tails.get("primitive_weights")
+        for i, growth in enumerate((1, 2, 4, 2) if separate is None else separate):
             norm = norm + Iv(Cx(W[:, 2*i], W[:, 2*i+1]).absup()) * growth
-        norm = norm*tails[2, 4].sqrt() + bank[10][:, None]*Iv([1, 0, 0])*tails[0, 0].sqrt()
+        if separate is None:
+            norm = norm*tails[2, 4].sqrt()
+        norm = norm + bank[10][:, None]*Iv([1, 0, 0])*tails[0, 0].sqrt()
         H = M + linear + Iv(linear.lo.swapaxes(-1, -2), linear.hi.swapaxes(-1, -2)) - cost
         H = H - 3*bank[9][:, None, None]*Iv(identity)*norm.sqr()[:, None, :]
         H = common_coordinates(H, bank[0])
