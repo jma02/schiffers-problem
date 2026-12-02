@@ -127,10 +127,11 @@ competitor is much larger or has several pieces. Outside the circle of
 radius two, the scattered pressure is too weak to cancel the incoming wave.
 A matching solid cannot reach that circle, and inside it there is too little
 room for a chamber. Appendix~\ref{sec:setup-uniqueness} proves both claims.
-Using the way a competing wall bends at first contact gives uniqueness for any planar
-solid contained in a closed disk of radius \(2.225/k\)
+The way a competing wall bends, together with the difference between
+what receivers above and below the incident axis hear, gives uniqueness
+for any planar solid contained in a closed disk of radius \(2.23/k\)
 (Corollary~\ref{cor:polygon}). Since the wavelength is \(2\pi/k\),
-the largest such disk spans about \(0.708\) wavelengths across its diameter.
+the largest such disk spans about \(0.710\) wavelengths across its diameter.
 For a disk of radius \(2.367/k\), one wave still leaves at most two
 candidates (Appendix~\ref{sec:resonant-enclosure}). At every planar
 size the list also has a bound that can be given before measuring the
@@ -1269,9 +1270,9 @@ the limit. Both are strictly below \(0.983\).
 
 \section{What a supporting line tells us about a rival}\label{sec:polygon}
 
-\begin{corollary}[One-wave uniqueness through \(kR=2.225\)]\label{cor:polygon}
+\begin{corollary}[One-wave uniqueness through \(kR=2.23\)]\label{cor:polygon}
 Let a planar obstacle in the class of Theorem~\ref{thm:main} be contained in a
-closed disk of radius \(R\). If \(kR\le89/40\), its exact complex far field for
+closed disk of radius \(R\). If \(kR\le223/100\), its exact complex far field for
 any one prescribed incident plane wave determines it among all planar
 obstacles in that class. Only the true obstacle has a size restriction.
 \end{corollary}
@@ -1283,8 +1284,9 @@ Slide a line toward it from infinity, with outward normal \(v\).
 At first contact the rival wall is tangent to the line and stays on its inner
 side. We first give the calculation at \(kR=2.15\) and count the modes
 in its polygon. Using both pressure phases and then fitting the slope and
-curvature of a comparison wall gives the final enclosure at \(kR=2.225\)
-shown in Figure~\ref{fig:polygon}.
+curvature of a comparison wall gives a fixed enclosure at \(kR=2.225\).
+At \(kR=2.23\) the measured pattern tells us whether to shift the same
+enclosure up or down, as in Figure~\ref{fig:polygon}.
 
 \paragraph{The field at first contact.}
 Suppose the supporting line leaves the true disk strictly on its inner
@@ -1309,8 +1311,8 @@ the normal and the tangent preserves the nonnegative sign.
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=.48cm,y=.48cm,font=\small,>=Stealth]
- % Vertices of the spectral polygon in 237-native-radius.py, rounded for display.
- \filldraw[fill=fluidwash,draw=fieldblue,very thick]
+ % Spectral polygon of 237, shown in the upward placement of 245.
+ \filldraw[shift={(0,.0625)},fill=fluidwash,draw=fieldblue,very thick]
      (-4.59412,-0.69638)--(-2.86488,-2.24725)--(-2.64133,-2.43879)--(-2.37500,-2.64828)--
      (-2.12500,-2.82021)--(-1.87500,-2.96861)--(-1.62500,-3.09776)--(-1.37697,-3.20831)--
      (-1.12767,-3.30423)--(-0.87700,-3.38692)--(-0.62442,-3.45810)--(-0.37148,-3.51846)--
@@ -1330,8 +1332,8 @@ the normal and the tangent preserves the nonnegative sign.
      (-0.87700,3.38692)--(-1.12767,3.30423)--(-1.37697,3.20831)--(-1.62500,3.09776)--
      (-1.87500,2.96861)--(-2.12500,2.82021)--(-2.37500,2.64828)--(-2.64133,2.43879)--
      (-2.86488,2.24725)--(-4.59412,0.69638)--cycle;
- \filldraw[fill=white,draw=black!65,dashed] (0,0) circle (2.225);
- \draw[->] (0,0)--(1.57331,1.57331) node[midway,above left]{\(2.225\)};
+ \filldraw[fill=white,draw=black!65,dashed] (0,0) circle (2.23);
+ \draw[->] (0,0)--(1.57685,1.57685) node[midway,above left]{\(2.23\)};
  \fill (0,0) circle (.07);
  \node at (0,-.85) {true disk};
  \node[fieldblue,font=\scriptsize] at (3.95,0) {enclosure};
@@ -1349,9 +1351,10 @@ the normal and the tangent preserves the nonnegative sign.
  \fill (0,0) circle (.09);
  \node at (0,-1.5){rival};
 \end{tikzpicture}
-\caption{Left, the dashed disk of radius \(2.225/k\) contains the true
-solid. The blue polygon encloses every possible rival and has room for only
-two Dirichlet modes through \(k^2\). Both shapes are drawn to scale.
+\caption{Left, the dashed disk of radius \(2.23/k\) contains the true solid.
+The blue polygon has room for only two Dirichlet modes through \(k^2\).
+The data select which placement contains every rival. The figure shows
+the upward shift of \(1/(16k)\), drawn to scale.
 Right, a supporting line
 (dashed) and a curved support (blue) at a wall point. To stay below
 the blue curve, the rival must bend inward at least as fast there.}
@@ -1537,12 +1540,44 @@ The last bend controls contact through the right face of \(Q\).
 The verifier covers both ends of every panel. Its 1,376 spatial pieces
 close on 2,600,756 polar boxes. To count modes, move the start of the
 last bend from \(179/32\) to \(719/128\), which only raises the upper
-curve. Its tangents and their reflections give the polygon drawn in
-Figure~\ref{fig:polygon}. On a mesh of spacing \(1/24\), the 16,817
+curve. Its tangents and their reflections give the unshifted polygon
+used in Figure~\ref{fig:polygon}. On a mesh of spacing \(1/24\), the 16,817
 upper-half cells give at most two even modes and no odd modes through
 one. A disagreement would require three modes. The rational spline,
 verifier and counts for every piece accompany
 \texttt{237-native-radius.py} and \texttt{237-replay.tsv}.
+
+\paragraph{Choosing the placement from the measurement at \(kR=2.23\).}
+A single polygon need not work in the same position for every measurement.
+Keep the graph \(Y\) above and put \(d=1/16\).
+The unsigned contact test first confines every rival between
+\(-Y(x)-d\) and \(Y(x)+d\), with the same two axial bounds as before.
+There is room to move one of these walls inward by \(2d\) if the
+measured wave tells us which side to choose.
+
+Write \(s_n\) for the coefficient of \(H_n^{(1)}(r)\sin(n\theta)\)
+in the outgoing field centered on the true disk. The far field determines
+these complex numbers. Reflection across the horizontal axis changes
+the sign of every \(s_n\) and preserves the incident plane wave.
+The signed contact test uses one fixed real linear combination \(L\) of
+the real and imaginary parts of \(s_1,\ldots,s_7\). For \(L\le0\), it
+excludes a rival touching any upper graph between \(Y-d\) and \(Y+d\)
+from below at a maximum of \(y-Y(x)\). To check the sign, the verifier
+adds a nonnegative multiple of \(L\) to the native energy inequality.
+At a proposed contact the three wall equations still vanish. Completing
+squares and checking positivity excludes their simultaneous satisfaction.
+The weights, the bounds on the unused angular orders and the
+curvature checks are given in \texttt{242-odd-sign.py} and its proof note.
+
+Thus if \(L\le0\) the rival fits between \(-Y-d\) and \(Y-d\).
+If \(L\ge0\), reflect the experiment to obtain the enclosure between
+\(-Y+d\) and \(Y+d\). Both placements contain the true disk, since
+even the inward-shifted tangent lines have distance greater than \(5/2\)
+from its center. The enclosing polygon moves by the same amount and its
+Dirichlet eigenvalues are unchanged by translation. The bounded chamber
+of a disagreement would supply three modes where at most two fit.
+The unsigned verifier is \texttt{245-translated-enclosure.py}.
+The signed run covered 447,376 polar boxes across 404 subpanels.
 \end{proof}
 
 \Needspace{7\baselineskip}
