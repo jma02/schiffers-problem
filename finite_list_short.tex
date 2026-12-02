@@ -128,15 +128,15 @@ radius two, the scattered pressure is too weak to cancel the incoming wave.
 A matching solid cannot reach that circle, and inside it there is too little
 room for a chamber. Appendix~\ref{sec:setup-uniqueness} proves both claims.
 Using the way a competing wall bends at first contact gives uniqueness for any planar
-solid contained in a closed disk of radius \(2.221/k\)
+solid contained in a closed disk of radius \(2.225/k\)
 (Corollary~\ref{cor:polygon}). Since the wavelength is \(2\pi/k\),
-the largest such disk spans about \(0.707\) wavelengths across its diameter.
+the largest such disk spans about \(0.708\) wavelengths across its diameter.
 For a disk of radius \(2.367/k\), one wave still leaves at most two
 candidates (Appendix~\ref{sec:resonant-enclosure}). At every planar
 size the list also has a bound that can be given before measuring the
 pattern. For \(A=\max(1,kR)\), its base-two logarithm is
-\(O(A^6/\log(2+A))\) (Corollary~\ref{cor:far-wall}). The number of
-connected candidates itself is \(O(A^2\log(2+A))\)
+\(O(A^5)\) (Corollary~\ref{cor:far-wall}). The number of
+connected candidates itself is \(O(A^2)\)
 (Corollary~\ref{cor:connected-traces}).
 
 We take \(D\) to be a nonempty compact set equal to the closure of its
@@ -1269,9 +1269,9 @@ the limit. Both are strictly below \(0.983\).
 
 \section{What a supporting line tells us about a rival}\label{sec:polygon}
 
-\begin{corollary}[One-wave uniqueness through \(kR=2.221\)]\label{cor:polygon}
+\begin{corollary}[One-wave uniqueness through \(kR=2.225\)]\label{cor:polygon}
 Let a planar obstacle in the class of Theorem~\ref{thm:main} be contained in a
-closed disk of radius \(R\). If \(kR\le2221/1000\), its exact complex far field for
+closed disk of radius \(R\). If \(kR\le89/40\), its exact complex far field for
 any one prescribed incident plane wave determines it among all planar
 obstacles in that class. Only the true obstacle has a size restriction.
 \end{corollary}
@@ -1283,7 +1283,7 @@ Slide a line toward it from infinity, with outward normal \(v\).
 At first contact the rival wall is tangent to the line and stays on its inner
 side. We first give the calculation at \(kR=2.15\) and count the modes
 in its polygon. Using both pressure phases and then fitting the slope and
-curvature of a comparison wall gives the final enclosure at \(kR=2.221\)
+curvature of a comparison wall gives the final enclosure at \(kR=2.225\)
 shown in Figure~\ref{fig:polygon}.
 
 \paragraph{The field at first contact.}
@@ -1309,30 +1309,29 @@ the normal and the tangent preserves the nonnegative sign.
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=.48cm,y=.48cm,font=\small,>=Stealth]
- % Vertices of the spectral polygon in 223-curved-refinement.py, rounded for display.
+ % Vertices of the spectral polygon in 237-native-radius.py, rounded for display.
  \filldraw[fill=fluidwash,draw=fieldblue,very thick]
-     (-4.59412,-0.72998)--(-4.26929,-1.05480)--(-3.10616,-2.04315)--(-2.87500,-2.23661)--
-     (-2.63159,-2.43594)--(-2.37500,-2.63795)--(-2.12500,-2.80960)--(-1.87500,-2.95901)--
-     (-1.62500,-3.08878)--(-1.37695,-3.20010)--(-1.12790,-3.29673)--(-0.87522,-3.38093)--
-     (-0.62433,-3.45246)--(-0.37352,-3.51312)--(-0.12494,-3.56148)--(0.12503,-3.59792)--
-     (0.37500,-3.62205)--(0.62536,-3.63369)--(0.87589,-3.63252)--(1.12454,-3.61823)--
-     (1.37500,-3.59035)--(1.62246,-3.54947)--(1.86927,-3.49596)--(2.12607,-3.42924)--
-     (2.37500,-3.35656)--(2.62171,-3.27826)--(2.87292,-3.19310)--(3.12138,-3.10450)--
-     (3.37500,-3.01034)--(3.62500,-2.91438)--(3.87500,-2.81602)--(4.12500,-2.71564)--
-     (4.37500,-2.61350)--(4.62500,-2.50936)--(4.87500,-2.40274)--(5.12983,-2.29062)--
-     (5.37500,-2.17846)--(5.62500,-2.05686)--(5.70496,-2.01520)--(5.70496,2.01520)--
-     (5.62500,2.05686)--(5.37500,2.17846)--(5.12983,2.29062)--(4.87500,2.40274)--
-     (4.62500,2.50936)--(4.37500,2.61350)--(4.12500,2.71564)--(3.87500,2.81602)--
-     (3.62500,2.91438)--(3.37500,3.01034)--(3.12138,3.10450)--(2.87292,3.19310)--
-     (2.62171,3.27826)--(2.37500,3.35656)--(2.12607,3.42924)--(1.86927,3.49596)--
-     (1.62246,3.54947)--(1.37500,3.59035)--(1.12454,3.61823)--(0.87589,3.63252)--
-     (0.62536,3.63369)--(0.37500,3.62205)--(0.12503,3.59792)--(-0.12494,3.56148)--
-     (-0.37352,3.51312)--(-0.62433,3.45246)--(-0.87522,3.38093)--(-1.12790,3.29673)--
-     (-1.37695,3.20010)--(-1.62500,3.08878)--(-1.87500,2.95901)--(-2.12500,2.80960)--
-     (-2.37500,2.63795)--(-2.63159,2.43594)--(-2.87500,2.23661)--(-3.10616,2.04315)--
-     (-4.26929,1.05480)--(-4.59412,0.72998)--cycle;
- \filldraw[fill=white,draw=black!65,dashed] (0,0) circle (2.221);
- \draw[->] (0,0)--(1.5705,1.5705) node[midway,above left]{\(2.221\)};
+     (-4.59412,-0.69638)--(-2.86488,-2.24725)--(-2.64133,-2.43879)--(-2.37500,-2.64828)--
+     (-2.12500,-2.82021)--(-1.87500,-2.96861)--(-1.62500,-3.09776)--(-1.37697,-3.20831)--
+     (-1.12767,-3.30423)--(-0.87700,-3.38692)--(-0.62442,-3.45810)--(-0.37148,-3.51846)--
+     (-0.12476,-3.56543)--(0.12513,-3.60120)--(0.37500,-3.62483)--(0.62589,-3.63614)--
+     (0.87564,-3.63484)--(1.12583,-3.62046)--(1.37500,-3.59244)--(1.62268,-3.55051)--
+     (1.86929,-3.49564)--(2.12408,-3.42780)--(2.37500,-3.35294)--(2.62383,-3.27206)--
+     (2.87272,-3.18558)--(3.12245,-3.09400)--(3.37500,-2.99725)--(3.62500,-2.89792)--
+     (3.87500,-2.79564)--(4.12500,-2.69082)--(4.37500,-2.58359)--(4.62500,-2.47358)--
+     (4.87500,-2.36007)--(5.12798,-2.23240)--(5.39299,-2.08336)--(5.65244,-1.90928)--
+     (5.70496,-1.85915)--(5.70496,1.85915)--(5.65244,1.90928)--(5.39299,2.08336)--
+     (5.12798,2.23240)--(4.87500,2.36007)--(4.62500,2.47358)--(4.37500,2.58359)--
+     (4.12500,2.69082)--(3.87500,2.79564)--(3.62500,2.89792)--(3.37500,2.99725)--
+     (3.12245,3.09400)--(2.87272,3.18558)--(2.62383,3.27206)--(2.37500,3.35294)--
+     (2.12408,3.42780)--(1.86929,3.49564)--(1.62268,3.55051)--(1.37500,3.59244)--
+     (1.12583,3.62046)--(0.87564,3.63484)--(0.62589,3.63614)--(0.37500,3.62483)--
+     (0.12513,3.60120)--(-0.12476,3.56543)--(-0.37148,3.51846)--(-0.62442,3.45810)--
+     (-0.87700,3.38692)--(-1.12767,3.30423)--(-1.37697,3.20831)--(-1.62500,3.09776)--
+     (-1.87500,2.96861)--(-2.12500,2.82021)--(-2.37500,2.64828)--(-2.64133,2.43879)--
+     (-2.86488,2.24725)--(-4.59412,0.69638)--cycle;
+ \filldraw[fill=white,draw=black!65,dashed] (0,0) circle (2.225);
+ \draw[->] (0,0)--(1.57331,1.57331) node[midway,above left]{\(2.225\)};
  \fill (0,0) circle (.07);
  \node at (0,-.85) {true disk};
  \node[fieldblue,font=\scriptsize] at (3.95,0) {enclosure};
@@ -1350,7 +1349,7 @@ the normal and the tangent preserves the nonnegative sign.
  \fill (0,0) circle (.09);
  \node at (0,-1.5){rival};
 \end{tikzpicture}
-\caption{Left, the dashed disk of radius \(2.221/k\) contains the true
+\caption{Left, the dashed disk of radius \(2.225/k\) contains the true
 solid. The blue polygon encloses every possible rival and has room for only
 two Dirichlet modes through \(k^2\). Both shapes are drawn to scale.
 Right, a supporting line
@@ -1512,7 +1511,7 @@ on 1,071,941 polar boxes. The resulting polygon at \(kR=2.20\)
 has 37,174 upper-half cells at spacing \(1/36\). It admits at most two
 even modes and zero odd modes through one (\texttt{208-fitted-polygon.py}).
 
-\paragraph{A curved comparison wall at \(kR=2.221\).}
+\paragraph{A curved comparison wall at \(kR=2.225\).}
 Slide a concave graph \(y=Y(x)\) down toward the rival. At first contact
 a regular wall arc \(y=W(x)\) lies below the translated graph, with
 \(W'=Y'\) and \(W''\le Y''\). Where \(Y''<0\), this gives more information
@@ -1528,18 +1527,22 @@ than \(0.002\), while the second derivative changes from about
 \(-0.094\) to \(-0.132\). A rival touching here would have to turn
 more sharply. The calculation checks the whole graph and its
 reflection, including the short interval next to the front face.
-At \(2.221\) we retain the fitted reference curve \(S\) and use the
-lower graph
+At \(2.225\) we first enclose the rival in a polygon \(Q\). We then
+fit a new concave spline \(S\) and add three inward bends near its front,
+with \(t_+=\max(t,0)\). The upper support is
 \[
- Y(x)=S(x)-(x-19/4)_+^2/16-(x-43/8)_+^2/8 .
+ Y(x)=S(x)-(x-19/4)_+^2/16-(x-43/8)_+^2/8-(x-179/32)_+^2/2 .
 \]
-The two added bends tighten the test near the front of the obstacle.
-All 2,110,868 polar boxes close. The tangents of \(S\) still enclose
-both reflected graphs, so the same polygon has at most two even modes
-and no odd modes through one on 16,904 upper-half cells.
-A distinct rival would require three.
-The rational inputs, checker and counts for each piece are in
-\texttt{233-native-radius.py} and \texttt{233-replay.tsv}.
+The last bend controls contact through the right face of \(Q\).
+The verifier covers both ends of every panel. Its 1,376 spatial pieces
+close on 2,600,756 polar boxes. To count modes, move the start of the
+last bend from \(179/32\) to \(719/128\), which only raises the upper
+curve. Its tangents and their reflections give the polygon drawn in
+Figure~\ref{fig:polygon}. On a mesh of spacing \(1/24\), the 16,817
+upper-half cells give at most two even modes and no odd modes through
+one. A disagreement would require three modes. The rational spline,
+verifier and counts for every piece accompany
+\texttt{237-native-radius.py} and \texttt{237-replay.tsv}.
 \end{proof}
 
 \Needspace{7\baselineskip}
@@ -1955,9 +1958,9 @@ such chambers in \(H_F\) at once.
 Under the assumptions of Theorem~\ref{thm:all-size-list}, there is a radius
 \(g(A)/k\) about the native disk center containing every matching solid and
 every bounded chamber, where \(g(A)/A^4\to0\).
-The hidden area and the full list also satisfy
+The hidden area and the full list satisfy
 \[
-                 k^2|H_F|+\log_2 L\le C\frac{A^6}{\log(2+A)}
+                 k^2|H_F|\le C A^{38/7},\qquad \log_2 L\le C A^5
 \]
 for an absolute constant \(C\).
 \end{corollary}
@@ -2007,38 +2010,37 @@ inside that circle, contradicting uniform convergence there. The full
 arguments are in \texttt{195-distant-walls.md} and
 \texttt{198-forward-walls.md} in the reproduction directory.
 
-For the area rate, consider one circle \(r=m^2t\) at a time. Wherever
-the total pressure is very small, the outgoing wave must have modulus
-close to one to cancel the unit incident wave. Write \(W=e^{-ir}w\)
-in the magnified angular variable \(u=m\theta\). The intervals on which
-\(|W|>1/2\) have combined length at most \(C/t\) by the angular energy
-bound. At their endpoints \(1-|W|^2=3/4\). On each interval this
-function extends analytically as
-\(1-W(z)\overline{W(\bar z)}\). Its growth is controlled by the
-outgoing angular orders alone. Jensen's formula and polynomial
-interpolation then bound the length on which \(|U|\le m^{-1/4}\) by
-\((C/t)e^{-ct\log m}\) per circle, summed over the intervals. Integrating
-with the area element \(m^3t\,dt\,du\) costs \(O(m^3/\log m)\).
-The chamber current bounds the area at larger pressures and the
-contribution of the inner circles. Since \(m\) is of order \(A^2\),
-this gives the stated rate. The estimates, including the cutoff at
-\(t=1/\log(2+m)\), are in \texttt{226-modulus-area.md}.
+A first area estimate uses concentric circles. Where the total pressure
+is small, the outgoing wave has modulus close to one. Counting these
+near-cancellations on successive circles gives
+\(k^2|H_F|=O(A^6/\log(2+A))\) (\texttt{226-modulus-area.md}).
+Formal outgoing waves can nearly cancel the plane throughout an area of
+that order (\texttt{227-forward-cancellation.md}). A chamber must also
+have a whole boundary at exactly zero pressure.
 
-For comparison, one can construct a plane plus an outgoing wave satisfying
-the exact optical identity whose pressure is this small throughout a
-region of area of order \(m^3/\log m\)
-(\texttt{227-forward-cancellation.md}). An actual rival would need a
-wall of exactly zero pressure. Excluding such a wall at every size
-remains open.
+The improved powers use the current across a line perpendicular to the
+incident wave. Write \(U=e^{ix}V\) in units where \(k=1\). On each
+interval \(I\) cut from a hidden room by that line, the net horizontal
+current is zero. Thus \(\|V\|_{L^2(I)}\le\|V_x\|_{L^2(I)}\).
+Far ahead of the obstacle, \(V\) changes slowly along the incident
+direction. The equation \(2iV_x+V_{xx}=-V_{yy}\) then turns the flux
+identity into an upper bound on the combined lengths of the intervals.
+For the hidden area one follows each distant zero curve to its point of
+greatest radius, where the angular pressure derivative vanishes. This
+bounds its distance from the incident axis
+(\texttt{241-remote-zero-width.md}). For the list it suffices to count the
+regions where one rival can use a different continuation. Their walls
+return to a circle around the true obstacle, so constancy of the stream
+function confines them to a narrower strip. Summing the interval lengths
+in that strip gives the fifth power (\texttt{238-lobe-list.md}).
 
 \clearpage
 \section{Counting connected rivals outside the true disk}\label{sec:connected-traces}
 
 \begin{corollary}\label{cor:connected-traces}
 Suppose the true planar obstacle fits in a disk of radius \(R\). Put
-\(A=\max(1,kR)\). At most \(C A^2\log(2+A)\) connected obstacles
+\(A=\max(1,kR)\). At most \(C A^2\) connected obstacles
 produce the measured pattern, for an absolute constant \(C\).
-Of these, at most \(C A^2\) fail to contain the true obstacle.
 The true obstacle may have several components.
 \end{corollary}
 
@@ -2090,22 +2092,18 @@ wall, so at most \(2q\) candidates can use that point. This is why
 counting zeros on one-dimensional traces suffices.
 
 In units with \(k=1\), take \(b\) of order \(A\). The small candidates
-cost \(O(b^2)\). To count the traces, connect radial segments by
-circles at successively doubled radii. The outgoing angular mean square
-decreases with radius. Analytic continuation and Jensen's formula bound
-the zeros in each inner annulus by its radius plus a logarithm of the
-ratio of the pressure bounds on neighboring circles. These logarithms
-telescope. On the far annuli one ray suffices for all of them, and a
-wall must have scattered modulus one on that ray. Counting these roots
-gives \(O(A^2\log(2+A))\) in total. The proof and a version using the
-measured circular mean square are in \texttt{236-connected-wall-count.md}.
-
-A candidate missing true material cannot surround the reporting circle.
-For these candidates the initial circle alone suffices. There one can bound
-each low angular coefficient by the measured wave norm on that very
-circle and control the higher orders by the native forcing estimate.
-The resulting zero count is \(O(A^2)\). In particular, at most
-\(1+C A^2\) members of the full list can be both connected and minimal
-under inclusion.
+cost \(O(b^2)\). For a wall crossing the initial circle, a count of the
+pressure zeros there already gives \(O(A^2)\). A wall surrounding the circle
+must also cross a path to infinity. On the inner part of this path
+a large angular mode of order \(n\) can decay approximately as \(r^{-n}\).
+Counting this same decay on every successive annulus loses a logarithm.
+Instead multiply the pressure trace in each annulus by the radial power
+of its largest mode before counting its zeros. The relevant orders
+decrease as the radius increases. Their total change is \(O(A^2)\).
+Averaging over the test direction then yields one ray with \(O(A^2)\)
+zeros on the entire inner part of the path. On the far part, every
+wall crossing requires \(|w|=1\), and the earlier modulus count gives
+another \(O(A^2)\) roots. The proof, including the choice of direction,
+is in \texttt{239-quadratic-connected.md}.
 
 \end{document}
