@@ -33,6 +33,7 @@ START, END = 2.5, 32.0
 MULTIPLIERS = [F(x) for x in ("2", "2.5", "3", "4", "5", "6", "8", "12", "20")]
 # Both signs of the vertical coordinate follow by reflecting the experiment.
 FACETS = [(0.5, 1.0, 5.0), (-0.25, 1.0, 3.0), (-0.5, 1.0, 3.125)]
+TAIL_RADII = (F(5, 2), F(3), F(4), F(6), F(8), F(12), F(16))
 
 
 def cconj(z):
@@ -173,7 +174,7 @@ def cert_margin(rows, tails, plane, modes, nx, ny):
     return (Iv(value.abs2().sqrt().lo) - unc).lo
 
 
-def certify_facet(rows, tail_table, facet):
+def certify_facet(rows, tail_table, facet, margin=cert_margin):
     nx, ny, edge = facet
     assert F(edge) ** 2 > F(START) ** 2 * (F(nx) ** 2 + F(ny) ** 2)
     nr, nt = 64, 128
@@ -194,7 +195,7 @@ def certify_facet(rows, tail_table, facet):
                 key: choice([table[key] for _, table in tail_table], index)
                 for key in [(1, 1), (2, 2)]
             }
-            m = cert_margin(rows, tails, plane, modes, nx, ny)
+            m = margin(rows, tails, plane, modes, nx, ny)
             unresolved.extend((first + np.flatnonzero(~(m > 0))).tolist())
         print(
             f"normal ({nx:g},{ny:g}), level {depth}: {len(ri)} boxes tested, "
@@ -210,35 +211,44 @@ def certify_facet(rows, tail_table, facet):
         ti = np.repeat(2 * jj, 4) + np.tile([0, 1, 0, 1], len(ii))
         nr *= 2
         nt *= 2
-    raise ValueError("support not certified")
+    lo, hi, theta, _, _ = dyadic_indices(ri[:1], ti[:1], nr, nt)
+    raise ValueError(
+        f"support {facet} unresolved at r={lo[0]}..{hi[0]}, "
+        f"theta={theta.lo[0]}..{theta.hi[0]}"
+    )
 
 
-def certify():
+def certify(
+    a=A, facets=FACETS, multipliers=MULTIPLIERS, mesh=F(1, 8),
+    far_limit=F("0.840"), tail_radii=TAIL_RADII,
+):
     verify_constants()
-    rows, _ = trace.trace_data(A, MULTIPLIERS, radius=F(START), order=ORDER)
-    far = trace.far_bound(A, MULTIPLIERS, radius=F(END), order=ORDER)
-    assert far < 1
-    assert far < F("0.840")
-    print(f"Outside radius {END:g}: scattered amplitude < 0.840", flush=True)
-    anchors = (F(5, 2), F(3), F(4), F(6), F(8), F(12), F(16))
+    rows, _ = trace.trace_data(a, multipliers, radius=F(START), order=ORDER)
+    far = trace.far_bound(a, multipliers, radius=F(END), order=ORDER)
+    assert far < far_limit <= 1
+    print(f"Outside radius {END:g}: scattered amplitude < {far_limit}", flush=True)
+    assert tail_radii[0] == F(START) and all(
+        u < v for u, v in zip(tail_radii, tail_radii[1:])
+    )
+    assert all(F(float(r)) == r for r in tail_radii)
     table = [
         (
             float(r),
-            {k: Iv(0, const(v).hi) for k, v in trace.tail_bounds(A, r, ORDER).items()},
+            {k: Iv(0, const(v).hi) for k, v in trace.tail_bounds(a, r, ORDER).items()},
         )
-        for r in anchors
+        for r in tail_radii
     ]
-    for facet in FACETS:
+    for facet in facets:
         certify_facet(rows, table, facet)
     halfplanes = [
-        (F(nx), F(sign * ny), F(edge)) for nx, ny, edge in FACETS for sign in (-1, 1)
+        (F(nx), F(sign * ny), F(edge)) for nx, ny, edge in facets for sign in (-1, 1)
     ]
-    count, cells = load_file("163-grid").polygon_count(halfplanes, F(1, 8))
+    count, cells = load_file("163-grid").polygon_count(halfplanes, mesh)
     assert count <= 2
     print(
         f"Enclosing polygon: {cells} cells, at most {count} Dirichlet eigenvalues <= 1."
     )
-    print(f"Certified one-wave uniqueness for kR <= {A}.")
+    print(f"Certified one-wave uniqueness for kR <= {a}.")
 
 
 if __name__ == "__main__":

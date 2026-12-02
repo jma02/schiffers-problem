@@ -124,8 +124,8 @@ competitor is much larger or has several pieces. Outside the circle of
 radius two, the scattered pressure is too weak to cancel the incoming wave.
 A matching solid cannot reach that circle, and inside it there is too little
 room for a chamber. Appendix~\ref{sec:setup-uniqueness} proves both claims.
-Using the tangent at a competing wall gives uniqueness for any planar
-solid contained in a closed disk of radius \(1.90/k\)
+Using the way a competing wall bends at first contact gives uniqueness for any planar
+solid contained in a closed disk of radius \(2.05/k\)
 (Corollary~\ref{cor:polygon}).
 
 We take \(D\) to be a nonempty compact set equal to the closure of its
@@ -1252,118 +1252,154 @@ continuously on positive wavenumber, so the same upper bounds hold in
 the limit. Both are strictly below \(0.983\).
 \end{proof}
 
-\section{Using the tangent at a competing wall}\label{sec:polygon}
+\section{What a supporting line tells us about a rival}\label{sec:polygon}
 
-\begin{corollary}[One-wave uniqueness through \(kR=1.90\)]\label{cor:polygon}
-Let a planar obstacle in the class of Theorem~\ref{thm:main} be contained
-in a closed disk of radius \(R\). If \(kR\le 19/10\), its exact complex far
-field for any one prescribed incident plane wave determines it among all
-planar obstacles in that class. Only the true obstacle has a size restriction.
+\begin{corollary}[One-wave uniqueness through \(kR=2.05\)]\label{cor:polygon}
+Let a planar obstacle in the class of Theorem~\ref{thm:main} be contained in a
+closed disk of radius \(R\). If \(kR\le41/20\), its exact complex far field for
+any one prescribed incident plane wave determines it among all planar
+obstacles in that class. Only the true obstacle has a size restriction.
 \end{corollary}
 
 \begin{proof}
-Use \(k=1\), center the disk at the origin and write the incident wave as
-\(e^{ix}\) in coordinates \(X=(x,y)\). Take a direction \(v\) and push a
-line perpendicular to \(v\) toward a rival from infinity. At first contact
-the rival wall is tangent to that line. If the contact lies beyond the true
-disk, the true field \(U\) is analytic there and vanishes on the rival wall
-nearby. Indeed the exterior side of the local wall graph connects to the
-open half-plane beyond the supporting line, where the fields agree by
-Rellich's lemma. Consequently at first contact both \(U\) and
-\(\partial_\tau U\) must vanish, with \(\tau=(v_y,-v_x)\).
+Measure length in units of \(1/k\), center the disk at zero and take the
+incident wave to be \(e^{ix}\). Suppose a rival gives the same pattern.
+Slide a line toward it from infinity, with outward normal \(v\).
+At first contact the rival wall is tangent to the line and stays on its inner
+side. We use this observation twice. It first confines the rival to the
+hexagon in Figure~\ref{fig:polygon}. We then count how many independent
+Dirichlet modes can fit in that hexagon.
 
-For every true obstacle in the radius-\(1.90\) disk the estimate below
-excludes such contacts in the six closed half-planes outside the sides
-of the polygon
-\[
- P=\bigl\{(x,y):\ \tfrac12 x+|y|<5,\quad
-            -\tfrac14 x+|y|<3,\quad -\tfrac12 x+|y|<25/8\bigr\}.
-\]
-Every matching solid lies strictly inside \(P\). It is enough to check
-the three upper half-planes. Reflecting any experiment across the incident
-axis gives the other three with the same bounds.
+\paragraph{The field at first contact.}
+Suppose the supporting line leaves the true disk strictly on its inner
+side. The open half-plane beyond the line belongs to the unbounded common
+exterior. The true pressure \(U\) is analytic near the contact and agrees
+with the rival pressure on the exterior side of the local wall graph by
+continuation from that half-plane. It vanishes along the graph. With
+\(\tau=(v_y,-v_x)\), at the contact we therefore have
+\begin{equation}\label{eq:support-bend}
+             U=U_\tau=0,\qquad U_{\tau\tau}=s U_v
+             \quad\text{for some real }s\ge0 .
+\end{equation}
+To see the sign, use unit tangent and normal coordinates \(t,z\).
+The wall has \(z=f(t)\) with a local maximum at the contact.
+If the gradient of \(U\) is nonzero, some real quadrature has nonzero
+normal derivative. Its zero set is an analytic graph there by the implicit
+function theorem, so \(f\) is analytic on this arc. Twice differentiating
+\(U(t,f(t))=0\) gives \(U_{tt}=-f''(0)U_z\). If the gradient vanishes,
+Taylor expansion along the \(C^1\) graph gives \(U_{tt}=0\). Rescaling
+the normal and the tangent preserves the nonnegative sign.
 
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}[x=.5cm,y=.5cm,font=\small,>=Stealth]
-  \filldraw[fill=fluidwash,draw=fieldblue,very thick]
-    (-6.25,0)--(-.5,2.875)--(2.66667,3.66667)--(10,0)
-    --(2.66667,-3.66667)--(-.5,-2.875)--cycle;
-  \filldraw[fill=white,draw=black!75,dashed] (0,0) circle (1.9);
-  \fill (0,0) circle (.06);
-  \draw[->] (0,0)--(1.3435,1.3435) node[midway,above left]{\(1.90\)};
-  \draw[->] (-9,0)--(-6.7,0) node[midway,above]{wave};
-  \node[fieldblue] at (4.4,0){\(P\)};
+\begin{tikzpicture}[x=.48cm,y=.48cm,font=\small,>=Stealth]
+ \filldraw[fill=fluidwash,draw=fieldblue,very thick]
+   (-4.5,1.6875)--(.7,3.6375)--(5.625,2.40625)--(5.625,-2.40625)
+   --(.7,-3.6375)--(-4.5,-1.6875)--cycle;
+ \filldraw[fill=white,draw=black!65,dashed] (0,0) circle (2.05);
+ \draw[->] (0,0)--(1.45,1.45) node[midway,above left]{\(2.05\)};
+ \fill (0,0) circle (.07);
+ \node[fieldblue] at (3.75,0) {\(P\)};
+ \draw[->] (-7.2,0)--(-5,0) node[midway,above]{wave};
+\end{tikzpicture}\hspace{.25in}
+\begin{tikzpicture}[x=.48cm,y=.48cm,font=\small,>=Stealth]
+ \fill[materialgray] (-2.45,-1.5) parabola bend (0,0) (2.45,-1.5)
+      --(2.45,-2.25)--(-2.45,-2.25)--cycle;
+ \draw[thick] (-2.45,-1.5) parabola bend (0,0) (2.45,-1.5);
+ \draw[black!65,dashed] (-3.2,0)--(3.3,0);
+ \draw[->,fieldblue,thick] (0,0)--(0,2) node[above]{outward};
+ \fill (0,0) circle (.09);
+ \node at (0,-1.5){rival};
 \end{tikzpicture}
-\caption{The true solid fits in the dashed disk. Any rival reaching or
-crossing a side of the polygon would need a first contact with a parallel
-line on or beyond that side. The six half-plane tests exclude every such
-contact. The drawing shows the certified polygon to scale.}
+\caption{Left, the disk containing the true obstacle and the certified
+enclosure \(P\) of every rival, to scale. Right, a possible first contact.
+With the outward normal pointing up, the height of the wall has a local
+maximum. This gives the sign in \eqref{eq:support-bend}.}
 \label{fig:polygon}
 \end{figure}
 
-If the two solids differ, one has a nonempty bounded component of its
-exterior outside the closure of their common unbounded exterior (interchange
-the solids if necessary). This component is contained in \(P\), since the
-whole exterior of the polygon is common fluid connected to infinity.
-The total field on it has zero boundary trace. The argument of
-Lemma~\ref{lem:cost} supplies two independent real Dirichlet eigenfunctions
-at one and a lower ground state. Thus a rival would require
-\(\lambda_3(P)\le1\). The second check below gives \(\lambda_3(P)>1\).
-
-\paragraph{Checking for wall contacts.}
-Apply the completed square of Appendix~\ref{sec:shifted} to
-\(lU+z\partial_\tau U\), where \(l,z\) are any complex numbers. Put
-\(\beta=\tau\cdot e_r,\ \eta=\tau\cdot e_\theta,\ w_0=1,\ w_n=2\)
-for \(n\ge1\), and use \(q_n,T_0,H_n\) from Appendix~\ref{sec:setup-uniqueness}
-at \(a=1.90\). Define
+\paragraph{The six sides.}
+The interval calculation below excludes supporting contacts beyond the
+following lines, including contacts on the lines themselves:
 \[
- R_n=lH_n(r)+z\beta H_n'(r),\qquad B_n=z\eta nH_n(r)/r .
+  -9/2<x<45/8,\qquad x/4+|y|<61/16,\qquad -3x/8+|y|<27/8 .
 \]
-The functional lies in a complex disk of center \(M\) and radius \(V\),
-where
-\begin{align*}
- M&=(l+iz\tau_x)e^{ix}-\frac{\lambda+i}{2}
- \sum_{n\ge0} w_n q_n i^n\bigl(R_n\cos(n\theta)-B_n\sin(n\theta)\bigr),\\
- V^2&=\frac{1+\lambda^2}{4}T_0\sum_{n\ge0} w_nq_n(|R_n|^2+|B_n|^2).
-\end{align*}
-Indeed the evaluation and the derivative act on the same Fourier
-coefficients. Adding the squared moduli of the multipliers for \(n\) and
-\(-n\) cancels the angular cross term. The energy comparison applies since
-\(J_0(t)\ge1-t^2/4>0\) for \(0\le t\le1.90\).
+Denote their open intersection by \(P\). For the last two oblique
+half-planes \(U=U_\tau=0\) suffices. On the other four we use all of
+\eqref{eq:support-bend}. Reflection of the entire experiment in the
+incident axis gives the lower oblique sides.
 
-One choice with \(|M|>V\) throughout a box excludes a contact everywhere
-in it. For \(r<2.5\) all six exterior half-planes are empty. For \(r\ge32\)
-the scalar estimate gives \(|U-e^{ix}|<0.840\). Between those radii an
-interval computation covers the full angle circle, bisecting the radial
-and angular intervals when necessary. It tests orders through 16 directly.
-The higher orders obey the geometric tail estimates of
-Appendix~\ref{sec:setup-uniqueness}, with the extra polynomial factors in
-\(n/r\) from the derivative also summed. All remaining boxes passed after
-at most nine subdivisions. The choices of \(l,z,\lambda\) can vary by box.
-The verified bounds hold uniformly over the true obstacle. Thus dilation
-as in Appendix~\ref{sec:shifted}, now with convergence of the first exterior
-derivatives as well, includes an obstacle touching its enclosing circle.
+\paragraph{Why the enclosure suffices.}
+If the obstacles differ, one has a nonempty bounded component of its
+exterior outside the closure of the unbounded common exterior, after
+exchanging their roles if necessary. This disagreement is contained in
+\(P\), since the exterior of \(P\) is connected fluid for both candidates.
+The field vanishes on the boundary of the disagreement. Its real and
+imaginary parts give two independent Dirichlet eigenfunctions at one,
+and the simple ground state has a lower eigenvalue
+(Lemma~\ref{lem:cost}). Extending these three functions by zero would
+force \(\lambda_3(P)\le1\).
 
-\paragraph{Checking the spectrum.}
-Extend a Dirichlet test function \(u\) on \(P\) by zero. Let \(m_i\) be
-its averages on squares of side \(h=1/8\). The Neumann Poincar\'e
-inequality on each square and Jensen's inequality for translations give
+Cover \(P\) by grid squares of width \(h=1/8\). For any Dirichlet test
+function on \(P\), extended by zero, let \(m_i\) be its cell averages.
+Neumann Poincar\'e on each square and Jensen's inequality for translations yield
 \[
- \|u\|_2^2-h^2\sum_i|m_i|^2\le\frac{h^2}{\pi^2}\|\nabla u\|_2^2,\qquad
- \sum_{i,\,j=1,2}|m_{i+e_j}-m_i|^2\le\|\nabla u\|_2^2 ,
+ \|u\|_2^2-h^2\sum_i|m_i|^2\le\frac{h^2}{\pi^2}\|\nabla u\|_2^2,
+ \qquad \sum_{i\in\mathbb Z^2}\sum_{j=1}^2|m_{i+e_j}-m_i|^2\le\|\nabla u\|_2^2 .
 \]
-where the second sum is over all cells and the two coordinate steps.
-On a subspace of Rayleigh quotient at most one, averaging is therefore
-injective. Its image has quotient at most \(h^2/(1-h^2/9)\) for the
-grid matrix with diagonal four and entry minus one at adjacent cells.
-Including every square that can meet \(P\) gives 4,236 cells. The matrix
-has at most two eigenvalues below or equal to this threshold. The
-check uses a dyadic triangular factorization at a slightly larger shift.
-Its diagonal has two negative entries, and integer arithmetic bounds its
-residual norm by less than the difference between the shifts. This proves
-the asserted continuum count. The reproduction scripts are
-\texttt{165-wall-support.py} and \texttt{163-grid.py} in
-\texttt{scratchpad/unconditional-round/}.
+Cell averaging is consequently injective on any
+subspace of Rayleigh quotient at most one. Its image has discrete
+quotient at most \(h^2/(1-h^2/9)\) for the grid matrix with diagonal four
+and entry minus one at adjacent cells. Keeping all 3,768 cells that can
+meet \(P\), the verified matrix count is at most two at or below this
+threshold. The checker uses a dyadic triangular factorization at a slightly
+larger shift and bounds its residual by integer arithmetic. This proves
+\(\lambda_3(P)>1\).
+
+\paragraph{Checking all possible contacts.}
+Appendix~\ref{sec:shifted} gives one weighted ball for the outgoing Fourier
+coefficients of every true obstacle in the disk. Take \(a=41/20\).
+The regular filled-disk energy comparison applies since \(a<j_{0,1}\);
+the alternating Bessel series verifies \(J_1>0\) through \(12/5\) and
+\(J_0(12/5)>0\). For any multiplier with positive weights \(q_n\) from
+Appendix~\ref{sec:setup-uniqueness}, the outgoing coefficient of
+\(H_{|m|}(r)e^{im\theta}\) has the form
+\[
+ -\tfrac12 i^{|m|}(\lambda+i)q_{|m|}+\sqrt{q_{|m|}}\,\delta_m,
+ \qquad \sum_m|\delta_m|^2\le B=(1+\lambda^2)T_0/4.
+\]
+At a proposed contact the four readings in \eqref{eq:support-bend} are
+linear functions of this same sequence plus their known incident terms.
+Imposing the first two zeros leaves a smaller ball for the other two
+readings. More explicitly, if the two zero readings require \(A_0\delta=-m_0\),
+then for any vector \(z\) the shifted sequence \(\delta'=\delta+A_0^*z\)
+obeys \(\|\delta'\|^2\le B'=B-2\Re(z^*m_0)+\|A_0^*z\|^2\).
+A negative \(B'\) excludes the contact. Otherwise, write the remaining
+readings as \(b_h+D_h\delta'\) and \(b_v+D_v\delta'\), subtracting linear
+combinations of the two vanishing readings if desired. The possible
+curvatures must satisfy
+\[
+          |b_h-sb_v|^2-B'\|D_h-sD_v\|^2\le0,\qquad s\ge0 .
+\]
+The left side is a real quadratic. If its constant and leading coefficients
+are \(d_h,d_v>0\) and its linear coefficient exceeds
+\(-2\sqrt{d_hd_v}\), it is positive for every \(s\ge0\).
+
+The region \(r<5/2\) misses all six exterior half-planes. At \(r\ge32\)
+the scalar bound gives \(|U-e^{ix}|<0.95921\). In between, closed polar
+boxes cover every radius and angle. An approximate solve chooses the
+multiplier and row combinations for each box. Outward-rounded intervals
+then verify the quadratic or the two-reading test on the whole box,
+using the Hankel expansion through order 16 and a geometric bound on
+the remaining sums including their first four polynomial moments. All
+boxes pass with at most ten successive subdivisions. The estimates are
+uniform for true obstacles strictly inside the disk. Dilation as in
+Appendix~\ref{sec:shifted} preserves them in the limit, including the
+first and second derivatives at each exterior point. This also covers
+a true obstacle touching its enclosing circle.
 \end{proof}
+
+The full reproduction script is \texttt{172-walls.py} in
+\texttt{scratchpad/unconditional-round/}. Its companion note derives
+the Fourier multipliers and records the interval and spectral checks.
 \end{document}
