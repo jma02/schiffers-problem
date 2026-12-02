@@ -129,9 +129,9 @@ A matching solid cannot reach that circle, and inside it there is too little
 room for a chamber. Appendix~\ref{sec:setup-uniqueness} proves both claims.
 The way a competing wall bends restricts the angular mean of the measured
 wave. Checking these restrictions together gives uniqueness
-for any planar solid contained in a closed disk of radius \(2.26/k\)
+for any planar solid contained in a closed disk of radius \(2.27/k\)
 (Corollary~\ref{cor:polygon}). Since the wavelength is \(2\pi/k\),
-the largest such disk spans about \(0.719\) wavelengths across its diameter.
+the largest such disk spans about \(0.723\) wavelengths across its diameter.
 For a disk of radius \(2.367/k\), one wave still leaves at most two
 candidates (Appendix~\ref{sec:resonant-enclosure}). At every planar
 size the list also has a bound that can be given before measuring the
@@ -1270,9 +1270,9 @@ the limit. Both are strictly below \(0.983\).
 
 \section{What a supporting line tells us about a rival}\label{sec:polygon}
 
-\begin{corollary}[One-wave uniqueness through \(kR=2.26\)]\label{cor:polygon}
+\begin{corollary}[One-wave uniqueness through \(kR=2.27\)]\label{cor:polygon}
 Let a planar obstacle in the class of Theorem~\ref{thm:main} be contained in a
-closed disk of radius \(R\). If \(kR\le113/50\), its exact complex far field for
+closed disk of radius \(R\). If \(kR\le227/100\), its exact complex far field for
 any one prescribed incident plane wave determines it among all planar
 obstacles in that class. Only the true obstacle has a size restriction.
 \end{corollary}
@@ -1285,8 +1285,8 @@ At first contact the rival wall is tangent to the line and stays on its inner
 side. We first give the calculation at \(kR=2.15\) and count the modes
 in its polygon. Using both pressure phases and then fitting the slope and
 curvature of a comparison wall gives a fixed enclosure at \(kR=2.225\).
-At \(kR=2.26\) we move the comparison curve slightly forward along the
-incident direction. The enclosure in Figure~\ref{fig:polygon} works for
+At \(kR=2.27\) we move the comparison curve forward and adjust its
+slope and curvature. The enclosure in Figure~\ref{fig:polygon} works for
 every measurement at this radius.
 
 \paragraph{The field at first contact.}
@@ -1359,8 +1359,8 @@ the normal and the tangent preserves the nonnegative sign.
      (-2.06250,2.77723)--(-2.18750,2.69126)--(-2.31250,2.59912)--(-2.40000,2.53029)--
      (-2.46250,2.48082)--(-2.56250,2.39923)--(-2.64062,2.33229)--(-2.70312,2.27823)--
      (-2.81250,2.18212)--(-4.59412,0.58428)--cycle;
- \filldraw[fill=white,draw=black!65,dashed] (0,0) circle (2.26);
- \draw[->] (0,0)--(1.59806,1.59806) node[midway,above left]{\(2.26\)};
+ \filldraw[fill=white,draw=black!65,dashed] (0,0) circle (2.27);
+ \draw[->] (0,0)--(1.60513,1.60513) node[midway,above left]{\(2.27\)};
  \fill (0,0) circle (.07);
  \node at (0,-.85) {true disk};
  \node[fieldblue,font=\scriptsize] at (3.95,0) {enclosure};
@@ -1378,7 +1378,7 @@ the normal and the tangent preserves the nonnegative sign.
  \fill (0,0) circle (.09);
  \node at (0,-1.5){rival};
 \end{tikzpicture}
-\caption{Left, the dashed disk of radius \(2.26/k\) contains the true solid.
+\caption{Left, the dashed disk of radius \(2.27/k\) contains the true solid.
 The blue polygon contains every obstacle producing the same far field.
 It has room for only two Dirichlet modes through \(k^2\). Both are drawn
 to scale. Right, a supporting line
@@ -1596,24 +1596,31 @@ the entire experiment across the incident axis gives the lower bound
 Both solids are therefore in the centered polygon, which excludes a
 distinct rival through \(kR=2.25\) (\texttt{261-native-radius.md}).
 
-\paragraph{Moving the curve forward at \(kR=2.26\).}
-A rival can extend farther in the direction of travel as the true disk
-grows. Keep the left axial bound and move the right one forward by
-\(1/8\). Use the graph \(y=Y(x-1/8)\) on this longer interval. Its
-shape and curvature travel together. The graph sits higher near the
-forward tip and lower near the rear. The same curve applies to every
-possible angular mean. The preliminary enclosure and the extended axial
-bounds hold through \(kR=2.27\).
+\paragraph{The tighter wall comparison at \(kR=2.27\).}
+Keep the left axial bound and move the right one forward by \(1/8\).
+The supporting-line tests establish both bounds at the new radius.
+On this extended interval the curve \(Z(x)=Y(x-1/8)\) gives the
+two-mode polygon shown in Figure~\ref{fig:polygon}. Its tangents and
+the two axial lines all miss the disk of radius \(2.27\).
 
-The simultaneous energy inequalities now exclude every wall contact
-above this graph on 102 closed intervals. Reflection gives the lower
-wall. The native disk also fits between the axial bounds and inside
-all the tangent half-planes. The resulting polygon is the one drawn in
-Figure~\ref{fig:polygon}. Its spectral calculation uses 29,918 upper
-cells with spacing \(1/32\) and bounds the even and odd mode counts by
-two and zero, respectively. A chamber of disagreement would require
-three. The geometry and the physical and spectral verifiers are listed
-in \texttt{265-native-radius.md}.
+We can exclude the remaining contacts by changing how the wall would
+have to bend. Write \(T(x)=Z(x)+\delta(x)\). The correction starts at
+zero with zero slope at \(x=3/2\). It bends the curve inward through
+a short run of quadratic pieces and returns to zero height and slope at
+\(x=17/4\). A second correction near the forward tip increases its
+inward curvature. Both preserve concavity, and the largest downward
+displacement is \(289/11264\), about \(0.026\). Changing the slope
+changes which tangential pressure derivative must vanish. Changing the
+curvature restricts the second derivative at the same point.
+Together these constraints exclude contact with the corrected graph.
+
+The combined test covers all 102 closed horizontal intervals and every
+height from \(T(x)\) to the preliminary polygon. Reflection gives the
+lower bound as before. Since \(T\le Z\), both solids fit in the polygon
+already counted at \(2.26\). Its 29,918 upper cells of spacing \(1/32\)
+bound the even and odd mode counts by two and zero. A chamber of
+disagreement would require three. The correction coefficients, interval
+verifiers and complete replay are listed in \texttt{275-native-radius.md}.
 \end{proof}
 
 \Needspace{7\baselineskip}
@@ -1691,15 +1698,6 @@ it would again require three modes.
 
 \Needspace{9\baselineskip}
 \section{How far away could a matching rival lie?}\label{sec:resonant-enclosure}
-
-\paragraph{What a second obstacle would require through \(kR=2.27\).}
-At this radius the preliminary polygon \((69/64)Q\) contains every
-rival. Its Dirichlet spectrum has at most three modes through one
-(\texttt{262-envelope.py}). A chamber of disagreement would use all
-three. Its ground state lies below one, and the two independent real
-phases of the pressure are eigenfunctions at one. Thus its eigenvalues
-would have to satisfy \(\lambda_1<\lambda_2=\lambda_3=1<\lambda_4\).
-Double second eigenvalues do occur, for instance on a disk.
 
 \paragraph{At most two candidates through \(kR=2.367\).}
 Three distinct candidates would give two disjoint chambers of a single
