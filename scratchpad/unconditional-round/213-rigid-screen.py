@@ -1,11 +1,12 @@
 """Floating-point boundary screen for sign-dependent rigid copies of the 2.18 polygon."""
 
-from argparse import ArgumentParser
-import numpy as np
 import sys
-from pathlib import Path
-from importlib import import_module
+from argparse import ArgumentParser
 from fractions import Fraction as F
+from importlib import import_module
+from pathlib import Path
+
+import numpy as np
 from scipy.special import hankel1, jv, yv
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -20,7 +21,7 @@ verts = find(p.grid.reflected(prows))
 
 
 def bank(face):
-    nx, ny, c = map(float, prows[face])
+    nx, ny, _ = map(float, prows[face])
     b = funcs.bank(F(11, 5), nx, ny)
     s = cap[0]
     eta = -b[8].mid()
@@ -91,7 +92,7 @@ def measurement(x, y, nx, ny, rho):
 
 
 def evaluate(face, x, y, sign, rho, normal=None):
-    nx, ny, c = map(float, prows[face])
+    nx, ny, _ = map(float, prows[face])
     nx, ny = normal if normal else (nx, ny)
     C, S, p = measurement(x, y, nx, ny, rho)
     B = len(x)
@@ -131,11 +132,14 @@ def evaluate(face, x, y, sign, rho, normal=None):
         )
         Y = np.concatenate([val.real, val.imag], axis=1)
 
-        def transform(tau):
+        def transform(tau, ph, t, T, u):
             F = np.concatenate([tau, -1j * tau], axis=1) * ph.conjugate()
             return np.concatenate([F.real * t, (T * F.real - F.imag) * u], axis=2)
 
-        Apos = np.concatenate([transform(C[:, :, 1:]), transform(S[:, :, 1:])], axis=2)
+        Apos = np.concatenate(
+            [transform(C[:, :, 1:], ph, t, T, u), transform(S[:, :, 1:], ph, t, T, u)],
+            axis=2,
+        )
         Q = Y.transpose(0, 2, 1) @ np.linalg.solve(Apos @ Apos.transpose(0, 2, 1), Y)
         Q[:, 0, 0] -= budget
         Q[:, 0, 1] += lx[0]

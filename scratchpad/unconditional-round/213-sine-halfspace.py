@@ -1,11 +1,11 @@
 """Certify opposite-signed first sine coefficients at selected 2.21 wall contacts."""
 
+import sys
 from argparse import ArgumentParser
 from fractions import Fraction as F
 from functools import lru_cache
 from importlib import import_module
 from pathlib import Path
-import sys
 
 import numpy as np
 
@@ -58,7 +58,7 @@ def symbols(ri, ti, nr, nt, nx, ny):
 
 def choose(data, rho):
     C, S, p, _ = data
-    lam, t0, q, ell, sine = bank()
+    _, t0, q, ell, sine = bank()
 
     def rows(xs):
         a, b, h, v = map(mid, xs)
@@ -100,11 +100,11 @@ def endpoint(data, tails, rho, idx, coef):
         weights = [l, z, y * (1 - Iv(rho)), y * (-Iv(rho))]
         p0.append(sum((a * b for a, b in zip(weights, p)), Cx(Iv(0))))
 
-        def reading(symbol):
+        def reading(symbol, weights):
             return sum((a[:, None] * b for a, b in zip(weights, symbol)), Cx(Iv(0)))
 
-        cs.append(reading(C))
-        ss.append(reading(S))
+        cs.append(reading(C, weights))
+        ss.append(reading(S, weights))
         g = sum((Iv(a.absup()) * b for a, b in zip(weights, growth)), Iv(0))
         value = g.sqr() * tails[2, 4]
         if j == 0:
