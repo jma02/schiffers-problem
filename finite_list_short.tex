@@ -130,7 +130,10 @@ solid contained in a closed disk of radius \(2.17/k\)
 (Corollary~\ref{cor:polygon}). Since the wavelength is \(2\pi/k\),
 the largest such disk spans about \(0.691\) wavelengths across its diameter.
 For a disk of radius \(2.30/k\), one wave still leaves at most two
-candidates (Appendix~\ref{sec:resonant-enclosure}).
+candidates (Appendix~\ref{sec:resonant-enclosure}). At every planar
+size the list also has a bound that can be given before measuring the
+pattern. Its base-two logarithm is at most a constant times
+\(\max(1,kR)^8\) (Theorem~\ref{thm:all-size-list}).
 
 We take \(D\) to be a nonempty compact set equal to the closure of its
 interior, with connected exterior. Locally the wall is a one-sided
@@ -805,6 +808,10 @@ Chapter~10, Bessel Functions.
 \bibitem{Gintides} D. Gintides,
 \href{https://doi.org/10.1088/0266-5611/21/4/001}{Local uniqueness for the inverse scattering problem in acoustics via the Faber--Krahn inequality},
 \emph{Inverse Problems} \textbf{21} (2005), 1195--1205.
+\bibitem{HJM} V. M. Hur, M. A. Johnson and J. L. Martin,
+\href{https://doi.org/10.19086/da.2102}{Oscillation estimates of
+eigenfunctions via the combinatorics of noncrossing partitions},
+\emph{Discrete Anal.} (2017), Paper No.~13.
 \bibitem{KZ} C. Kenig and Z. Zhao,
 \href{https://doi.org/10.4171/RMI/1380}{Expansion of harmonic functions near the boundary of Dini domains},
 \emph{Rev. Mat. Iberoam.} \textbf{38} (2022), 2117--2152.
@@ -1599,4 +1606,145 @@ through \(k^2\), so the list has one member. For example,
 the larger guard can contain many modes. The proof with all constants
 and the standard-library verifier are in \texttt{185-resonant-enclosure.md}
 and \texttt{185-resonant-enclosure.py} in the same reproduction directory.
+\clearpage
+\section{A uniform one-wave list bound at every planar size}\label{sec:all-size-list}
+
+The finite-list theorem fixes the measured pattern. Here we fix only how
+large the true obstacle can be, before choosing its shape or measuring its
+far field.
+
+\begin{theorem}\label{thm:all-size-list}
+Suppose a planar obstacle in the class of Theorem~\ref{thm:main} lies in
+a closed disk of radius \(R\). Set \(A=\max(1,kR)\). For any one prescribed
+incident plane wave, every matching obstacle lies in the concentric disk
+of radius \(5\cdot10^{12} A^4/k\). In particular
+\(\log_2 |\F(F)|\le C A^8\) for an absolute constant \(C\).
+\end{theorem}
+
+A large cavity pressure near resonance makes it hard to bound the total
+field throughout the fluid. We only need the wave it sends out. To
+estimate that wave, put a circle around the obstacle and subtract a
+comparison field with the same values on the circle. The difference
+vanishes there. Its normal derivative records the outgoing angular
+coefficients. In the plane, the order in which positive and negative
+regions reach this circle constrains those coefficients.
+
+\begin{proof}
+Take \(k=1\) and center the true disk at the origin. Write the incident plane
+as \(p\) and the scattered field as
+\(\sum_{n\in\mathbb Z} b_n H_{|n|}(r)e^{in\theta}\),
+where \(H_j=H_j^{(1)}\). Put \(S^2=\sum|b_n|^2\).
+For one fixed obstacle the exterior expansion is smooth on every circle
+outside the solid. We will bound \(S\) uniformly over the obstacles.
+
+\paragraph{A comparison field that cancels low angular orders.}
+Set \(c=64A\), \(M=\lceil c^2\rceil\), \(N=16M\) and \(m=4N\).
+On the annulus from \(2A\) to the reporting circle \(c\), construct
+\(V\) by retaining the incident plane and the scattered orders
+\(|n|\le N\) exactly. In each higher order \(l=|n|\), replace its radial
+factor \(H_l(r)\) by \(H_l(c)J_l(r)/J_l(c)\). These high-order denominators
+are positive. Choose a radial cutoff \(\chi\) equal to zero through \(2A\)
+and one beyond \(3A\). The corrected field \(w=U-\chi V\) vanishes on both
+the native wall and the reporting circle. It solves
+\((-\Delta-1)w=g=(\Delta\chi)V+2\chi'V_r\). The normal derivative
+\(q=\partial_r w|_{r=c}\) satisfies
+\[
+ q_n=0\ (|n|\le N),\qquad
+ b_n=\frac{\pi c}{2i}J_{|n|}(c)q_n\ (|n|>N).
+\]
+The last identity is the Bessel Wronskian. The forcing is supported only
+between \(2A\) and \(3A\). Write \(E=\|g\|_{L^2}\) in ordinary area measure.
+
+\paragraph{Only finitely many sign domains can contribute large pressure.}
+Take a real part \(v\) of \(w\), with corresponding forcing \(h\).
+Call a sign domain \(D\) active when \(\|v\|_{L^2(D)}>\|h\|_{L^2(D)}\).
+Testing by \(v\) restricted to \(D\) gives
+\(\int_D |\nabla v|^2=\int_D(v^2+hv)\). These restrictions extend by zero
+into \(H^1_0(B_c)\) by positive-level truncation. On the span of active
+restrictions the Rayleigh quotient is at most two. A containing square
+of side \(2c\) has fewer than \(c^2\) modes through two, so there are at
+most \(M\) active domains.
+
+The other domains together have \(L^2\) pressure at most \(\|h\|_2\).
+Their total absolute normal flux on the circle, in measure
+\(d\theta/(2\pi)\), is at most \(E\). Here is why the absolute values
+are allowed. On one sign domain let \(f=\mathbf1_D|v|\) be extended
+by zero and let \(s\) be the sign of \(v\) there. The distribution
+\(\Delta f+\mathbf1_D(|v|+sh)\) is a positive measure. Indeed test the
+equation by \(s\zeta\,\mathbf1_D\min(f/\eta,1)\) with \(\zeta\ge0\)
+and drop the nonnegative derivative term before letting \(\eta\downarrow0\).
+The total measure is at most \(\int_D(|v|+|h|)\). On any reporting arc
+where \(\partial_r v\ne0\), ordinary integration by parts gives its
+boundary part as \(|\partial_r v|\,ds\) for the incident sign domain.
+Sum over the inactive domains and divide by \(2\pi c\).
+Cauchy--Schwarz on the disk gives at most
+\(2|B_c|^{1/2}\|h\|_2/(2\pi c)\le E\).
+
+\paragraph{The order of the signs on the circle.}
+After discarding the inactive arcs, the remaining signed trace
+\(\mu\) changes sign at most \(2M\) times. Select cyclically alternating
+terminals on the circle and group them by active domain. Two blocks
+cannot interlace because connecting paths would cross inside the disk.
+The alternating noncrossing partition of \(2l\) terminals requires at least
+\(l+1\) blocks \cite{HJM}. Thus the bound survives arbitrary gaps between
+the selected arcs. Since \(q_n=0\) for both signed orders through \(N\),
+every moment of \(\mu\) through \(N\) has modulus at most \(E\).
+
+Let \(P(z)\) be the monic polynomial whose \(p_0\le2M\) roots mark the
+switches of sign. On the circle a fixed phase times \(z^{-p_0/2}P(z)\)
+has the sign of \(\mu\), so \(\int|P|\,d|\mu|\le2^{p_0}E\). Dividing
+\(z^n\) by \(P\) gives a quotient whose coefficient absolute sum is at
+most \(\binom{n}{p_0}\le2^n\), by expanding \(1/P\) at infinity.
+The remainder has degree below \(p_0\) and coefficient sum at most
+\(1+2^{n+p_0}\). Integrating, adding back the inactive trace and combining
+the two real phases gives \(|q_{\pm n}|\le2^{2M+n+4}E\) for \(n>N\).
+
+\paragraph{Closing the estimate.}
+The forcing is evaluated at \(r/c\le3/64\). For \(n>N\) the Bessel
+series, Wronskian and adjacent-order recurrences give
+\[
+ |H_n(c)J_n(r)|\le 3(r/c)^n/n,\qquad
+ |H_n(c)J_n'(r)|\le 6(r/c)^n/r .
+\]
+Indeed \(J_n(x)\) lies between \(3/4\) and one times \((x/2)^n/n!\)
+on this interval and up to \(c\). The order monotonicity of \(|H_n|\)
+and the Wronskian then give \(|H_n(x)J_n(x)|\le2/n\).
+Using the preceding trace bound, the higher orders of the forcing cost
+at most \(2^{20+2M}\sum_{n>N}(3/32)^n E<E/2\) for \(E>0\).
+The unknown forcing can therefore be bounded entirely by the incident
+plane and the first \(2N+1\) scattered orders. Cauchy--Schwarz on those
+coefficients and \(|H_N(2A)|\le3(N/A)^N/N\) yield
+\[
+ E\le 2^{11} N^2(N/A)^N(1+S),\qquad
+ |b_{\pm n}|\le D\frac{c^n}{n!}(1+S),\quad
+ D=2^{16}cN^2 2^{2M}(N/A)^N\qquad (n>N).
+\]
+The cutoff can be taken as \(10t^3-15t^4+6t^5\) on the transition
+\(t=(r-2A)/A\). All cutoff and tail constants are written out in the
+companion proof.
+
+At \(n=m+1\), \(Dc^n/n!<1/8\) by \(n!\ge(n/e)^n\) and
+\(c/N\le1/1024\). The tail thus has absolute sum at most \(1+S\).
+After multiplying by the Hankel factors at \(r\ge2(m+1)\), the
+successive majorant ratio is at most \(c/(n+1)+2c/r<1/2\).
+The field tail there is at most \((1+S)|H_{m+1}(r)|\).
+Conservation of flux for the unit incident plane gives
+\(S^2\le\sum |b_n|\le\sqrt{2m+1}\,S+1+S\), hence
+\(S\le\sqrt{2m+1}+2\). Summing the full outgoing wave and using
+\(|H_{m+1}(r)|\le1/\sqrt r\) in this range gives
+\[
+             |U-p|\le 4(m+1)/\sqrt r .
+\]
+It is at most \(1/2\) beyond radius \(64(m+1)^2\le5\cdot10^{12}A^4\).
+At a rival's outermost point the measured pressure would vanish by
+approach along its outward ray. This proves the enclosure. The same disk
+contains all bounded nonzero chambers. Its enclosing square has
+\(O(A^8)\) modes through one, and each step in the comparison tree
+requires three.
+\end{proof}
+
+The companion note \texttt{191-all-size-planar-list.md} gives all the
+constants. Its Python script evaluates the bound for a specified native
+radius. Excluding the last possible pair at an arbitrary size remains open.
+
 \end{document}
