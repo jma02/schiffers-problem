@@ -22,6 +22,10 @@ OPENBLAS_NUM_THREADS=1 uv run --offline --no-project --with-requirements require
 OPENBLAS_NUM_THREADS=1 uv run --offline --no-project --with-requirements requirements.txt python -IB scratchpad/unconditional-round/296-fitted-walls.py --jobs 8
 ~~~
 
+A separate reconstruction checks the geometry and every dispatch in the physical manifest. It uses the same outward interval kernels for the physical replay. [Independent audit](299-independent-audit.md)
+
 ## Distance to arbitrary-size uniqueness
 
-Increasing \(kR\) past 2.30 requires new physical bounds on where a rival can reach. The preliminary polygon and axial support certificates used here end at 2.30. The strict spectral margin applies to this specific polygon. At \(kR\le 2.367\), a separate theorem bounds the smooth candidate list by two, and the finite-list theorem holds at arbitrary size for the Dini class in the paper. Ruling out a second candidate with no size hypothesis remains open. [Two-candidate bound](231-list-two.md) · [General finite-list theorem](../../finite_list_short.pdf)
+Every physical exclusion at 2.30 has a strict margin. Because the energy inequalities and their tail bounds vary continuously with the native radius below the first disk resonance, the same enclosure works through \(2.30+\delta\) for some \(\delta>0\). The argument gives no numerical value for \(\delta\). To report a larger explicit endpoint one must control those margins throughout the chain, including the preliminary polygon and both axial supports. The spectral margin alone applies only to the fixed polygon. [Persistence proof](302-right-openness.md) At \(kR\le 2.367\), a separate theorem bounds the smooth candidate list by two, and the finite-list theorem holds at arbitrary size for the Dini class in the paper. Ruling out a second candidate with no size hypothesis remains open. [Two-candidate bound](231-list-two.md) · [General finite-list theorem](../../finite_list_short.pdf)
+
+For the next explicit bound, a fixed energy row used on panel 46 ceases to be positive definite between 2.300824 and 2.300825. At 2.305 four rows fail this prerequisite, all on panels 46–48. This locates a specific repair in the verifier. Other physical inequalities can lose their margins sooner. [Exact positivity check](303-multiplier-limit.py)

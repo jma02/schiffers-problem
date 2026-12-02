@@ -1275,7 +1275,8 @@ Let a bounded planar sound-soft obstacle have one-sided Lipschitz boundary
 and connected exterior. If it fits in a closed disk of radius \(R\) with
 \(kR\le23/10\), its exact complex far field for any one prescribed
 incident plane wave determines it among all such obstacles. Only the
-true obstacle has a size restriction.
+true obstacle has a size restriction. The same conclusion holds through
+\(kR=23/10+\delta\) for some \(\delta>0\).
 \end{corollary}
 
 \begin{proof}
@@ -1645,6 +1646,16 @@ Zero extension of the total field through the solid gives the native energy
 inequalities. The curve, exact panel bounds and replay instructions are in
 \texttt{296-native-radius.md}. The Lipschitz argument is in
 \texttt{300-lipschitz-contacts.md}.
+
+To see why the bound extends slightly past \(2.30\), keep the polygon,
+comparison curves and all subdivisions fixed. Every accepted physical
+inequality has a strict margin on its whole cell. Its finite coefficients
+and geometric tail bounds vary continuously with the disk radius near
+\(2.30\). The farthest-wall estimate has the same property, since it uses
+\(1/r\in[0,1/32]\), including zero. Finitely many such margins persist
+for a common increase \(\delta>0\), and the polygon's mode count is fixed.
+This gives no numerical value for \(\delta\)
+(\texttt{302-right-openness.md}).
 \end{proof}
 
 \Needspace{7\baselineskip}
