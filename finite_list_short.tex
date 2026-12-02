@@ -129,9 +129,9 @@ A matching solid cannot reach that circle, and inside it there is too little
 room for a chamber. Appendix~\ref{sec:setup-uniqueness} proves both claims.
 The way a competing wall bends restricts the angular mean of the measured
 wave. Checking these restrictions together gives uniqueness
-for any planar solid contained in a closed disk of radius \(2.27/k\)
+for any planar solid contained in a closed disk of radius \(2.28/k\)
 (Corollary~\ref{cor:polygon}). Since the wavelength is \(2\pi/k\),
-the largest such disk spans about \(0.723\) wavelengths across its diameter.
+the largest such disk spans about \(0.726\) wavelengths across its diameter.
 For a disk of radius \(2.367/k\), one wave still leaves at most two
 candidates (Appendix~\ref{sec:resonant-enclosure}). At every planar
 size the list also has a bound that can be given before measuring the
@@ -1270,9 +1270,9 @@ the limit. Both are strictly below \(0.983\).
 
 \section{What a supporting line tells us about a rival}\label{sec:polygon}
 
-\begin{corollary}[One-wave uniqueness through \(kR=2.27\)]\label{cor:polygon}
+\begin{corollary}[One-wave uniqueness through \(kR=2.28\)]\label{cor:polygon}
 Let a planar obstacle in the class of Theorem~\ref{thm:main} be contained in a
-closed disk of radius \(R\). If \(kR\le227/100\), its exact complex far field for
+closed disk of radius \(R\). If \(kR\le57/25\), its exact complex far field for
 any one prescribed incident plane wave determines it among all planar
 obstacles in that class. Only the true obstacle has a size restriction.
 \end{corollary}
@@ -1285,8 +1285,8 @@ At first contact the rival wall is tangent to the line and stays on its inner
 side. We first give the calculation at \(kR=2.15\) and count the modes
 in its polygon. Using both pressure phases and then fitting the slope and
 curvature of a comparison wall gives a fixed enclosure at \(kR=2.225\).
-At \(kR=2.27\) we move the comparison curve forward and adjust its
-slope and curvature. The enclosure in Figure~\ref{fig:polygon} works for
+At \(kR=2.28\) the forward tip needs more room. We adjust the slope
+and curvature on both sides of the disk. The enclosure in Figure~\ref{fig:polygon} works for
 every measurement at this radius.
 
 \paragraph{The field at first contact.}
@@ -1312,55 +1312,56 @@ the normal and the tangent preserves the nonnegative sign.
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=.48cm,y=.48cm,font=\small,>=Stealth]
- % Vertices of the two-mode polygon in 265-shifted-spectrum.py.
+ % Vertices from the exact half-planes of 281-joined-spectrum.py.
  \filldraw[fill=fluidwash,draw=fieldblue,very thick]
      (-4.59412,-0.58428)--(-2.81250,-2.18212)--(-2.70312,-2.27823)--(-2.64062,-2.33229)--
-     (-2.56250,-2.39923)--(-2.46250,-2.48082)--(-2.40000,-2.53029)--(-2.31250,-2.59912)--
-     (-2.18750,-2.69126)--(-2.06250,-2.77723)--(-1.93750,-2.85731)--(-1.81250,-2.93151)--
+     (-2.56250,-2.39923)--(-2.46250,-2.48082)--(-2.40000,-2.52985)--(-2.31250,-2.59765)--
+     (-2.18750,-2.68915)--(-2.06250,-2.77528)--(-1.93750,-2.85634)--(-1.81250,-2.93119)--
      (-1.68750,-3.00090)--(-1.56250,-3.06547)--(-1.43750,-3.12562)--(-1.31250,-3.18133)--
      (-1.21875,-3.22018)--(-1.15625,-3.24514)--(-1.06250,-3.28121)--(-0.98438,-3.30905)--
      (-0.92188,-3.33088)--(-0.81250,-3.36696)--(-0.70312,-3.40034)--(-0.64062,-3.41831)--
      (-0.56250,-3.44033)--(-0.46250,-3.46636)--(-0.40000,-3.48183)--(-0.31250,-3.50271)--
      (-0.24219,-3.51787)--(-0.17969,-3.53118)--(-0.06250,-3.55348)--(0.04688,-3.57173)--
      (0.10938,-3.58105)--(0.18750,-3.59224)--(0.26562,-3.60153)--(0.32812,-3.60858)--
-     (0.43750,-3.61892)--(0.56250,-3.62765)--(0.63281,-3.63082)--(0.69531,-3.63345)--
-     (0.78125,-3.63518)--(0.84375,-3.63566)--(0.93750,-3.63517)--(1.06250,-3.63129)--
-     (1.18750,-3.62410)--(1.31250,-3.61353)--(1.43750,-3.59947)--(1.56250,-3.58186)--
-     (1.68750,-3.56070)--(1.75781,-3.54686)--(1.82031,-3.53435)--(1.93750,-3.50828)--
-     (2.04688,-3.48142)--(2.10938,-3.46500)--(2.18750,-3.44420)--(2.26562,-3.42213)--
-     (2.32812,-3.40422)--(2.43750,-3.37159)--(2.56250,-3.33263)--(2.63281,-3.30977)--
-     (2.69531,-3.28936)--(2.81250,-3.24994)--(2.93750,-3.20651)--(3.06250,-3.16183)--
-     (3.18750,-3.11599)--(3.31250,-3.06908)--(3.43750,-3.02120)--(3.56250,-2.97242)--
-     (3.68750,-2.92275)--(3.81250,-2.87235)--(3.93750,-2.82121)--(4.06250,-2.76944)--
-     (4.18750,-2.71703)--(4.31250,-2.66401)--(4.43750,-2.61039)--(4.56250,-2.55609)--
-     (4.68750,-2.50108)--(4.81250,-2.44521)--(4.93750,-2.38845)--(5.06250,-2.32853)--
-     (5.18750,-2.26544)--(5.31250,-2.19892)--(5.43750,-2.12862)--(5.56250,-2.05350)--
-     (5.67188,-1.98011)--(5.73047,-1.93748)--(5.74609,-1.92553)--(5.78998,-1.89141)--
-     (5.82996,-1.85519)--(5.82996,1.85519)--(5.78998,1.89141)--(5.74609,1.92553)--
-     (5.73047,1.93748)--(5.67188,1.98011)--(5.56250,2.05350)--(5.43750,2.12862)--
-     (5.31250,2.19892)--(5.18750,2.26544)--(5.06250,2.32853)--(4.93750,2.38845)--
-     (4.81250,2.44521)--(4.68750,2.50108)--(4.56250,2.55609)--(4.43750,2.61039)--
-     (4.31250,2.66401)--(4.18750,2.71703)--(4.06250,2.76944)--(3.93750,2.82121)--
-     (3.81250,2.87235)--(3.68750,2.92275)--(3.56250,2.97242)--(3.43750,3.02120)--
-     (3.31250,3.06908)--(3.18750,3.11599)--(3.06250,3.16183)--(2.93750,3.20651)--
-     (2.81250,3.24994)--(2.69531,3.28936)--(2.63281,3.30977)--(2.56250,3.33263)--
-     (2.43750,3.37159)--(2.32812,3.40422)--(2.26562,3.42213)--(2.18750,3.44420)--
-     (2.10938,3.46500)--(2.04688,3.48142)--(1.93750,3.50828)--(1.82031,3.53435)--
-     (1.75781,3.54686)--(1.68750,3.56070)--(1.56250,3.58186)--(1.43750,3.59947)--
-     (1.31250,3.61353)--(1.18750,3.62410)--(1.06250,3.63129)--(0.93750,3.63517)--
-     (0.84375,3.63566)--(0.78125,3.63518)--(0.69531,3.63345)--(0.63281,3.63082)--
-     (0.56250,3.62765)--(0.43750,3.61892)--(0.32812,3.60858)--(0.26562,3.60153)--
-     (0.18750,3.59224)--(0.10938,3.58105)--(0.04688,3.57173)--(-0.06250,3.55348)--
-     (-0.17969,3.53118)--(-0.24219,3.51787)--(-0.31250,3.50271)--(-0.40000,3.48183)--
-     (-0.46250,3.46636)--(-0.56250,3.44033)--(-0.64062,3.41831)--(-0.70312,3.40034)--
-     (-0.81250,3.36696)--(-0.92188,3.33088)--(-0.98438,3.30905)--(-1.06250,3.28121)--
-     (-1.15625,3.24514)--(-1.21875,3.22018)--(-1.31250,3.18133)--(-1.43750,3.12562)--
-     (-1.56250,3.06547)--(-1.68750,3.00090)--(-1.81250,2.93151)--(-1.93750,2.85731)--
-     (-2.06250,2.77723)--(-2.18750,2.69126)--(-2.31250,2.59912)--(-2.40000,2.53029)--
-     (-2.46250,2.48082)--(-2.56250,2.39923)--(-2.64062,2.33229)--(-2.70312,2.27823)--
-     (-2.81250,2.18212)--(-4.59412,0.58428)--cycle;
- \filldraw[fill=white,draw=black!65,dashed] (0,0) circle (2.27);
- \draw[->] (0,0)--(1.60513,1.60513) node[midway,above left]{\(2.27\)};
+     (0.43750,-3.61892)--(0.56250,-3.62765)--(0.63281,-3.63101)--(0.69531,-3.63382)--
+     (0.78125,-3.63601)--(0.84375,-3.63690)--(0.93750,-3.63716)--(1.06250,-3.63449)--
+     (1.18750,-3.62872)--(1.31250,-3.61933)--(1.43750,-3.60622)--(1.56250,-3.58903)--
+     (1.68750,-3.56724)--(1.75781,-3.55222)--(1.82031,-3.53856)--(1.93750,-3.50890)--
+     (2.04688,-3.47690)--(2.10938,-3.45688)--(2.18750,-3.43131)--(2.26562,-3.40448)--
+     (2.32812,-3.38287)--(2.43750,-3.34438)--(2.56250,-3.29965)--(2.63281,-3.27428)--
+     (2.69531,-3.25170)--(2.81250,-3.20928)--(2.93750,-3.16404)--(3.06250,-3.11827)--
+     (3.18750,-3.07241)--(3.31250,-3.02654)--(3.43750,-2.98008)--(3.56250,-2.93346)--
+     (3.68750,-2.88669)--(3.81250,-2.83991)--(3.93750,-2.79301)--(4.06250,-2.74607)--
+     (4.18750,-2.69909)--(4.31250,-2.65212)--(4.43750,-2.60493)--(4.56250,-2.55744)--
+     (4.68750,-2.50965)--(4.81250,-2.46137)--(4.93750,-2.41255)--(5.06250,-2.36091)--
+     (5.18750,-2.30845)--(5.31250,-2.25490)--(5.43750,-2.20013)--(5.56250,-2.14309)--
+     (5.67188,-2.08656)--(5.73047,-2.05228)--(5.74609,-2.04255)--(5.78998,-2.01419)--
+     (5.85248,-1.95865)--(5.88373,-1.92662)--(5.90808,-1.90037)--(5.92371,-1.88205)--
+     (5.92371,1.88205)--(5.90808,1.90037)--(5.88373,1.92662)--(5.85248,1.95865)--
+     (5.78998,2.01419)--(5.74609,2.04255)--(5.73047,2.05228)--(5.67188,2.08656)--
+     (5.56250,2.14309)--(5.43750,2.20013)--(5.31250,2.25490)--(5.18750,2.30845)--
+     (5.06250,2.36091)--(4.93750,2.41255)--(4.81250,2.46137)--(4.68750,2.50965)--
+     (4.56250,2.55744)--(4.43750,2.60493)--(4.31250,2.65212)--(4.18750,2.69909)--
+     (4.06250,2.74607)--(3.93750,2.79301)--(3.81250,2.83991)--(3.68750,2.88669)--
+     (3.56250,2.93346)--(3.43750,2.98008)--(3.31250,3.02654)--(3.18750,3.07241)--
+     (3.06250,3.11827)--(2.93750,3.16404)--(2.81250,3.20928)--(2.69531,3.25170)--
+     (2.63281,3.27428)--(2.56250,3.29965)--(2.43750,3.34438)--(2.32812,3.38287)--
+     (2.26562,3.40448)--(2.18750,3.43131)--(2.10938,3.45688)--(2.04688,3.47690)--
+     (1.93750,3.50890)--(1.82031,3.53856)--(1.75781,3.55222)--(1.68750,3.56724)--
+     (1.56250,3.58903)--(1.43750,3.60622)--(1.31250,3.61933)--(1.18750,3.62872)--
+     (1.06250,3.63449)--(0.93750,3.63716)--(0.84375,3.63690)--(0.78125,3.63601)--
+     (0.69531,3.63382)--(0.63281,3.63101)--(0.56250,3.62765)--(0.43750,3.61892)--
+     (0.32812,3.60858)--(0.26562,3.60153)--(0.18750,3.59224)--(0.10938,3.58105)--
+     (0.04688,3.57173)--(-0.06250,3.55348)--(-0.17969,3.53118)--(-0.24219,3.51787)--
+     (-0.31250,3.50271)--(-0.40000,3.48183)--(-0.46250,3.46636)--(-0.56250,3.44033)--
+     (-0.64062,3.41831)--(-0.70312,3.40034)--(-0.81250,3.36696)--(-0.92188,3.33088)--
+     (-0.98438,3.30905)--(-1.06250,3.28121)--(-1.15625,3.24514)--(-1.21875,3.22018)--
+     (-1.31250,3.18133)--(-1.43750,3.12562)--(-1.56250,3.06547)--(-1.68750,3.00090)--
+     (-1.81250,2.93119)--(-1.93750,2.85634)--(-2.06250,2.77528)--(-2.18750,2.68915)--
+     (-2.31250,2.59765)--(-2.40000,2.52985)--(-2.46250,2.48082)--(-2.56250,2.39923)--
+     (-2.64062,2.33229)--(-2.70312,2.27823)--(-2.81250,2.18212)--(-4.59412,0.58428)--cycle;
+ \filldraw[fill=white,draw=black!65,dashed] (0,0) circle (2.28);
+ \draw[->] (0,0)--(1.61220,1.61220) node[midway,above left]{\(2.28\)};
  \fill (0,0) circle (.07);
  \node at (0,-.85) {true disk};
  \node[fieldblue,font=\scriptsize] at (3.95,0) {enclosure};
@@ -1378,7 +1379,7 @@ the normal and the tangent preserves the nonnegative sign.
  \fill (0,0) circle (.09);
  \node at (0,-1.5){rival};
 \end{tikzpicture}
-\caption{Left, the dashed disk of radius \(2.27/k\) contains the true solid.
+\caption{Left, the dashed disk of radius \(2.28/k\) contains the true solid.
 The blue polygon contains every obstacle producing the same far field.
 It has room for only two Dirichlet modes through \(k^2\). Both are drawn
 to scale. Right, a supporting line
@@ -1596,31 +1597,36 @@ the entire experiment across the incident axis gives the lower bound
 Both solids are therefore in the centered polygon, which excludes a
 distinct rival through \(kR=2.25\) (\texttt{261-native-radius.md}).
 
-\paragraph{The tighter wall comparison at \(kR=2.27\).}
-Keep the left axial bound and move the right one forward by \(1/8\).
-The supporting-line tests establish both bounds at the new radius.
-On this extended interval the curve \(Z(x)=Y(x-1/8)\) gives the
-two-mode polygon shown in Figure~\ref{fig:polygon}. Its tangents and
-the two axial lines all miss the disk of radius \(2.27\).
+\paragraph{The final enclosure at \(kR=2.28\).}
+The forward tip is where a larger true disk makes the previous comparison
+fail. At the old tip, one can construct outgoing coefficients that satisfy
+all the phase-energy inequalities and the second-order contact equations.
+We therefore allow a rival to extend farther along the incident axis.
+The supporting-line tests confine its horizontal coordinate to
+\[
+          -37635/8192<x<48527/8192 .
+\]
+On this slab choose a concave, piecewise quadratic upper curve \(T\).
+Near \(x=-19/8\) we lower the previous curve by at most \(21/10240\).
+This small change nearly doubles the minimum admissible wall curvature
+at that knot in the normalized contact equation. On the forward side
+we give the tip more room and change how sharply it bends. The pieces
+join with the same height and tangent at \(x=1/2\).
 
-We can exclude the remaining contacts by changing how the wall would
-have to bend. Write \(T(x)=Z(x)+\delta(x)\). The correction starts at
-zero with zero slope at \(x=3/2\). It bends the curve inward through
-a short run of quadratic pieces and returns to zero height and slope at
-\(x=17/4\). A second correction near the forward tip increases its
-inward curvature. Both preserve concavity, and the largest downward
-displacement is \(289/11264\), about \(0.026\). Changing the slope
-changes which tangential pressure derivative must vanish. Changing the
-curvature restricts the second derivative at the same point.
-Together these constraints exclude contact with the corrected graph.
+If a rival reaches or crosses the curve, maximize \(y-T(x)\) on its
+closure. At that point the pressure must satisfy all three contact
+equations, and the curvature must be at least that of the translated
+comparison wall. The interval checks exclude every such contact on the
+104 horizontal panels meeting the slab, including all allowed heights
+above \(T\). Reflection gives the lower comparison.
 
-The combined test covers all 102 closed horizontal intervals and every
-height from \(T(x)\) to the preliminary polygon. Reflection gives the
-lower bound as before. Since \(T\le Z\), both solids fit in the polygon
-already counted at \(2.26\). Its 29,918 upper cells of spacing \(1/32\)
-bound the even and odd mode counts by two and zero. A chamber of
-disagreement would require three. The correction coefficients, interval
-verifiers and complete replay are listed in \texttt{275-native-radius.md}.
+The tangents to \(T\), the two axial lines, and the preliminary polygon
+give the blue polygon in Figure~\ref{fig:polygon}. It contains the true
+disk and every rival. The square-average comparison on 30,104 upper
+cells of spacing \(1/32\) bounds the even and odd mode counts by two
+and zero. A chamber of disagreement would require three. The rational
+curve, contact inequalities and complete replay are recorded in
+\texttt{282-native-radius.md}.
 \end{proof}
 
 \Needspace{7\baselineskip}
