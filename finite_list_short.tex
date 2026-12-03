@@ -129,7 +129,7 @@ A matching solid cannot reach that circle, and inside it there is too little
 room for a chamber. Appendix~\ref{sec:setup-uniqueness} proves both claims.
 The way a competing wall bends restricts the angular mean of the measured
 wave. Checking these restrictions together gives uniqueness
-for any planar solid contained in a closed disk of radius \(2.30/k\)
+for any planar solid contained in a closed disk of radius \(2.3005/k\)
 (Corollary~\ref{cor:polygon}). Since the wavelength is \(2\pi/k\),
 the largest such disk spans about \(0.732\) wavelengths across its diameter.
 For a disk of radius \(2.367/k\), one wave still leaves at most two
@@ -1270,13 +1270,13 @@ the limit. Both are strictly below \(0.983\).
 
 \section{What a supporting line tells us about a rival}\label{sec:polygon}
 
-\begin{corollary}[One-wave uniqueness through \(kR=2.30\)]\label{cor:polygon}
+\begin{corollary}[One-wave uniqueness through \(kR=2.3005\)]\label{cor:polygon}
 Let a bounded planar sound-soft obstacle have one-sided Lipschitz boundary
 and connected exterior. If it fits in a closed disk of radius \(R\) with
-\(kR\le23/10\), its exact complex far field for any one prescribed
+\(kR\le4601/2000\), its exact complex far field for any one prescribed
 incident plane wave determines it among all such obstacles. Only the
 true obstacle has a size restriction. The same conclusion holds through
-\(kR=23/10+\delta\) for some \(\delta>0\).
+\(kR=4601/2000+\delta\) for some \(\delta>0\).
 \end{corollary}
 
 \begin{proof}
@@ -1287,7 +1287,7 @@ At first contact the rival stays on the inner side of the line.
 We first give the calculation at \(kR=2.15\) and count the modes
 in its polygon. Using both pressure phases and then fitting the slope and
 curvature of a comparison wall gives a fixed enclosure at \(kR=2.225\).
-At \(kR=2.30\) we allow more room downstream. A sharper bound
+At \(kR=2.3005\) we allow more room downstream. A sharper bound
 upstream keeps the enclosure small enough for the three-mode argument.
 Figure~\ref{fig:polygon} shows the resulting enclosure.
 
@@ -1318,7 +1318,7 @@ direction.
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=.48cm,y=.48cm,font=\small,>=Stealth]
- % Vertices of the exact polygon for native radius 2.30.
+ % Vertices of the exact polygon for native radius 2.3005.
  \filldraw[fill=fluidwash,draw=fieldblue,very thick]
      (-4.38983,0.00000)--(-4.38672,-0.00474)--(-4.31250,-0.11775)--(-4.18750,-0.30792)--
      (-4.06250,-0.49790)--(-3.93750,-0.68771)--(-3.81250,-0.87734)--(-3.68750,-1.06679)--
@@ -1375,8 +1375,8 @@ direction.
      (-3.18750,1.76223)--(-3.31250,1.61387)--(-3.43750,1.44514)--(-3.56250,1.25605)--
      (-3.68750,1.06679)--(-3.81250,0.87734)--(-3.93750,0.68771)--(-4.06250,0.49790)--
      (-4.18750,0.30792)--(-4.31250,0.11775)--(-4.38672,0.00474)--cycle;
- \filldraw[fill=white,draw=black!65,dashed] (0,0) circle (2.30);
- \draw[->] (0,0)--(1.62635,1.62635) node[midway,above left]{\(2.30\)};
+ \filldraw[fill=white,draw=black!65,dashed] (0,0) circle (2.3005);
+ \draw[->] (0,0)--(1.62670,1.62670) node[midway,above left]{\(2.3005\)};
  \fill (0,0) circle (.07);
  \node at (0,-.85) {true disk};
  \node[fieldblue,font=\scriptsize] at (3.95,0) {enclosure};
@@ -1394,7 +1394,7 @@ direction.
  \fill (0,0) circle (.09);
  \node at (0,-1.5){rival};
 \end{tikzpicture}
-\caption{Left, the dashed disk of radius \(2.30/k\) contains the true solid.
+\caption{Left, the dashed disk of radius \(2.3005/k\) contains the true solid.
 The blue polygon contains every obstacle producing the same far field.
 It has room for only two Dirichlet modes through \(k^2\). Both are drawn
 to scale. Right, a supporting line
@@ -1614,7 +1614,7 @@ the entire experiment across the incident axis gives the lower bound
 Both solids are therefore in the centered polygon, which excludes a
 distinct rival through \(kR=2.25\) (\texttt{261-native-radius.md}).
 
-\paragraph{The final enclosure at \(kR=2.30\).}
+\paragraph{The final enclosure at \(kR=2.3005\).}
 Two supporting lines perpendicular to the incident direction put every rival in
 the strip \(-37763/8192<x<50063/8192\). On that strip take a concave
 upper curve \(T\) made of quadratic pieces with matching heights and slopes.
@@ -1625,7 +1625,9 @@ curve. There the true pressure vanishes along the rival wall. At a regular
 contact the wall must bend inward at least as fast as the translated curve.
 At a critical contact both pressure gradients vanish and we use \(\rho=1\)
 in~\eqref{eq:support-bend}. The interval calculation excludes both possibilities
-on all 108 panels. It covers every vertical offset up to the preliminary
+on all 108 panels. To reach the stated radius we bound the high angular
+modes separately for pressure, gradient and Hessian on every panel.
+The calculation covers every vertical offset up to the preliminary
 enclosure, every admissible curvature and every complex angular mean of the
 outgoing wave.
 
@@ -1644,14 +1646,14 @@ For Lipschitz walls, continuity and the zero boundary values give the
 chamber eigenfunctions by the truncation argument of Lemma~\ref{lem:cost}.
 Zero extension of the total field through the solid gives the native energy
 inequalities. The curve, exact panel bounds and replay instructions are in
-\texttt{296-native-radius.md}. The Lipschitz argument is in
+\texttt{304-native-radius.md}. The Lipschitz argument is in
 \texttt{300-lipschitz-contacts.md}.
 
-To see why the bound extends slightly past \(2.30\), keep the polygon,
+To see why the bound extends slightly past \(2.3005\), keep the polygon,
 comparison curves and all subdivisions fixed. Every accepted physical
 inequality has a strict margin on its whole cell. Its finite coefficients
 and geometric tail bounds vary continuously with the disk radius near
-\(2.30\). The farthest-wall estimate has the same property, since it uses
+\(2.3005\). The farthest-wall estimate has the same property, since it uses
 \(1/r\in[0,1/32]\), including zero. Finitely many such margins persist
 for a common increase \(\delta>0\), and the polygon's mode count is fixed.
 This gives no numerical value for \(\delta\)
