@@ -1,0 +1,4 @@
+A0 [76.7120636 +/- 2.67e-8] grid residual [1.8476e-14 +/- 2.28e-19] F0 [7.93562283e-6 +/- 2.53e-15] Ftheta [7.45056957e-5 +/- 2.30e-14]
+Normal L2 [0.00261904599 +/- 3.19e-12] mean approximation error [0.126177006 +/- 1.38e-10]
+Minimum cyclic count over direction/phase boxes 6
+Minimum over direction boxes of their best phase box 10
