@@ -1,0 +1,9 @@
+radiation/real incidence tails 2.6944567664110737e-24 1.0310094538158064e-22 rectangle tail for Q 6.7118715443409e-20
+physical radial transfer error 0.000461378625
+bilinear error 0.0023743849874834893 physical positive margin 0.00716004916122104
+theta row 0 residual sum 9.654304963850665e-14 min component projection 1000000.0
+theta row 80 residual sum 1.0235532880615675e-13 min component projection 0.041631572910345804
+theta row 160 residual sum 1.0235532880615675e-13 min component projection 0.027274312031832726
+theta row 240 residual sum 1.0235532880615675e-13 min component projection 0.024491623667102447
+theta row 320 residual sum 1.0235532880615675e-13 min component projection 0.024491623667102447
+theta row 386 residual sum 1.0235532880615675e-13 min component projection 0.024491623667102447

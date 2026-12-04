@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 
 D=runpy.run_path(str(Path(__file__).with_name('trilobe-all-incidences-conormal.py')))
-arb,acb,pi,I,C,N,M,scale,hankel=[D[k] for k in ('arb','acb','pi','I','C','N','M','scale','hankel')]
+arb,acb,pi,I,C,N,M,scale,hankel,k=[D[key] for key in ('arb','acb','pi','I','C','N','M','scale','hankel','k')]
 from flint import acb_mat
 
 R=arb(29)/20; t=arb(3)/25; ns=300; nd=660; a=96; Q=D['DEN']; G=Q**2; E=D['EPS'];tiny=arb(1)/10**12
@@ -13,13 +13,13 @@ R=arb(29)/20; t=arb(3)/25; ns=300; nd=660; a=96; Q=D['DEN']; G=Q**2; E=D['EPS'];
 
 def tails():
     # The divided field is the integral of the partial radial derivative on the straight complex radial segment.
-    hmax=R-(1-t); q=8*(1-t-hmax*(arb(1).cosh()-1)/2);y=8*hmax*arb(1).sinh()/2
+    hmax=R-(1-t); q=k*(1-t-hmax*(arb(1).cosh()-1)/2);y=k*hmax*arb(1).sinh()/2
     B=[2*y.exp()+2/(pi*q)]*2
     for n in range(1,N+1):B.append(2*n/q*B[-1]+B[-2])
-    H=8*y.exp()
-    for n in range(N+1):H+=4*(B[abs(n-1)]+B[n+1])*abs(scale[n])*sum(abs(C[f][n][m]) for f in ('cos','sin') for m in range(M+1))
-    rtail=2*H*(-arb(a+1)).exp()/(1-(-arb(1)).exp());x=4*R
-    dtail=8*(x**M/math.factorial(M)/(1-x/(M+1))+x**(M+1)/math.factorial(M+1)/(1-x/(M+2)))
+    H=k*y.exp()
+    for n in range(N+1):H+=k/2*(B[abs(n-1)]+B[n+1])*abs(scale[n])*sum(abs(C[f][n][m]) for f in ('cos','sin') for m in range(M+1))
+    rtail=2*H*(-arb(a+1)).exp()/(1-(-arb(1)).exp());x=k/2*R
+    dtail=k*(x**M/math.factorial(M)/(1-x/(M+1))+x**(M+1)/math.factorial(M+1)/(1-x/(M+2)))
     assert rtail+(2*a+1)*dtail<tiny
     print('rectangle truncation error',float((rtail+(2*a+1)*dtail).upper()),flush=True)
     return dtail
@@ -36,17 +36,17 @@ def polar_ray(j,trigs,dtail,threshold):
     th=2*pi*j/48; r0=1+t*(3*th).cos(); hmax=R-r0
     angular=[[(n*th).cos() for n in range(N+1)],[(n*th).sin() for n in range(N+1)]]
     weights=acb_mat([[C[f][n][m]*angular[p][n] for p,f in enumerate(('cos','sin')) for m in range(M+1)] for n in range(N+1)])
-    h0=hankel(8*r0,N+1);radial=[];reg=[]
+    h0=hankel(k*r0,N+1);radial=[];reg=[]
     for s in range(ns+1):
         disp=hmax*(1-(pi*s/ns).cos())/2;r=r0+disp
-        ht=h0 if s==0 else hankel(8*r,N+1)
-        row=[(n*h0[n]/r0-8*h0[n+1] if s==0 else (ht[n]-h0[n])/disp) for n in range(N+1)]
+        ht=h0 if s==0 else hankel(k*r,N+1)
+        row=[(n*h0[n]/r0-k*h0[n+1] if s==0 else (ht[n]-h0[n])/disp) for n in range(N+1)]
         radial.append([row[n]*scale[n] for n in range(N+1)])
         jr=[]
         for m in range(M+1):
             v=row[m].real
             if not v.rad()<arb(1)/10**12:
-                v=(m*(8*r0).bessel_j(m)/r0-8*(8*r0).bessel_j(m+1)) if s==0 else ((8*r).bessel_j(m)-(8*r0).bessel_j(m))/disp
+                v=(m*(k*r0).bessel_j(m)/r0-k*(k*r0).bessel_j(m+1)) if s==0 else ((k*r).bessel_j(m)-(k*r0).bessel_j(m))/disp
             jr.append(v)
         reg.append([(1+(m>0))*I**m*jr[m]*angular[p][m] for p in (0,1) for m in range(M+1)])
     modal=acb_mat(radial)*weights+acb_mat(reg)
@@ -96,7 +96,7 @@ def main():
         maxgap=max(maxgap,max(y-x for x,y in zip(rays,rays[1:]+[rays[0]+48])))
     area=pi*(R**2-(1-t)**2)*maxgap/48
     print('max ray spacing in units of 2pi/48',maxgap,'area upper bound for every inner network cell',float(area.upper()),flush=True)
-    assert area<pi*(arb(24)/10)**2/64
+    assert area<pi*(arb(24)/10)**2/k**2
 
 
 if __name__=='__main__':main()

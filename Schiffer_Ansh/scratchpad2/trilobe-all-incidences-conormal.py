@@ -13,7 +13,10 @@ except ModuleNotFoundError:
     from flint import arb,acb,ctx
 
 ctx.prec=140;pi=arb.pi(); I=acb(0,1); R=arb(3)/25
-src=json.loads(Path(__file__).with_name('trilobe-incidence-coeffs.json').read_text())
+low_frequency=globals().get('LOW_FREQUENCY',False) or '--k67' in sys.argv
+k=arb(67)/10 if low_frequency else arb(8)
+bank='trilobe-incidence-67-coeffs.json' if low_frequency else 'trilobe-incidence-coeffs.json'
+src=json.loads(Path(__file__).with_name(bank).read_text())
 N=src['radial_degree']; M=src['incident_degree']; A=325
 C={}
 for fam in ('cos','sin'):
@@ -27,24 +30,24 @@ def hankel(z,N):
     return h
 
 
-base=hankel(8,N); scale=[(1-R)**n/base[n] for n in range(N+1)]
+base=hankel(k,N); scale=[(1-R)**n/base[n] for n in range(N+1)]
 def cosine_tail(B,n,j):
     return 2*B*(n+1)**j*(-arb(n+1)/2).exp()/(1-(-arb(1)/2).exp()*(arb(n+2)/(n+1))**j)
 
 
 def check_envelopes():
-    s=arb(1)/2;e=R*(3*s).cosh();zmin=8*(1-e);y=8*e
+    s=arb(1)/2;e=R*(3*s).cosh();zmin=k*(1-e);y=k*e
     H=[2*y.exp()+2/(pi*zmin)]*2
     for n in range(1,N+1):H.append(2*n/zmin*H[-1]+H[-2])
-    f=(8*(1+e)*s.cosh()).exp();q=8*s.cosh()*f
+    f=(k*(1+e)*s.cosh()).exp();q=k*s.cosh()*f
     for n in range(N+1):
         B=sum(abs(C[fam][n][m]) for fam in ('cos','sin') for m in range(M+1))*abs(scale[n])*(n*s).cosh()
-        f+=B*H[n];q+=4*B*(H[abs(n-1)]+H[n+1])
+        f+=B*H[n];q+=k/2*B*(H[abs(n-1)]+H[n+1])
     tf=[cosine_tail(f,A,j) for j in range(3)]; tq=cosine_tail(q,A,0)
     # At real theta only the *incident plane* has d-orders beyond M.
-    x=4*(1+R)
+    x=k/2*(1+R)
     tj=2*x**(M+1)/math.factorial(M+1)/(1-x/(M+2))
-    tqm=8*(x**M/math.factorial(M)/(1-x/(M+1))+tj/2)
+    tqm=k*(x**M/math.factorial(M)/(1-x/(M+1))+tj/2)
     delta=tq+(2*A+1)*tqm
     print('radiation/real incidence tails',float(tj.upper()),float(tqm.upper()),'rectangle tail for Q',float(delta.upper()),flush=True)
     assert tj<arb(1)/10**17 and tqm<arb(1)/10**15 and delta<arb(1)/10**12
@@ -69,10 +72,10 @@ def incidence_grid(nd):
 
 
 def row(j,nt,tt,jtail,qtail):
-    th=j*pi/nt; r=1+R*(3*th).cos();xy=hankel(8*r,N+1)
+    th=j*pi/nt; r=1+R*(3*th).cos();xy=hankel(k*r,N+1)
     # The real J_m sequence is separately evaluated: high-order upward real recurrence can cancel.
-    J=[(8*r).bessel_j(m) for m in range(M+2)]
-    dH=[(n*xy[n]/r-8*xy[n+1])*scale[n] for n in range(N+1)]
+    J=[(k*r).bessel_j(m) for m in range(M+2)]
+    dH=[(n*xy[n]/r-k*xy[n+1])*scale[n] for n in range(N+1)]
     qsum=np.zeros((2,tt.shape[2]),dtype='int64'); err=arb(0); qb=[0,0]
     for z,fam in enumerate(['cos','sin']):
         ang=[(n*th).cos() if not z else (n*th).sin() for n in range(N+1)]
@@ -82,7 +85,7 @@ def row(j,nt,tt,jtail,qtail):
         for m in range(M+1):
             p=I**m*(1+(m>0))*ang[m]
             f=p*J[m]+sum(C[fam][n][m]*Hvals[n] for n in range(N+1))
-            q=p*(m*J[m]/r-8*J[m+1])+sum(C[fam][n][m]*Qvals[n] for n in range(N+1))
+            q=p*(m*J[m]/r-k*J[m+1])+sum(C[fam][n][m]*Qvals[n] for n in range(N+1))
             err+=abs(f);cm.append((rounded(q.real),rounded(q.imag)))
         ca=np.array(cm,dtype='int64').T
         for l in (0,1): qb[l]+=sum(abs(int(v)) for v in ca[l]);assert qb[l]<200*DEN
@@ -136,4 +139,4 @@ def run(nt=1152,nd=1320,start=0,stop=None):
 
 
 if __name__=='__main__':
-    ap=argparse.ArgumentParser();ap.add_argument('--start',type=int,default=0);ap.add_argument('--stop',type=int);args=ap.parse_args();run(start=args.start,stop=args.stop)
+    ap=argparse.ArgumentParser();ap.add_argument('--start',type=int,default=0);ap.add_argument('--stop',type=int);ap.add_argument('--k67',action='store_true');args=ap.parse_args();run(start=args.start,stop=args.stop)
