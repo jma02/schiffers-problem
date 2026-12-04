@@ -13,9 +13,15 @@ Let \(p(\theta)=q(x(\theta))|x'(\theta)|\), where \(q=\partial_\nu U\) is the co
  V_Np(\theta)=\sum_{|n|\le N} b_n\hat p_n e^{in\theta},
  \qquad b_n=\frac{(N!)^2}{(N+|n|)!(N-|n|)!}.
 \]
-For any real projection of \(p\), the number of strict cyclic sign reversals of its de la Vallée Poussin mean \(V_Np\) is at most the number for the original projection. This is Schoenberg's cyclic variation-diminishing theorem. The convolution kernel is the positive normalized multiple of \(\cos^{2N}(\theta/2)\). In particular a cyclically alternating list of signed values of the *computed polynomial* certifies the same count for the true wall without estimating the pointwise difference from its mean. Only its finitely many moments are used. [Schoenberg, *Remarks on de la Vallée Poussin means*, Theorem 1 and §3](https://msp.org/pjm/1958/8-2/pjm-v8-n2-p11-p.pdf)
+For any real projection of \(p\), the number of strict cyclic sign reversals of its de la Vallée Poussin mean \(V_Np\) is at most the number for the original projection. This is the cyclic variation-diminishing theorem of Pólya and Schoenberg. The convolution kernel is the positive normalized multiple of \(\cos^{2N}(\theta/2)\). In particular a cyclically alternating list of signed values of the *computed polynomial* certifies the same count for the true wall without estimating the pointwise difference from its mean. Only its finitely many moments are used. [Pólya and Schoenberg, *Remarks on de la Vallée Poussin Means and Convex Conformal Maps of the Circle*, Theorem 1 and §3](https://msp.org/pjm/1958/8-2/pjm-v8-n2-p11-p.pdf)
 
 This test eventually detects every strict sign pattern. As \(N\to\infty\), these normalized positive kernels form an approximate identity, so \(V_Np\to p\) uniformly for continuous \(p\). Given finitely many strict alternating samples, take \(N\) large enough to preserve their signs. If every projected phase has at least \(2m\) strict reversals, continuity of each finite witness in the phase and compactness of the target phase circle give one \(N\) and finitely many angular tests for all phases. For finitely many test angles, the signs change only when a tested complex value projects to zero; alternatively use closed phase intervals and strict margins as in the verifier. This completeness is for arbitrary regular Jordan walls, including noncircular ones.
+
+A short all-phase sufficient condition requires only \(2m+1\) complex native pairings. Identify a complex value with its two-component real vector and write its \(m\)-th mean as \(V_mp=c_0+\sum_{n=1}^m M_n(\cos n\theta,\sin n\theta)^T\), where the real \(2\times2\) matrices include the known weights \(b_n\). If
+\[
+            s_{\min}(M_m)>|c_0|+\sum_{n=1}^{m-1}s_{\max}(M_n),
+\]
+then **every** real projection of the native field has at least \(2m\) cyclic sign reversals. For a unit target vector \(v\) the last harmonic has amplitude \(|M_m^T v|\), while the whole remaining part is bounded by the right-hand side. Its \(2m\) alternating extrema therefore keep their signs, and variation diminution transfers the count. This is the two-real-phase version of the classical dominance criterion for one scalar Fourier series. It can be checked directly with interval singular-value bounds. The near-disk experiment uses the more flexible full-polynomial test.
 
 **Access to the moments.** A general boundary Fourier moment is an exact native conormal pairing. For a known host it can also be calculated by an independent outgoing exterior Dirichlet solve with boundary trace \(e^{-in\theta}\): Green's identity cancels the outgoing–outgoing part and pairs the imposed boundary signal with the single physical incident wave. The resulting adjoint solve is additional information about the proposed host. An arbitrary Fourier wall moment need not itself be a single receiving direction of the original far-field column. The next experiment gives a direct calibration using only that column for the explicit class above. [Completeness and resonance obstruction for general finite receiver tests](finite-receiver-sign-completeness.md)
 
@@ -68,6 +74,12 @@ Indeed the outgoing correction \(w=U_D-U_0\) has \(\|\partial_\nu w\|_{L^2(ds)}<
                               <3.573\cdot10^{-5}.
 \]
 There is no assumed maximum norm for the unknown conormal error.
+
+**An elementary two-receiver sufficient test on an arbitrary wall.** In a receiver direction \(\omega\), suppose the projection of the whole host lies in \([c-W/2,c+W/2]\) with \(kW<\pi\). Recover the two complex native moments \(C=\int q\cos(k(\omega\cdot x-c))\,ds\) and \(S=\int q\sin(k(\omega\cdot x-c))\,ds\) from the raw antipodal receiver pair. For any unit \(a\), the single inequality
+\[
+      |\Re(aS)|>\tan(kW/2)\,|\Re(aC)|
+\]
+certifies both signs of \(\Re(aq)\), regardless of the norm of any candidate density. A one-sign density would obey the reverse weak inequality since the cosine is positive throughout the wall. As an immediate existence test, unequal intensities \(|F(\omega)|\ne|F(-\omega)|\) imply \(\Im(\bar C S)\ne0\), so choosing \(a\) to annihilate \(\Re(aC)\) gives a nonzero left side. With several antipodal pairs and their known strips, checking that these strict inequalities cover all \(a\) certifies both signs in *every* projection. This strip test detects two signs; greater cyclic counts use the variation-diminishing test.
 
 ## 3. Two receiver counts and their error budgets
 

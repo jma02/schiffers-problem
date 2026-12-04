@@ -62,7 +62,7 @@ def main(path=None, direction="0", demo=False):
     assert total_weight < 21 and 1500*high < F(26,10**6)
     js = [k.bessel_j(n) for n in range(L+1)]
     noise_gain = 1/abs(js[0])+sum(2*ball(weights[n])/abs(js[n]) for n in range(1,L+1))
-    assert noise_gain < arb("1e30")
+    assert noise_gain < arb("1.4722e29")
     argument = k.union(k*R)
     for n in range(L+1):
         derivative = -argument.bessel_j(1) if n == 0 else (
@@ -74,7 +74,7 @@ def main(path=None, direction="0", demo=False):
     assert alias/arb("1e-40") < arb("1e-12")
     moment_error = 1500*(200*eps+arb("1e-12"))
     observation_error = ball(total_weight)*moment_error+1500*ball(high)
-    assert observation_error < arb(".0007")
+    assert observation_error < arb(".000628")
     # Each normalized Fourier moment of the perturbed and disk flux measures
     # differs by ≤ its normalized total variation. The normal scale is pi/2.
     ds_error = 3*eps
@@ -119,7 +119,7 @@ def main(path=None, direction="0", demo=False):
                   +tail+remaining_weights*tv)
     small_error = (1500*(200*eps*ball(total_weight)+small_alias*small_gain)
                    + small_tail+arb(".000003")*small_gain)
-    assert small_gain < 1011 and small_error < arb(".012")
+    assert small_gain < 1011 and small_error < arb(".011081")
     assert arb(".03")-ball(total_weight)*tv > 2*small_error
     print("128 raw receivers; mean calibration error", observation_error.str(9))
     print("Normalized raw-data sup error multiplier",noise_gain.str(9))
