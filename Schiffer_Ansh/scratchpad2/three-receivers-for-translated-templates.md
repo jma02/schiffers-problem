@@ -11,6 +11,8 @@ For finite libraries these gaps have a positive minimum. Adding \(n-1\) receiver
 
 For pairwise nontranslate templates a single \(d\) satisfying the hypothesis exists in any open subarc of any prescribed great circle. Each pair has finitely many exceptional directions on that circle, so their countable union leaves directions in the subarc. Translation covariance handles arbitrary placement of the true member as well. This is a deterministic selection at the prescribed frequency. [All-dimensional great-circle theorem](https://github.com/jma02/schiffers-problem/blob/main/scratchpad/translated-columns-on-algebraic-curves.md)
 
+One common incidence and one common triple of receiver directions also serve a countable prescribed set of positive wavenumbers. Remove the countable union of the pair-and-frequency exceptional directions on the chosen circle. The receiver construction below uses the same geometric chart for all these wavenumbers, so the countably many pair-and-frequency exclusions there can be imposed simultaneously. The frequency of the actual measurement is known. Finite libraries on finite frequency sets have a uniform inter-template margin; otherwise the guaranteed margins are for each pair and frequency separately.
+
 The receiver argument applies to any nonidentically zero complex real-analytic columns with \(F_\ell(d)\ne0\). For a physical soft obstacle the forward optical theorem gives this automatically: the scattered column is nonzero by Rellich and the inability of a nonvanishing incident wave to satisfy the soft wall. The [five-receiver version](five-receivers-for-translated-templates.md) permits zeros at \(d\) even for abstract columns.
 
 ## One adjustable triangle inside the receiving aperture
