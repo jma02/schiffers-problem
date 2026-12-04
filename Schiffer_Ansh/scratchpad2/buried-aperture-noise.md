@@ -6,6 +6,8 @@ The hypotheses hold for the planar [buried oscillation theorem](buried-oscillati
 
 For its explicitly asymmetric example at \(k=6.3\), §3 below certifies a **numerical** full-column gap greater than \(0.94\) in the native normalization, followed by an actual degree-14 receiver weight, a missing angular interval and tolerances for errors in two readings. The arbitrary-aperture theorem does not require this numerical certificate. Its tolerance on a general small aperture can depend on the reporting bound.
 
+The [continuous forward-window refinement](buried-forward-window.md) gives a separate explicit instrument needing no individual point sample in this example. Its degree-144 forward filter, combined with the same background weight, has a certified continuous angular noise tolerance of \(0.0017\).
+
 ## 1. Recover the separating real functional on a strict aperture
 
 In a fixed physical convention let \(P(F)=\Re(cF(d))=\|F\|_2^2\) for a physical column, where \(c\) is the optical-theorem constant and \(d\) is forward. Write
