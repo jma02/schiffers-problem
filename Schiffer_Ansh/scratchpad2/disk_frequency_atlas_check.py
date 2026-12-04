@@ -51,11 +51,19 @@ def required_changes(k_text):
     return min(spectral, area)
 
 
-def obstruction_at_702():
-    """Prove that the half-circle phase is monotone and travels between 6 and 7 pi."""
-    k = arb("7.02")
-    h, c = disk_data("7.02")
-    t = 1 / (2 * CUTOFF / k - 1)
+def monotone_phase_range(lo, hi):
+    """Bound half-circle projective travel on a frequency interval, proving monotonicity."""
+    a, b = Fraction(lo), Fraction(hi)
+    k0, k1 = as_arb(a), as_arb(b)
+    h, _ = disk_data(str(b))
+    _, c = disk_data(str((a+b)/2))
+    if a != b:
+        ha, _ = disk_data(str(a))
+        slopes = [abs(ha[1])/abs(h[0])**2]
+        slopes += [2*(1+n/k0)/abs(h[n]) for n in range(1,CUTOFF)]
+        errs = [arb(0, slope*(k1-k0)/2) for slope in slopes]
+        c = [cn+acb(er,er) for cn,er in zip(c,errs)]
+    t = 1 / (2 * CUTOFF / k1 - 1)
     assert h[CUTOFF].imag < h[CUTOFF-1].imag < 0 and t < 1
     base = 2 / abs(h[CUTOFF].imag)
     tail = base / (1-t)
@@ -117,6 +125,13 @@ def obstruction_at_702():
             assert depth < 22
             boxes.extend([(2*index,depth+1), (2*index+1,depth+1)])
     travel = -phase_change / arb.pi()
+    return travel, leaves_w, leaves_angle
+
+
+def obstruction_at_702():
+    """The half-circle phase is monotone and travels between 6 and 7 pi."""
+    k = arb("7.02")
+    travel, leaves_w, leaves_angle = monotone_phase_range("7.02", "7.02")
     assert 6 < travel < 7
     assert arb("2.405").bessel_j(0) < 0 and 8*arb("2.405")**2 < k**2
     print(f"k=7.02, phase strictly decreasing ({leaves_w} boxes); "
