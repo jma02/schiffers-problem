@@ -59,3 +59,5 @@ For any finite number of point receivers, arbitrarily far translations of a give
 **What worked.** Removing the translation phase gives an exact finite-list test at a specified direction. The meridian theorem makes it possible to choose one separating wave before measurement, and the oscillatory integral supplies a uniform separation over all locations for a finite prior list.
 
 **Where the inference stops.** If an unrestricted first measurement already has two candidate shapes, that very direction is a coincidence direction for the resulting list. Knowing their positions or measuring more receivers on the same column leaves both on the list. To prove universal one-wave uniqueness one must exclude such an isolated physical coincidence using the wave equation or a geometry consequence of that column.
+
+The [vortex and boundary phase test](vortex-budget-for-the-wall-catalogue.md) gives such a singleton criterion for the actual planar list. A separate [finite receiver test](five-receivers-for-translated-templates.md) distinguishes translated template shapes with a positive margin at selected individual observation points.
