@@ -1,0 +1,19 @@
+# A weaker logarithmic penalty for a one-dimensional set of unknown axes
+
+The common compact angular envelopes and the thin-tube argument in [Rotated truths by angular slices](rotated-truths-by-angular-slices.md) remain valid. Its spherical codimension-one endpoint can be sharpened using the [subfactorial angular interpolation theorem](https://github.com/jma02/schiffers-problem/blob/main/scratchpad/thin-algebraic-incidence-sets.md), including its classwise compact-envelope conclusion. Let \(p=n-2\), \(t=\log(eD_0/r)\), with fixed \(D_0\) greater than the diameter of the compact spatial chart under consideration, and \(\psi(t)=t/\log(e+t)\).
+
+**Improved angular kernel.** No nonzero measure on any compact body-direction obstruction has finite energy with kernel \(r^{-p}\psi(t)\). Indeed the tube calculation in the angular-slices note works for every positive increasing kernel of \(t\): integrating the tube-slice \(\psi\)-energy over line orientations and offsets costs at most \(C r^{-p}\psi(t)\) per pair of points. The resulting mass and lower-semicontinuity argument selects a nonzero finite measure \(\nu\) on one line slice with finite \(\psi\)-energy. A subarc in a regular great-circle coordinate chart with positive mass suffices.
+
+Here is why that slice measure is impossible. On a compact set \(B\) of positive \(\nu\)-mass the tails
+\[
+  \int_{\{t(x,y)>S\}}\psi(t(x,y))\,d\nu(y)
+\]
+tend to zero uniformly in \(x\in B\). This follows from finite total energy by Fubini, pointwise tail convergence at finite-potential points, and Egorov's theorem followed by compact inner regularity. Restrict and normalize \(\nu\) to \(B\). For support points \(x\), split the truncated ordinary log potential \(\int\min(t(x,y),T)d\nu(y)\) at fixed \(S\). On the high part \(\min(t,T)\le\log(e+T)\psi(t)\): for \(t\le T\) this follows by division, while for \(t>T\) it follows from monotonicity of \(\psi\). Thus the truncated log potential divided by \(\log T\) tends uniformly to zero on the support. For any exterior center \(z\), choose a nearest support point \(x\). Then \(|x-y|\le 2|z-y|\) for each \(y\) in the support, so the same bound holds at \(z\) after adding a fixed constant. A bi-Lipschitz angular coordinate only shifts \(t\) by a bounded amount. By layer cake this gives the uniform \(o(\log T)\) integral of ball masses down to radius \(e^{-T}\) required in the subfactorial interpolation theorem. Its compact projection excludes this measure from any line slice of the obstruction, yielding the contradiction.
+
+**Gauges and poses.** For example, for any \(\epsilon>0\) the following Hausdorff gauge has zero measure on each compact obstruction:
+\[
+    g(r)=\frac{r^p}{t^2[\log(e+t)]^\epsilon}.
+\]
+Otherwise the gauge Frostman bound and dyadic annuli give finite energy, since \(\sum_{j\ge2} [j(\log j)^{1+\epsilon}]^{-1}<\infty\). The orientation-family covering requirement correspondingly becomes \(N(r)=O(1/[r t^2(\log(e+t))^\epsilon])\), a larger full-dimensional class than the \(t^{2+\epsilon}\) denominator. More generally use any eventually increasing positive \(L\) with \(\int^\infty dt/[t\log t\,L(t)]<\infty\), provided \(r^p/(t^2 L(t))\) is a doubling dimension gauge, for example \(L(t)=[\log\log(e^e+t)]^{1+\epsilon}\). The same covering proof shows that a laboratory direction in any open aperture identifies all truths in the respective catalogue at all its allowed poses. Compact supports and normalized positive measures in this argument are deterministic capacity tests.
+
+**What changed.** Subfactorial interpolation tolerates uniform \(o(\log T)\) growth of the truncated logarithmic potential. Uniformly small tails of the weaker finite-energy kernel supply exactly that estimate. The argument supplies no bound with \(L(t)\equiv1\) and gives no numerical angle for an arbitrary catalogue.
