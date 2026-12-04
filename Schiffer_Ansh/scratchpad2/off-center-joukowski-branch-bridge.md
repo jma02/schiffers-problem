@@ -4,7 +4,7 @@ In the planar sound-soft problem consider one traveling plane wave, at any \(k>0
 \[
        f(t)=t-\frac{b}{t-a},\qquad a=\frac34,\qquad b=\left(\frac{33}{50}\right)^2.
 \]
-If an equal-data rival is properly contained in \(W\), one of its connected material components contains both \(p_\pm=3/4\pm(33/25)i\). Every polygonal path in \(W\) between these points uses at least ten line segments. Thus every such rival has a component which requires at least ten convex pieces, or at least five star-shaped pieces, to cover by pieces contained in the component. The number of other material components can be arbitrary and finite. The Hausdorff distance of \(W\) to **every** convex compact set is at least \(41/400\) in the stated units. All coordinates and bounds below concern this fixed unmodified wall.
+If an equal-data rival is properly contained in \(W\), one of its connected material components contains both \(p_\pm=3/4\pm(33/25)i\). Every polygonal path in \(W\) between these points uses at least ten line segments. Thus every such rival has a component which requires at least ten convex pieces, or at least five star-shaped pieces, to cover by pieces contained in the component. The number of other material components can be arbitrary and finite. The Hausdorff distance of \(W\) to **every** convex compact set exceeds \(0.5719\) in the stated units. All coordinates and bounds below concern this fixed unmodified wall.
 
 ## Experiment 1. A two-sheet test for the material itself
 
@@ -36,7 +36,7 @@ The inequality follows for example by integrating \(1/(1+s^2)\) on \([0,.12]\).
 
 If a straight segment stays in a concentric annulus with radii \(r,R>0\), its angular variation is at most \(2\arccos(r/R)\). Its angle is less than \(\pi\), and its intersection with the bisector of the endpoint directions has radius at most \(R\cos(\Delta\theta/2)\), by the chord equation. For the fixed annulus a segment changes angle by less than \(0.36\), since \(\cos(.18)\le1-.18^2/2+.18^4/24<m^2\). Nine segments give less than \(3.24\), below the required \(\pi+.2\). This proves the ten-segment assertion. A connected union of \(n\) closed convex pieces has a chain of intersecting pieces from the first marker to the second and hence a path of at most \(n\) segments. For closed star-shaped pieces the same chain gives at most \(2n\) segments. This proves the stated exclusions, including unions with extra disconnected components.
 
-The upper and lower markers lie in the true solid, but their midpoint \(a\) lies in a definite free ball. It has exterior parameter \(t=a+\sqrt b=1.41\) and \(f'(t)=2\). Koebe's quarter theorem on \(B(t,.41)\) puts \(B(a,.205)\) entirely in the exterior. Any convex compact set at Hausdorff distance \(\delta\) from \(W\) contains a midpoint within \(\delta\) of \(a\) and itself lies within \(\delta\) of \(W\). Hence \(\delta\ge.205/2=.1025\).
+The upper and lower markers lie in the true solid, but their midpoint \(a\) lies in a definite free ball. The annulus proves \(\operatorname{dist}(a,W)\ge m^2/a-|a-o|=1.14394368\). Any convex compact set at Hausdorff distance \(\delta\) from \(W\) contains a midpoint within \(\delta\) of \(a\) and itself lies within \(\delta\) of \(W\). Hence \(\delta\ge1.14394368/2>0.5719\). The same estimate applies to \(K_*\) in place of \(W\).
 
 **What worked.** The root product puts the complete material in a thin round annulus while the real-axis section forces any connected bridge around its long side. **Limit of the estimate.** It excludes rivals of specified geometric complexity at all frequencies. It gives no upper bound on the complexity of an arbitrary smooth solid.
 
@@ -47,3 +47,43 @@ For an integer \(N\ge1\) keep \(a=3/4\) and use the explicit coefficient \(b=(7/
 The previous [nearby analytic nonconvex construction](analytic-host-buried-competitors.md) places a growing number of small poles on a chosen concave arc. Here the number of finite poles stays one and the wall degree stays at most four for all \(N\). The [finite Laurent critical hull](../scratchpad/laurent-critical-hull-all-rivals.md) handles protrusions for its own chart class; the present exterior map instead has a displaced pole, an infinite Laurent tail, and a macroscopic concavity. The [bounded-degree near-ellipse result](https://github.com/jma02/schiffers-problem/blob/main/scratchpad/bounded-degree-hausdorff-near-ellipses.md) uses closeness to an ellipse.
 
 **What worked.** Letting the branch bridge approach a circular arc increases the required number of segments while preserving degree. The threshold is explicit for each \(N\). **Limit of this family.** The width of the crescent decreases with \(N\). The assertion for arbitrary \(N\) chooses its own fixed host before the measurement.
+
+## Experiment 4. Spatial resolution for completely unrestricted buried material
+
+For the fixed crescent, **every** properly contained matching rival, irrespective of geometric complexity, has one component satisfying \(d_H(K_*,W)<0.0203\). In the family from Experiment 3 this bound is \(3/(4N^2)\). Both statements hold simultaneously over all single traveling waves.
+
+Use the argument about \(o\) with the positive real ray removed. That ray misses \(W\) since its real section is on the negative side of \(o\). Write \(\phi=\arg(p_+-o)\in(0,\pi/2)\). The connected set \(K_*\) meets every ray with argument between \(\phi\) and \(2\pi-\phi\), so on these rays its Hausdorff miss distance from \(W\) is at most the radial width \((1-m^2)/a\). It remains to bound the angular extension of \(W\) past the tips.
+
+Let \(A=a^2+b\), \(t_j=x_j e^{i\theta_j}\), \(m\le x_j\le1\). The root product and sum give \(az-b=t_1t_2=\rho e^{i\theta}\) and \(z+a=t_1+t_2\). With \(\theta\in[0,2\pi]\), taking the real part of \(e^{-i\theta/2}(z+a)\) and using \(|t_1+t_2|\le x_1+x_2\) gives
+\[
+ \left|\cos(\theta/2)\right|\le {a(x_1+x_2)\over A+x_1x_2},
+ \qquad \cos(\phi/2)=a/\sqrt A .
+\]
+The second identity follows from \(a(p_+-o)=(a+i\sqrt b)^2\). The rational bound on the right achieves its maximum on the square \([m,1]^2\) at a corner, since it is fractional linear in each variable with positive denominator. For the fixed coefficients all four corner values are below \(0.75072\) by rational cross-multiplication, while \(a/\sqrt A>0.75071\) by squaring. Since \(|(\arccos)'|<2\) on this range, the angular distance past either marker is less than \(0.00004\). Project any such ray to its nearest marker ray and use the outer radius \(1/a\). The total miss distance is at most
+\[
+                 (1-m^2)/a+0.00004/a < 0.0203 .
+\]
+
+For the family write \(\epsilon=1-h=1/(8N^2)\). Here \(m=1-(7/4)\epsilon\), \(A=1-(7/16)\epsilon\), with \(m>.78\), \(A>.945\) and \(\sqrt A>.97\). Since \(m<\sqrt A<1\), the exact factorization
+\[
+ {a(x+y)\over A+xy}-{a\over\sqrt A}
+       =-{a(x-\sqrt A)(y-\sqrt A)\over\sqrt A(A+xy)}
+\]
+bounds the excess by \(1.54\epsilon^2\). Indeed \(a(7/4)^2/[.97(.945+.78^2)]<1.54\). The two half-angle cosines are bounded by \(a/.97+1.54/64<.80\), so the arccosine derivative again has absolute value below two. The angular excess is at most \(6.16\epsilon^2\), and the miss distance is bounded by
+\[
+       (1-m^2)/a+6.16\epsilon^2/a
+           <(14/3)\epsilon+(6.16/.75)\epsilon^2
+           <6\epsilon={3\over4N^2}.
+\]
+
+The [standalone Python checker](off_center_joukowski_check.py) verifies all decimal margins by exact rational comparisons. It reports \(0.57197184\) for the convex Hausdorff lower bound and an unrestricted-component miss distance below \(0.020243\).
+
+**What worked.** Connectedness and the two branch values force one component to run along the full long arc. The root sum controls the only possible loss near the angular endpoints. **Limit of the resolution.** The Hausdorff bound detects even very thin rival material along the arc. It supplies neither an area bound for that material nor equality of the two walls.
+
+## Experiment 5. A frequency range and the outer comparison
+
+The same explicit annulus gives a simpler spectral observation for arbitrary contained rivals. Its inner radius \(r=m^2/a>1\) and width \(w=(1-m^2)/a<0.0202\) imply \(\lambda_1(W) \ge \pi^2/w^2-1/(4r^2)>155.5^2\). In polar coordinates conjugate \(u\) to \(\sqrt{\rho}\,u\), apply the radial Dirichlet interval inequality on the enclosing annulus, retain the potential \(-1/(4\rho^2)\), and drop the nonnegative angular energy. For a strictly buried matching rival the restriction of its physical total to \(W^\circ\setminus K\) is a nonzero Dirichlet state. Zero extension supplies a Dirichlet trial on \(W\). Consequently **no proper contained rival of any shape exists at \(0<k\le155.5\)**. This part uses thinness alone.
+
+For the fixed direction, the [discrete exterior-wall frequency theorem](../scratchpad/fixed-obstacle-discrete-wall-frequencies.md) confines all protruding rivals of the fixed crescent to a locally finite set of positive frequencies. Combining the statements gives arbitrary-location exclusion of all rivals in the indicated geometric classes outside that set, and arbitrary-location full uniqueness below \(155.5\) outside that set. The latter exterior exceptional frequencies have not been located for this particular crescent.
+
+**What worked.** The thin radial coordinate yields a concrete high frequency cutoff in the units of the fixed wall. The branch test applies beyond the cutoff as well. **Limit of the frequency calculation.** It supplies no restriction on an enclosing rival at an untested exterior exceptional frequency.
