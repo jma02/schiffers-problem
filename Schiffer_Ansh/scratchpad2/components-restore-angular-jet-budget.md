@@ -1,0 +1,34 @@
+# Disconnected inner material restores the full angular-jet count
+
+Let \(W\) be a filled smooth planar Jordan host and \(K\Subset W^\circ\) a nonempty smooth sound-soft competitor with connected exterior. Let \(K_1,\ldots,K_r\) be its connected open material components and \(C=W^\circ\setminus K\) its connected shell. Fix \(t=k^2>0\). Let \(S\) be a finite set of oriented incident directions at which the entire real-receiver far-field columns agree. For \(d\in S\), write \(q_d\) for the order of the angular zero, counting a simple zero as one, and \(J=\sum_{d\in S}q_d\). No restrictions are placed on opposite directions. Let \(2s\) strict cyclically alternating conormal signs on the outer wall be certified for one real quadrature of one of the matching physical fields. Put \(N_A^<(t)=\#\{j:\lambda_j^D(A)<t\}\), counting multiplicity.
+
+**If \(r\ge2\), then**
+\[
+ N_{W^\circ}^<(t)\ \ge\ 2J+s+\sum_{i=1}^r N_{K_i}^<(t).
+\]
+The statement holds at a host resonance, including for completely antipodal sets of directions and derivatives of arbitrary finite orders. For a connected inner material the same full bound without the displayed sum holds if its number of strictly lower modes covers the real rank loss defined below. The counting theorem is conditional on a physical collision. The single prescribed far-field column does not determine whether another direction is a collision or whether its angular derivative vanishes.
+
+## Rank loss and restoring its cost
+
+Take \(U_{d,j}=\partial_\theta^j U_{K,d}\), \(0\le j<q_d\), in a regular polar angle. They satisfy zero Dirichlet data on both walls. The angular derivatives of their scattered parts are outgoing and are \(O(|x|^{-1/2})\) by the bounded fixed-wall solution operator and layer far expansion. Let \(m\) be the nullity of the real-linear map from \(\mathbb C^J\) taking coefficients \(a\) to \(\Re\sum a_{d,j}U_{d,j}|_C\). The actual shell threshold dimension \(h\) satisfies \(h\ge2J-m\).
+
+Each real relation provides a real nonzero entire Helmholtz field \(w_a\), vanishing on both walls. Indeed unique continuation gives the relation outside \(K\); the real part of the finite incident jet sum decays there and hence vanishes identically. To see this, group like plane frequencies after real projection, restrict to a generic ray, divide by the highest power of the radius and use the mean square of a trigonometric polynomial over increasing radial intervals. Distinct grouped frequencies remain distinct on an open dense set of rays. Iteration removes every nonzero polynomial coefficient. The remaining scattered sum is purely imaginary and outgoing, so its incoming and outgoing radiation conditions force it to be zero. Thus \(w_a=-i\sum a_{d,j}\partial_\theta^j e^{ikd\cdot x}\) is real, equals the same combination of total fields multiplied by \(-i\), and vanishes on \(K\)'s wall and on the outer wall. The map \(a\mapsto w_a\) is injective: before real projection, complex incident jets at distinct oriented frequencies are independent, even for opposite directions. On a generic ray their leading terms at degree \(j\) have nonzero factor \((ikd^\perp\cdot v)^j\). Consequently the transparent fields span a real \(m\)-dimensional space \(T\) whose restrictions to each open material component and to the host remain independent by entire continuation.
+
+Write \(l=N_C^<(t)\). The outer sign alternations give at least \(s+1\) nodal domains of the actual real shell phase by the planar alternating-sign domain argument. Thus \(l\ge s\): the disjoint nodal restrictions and the entire \(h\)-dimensional threshold eigenspace form a zero-energy space of dimension at least \(s+h\), since their intersection is exactly the span of the original eigenfunction by unique continuation. [Measured shell work](measured-work.md) · [Planar sign count](winding-test.md)
+
+In the host, use disjointly supported subthreshold and threshold trial spaces on the shell and on all material components. Take the full shell spectrum at most \(t\). In each \(K_i\), take its strictly lower Dirichlet eigenspace and \(T|_{K_i}\), independently on the different components. All trials are in \(H^1_0(W^\circ)\) by zero extension. Their total dimension is
+\[
+ l+h+\sum_i N_{K_i}^<(t)+rm.
+\]
+The shifted quadratic form is nonpositive. Any vector in the kernel of the projection to strictly lower host modes must have zero shifted energy, so it is a global host threshold eigenfunction. Its strictly lower components on every cut domain vanish by direct-sum orthogonality. Restrict such a host eigenfunction to the single fixed \(K_1\): it lies in \(T|_{K_1}\), and restriction is injective by unique continuation on the whole connected host. Hence the projection kernel has dimension at most \(m\). In fact it is exactly \(m\), since each of the \(m\) entire fields belongs to the trial space globally. It follows that
+\[
+ N_{W^\circ}^<(t)\ \ge\ l+h+\sum_i N_{K_i}^<(t)+(r-1)m
+ \ \ge\ 2J+s+\sum_i N_{K_i}^<(t)+(r-2)m.                \tag{1}
+\]
+There is no assumption on the shell topology beyond connectedness, or an unverified strict-comparison step at a threshold.
+
+For example, for any fixed measured connected host and every strictly buried rival with two or more material components, its total multiplicity of oriented collision angles is at most \(\lfloor(N_{W^\circ}^<(t)-s)/2\rfloor\). The lower-mode correction tightens this if the inner components are known to be large. For a strict nested chain of solid obstacles with connected adjacent shells, the relations can also be applied to each single pair, while summing trial spaces across adjacent pairs requires avoiding reuse of material slots.
+
+**What worked.** An antipodal relation can remove a shell mode. Its real entire wave is present on each separate material component, supplying independently supported threshold trials. Gluing to a genuine host mode absorbs only one common copy, which gives the exact projection nullity above. This refines the existing material-plus-shell counts for a strict host index with a measured wall-sign cost. [John’s material/shell count for several prescribed waves](https://github.com/jma02/schiffers-problem/blob/main/scratchpad/six-and-seven-prescribed-waves-in-a-disk.md) · [Rank loss over a chain](chain-budget-for-transparent-directions.md)
+
+**What failed.** With a single inner component and no strictly lower material modes, the material copy of a transparent field glues exactly to its shell copy as a host threshold eigenfunction. This argument does not yield a strictly lower slot for that copy. For a single prescribed incident direction no antipodal rank loss occurs and \(2q_d+s\le N_{W^\circ}^<(t)\) holds regardless of component count. [Single-axis angular-jet rank](https://github.com/jma02/schiffers-problem/blob/main/scratchpad/antipodal-angular-jets-on-a-planar-wall.md)
