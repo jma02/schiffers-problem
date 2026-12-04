@@ -90,6 +90,8 @@ Conversely \(D\) lies in the square \([-(1+2\epsilon),1+2\epsilon]^2\). Its nint
 \]
 Every proper buried equal-data candidate would force \(\lambda_9(D)<k^2\) by the measured fourteen-sign test. This excludes all such candidates at the specified frequency and requires no prior on their sizes, shapes or numbers of components.
 
+There is also an independent area contradiction once the signs are known. The eight forced sign domains would require \(|D|>8\pi j_{0,1}^2/k^2\), while \(|D|\le\pi(1+2\epsilon)^2\) and \(j_{0,1}>2.3\). For the latter elementary bound \(J_1(t)\ge(t/2)(1-t^2/8)>0\) for \(0<t\le2.3\) by its alternating series. Thus \(J_0\) decreases up to \(2.3\), where the verifier finds it still positive.
+
 **What worked.** A square and eight elementary disk modes locate \(k^2\) between adjacent host eigenvalues without computing the spectrum of (1). **What remains.** The result rules out contained rivals. Rival obstacles protruding outside \(D\) are outside the scope of the conormal test proved here.
 
 ## Experiment 4. Verify that the third eigenvalue in (1) is simple

@@ -7,9 +7,9 @@ the exact rational k=129/20, built by division in ball arithmetic.
 from flint import acb, arb, ctx
 
 
-def main():
+def main(wavenumber=None):
     ctx.prec = 160
-    k = arb(129) / 20
+    k = arb(129) / 20 if wavenumber is None else wavenumber
     pi = arb.pi()
     cutoff = 30
     j = [k.bessel_j(n) for n in range(cutoff + 1)]
@@ -36,6 +36,8 @@ def main():
     assert arb(4).bessel_j(1) < 0 and arb(6).bessel_j(2) < 0 and j[3] < 0
     eps = arb("1e-10")
     assert 17 * pi**2 / (4 * (1 + 2*eps)**2) > k**2
+    assert (arb(23)/10).bessel_j(0) > 0
+    assert 8 * (arb(23)/10)**2 > k**2 * (1+2*eps)**2
     assert (2 / pi) * arb("0.13") - arb("0.03") - 13000 * eps > arb(".05")
     assert 500000 * eps < arb(".05") * arb(".00002").sqrt()
     assert 27 * 163 * 16 + 37 * 16 + 4 * 16 + 256 < 72000

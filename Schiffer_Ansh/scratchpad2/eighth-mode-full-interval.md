@@ -1,5 +1,7 @@
 # Full one-wave uniqueness near a frequency above the eighth eigenvalue
 
+The subsequent [exterior certificate](near-disk-exterior.md) proves full uniqueness at the center for every direction in the explicit radial class. The independent argument below explains what persists using only the measured boundary signs and the discrete-frequency theorem.
+
 Let \(D\) be *any fixed* planar \(C^2\) solid given by a radial graph in the class (2) of the [fourteen-sign certificate](winding-example.md). This includes that note's explicit convex obstacle without any Euclidean symmetry. Set \(k_*=129/20\). A competitor can have arbitrarily many smooth material components and must have connected exterior.
 
 **Result.** For each prescribed incident direction \(d\) there is \(\eta(D,d)>0\) such that every wavenumber
