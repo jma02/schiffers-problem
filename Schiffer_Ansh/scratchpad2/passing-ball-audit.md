@@ -1,0 +1,52 @@
+# A passing ball at an interior eigenfrequency, and a planar ellipse extension
+
+Fix the sound-soft problem with \(N\ge2\), \(k>0\), one incident traveling plane wave, and reference obstacle \(W\). Let \(K\Subset W\) be a matching admissible smooth closed solid, whose exterior is connected. Its material components mean the closures of the connected components of its interior. Let \(B\) straddle the reference wall with transverse intersection. Use the continuation hypothesis of John's [wall-clearance experiment](../../scratchpad/unconditional-round/128-wall-clearance.md): the complex total field admits a single Helmholtz continuation \(V\) on a neighborhood of \(\overline B\) that agrees with the reference field on the exterior parts. For \(T=\partial B\cap W\), every component of \(T\cap\{V\ne0\}\) has a rim point in its closure. The rim is \(\partial B\cap\partial W\).
+
+**Conclusion.** Without any bound on \(k\), every component of \(K\) meeting \(B\) with its interior can be deleted independently while preserving the fixed complex far-field data. In particular \(K\cap B=\varnothing\) if \(K\) is minimal under deletion of its own material components. For an arbitrary such \(K\), if \(q\) material components have interior meeting \(B\), then the Dirichlet Laplacian of \(B\cap W\) has at least \(3q\) eigenvalues, with multiplicity, **strictly** below \(k^2\). In dimension two, the same conclusions hold for a passing ellipse of any eccentricity in place of \(B\).
+
+## Experiment 1. Could the whole sampling sphere vanish at resonance?
+
+If \(V\) vanished on a relatively open piece of \(\partial B\), analyticity and connectedness of the sphere would give \(V=0\) on \(\partial B\). Write \(R\) for the ball radius. A solution regular in the whole ball has for each spherical harmonic degree \(l\) the regular Bessel radial factor. Only finitely many degrees can then appear: if \(l(l+N-2)>k^2R^2\), the integrated Dirichlet radial energy forces that term to vanish. For each remaining degree the regular Bessel function times a spherical harmonic extends through the origin to a whole-space solution and is \(O(|x|^{-(N-1)/2})\) at infinity. This includes the monopole. Thus \(V\) agrees in \(B\) with a finite decaying entire solution, also if all coefficients are zero. Unique continuation now makes the exterior of \(W\) carry that same solution, because there is an open common exterior patch and that exterior is connected. The modulus of the reference total field tends uniformly to one at infinity. This contradiction shows that nonzero points are dense on the sampling sphere at *every* frequency.
+
+**What worked.** Finite angular degree, regularity at the center and the far-field behavior distinguish even an interior ball eigenmode from a traveling-plane total field. **Where it stops.** An arbitrary sampling surface need not have a decaying entire extension for all its interior eigenmodes. The argument uses the single continuation through the entire test body.
+
+## Experiment 2. Does filling work at tangencies or hidden fluid pockets?
+
+Near each rim point the strict burial of \(K\) leaves a fluid neighborhood, where \(V\) and the candidate field agree by continuation from the exterior. In each nonzero component of \(T\) start at a point in such a neighborhood and follow a path to any other point of that component. This is an open connected portion of the sphere, hence path connected. A first hit of the **closed** solid along the path would impose zero candidate trace there. Agreement of the two analytic fluid fields up to this first contact would contradict \(V\ne0\). Agreement therefore holds locally in the fluid at every nonzero cap point. Such points are dense on the cap by Experiment 1. The solid interior cannot meet the cap. It also cannot meet the rest of the sphere, since \(K\Subset W\). Hence every connected material interior meeting \(B\) lies entirely in \(B\), and its closure can meet \(\partial B\) only tangentially.
+
+Each point in \(B\) that is fluid for the rival can be joined to infinity in its connected open exterior. Up to the first exit from \(B\) this path stays inside the chart of \(V\). Its exit point is still fluid. There is local equality at such an exit even if \(V\) vanishes there: on the cap use a connected ball inside the rival exterior and nearby nonzero cap points. At a rim or outer exit use the original agreement. Continuing backwards gives equality on all the fluid in \(B\).
+
+For a component to be filled, \(V\) then agrees with the old solution on the fluid side of each of its boundary charts. At a point \(p\) where the component touches \(\partial B\), strict burial puts \(p\) in \(T\). Nonzero cap points tending to \(p\) are all fluid. Shrinking to a local one-sided \(C^2\) chart avoids the other compact components and provides a connected outer side on which equality continues. This proves equality up to the entire wall, including tangential contact with the sampling sphere. The same argument handles any finite choice of the enclosed components. Fill each by \(V\); the result solves Helmholtz on the enlarged exterior and has the original far field and the correct boundary trace on all remaining components. The enlarged exterior is connected since each added material interior joins the old exterior through its former boundary. If all components had been filled, the scattered field would be entire outgoing and hence zero. Its traveling incident wave could not vanish on the nonempty reference's boundary, so this case is impossible.
+
+**What worked.** The cap construction controls first contact with the closed solid. That supplies the local continuation at zero-valued and tangential exits needed for filling. **Where it stops.** A sphere merely tangent to material from outside can still pass. The assertion excludes material inside the *open* passing body for a deletion-minimal candidate.
+
+## Experiment 3. Why are the \(3q\) levels strictly below \(k^2\)?
+
+Work in each connected component \(C\) of \(B\cap W\) containing \(q_C>0\) of those material interiors. In every such interior \(O_i\), \(\Re V,\Im V\) are linearly independent Dirichlet eigenfunctions at \(k^2\): a relation on \(O_i\) would continue throughout \(B\) and the connected physical exterior, contradicting the traveling plane by taking large points on its incidence axis. The Dirichlet ground state on a connected domain is simple, so its eigenvalue on \(O_i\) is strictly less than \(k^2\). Extend the two eigenfunctions and the ground state by zero to \(C\). These \(3q_C\) independent functions span a subspace of \(H^1_0(C)\) on which the Rayleigh form at \(k^2\) is nonpositive, by orthogonality and disjoint supports.
+
+There is an open subset of \(C\) away from all of \(K\). Indeed \(C\) has nonempty boundary relative to the connected ball \(B\), since otherwise \(C=B\) and \(B\) would lie entirely inside \(W\). Its relative boundary lies in \(\partial W\), whereas strict burial separates \(K\) from \(\partial W\). If fewer than \(3q_C\) levels of \(C\) lay strictly below \(k^2\), a nonzero trial-space vector orthogonal to the entire lower spectral subspace would have exact quotient \(k^2\) and be an eigenfunction on \(C\). It vanishes on that open subset, contradicting unique continuation. Summing over \(C\) proves the strict count, including when \(B\cap W\) is disconnected.
+
+**What worked.** The collar of fluid next to the true wall turns the non-strict variational estimate into a strict one. **Where it stops.** This counts components of the given matching solid. It does not supply or require a positive minimum volume for each component uniformly in an entire obstacle class.
+
+## Experiment 4. Can a long, thin sampling ellipse pass at resonance?
+
+In two dimensions replace the ball by an open ellipse \(Q\), retaining the same hypotheses with its cap and rim. Its boundary is connected and analytic. It suffices to verify the conclusion of Experiment 1 for \(Q\), because Experiments 2 and 3 use only that property and the test body's connectedness and smoothness.
+
+For a noncircular ellipse choose rigid coordinates with foci \(\pm f\) and write \(z=f\cosh(\mu+i\theta)\), \(q_0=k^2f^2/4\), with ellipse wall \(\mu=\mu_Q>0\). Suppose \(V\) vanishes on that wall. Its regular interior pullback is smooth in \((\mu,\theta)\) even at the branch points and is invariant under \((\mu,\theta)\mapsto(-\mu,-\theta)\). Expand in a real periodic orthonormal eigenbasis of
+\[
+A=-\partial_\theta^2+2q_0\cos(2\theta),\qquad A\phi_l=\lambda_l\phi_l,
+\]
+choosing even and odd angular parity within each eigenspace. Separation of Helmholtz gives
+\[
+ a_l''+(2q_0\cosh(2\mu)-\lambda_l)\,a_l=0,\qquad a_l(\mu_Q)=0.
+\]
+Parity gives \(a_l'(0)=0\) for even angular modes and \(a_l(0)=0\) for odd modes. Integration against \(\overline{a_l}\) on \((0,\mu_Q)\) rules out every \(\lambda_l>2q_0\cosh(2\mu_Q)\). As the angular spectrum tends to infinity, only finitely many modes remain.
+
+Extend each of these finitely many radial factors by its ODE to all \(\mu>0\). The resulting field agrees with \(V\) in the interior; hence despite the foci it defines an entire physical Helmholtz solution. Indeed the coordinates are regular and bijective outside the focal segment, and the original physical interior solution covers a whole neighborhood of that segment. Every extended factor decays as \(|z|^{-1/2}\). To see this let \(s=f e^\mu/2\) and \(h(s)=\sqrt{s}\,a_l(\mu)\). Direct substitution gives
+\[
+ h''+\left[k^2+\frac{1/4-\lambda_l}{s^2}
+                +\frac{k^2 f^4}{16s^4}\right]h=0 .
+\]
+The bracket differs from \(k^2\) by an integrable function at infinity. Free oscillatory variation of constants and Grönwall bound \(h,h'\), and \(s\) is comparable with \(|z|\) there. Thus the entire finite sum decays uniformly. Its equality to the total field on an exterior patch of \(W\) gives the same contradiction at infinity as for a ball. By analytic continuation on \(\partial Q\), joint zeros therefore cannot fill any open arc. This proves all three passing conclusions for \(Q\) at every frequency.
+
+**What worked.** Angular mode cutoff also holds with two different parity conditions at the focal segment. It allows elongated sampling bodies even at their own Dirichlet eigenfrequencies. **Where it stops.** The proof requires the cap test on the chosen ellipse and a single actual continuation throughout it. Neither hypothesis follows merely from drawing an ellipse in a candidate search region.
