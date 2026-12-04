@@ -10,6 +10,9 @@ We use one prescribed plane wave, one positive wavenumber and its full complex f
 
 ## Results
 
+- **[Full uniqueness from closeness of the filled sets alone](hausdorff-one-wave-near-disk.md).** Any filled `C²` Jordan obstacle sufficiently close in Hausdorff distance to the unit disk is identifiable from every single prescribed direction at frequencies in a common neighborhood of `6.45`. The true wall may fold and have arbitrarily large perimeter. The competitor has no closeness or connected-material assumption. The size of this Hausdorff neighborhood is qualitative. The proof also gives a test for general planar reference shapes.
+- [Explicit closed frequency band for the radial class](near-disk-audit.md). The checked bounds hold on all of `[6.449999, 6.450001]` for every incidence and every member of the stated radial class. [Frequency-band verifier](near_disk_frequency_band_check.py)
+
 - **[Full uniqueness at exactly `k = 6.45`](near-disk-exterior.md).** The exterior check excludes every protruding rival for the radial class in the fourteen-sign theorem, so every prescribed direction identifies each member against all planar sound-soft competitors, including disconnected ones. The proof uses 25 circles on which the physical field stays nonzero. [Exterior interval-arithmetic verifier](near_disk_exterior_check.py)
 - [An interval shared by varying obstacles](clearance-to-uniqueness.md). A reference with the stated third-eigenvalue condition has a common interval excluding buried rivals for nearby hosts with analytic control on one wall patch. The rest of the wall can vary in the stated `C²` neighborhood. The note gives the extra exterior condition for full uniqueness on a common interval.
 
