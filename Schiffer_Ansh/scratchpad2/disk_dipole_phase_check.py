@@ -36,8 +36,8 @@ def main():
                 signs.append(j)
                 last = sign
         counts.append(len(signs)-1)
-    assert min(counts) >= 6
-    print(f"All {phase_boxes} closed projective boxes: half-circle changes {counts}")
+    assert min(counts) >= 6 and max(counts) >= 7
+    print(f"Exact band [7.01558,7.01559]; all {phase_boxes} closed projective boxes: half-circle changes {counts}")
     print("Uniform frequency-and-series error", error_k.str(7))
     check_interface()
 
