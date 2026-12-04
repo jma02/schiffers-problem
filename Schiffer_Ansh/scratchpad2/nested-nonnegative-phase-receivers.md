@@ -80,7 +80,6 @@ In the homothetic example \(\Delta C=(19/20)\operatorname{cap}(D)\ge (19/20)(4\p
 \]
 
 A receiver strictly positive in every direction, including for complex \(w_0\), is \(w^+=(w_c+1/100)/(1+1/100)\). The one-star upper bound and (1) give \(\Re\int w^+\Delta F\,d\sigma\ge \Delta C/(33\cdot4\pi)\) at **all** placements, since \((1/24-(1+107/10000)/100)/(1+1/100)>1/33\). Thus the explicit ellipsoids have a gap at least \(19R/1980\) even with the pointwise detector floor \(w^+\ge1/101\). The full-data discrepancy cannot approach zero there. Indeed the pointwise central sector estimate gives \(|\Delta F(\omega)|\ge(1-.071)^2\Delta C/(4\pi)\) at every observation direction, before or after any common translation. This example has genuine eccentricity and unequal axes independently of how many wavelengths the pair is translated.
-\(w=(w_c+w_0/\|w_0\|_\infty)/2\). It still obeys \(0<w\le1\), and at the blind placements it retains a gap of at least \(19R/2880\). The full-data discrepancy cannot approach zero there. Indeed the pointwise central sector estimate gives \(|\Delta F(\omega)|\ge(1-.071)^2\Delta C/(4\pi)\) at every observation direction, before or after any common translation. This example has genuine eccentricity and unequal axes independently of how many wavelengths the pair is translated.
 
 ## 3. A shape extending across many wavelengths
 

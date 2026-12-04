@@ -10,6 +10,8 @@ For the one-wave comparison, the [pressure checker](radial_transfer_check.py) ce
 
 This assertion is a condition on the limit of the **entire chamber form**. It does not assert radial convergence when only the rival shapes have many rotational symmetries and the true hosts can have deep thin exterior channels. An application with a sufficient symmetry condition is given below.
 
+A later [full-rival Dirichlet form argument](radial-limit-pressure-phase.md) removes that limitation for asymptotically symmetric rivals. It transfers the normalized physical phase and its nodal restrictions using the full rival form even when the folded host prevents the chamber form itself from inheriting the symmetry. For a directly measurable finite criterion, a [maximum angular gap on one radial interval](angular-gap-radial-spectrum.md) already suffices without taking any symmetry limit.
+
 ## 1. One radial interval must carry every low-energy mode
 
 Take the relaxed limit \(Q_\nu(u)=\int|\nabla u|^2+\int|\widetilde u|^2\,d\nu\) on \(B\). Its resolvents and bounded spectral frames converge along a subsequence. The eight-domain mode gives seven strictly lower eigenfunctions by Courant on the connected chamber, hence at least nine eigenvalues at or below \(k^2\) in the limit. [Dirichlet relaxation and spectral convergence](https://cvgmt.sns.it/media/doc/paper/1456/BuWa.pdf#page=4)
