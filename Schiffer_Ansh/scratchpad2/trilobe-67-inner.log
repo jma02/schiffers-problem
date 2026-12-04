@@ -1,0 +1,14 @@
+rectangle truncation error 3.849252819490323e-16
+radiation/real incidence tails 2.6944567664110737e-24 1.0310094538158064e-22 rectangle tail for Q 6.7118715443409e-20
+physical radial transfer error 0.000461378625
+trial interpolation bound 0.004967896803114374 physical divided value on marked rays exceeds 0.0056770270817012814
+ray 0 eligible incidence cells 1320 of 1320 min projection 0.058212507273041836
+ray 1 eligible incidence cells 1320 of 1320 min projection 0.04772958216736506
+ray 2 eligible incidence cells 1320 of 1320 min projection 0.03707514542020246
+ray 3 eligible incidence cells 1320 of 1320 min projection 0.028869563339831594
+ray 4 eligible incidence cells 1320 of 1320 min projection 0.024727665058416948
+ray 5 eligible incidence cells 1320 of 1320 min projection 0.024664744809630323
+ray 6 eligible incidence cells 1320 of 1320 min projection 0.028030773794901653
+ray 7 eligible incidence cells 1320 of 1320 min projection 0.025473306566482168
+ray 8 eligible incidence cells 1270 of 1320 min projection -0.005610749136561122
+max ray spacing in units of 2pi/48 2 area upper bound for every inner network cell 0.17384788346802518

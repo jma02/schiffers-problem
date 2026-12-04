@@ -1,0 +1,42 @@
+# A strictly interior local lossless surface can realize exactly one prescribed plane
+
+Let \(D\) be an arbitrary regular real-analytic filled planar Jordan domain. Fix \(k>0\) and a real unit direction \(d\). For every sufficiently short inward parallel \(\Sigma\) of the true sound-soft wall there is a **real positive self-adjoint differential operator** \(B\), of finite even order on \(\Sigma\), with the following property. Against the ordinary incident traveling wave, the inner object with boundary law \(\partial_{n_C}U=B(U|_\Sigma)\) gives exactly the entire measured far field of \(D\) at \((k,d)\). At that same \(k\), no other real incident direction has this equality. Here \(n_C\) points into the inner solid, outward from the comparison collar \(C\). The operator acts locally on the inner wall and is chosen after the prescribed wave. This is a control with a different boundary condition. The [Dirichlet sliver comparison](dirichlet-sliver-versus-surface-law.md) identifies a sign and a finite-dimensional obstruction for ordinary buried soft solids.
+
+## Experiment 1. Interpolate two real Cauchy pairs locally
+
+Continue the measured native field analytically across its regular analytic zero wall into a sufficiently short closed collar. This follows from analytic Dirichlet boundary regularity and local Cauchy uniqueness. Its two real quadratures \(u_1,u_2\) have independent outer conormals: an identically zero real linear combination would give zero Cauchy data on the wall and hence a zero quadrature in the exterior, contradictory to the traveling incidence at infinity. Write \(g_i=u_i|_\Sigma,\ h_i=\partial_{n_C}u_i|_\Sigma\). After division by the signed collar thickness the traces converge uniformly to the two independent conormals, so the \(g_i\) are independent real analytic functions on each sufficiently close parallel. The real collar Dirichlet-to-Neumann map \(N\), with zero outer trace, satisfies \(Ng_i=h_i\). It is strictly positive: the squared \(L^2\) norm in a sufficiently thin tubular collar is at most a constant times the thickness squared times the squared gradient norm for every function with zero outer trace, by integration along the normals. The shifted energy is coercive. In particular \(\int_\Sigma h_1g_2=\int_\Sigma h_2g_1\).
+
+Use periodic arclength \(s\) and \(D_s=d/ds\). There is a finite \(p\) such that the \((p+1)\)-by-2 matrix \(J(s)=(D_s^l g_j(s))\) has rank two at every point. Otherwise the infinite jets at some point would be dependent by compactness and finite-dimensionality, giving a constant real dependence of two analytic germs and then of the entire traces. More explicitly each point admits such a finite rank certificate on a neighborhood, and compactness gives a common order. Define the column \(A=(A_1,A_2)^t\) of real differential operators by applying \((J^tJ)^{-1}J^t\) to the scalar \(p\)-jet. Then \(A g_i=e_i\) pointwise.
+
+Use column vectors \(g,h\), row multiplication \(L=h^t\), and matrix multiplication \(R=h g^t\). There is a periodic real skew-symmetric matrix \(P(s)\) satisfying \(P'=R-R^t\) by the integral compatibility above. The matrix differential operator
+\[
+       C_0=(R+R^t)/2+P D_s+P'/2
+\]
+is formally self-adjoint on periodic functions by integration by parts, and \(C_0 e_i=R e_i\). Consequently the scalar local operator
+\[
+             T= L A+A^*L^*-A^*C_0 A
+\]
+is real and formally self-adjoint with \(Tg_i=h_i\): the last two terms cancel on \(g_i\). All coefficients are real analytic. This explicit construction works for any two independent analytic value traces and analytic derivative traces with the one skew-flux integral compatibility.
+
+**What worked.** The compatibility is exactly what permits a periodic skew-matrix primitive. Local jets permit exact interpolation with formal self-adjointness. **Limit.** A scalar multiplier alone would require \(h_1g_2-h_2g_1=0\) pointwise, much stronger than the integral equality.
+
+## Experiment 2. Positivity and a single incident direction
+
+Put \(F=\operatorname{span}_{\mathbb R}\{g_1,g_2\}\). Introduce the nonnegative differential form
+\[
+\begin{split}
+ \mathcal P(v)={}&\|D_s^{p+1}v-(D_s^{p+1}g)^tAv\|_2^2\\
+                &+\|v-g^tAv\|_2^2+\|D_s(Av)\|_2^2 .
+\end{split}
+\]
+Its nullspace is exactly \(F\). Indeed \(Av\) must be a constant vector and \(v=g^tAv\). Its first square has leading coefficient one and every other square has nonnegative leading symbol. Thus its associated scalar operator \(P_0\) is elliptic of order \(2p+2\). On \(F^\perp\) its form controls the full \(H^{p+1}\) norm by ellipticity, compactness and its nullspace description. The form of \(T\), of order at most \(2p+1\), and the collar form of \(N\), of order one, are bounded on \(H^{p+1}\). For a sufficiently large positive constant \(t\), \(B=T+tP_0\) therefore satisfies \(B-N>0\) on \(F^\perp\). Since \((B-N)g_i=0\) and both operators are symmetric, there are no cross terms with \(F\). It follows that \(B\ge N>0\) and \(\ker(B-N)=F\).
+
+The continued native field solves the new boundary law and has the correct exterior plane plus outgoing condition. The inner-object scattering problem is unique by real boundary flux and Rellich. It is Fredholm at this \(k\): on the compact smooth wall the difference of \(B\) and the outgoing exterior Dirichlet-to-Neumann map (normal pointing into the solid) is an elliptic operator of order \(2p+2\), a compact perturbation of the isomorphism \(B:H^{2p+2}\to L^2\). Outgoing uniqueness gives its invertibility. The symmetry of \(B\) gives reciprocal Green identities. Its passive surface-mass interpretation uses \(M=B/k^2\) and \(\partial_{n_C}U+M\partial_t^2(U|_\Sigma)=0\), for which the boundary term in the conserved energy is the nonnegative \(\frac12\langle M\partial_t U,\partial_t U\rangle_\Sigma\).
+
+The shell nullspace is precisely the two real quadratures: its trace must lie in \(F\), and a thin collar has a unique solution with its two Dirichlet traces fixed. Another matching incident plane in direction \(d'\) would therefore have \(U_{d'}=\alpha U_d+\beta\overline{U_d}\) first on the collar, then throughout the exterior. At infinity the three incident exponentials in this equality must agree modulo \(o(1)\). Distinct plane waves are independent even modulo \(o(1)\), by their averaged squared norm on expanding balls. Thus \(d'=d\) or \(d'=-d\). In the antipodal case \(\alpha=0,\beta=1\); the conjugate scattered field is then outgoing as well as incoming and vanishes. A traveling plane cannot itself vanish on the true wall, giving the contradiction.
+
+**What worked.** Elliptic completion preserves the prescribed traces and controls every other shell mode. The incoming/outgoing distinction removes the antipodal direction. **Limit.** The inner surface carries genuine tangential differential dynamics. It is not an ordinary homogeneous Dirichlet wall.
+
+The previous [positive finite-rank realization](https://github.com/jma02/schiffers-problem/blob/main/scratchpad/invariant-interior-layers-and-a-reciprocal-doublet.md) used an operator coupling distinct points of an inner sphere for a genuine traveling plane and a scalar local Robin wall for an evanescent wave. Here the boundary condition is local, the incident direction is real and prescribed, and the outer analytic Jordan wall is arbitrary. Angular real analyticity, reciprocity, energy conservation and locality thus all coexist with an isolated prescribed direction in this control problem.
+
+For a connected compact analytic outer hypersurface in dimension \(n\ge3\) the same construction uses scalar covariant jets of orders \(0,\ldots,p\), with their induced fiber inner products, in the matrix \(J\) and left inverse \(A\). Instead of the one-dimensional primitive, solve on the closed connected reporting hypersurface for a real skew-matrix-valued tangential vector field \(P\) with \(\operatorname{div}_\Sigma P=R-R^t\), entry by entry. The mean is zero by the same collar Green identity, so one can take the tangential gradient of the mean-zero Poisson solution. Then \(P\cdot\nabla+\frac12\operatorname{div}P\) is formally self-adjoint by integration by parts. In the first square of \(\mathcal P\) replace \(D_s^{p+1}\) by \(Q=(1-\Delta_\Sigma)^l\) with \(2l>p\), using \(Qv-(Qg)^tAv\), and use \(\nabla_\Sigma(Av)\) in the last square. This supplies ellipticity and the same two-dimensional kernel on a connected hypersurface. The rest of the proof and the antipodal radiation argument are independent of dimension.

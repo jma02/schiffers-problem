@@ -1,0 +1,4 @@
+Dyadic weight l1 [59.1972199 +/- 3.22e-8] 1024-node residual [1.4102e-14 +/- 3.00e-19] seconds 5.3
+Full band residual F0 [2.10690336e-6 +/- 1.32e-15] Ftheta [1.68553915e-5 +/- 1.58e-14] normal-derivative L2 [0.000615939927 +/- 1.02e-13] window-mean error [0.0616377006 +/- 1.81e-11]
+Upper-wall strict sign reversals, min/max across 128 phase boxes 5 6
+Upper-wall reversals on phase interval [0, pi/128] 6

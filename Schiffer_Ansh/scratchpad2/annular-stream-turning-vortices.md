@@ -1,0 +1,124 @@
+# Reversals of a measured conormal phase force interior vortices
+
+Let \(A\) be a bounded connected planar chamber with \(h\) disjoint \(C^2\) Jordan boundaries, carrying a complex Helmholtz field \(U=u+iv\) at \(k>0\). Both real quadratures vanish on every boundary and are linearly independent. A strictly nested planar sound-soft collision with a connected inner solid has precisely this structure with \(h=2\). On a measured boundary \(\Gamma\) orient arclength \(s\) with the chamber to the left, and set \(q=\partial_{\rm in}U\). Only the resulting shell field uses both walls. The measurement on the designated true wall uses one incident traveling plane.
+
+## A lower bound at every spectral index
+
+Suppose there are \(2m\ge2\) cyclically ordered points on \(\Gamma\) at which
+\[
+                        \Im(\bar q\,\partial_s q)
+\]
+has strictly alternating signs. Then \(A\) contains at least \(m+2-h\) distinct isolated zeros of \(U\) having nonzero local degree. In an annulus this bound is \(m\). Every zero counted this way has two independent harmonic leading terms of the same positive degree. The result counts unit vortices even when their signed charges cancel.
+
+For \(C^2\) walls the bracket sign can equivalently be taken in an oriented conformal boundary coordinate after using the inward derivative of the pulled-back field. The resulting smooth positive factor preserves the sign and avoids differentiating the conformal scale.
+
+The acoustic current \(J=\Im(\bar U\nabla U)\) is divergence free. The rotated gradient \(\nabla\Psi=(-J_2,J_1)\) has zero periods since \(J=0\) on every boundary. Its single-valued stream \(\Psi\) is constant on each whole boundary and nonconstant in the chamber. Otherwise the phase of \(U\) would be locally constant on a nonzero ball and the quadratures would be dependent by continuation. In a conformal half-disk \(s+it\), writing \(q_c\) for the inward derivative there, odd reflection gives
+\[
+                \Psi(s,t)-\Psi(s,0)
+                  =\frac{t^3}{3}\Im(\overline{q_c(s)}\,q_c'(s))+o(t^3).
+\]
+This follows by integrating \(J_s\) because \(U=tq_c+o(t)\), \(U_s=tq_c'+o(t)\) in the chart. The stream primitive is conformally invariant. The inward samples can therefore be joined to their assigned wall points by disjoint short paths of the respective strict signs.
+
+Write \(c=\Psi|_\Gamma\). The planar alternating-star argument gives at least \(m+1\) distinct sign domains of \(\Psi-c\) incident to the selected sectors. Indeed, join the finitely many chosen samples in each represented sign domain by a tree there, join the sectors to one center on the nonchamber side of \(\Gamma\), and contract the trees. The planar connected bipartite graph has \(2m\) edges and no two-edge face, since cyclically consecutive spokes have opposite signs. Euler's inequality gives the count. The compact trees can be arranged before the accesses are truncated at their first tree hits. [Boundary sign argument](winding-test.md)
+
+The positive maximum on the closure of each represented positive domain, or negative minimum on each represented negative domain, occurs either inside that sign domain or on a different wall of \(\Psi\)-value distinct from \(c\). A whole tight collar of the latter wall has the same sign, so each of the \(h-1\) other walls accounts for at most one domain. At a fluid extremum where \(U\ne0\), the local equation \(\operatorname{div}(|U|^{-2}\nabla\Psi)=0\) and the strong maximum principle give an impossible constant stream. It remains to classify the extrema at common zeros.
+
+At an interior common zero let \(f,g\) be two target quadratures chosen so their first homogeneous real harmonic terms are \(r^pF(\theta),r^jG(\theta)\), \(j\ge p\). If these have the same degree and are dependent, take a real linear combination raising the second order. An orientation-preserving real target change only multiplies the stream by a positive constant. Direct radial integration gives the leading stream displacement
+\[
+                \frac{r^{p+j}}{p+j}
+                 \big(F'(\theta)G(\theta)-F(\theta)G'(\theta)\big).
+\]
+When \(p<j\), this nonzero angular coefficient has only frequencies \(j-p\) and \(j+p\). It changes sign and rules out a local extremum. When \(p=j\), the independent sinusoids form an invertible real linear image of \((\cos p\theta,\sin p\theta)\). The stream displacement has one strict sign and the vortex is isolated with field degree \(+p\) at a maximum or \(-p\) at a minimum. The extrema belonging to different sign domains are distinct. This proves the claimed count.
+
+## Which walls can account for an extremum
+
+Call a wall eligible if the resolved projective map of its two conormals has everywhere nonzero derivative. To test resolution, including a point where both vanish, use odd reflection in a conformal half-disk. After rotating the real quadratures their leading terms are \(a r^p\sin p\theta,\ b r^j\sin j\theta\), \(j>p\ge1\). The finite harmonic leading expansions and their derivatives hold for \(C^2\) walls; the reflected equation has Hölder potential. The resolved projective derivative is nonzero exactly when \(j=p+1\). [Conormal orders and the differentiated boundary expansion](winding-test.md)
+
+At a point of a locally extremal wall stream the same radial computation now has angular coefficient proportional to
+\[
+                 p\cos(p\theta)\sin(j\theta)
+                    -j\sin(p\theta)\cos(j\theta).
+\]
+For \(j-p\ge2\) this is a nonzero linear combination of \(\sin((j-p)\theta)\) and \(\sin((p+j)\theta)\), both orthogonal to the strictly positive function \(\sin\theta\) on \((0,\pi)\). It takes both signs. For \(j=p+1\) the coefficient is \(\big((2p+1)\sin\theta-\sin((2p+1)\theta)\big)/2>0\) in the open half-disk. Thus a whole wall at the maximum or minimum for one of the sign domains above must be eligible. Indeed a tight collar belongs to that domain, so the extremal sign constraint holds at every wall point. Any ineligible additional wall can be omitted from the subtraction of \(h-1\). Positive and negative extrema can only be absorbed by walls of their respective orientation signs. In particular if both walls of an annulus are ineligible, the global maximum and minimum force two interior definite vortices of opposite signs at every eigenvalue index.
+
+In an annulus without any interior common zeros, the two wall constants are distinct by the strong maximum principle and continuity on the closed annulus. For each intermediate level, every superlevel component reaches the high wall and meets its single tight collar; similarly every sublevel component meets the low wall. Thus there are exactly two sign domains. The intermediate level is a compact finite analytic graph in the annulus. Each vertex of order \(p\) for the elliptic stream equation has degree \(2p\). On collapsing the two walls to isolated vertices on the sphere, Euler's formula for this graph forces a single regular level circle and zero critical vertices: two isolated boundary vertices and one or more interior graph components already give at least two faces, and every critical vertex adds at least one. The level circle is essential by the maximum principle on a disk. Consequently the current never vanishes, the phase winds strictly monotonically around every such circle, and \((U/|U|,\Psi)\) is a proper covering of the open cylinder between the two wall values. Its degree in absolute value is the nonzero winding around a streamline. For every real projection the corresponding number of nodal domains is twice this degree. Each wall must be eligible even if its conormals have common zeros.
+
+## Counting stationary conormal jets with multiplicity
+
+The alternating-sign samples can be taken inside the chamber itself at a stationary wall point. Write \(p<j\) for its orders as above. The angular Wronskian in the preceding section has exactly \(j-p-1\) strict sign transitions on \((0,\pi)\). To see this, lift
+\[
+             h_l(\theta)=\arg(l\cos(l\theta)+i\sin(l\theta)),
+             \qquad h_l(0)=0 .
+\]
+It increases to \(l\pi\), with \(h_l'=\cos^2h_l+l^2\sin^2h_l\). A Wronskian zero is an alignment of \(h_j-h_p\) modulo \(\pi\). At an alignment the derivative of this difference is \((j^2-p^2)\sin^2 h_p>0\), except at simultaneous zeros of both sines. Even there, \(h_l(\theta_0+s)-h_l(\theta_0)=s+(l^2-1)s^3/3+O_l(s^5)\), so the difference crosses in the positive direction. It crosses every intermediate integer multiple of \(\pi\) just once and has no interior crossing at either limiting endpoint value. For a shorter lower bound, the angular Wronskian is orthogonal to \(\sin(l\theta)\) for every \(1\le l<j-p\). If its sign transitions were \(\theta_1,\ldots,\theta_b\) with \(b<j-p-1\), the function \(\sin\theta\prod_i(\cos\theta-\cos\theta_i)\) of sine degree at most \(b+1\) would contradict orthogonality.
+
+At the finitely many stationary marks of the resolved projective conormal, put
+\[
+                             2m=\sum_{\Gamma}(j-p-1).
+\]
+The sum is even. Indeed the local signs of the Wronskian at the two ends of the half-circle differ by the factor \((-1)^{j-p-1}\). They agree, respectively, with the signs on the ordinary wall arcs approaching the mark, by the differentiated leading conormal terms. Away from these marks the resolved derivative has constant strict sign on every intervening arc. Choose a compact angular subsector in each local Wronskian sign sector. For all sufficiently small radii the stream has its assigned sign on the subsector. Collapsing the complementary closed Jordan disk at \(\Gamma\) to the star center makes these radial approaches disjoint except at the center; their cyclic order runs around each local half-disk before continuing along the wall. Equivalently one can use successive thin arcs parallel to the wall, with small semicircles around its marked points. Thus \(2m\ge2\) gives the same \(m+2-h\) bound. An even-order stationary phase derivative can increase the bound even if the derivative keeps one sign along the wall. [Finiteness of the stationary marks for \(C^2\) data](winding-test.md)
+
+## Combining measured turns on both walls
+
+Let \(2m_i\) be the number of strict alternating stream sectors supplied on annular wall \(i\), using either the samples or the jets above. Then the number of definite interior vortices is at least \(m_0+m_1\), including when the wall conormals have joint zeros or the two wall stream values coincide. When one count is zero the previous one-wall bound gives this conclusion. Suppose both are nonzero.
+
+If \(c_0<c_1\), each wall \(i\) supplies at least \(m_i+1\) represented sign domains of \(\Psi-c_i\). Exclude the one containing the other wall, if present, working on the sphere after collapsing both walls to points. Each of the remaining domains attains an interior extreme. A maximum supplied at both levels would put two positive represented domains in contact there. The higher positive domain lies in the lower positive domain and accumulates at wall 1. This would put wall 1 inside that open lower domain since \(\Psi=c_1>c_0\) on it. That domain was excluded. Minima are distinct by reversing the inequalities, and a strict maximum cannot be a minimum. If the levels coincide, use both collapsed walls as separate star centers at that common level. The planar bipartite graph has \(2m_0+2m_1\) spokes, no two-edge faces, and two center vertices. If it has \(b\) components, Euler's inequality on each gives at least \(m_0+m_1-2+2b\ge m_0+m_1\) represented domains. Both walls have the reference value so all their extrema are in the interior.
+
+The general bound for any \(h\) walls, allowing all coincidences of wall levels and joint conormal zeros, is
+\[
+              \#\{\text{definite interior vortices}\}\ \ge\ 2-h+\sum_i m_i.
+\]
+If there are no active walls, the two global extrema must occur either at definite vortices or at distinct walls. Otherwise, call the \(a\) walls with \(m_i\ge1\) active. Work on the sphere obtained by collapsing every wall to one point. Group the active walls by their stream value. For one group of \(k_g\) active walls with value \(c_g\), put \(M_g=\sum_{i\in g}m_i\). Draw their planar star graph with vertices at the walls and at their represented sign domains. There are exactly \(M_g\) spokes of each sign. Each sign domain yields one connected tree contracted to a domain vertex, and each wall has cyclically alternating spoke colors. Write \(n_+,n_-\) for the numbers of distinct represented positive and negative domains. The positive subgraph, including every wall of this group, has \(u_g\) connected components. The negative subgraph, also including every wall, has \(d_g\) components.
+
+The positive graph has \(F_+=M_g-k_g-n_++u_g+1\) complementary regions by planar Euler counting. Join a vertex for each such region to a vertex for each negative graph component, using one edge per negative domain. That domain's tree and negative spokes away from their wall endpoints are connected and disjoint from the positive graph, so they all identify one positive complementary region. The resulting bipartite graph is connected. Indeed the two sides of any positive edge, near its wall, contain the flanking negative spokes by alternation. These spokes are joined within the negative component through that same wall. Adjacency across positive edges connects all positive-graph complementary regions, and every negative component contains a represented negative domain. Therefore \(n_-\ge F_++d_g-1\), giving
+\[
+                     n_++n_-\ \ge\ M_g-k_g+u_g+d_g.
+\]
+
+Forget the positive cells in this group containing a strictly higher active wall and the negative cells containing a strictly lower active wall. Over all groups, at most \(\sum_g u_g-1\) positive cells are forgotten. To verify this, process groups in order of decreasing value, constructing a forest on the active walls. Introduce the \(k_g\) new vertices and \(k_g-u_g\) edges joining them within the positive incidence components of their group. Choose the edges between walls that share a positive cell so each has a realizing path at or above \(c_g\). For each represented positive cell containing a higher active wall, add an edge from one of its incident new walls to one of its higher walls. Every pre-existing forest component has realizing paths entirely in \(\{\Psi>c_g\}\); terminals chosen for different positive cells are therefore in distinct old forest components. Adding these edges to the new forest creates no cycle. The total number of all edges is at most \(a-1\). Subtracting \(\sum_g(k_g-u_g)=a-\sum_g u_g\) leaves the claimed allowance. Reversing positive and negative gives at most \(\sum_g d_g-1\) forgotten negative cells.
+
+Each retained cell contributes a distinct extremum. At its own value the distinct positive cells are disjoint; between different levels the overlap comparison from the annulus proof would place a higher active source wall inside a retained positive cell, which was excluded. Apply the reversed argument to minima. At most one of the retained extrema lies on each inactive wall because any contributing wall has a fixed sign collar within that cell, and the whole collar is one-sided at the wall extremum. The number of interior extrema is at least
+\[
+ \sum_g(M_g-k_g+u_g+d_g)-\sum_g(u_g+d_g)+2-(h-a)
+                        =2-h+\sum_i m_i.
+\]
+
+There is an independent level-set proof when every complex wall conormal is nowhere zero. It also identifies the contribution of interior saddles. At a boundary point rotate \(U\) so that \(u/t\to a\ne0\) and \(v\) starts with \(b r^j\sin(j\theta)\), \(j\ge2\). On half-annuli scaled towards the point the appropriately normalized ratio \(v/u\) converges in \(C^1\), including on the diameter, to a nonzero factor times \(r^{j-1}\sin(j\theta)/\sin\theta\). For this boundary statement use \(C^2\) convergence of the scaled odd solutions, followed by division by \(t\) via the normal-derivative integral. The gradient of the limiting homogeneous polynomial is nonzero on the entire closed unit semicircle. In the interior the angular zeros are simple and away from its zeros the radial derivative is nonzero; the endpoint values are nonzero. Therefore \(J=u^2\nabla(v/u)\) never vanishes in the neighboring punctured fluid half-disk. The wall is compact and there are no interior current zeros in an entire collar.
+
+At the finitely many marks with \(j>2\) the level \(\Psi=c_i\) has exactly \(j-2\) rays inside that half-disk. The angular Wronskian roots for \(p=1\) are simple away from the two boundary directions. On compact interior angular subintervals use the rescaled \(C^1\) stream asymptotic, obtained directly by integrating the rescaled current. Near either boundary direction the tangential derivative of the limiting polynomial for \(v/u\) is strictly signed. Integration of \(J_s=u^2\partial_s(v/u)\) along inward normal segments then gives that sign for \(\Psi-c_i\), so no extra rays occur there. The same calculation with \(j=2\) leaves no rays. After collapsing each wall, the valence of its vertex in its level is consequently \(2m_i=\sum_\Gamma(j-2)\), including valence zero.
+
+On the compact interior part all stream level and critical sets are real analytic and locally admit finite stratifications. There are finitely many critical values: the critical set in this part has finitely many components and the stream is constant on each. Take their level graphs together with all wall levels on the compactified sphere. The wall calculation and analytic interior stratification give a finite graph \(Z\). Every nonisolated edge of a level separates opposite signs at its regular geometric points, even if \(\nabla\Psi\) vanishes along it: otherwise its interior points would be nonisolated local extrema, which the harmonic-jet classification excluded. Hence fake terminal branches at interior vertices are impossible by sign parity on a small circle. Interior isolated points of \(Z\) are strict extrema and are precisely the definite vortices. Other interior vertices have valence at least two. Each component between consecutive levels is an open annulus, since the stream is a proper submersion to that open interval with compact one-dimensional fibers there. Their compactly supported Euler characteristics are zero. Euler additivity, or the elementary formula for an embedded finite graph in a sphere with annular complementary regions, now gives
+\[
+  2=\chi(Z)=\sum_{x\in{\rm vertices}(Z)}(1-\deg_Z(x)/2)
+       \ \le\ \#\{\text{definite interior vortices}\}
+                   +\sum_{i=1}^h (1-m_i).
+\]
+This proof permits interior common zero curves of the original complex field. The simpler two-wall proof above also permits simultaneous conormal zeros on either wall.
+
+## The true exterior with a traveling plane at infinity
+
+Let the true exterior be that of \(h\) planar soft solids for one incident plane \(e^{ikd\cdot x}\). The far expansion and its first spatial derivative give \(J=kd+O(|x|^{-1/2})\), uniformly in direction. Hence \(\nabla\Psi=k d^\perp+O(|x|^{-1/2})\) and \(\Psi-kd^\perp\cdot x=O(1+\sqrt{|x|})\) after fixing one constant. The number of definite vortices in the actual exterior is at least \(\sum_i m_i-h\).
+
+To prove this version, interpolate the stream to the linear function \(kd^\perp\cdot x\) between radii \(L,2L\) with a radial cutoff of gradient \(O(1/L)\). For large \(L\) the gradient in the modified region stays close to the nonzero constant, so no extrema are introduced. Cap the exterior beyond \(2L\) in the compactified plane: in rotated polar coordinates replace the linear function \(kr\sin\theta\) farther out by \(k g(r)\sin\theta\), where \(g\) agrees with \(r\) initially, increases to one simple maximum, then decreases to agree with \(C/r\) near infinity. This creates one strict maximum and one strict minimum and extends regularly with nonzero gradient at the added infinity point in inverted coordinates. The preceding sign-domain argument is topological apart from classifying possible extrema, so subtract these two artificial ones from its count on the sphere.
+
+If a single smooth equal-data enclosing wall surrounds all \(h\) true components and has \(2m_{\rm out}\) measured alternating stream sectors, add the bounds for the intervening bounded chamber and the physical exterior of that enclosing wall. This gives the stronger necessary estimate
+\[
+      \#\{\text{definite vortices in the true exterior}\}
+                    \ \ge\ \sum_i m_i-h+2m_{\rm out}.
+\]
+When sectors on the two sides of the enclosing wall are counted from its conormal jets, their numbers agree: the exponents in its two one-sided harmonic expansions are both determined by the same arclength conormal orders. Reversing the choice of fluid normal changes both real conormals by a common sign. Interior fluid points of that zero wall cannot be definite isolated vortices. For a mirror-symmetric Jordan obstacle with incident direction on the mirror line, the conormal bracket reverses sign under reflection and takes both signs somewhere, at every frequency: an identically vanishing bracket on a nonzero conormal subarc forces one globally zero quadrature by Cauchy uniqueness. This provides at least one marked turn-pair from one genuine incident plane, including on a disk. The exterior estimate bounds the possible oscillatory complexity of an enclosing candidate when the actual exterior vortex count is available.
+
+## Single-phase Euler count and exact checks
+
+For any scalar quadrature \(v_\alpha\) in an annulus, let \(M_i\) be its total conormal vanishing order on wall \(i\). Collapse both walls to vertices on the sphere and let \(b\) be the number of connected components of the resulting full nodal graph, including isolated wall vertices. Interior nodal circles with no critical point receive a dummy bivalent vertex. The local harmonic expansions at interior and boundary zeros give a finite graph and preserve the sign domains as its faces. Its Euler count is
+\[
+       \#\{\text{nodal domains of }v_\alpha\}
+        =\tfrac12(M_0+M_1)+\sum_{x\in A,\ v_\alpha(x)=0}(p_x-1)+b-1 ,
+\]
+where \(p_x\) is the scalar interior order, and only critical zeros contribute to the sum. Each inactive wall is an isolated vertex. If both are inactive then the nodal graph has a third component since the two-dimensional eigenspace is orthogonal to the ground state. A bound independent of \(b\) is therefore \(2+\sum_i(M_i/2-1)_++\sum_x(p_x-1)\). For any interior isolated field vortex of degree \(d\), each scalar order is at least \(|d|\), by counting crossings on a small circle. A regular closed shared zero curve in the interior contributes its *full* count \(M_\gamma\) of projected conormal rays to the sum, because an order-\(t\) conormal zero there has interior scalar order \(t+1\). All counts must use one scalar projection. The joint lower bound can be maximized over that projection. [Earlier vortex order and wall tests](../scratchpad/soft-planar-vortex-mode-count.md)
+
+For separated shell modes \(U=R_{\ell,j}(r)e^{i\ell\theta}\) with \(\ell\ge1\) and radial eigenfunction number \(j\), each wall has \(2\ell\) projected rays and the \(j-1\) internal common-zero circles each add \(2\ell\) order-two crossings. The nodal graph is connected after wall collapse and there are exactly \(2\ell j\) nodal domains.
+
+The definite-vortex bound is separately sharp for annular walls. Use the [exact radial crossing](winding-test.md) \(U=R_l e^{-il\theta}+cR_n e^{in\theta}\), with \(l\ge1\), \(n\) sufficiently large, inner derivatives normalized to one and absolute outer derivatives \(D_l<D_n\). Choose \(\max(D_l/D_n,l/n)<c<1\). On the inner wall its conormal bracket, up to a nonzero common scale and orientation, is \(-l+nc^2+(n-l)c\cos((n+l)\theta)\). Its extremal values \((c-1)(nc+l)\) and \((1+c)(nc-l)\) have opposite signs. There are \(2(n+l)\) cyclic strict sign alternations, and precisely \(n+l\) definite simple positive vortices in the open annulus. Scaling makes the shell frequency any specified positive \(k\). This realizes the exact annular coefficient and the allowance for one other wall. The regular part of this shell solution is a finite Herglotz sum. A prescribed traveling plane wave has additional exterior constraints.
+
+**Experiment outcome.** A reversal count of the conormal phase detects the number of definite vortices in any matching shell at a fixed frequency. The ordinary scalar nodal graph only gives additive credit for higher vortex orders; the stream's own extrema account for unit charges. Two wall Cauchy traces alone do not give an upper bound on how many interior vortices a plane wave could sustain.

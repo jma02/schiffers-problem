@@ -1,0 +1,12 @@
+radiation/real incidence tails 2.6944567664110737e-24 1.0310094538158064e-22 rectangle tail for Q 6.7118715443409e-20
+physical radial transfer error 0.000461378625
+wall trial and its first two angular derivatives 19.206120804192537 100.03582372592845 1496.4218025892017
+trial derivative (2, 0) 8514.318139518005
+trial derivative (2, 1) 187187.4874350654
+trial derivative (2, 2) 5311163.281400951
+trial derivative (3, 0) 233512.2507387779
+trial derivative (3, 1) 6512722.414847836
+trial derivative (4, 0) 8257144.135647631
+three residual deformation constants 19.206227233169283 119.24563560388977 1715.8629120209366
+shape radius 2.5e-08 extra divided/derivative error 0.002485571401877062 extra outer field error 0.00011566844948600776
+near-sector area 0.17384788922761163 perturbed true area 3.1642122966248305

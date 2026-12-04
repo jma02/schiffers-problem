@@ -1,0 +1,5 @@
+Exact source count 96 weight l1 [59.19721987 +/- 2.19e-9]
+Grid residual [1.41022246e-14 +/- 4.09e-23] F0 [4.23066737e-14 +/- 2.18e-23] F1 [1.26920021e-11 +/- 3.62e-21] F2 [3.80760063e-9 +/- 1.09e-18]
+Wall normal L2 [3.47678416e-10 +/- 1.77e-19] wall normal Linf [3.88024290e-8 +/- 2.08e-17]
+Outside collar |error| [8.73361292e-10 +/- 2.85e-19] any unit directional derivative [6.17865511e-9 +/- 2.55e-19]
+Global |error| [9.09474236e-10 +/- 1.25e-19] any unit directional derivative [3.97994800e-8 +/- 2.50e-17]

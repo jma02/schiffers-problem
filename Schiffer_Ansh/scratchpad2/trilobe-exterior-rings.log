@@ -1,0 +1,14 @@
+ring 0 r 1.45 worst certified margin 0.0038596388383609066
+ring 10 r 3.95 worst certified margin 0.0038596388383609066
+ring 20 r 6.45 worst certified margin 0.0038596388383609066
+ring 30 r 8.95 worst certified margin 0.0038596388383609066
+ring 40 r 11.45 worst certified margin 0.0038596388383609066
+ring 50 r 13.95 worst certified margin 0.0038596388383609066
+ring 60 r 16.45 worst certified margin 0.0038596388383609066
+ring 70 r 18.95 worst certified margin 0.0038596388383609066
+ring 80 r 21.45 worst certified margin 0.0038596388383609066
+ring 90 r 23.95 worst certified margin 0.0038596388383609066
+ring 100 r 26.45 worst certified margin 0.0038596388383609066
+ring 110 r 28.95 worst certified margin 0.0038596388383609066
+ring 120 r 31.45 worst certified margin 0.0038596388383609066
+all rings passed, min lower margin 0.0038596388383609066 outer uniform cap [0.88966500 +/- 4.00e-9]

@@ -1,0 +1,38 @@
+# Localizing the pole period to one missing material component
+
+Consider finitely many disjoint smooth analytic filled Jordan components \(D_i\) of a true array \(D=\bigcup_iD_i\). Assume the full array has the connected exterior nonzero set and the componentwise signed pole boxes used in [the finite-path construction](finite-exterior-paths-on-a-wave-band.md). Each component has its own exterior conformal chart. The application below allows any admissible smooth rival, including rivals with a different component count. It uses just one incoming plane at the prescribed positive \(k,d\).
+
+## Partial fields are fixed separately
+
+The full-array connected nonzero set forces an equal rival \(K\) inside \(D\). Same-side contact with any \(D_i\) forces the whole contacting smooth Jordan component of \(K\) to equal \(D_i\), because the common outer fluid is the connected exterior of \(D\). Every remaining \(D_i\) is missing from \(K\), with the parts \(K_i=K\cap D_i\) strictly inside \(D_i^\circ\), possibly empty. Each rival's conormal charge is its physical full-array charge, so all multiple scattering interactions are already present.
+
+Let \(W_i\) be the outgoing field of the source on \(\partial D_i\) minus that of all rival sources in \(D_i\). Equality of columns and Rellich give \(\sum_iW_i=0\) outside \(D\). Hence \(W_i=-\sum_{j\ne i}W_j\) throughout an exterior collar of \(D_i\). The right side extends analytically through the whole of \(D_i\), since all its sources are a positive distance away. This extends \(W_i\) as an entire outgoing Helmholtz solution, which must vanish. Consequently the individual true and rival far fields agree, \(F_i(D)=F_i(K_i)\), where the latter is zero for empty \(K_i\). This is a decomposition of the *interacting* source field and does not identify it with isolated-body scattering.
+
+In a signed active cell at a missing component, the [small-capacity upper bound](marked-box-capacity.md) guarantees a free switching path by [the branch proof](pole-box-branch-capacity.md). Use the same local branch switch but make the final \(z\)-loop wind about just \(D_i\), avoiding every other \(D_j\). For instance take a close exterior parallel to \(\partial D_i\), based by a short free path from the marked construction. The excluded near-pole disk is inside \(D_i\), and the parallel winds once about all rival sources in \(D_i\). At every depth and on the local switch, the ordinary sheet's opposite characteristic stays in a short exterior collar of \(D_i\); choose the fixed depth and chart width below the separation of the true components. The other inverse sheet's opposite characteristic lies in a small disk on that exterior collar throughout the final loop. These two local checks are needed because being outside \(D_i\) alone does not imply being outside every \(D_j\).
+
+The logarithmic layer monodromy on returning is a nonzero scalar times \(P_{F_i(K_i)}\): it winds each source of \(K_i\) once and every other source zero times. The lifting access paths cancel with their exact reverses. The continued parameterized zero wall implies \(P_{F_i(K_i)}=0\) on the true rim germ, hence on all of \(\partial D_i\) by analyticity. When \(K_i=\varnothing\) this conclusion holds without the loop. The component layer norm identity now yields
+\[
+ \|F_i(D)\|_2^2=C_k\int_{\partial D_i}q_D\,\overline{P_{F_i(D)}}\,ds=0 .
+\]
+Thus **every missing component is individually silent in the true array**. This avoids a bouquet enclosing all missing bodies and a norm pairing across their different boundaries.
+
+## Two ways to exclude silence
+
+If \(F_i(D)=0\), its individual outgoing layer vanishes outside \(D_i\). Dropping just this source leaves the correct incident field and outgoing scattered field on the exterior of all the other true components. It has their zero wall data, so it is their physical total. It is analytic throughout \(D_i\), vanishes on its entire wall, and has two real-linearly independent phases on its interior. Indeed any real dependence there would propagate to infinity for the array with this component deleted and contradict the incident traveling wave plus decaying radiation. In the empty-subarray case the incident field alone cannot vanish on a wall.
+
+Consequently either condition excludes silence of \(D_i\):
+
+* The exterior nonzero set for the true array with \(D_i\) deleted is connected. A closed zero wall around an open disk of fluid separates an interior nonzero point from infinity. One can pool the full-array finite-path tests with the tests for the finitely many single deletions; the remaining proper subarrays need no tests.
+* The individual Dirichlet eigenspace of \(D_i^\circ\) at \(k^2\) has real dimension at most one. This condition is independent of the incident direction and of the spacing or shapes of the other true components.
+
+In the meromorphic deformation theorem the second condition can be arranged simultaneously on the prescribed compact wave band, without additional finite-path tests. For a repeated base eigenvalue \(\lambda\) on \(D_i\), choose an orthonormal real eigenbasis of size \(m\). The evaluation vectors \(v(p)\in\mathbb R^m\) of its conormals on *any* open rim arc span \(\mathbb R^m\) by boundary Cauchy uniqueness. Choose independent \(v(p_1),\ldots,v(p_m)\). For small fixed \(\delta>0\),
+\[
+                      \sum_{j=1}^m\delta^j v(p_j)v(p_j)^T
+\]
+has simple spectrum: it is an invertible fixed matrix times \(\operatorname{diag}(\delta,\ldots,\delta^m)\) times the transpose of the first matrix, so its successive eigenvalues are bounded above and below by fixed multiples of these distinct powers. The Hadamard form \(-\int H\,vv^T\,ds\) achieves a matrix arbitrarily close to its negative through weighted narrow smooth bumps \(H\) about these points. Exterior Laurent polynomial velocities approximate the normal speeds in a fixed finite smooth norm as in the finite-path construction. Add such a witness for each of the finitely many relevant base clusters on all components to the pooled finite chart.
+
+The discriminant of the Hadamard matrix is then a nonzero homogeneous polynomial on chart directions for each repeated cluster. Choose a direction outside their zero sets, the two already excluded exterior-test tangent cones, and the hyperplane of zero rational-pole coefficient. The discriminant exclusion is open dense and preserves the previously obtained open set of directions. First-order self-adjoint perturbation of the Dirichlet problem on a fixed smooth-domain pullback gives individual eigenvalues \(\lambda+t\sigma_j+o(|t|)\), with distinct \(\sigma_j\), at positive and negative \(t\). The isolated simple base levels persist. Include full endpoint clusters and one spectral separation above the band before shrinking \(|t|\). A direction with rational coordinates can still be selected in the open set when the chart witnesses have first been rationally approximated. Thus throughout the punctured small parameter interval each true component is individually simple on the whole band, for every illumination. The full-array exterior paths and the componentwise pole boxes now exclude every rival.
+
+**What worked.** Disjoint support enclosures separate the outgoing fields before any monodromy argument. A single local loop then detects silence in precisely its own cavity. Simple component spectra remove silence on the entire band using only finitely many additional shape velocities.
+
+**Where it stops.** This uses positive separation of the true components, the full-array exterior test, and a marked cell in each potentially missing component. It does not show that every component of an unmodified arbitrary array radiates at every single incident wave.
