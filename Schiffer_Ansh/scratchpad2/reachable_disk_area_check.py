@@ -34,7 +34,7 @@ if len(sys.argv)>2:
     k = k.union(arb(sys.argv[2]))
 phase = acb(0, 7*arb.pi()/16).exp()
 r_first, r_last, radial_divisor = 180, 398, 400
-angle_first, angle_last, angle_divisor = 395, 720, 720
+angle_first, angle_last, angle_divisor = 484, 720, 720
 
 
 def integer_interval(x):

@@ -1,0 +1,17 @@
+# Assigning measured areas to a noncrossing rim partition
+
+Fix \(2s\) ordered strictly alternating native conormal signs on a planar Jordan host at a single traveling wave. Attach to mark \(i\) a connected real strict-sign patch reached from the corresponding inward collar, of area at least \(w_i\). Patches assigned positive weight are pairwise disjoint. A zero weight requires only the mark. The same real quadrature is used throughout. Let \(A=\pi j_{0,1}^2/k^2\). For any matching strictly buried soft solid, the host must have area greater than
+\[
+ \min_{\Pi}\ \sum_{B\in\Pi}\max\!\left(A,\sum_{i\in B}w_i\right),           \tag{1}
+\]
+over all monochromatic noncrossing partitions of the cyclically ordered marks. Arc identifications or separations already certified by native continuation can be imposed in this minimization.
+
+Every rooted patch is genuine fluid for every matching rival, by first-contact continuation. A full nodal domain meeting a marked boundary access must contain all the patches associated to accesses in its own block. Its area is at least the sum of their weights and at least \(A\) by Faber–Krahn. Distinct blocks belong to disjoint nodal domains. Paths in distinct domains cannot cross, so their partition is noncrossing when drawn inside the filled host. Positive material area makes the total host inequality strict. Unmarked nodal domains need no lower count in (1). [Single-patch area certificate](reachable-disk-phase-area.md)
+
+The minimum is a finite calculation. On cyclically cut labels \(i,\dots,j\) set \(T(i,j)=0\) for \(j<i\). To find \(T(i,j)\), choose the entire block \(i=b_0<\cdots<b_q\) containing \(i\) from labels of its sign. Add \(\max(A,\sum_a w_{b_a})\) to the independent \(T\)-values in each gap \(b_a+1,\dots,b_{a+1}-1\), with \(b_{q+1}=j+1\). Minimize over the choices. The noncrossing condition gives this recurrence in both directions. Additional required identifications can simply prune complete partitions.
+
+For example use eight alternating marks with identical weight \(0.65A\). The minimum equals \(5.9A\). Each singleton contributes \(0.35A\) above its weight and each larger block contributes exactly its total weight. Every such partition has at least two singletons. If there is a nonsingleton block, its cyclic gaps are nonempty because its labels have the same sign. In each such gap at least one singleton occurs: if needed descend inside a minimal nested gap between consecutive elements of a nonsingleton block. Two different gaps supply two different singletons. The partition \(\{\{1,3\},\{2\},\{4,8\},\{5,7\},\{6\}\}\) attains the bound. This strictly improves both the \(5A\) domain count and the \(5.2A\) total area of the observed patches. These are index data illustrating the combinatorial estimate, with no assertion that a colliding plane realizes them.
+
+**What worked.** The calculation detects area already occupied by several attached pieces even when each individual area lies below one Faber–Krahn disk. For the native disk at \(k=7.5357\), a preliminary polar-grid scan reached an apparent positive excess near \(0.01\) on \(0.2<r<1\), with sixteen marks and phase near \(0.365\pi\).
+
+**Where the experiment stopped.** The apparent excess fell below zero around radius \(0.3\). The cell areas and their path labels in this frequency scan were estimated from samples, so this note establishes no new physical frequency interval there. The [validated single-patch band](reachable-disk-phase-area.md) uses enclosed polar boxes and a rigorous radial entrance instead.

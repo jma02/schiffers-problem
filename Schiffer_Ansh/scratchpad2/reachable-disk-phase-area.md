@@ -25,7 +25,7 @@ The Wronskian gives \(F_n(0)=0,\ F_n'(0)=2/\pi\). Thus the outward conormal has 
 The [standalone Arb and integer verifier](reachable_disk_area_check.py) partitions the band into intervals of width at most .002. For each such closed interval it uses polar rectangles
 \[
   i/400\le r\le(i+1)/400,\quad j\pi/720\le\theta\le(j+1)\pi/720,
-  \qquad 180\le i<398,\quad395\le j<720 .
+  \qquad 180\le i<398,\quad484\le j<720 .
 \]
 Keep rectangles where the rigorously bounded \(u\) is strictly below \(-10^{-4}\). Find the component of side-adjacent rectangles containing the corner rectangle \(i=397,j=719\). On the whole radial segment \(\theta=\pi,\ 397/400\le r\le1\), the verified derivative \(u_x<-1\) gives access starting at the wall. Reflect the connected rectangle union across the incidence axis; its two copies meet along \(\theta=\pi\). Their full area equals the sum of \((2i+1)\pi/(400^2\cdot720)\) over the half-disk rectangles. For a perturbed host the same two geometric sets are used and the signs on **both** follow from closeness to the disk; the perturbed field requires no reflection symmetry.
 
