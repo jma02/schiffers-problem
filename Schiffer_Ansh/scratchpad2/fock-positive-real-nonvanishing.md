@@ -38,8 +38,14 @@ As \(u\) increases, \(\lambda_L\) increases from \(\tau\) to infinity and \(\lam
 \]
 This proves the assertion at every positive argument without any numerical cutoff.
 
+For example the argument gives the strictly positive, directly evaluable bound
+\[
+        |\Psi(\tau)|\ \ge\ \sqrt{2\pi}\,[H(\pi/2)-H(5\pi/4)] .
+\]
+Indeed keep only \(j=0\) and its integration subinterval \([\pi/4,\pi/2]\). Determining the two \(H\) values uses monotone scalar inversions on either side of \(x_0\). Together with the known large-positive asymptotic \(\Psi(\tau)\sim a_0\tau\), \(|a_0|>0\), and the zero-parameter result below, this proves \(|\Psi(\tau)|\ge c(1+\tau)\) throughout \(\tau\ge0\) for some \(c>0\).
+
 At \(\tau=0\) the same argument works with a single branch. The phase \(\phi\) increases to a finite limit at \(+\infty\), since \(\lambda\) decays there exponentially. Setting \(u=\phi(+\infty)-\phi(x)\) gives \(H(u)=1/\sqrt{\lambda(x(u))}\), again strictly decreasing to zero. It is integrable at \(u=0\) because \(H\,|du|=\sqrt{\lambda(x)}\,dx\) on the positive tail. Pairing the sine half-periods proves nonvanishing. An independent explicit positive bound is available from the [Airy residue series](fock-zero-parameter-residues.md).
 
 **Material consequence.** A sequence of shallow inward contacts on the illuminated side would have either a foot at a positive distance from grazing, a scaled transition parameter in a bounded set, or a positive parameter escaping to infinity while approaching grazing. The three physical continuation results linked above exclude these alternatives. Any first contact would give a zero of the continued native wave on the corresponding normal. The two-sided grazing result also protects the stated shadow-side extension. For a merely smooth host, any one strictly buried planar match makes the whole outer wall analytic: at any point it lies in the zero set of a nonzero real-analytic Helmholtz field that extends across it. The local nodal arcs have distinct tangent lines at a critical zero, and a smooth embedded wall follows a single analytic arc. Equivalently, use the fixed illuminated and grazing results' separate local regularity reductions.
 
-The theorem concerns strictly buried rivals. It gives no exclusion for a component lying deeper in the host, and it imposes no restriction at points a fixed distance into the shadow.
+The [negative-axis residue proof](fock-shadow-no-zeros.md) also gives a nonzero profile everywhere in shadow, with the explicit first-residue decay rate. Consequently the [logarithmic shadow collar](logarithmic-shadow-transition-clearance.md) reaches arclength \(A k^{-1/3}\log k\) into the shadow for any fixed \(A>0\). A component deeper in the host, or a fixed distance into the shadow, remains outside these exclusions.

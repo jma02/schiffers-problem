@@ -6,6 +6,8 @@ Fix any at most countable collection of filled planar obstacles whose exterior c
 * At every \(k\in T\), the single wave from \(d_2\) does the same.
 * For a finite collection, \(T\) is finite in every compact positive frequency band. For a countable collection \(T\) is countable.
 
+The same statement holds for hosts whose conformal map extends inward to an entire parameter circle that maps strictly outside the filled obstacle. [General class and examples](compact-laurent-incidence-branches.md)
+
 The directions and the assignment may depend on the collection. They are fixed prior to the experiment. Only one illumination is used at the frequency in question, even when the true obstacle's identity within the list is unknown. The comparison is against arbitrary rivals outside the list as well.
 
 ## The exceptional set on one compact band
