@@ -9,6 +9,8 @@ Let \(D\) be a fixed smooth filled Jordan domain in the plane and let \(H\) be a
 
 Then for some \(\gamma>0\) every such \(K\) satisfies \(\|F_K-F_D\|_{L^2(S^1)}\ge\gamma\). The gap persists on a neighborhood of the frequency and incidence and for true solids squeezed between small inner and outer parallel offsets of \(D\). A common gap and neighborhoods work on compact sets of reference pairs satisfying the conditions. In the first case finitely many **raw point receivers** already have a uniform gap in the maximum norm. In the second case one raw forward receiver and one fixed weighted angular integral suffice for fixed \(D,k,d\). The L² result allows arbitrary growth of one physical phase in a resonant pocket.
 
+**Subsequent receiver refinement.** In both cases a single real signed angular integral on any positive-measure observation aperture separates all the buried rivals. This uses a uniform bound on the whole exterior reporting trace from the second-eigenvalue guard. In particular a finite raw receiver list works inside any open arc, including in the simple-trapping case. At \(k=6.3\) the later calculation gives a native angular-mean \(L^2\) separation greater than \(0.94\), and an explicit near-full-aperture measurement with calibrated noise tolerance. [Receiver synthesis and quantitative example](buried-aperture-noise.md)
+
 **Example.** At \(k=6.3\), let \(\epsilon=10^{-11}\), \(H=\overline B_{1/2}\) and let \(D\) have polar radius
 \[
  \rho(\theta)^3=1+\epsilon(3+\cos2\theta+\cos3\theta+\sin3\theta).
@@ -56,6 +58,8 @@ The same checker counts exactly six disk modes below both \(6.3^2\) and \([6.3(1
 **What worked.** All projective phases were certified on entire closed bins, so the unknown bounded physical phase can be selected by compactness. **What failed.** A numerical list for only the maximizing phase cannot supply that conclusion when one core mode can trap.
 
 ## 4. Which finite observations follow?
+
+The [single real aperture reading](one-real-aperture-reading.md) now gives a stronger observation theorem for both cases below. The [uniform trace proof](nonround-second-guard-audit.md) treats the potential trapped mode. In the asymmetric example, any positive-measure receiver set suffices, with weights depending on the chosen set and incident direction.
 
 At nonresonant \(k^2\) for a smooth known outer wall, finite raw receivers can certify its projected conormal sign count by the moment separation theorem; for an all-phase claim, use continuity of each strict certificate in the phase and a finite cover of the phase circle. The set of signed measures with too few transitions is the same for nearby projections, and each finite moment vector strictly separated from that set stays separated. The spectral check above gives the needed nonresonance for the explicit example. These are facts about the *true wall's signs*. Turning a far-field difference into a finite bank that separates unknown buried scatterers requires a separate compactness argument. [Finite raw receiver sign certificates](finite-receiver-sign-completeness.md)
 
