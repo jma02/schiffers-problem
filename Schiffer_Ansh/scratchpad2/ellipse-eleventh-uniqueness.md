@@ -1,0 +1,59 @@
+# A single plane determines rough near-ellipse obstacles across the eleventh Dirichlet eigenfrequency
+
+Let \(E=\{x^2+4y^2<1\}\) and \(k_{11}=\sqrt{\lambda_{11}(E)}\), counted with multiplicity. This eigenfrequency is simple and \(10.572<k_{11}<10.574\). There are positive margins \(\epsilon,\delta,\eta\) such that a single full complex sound-soft far field identifies each admissible Jordan true obstacle \(D\) with \(d_H(\bar D,\bar E)<\epsilon\), whenever \(|k-k_{11}|<\eta\) and the incident direction is within \(\delta\) of either major-axis direction. Rivals can have any number of components. The theorem includes both sides of the resonance. The frequency **bracket** and the unperturbed ellipse are explicit, while the uniqueness interval around the resonance has an existence width. All-direction conclusions for the lower eighth resonance and a separate explicit axial tenth band are recorded in the [direct high-frequency theorem](ellipse-high-uniqueness.md).
+
+The ellipse contains the radius-1/2 disk and has area \(\pi/2\). In particular, the neighborhood includes nonelliptic Jordan perturbations with a prescribed positive common interior core. No regularity bound on the nearby walls beyond individual admissibility enters the uniqueness proof.
+
+## Experiment 1. Identify the nodal graph at the physical resonance
+
+Use the focal distance \(f=\sqrt3/2\) and coordinates \(x=f\cosh u\cos\phi,\ y=f\sinh u\sin\phi\). The open upper half ellipse corresponds to \(0<u<u_0=\tfrac12\log3,\ 0<\phi<\pi\). The outer wall is \(u=u_0\). The lower edge \(u=0\) is the focal segment and the sides \(\phi=0,\pi\) are the remaining two parts of the real axis. Neumann conditions on all three correspond to the sector even in \(y\); Dirichlet conditions correspond to the odd sector. The outer wall always carries Dirichlet data. Reflection in \(x\) sends \(\phi\) to \(\pi-\phi\).
+
+At a fixed wave number \(k\) write \(q=3k^2/16\). The conformal Jacobian is \(f^2(\cosh2u-\cos2\phi)/2\). Hence the quadratic form for the physical Dirichlet energy minus \(k^2\) times mass is exactly the form for the separated sum on the product rectangle
+\[
+ T+A,\qquad T=-\partial_u^2-2q\cosh(2u),\qquad
+ A=-\partial_\phi^2+2q\cos(2\phi).
+\]
+The corner degeneracies correspond to the two foci, individual points of zero planar Sobolev capacity. The conformal map identifies the energy spaces by density. The unweighted rectangle \(L^2\) norm is controlled by energy using the Dirichlet edge \(u=u_0\), and the physical weighted mass is finite for rectangle \(H^1\) functions. The dimensions of maximal nonpositive subspaces for the two representations of the shifted form coincide. Thus the **number of physical Dirichlet eigenvalues at or below** \(k^2\), with multiplicity, is the number of sums of separated one-dimensional eigenvalues at or below zero. The same argument applies in each reflection sector and after imposing a hard Dirichlet condition along a full constant-\(\phi\) face. The reflection quotient of each cut chamber remains a product rectangle.
+
+The [interior spectrum proof](ellipse-high-spectrum.md) puts the simple eleventh eigenfunction in the sector odd in \(x\), even in \(y\). Its upper right quarter has a radial interval with Neumann condition at zero and Dirichlet at \(u_0\), and an angular interval \([0,\pi/2]\) with Neumann at zero and Dirichlet at \(\pi/2\). For each of these types use the abbreviation ND, in endpoint order. The rigorous one-dimensional inequalities below put the second radial eigenvalue plus the first quarter angular eigenvalue strictly above zero. The first radial eigenvalue plus the second angular eigenvalue is negative, and replacing the latter by the fourth gives a positive sum. Consequently at \(k=k_{11}\) the nullvector uses the **first radial mode and third quarter angular mode**. Its radial factor is strictly positive. Its quarter angular factor has two interior simple zeros. Extend by odd reflection about \(\pi/2\) to obtain five simple angular zeros in \((0,\pi)\), counting the central zero itself. Extending across \(y=0\) joins the upper and lower parts of each constant-angle branch smoothly at its intersection with the focal segment. Their five x-coordinates are distinct there, and the branches do not meet. They partition the full ellipse into exactly six nodal domains, with path adjacency graph.
+
+On \(q\in[3(10.572)^2/16,3(10.574)^2/16]\), let \(h\) be minus the first ND radial eigenvalue. The rigorous enclosures locate the third quarter angular eigenfunction's two zeros at the resonance in
+\[
+                     .782<\alpha_1<.794,\qquad 1.205<\alpha_2<1.217.
+\]
+Indeed the Neumann-initial angular solution at spectral parameter \(h\) solves the same initial value problem on every shortened interval. Its number of zeros before an endpoint is given by the one-dimensional Sturm oscillation count with a Dirichlet right endpoint. At the lower bracket endpoints the upper bound on the count at the **upper** enclosure of \(h\) is at most 0 and 1, respectively. At the upper bracket endpoints the lower bound on the count at the **lower** enclosure of \(h\) is at least 1 and 2. Quadrature and node-order decisions use only rational bounds.
+
+**What worked.** The polar separability of the disk is unnecessary here. Each nodal edge separates the coordinate rectangle into two smaller rectangles even for this high longitudinal mode. **What failed.** An unvalidated finite-difference display of split spectra suggested the correct counts but could not distinguish levels exactly equal to the physical resonance, which necessarily occur on both sides of each cut. [Original exploration](ellipse-eleventh-cuts.py)
+
+## Experiment 2. Certify the five hard-cut counts, including equality
+
+After a single cut at angle \(\alpha\), combine its reflected upper and lower parts in the physical chamber. In the upper half the two sides have angular interval lengths \(\alpha\) and \(\pi-\alpha\). Reflection \(\phi\mapsto\pi-\phi\) preserves the angular potential, so both can be represented by \([0,L]\) with Dirichlet at its right end. The even-\(y\) sector has ND radial and ND angular endpoints. The odd-\(y\) sector has DD radial and DD angular endpoints. Enlarge each angular interval at the Dirichlet end using its upper length bound. Domain monotonicity holds in each sector by extension by zero. Below are the certified upper counts, including equality at the exact resonance. Each displayed row counts a full physical chamber, combining its two reflection sectors.
+
+| Angular length upper bound | Even, radial 1 | Even, radial 2 | Odd, radial 1 | Odd, radial 2 | Total upper bound |
+|---|---:|---:|---:|---:|---:|
+| .794 | 1 | 0 | 0 | 0 | 1 |
+| 3.14159265360 − .782 | 5 | 1 | 3 | 0 | 9 |
+| 1.217 | 2 | 0 | 1 | 0 | 3 |
+| 3.14159265360 − 1.205 | 4 | 1 | 2 | 0 | 7 |
+| 3.14159265360 / 2 | 3 | 0 | 2 | 0 | 5 |
+
+The angular operator is bounded below by \(-2q>-60\), and the third radial eigenvalue exceeds 60 in either sector. Thus the table includes all possible radial rows. The symmetric cuts duplicate the two noncentral cases. The sum of the bounds on the two chambers is \(1+9\), \(3+7\), or \(5+5\). Hence every single edge cut has at most **ten** eigenvalues \(\le k_{11}^2\). Since the graph is a path, any nontrivial vertex partition imposes at least one of these whole cuts and may only lower the count further. [Exact Sturm verifier](ellipse-eleventh-sturm.py) · [Run output](ellipse-eleventh-sturm.log)
+
+Here is the variational justification for the one-dimensional verifier. Transfer any interval of length \(L\) linearly to \([0,1]\); the kinetic coefficient becomes \(c=L^{-2}\). On each of \(N\) equal cells bound the potential \(V\) by rational step constants using the degree-40 Taylor polynomial for cosine or hyperbolic cosine, analytic remainder and first-derivative bound over the cell and parameter enclosure. Use \(M=100\), so \(V+M\) is positive. If \(P v\) denotes the cell averages of a trial function, then
+\[
+ \|v-Pv\|^2\le(\pi N)^{-2}\|v'\|^2,
+ \qquad N\sum_i|(Pv)_{i+1}-(Pv)_i|^2\le\|v'\|^2.
+\]
+The second inequality follows by translating a cell one mesh length, averaging the integrals of \(v'\) along the connecting segments and applying Cauchy–Schwarz; summing over all cells counts each derivative with total weight at most one. At a Dirichlet endpoint add \(2N|(Pv)_{\rm end}|^2\) on the left. This follows by extending across the endpoint oddly, while a Neumann endpoint admits even extension with zero jump. Apply the full-grid estimate to the doubly reflected periodic extension, then divide by the number of copies. Lower step potentials give a discrete lower test using Jensen's inequality. For a continuum spectral space with unshifted energy at most \(z\) per unit mass, the discrete shifted energy of its cell averages is at most
+\[
+                \frac{z+M}{1-(z+M)/(cN^2\pi^2)}
+\]
+per unit **discrete** mass; this denominator is positive at the tested cutoffs. The projection is injective on the trial space under the same condition. Downward rounding of \(cN^2\), lower step potentials and an upward rounded threshold increase the resulting upper count. Conversely, piecewise linear conforming trials on the same mesh give lower counts. Their kinetic and consistent mass matrices are exact. Their positive shifted potential is bounded above by its cell supremum times the trapezoidal rule on squared nodal values, using convexity of the interpolant's square. Both tests reduce to the inertia of a symmetric rational tridiagonal matrix. The verifier clears denominators and computes leading-minor signs by integer recurrence. It requires a nonzero final determinant at every threshold. The two node-localization tests need upper and lower counts; the separated chamber table uses upper counts only.
+
+**What worked.** The scalar root bracketing and separated count permit inclusion of the unavoidable exact equality modes on both split chambers, without a numerical eigenvalue decision at zero. The variational bounds avoid trusting a sampled determinant or a mesh extrapolation. **Where it stops.** A nonseparable reference or a nodal edge mixing the two coordinates requires a different hard-cut spectral estimate.
+
+## Experiment 3. Convert the product counts to one-wave uniqueness
+
+At \(k_{11}\) the number of strictly lower full ellipse eigenvalues is \(n=10\). The maximum nodal count of its one-dimensional real eigenspace is \(m=6\). The [finite nodal-cut theorem](nodal-graph-threshold.md) now applies because every required cut count is at most \(n\). It requests eighteen cyclically alternating conormal signs in one real projection of the prescribed traveling wave and twelve in every real unit projection. The rigorous axial certificate yields eighteen for some projection and **sixteen for every projection**, at every wave number in the entire enclosing bracket. The ellipse nonzero exterior is connected. Strict signs, compactness of the projection circle and the rough sign-transfer argument give the joint positive margins stated at the top. Reflection gives the reverse major-axis direction. [Physical sign certificate](ellipse-high-bands.md) · [Eleventh-level sign run](ellipse-high-eleventh.log) · [Connected exterior](../scratchpad/soft-ellipse-angular-audit.md)
+
+**What worked.** Eighteen signs alone produce eleven min–max trial directions, exactly the number of ordinary reference modes up to this resonance. The limiting two-phase spectral argument together with the graph counts removes equality, obtaining uniqueness also above the reference frequency. **Where it stops.** Neither the axial sign certificate nor the graph proof establishes the required signs for all incident directions at this level. The verified sign bracket is wider than the unspecified uniqueness neighborhood delivered by the limiting argument.

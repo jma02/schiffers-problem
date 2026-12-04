@@ -1,0 +1,9 @@
+The odd-even zero-energy pair uses first ND radial, third quarter angular.
+angular zero 1 in 0.782 0.794
+angular zero 2 in 1.205 1.217
+half chamber angle <= 0.794 separated counts [1, 0, 0, 0] total 1
+half chamber angle <= 2.3595926536 separated counts [5, 1, 3, 0] total 9
+half chamber angle <= 1.217 separated counts [2, 0, 1, 0] total 3
+half chamber angle <= 1.9365926536 separated counts [4, 1, 2, 0] total 7
+half chamber angle <= 1.5707963268 separated counts [3, 0, 2, 0] total 5
+Every single cut has at most ten eigenvalues including equality.

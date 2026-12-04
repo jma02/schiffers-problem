@@ -32,6 +32,15 @@ def main():
             angle = 4*(level/amplitude).asin()
         area += angle*arb(2*n+1)/(2*boxes**2)
     print("sublevel area upper bound", area.upper().str(8))
+    # Uniform linear scaling of lambda_7 clustering all the way down to mu.
+    delta_max = 2*t*arb("0.00000001")+arb("0.00000001")**2
+    ratio = arb(21500)
+    scaling_norm = (1-delta_max/gap).sqrt()
+    scaling_l2 = ((delta_max/gap).sqrt()+1/ratio.sqrt())/scaling_norm
+    scaling_gradient = ((delta_max*(1+t**2/gap)).sqrt()+t/ratio.sqrt())/scaling_norm
+    assert lipschitz*scaling_l2*(scaling_l2+scaling_gradient) < level**3/3
+    assert 1+t**2*ratio/(t**2-ratio*delta_max) < 21600
+    print("uniform lambda7 > mu-21500*delta; squared H^-1 defect <= 21600*delta")
     for gain_string, separation_string in [
         ("0.00000001","0.003"), ("0.0000001","0.04"), ("0.000005","6")
     ]:
