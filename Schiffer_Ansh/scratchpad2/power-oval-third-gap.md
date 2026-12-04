@@ -60,3 +60,50 @@ Use the measure \(\mu\) selected for \(\varphi\) in Experiment 2. As its finite 
 This proves the stated eigenvalue bound. Since \(\sqrt{\lambda_3(D)}<3.85\), the square of \(\sqrt{\lambda_3(D)}+10^{-18}\) stays below \(\lambda_3(D)+10^{-17}\). The chamber and material inequalities in the [parent argument](power-oval-capacitary-spectrum.md) finish the single-wave conclusion.
 
 **What worked.** Orthogonality to two host states leaves just one selected low eigenvector; the fourth-level square bound controls every higher component. **Limit.** This numerical calculation concerns the chosen normalized cubic and the third spectral threshold.
+
+## Experiment 4. The order of the third-level shift as the fixed set shrinks
+
+Now let \(b\) vary and write \(D_b,E_b\) for the same normalized cubic and its same two-letter Cantor subset. There are matching explicit lower and upper orders:
+\[
+ \frac{1}{5000 b^2\log b}
+ <\lambda_3(D_b\setminus E_b)-\lambda_3(D_b)
+ <\frac{500000}{b^2\log b}\qquad(\log b\ge1000).
+\]
+The lower bound holds already for \(b\ge10^5\). The same upper and lower bounds hold when \(E_b\) is replaced by the **entire closed physical set of reflection marks and all their accumulation points**.
+
+For the lower bound use the estimates in Experiments 1–3 with \(\epsilon=1/b\). They hold throughout \(0<\epsilon\le10^{-5}\), with the final uniform same-sign floor weakened to \(\epsilon/20\) since \((1/4-12\epsilon^2)(.4)-4000\epsilon>1/20\). The child measure energy is bounded by
+\[
+    (2\pi)^{-1}\log(2.01\cdot 10^5 b^9)<2\log b.
+\]
+Substitution into the last min–max quotient gives the asserted lower constant, using \(.2/400=.0005\).
+
+For the upper bound both child cylinders lie inside the balls of radii \(3\epsilon^3\) about \(X_\pm\). These balls have disjoint concentric enlargements of radius \(.1\epsilon\). Take \(\eta=0\) on the small balls, \(1\) outside the enlarged balls and logarithmically linear on each intermediate annulus. Then
+\[
+        \int|\nabla\eta|^2={4\pi\over\log(1/(30\epsilon^2))}
+                      \le {4\pi\over\log b}.
+\]
+Cutting off any smooth host eigenfunction by \(\eta\) provides an admissible \(H_0^1(D_b\setminus E_b)\) trial: the compact support cylinders lie strictly inside the small balls by the strict estimates to their centers.
+
+These same balls contain every infinite-word limit on the physical plane. Apply a deck rotation about \(-b\) to arrange that its first letter is \(S_0\), without changing its physical image under \(f\). The next letter is \(S_i,\ i=1,2\). The tail after these two letters starts in a disk \(B_j\) with \(j\ne i\), so \(|S_i(\mathrm{tail})-u_i|\le1/(\sqrt3 b-1)<\epsilon\), whether or not \(j=0\). This is exactly the estimate that put the binary cylinders in the two small balls in Experiment 1. The same holds for every word of length at least two, including the case of an empty tail at infinity. The projected one-letter marks all coincide with the primary mark \(c=0\). This single point has zero planar \(H^1\) capacity. Multiplying the three-dimensional trial space by cutoffs vanishing near that point and tending to one in \(H^1\) preserves the limiting Rayleigh bound, or one may use quasi-everywhere Dirichlet traces directly. Thus the cutoffs work for the entire closed projected mark set, and the lower bound still follows from its binary subset.
+
+Let \(\varphi_1,\varphi_2,\varphi_3\) be a real orthonormal host eigenbasis at its first three levels. The first satisfies \(|\varphi_1|\le10\) by the same disk Green estimate. The dipole estimates in Experiment 2 apply to each of \(\varphi_2,\varphi_3\) because both frequencies are in the disk sandwich. In addition \(|A|<25\) for each: on \(|X|\le1/4\), \(2J_1(k_0|X|)/(k_0|X|)>.8\), and \(\|A\cdot X\|_{L^2(B_{1/4})}^2=\pi|A|^2/(4\cdot4^4)\); the dipole's norm is at most one by angular orthogonality. The same geometric series for the other orders gives \(|w|<4B\) also for \(|X|\le2\epsilon\). Hence throughout the cutoff support \(\{1-\eta>0\}\) both dipole-cluster eigenfunctions have absolute value at most \(76\epsilon\).
+
+Take a normalized real trial \(u=\sum_{j=1}^3 c_j\varphi_j\) and let \(d_0=(c_2^2+c_3^2)^{1/2}\). Denote the host operator by \(H\) and its levels by \(\lambda_i\). On the cutoff support,
+\[
+    |u|\le 10|c_1|+120\epsilon d_0=:P,\qquad
+    |(\lambda_3-H)u|\le15P,\qquad
+    P^2\le200c_1^2+28800\epsilon^2d_0^2 .
+\]
+Integrating by parts and adding and subtracting the full host integral gives
+\[
+\begin{split}
+ \int|\nabla(\eta u)|^2-\lambda_3\|\eta u\|_2^2
+ &=-\sum_{j=1}^3(\lambda_3-\lambda_j)c_j^2
+   +\int(1-\eta^2)u(\lambda_3-H)u+\int u^2|\nabla\eta|^2\\
+ &\le-(\lambda_3-\lambda_1)c_1^2+
+        (\epsilon^2+13/\log b)(200c_1^2+28800\epsilon^2d_0^2).
+\end{split}
+\]
+The cutoff area is \(2\pi(.1\epsilon)^2\) and \(15(2\pi)(.1)^2<1\). Here \(\lambda_3-\lambda_1>5\) by the lower disk dipole bound and the inner disk radial trial \(1-r^2/R^2\), whose quotient is \(6/R^2<7\). If \(\log b\ge1000\), the parenthesis is below \(14/\log b\), so the \(c_1^2\) contribution is negative and the remainder is at most \(403200\epsilon^2/\log b\). The lost \(L^2\)-mass is at most \(2\pi(.1\epsilon)^2P^2<.01\), uniformly on the unit sphere of the trial space. Multiplication by \(\eta\) thus preserves its dimension three. The Rayleigh principle proves the stated upper bound.
+
+**What worked.** The two separated core locations force a dipole amplitude proportional to \(1/b\). The two logarithmic cutoff costs and the two cylinder energies show that the resulting squared-amplitude divided by \(\log b\) is the correct order, even for the complete closed set of measured reflection marks. **Limit.** The upper bound concerns the spectral effect of that forced material set. It does not construct a matching obstacle.

@@ -61,6 +61,17 @@ gap_floor = Q(".2") * (eps / 16) ** 2 / 31
 assert gap_floor > Q(1, 10**17)
 assert (2 * Q("3.85") + Q(1, 10**18)) * Q(1, 10**18) < gap_floor
 
+largest_eps = Q(1, 10**5)
+assert (Q(1, 4) - 12 * largest_eps**2) * Q(".4") - 4000 * largest_eps > Q(1, 20)
+assert Q(".2") / (400 * Q("2.1")) > Q(1, 5000)
+assert 11 < 4 * Q("3.14")
+assert Q(".8") ** 2 * Q("3.14") / (4 * 4**4) * 25**2 > 1
+assert 50 + 4000 * largest_eps < 76
+assert 2 * 76**2 < 120**2
+assert 15 * 2 * Q("3.142") * Q(".1") ** 2 < 1
+assert 14 * 200 / Q(1000) < 5
+assert 14 * 28800 / Q(".99") < 500000
+
 print("Certified gain in the third Dirichlet eigenvalue exceeds", float(gap_floor))
 print("Certified frequency gain exceeds 1e-18.")
 print("All Bessel and rational margins passed.")
