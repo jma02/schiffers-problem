@@ -47,3 +47,29 @@ The isolated half-cell has a single ground state through the increased frequency
 **What worked.** Two diameter traces quantitatively exclude all relaxed threshold combinations in the three-cell remainder. The entire graph-disconnection case therefore admits a margin eighty times \(10^{-8}\).
 
 **What remains.** At a positive excess above \(t\), the protected function is only close to a dipole. Obstructions can carry small energy away from its zero set, and surviving interfaces may transmit an arbitrarily small trace. The complete-cut estimate alone does not certify the same increment for arbitrary matching chambers. The current unrestricted increment follows by compactness. [Unrestricted endpoint argument](disk-dipole-endpoint.md)
+
+## Experiment 3. A gain of 0.019 for the ninth mode of every complete cut
+
+The stronger six-mode count for a three-cell remainder is unnecessary when the target is the ninth eigenvalue of the entire cut. For this purpose seven remainder modes suffice. The relaxed next-mode gap above the two equality modes is at least 3. Indeed the full disk count through 7.58 is 10, the inner disk count through 4 is three with \(16/a^2>\mu+3\), and the annular angular and second-radial estimates of Experiment 1 are at least \(\mu+3\).
+
+Suppose the three-cell remainder has eight trial dimensions with Rayleigh quotients \(\le\mu+\delta\). Now impose orthogonality to the six relaxed lower modes **and** to the upper half-cell threshold mode. The remaining unit vector has expansion \(u=cJ_1(tr)\cos\theta+e\), with the displayed mode only on the full lower half-disk. Thus \(\|e\|_2^2\le\delta/3\) and \(\|\nabla e\|_2^2\le(1+\mu/3)\delta\).
+
+On the diameter take the inner pair of intervals \(I=\{|x|\le0.48\}\) and the outer pair \(O=\{0.55\le|x|\le0.90\}\). Rectangles of height \(h=0.2\) on either normal side stay in their intended pieces. Let \(M_I,M_O\) be the integrals of \(J_1(tx)^2\) on these intervals. In the interval facing the removed half-cell, the lower trace of \(u\) is zero. In the other interval, the lower and upper traces are equal. Since the upper threshold coefficient has been set to zero, both conditions constrain the same \(c\). Weight the squared difference condition by \(1/2\) so that the contributing lower and upper trace squares have coefficients at most one. On any one-sided rectangle, averaging the squared trace along its normal lines gives
+\[
+ \|\operatorname{Tr} e\|_2^2
+ \le h^{-1}\|e\|_2^2+2\|e\|_2\|\nabla e\|_2.
+\]
+The rectangles are disjoint within the relaxed pieces. With Cauchy–Schwarz on their sum,
+\[
+ |c|^2 M\le
+ \left[\frac1{3h}+2\sqrt{(1+\mu/3)/3}\right]\delta,\qquad
+ M=\min(M_I+M_O/2,M_O+M_I/2).
+\]
+The squared norm of the lower-half-disk equality mode is exactly \(N_*=\pi J_0(t)^2/4\). Thus
+\[
+ 1\le\delta\left[\frac13+\frac{N_*}{M}
+ \left(\frac1{3h}+2\sqrt{(1+\mu/3)/3}\right)\right].
+\]
+The checker encloses each \(M_I,M_O\) with 1500 midpoint derivative boxes. At \(\delta=(t+0.019)^2-t^2\) the right side is below \(0.958\). This excludes eight dimensions on the remainder. The isolated half-cell still has only its ground mode through this frequency. The diameter and circular complete cuts retain the counts of eight and six, since \(\delta<3\). Therefore **every complete disconnecting cut has at most eight modes through \(j_{1,2}+0.019\)**. The earlier \(8\times10^{-7}\) result also controls the seventh remainder mode, a different eigenvalue.
+
+**What worked.** The extra orthogonality available when targeting the ninth overall eigenvalue lets both diameter conditions estimate a single coefficient. The exact half-disk normalization and the integrated traces increase the complete-cut margin by over four orders of magnitude. [160-bit Arb checker](dipole_cut_gap_check.py)

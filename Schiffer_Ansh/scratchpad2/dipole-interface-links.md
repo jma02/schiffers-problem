@@ -4,7 +4,7 @@ Consider any chamber \(\Omega\subset B_1\) with nine independent Dirichlet trial
 \[
  T_e=\sup_{\substack{v\in V\\\|v\|_2=1}}\|\operatorname{Tr}_e v\|_{L^2(e)}.
 \]
-Then the interfaces with \(T_e>7\times10^{-9}\) connect the four cells. This strengthens complete-cut exclusion to a positive link size. It requires neither a topology hypothesis on \(\Omega\) nor a comparison between its boundary and the five chosen interfaces.
+Then the interfaces with \(T_e>0.00025\) connect the four cells. This strengthens complete-cut exclusion to a positive link size. It requires neither a topology hypothesis on \(\Omega\) nor a comparison between its boundary and the five chosen interfaces.
 
 ## Experiment 1. Resolvent estimate on every cut configuration
 
@@ -40,16 +40,16 @@ Let \(P\) denote Dirichlet-energy orthogonal projection from \(H^1_0(B)\) onto t
 \]
 The boundary factor two counts the faces of each actual cut. This follows from \(\int_D(u-Pu)h=-\int_{\partial D}\operatorname{Tr}(u)\,\partial_n z\) in each component and the uniform \(\sqrt{19}<5\) estimate. The identity extends from smooth tests by the ordinary trace theorem for these fixed Lipschitz components.
 
-If a cut consisted entirely of interfaces with \(T_e\le7\times10^{-9}\), the projection would satisfy
+Every minimal cut uses at most three open interfaces, counting the two outer straight arms separately. If a cut consisted entirely of interfaces with \(T_e\le0.00025\), the projection would satisfy, using the sharper \(\sqrt{19}\) norm from Experiment 1,
 \[
- \|u-Pu\|_2\le b_*\|u\|_2,\qquad b_*=5\sqrt{10}\,(7\times10^{-9})
+ \|u-Pu\|_2\le b_*\|u\|_2,\qquad b_*=\sqrt{19\cdot 6}\,(0.00025)
  \qquad (u\in V).
 \]
 Thus \(P\) is injective on the nine-dimensional trial space, it decreases energy, and its image there has frequency at most \((t+10^{-8})/(1-b_*)\). But
 \[
- 5\sqrt{10}\,(7\times10^{-9})<1-\frac{t+10^{-8}}{t+8\times10^{-7}},
+ \sqrt{114}\,(0.00025)<1-\frac{t+10^{-8}}{t+0.019},
 \]
-so this would put nine Dirichlet cut trials below \(t+8\times10^{-7}\), contradicting the [quantitative complete-cut estimate](quantitative-dipole-cuts.md). If the positive links disconnected the graph, their complement would contain one of the minimal cuts, giving exactly this contradiction.
+so this would put nine Dirichlet cut trials below \(t+0.019\), contradicting Experiment 3 of the [quantitative complete-cut estimate](quantitative-dipole-cuts.md). If the positive links disconnected the graph, their complement would contain one of the minimal cuts, giving exactly this contradiction.
 
 **Verification.** The numerical comparison, vector-field bounds and full cut spectrum are checked together by the [160-bit Arb calculation](dipole_cut_gap_check.py).
 

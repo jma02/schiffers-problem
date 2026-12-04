@@ -6,6 +6,41 @@ from atlas_endpoint_check import root_box
 from disk_frequency_atlas_check import eigenvalue_count
 
 
+def stronger_ninth_cut_gap(k, a):
+    mu = k**2
+    assert eigenvalue_count("7.58") == 10
+    assert arb("7.58")**2 > mu+3 and 16/a**2 > mu+3
+    assert 4*arb.pi()**2/(1-a)**2-1/(4*a**2) > mu+3
+    height = arb("0.2")
+    assert (arb("0.48")**2 + height**2).sqrt() < a < arb("0.55")
+    assert (arb("0.90")**2 + height**2).sqrt() < 1
+    radial_masses = []
+    for start, stop in [("0","0.48"),("0.55","0.90")]:
+        start, stop = arb(start), arb(stop)
+        boxes = 1500
+        step = (stop-start)/boxes
+        mass = arb(0)
+        for i in range(boxes):
+            r = start + (i+arb(1)/2)*step
+            j1 = arb((k*r).bessel_j(1),(k*step/2).upper())
+            mass += 2*step*j1.abs_lower()**2
+        radial_masses.append(mass.lower())
+    inner, outer = radial_masses
+    denominator = min((inner+outer/2).lower(), (outer+inner/2).lower())
+    trace_bound = 1/(3*height)+2*((1+mu/3)/3).sqrt()
+    dipole_mass = arb.pi()/4*k.bessel_j(0)**2
+    gain = arb("0.019")
+    delta = 2*k*gain+gain**2
+    contradiction = delta*(arb(1)/3+dipole_mass*trace_bound/denominator)
+    assert contradiction < 1
+    allowed_loss = (gain-arb("0.00000001"))/(k+gain)
+    link = arb("0.00025")
+    assert arb(114).sqrt()*link < allowed_loss
+    print("All complete cuts <=8 through j12+0.019; contradiction",contradiction.str(8))
+    print("Spanning tree individual-interface trace >0.00025;",
+          "allowed projection loss", allowed_loss.str(8))
+
+
 def main():
     ctx.prec = 160
     k = root_box("7.0155866", "7.0155867", 1)
@@ -46,6 +81,7 @@ def main():
           (80001 * delta).str(9))
     print("Spanning tree link threshold 7e-9, projection loss", link_projection_loss.str(8),
           "allowed", allowed_loss.str(8))
+    stronger_ninth_cut_gap(k, a)
 
 
 if __name__ == "__main__":
