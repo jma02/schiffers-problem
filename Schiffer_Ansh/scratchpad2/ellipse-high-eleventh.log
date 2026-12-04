@@ -1,0 +1,18 @@
+frequency node 1 of 13 maximum grid residual [5.919e-14 +/- 2.64e-18]
+frequency node 2 of 13 maximum grid residual [5.919e-14 +/- 2.64e-18]
+frequency node 3 of 13 maximum grid residual [5.919e-14 +/- 2.64e-18]
+frequency node 4 of 13 maximum grid residual [5.919e-14 +/- 2.64e-18]
+frequency node 5 of 13 maximum grid residual [5.935e-14 +/- 2.55e-18]
+frequency node 6 of 13 maximum grid residual [5.935e-14 +/- 2.55e-18]
+frequency node 7 of 13 maximum grid residual [5.935e-14 +/- 2.55e-18]
+frequency node 8 of 13 maximum grid residual [5.963e-14 +/- 1.19e-18]
+frequency node 9 of 13 maximum grid residual [6.438e-14 +/- 3.36e-18]
+frequency node 10 of 13 maximum grid residual [6.726e-14 +/- 3.40e-18]
+frequency node 11 of 13 maximum grid residual [6.726e-14 +/- 3.40e-18]
+frequency node 12 of 13 maximum grid residual [6.726e-14 +/- 3.40e-18]
+frequency node 13 of 13 maximum grid residual [6.726e-14 +/- 3.40e-18]
+coefficient sums [143.359 +/- 4.46e-4] [0.0842907 +/- 5.86e-9] [3.95478e-5 +/- 2.56e-11] [8.62939e-6 +/- 8.44e-13] [2.36798e-5 +/- 4.66e-11]
+angular norm 1.00000 full trace [9.503399e-12 +/- 5.73e-19] theta derivative [2.950512e-9 +/- 3.99e-16] normal L2 [8.118108e-8 +/- 7.46e-15] mean window error [0.0002660441 +/- 4.61e-11]
+freq interpolation remainder f,q: [3.0826e-30 +/- 7.19e-36] [3.6991e-29 +/- 2.87e-34]
+Certified minimum over axis incidence/frequency boxes of best cyclic count 18
+Certified minimum over all real phase projections 16

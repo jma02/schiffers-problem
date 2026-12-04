@@ -1,0 +1,21 @@
+frequency node 1 of 13 maximum grid residual [3.223e-13 +/- 2.94e-18]
+frequency node 2 of 13 maximum grid residual [2.350e-12 +/- 8.77e-17]
+frequency node 3 of 13 maximum grid residual [3.651e-12 +/- 2.09e-16]
+frequency node 4 of 13 maximum grid residual [3.651e-12 +/- 2.09e-16]
+frequency node 5 of 13 maximum grid residual [3.651e-12 +/- 2.09e-16]
+frequency node 6 of 13 maximum grid residual [3.651e-12 +/- 2.09e-16]
+frequency node 7 of 13 maximum grid residual [3.651e-12 +/- 2.09e-16]
+frequency node 8 of 13 maximum grid residual [3.651e-12 +/- 2.09e-16]
+frequency node 9 of 13 maximum grid residual [3.651e-12 +/- 2.09e-16]
+frequency node 10 of 13 maximum grid residual [3.651e-12 +/- 2.09e-16]
+frequency node 11 of 13 maximum grid residual [3.710e-12 +/- 4.78e-16]
+frequency node 12 of 13 maximum grid residual [3.710e-12 +/- 4.78e-16]
+frequency node 13 of 13 maximum grid residual [3.710e-12 +/- 4.78e-16]
+coefficient sums [142.234 +/- 6.74e-5] [0.764256 +/- 4.10e-8] [0.00281488 +/- 3.34e-9] [1.86346e-5 +/- 1.75e-12] [3.28340e-5 +/- 1.63e-11]
+angular norm [1.68697 +/- 3.31e-6] full trace [4.778733e-10 +/- 1.58e-17] theta derivative [1.478890e-7 +/- 2.98e-14] normal L2 [4.064437e-6 +/- 3.79e-13] mean window error [0.0008679432 +/- 3.21e-11]
+freq interpolation remainder f,q: [4.6609e-21 +/- 1.73e-26] [5.1270e-20 +/- 2.90e-25]
+running minimum 14
+running minimum 14
+running minimum 14
+running minimum 14
+Certified minimum over all incidence/frequency boxes of best cyclic count 14

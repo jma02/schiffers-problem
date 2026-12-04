@@ -37,9 +37,15 @@ def main():
     gain = arb(8) / 10**7
     delta = 2 * k * gain + gain**2
     assert 80001 * delta < 1
+    assert 3 / a < 14 and 6 / (1-a) < 14 and 2*a > 1
+    link_projection_loss = 5*arb(10).sqrt()*arb("0.000000007")
+    allowed_loss = (gain-arb("0.00000001"))/(k+gain)
+    assert link_projection_loss < allowed_loss
     print("All disconnected cuts have <=8 modes through j_(1,2)+0.0000008.")
     print("Three-cell remainders have <=6 modes. Normalized contradiction bound:",
           (80001 * delta).str(9))
+    print("Spanning tree link threshold 7e-9, projection loss", link_projection_loss.str(8),
+          "allowed", allowed_loss.str(8))
 
 
 if __name__ == "__main__":
