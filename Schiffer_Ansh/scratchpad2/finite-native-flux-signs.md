@@ -21,6 +21,19 @@ This test eventually detects every strict sign pattern. As \(N\to\infty\), these
 
 **What worked.** The finite mean prevents false sign reversals from Fourier ringing. Plain Fourier truncation does not have this property. **Limit.** The theorem concerns cyclic counts; it need not assign the recovered reversals to prescribed boundary points or a chosen small arc.
 
+**A certified dual quadrature, including at interior resonances.** On a known star-shaped wall of length \(\mathcal L\) with \(x\cdot\nu\ge\beta>0,\ |x|\le R\), the exterior multiplier for the outgoing correction with trace \(-e^{ikd\cdot x}\) gives the native a priori bound
+\[
+ C_q=\sqrt{\mathcal L}\,[k+(2R/\beta+\sqrt{R/\beta})k
+                              +2(1/2+kR)/\beta]\ \ge\|q\|_{L^2(ds)}.
+\]
+For any real or complex target trace \(\psi\), choose an outgoing trial \(W\) with all its point sources inside the proposed solid; its far amplitude \(W^\infty\) is explicit. Then
+\[
+ \left|\int_\Gamma q\,\psi\,ds-\frac{W^\infty(-d)}{c_k}\right|
+      \le C_q\,\|\psi-W|_\Gamma\|_{L^2(ds)},\qquad
+ c_k=e^{i\pi/4}/\sqrt{8\pi k}.
+\]
+Indeed the single layer of \(q\) equals the incident plane inside the solid, by the distributional representation of the zero-extended total field. For \(W=\Phi_k(\cdot-y)\) one has \(W^\infty(-d)=c_k e^{ikd\cdot y}\), and summing the sources proves the exact trial pairing. Equivalently use the exterior Green identity, which also permits any smooth outgoing trial. Thus a finite list of V-mean values can be verified using only a boundary *value* residual for each trial, its explicit far value in one direction, and the same real-frequency shape constant \(C_q\). There is no flux evaluation on the true wall. The adjoint trials are numerical calibrations for a known proposed shape, not additional physical illuminations. Conversely, to use actual native raw receiver values directly, approximate the target trace by a finite sum of receiving plane waves and multiply its \(L^2\) residual by the same \(C_q\). The exterior-source and native-receiver trial spaces have different behavior at an interior Dirichlet eigenvalue. [Multiplier proof](../scratchpad/winding-error.md)
+
 ## 2. Calibrate the moments against the actual far field
 
 Let \(c_*=-2i/\pi\), and now use the scaled density \(p=q(x(\theta))|x'(\theta)|/c_*\). With the outgoing convention \(U^s(x)\sim e^{ik|x|}F(\arg x)/\sqrt{|x|}\), define the normalized native response
