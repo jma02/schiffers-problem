@@ -1,5 +1,7 @@
 # Possible shallow contacts on the illuminated side have bounded Fock parameters
 
+The [monotone phase proof](fock-positive-real-nonvanishing.md) establishes that the finite exceptional set in this reduction is empty. The conclusion is uniform clearance on the whole illuminated side. Section 3 records the order-sensitive localization obtained before the sign of the universal integral was settled.
+
 Use the fixed smooth positively curved planar soft host, prescribed direction, and \(L=B\log k/k\) of the [Fock transition theorem](fock-transition-inward-clearance.md), with an analytic neighborhood of each grazing point. Consider buried equal-data rivals at \(k_j\to\infty\). Suppose a point of rival material is reached on an inward normal of depth \(0<\rho_j\le L_j\) from a foot on the illuminated half of the wall. The feet must approach a grazing point. On a subsequence their positive Melrose–Taylor parameters
 \[
                   \tau_j=k_j^{1/3}Z(s_j)

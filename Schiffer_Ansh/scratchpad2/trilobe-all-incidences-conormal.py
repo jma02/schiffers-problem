@@ -35,7 +35,7 @@ def cosine_tail(B,n,j):
     return 2*B*(n+1)**j*(-arb(n+1)/2).exp()/(1-(-arb(1)/2).exp()*(arb(n+2)/(n+1))**j)
 
 
-def check_envelopes():
+def check_envelopes(nodal_bound=None):
     s=arb(1)/2;e=R*(3*s).cosh();zmin=k*(1-e);y=k*e
     H=[2*y.exp()+2/(pi*zmin)]*2
     for n in range(1,N+1):H.append(2*n/zmin*H[-1]+H[-2])
@@ -51,7 +51,7 @@ def check_envelopes():
     delta=tq+(2*A+1)*tqm
     print('radiation/real incidence tails',float(tj.upper()),float(tqm.upper()),'rectangle tail for Q',float(delta.upper()),flush=True)
     assert tj<arb(1)/10**17 and tqm<arb(1)/10**15 and delta<arb(1)/10**12
-    residual=arb(1)/10**9
+    residual=arb(1)/10**9 if nodal_bound is None else arb(nodal_bound)
     F=[3*A**j*(residual+tf[0])+tf[j] for j in range(3)]
     err=2481*F[0]+358*F[1]+arb(331)/1000*F[2]
     print('physical radial transfer error',float(err.upper()),flush=True)

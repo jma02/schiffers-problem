@@ -1,0 +1,4 @@
+incident 1 grid nodal residual 8.353832491698569e-14 fit exterior nodal 1.9086450409033857e-14
+Volterra uniform residual and w derivative 2.5061497475095707e-13 1.3786092502049204e-07
+exterior-fit uniform error and axial derivative 5.725935122710157e-14 1.2252997549578842e-09
+min |q/(1-w)|, |dq/dw| 0.13921376087394255 0.10966782448717326

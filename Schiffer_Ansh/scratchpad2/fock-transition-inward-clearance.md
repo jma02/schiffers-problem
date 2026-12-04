@@ -1,5 +1,7 @@
 # The grazing points themselves clear a logarithmic inward collar
 
+The subsequent [positive-real Fock theorem](fock-positive-real-nonvanishing.md) and [logarithmic shadow transfer](logarithmic-shadow-transition-clearance.md) extend the material exclusion to the entire illuminated side and to any fixed multiple of \(k^{-1/3}\log k\) in shadow-side arclength.
+
 Fix a planar smooth compact positively curved sound-soft Jordan obstacle \(D\) and a real incident unit vector \(d\). Assume the wall is analytic in neighborhoods of its two grazing points \(p_*\), where \(d\cdot\nu=0\). Let \(U_k\) denote its physical total field. There exist \(c,c_1>0\) such that for **each fixed \(B>0\)** and all sufficiently large \(k\), its analytic continuation satisfies
 \[
  |U_k(p-\rho\nu(p))|\ \ge\ c_1 k^{2/3}\rho,\qquad
