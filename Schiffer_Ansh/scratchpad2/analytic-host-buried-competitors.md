@@ -42,6 +42,22 @@ For a boundary net with mesh \(a\), material error \(b\) at each mark and filled
 
 The earlier [natural-boundary construction](https://github.com/jma02/schiffers-problem/blob/main/scratchpad/a-natural-core-excludes-unrestricted-zero-arcs.md) already gives analytic examples with stronger unrestricted uniqueness. The difference here is the finite, specified set of simple poles: their locations give actual material distances, explicit mesh criteria, and a spectral description of a possible failure for these same approximants.
 
+## A necessary material-free ball for any smooth reference
+
+There is a useful converse that requires **no engineered boundary**. Let \(W\) be any smooth filled planar Jordan obstacle. A strictly buried equal-data rival with at most \(N_0\) connected components and total perimeter at most \(P_0\) must leave an open material-free ball centered somewhere on the true wall. The following positive lower bound on its radius uses the actual measured frequency. Put
+\[
+ B=P_W+2\pi j_{0,1}\sqrt q/k,\qquad
+ a=\min\{\operatorname{reach}(\partial W),\,j_{0,1}\sqrt q/k\},
+\]
+where \(q=2\) always works, or a larger number of nodal domains can be certified using the true boundary pressure. If \(P_0<B\), one may take any radius up to
+\[
+ \min\!\left\{
+ \frac{2a^2}{\sqrt{(P_0/\pi)^2+4a^2}+P_0/\pi},
+ \ \frac{(B-P_0)^2}{4\pi N_0 B}
+ \right\}.
+\]
+Indeed take the actual maximum \(e=\max_{\partial W}\operatorname{dist}(\cdot,K)\), which is attained. If \(e\) is less than the first number, then \(e^2+P_0e/\pi<a^2\), so the optimized comparison radius from the [perimeter theorem](marked-shell-perimeter.md) is admissible. Equation (2) there forces \(e\) to be at least the second number. The open ball is free of competing material; it can straddle the true wall. This conclusion applies at every \(k,d\), for instance when \(P_0=P_W\), even for a deeply nonconvex host. Its center can depend on the competitor.
+
 ## A numerical consequence for rivals of arbitrary shape
 
 There are noncircular analytic planar obstacles as close to the unit disk as desired for which, for every \(7\le k\le7.50\) and every incidence, **any distinct matching obstacle with total perimeter at most that of the true obstacle must have at least 216 connected components**. The components can have arbitrary shapes and positions.
