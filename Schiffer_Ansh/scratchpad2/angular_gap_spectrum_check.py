@@ -49,6 +49,15 @@ def main():
         print(f"Radii [{left},{right}], maximum angle 180/{belt_order} degrees:")
         print("  Order 1 rim value", mode_one.str(12))
         print("  Order 4 rim value", mode_four.str(12))
+    # At this smaller frequency the threefold maximum gap also suffices.
+    k_three = arb("7.501")
+    args = (arb("1.5"), arb("0.04"), arb("0.334"))
+    mode_one = radial_wall_value(k_three, 1, *args)
+    mode_four = radial_wall_value(k_three, 4, *args)
+    assert mode_one < 0 and mode_four > 0
+    print("At 7.501, radii [0.04,0.334], maximum angle 120 degrees:")
+    print("  Order 1 rim value", mode_one.str(12))
+    print("  Order 4 rim value", mode_four.str(12))
 
 
 if __name__ == "__main__":

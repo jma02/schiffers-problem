@@ -4,6 +4,8 @@ For each \(k\in[7,7.536]\), the one-wave far field of the unit sound-soft disk h
 
 Combining this with the [angular-gap spectral comparison](angular-gap-radial-spectrum.md) gives the following exact-data theorem. On \(7\le k\le7.5357\), **any single plane wave distinguishes every sufficiently near-disk true Jordan obstacle from every other connected admissible rival with cyclic rotational symmetry of order \(N\ge4\) about the reference center.** No symmetry or radial graph assumption on the true host is needed. The rival has no prescribed size, radial extent, or curvature bound. Cyclic symmetry of the rival is an assumption of this corollary. The positive gap above is asserted only in the central-burial class.
 
+A [two-quadrature refinement](central-burial-quadrature.md) increases the central-burial radius to \(0.50\) on the same band. An additional [threefold transfer row](angular-gap-radial-spectrum.md) then removes the size condition for connected threefold rivals through \(k=7.50\).
+
 ## 1. An interior flux inequality for arbitrary central material
 
 On \(S_\rho\), \(\rho=0.31\), take the radial derivative pointing away from the origin; let \(\Lambda_0(k)\) be the free disk's interior Dirichlet-to-Neumann map. Throughout the band \(k\rho<2.34<j_{0,1}\). Every physical field \(U_K\) for material \(K\subset\overline B_{0.30}\) must satisfy

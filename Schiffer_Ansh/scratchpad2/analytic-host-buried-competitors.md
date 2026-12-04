@@ -42,6 +42,14 @@ For a boundary net with mesh \(a\), material error \(b\) at each mark and filled
 
 The earlier [natural-boundary construction](https://github.com/jma02/schiffers-problem/blob/main/scratchpad/a-natural-core-excludes-unrestricted-zero-arcs.md) already gives analytic examples with stronger unrestricted uniqueness. The difference here is the finite, specified set of simple poles: their locations give actual material distances, explicit mesh criteria, and a spectral description of a possible failure for these same approximants.
 
+## A numerical consequence for rivals of arbitrary shape
+
+There are noncircular analytic planar obstacles as close to the unit disk as desired for which, for every \(7\le k\le7.50\) and every incidence, **any distinct matching obstacle with total perimeter at most that of the true obstacle must have at least 216 connected components**. The components can have arbitrary shapes and positions.
+
+Start from a sufficiently near-disk noncircular analytic oval. Place a finite net of the actual-material marks, and keep the perturbation small enough that any hypothetical buried rival is within \(e=0.001\) of every point of the true wall (that is, the directed wall-to-material distance). This can be done while preserving noncircularity, \(P_W<6.30\), and wall reach greater than 0.10. Here reach is the width of the neighborhood on which the closest point of the true wall is unique; both geometric inequalities hold for all sufficiently small smooth perturbations of the unit circle. The near-disk exterior containment and strict fourteen-sign pressure transfer on this compact band place every distinct rival strictly inside, with at least eight nodal domains of one real phase. The signs are uniform in the incidence; the phase used may depend on it. [Exterior containment](hausdorff-one-wave-near-disk.md) · [Disk exterior for every frequency](../scratchpad/soft-disk-angular-fibers.md) · [Full-band sign certificate](radial-transfer-chambers.md)
+
+Write \(P\le P_W\) for the total rival perimeter and \(N\) for its component count. The [finite-mesh perimeter estimate](marked-shell-perimeter.md) gives \(N\ge (B-P)^2/(4\pi eB)\), with \(B=P_W+2\pi j_{0,1}\sqrt8/k\). Its comparison radius satisfies \(r_*=\sqrt{e^2+Pe/(N\pi)}<0.045\), below both the reach and \(j_{0,1}\sqrt8/k\). Inserting \(d_0=2\pi j_{0,1}\sqrt8/7.50\) gives \(N\ge d_0^2/[4\pi e(6.30+d_0)]>215.35\). This is a bound on any hypothetical rival, not a construction of one. The general estimate also permits more perimeter at the cost of weakening the component lower bound. [Interval arithmetic for these constants](marked_perimeter_count_check.py)
+
 ## An explicit asymmetric class using supporting directions alone
 
 For a concrete example requiring only the supporting-plane part of the pole theorem, start with the image of the closed ellipse
