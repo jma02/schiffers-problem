@@ -2298,4 +2298,57 @@ ball can meet the connected exterior, by unique continuation.
 The closure of this union recovers \(D\), and the same description
 recovers \(K\) whenever \(K\) is the closure of its interior.
 
+\clearpage
+\section{Counting obstacles with at most \(s\) components}
+
+\begin{corollary}\label{cor:component-count}
+Suppose a planar obstacle in the class of Theorem~\ref{thm:main} fits in
+a disk of radius \(R\), and put \(A=\max(1,kR)\). For each integer \(s\ge1\),
+at most \(C_s A^{5s-3}\) matching obstacles have at most \(s\) material
+components. The true obstacle may have any number of components.
+\end{corollary}
+
+\begin{proof}
+Scale to \(k=1\). Write \(L_s\) for the count, and take the circle of radius
+\(b=O(A)\) and the path to infinity from Appendix~\ref{sec:connected-traces}.
+The circle and path together have \(O(A^2)\) possible oriented wall germs.
+Use the comparison tree of Section~\ref{sec:counting} on any subfamily.
+At each split, taking the branch that owns the wall fixes a distinct
+material component of the leaf. The tree has depth \(d=O(A^5)\):
+the proof of Corollary~\ref{cor:far-wall} bounds the chambers of every
+matching obstacle, including the witness for each path. If all members
+already share a component \(T\), at most \(s-1\) further components can be
+fixed. Recording the depths of the owner decisions determines the leaf.
+There are therefore at most \(\sum_{i=0}^{s-1}\binom di=O_s(A^{5(s-1)})\)
+such choices. If all members lie inside the circle, the witness chambers
+also lie inside, so three modes per chamber give depth \(O(b^2)\).
+Allowing \(s\) owner decisions gives \(O_s(A^{2s})\) such candidates.
+
+For a candidate extending beyond the circle, choose a component \(T\)
+that contains a farthest point from the disk center. Its fluid collar
+at that point is reached from infinity. Follow the collar to the first
+circle contact, or, if \(T\) surrounds the circle, to a contact with
+the path. The native field agrees with the candidate along this collar.
+The oriented wall germ determines the whole component by the shared-wall
+argument. Indeed two owners agree with the native field on the same
+fluid-side patch. They agree throughout the common fluid component
+containing the patch, which suffices for the local continuation proof even
+if that component is bounded. These candidates thus fall into \(O(A^2)\)
+families, each sharing a specified component.
+
+The remaining possibility is that \(T\) misses the closed disk of radius
+\(b\). Its entire collar carries the native field, which extends through
+\(T\). Removing \(T\) gives another match, and adjoining \(T\) alone to
+the true obstacle also gives a match. There are at most \(b(D)\) choices
+for such a \(T\). To see this, keep the true obstacle \(D\) and consider
+all the candidates \(D\cup T\). Each varying patch has a single owner.
+Deleting that owner opens a distinct bounded chamber of \(D\).
+The native chamber estimate gives \(b(D)=O(A^4\log(2+A))\).
+Thus, with \(L_0=0\),
+\[
+ L_s \le O_s(A^{2s})+O_s(A^{5s-3})+O(A^4\log(2+A))L_{s-1}.
+\]
+Induction yields the asserted bound, beginning with \(L_1=O(A^2)\).
+\end{proof}
+
 \end{document}

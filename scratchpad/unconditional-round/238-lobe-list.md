@@ -88,3 +88,7 @@ The exterior integral is
                     \le C(m^2\log^2m+m^4/R)=O(m^{5/2}).
 \]
 The part with \(x<R\) lies in \([-R,R]\times[-Y_0,Y_0]\), by the backward-wall and stream estimates. Its area is therefore \(O(mR)=O(m^{5/2})\). Thus \(|P_b(K)|\le |V_K|=O(m^{5/2})\) uniformly in the single candidate \(K\). Insert this in (2) and use \(m=O(A^2)\) to obtain (1). Summing over hypothesized arcs from different candidates would count overlapping lobes; the full-list comparison tree needs only one actual candidate to carry its path chambers.
+
+## What the two endpoint zeros imply
+
+The quadratic power of the degree in the interval derivative bound stays sharp for a polynomial positive throughout the open interval with simple zeros at both ends. With \(T_n(\cos\theta)=\cos(n\theta)\), put \(K_n=(1-T_n(x))/(1-x)\) and \(P_n=(1-x^2)(1+K_n)^2\) on \([-1,1]\), with the polynomial value at \(1\). It has degree \(2n\). For \(t=1-x\), the trigonometric formula gives \(0\le K_n\le\min(n^2,2/t)\). Hence \(|P_n|\le C\min(n^4t,1/t)\) and integration gives \(\|P_n\|_2\le Cn\). At \(x=\cos(\pi/n)\) for \(n\ge2\), \(P_n\ge cn^2\) at distance \(O(n^{-2})\) from its zero at \(1\). Cauchy–Schwarz gives \(\|P_n'\|_2\ge cn^3\). Multiplication by \(1+ix\) preserves the lower bound on the derivative norm and makes the real and imaginary parts linearly independent. An improvement based on neighboring slices could still use the Helmholtz equation and the fact that their endpoints lie on the same wall.
