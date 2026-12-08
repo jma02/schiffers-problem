@@ -132,7 +132,7 @@ wave. Checking these restrictions together gives uniqueness
 for any planar solid contained in a closed disk of radius \(2.3006/k\)
 (Corollary~\ref{cor:polygon}). Since the wavelength is \(2\pi/k\),
 the largest such disk spans about \(0.732\) wavelengths across its diameter.
-For a disk of radius \(2.367/k\), one wave still leaves at most two
+For a disk of radius \(2.3675/k\), one wave still leaves at most two
 candidates (Appendix~\ref{sec:resonant-enclosure}). At every planar
 size the list also has a bound that can be given before measuring the
 pattern. For \(A=\max(1,kR)\), its base-two logarithm is
@@ -1740,7 +1740,7 @@ it would again require three modes.
 \Needspace{9\baselineskip}
 \section{How far away could a matching rival lie?}\label{sec:resonant-enclosure}
 
-\paragraph{At most two candidates through \(kR=2.367\).}
+\paragraph{At most two candidates through \(kR=2.3675\).}
 Three distinct candidates would give two disjoint chambers of a single
 field. Each chamber contributes three independent trial functions
 (Lemma~\ref{lem:cost}), so an enclosure with at most five modes through
@@ -1754,8 +1754,20 @@ bounds where the next wall contact could occur. The final count on
 two odd modes (\texttt{231-list-two.py}). Five modes actually fit. A scaled copy of a
 previous polygon lies inside this one and admits five trial functions whose
 span has Rayleigh quotient strictly below \(0.912\)
-(\texttt{207-inner-modes.py}, \texttt{214-list-two.py}). To rule out the last rival we must therefore
-use more information about its wall or the measured field.
+(\texttt{207-inner-modes.py}, \texttt{214-list-two.py}).
+
+At \(kR=2.3675\), the previous support tests left open a short part of one
+oblique face. There is room to move this face and its reflection outward.
+Starting with the polygon in
+\texttt{325-list-two.py}, multiply the distances of those two faces by
+\(129/128\) and the other face distances by \(513/512\).
+The enlarged face changes which supporting line can touch the rival first
+in two small angular sectors. Checking those sectors and the remaining
+part of the oblique face encloses every rival. The new polygon still has
+at most five modes through one, by a count on 50,822 upper-half cells
+of width \(1/30\) (\texttt{329-enclosure.py}). This rules out a list of
+three. A single hidden chamber only requires three modes, so this argument
+still allows a second candidate.
 
 A second candidate must also be too large to fit in \emph{any} disk of
 radius \(3.805/k\). Even if the true disk has radius \(2.37/k\), the
@@ -1782,7 +1794,7 @@ needs three (\texttt{231-list-two.py}, option \texttt{--opposite-supports}). Thu
 pair. The outward half-planes miss both solids and reach infinity, so
 both contacts can be read from the true exterior field.
 
-Through \(kR=2.367\), any distinct second incident direction separates
+Through \(kR=2.3675\), any distinct second incident direction separates
 the last pair, even one fixed before the experiment. The separation
 grows at least linearly with the angle for that pair. Indeed four
 independent real Dirichlet fields in a connected discrepancy would
@@ -2301,7 +2313,7 @@ The closure of this union recovers \(D\), and the same description
 recovers \(K\) whenever \(K\) is the closure of its interior.
 
 \clearpage
-\section{Counting obstacles with at most \(s\) components}
+\section{Counting obstacles with at most \texorpdfstring{\(s\)}{s} components}
 
 \begin{corollary}\label{cor:component-count}
 Suppose a planar obstacle in the class of Theorem~\ref{thm:main} fits in

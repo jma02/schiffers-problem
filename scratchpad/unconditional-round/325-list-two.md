@@ -28,6 +28,10 @@ For panels 85 and 97 the optional `--prior-enclosure` uses the already verified 
 
 One alternative retains five modes on \((129/128)Q\cap\{x_1>-5.75\}\), by counting 18,449 upper-half cells. Its use requires a separate one-wave proof of the rear supporting line on the whole preliminary enclosure. The spectral count alone gives no bound on the actual list. The 327 radius replay supports `--rear-cut spectrum` and `--rear-cut support` for these two steps.
 
+## Two candidates through true radius 2.3675
+
+At \(kR\le947/400=2.3675\) the full one-wave list has at most **two** one-sided \(C^{1,\mathrm{Dini}}\) solids with connected exterior. The radius bound applies only to the true solid. The mixed enclosure uses scale \(129/128\) on upper face 3 and its reflection, and \(513/512\) on every other face. Its certified upper counts are three even and two odd modes on 50,822 upper cells. The original cones and manifest leave the middle half of panel 85, which now closes on 263 boxes. Moving this face creates two changes of maximizing cone, checked on 243 and 2,376 additional boxes. Thus the five-mode enclosure needed in the comparison-tree argument is complete at this intermediate radius. [Full proof and replay](329-enclosure.md)
+
 ## Six modes and a second prescribed direction
 
 All 19 panels at the next dilation \(33/32\) also close, on 358,527 further polar boxes through depth eight. The upper counts through \((33/32)^2\) on \(Q\) are four even and two odd. Thus at most six modes through one fit in the smaller enclosure \((33/32)Q\). Use `--six-modes` to replay both enclosing stages and this count.
