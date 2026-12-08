@@ -16,6 +16,8 @@ OPENBLAS_NUM_THREADS=1 uv run --offline --no-project --with-requirements require
 
 The verifier also accepts a panel index from 0 through 98. Omitting both options requests every stage for the undilated polygon.
 
+At the review checkpoint, 75 of its 99 panels had passed on 670,796 boxes. All 34 panels for the first two dilations had passed. The final enclosure still needed indices 34–40, 59–64, 68–76, 85 and 97 at their original face heights. A five-mode count for the proposed polygon alone cannot certify the two-candidate endpoint.
+
 ## Six modes and a second prescribed direction
 
 All 19 panels at the next dilation \(33/32\) also close, on 358,527 further polar boxes through depth eight. The upper counts through \((33/32)^2\) on \(Q\) are four even and two odd. Thus at most six modes through one fit in the smaller enclosure \((33/32)Q\). Use `--six-modes` to replay both enclosing stages and this count.
