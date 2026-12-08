@@ -2355,52 +2355,73 @@ recovers \(K\) whenever \(K\) is the closure of its interior.
 
 \begin{corollary}\label{cor:component-count}
 Suppose a planar obstacle in the class of Theorem~\ref{thm:main} fits in
-a disk of radius \(R\), and put \(A=\max(1,kR)\). For each integer \(s\ge1\),
-at most \(C_s A^{5s-3}\) matching obstacles have at most \(s\) material
-components. The true obstacle may have any number of components.
+a disk of radius \(R\). Put \(A=\max(1,kR)\), and let \(L_s\) count the
+matching obstacles with at most \(s\) material components. Then
+\[
+ L_1\le CA^2,\qquad L_2\le CA^6\log(2+A),\qquad
+ L_s\le C_s A^{5s-4}\quad(s\ge3).
+\]
+Only the true obstacle needs to fit in the disk, and it may have any
+number of components.
 \end{corollary}
 
 \begin{proof}
-Scale to \(k=1\). Write \(L_s\) for the count, and take the circle of radius
-\(b=O(A)\) and the path to infinity from Appendix~\ref{sec:connected-traces}.
-The circle and path together have \(O(A^2)\) possible oriented wall germs.
-Use the comparison tree of Section~\ref{sec:counting} on any subfamily.
-At each split, taking the branch that owns the wall fixes a distinct
-material component of the leaf. The tree has depth \(d=O(A^5)\):
-the proof of Corollary~\ref{cor:far-wall} bounds the chambers of every
-matching obstacle, including the witness for each path. If all members
-already share a component \(T\), at most \(s-1\) further components can be
-fixed. Recording the depths of the owner decisions determines the leaf.
-There are therefore at most \(\sum_{i=0}^{s-1}\binom di=O_s(A^{5(s-1)})\)
-such choices. If all members lie inside the circle, the witness chambers
-also lie inside, so three modes per chamber give depth \(O(b^2)\).
-Allowing \(s\) owner decisions gives \(O_s(A^{2s})\) such candidates.
+The connected case is Corollary~\ref{cor:connected-traces}. Scale to
+\(k=1\) and set \(m=64\lceil(64A)^2\rceil\). Use the reporting circle
+of radius \(1024(m+1)\) from the fifth-power estimate in
+Corollary~\ref{cor:far-wall}. An exposed wall arc that leaves this
+circle and returns to it encloses a lobe with the disk. Its fluid side
+carries the true field. The oriented arc therefore identifies its whole
+material component \(T\) by shared-wall continuation, even if two
+candidates trap that arc in their common fluid. The circle has total
+zero order \(O(m)\), so there are \(O(m)\) such components across the list.
 
-For a candidate extending beyond the circle, choose a component \(T\)
-that contains a farthest point from the disk center. Its fluid collar
-at that point is reached from infinity. Follow the collar to the first
-circle contact, or, if \(T\) surrounds the circle, to a contact with
-the path. The native field agrees with the candidate along this collar.
-The oriented wall germ determines the whole component by the shared-wall
-argument. Indeed two owners agree with the native field on the same
-fluid-side patch. They agree throughout the common fluid component
-containing the patch, which suffices for the local continuation proof even
-if that component is bounded. These candidates thus fall into \(O(A^2)\)
-families, each sharing a specified component.
+Write \(V_T\) for the union of the lobes attached to \(T\) in any candidate.
+The stream function is constant on each returning arc and differs from
+\(y\) plus a constant by \(O(m)\). Because each arc meets the circle,
+all its lobes lie in a strip \(|y|\le Cm\) along the incident direction. For \(t\ge C'm\)
+a transverse line \(x=\pm t\) has total pressure zero order
+\(O(\log(2+m)+m^2/t)\) in the strip, by Jensen's formula applied to the
+outgoing expansion. Each oriented zero germ there again identifies a
+whole component. If \(|V_T|>u\ge C''m^2\), some lobe reaches beyond
+\(x=\pm u/(8Cm)\), so its arc must cross one of those lines. Thus at
+most \(O(\log(2+m)+m^3/u)\) components satisfy \(|V_T|>u\).
 
-The remaining possibility is that \(T\) misses the closed disk of radius
-\(b\). Its entire collar carries the native field, which extends through
-\(T\). Removing \(T\) gives another match, and adjoining \(T\) alone to
-the true obstacle also gives a match. There are at most \(b(D)\) choices
-for such a \(T\). To see this, keep the true obstacle \(D\) and consider
-all the candidates \(D\cup T\). Each varying patch has a single owner.
-Deleting that owner opens a distinct bounded chamber of \(D\).
-The native chamber estimate gives \(b(D)=O(A^4\log(2+A))\).
-Thus, with \(L_0=0\),
+Group candidates by the \(q\) components that own their exposed returning
+arcs. Every outer pocket with a different continuation lies in their
+lobes. The individual chamber estimate gives each group the bound
 \[
- L_s \le O_s(A^{2s})+O_s(A^{5s-3})+O(A^4\log(2+A))L_{s-1}.
+ d=\min\bigl\{Cm^{5/2},\,d_0+C\textstyle\sum_T |V_T|\bigr\},
+ \qquad d_0=Cm^2\log(2+m),
 \]
-Induction yields the asserted bound, beginning with \(L_1=O(A^2)\).
+on the number of bounded chambers of each member, summing over its \(q\)
+owners. Here \(d_0\) counts chambers visiting outer fluid where the fields
+agree and allows for the area inside the reporting circle.
+Each nonowner step in the comparison tree opens a distinct chamber
+of the terminal obstacle itself. Each owner step fixes a further component.
+Recording the positions of the at most \(s-q\) owner steps in at most
+\(d+s-q\) steps gives \(O_s((1+d)^{s-q})\) choices per group.
+
+For \(q\ge2\), sum this over \(O_s(m^q)\) groups. For \(q=1\), put
+\(p=s-1\). Integrating the area distribution bounds the sum of
+\((1+d)^p\) over owners by a constant times
+\[
+ m(1+d_0)^p+\int_{C''m^2}^{Cm^{5/2}}
+             u^{p-1}\bigl(\log(2+m)+m^3/u\bigr)\,du .
+\]
+The \(m^3/u\) term gives a logarithm when \(p=1\). The sum is
+\(O(m^3\log(2+m))\) for \(s=2\) and \(O_s(m^{(5/2)s-2})\) for \(s\ge3\).
+
+For \(q=0\), use the smaller
+circle of radius \(O(A)\) from Appendix~\ref{sec:connected-traces}.
+Confined candidates cost \(O_s(m^s)\). Otherwise their farthest component
+either uses one of \(O(m)\) observed germs, leaving \(O_s((1+d_0)^{s-1})\)
+choices, or can be removed and added to the true obstacle. There are
+at most \(O(m^2\log(2+m))\) such removable components, one per distinct
+bounded native chamber in the deletion argument. Multiplying by
+\(L_{s-1}\) and using induction gives the stated powers.
+The \href{https://github.com/jma02/schiffers-problem/blob/main/scratchpad/unconditional-round/340-two.md}{full proof}
+gives the transverse zero estimate and the sums for all three groups.
 \end{proof}
 
 \clearpage
@@ -2538,5 +2559,62 @@ once between the center and the rim. Its zero circle lies at
 The size of \(\eta\) remains unknown. For comparison, the radius
 \(2.368/k\) earlier in the paper bounds only the true obstacle.
 There, rivals anywhere in the plane count toward the list.
+
+\clearpage
+\section{What the spectrum around the true obstacle tells us}
+\label{sec:guard-spectrum}
+
+The bound on the whole planar list improves when we know where the fluid
+around one candidate would resonate inside a circular container. This
+test puts no size or component limit on its rivals. The circle is used
+only in the calculation. The experiment still takes place in free space.
+
+\begin{corollary}\label{cor:guard-spectrum}
+Suppose a planar candidate in the class of Theorem~\ref{thm:main} fits
+in \(B_R\), and set \(A=\max(1,kR)\). Draw any concentric circle of
+radius \(\rho>5A/k\). Let \(\delta\) be the distance from \(k^2\) to
+the Dirichlet spectrum of \(B_\rho\setminus D\), divided by \(k^2\)
+and clipped above at one. The entire list for every prescribed direction
+satisfies
+\[
+     \log_2 L\le C\min\{A^2,A+\log(1/\delta)\}^{5/2}.
+\]
+Use the \(A^2\) term at an exact eigenvalue. In particular
+\(\delta\ge e^{-A}\) gives \(\log_2 L\le CA^{5/2}\).
+\end{corollary}
+
+To see the mechanism, measure lengths in units of \(1/k\). A high
+angular order of the outgoing wave decays rapidly on moving from
+radius \(2A\) to \(4A\). If the inner field were large and carried by
+such orders, cutting it off between \(4A\) and \(5A\) would give
+a function nearly satisfying the Dirichlet eigenvalue equation at one.
+The distance to the container spectrum bounds how small that error can be.
+
+More precisely, let \(Y\) be the \(L^2\) norm of the cut-off field.
+For angular orders \(j>N\ge C_0 A\), Nicholson's integral bounds the
+outer Hankel amplitudes and their first derivatives by \(Ce^{-cN}\)
+times the inner amplitudes. Orthogonality bounds their total contribution
+to the cutoff error by \(Ce^{-cN}(Y+CA)\). The Bessel recurrence bounds
+the contribution of the lower orders by \(\exp(CN\log(2+N/A))\).
+The spectral theorem bounds \(\delta Y\) by the sum of these two errors.
+Choosing \(N\) a large multiple of \(A+\log(1/\delta)\) absorbs the
+term containing \(Y\). On the inner annulus the same Hankel functions
+grow at least as \((j/(CA))^j\). The resulting norm bound therefore
+forces factorial decay of the outgoing coefficients beyond order \(CN\).
+The chamber and far-wall estimates of Corollary~\ref{cor:far-wall}
+give a log-list bound of order \(N^{5/2}\) for this cutoff. The original
+cutoff of order \(A^2\) is always available.
+The detailed annular estimates appear in
+\href{https://github.com/jma02/schiffers-problem/blob/main/scratchpad/unconditional-round/340-guard-spectrum.md}
+{\nolinkurl{340-guard-spectrum.md}}.
+
+There is also a frequency-band interpretation. Fix the true obstacle,
+take \(K\le k\le2K\) with \(KR\ge1\), and use the same circle of radius
+\(6R\) throughout. Its fluid has at most \(C(KR)^2\) eigenvalues below
+\(8K^2\), by comparison with the enclosing square. Outside intervals
+of half-width \(4K e^{-KR}\) about their square roots, the normalized
+gap is at least \(e^{-KR}\). Thus the \(C(KR)^{5/2}\) bound applies to
+every incident direction there. The centers of the intervals depend
+on the true obstacle.
 
 \end{document}
