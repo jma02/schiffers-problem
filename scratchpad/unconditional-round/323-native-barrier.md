@@ -25,3 +25,16 @@ Run from the repository root.
 ~~~sh
 OPENBLAS_NUM_THREADS=1 uv run --offline --no-project --with-requirements requirements.txt python -IB scratchpad/unconditional-round/323-native-columns.py
 ~~~
+
+## Partial replay at 2.301
+
+The [partial manifest](323-native-progress.jsonl) saves 404 certified pieces. At \(a=2.305\) all 164 coarse polar strips were tested; the 147,779 residual polar cells produce 441 merged Cartesian rectangles with exact rational coverage. Of these, 166 have certified Cartesian exclusions. The axial stage has 44 published here at 2.305 and 11 more at 2.301, covering 55 of its 57 rectangles for the lower target. The fitted wall has 17 pieces at 2.305, including the 12 previously certified central quarters, and two more at 2.301, covering 19 of its 205 pieces. Every accepted 2.305 exclusion applies to a true obstacle in a radius-2.301 disk by inclusion, conditional on the preceding geometric supports of that stage. The axial and wall exclusions are conditional on the full preliminary enclosure. [Original central quarters](308-shoulder.md) · [Baseline full certificate](315-native-radius.md)
+
+Two axial rectangles remained open at 2.301 under the original subdivision limits. Their keys are \((-1,2,-1)\) and \((1,0,3)\). The first uncovered terminal box reported by the original verifier has rear outward coordinate interval \([37635,37643]/8192\) and ordinate interval \([273,274]/1024\). The forward box begins at \(X\), extends to \(102549707/16777216\), and has ordinate in \([100,101]/1024\). These are interval-check failures only. The Cartesian and fitted-wall sweeps were stopped after saving their completed pieces. **The full sufficient radius remains 2.3006.**
+
+The [replay](323-native-replay.py) audits unique keys, original wall partition and axial bounds, inherited checks, high-radius polar coverage and the merged Cartesian set. The first command reports completed versus required counts. The second recomputes only the accepted pieces at their own radii and compares their interval-check counts with the manifest. The earlier full 2.3006 verifier is independent of this partial record.
+
+~~~sh
+OPENBLAS_NUM_THREADS=1 uv run --offline --no-project --with-requirements requirements.txt python -IB scratchpad/unconditional-round/323-native-replay.py audit
+OPENBLAS_NUM_THREADS=1 uv run --offline --no-project --with-requirements requirements.txt python -IB scratchpad/unconditional-round/323-native-replay.py recorded --jobs 12
+~~~
