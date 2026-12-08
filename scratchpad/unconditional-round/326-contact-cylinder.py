@@ -31,7 +31,7 @@ def multiply(values, b):
     return [values[n] + (values[abs(n-1)]+values[n+1])*const(b/2) for n in range(len(values)-1)]
 
 
-def data(row,a,frequency,ratio):
+def data(row,a,frequency,ratio,clock=(3,5,8)):
     coeff = moment.flat_column(row)
     hrows = w.trace.bessel_rows(a, end+4)
     j = [bound(v) for v, _ in hrows]
@@ -47,8 +47,9 @@ def data(row,a,frequency,ratio):
         gamma.append(hn/h[n])
         d.append(const(n/a)-const(frequency)*je[n+1]/je[n])
     if ratio != 1:
+        cx, cy, divisor = clock
         def transform(z):
-            return Cx((3*z.re+5*z.im)/8, const(ratio)*(-5*z.re+3*z.im)/8)
+            return Cx((cx*z.re+cy*z.im)/divisor, const(ratio)*(-cy*z.re+cx*z.im)/divisor)
         f, g = [transform(z) for z in f], [transform(z) for z in g]
     return a,f,g,d,gamma
 

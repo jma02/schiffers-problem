@@ -18,6 +18,8 @@ The original radius-2.301 quadratic forms from 305 give 43 curvature leaves afte
 \]
 On the entire hull the new affine defect exceeds \(1/100\) for every outgoing completion satisfying the readings. The computed interval lower endpoint exceeds \(0.0162\). This also certifies all intervening monopoles and curvatures within the hull. [Unweighted curvature and projective forms](250-forward-projective.py) · [Projective chart subdivision](230-projective-monopole.py)
 
+**Outer half of the forward parent.** The original unweighted checker also closes all of \([6428747/1048576,3224715/524288]\times[0,1/8]\) for every curvature, using eight adjacent tiles with ordinates \([j/64,(j+1)/64]\), \(j=0,\ldots,7\). The verifier checks that the left endpoint is the exact midpoint of the parent's horizontal interval and replays each tile with the original 305 multipliers. This covers the entire outer half. In the inner half the doubled box above uses the affine inequality on its three residual projective cells. Uniform coverage of the rest of the inner half is pending.
+
 ## The weighted quadratic and its lower bound
 
 Use the real orthonormal basis \(1,\sqrt2\cos n\theta,\sqrt2\sin n\theta\) for probability rim measure. Let \(F,G\) denote the complex total trace and conormal coefficients, let \(B\) be the outgoing Hankel coefficients in that same basis, and let \(v_n\) be one at order zero, \(\sqrt2\) on positive cosine modes and zero on sine modes. Thus \(F_n=v_ni^nJ_n(a)+H_n(a) B_n\), with \(n\) denoting absolute order. Let \(h=1+(2/25)x\), \(\kappa=628/625\), \(D=\Lambda_{B_a,\kappa}\), \(K=\operatorname{diag}(7/8,1/8)\) on real and imaginary parts, and let \(H\) now denote rim multiplication by \(h\). The real scalar
@@ -59,4 +61,5 @@ Run from the repository root.
 
 ~~~sh
 OPENBLAS_NUM_THREADS=1 uv run --offline --no-project --with-requirements requirements.txt python -IB scratchpad/unconditional-round/328-weighted-forward.py
+OPENBLAS_NUM_THREADS=1 uv run --offline --no-project --with-requirements requirements.txt python -IB scratchpad/unconditional-round/328-weighted-forward.py --outer-half --jobs 4
 ~~~

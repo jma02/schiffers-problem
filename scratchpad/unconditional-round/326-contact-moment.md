@@ -1,5 +1,7 @@
 # A weighted native-disk trace test at one incident frequency
 
+Eleven measured complex Fourier coefficients exclude each of the three [third-order flat-contact columns](323-native-barrier.md) and a neighborhood of each column from the data of every sound-soft native fitting the disk of radius $2.31$ at unit frequency. In the normalization below, an ordinary Euclidean radius of $1/114688$ on orders $-5,\ldots,5$ suffices. Every higher coefficient is unrestricted. The same radius works at each column's original reporting radius. At each center an exactly optical outgoing completion matching orders $-4,\ldots,4$ passes the corresponding tilted-work test. The final two sections give the bounds and the sharpness constructions. [Exact finite-data check](326-optical-cylinder.py)
+
 Let $B=B_a(0)$, let $k^2<\lambda_1(B)$, and let a sound-soft obstacle lie strictly inside $B$. Write $u$ for any real quadrature of the physical total field at wavenumber $k$, extended by zero across the obstacle. Its Cauchy traces on the rim are $f=u$ and $g=\partial_n u$, with the outward normal of the disk. The proof requires only the variational sound-soft condition and a free collar of the rim. For a closed bounding disk one can work on slightly larger disks and take limits whenever the indicated limiting traces exist.
 
 For every real vector $t$ with $k^2+|t|^2<\lambda_1(B)$, put $h(x)=\exp(t\cdot x)$ and $\kappa=\sqrt{k^2+|t|^2}$. Then
@@ -278,3 +280,30 @@ Its signs at $t=\pm1/32$ are opposite. Interval bounds on the tilted work throug
 \]
 
 This follows by directly multiplying the two isolated modes by $1+b_h\cos\theta$. For the independent common-rim check start instead at $m=7$, use $Y=T(H_m^{(1)}p_m)$ and the transformed conormal, and vary $|t|\leq1/16384$. The same sign check and quadratic evaluation give $E<-1/200$. The intermediate value theorem selects an exactly optical parameter in each case; the perturbed columns preserve all lower angular readings exactly.
+
+### Eleven coefficients on the common rim
+
+At $b=2.31$, $\kappa=1.005$, replace the two clock weights by
+
+\[
+ T_1(x+iy)=\tfrac19\big[(8x+y)+i(-x+8y)/32\big].
+\]
+
+For all three reference columns, every exactly optical completion within the weighted radius $1/8192$ on $|n|\leq5$ has tilted work of $T_1U$ strictly below $-1/50$. The weights are $(1+|n|)|H_{|n|}^{(1)}(b)|^2$ as in (7). At the three original radii and this common rim the exact checks give
+
+\[
+ \max_{|n|\leq5}\sqrt{1+|n|}\,|H^{(1)}_{|n|}|<14.
+\]
+
+Thus the unweighted Euclidean radius $1/(14\cdot8192)=1/114688$ on the eleven measured outgoing coefficients suffices in all four reporting disks. The norm of $T_1$ is $\sqrt{65}/9<1$. An exactly optical completion fixing $|n|\leq4$ has transformed work greater than $1/200$ at each center, so order five is sharp for this particular transformed-work and optical pair. [Unified interval checker](326-optical-cylinder.py)
+
+Use $E+\tfrac1{16}O$ with $E$ defined for $T_1U$. For each real angular harmonic the homogeneous conormal in the two transformed coordinates is a real matrix with diagonals $\Re\Gamma_n$ and off-diagonals $-32\Im\Gamma_n$, $(\Im\Gamma_n)/32$. The Wronskian gives $a\Im\Gamma_n=2/(\pi|H_n^{(1)}(a)|^2)$, writing $a=b$ here. For all $n\geq6$ the Hankel seed and recurrence from (4) bound $|a\Re\Gamma_n+n|\leq1$ and $|H_n^{(1)}|\geq|H_6^{(1)}|$. The checker verifies $1+64/(3|H_6^{(1)}|^2)<9/8$. Thus the transformed conormal differs from $-(n/a)I$ in Euclidean operator norm by at most $9/(8a)$. In (4) one can use $9/8$ in place of $d$ in the formula for $c$; indeed that proof only uses the bound on the transformed conormal error. The result has $c>1/4$ even with the strongly unequal clock weights.
+
+Use transformed trace coordinates to select dyadic corrections on orders 6 through 18. The physical outgoing change from a transformed trace step $v_n$ is $T_1^{-1}v_n/H_n^{(1)}$. The optical gradient consequently contributes $(T_1^{-1})^*((2b_n^c+p_n)/\overline{H_n^{(1)}})/16$. The verifier uses $\|T_1^{-1}\|<36$ for its remote tail and $\|T_1\Gamma_nT_1^{-1}\|\leq(n+9/8)/a$ for the work tail. It obtains the lower bound $53/1000$ at the corrected reference and upper dual gradient norms $200$ and $1/1000$. For low orders the empty conormal is bounded by $16(1+n)$ and the transformed exterior conormal by $48(1+n)$; the seed extends these bounds to high orders. This gives $128$ and $280$ for the absolute homogeneous bilinear and mixed bounds used above. The completed lower bound at $\delta=1/8192$ is therefore
+
+\[
+ \frac{53}{1000}-200\delta-128\delta^2
+     -\frac{a}{4c}(1/1000+280\delta)^2>\frac1{50}.
+\]
+
+For the sharpness completion the initial dyadic correction starts at order $m=5$. The optical polynomial again changes both physical coefficients $b_{\pm5}$ by $t p_5$. It has opposite signs at $t=\pm1/54$. With $Y=T_1(H_5^{(1)}p_5)$ the same one-mode quadratic evaluation gives $E<-1/200$ throughout that interval.

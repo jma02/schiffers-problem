@@ -1,5 +1,7 @@
 """Certify forward wall boxes at native radius 2.301 with the affine rim test."""
 
+from argparse import ArgumentParser
+from concurrent.futures import ProcessPoolExecutor
 from fractions import Fraction as F
 from math import ceil, factorial
 from functools import cache
@@ -273,8 +275,34 @@ def rectangular_hull(missing):
     return rho,chart
 
 
-if __name__=="__main__":
-    moment.w.wall.verify_constants()
+OUTER_COUNTS = (
+    (154,31196), (155,31379), (156,31374), (156,31302),
+    (156,31288), (155,30236), (154,28874), (154,28546),
+)
+
+
+def outer_tile(i):
+    xmid, xmax = F(6428747,1048576), F(3224715,524288)
+    box = (xmid,xmax,F(i,64),F(i+1,64))
+    result = native.verify(a,(1,0,3,box))
+    assert result[:8] == (a,1,0,3,*box)
+    curvature,nodes = OUTER_COUNTS[i]
+    assert result[-5:] == (4,0,curvature,nodes,2)
+    return i
+
+
+def outer_half(workers):
+    key = (1,0,3)
+    expected = (F(50063,8192), F(3224715,524288), F(0), F(1,8))
+    assert [t[3] for t in native.regions() if t[:3]==key] == [expected]
+    assert (expected[0]+expected[1])/2 == F(6428747,1048576)
+    assert 1 <= workers <= 8
+    with ProcessPoolExecutor(workers) as pool:
+        assert list(pool.map(outer_tile,range(8))) == list(range(8))
+    print("All eight tiles of the outer x-half pass the original unweighted verifier.")
+
+
+def doubled_box():
     x0,x1,y0,y1=terminal
     assert cell==(x0,x0+2*(x1-x0),y0,y0+2*(y1-y0))
     leaves,remaining=old_coverage(cell)
@@ -289,3 +317,17 @@ if __name__=="__main__":
     value=verify_weighted(cell,rho,chart,subdivisions)
     assert value>const(F(1,100)).hi
     print("Weighted work defect > 1/100 on the residual hull of the doubled box.")
+
+
+
+if __name__=="__main__":
+    parser=ArgumentParser(description=__doc__)
+    parser.add_argument("--outer-half",action="store_true",
+                        help="replay the eight unweighted tiles in the outer half of forward (1,0,3)")
+    parser.add_argument("--jobs",type=int,default=4,help="workers for --outer-half")
+    args=parser.parse_args()
+    moment.w.wall.verify_constants()
+    if args.outer_half:
+        outer_half(args.jobs)
+    else:
+        doubled_box()
