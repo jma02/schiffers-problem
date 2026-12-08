@@ -20,3 +20,10 @@ Run from the repository root.
 OPENBLAS_NUM_THREADS=1 uv run --offline --no-project --with-requirements requirements.txt python -IB scratchpad/unconditional-round/330-rear.py --terminal
 OPENBLAS_NUM_THREADS=1 uv run --offline --no-project --with-requirements requirements.txt python -IB scratchpad/unconditional-round/330-rear.py --jobs 4
 ~~~
+
+The [progress ledger](330-native-progress.jsonl) and [inventory verifier](330-native-progress.py) track the preliminary Cartesian rectangles and fitted wall pieces. If a standard subdivision stops early, its original record stays in the ledger. The [refined verifier](330-native-repairs.py) rechecks the entire piece with a finer subdivision and compares the counts with the [repair records](330-native-repairs.jsonl). Fitted wall piece \((31,0,8)\) passed independent replay at depth 12, with 90 spatial leaves, 711 curvature leaves and 385,281 projective nodes. The audit lists the coverage presently recorded at \(kR=2.301\).
+
+~~~sh
+OPENBLAS_NUM_THREADS=1 uv run --offline --no-project --with-requirements requirements.txt python -IB scratchpad/unconditional-round/330-native-repairs.py audit
+OPENBLAS_NUM_THREADS=1 uv run --offline --no-project --with-requirements requirements.txt python -IB scratchpad/unconditional-round/330-native-repairs.py replay
+~~~
