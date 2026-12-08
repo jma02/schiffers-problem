@@ -147,6 +147,8 @@ def verify(row,start,shared=False):
     remainder = floor-20*delta-64*delta**2-a*(F(1,1000)+140*delta)**2/(4*c)
     margin = F(1,100) if shared else F(7,100)
     assert remainder > margin
+    factor = 297 if shared else 58
+    assert all((1+n)*w.trace.abs2_bounds(hrows[n])[1] < factor**2 for n in range(start))
     print(f"Native {row['a']}, rim {a}: orders through {start-1}, radius {delta}, work < -{margin}.")
 
 

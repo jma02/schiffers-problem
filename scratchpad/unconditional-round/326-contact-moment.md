@@ -216,6 +216,8 @@ For each center the tilted work of $TU$, divided by circumference, is less than 
 
 This excludes all natives in the closed disk of radius $2.31$. The fifteen readings leave every higher coefficient free. At each center a finite outgoing completion preserving just $|n|\leq6$ gives the same work greater than $1/100$. [Original- and common-rim interval checks](326-contact-cylinder.py)
 
+In the unweighted Euclidean norm on the measured outgoing coefficients, a radius of $1/59392$ is sufficient in (5), and $1/1216512$ is sufficient in (6). The verifier bounds $\max_{|n|<M}\sqrt{1+|n|}\,|H_{|n|}^{(1)}|$ by $58$ and $297$, respectively.
+
 To reproduce the proof use real sine and cosine angular harmonics; each coefficient is a two-vector of physical clock components. In the transformed coordinates the homogeneous conormal acts by
 
 \[
