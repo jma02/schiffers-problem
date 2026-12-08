@@ -129,7 +129,7 @@ A matching solid cannot reach that circle, and inside it there is too little
 room for a chamber. Appendix~\ref{sec:setup-uniqueness} proves both claims.
 The way a competing wall bends restricts the angular mean of the measured
 wave. Checking these restrictions together gives uniqueness
-for any planar solid contained in a closed disk of radius \(2.3006/k\)
+for any planar solid contained in a closed disk of radius \(2.301/k\)
 (Corollary~\ref{cor:polygon}). Since the wavelength is \(2\pi/k\),
 the largest such disk spans about \(0.732\) wavelengths across its diameter.
 For a disk of radius \(2.368/k\), one wave leaves at most two candidates
@@ -1283,13 +1283,13 @@ the limit. Both are strictly below \(0.983\).
 
 \section{What a supporting line tells us about a rival}\label{sec:polygon}
 
-\begin{corollary}[One-wave uniqueness through \(kR=2.3006\)]\label{cor:polygon}
+\begin{corollary}[One-wave uniqueness through \(kR=2.301\)]\label{cor:polygon}
 Let a compact planar sound-soft obstacle be the closure of its interior
 and have connected exterior. If it fits in a closed disk of radius \(R\) with
-\(kR\le11503/5000\), its exact complex far field for any one prescribed
+\(kR\le2301/1000\), its exact complex far field for any one prescribed
 incident plane wave determines it among all such obstacles. Only the
 true obstacle has a size restriction. The same conclusion holds through
-\(kR=11503/5000+\delta\) for some \(\delta>0\).
+\(kR=2301/1000+\delta\) for some \(\delta>0\).
 \end{corollary}
 
 \begin{proof}
@@ -1302,7 +1302,7 @@ At first contact the rival stays on the inner side of the line.
 We first give the calculation at \(kR=2.15\) and count the modes
 in its polygon. Using both pressure phases and then fitting the slope and
 curvature of a comparison wall gives a fixed enclosure at \(kR=2.225\).
-At \(kR=2.3006\) we allow more room downstream. A sharper bound
+At \(kR=2.301\) we allow more room downstream. A sharper bound
 upstream keeps the enclosure small enough for the three-mode argument.
 Figure~\ref{fig:polygon} shows the resulting enclosure.
 
@@ -1333,7 +1333,7 @@ direction.
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=.48cm,y=.48cm,font=\small,>=Stealth]
- % Vertices of the exact polygon for native radius 2.3006.
+ % Vertices of the exact polygon for native radius 2.301.
  \filldraw[fill=fluidwash,draw=fieldblue,very thick]
      (-4.38983,0.00000)--(-4.38672,-0.00474)--(-4.31250,-0.11775)--(-4.18750,-0.30792)--
      (-4.06250,-0.49790)--(-3.93750,-0.68771)--(-3.81250,-0.87734)--(-3.68750,-1.06679)--
@@ -1390,8 +1390,8 @@ direction.
      (-3.18750,1.76223)--(-3.31250,1.61387)--(-3.43750,1.44514)--(-3.56250,1.25605)--
      (-3.68750,1.06679)--(-3.81250,0.87734)--(-3.93750,0.68771)--(-4.06250,0.49790)--
      (-4.18750,0.30792)--(-4.31250,0.11775)--(-4.38672,0.00474)--cycle;
- \filldraw[fill=white,draw=black!65,dashed] (0,0) circle (2.3006);
- \draw[->] (0,0)--(1.62677,1.62677) node[midway,above left]{\(2.3006\)};
+ \filldraw[fill=white,draw=black!65,dashed] (0,0) circle (2.301);
+ \draw[->] (0,0)--(1.62705,1.62705) node[midway,above left]{\(2.301\)};
  \fill (0,0) circle (.07);
  \node at (0,-.85) {true disk};
  \node[fieldblue,font=\scriptsize] at (3.95,0) {enclosure};
@@ -1409,7 +1409,7 @@ direction.
  \fill (0,0) circle (.09);
  \node at (0,-1.5){rival};
 \end{tikzpicture}
-\caption{Left, the dashed disk of radius \(2.3006/k\) contains the true solid.
+\caption{Left, the dashed disk of radius \(2.301/k\) contains the true solid.
 The blue polygon contains every obstacle producing the same far field.
 It has room for only two Dirichlet modes through \(k^2\). Both are drawn
 to scale. Right, a supporting line
@@ -1629,7 +1629,7 @@ the entire experiment across the incident axis gives the lower bound
 Both solids are therefore in the centered polygon, which excludes a
 distinct rival through \(kR=2.25\) (\texttt{261-native-radius.md}).
 
-\paragraph{The final enclosure at \(kR=2.3006\).}
+\paragraph{The final enclosure at \(kR=2.301\).}
 Two supporting lines perpendicular to the incident direction put every rival in
 the strip \(-37763/8192<x<50063/8192\). On that strip take a concave
 upper curve \(T\) made of quadratic pieces with matching heights and slopes.
@@ -1660,17 +1660,20 @@ would enclose a chamber requiring three modes through one.
 For Lipschitz walls, continuity and the zero boundary values give the
 chamber eigenfunctions by the truncation argument of Lemma~\ref{lem:cost}.
 Zero extension through the solid gives the energy inequalities.
-At \(kR=2.3006\) the certificate covers 395 rectangles for the preliminary
+At \(kR=2.301\) the certificate covers 441 rectangles for the preliminary
 enclosure, 57 for the axial bounds, and 205 pieces of the curved wall.
 Twelve of the wall pieces already hold through \(kR=2.305\).
-The records and replay instructions are in \texttt{315-native-radius.md}.
+At the forward axial support the disk-energy test with a spatial weight
+excludes the remaining contacts. A finer angular subdivision closes the
+rear axial support and one piece of the fitted wall.
+The records and replay instructions are in \texttt{332-native-radius.md}.
 The Lipschitz contact argument is in \texttt{300-lipschitz-contacts.md}.
 
-To see why the bound extends slightly past \(2.3006\), keep the polygon,
+To see why the bound extends slightly past \(2.301\), keep the polygon,
 comparison curves and all subdivisions fixed. Every accepted physical
 inequality has a strict margin on its whole cell. Its finite coefficients
 and geometric tail bounds vary continuously with the disk radius near
-\(2.3006\). The farthest-wall estimate has the same property, since it uses
+\(2.301\). The farthest-wall estimate has the same property, since it uses
 \(1/r\in[0,1/32]\), including zero. Finitely many such margins persist
 for a common increase \(\delta>0\), and the polygon's mode count is fixed.
 This gives no numerical value for \(\delta\)
@@ -2284,7 +2287,7 @@ The direct problem in this setting is described by
 \href{https://arxiv.org/html/2601.19456v2#S1}{Chandler-Wilde and Sadeghi}.
 
 \paragraph{Enclose the chamber in place of a rival.}
-Suppose \(kR\le2.3006\) and the true field has a bounded nonzero
+Suppose \(kR\le2.301\) and the true field has a bounded nonzero
 chamber \(C\). In units \(k=1\), apply the successive supporting
 barriers of Corollary~\ref{cor:polygon} to \(D\cup\overline C\).
 A contact that violates a barrier lies outside the true disk,
@@ -2313,7 +2316,7 @@ give three modes in the polygon, contradicting its certified
 two-mode count. The whole nonzero exterior is therefore connected.
 The same argument applies for the small right-hand extension of
 the radius in Corollary~\ref{cor:polygon}, shrinking \(\delta\) so
-that \(2.3006+\delta<j_{0,1}\).
+that \(2.301+\delta<j_{0,1}\).
 
 \paragraph{Why this identifies a rough solid.}
 Suppose \(K\) gives the same far field, and let \(G\) be the unbounded
