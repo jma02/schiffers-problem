@@ -18,7 +18,15 @@ The verifier also accepts a panel index from 0 through 98. Omitting both options
 
 At the next review, 89 of the 99 panels had passed at the original heights, including all 34 panels for the first two dilations. Ten remained at the original heights, indices 37–40, 59–62, 85 and 97. Three of those ten had passed for the slightly larger enclosure \((513/512)Q\), leaving seven there. The five-mode spectral count for the proposed enclosure only gives a two-candidate endpoint once all its wall tests hold.
 
+Subsequently, panel 37 passed at the original height, and panels 39 and 61 passed on the relaxed enclosure. This gives 95 of 99 at true radius 2.368, with panels 38, 40, 85 and 97 outstanding at that checkpoint. The old-height run on panel 59 reached its subdivision limit, but that same panel passed at the relaxed height. At the intermediate true radius \(2.3675\) a restricted replay also closed panel 97 on 4,109 boxes. Any larger-radius pass is inherited by a smaller true disk. [Intermediate-radius replay](327-radius-step.py)
+
+On a mesh of width \(1/40\) the larger enclosure \((4105/4096)Q\) still has upper counts of three even and two odd modes, on 89,756 upper-half cells. This gives the unfinished supports more room while preserving their original maximizing cones. The replay's `--spectrum` option certifies this count. `--fine --strips 4 --jobs 12` tests every quarter of the four outstanding wall panels at that larger scale. A panel needs all four quarters. Separately, panel 40 passed at the intermediate true radius on 36,320 boxes, leaving panels 38 and 85 at that radius after inheritance.
+
+The [saved panel records](327-enclosure.tsv) specify the true radius, enclosure scale, guard, subdivision limit and box count of each completed exclusion. The [coverage audit](327-enclosure-replay.py) reports unfilled panels, accounting for smaller true radii, larger final scales and overlapping quarter strips. Use `--recorded` to recompute those interval certificates, optionally with a panel index and worker count. The coarse radius and enclosing supports are checked separately by the 325 verifier above.
+
 For panels 85 and 97 the optional `--prior-enclosure` uses the already verified \((33/32)Q\) to restrict the final contact search. It can be combined with `--relax-final`. For example, on panel 85 this reduces the allowed contact area from about 2.04 to 0.082 in scaled units.
+
+One alternative retains five modes on \((129/128)Q\cap\{x_1>-5.75\}\), by counting 18,449 upper-half cells. Its use requires a separate one-wave proof of the rear supporting line on the whole preliminary enclosure. The spectral count alone gives no bound on the actual list. The 327 radius replay supports `--rear-cut spectrum` and `--rear-cut support` for these two steps.
 
 ## Six modes and a second prescribed direction
 

@@ -59,7 +59,7 @@ def panels():
     return pieces
 
 
-def check_piece(task, final_scale=F(1), prior_enclosure=False):
+def check_piece(task, final_scale=F(1), prior_enclosure=False, max_depth=15):
     level, face, left, right = task
     previous.RADIUS = RADIUS
     previous.configure(True)
@@ -87,7 +87,7 @@ def check_piece(task, final_scale=F(1), prior_enclosure=False):
     if right is not None:
         guards.append((x, y, right + 2**-20))
     with redirect_stdout(StringIO()) as output:
-        previous.base.proof.certify_support(RADIUS, facet, guards)
+        previous.base.proof.certify_support(RADIUS, facet, guards, max_depth=max_depth)
     levels = re.findall(
         r"level (\d+), (\d+) boxes, (\d+) unresolved", output.getvalue()
     )

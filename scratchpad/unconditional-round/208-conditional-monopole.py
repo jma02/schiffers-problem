@@ -382,7 +382,7 @@ def excludes(a, facet, ri, ti, nr, nt):
     return passed
 
 
-def certify_support(a, facet, guards):
+def certify_support(a, facet, guards, max_depth=15):
     ordinary = polygon.walls
     nx, ny, cap = facet
     assert F(cap) > 0 and F(cap) ** 2 > F(25, 4) * (F(nx) ** 2 + F(ny) ** 2)
@@ -395,7 +395,7 @@ def certify_support(a, facet, guards):
         selected = ti >= nt // 2
         ri, ti = ri[selected], ti[selected]
     extra = polygon.extra_weights(tuple(map(F, facet)))
-    for depth in range(15):
+    for depth in range(max_depth):
         keep = ordinary.wall.geometry(ri, ti, nr, nt, nx, ny).hi >= cap
         for gx, gy, h in guards:
             keep &= ordinary.wall.geometry(ri, ti, nr, nt, gx, gy).lo < h
