@@ -1,0 +1,36 @@
+# A two-mode enclosure with both ends open to the full preliminary polygon
+
+Work in units with \(k=1\), with the true enclosing disk centered at the origin and the incident wave \(e^{ix}\). Let \(W\) be the preliminary polygon of 253, \(P\) the fitted tangent polygon of 296, and \(T\) its concave piecewise quadratic graph. Write \(l=-15/4\), \(r=23/4\). Keep the fitted polygon only on \(l<x<r\). Use the **entire** \(W\) on both remaining ends, without either axial cap from 315. The resulting joined domain \(G\) satisfies
+\[
+                             \lambda_3(G)>65537/65536.
+\]
+Both free ends have positive length beyond the corresponding old caps. On the forward end this includes every point from the three explicit contact columns that obstruct the old supporting line. [Original polygon](296-fitted-curve.md) · [Previous physical certificate](315-native-radius.md) · [Forward columns](323-native-barrier.md)
+
+**Definition and spectral proof.** Form the open pieces
+\[
+ P^\circ\cap\{l<x<r\},\qquad W^\circ\cap\{x<l\},\qquad W^\circ\cap\{x>r\}.
+\]
+Take the interior of the closure of their union. This connects the overlapping interior traces across each vertical interface. The outside ends of \(W\) are \(-2596815/524288\) and \(3224715/524288\), compared with the old caps \(L=-37763/8192\) and \(X=50063/8192\). The even count through \(65537/65536\) is at most two by inclusion in \(W\), whose counts at that threshold are at most \([2,1]\) on 5,243 upper cells. For the odd count, both interfaces lie on grid lines of the mesh of width \(1/48\). Compute the exact area and first moments in each upper cell using the polygon assigned to its column. Retain all couplings between columns, including those crossing interfaces. On 70,983 upper cells the odd comparison matrix after the integer safety shift has nonpositive off-diagonal coefficients and admits a positive integer vector \(v\) with every component of \(Mv\) strictly positive. On the recorded run the rounding exponent was 36 and the minimum component was 11585247548314493519081471073. Thus \(\operatorname{diag}(v)M\operatorname{diag}(v)\) is strictly diagonally dominant with positive diagonal. The square-average comparison gives zero odd modes through the stated threshold. [Joined-cell argument](281-local-lifts.md) · [Square-average bounds](205-symmetric-count.md) · [Verifier](325-native-guard.py)
+
+The same spectral bound survives a uniform vertical lift of \(h=1/2048\) on the entire central slab, together with both free ends. For \(P_h\), retain the axial and \(W\) rows of \(P\), add \(h\) to the height of every tangent row, and reflect to form the lower rows. Replace \(P\) by \(P_h\) in the three-piece definition to obtain \(G_h\). The even comparison stays inside \(W\). On 70,995 upper cells the positive odd witness has exponent 36 and minimum row product 316891665452928486468590090921. This is a uniform allowance in the transverse contact test of roughly \(4.88\times10^{-4}/k\) physical length. [Exact geometry and both integer checks](325-native-guard.py)
+
+**Physical reduction to two vertical sections.** Let \(C\) be a bounded connected component of the nonzero set of the native exterior pressure, \(D^f\) the native filled obstacle, and \(K=D^f\cup\overline C\). Suppose the preliminary tests have placed \(K\subset W^\circ\). Choose \(L\le x_-\le l<r\le x_+\le X\), with both sections outside the closed native disk. Take \(h=0\) or \(1/2048\) and put \(T_h=T+h\). Assume the disk satisfies the checked tangent separation and the following conditions.
+
+1. On each of the two sections \(x=x_\pm\), all points of \(K\) satisfy \(|y|<T_h(x_\pm)\). Empty sections qualify.
+2. For every original panel between the sections, the native physical tests exclude the contact readings for a nonnegative local maximum of either \(y-T_h(x)\) or \(-y-T_h(x)\), including both the one-sided join tests and the critical endpoint.
+
+Maximize those two continuous functions on the compact truncation \(K\cap\{x_-\le x\le x_+\}\). A nonnegative maximum occurs strictly between the two sections, where it is a genuine local maximum on \(K\). The separate tangent bounds for the disk place such a contact outside \(D^f\). The chamber-front argument for the native analytic pressure then gives exactly the excluded regular or critical readings. Hence \(|y|<T_h(x)\) on the central slab. Concavity puts the graph below every one of the tangents defining \(P_h\). Consequently \(C\subset G_h\), including across the vertical seams. Its two independent real Dirichlet modes at one and its strictly lower ground state contradict the spectral count. The argument allows \(K\) to cross either old axial support. If these hypotheses hold for every bounded native chamber and the disk is below \(j_{0,1}\), the usual zero-extension recovery identifies every regular closed native solid with connected exterior against unrestricted rivals in that class. [Irregular chamber contacts and recovery](312-rough-recovery.md) · [Panel comparisons](300-lipschitz-contacts.md)
+
+The section hypothesis has a data-dependent sufficient test. On the segments of each section inside \(\overline W\) with \(|y|\ge T_h(x_\pm)\), check \(U(x_\pm,y)\ne0\) by exterior continuation. The sections lie outside the entire native disk. If \(K\) violated the upper condition, its uppermost point on that line would be in \(\partial C\) and have zero pressure by continuity. The lowermost point gives the lower condition. For a purely geometric forward test at \(x_+=X\), the strict upper bound \(x+|y|/8<X+1/5\) on \(K\) would suffice for the two signs together, since \(8/5<T(X)\). All three flat obstruction columns in 323 obey that inequality at their tested points. It remains necessary to prove the new support or check the pressure for the native data.
+
+The full uniform native-only result remains \(kR\le2.3006\). The new spectral comparison eliminates the need for the fixed axial contacts and gives a conditional physical alternative. The partial 2.301 replay does not supply its preliminary polygon, central contacts and end-section tests at that radius. [Partial replay and the exact open pieces](323-native-barrier.md#partial-replay-at-2301)
+
+**Radius perturbation in the energy forms.** A uniform transverse allowance does not directly give a reporting-radius increment. For any \(0<a_0<a_1<j_{0,1}\), let \(s_n(a)=Y_n(a)/J_n(a)\). The fixed-argument, large-order Bessel formulas give
+\[
+ \frac{|s_n(a_0)|}{|s_n(a_1)|}\sim (a_1/a_0)^{2n}.
+\]
+Indeed \(J_n(a)\sim(a/2)^n/n!\) and \(Y_n(a)\sim-(n-1)!(2/a)^n/\pi\). A vector supported on order \(n\), normalized to unit \(|s_n(a_1)|\)-energy, therefore has unbounded \(|s_n(a_0)|\)-energy as \(n\) varies. Thus no scalar multiplicative comparison transfers the full angular energy budget from the larger disk to the smaller one, however close the radii. This obstruction concerns raw coefficient norms. A transfer can still exploit the smoothing of the observation map and explicit tail estimates. [Angular-energy forms](323-native-barrier.md) · [Fixed-order-index ball coefficient asymptotics](../one-wave-ball-decay-exponents.md)
+
+~~~sh
+OPENBLAS_NUM_THREADS=1 uv run --offline --no-project --with-requirements requirements.txt python -IB scratchpad/unconditional-round/325-native-guard.py
+~~~

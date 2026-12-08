@@ -4,7 +4,11 @@ Fix a positive wavenumber and a real incident direction. The target is to prove 
 
 ## What happened when we tested the highest-ranked route
 
+At true planar radius \(2.368/k\), one prescribed plane wave leaves at most four candidates with one-sided \(C^{1,\mathrm{Dini}}\) walls. At most three have connected material. All candidates fit in an enclosure with at most eight modes, and the chambers of a path of length three would require nine. [Certificate and proof](325-list-two.md)
+
 A sign test on one reporting circle excludes all three previously constructed forward-contact fields. Each model satisfies the optical identity and the earlier energy tests, yet gives a strictly negative boundary integral where a physical sound-soft field must give a nonnegative value. The weakest certified margin still exceeds 0.082 after perturbing both rim readings by \(2^{-20}\). Other possible fields remain to be tested before this argument can increase the one-wave uniqueness radius. [Derivation and numerical certificate](325-multicenter.md)
+
+The polygon used to exclude a single hidden chamber can also extend past both earlier axial supports and still admit only two modes. Its central portion retains the earlier curved-wall bounds. To use the extra room for a larger true disk one must bound possible contacts there and test the measured pressure on two cross-sections. [Polygon, spectral margin and remaining wall conditions](325-native-guard.md)
 
 At \(kR\le2.367\) a second candidate would force detectable angular variation in the measured field. On a circle of radius \(2.5/k\) around the true enclosing disk's center, the sum of the magnitudes of the scattered modes of orders \(1\le |m|\le600\) must exceed \(1/400000\) for a unit incident wave. A smaller or equal sum rules out every regular closed rival, whatever its size. The proof follows zeros of the same field across two intervals of parallel lines. [Measurement and proof](325-opposed-band.md)
 
