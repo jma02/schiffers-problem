@@ -235,3 +235,46 @@ Apply the preceding proof to these transformed traces, using the transpose in th
 \]
 
 Here $\|\cdot\|_{*'}$ is the dual of $\|\cdot\|_*$. The reference-tail calculation uses $|T\Gamma_nT^{-1}|\leq2(n+1)/b$ on high indices. The gradient bound there becomes $(1+2b/25)^2[L_{n-3}+4(n+1)L_{n-2}/b]<6L_{n-3}$, with $L_n=(b/2)^n/n!$. Substituting $\delta=1/4096$ in the same completed square yields $E>1/100$. Interval evaluation of an independent correction starting at order seven gives the sharpness example. Every conormal in the construction is calculated from the original complex outgoing wave.
+
+### Eleven coefficients with exact optical flux
+
+At each of the three original radii every optically normalized outgoing completion satisfying
+
+\[
+ \sum_{|n|\leq5}(1+|n|)|H^{(1)}_{|n|}(a)(b_n-b_n^*)|^2
+                          \leq (1/8192)^2                           \tag{7}
+\]
+
+has full-complex tilted work less than $-1/40$. At each center there is an optically normalized completion fixing $|n|\leq4$ exactly with work greater than one. Thus eleven readings suffice for the original tilt and the optical identity together, and the next smaller symmetric angular band does not suffice for those two tests. At the common radius $2.31$, the sharpness completions fixing $|n|\leq6$ can likewise be made exactly optical, with transformed work greater than $1/200$. The fifteen-mode conclusion (6) holds with the optical identity included. [Optical multiplier and exact-completion verifier](326-optical-cylinder.py)
+
+Write $p_n=i^{|n|}$ for the plane's regular angular coefficients and
+
+\[
+ O(b)=\sum_{n\in\mathbb Z}\big(|b_n|^2+\Re(\overline{p_n}b_n)\big).
+\]
+
+Physical sound-soft scattering satisfies $O(b)=0$. Use $E+87O$, with $E$ the negative of the tilted work. For a correction $v_n$ to the rim trace the change in the outgoing coefficient is $v_n/H^{(1)}_{|n|}(a)$. Thus the optical term adds a positive semidefinite homogeneous quadratic form; it can be dropped when bounding the final unknown perturbation. At the corrected reference $b^c$, the gradient to add to $\ell_n$ is $87(2b_n^c+p_n)/\overline{H^{(1)}_{|n|}(a)}$. Its constant is computed by differencing the optical polynomial between $b^c$ and the exact original root $b^*$, for which $O=0$.
+
+Select symmetric dyadic reference corrections on orders 6 through 18 using the same stationary-point solve with the new multiplier. With $M=6$ the verified values for $E+87O$, the two dual gradient norms, and the coercivity coefficient are respectively greater than $13/200$, less than $310$, less than $1/1000$, and greater than $1/4$. The bound $64$ for the work's homogeneous bilinear form is unchanged. The additional optical quadratic term is nonnegative on the entire difference, so it incurs no low/high cross penalty. The factor $140$ still covers $128\sqrt{7/6}$. At $\delta=1/8192$ the completed square therefore gives
+
+\[
+ E+87O \geq 13/200-310\delta-64\delta^2
+              -\frac{a}{4c}(1/1000+140\delta)^2>1/40 .
+\]
+
+For the additional gradient tail, the artificial reference has $b_n^c=0$ for $|n|>18$. Starting at $n_0=25$, the seed and recurrence give $|H_{n+1}^{(1)}|/|H_n^{(1)}|>20$. Hence both signs of the squared tail cost at most $2\cdot87^2/(25|H_{25}^{(1)}(a)|^2(1-1/400))<10^{-28}$. The finite-direction and persistence arguments used for (5) apply to (7).
+
+For sharpness at the original radius, start the dyadic correction at order $m=5$ and then vary both outgoing coefficients $b_{\pm m}$ by $t p_m$. Let $b^c$ denote this dyadically selected trace reference before the last adjustment. The optical polynomial becomes
+
+\[
+ O(b^c)+2t\{1+2\Re(\overline{b^c_m}p_m)\}+2t^2 .
+\]
+
+Its signs at $t=\pm1/32$ are opposite. Interval bounds on the tilted work throughout that interval give $E<-1$. Namely, if $Y=H^{(1)}_m(a)p_m$, the linear term in $E$ is $2t\Re(\overline Y\ell_m)$ and the quadratic coefficient is
+
+\[
+ 2\left[\Big(D_m+\frac{b_h^2}{4}(D_{m-1}+D_{m+1})\Big)|Y|^2
+ -(1+b_h^2/2)\Re(\overline Y\Gamma_mY)\right],\qquad b_h=2a/25.
+\]
+
+This follows by directly multiplying the two isolated modes by $1+b_h\cos\theta$. For the independent common-rim check start instead at $m=7$, use $Y=T(H_m^{(1)}p_m)$ and the transformed conormal, and vary $|t|\leq1/16384$. The same sign check and quadratic evaluation give $E<-1/200$. The intermediate value theorem selects an exactly optical parameter in each case; the perturbed columns preserve all lower angular readings exactly.
