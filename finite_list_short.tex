@@ -2459,4 +2459,84 @@ Their ratio therefore extends to a positive continuous function on the
 circle. Taking its extrema over the finitely many pairs gives \(c,C\).
 \end{proof}
 
+\clearpage
+\section{Why a common disk can rule out a third candidate}
+\label{sec:common-disk-two}
+
+Suppose three proposed planar obstacles all fit in the same disk.
+The comparison tree puts two disjoint chambers inside that disk,
+both in the field of a single matching obstacle. Indeed every point
+outside the disk already belongs to the unbounded common exterior at the
+root of the tree, and every material component used for a replacement
+also lies in the disk. Each chamber needs three Dirichlet modes.
+What happens when the disk first acquires its sixth mode?
+
+\begin{corollary}
+There is a constant \(\eta>0\) such that any fixed disk of radius
+\((j_{0,2}+\eta)/k\) contains at most two candidates for a given
+one-wave pattern. Here \(j_{0,2}=5.520078\ldots\) is the second
+positive zero of \(J_0\). This bounds the full list if the disk is
+known to contain every candidate.
+\end{corollary}
+
+\begin{proof}
+Scale the enclosing disk to the unit disk \(B\). At its sixth
+Dirichlet eigenvalue \(\mu=j_{0,2}^2\), the eigenfunction \(\phi\)
+is radial and simple. Its one interior zero circle divides \(B\)
+into a central disk and an annulus.
+
+If the assertion failed, two disjoint chambers could each supply
+three orthonormal real modes with energies at most \(\mu+o(1)\).
+Extend them by zero in \(B\). Pass to strong \(L^2\) and weak \(H^1_0\)
+limits. The six limiting modes remain orthonormal. Modes from different
+chambers still have disjoint supports up to sets of measure zero.
+Every linear combination has Rayleigh quotient at most \(\mu\), by
+weak lower semicontinuity applied to that combination.
+
+Some combination is orthogonal to the first five disk modes, so it
+must equal \(\phi\) after rescaling. Write it as \(f_1+f_2\), grouping
+the contributions of the two chambers. On each side of the zero
+circle, \(f_1/\phi\) takes only the values zero and one almost
+everywhere. It is locally Sobolev there, so its weak gradient vanishes
+and it is constant on each connected side. Each chamber's modes have
+positive mass and can only be supported where its own group supplies
+\(\phi\). Consequently one triple is supported in the central disk
+and the other in the annulus.
+
+Both regions have smooth boundaries, so the supported modes have
+Dirichlet trace zero on their region. On either region \(\phi\)
+has one sign, making \(\mu\) its simple ground-state eigenvalue.
+Only one independent mode there can have energy at most \(\mu\).
+This contradicts the triple and proves a positive gap.
+\end{proof}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+  \filldraw[fill=orange!15,draw=black!75] (0,0) circle (1.1);
+  \filldraw[fill=fieldblue!22,draw=fieldblue] (0,0) circle (.4792);
+  \node at (0,0) {\(+\)};
+  \node at (.79,0) {\(-\)};
+  \begin{scope}[shift={(2.35,-.32)},x=4.6cm,y=1.28cm]
+    \draw[->,black!65] (-.02,0) -- (1.11,0) node[right] {\(r/R\)};
+    \draw[->,black!65] (0,-.54) -- (0,1.15) node[above] {\(\phi(r)\)};
+    \draw[fieldblue,thick] plot[smooth] coordinates {
+      (0,1) (.05,.981) (.10,.925) (.15,.836) (.20,.718) (.25,.578)
+      (.30,.423) (.35,.263) (.40,.106) (.45,-.040) (.50,-.168)
+      (.55,-.272) (.60,-.347) (.65,-.391) (.70,-.403) (.75,-.384)
+      (.80,-.339) (.85,-.272) (.90,-.188) (.95,-.095) (1,0)};
+    \fill[fieldblue] (.43565,0) circle (1.4pt);
+    \node[above right,font=\footnotesize] at (.43565,0) {zero circle};
+    \node[above,font=\footnotesize] at (1,0) {\(1\)};
+  \end{scope}
+\end{tikzpicture}
+\caption{The sixth disk mode, \(\phi(r)=J_0(j_{0,2}r/R)\), changes sign
+once between the center and the rim. Its zero circle lies at
+\(r/R=j_{0,1}/j_{0,2}\simeq0.436\).}
+\end{figure}
+
+The size of \(\eta\) remains unknown. For comparison, the radius
+\(2.368/k\) earlier in the paper bounds only the true obstacle.
+There, rivals anywhere in the plane count toward the list.
+
 \end{document}
