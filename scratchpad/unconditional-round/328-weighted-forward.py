@@ -199,7 +199,10 @@ def verify_weighted(box,rr,chart,nsub):
                 # Q(v+u) = Q(v) + 2 g.u + Q(u), Q(u) >= .01 ||u||^2.
                 gn=product(tr(grad[low]),grad[low])
                 result=cost-const(remote)-100*(gn+const(remote))
-                bound=min(bound,result.lo.item())
+                endpoint=result.lo.item()
+                if not np.isfinite(endpoint):
+                    raise ArithmeticError("nonfinite weighted lower bound")
+                bound=min(bound,endpoint)
     return bound
 
 
