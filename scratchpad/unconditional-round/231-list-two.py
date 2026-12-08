@@ -59,7 +59,7 @@ def panels():
     return pieces
 
 
-def check_piece(task):
+def check_piece(task, final_scale=F(1), prior_enclosure=False):
     level, face, left, right = task
     previous.RADIUS = RADIUS
     previous.configure(True)
@@ -71,7 +71,16 @@ def check_piece(task):
         if direct or level == 0
         else previous.base.reflected(dilated_rows(DILATIONS[level - 1]))
     )
+    if direct and prior_enclosure:
+        # All faces at level 1 are certified before the final enclosure deduction.
+        outer = previous.base.reflected(dilated_rows(DILATIONS[1]))
     guards = previous.cone_guards(rows, facet) + outer
+    if level >= 2 and final_scale != 1:
+        # Uniform dilation preserves the maximizing-face cone in the original guards.
+        nx, ny, height = facet
+        relaxed = F(height) * final_scale
+        assert F(float(relaxed)) == relaxed
+        facet = (nx, ny, float(relaxed))
     x, y = (0, 1) if face == 0 else (1, 0)
     if left is not None:
         guards.append((-x, -y, -left + 2**-20))
@@ -84,9 +93,11 @@ def check_piece(task):
     )
     assert levels and levels[-1][-1] == "0"
     boxes = sum(int(row[1]) for row in levels)
+    guard_description = f", prior enclosure {DILATIONS[1]}" if direct and prior_enclosure else ""
+    scale_description = f", final scale {final_scale}" if level >= 2 and final_scale != 1 else ""
     print(
         f"stage {level}, face {face}, strip {(left, right)}, "
-        f"{boxes} boxes, depth {levels[-1][0]}",
+        f"{boxes} boxes, depth {levels[-1][0]}{guard_description}{scale_description}",
         flush=True,
     )
     return boxes

@@ -14,9 +14,11 @@ To replay the four-candidate proof from the repository root, run
 OPENBLAS_NUM_THREADS=1 uv run --offline --no-project --with-requirements requirements.txt python -IB scratchpad/unconditional-round/325-list-two.py --four-candidates --jobs 12
 ```
 
-The verifier also accepts a panel index from 0 through 98. Omitting both options requests every stage for the undilated polygon.
+The verifier also accepts a panel index from 0 through 98. Omitting both options requests every stage for the undilated polygon. Add `--relax-final` to test the final supporting lines on \((513/512)Q\). The preliminary supports and the cones selecting the outermost face are the same. A pass on the undilated final support automatically covers its relaxed version.
 
-At the review checkpoint, 75 of its 99 panels had passed on 670,796 boxes. All 34 panels for the first two dilations had passed. The final enclosure still needed indices 34–40, 59–64, 68–76, 85 and 97 at their original face heights. A five-mode count for the proposed polygon alone cannot certify the two-candidate endpoint.
+At the next review, 89 of the 99 panels had passed at the original heights, including all 34 panels for the first two dilations. Ten remained at the original heights, indices 37–40, 59–62, 85 and 97. Three of those ten had passed for the slightly larger enclosure \((513/512)Q\), leaving seven there. The five-mode spectral count for the proposed enclosure only gives a two-candidate endpoint once all its wall tests hold.
+
+For panels 85 and 97 the optional `--prior-enclosure` uses the already verified \((33/32)Q\) to restrict the final contact search. It can be combined with `--relax-final`. For example, on panel 85 this reduces the allowed contact area from about 2.04 to 0.082 in scaled units.
 
 ## Six modes and a second prescribed direction
 

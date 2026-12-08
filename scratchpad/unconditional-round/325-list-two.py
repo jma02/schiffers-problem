@@ -4,6 +4,7 @@ import sys
 from argparse import ArgumentParser
 from concurrent.futures import ProcessPoolExecutor
 from fractions import Fraction
+from functools import partial
 from importlib import import_module
 from pathlib import Path
 
@@ -25,7 +26,8 @@ def check_spectrum(scale):
         assert height > 0
         assert height**2 > wall.RADIUS**2 * (Fraction(x)**2 + Fraction(y)**2)
     counts, cells = wall.spectrum.count(wall.FACETS, Fraction(1, 18), scale**2)
-    expected = {Fraction(1): [3, 2], Fraction(33, 32): [4, 2], Fraction(9, 8): [5, 3]}
+    expected = {Fraction(1): [3, 2], Fraction(513, 512): [3, 2],
+                Fraction(33, 32): [4, 2], Fraction(9, 8): [5, 3]}
     assert (counts, cells) == (expected[scale], 18313)
     print(f"Scale {scale}, {cells} upper-half cells, even/odd upper counts {counts}.", flush=True)
 
@@ -37,13 +39,22 @@ if __name__ == "__main__":
     subset.add_argument("--panel", type=int, choices=range(99), metavar="0..98")
     subset.add_argument("--four-candidates", action="store_true")
     subset.add_argument("--six-modes", action="store_true")
+    parser.add_argument("--relax-final", action="store_true",
+                        help="allow a uniform factor 513/512 on the final enclosure")
+    parser.add_argument("--prior-enclosure", action="store_true",
+                        help="restrict the stage-3 contact tests to the certified stage-1 enclosure")
     options = parser.parse_args()
     if options.jobs < 1:
         parser.error("--jobs must be positive")
+    if options.relax_final and (options.six_modes or options.four_candidates):
+        parser.error("--relax-final applies only to final wall panels or the full calculation")
     panels = wall.panels()
     assert len(set(panels)) == len(panels) == 99
+    final_scale = Fraction(513, 512) if options.relax_final else Fraction(1)
+    check_panel = partial(wall.check_piece, final_scale=final_scale,
+                          prior_enclosure=options.prior_enclosure)
     if options.panel is None:
-        scale = Fraction(1)
+        scale = final_scale
         if options.four_candidates:
             panels = [task for task in panels if task[0] == 0]
             assert len(panels) == 15
@@ -55,9 +66,9 @@ if __name__ == "__main__":
         with ProcessPoolExecutor(options.jobs) as pool:
             guards = pool.submit(check_guards)
             spectrum = pool.submit(check_spectrum, scale)
-            boxes = sum(pool.map(wall.check_piece, panels))
+            boxes = sum(pool.map(check_panel, panels))
             guards.result()
             spectrum.result()
         print(f"All {len(panels)} selected panels passed on {boxes} polar boxes.", flush=True)
     else:
-        wall.check_piece(panels[options.panel])
+        check_panel(panels[options.panel])
