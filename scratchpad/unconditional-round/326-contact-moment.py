@@ -42,16 +42,16 @@ def flat_column(row):
             (curvature*value[0] - pressure*second[0])/det, *free]
 
 
-def work(row):
-    a = F(row["a"])
-    assert a*KAPPA < F(12, 5)
-    assert TILT**2 <= (KAPPA**2 - 1)*(1-a*TILT)**2
+def work(row, reporting_radius=None, kappa=KAPPA, reject_below=-20):
+    a = F(row["a"]) if reporting_radius is None else reporting_radius
+    assert a*kappa < F(12, 5)
+    assert TILT**2 <= (kappa**2 - 1)*(1-a*TILT)**2
     amplitudes = flat_column(row)
     assert len(amplitudes) < CUTOFF
     rows = w.trace.bessel_rows(a, CUTOFF + 2)
     regular = [source.bounds(j) for j, _ in rows]
     outgoing = [Cx(j, source.bounds(y)) for j, (_, y) in zip(regular, rows)]
-    empty = [source.bounds(w.trace.j_interval(n, a*KAPPA)) for n in range(CUTOFF + 2)]
+    empty = [source.bounds(w.trace.j_interval(n, a*kappa)) for n in range(CUTOFF + 2)]
     f, g = [], []
     for n in range(CUTOFF + 2):
         regular_d = -regular[1] if n == 0 else (regular[n - 1] - regular[n + 1])*0.5
@@ -67,19 +67,33 @@ def work(row):
     for n in range(CUTOFF + 1):
         hf = f[n] + half_tilt*(f[abs(n-1)] + f[n+1])
         hg = g[n] + half_tilt*(g[abs(n-1)] + g[n+1])
-        dn = const(n/a) - const(KAPPA)*empty[n+1]/empty[n]
+        dn = const(n/a) - const(kappa)*empty[n+1]/empty[n]
         total += (1 if n == 0 else 2)*(hf*hg - dn*hf.sqr())
 
     # The text bounds D_n >= 0 and the incident pressure and conormal tails.
-    x = a*KAPPA
+    x = a*kappa
     assert x**2/(2*(CUTOFF+2)*(1-x**2/(4*(CUTOFF+2)))) < 1
     leading = (a/2)**(CUTOFF-1)/factorial(CUTOFF-1)
     tail = 50*(1+a*TILT)**2*leading**2/(1-(a/(2*CUTOFF))**2)
     assert tail < F(1, 10**25)
     bound = total + const(tail)
-    assert bound.hi < -20
+    assert bound.hi < reject_below
     reported = ceil(F(float(bound.hi))*10**6)
     print(f"a={a}, clock (3,5), weighted rim work / circumference <= {reported / 10**6:.6f}")
+
+
+def high_order_bound():
+    a, order = F(296,125), 17
+    modes = w.trace.bessel_rows(a, order)
+    previous = w.trace.abs2_bounds(modes[order-1])[1]
+    current = w.trace.abs2_bounds(modes[order])[0]
+    assert a*a*previous < current/30 and 2*order-1 >= a*a
+    b = a/20
+    sqrt_upper = F(18,17)
+    assert sqrt_upper**2 > 1+F(2,order)
+    c = 1-F(2,order)-(2*b+b*b)*(1+F(2,order))*sqrt_upper
+    assert c > F(7,12)
+    print("At 2.368, the order-17 quadratic-tail coefficient exceeds 7/12.")
 
 
 if __name__ == "__main__":
@@ -89,3 +103,4 @@ if __name__ == "__main__":
     for row in data:
         source.check(row)
         work(row)
+    high_order_bound()

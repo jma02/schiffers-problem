@@ -45,8 +45,9 @@ def check_projection():
     assert 12 * (47 * eps + 40 * F(9, 4000)) < F(6, 5)
 
 
-def check_band():
-    b, r = F(119, 50), F(5, 2)
+def check_band(b=F(119, 50)):
+    r = F(5, 2)
+    assert b <= F(119, 50)
     boxes = trace.bessel_rows(b, 1)
     assert trace.j_interval(0, b)[0] > F(1, 100)
     assert trace.j_interval(1, b)[0] > F(2, 5)

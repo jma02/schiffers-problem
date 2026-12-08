@@ -122,4 +122,114 @@ Return to a real clock $(f,g)$, write $Hf$ for its empty-disk Helmholtz lift at 
 
 For the proof take the two zero-rim vectors $u-Hf$ and $\phi u-H(\phi f)$. Their Gram matrix in the positive Dirichlet form $Q_k$ has diagonal entries $D$ and $\int_{\partial B}\phi^2fg-\langle\phi f,\Lambda(\phi f)\rangle+\int_B|\nabla\phi|^2u^2$. Their mixed entry is $\int_{\partial B}\phi f(g-\Lambda f)$ by the weak equation and orthogonality to empty lifts. The spectral gap bounds $\|u-Hf\|_{L^2(B)}\leq\sqrt{D/\delta}$. Substituting the resulting mass bound in the Gram determinant proves (3). With $\phi=x_j$ the measured part of (3) again uses Fourier orders separated by at most two.
 
-Either test can be added as a quadratic multiplier at a proposed support point together with the three contact rows and the optical identity. Concluding a uniform contact exclusion requires a verified positive lower bound for the completed quadratic form on the whole position and curvature panel, including angular tails. Off-diagonal couplings in the finite-band choices must be included in that lower bound.
+## A high-order bound for optimizing over unknown outgoing columns
+
+For the real affine tilt there is a direct bound on the infinite quadratic tail. Use the two real clock components of the complex total trace. On each order let $K$ be the same positive-definite real $2\times2$ clock matrix, set $d=\sqrt{\operatorname{cond}(K)}$, and write $\|v\|_K^2=v^*Kv$. Equip the real sine/cosine coefficients with Parseval weights, or use the unitary Fourier coefficients of both clock components. The homogeneous exterior conormal acts by the real matrix $\Gamma_n$ of complex multiplication by $k(H^{(1)}_n)'(ka)/H^{(1)}_n(ka)$ on each real angular harmonic. The prescribed incident plane contributes a separate linear forcing.
+
+Suppose $V$ has only Fourier orders $|n|\geq M$, where $M\geq3$. A single sufficient Hankel seed and an arithmetic condition are
+
+\[
+ ka\,|H^{(1)}_{M-1}(ka)/H^{(1)}_M(ka)|\leq1,\qquad 2M-1\geq(ka)^2 .
+\]
+
+The three-term recurrence propagates the first bound to all higher orders. The derivative recurrence then gives $\|a\Gamma_n+|n|I\|_K\leq d$. For $h=1+t\cdot x$, put $b=a|t|$, $p=2b+b^2$, and
+
+\[
+ c=1-d/M-p(1+d/M)\sqrt{1+2/M}.
+\]
+
+If $c>0$ and the empty normal eigenvalues at $\kappa$ are nonnegative from order $M-1$ onward, then the homogeneous high-order part of minus the weighted work is at least
+
+\[
+ \langle hV,\Lambda_{B,\kappa}hV\rangle_K
+       -\Re\langle h^2V,\Gamma V\rangle_K
+ \ \geq\ \frac{c}{a}\sum_{|n|\geq M}|n|\,\|V_n\|_K^2.                 \tag{4}
+\]
+
+Use normalized arclength in these pairings. The first term is nonnegative by the single-order bandwidth of $h$. For the unweighted second term the derivative estimate gives the lower factor $1-d/M$. The sum of the absolute Fourier coefficients of $h^2-1$ is at most $p$. Each shift is at most two orders. On the tail, its pairing with $\Gamma V$ costs at most $(1+d/M)\sqrt{1+2/M}$ times the weighted squared norm divided by $a$: apply Cauchy–Schwarz after scaling coefficient $n$ by $\sqrt{|n|}$, using $|m|/|n|\leq1+2/M$ for paired nonzero orders. This proves (4).
+
+The mixed quadratic entries connecting the retained and omitted modes occur only within two orders of the cutoff, so they can be computed from the exact band matrices. More explicitly, if the remaining real linear functional of each omitted coefficient is $\Re(L_n^*V_n)$, completing squares in (4) subtracts at most $a\sum_{|n|\geq M}\|L_n\|_{K^{-1}}^2/(4c|n|)$. This includes the mixed quadratic entries when the retained coefficients are held fixed. A nonnegative optical multiplier adds a positive semidefinite homogeneous quadratic tail. The incident forcing and the additional contact readings enter the remaining linear-tail sum. A uniform wall certificate still requires verified values of that sum, the finite completed form and its lower bound over position and curvature.
+
+At $ka=296/125$, $k=1$, take $M=17$, $\operatorname{cond}(K)\leq4$ and $|t|\leq1/20$. The verifier checks the squared Hankel seed is below $1/30$ and the coefficient $c$ in (4) exceeds $7/12$, using $\sqrt{1+2/17}<18/17$. The empty normal eigenvalues are positive in these orders for $\kappa a<2.40$ by the alternating-series argument above.
+
+## Thirteen measured coefficients suffice at the original radii
+
+Let $a$ be one of the three tabulated native radii, let $b_n^*$ be its corresponding flat-contact column, and normalize outgoing coefficients by $\sum_{n\in\mathbb Z} b_n H^{(1)}_{|n|}(r)e^{in\theta}$. Retain $h=1+(2/25)x_1$ and $\kappa=628/625$. Every outgoing completion satisfying
+
+\[
+  \sum_{|n|\leq6}(1+|n|)\,|H^{(1)}_{|n|}(a)(b_n-b_n^*)|^2
+            \leq (1/1024)^2                                       \tag{5}
+\]
+
+and having an $H^{1/2}$ rim trace gives **full-complex tilted work less than $-7/100$ per unit circumference**. Thus no sound-soft native obstacle fitting the closed disk gives far-field coefficients in (5). There are thirteen complex readings and no condition on the remaining measured coefficients. If only orders $|n|\leq5$ are fixed, there is at each radius a finite outgoing completion with work greater than one. The cutoff in (5) is sharp for this single scalar inequality at these three centers. [Complete verifier](326-contact-cylinder.py)
+
+Let $D=\Lambda_{B,\kappa}$, $\Gamma_n=(H^{(1)}_{|n|})'(a)/H^{(1)}_{|n|}(a)$ and $H$ denote multiplication by $h$. Define the opposite of the normalized full-complex work by $E(F,G)=\langle HF,DHF\rangle-\Re\langle H^2 F,G\rangle$. Outgoing differences satisfy $\Delta G=\Gamma\Delta F$. For any reference $(F_c,G_c)$ set
+
+\[
+ \ell=2HDH F_c-H^2G_c-\Gamma^* H^2F_c,\qquad
+ A(X,Y)=\langle HX,DHY\rangle-\langle H^2X,\Gamma Y\rangle .
+\]
+
+If $F=F_c+W$, then $E(F,G)=E(F_c,G_c)+\Re\langle W,\ell\rangle+\Re A(W,W)$. To choose a useful reference, the verifier adds a symmetric dyadic trace correction to orders $7,\ldots,18$ of the original column and adds its exact outgoing conormal. An approximate stationary-point solve selects these dyadic numbers. All bounds below are subsequently checked by outward interval arithmetic over the original optical-root interval. This correction preserves (5).
+
+Set $M=7$ and $\|W\|_*^2=\sum(1+|n|)|W_n|^2$. Split $W=L+V$ into orders $|n|<M$ and $|n|\geq M$, and put $v^2=\sum_{|n|\geq M}|n||V_n|^2$. The verifier obtains
+
+\[
+ E(F_c,G_c)>13/100,\quad
+ \sum_{|n|<M}\frac{|\ell_n|^2}{1+|n|}<20^2,\quad
+ \sum_{|n|\geq M}\frac{|\ell_n|^2}{|n|}<10^{-6},\quad c>1/3.
+\]
+
+Here $c$ is the coefficient from (4) with $K=I$. For every order, $|D_n|,|\Gamma_n|\leq16(1+|n|)$. Low orders are directly enclosed, and the two recurrences used in (4) give these bounds above the cutoff. Multiplying by $h$ has $\|\cdot\|_*$ operator norm at most $1+\sqrt2(2a/25)$ by the two Fourier shifts, whose norms are at most $\sqrt2$. Its square is below two. Therefore $|A(X,Y)|\leq64\|X\|_*\|Y\|_*$. Since $\|V\|_*\leq\sqrt{8/7}\,v$, the mixed terms cost at most $140\|L\|_*v$. With $\delta=1/1024$, (4) and completion of one square now give
+
+\[
+ E(F,G)\geq \frac{13}{100}-20\delta-64\delta^2
+          -\frac{a}{4c}\left(\frac1{1000}+140\delta\right)^2
+       >\frac7{100}.
+\]
+
+The infinite reference tails in these scalar bounds are explicit. For $n\geq25$ every term in $\ell_n$ uses only the incident plane, and the conormal estimates above give
+
+\[
+ |\ell_n|\leq(1+2a/25)^2\!\left[L_{n-3}+
+                      3(n+1)L_{n-2}/a\right] <6L_{n-3}.
+\]
+
+Both signs of the single-order energy have absolute value at most $3L_{n-3}^2$ per signed index by $|D_n|\leq n/a$ and the pressure and conormal tail bounds. Thus $72L_{22}^2/(1-(a/46)^2)<10^{-28}$ bounds the discarded squared dual norm and the absolute discarded work separately. For the sharpness check one allows a dyadic trace correction already from order six through order eighteen. It preserves the eleven readings $|n|\leq5$, and direct interval evaluation gives $E<-1$. This completion tests the scalar work condition alone.
+
+If the obstacle touches its reporting circle, apply the exclusion on a radius decreasing to $a$ from above. All interval inequalities establishing the positive $7/100$ margin have strict slack and depend continuously on the reporting radius near $a$. This includes the finite Bessel values, the tail bounds, and the low-coefficient norm for any fixed column. The same dyadic reference corrections in trace coordinates work throughout a sufficiently small interval. Even at the closed boundary of (5) one can increase $\delta$ slightly in the last square-completion estimate. A slightly larger free rim therefore gives the same contradiction without taking a trace on the obstacle contact set.
+
+### Fifteen coefficients at a common reporting radius of 2.31
+
+At $b=231/100$ use the same three outgoing columns as separate centers. Set $h=1+(2/25)x_1$, $\kappa=201/200$, and
+
+\[
+ T(x+iy)=\tfrac18\big[(3x+5y)+\tfrac i2(-5x+3y)\big].
+\]
+
+For each center the tilted work of $TU$, divided by circumference, is less than $-1/100$ whenever
+
+\[
+ \sum_{|n|\leq7}(1+|n|)|H^{(1)}_{|n|}(b)(b_n-b_n^*)|^2
+                         \leq (1/4096)^2.                           \tag{6}
+\]
+
+This excludes all natives in the closed disk of radius $2.31$. The fifteen readings leave every higher coefficient free. At each center a finite outgoing completion preserving just $|n|\leq6$ gives the same work greater than $1/100$. [Original- and common-rim interval checks](326-contact-cylinder.py)
+
+To reproduce the proof use real sine and cosine angular harmonics; each coefficient is a two-vector of physical clock components. In the transformed coordinates the homogeneous conormal acts by
+
+\[
+  T\Gamma_n T^{-1}
+    =\begin{pmatrix}\Re\Gamma_n&-2\Im\Gamma_n\\
+             (\Im\Gamma_n)/2&\Re\Gamma_n\end{pmatrix}.
+\]
+
+Apply the preceding proof to these transformed traces, using the transpose in the gradient, $M=8$ and $d=2$ in (4). Parseval gives $\|TL\|_*\leq(\sqrt{34}/8)\|L\|_*\leq\|L\|_*$, so (6) controls the transformed low norm even for nonsymmetric competitors. The reference is even. Its sine gradient vanishes, and the high-order bound covers both sine and cosine perturbations. The new verified constants are
+
+\[
+ E(F_c,G_c)>21/1000,\qquad c>1/6,\qquad
+ \|\ell_{\rm low}\|_{*'}<20,\qquad
+ \left(\sum_{|n|\geq8}|\ell_n|^2/|n|\right)^{1/2}<1/1000 .
+\]
+
+Here $\|\cdot\|_{*'}$ is the dual of $\|\cdot\|_*$. The reference-tail calculation uses $|T\Gamma_nT^{-1}|\leq2(n+1)/b$ on high indices. The gradient bound there becomes $(1+2b/25)^2[L_{n-3}+4(n+1)L_{n-2}/b]<6L_{n-3}$, with $L_n=(b/2)^n/n!$. Substituting $\delta=1/4096$ in the same completed square yields $E>1/100$. Interval evaluation of an independent correction starting at order seven gives the sharpness example. Every conormal in the construction is calculated from the original complex outgoing wave.
