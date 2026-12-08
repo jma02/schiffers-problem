@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1040" height="434" viewBox="0 0 1040 434" role="img"
+     aria-labelledby="figure-title figure-description">
+  <title id="figure-title">Two annular obstacles with opposite gates</title>
+  <desc id="figure-description">Three planar cross sections, with positive x to the right.
+    The blue obstacle K plus has a gap on the right. The orange obstacle K minus is its
+    half-turn and has a gap on the left. Each gap connects the central disk to the
+    exterior of that obstacle. Superposing both obstacles closes both gaps, trapping
+    the central fluid disk P. The blue obstacle owns the left outer boundary and the
+    orange obstacle owns the right one. Open circles mark their two transverse
+    switches at the top and bottom. The drawing is schematic and shows the geometry
+    before the tuning deformation.</desc>
+  <defs>
+    <!-- Positive x is right. The common inner circle has radius 84.
+         At (0,+/-108) the two rotated outer curves have opposite slopes. -->
+    <path id="right-gate" d="
+      M 98.5,-32
+      C 85.4,-74 45,-103.5 0,-108
+      C -58,-113.8 -120,-66 -120,-3
+      L -120,3
+      C -120,66 -58,113.8 0,108
+      C 45,103.5 85.4,74 98.5,32
+      C 99.4,29.1 98.6,26.8 95.8,25.9
+      L 87.9,23.3
+      C 84.8,22.3 81.2,21.9 80,25.612497
+      A 84,84 0 1 1 80,-25.612497
+      C 81.2,-21.9 84.8,-22.3 87.9,-23.3
+      L 95.8,-25.9
+      C 98.6,-26.8 99.4,-29.1 98.5,-32 Z"/>
+    <clipPath id="plus-footprint" clipPathUnits="userSpaceOnUse">
+      <use xlink:href="#right-gate"/>
+    </clipPath>
+    <style>
+      text { font-family: 'DejaVu Sans', sans-serif; fill: #172e3a; }
+      .heading { font-size: 27px; font-weight: 600; }
+      .panel { font-size: 19px; font-weight: 600; }
+      .caption { font-size: 16px; }
+      .key { font-size: 15px; }
+      .note { font-size: 14px; fill: #46565d; }
+      .plus { fill: #85bed1; stroke: #23657e; }
+      .minus { fill: #f2b080; stroke: #a95227; }
+      .edge { stroke-width: 1.6; stroke-linejoin: round; }
+      .switch { fill: white; stroke: #172e3a; stroke-width: 2.3; }
+    </style>
+  </defs>
+  <rect width="1040" height="434" fill="white"/>
+  <text x="34" y="40" class="heading">Two annular obstacles with opposite gates</text>
+  <g text-anchor="middle" class="panel">
+    <text x="171" y="82">Obstacle K₊</text>
+    <text x="513" y="82">Obstacle K₋</text>
+    <text x="853" y="82">Superposed obstacles</text>
+  </g>
+  <g transform="translate(171 210)">
+    <use xlink:href="#right-gate" class="plus edge"/>
+  </g>
+  <g transform="translate(513 210) rotate(180)">
+    <use xlink:href="#right-gate" class="minus edge"/>
+  </g>
+  <g transform="translate(853 210)">
+    <circle r="84" fill="#edf3eb"/>
+    <use xlink:href="#right-gate" class="plus" stroke-width="0"/>
+    <use xlink:href="#right-gate" transform="rotate(180)" class="minus" stroke-width="0"/>
+    <g clip-path="url(#plus-footprint)">
+      <use xlink:href="#right-gate" transform="rotate(180)" fill="#829098"/>
+    </g>
+    <use xlink:href="#right-gate" fill="none" stroke="#23657e" class="edge"/>
+    <use xlink:href="#right-gate" transform="rotate(180)" fill="none" stroke="#a95227" class="edge"/>
+    <circle cy="-108" r="5.4" class="switch"/>
+    <circle cy="108" r="5.4" class="switch"/>
+    <text y="-1" text-anchor="middle" class="caption">Trapped fluid</text>
+    <text y="21" text-anchor="middle" class="caption">disk <tspan font-family="DejaVu Serif, serif" font-style="italic">P</tspan></text>
+  </g>
+  <g text-anchor="middle" class="caption">
+    <text x="171" y="348">Gate at positive x</text>
+    <text x="513" y="348">Gate at negative x</text>
+    <text x="853" y="348">Both gates closed by the other wall</text>
+  </g>
+  <g class="key">
+    <rect x="34" y="373" width="19" height="12" rx="1" class="plus"/>
+    <text x="62" y="385">K₊ only</text>
+    <rect x="162" y="373" width="19" height="12" rx="1" class="minus"/>
+    <text x="190" y="385">K₋ only</text>
+    <rect x="289" y="373" width="19" height="12" rx="1" fill="#829098"/>
+    <text x="317" y="385">Overlapping material</text>
+    <circle cx="526" cy="379" r="5.4" class="switch"/>
+    <text x="540" y="385">Outer-boundary switch</text>
+  </g>
+  <text x="34" y="416" class="note">Before the tuning deformation. Wall thickness, gate widths and crossing angles are exaggerated.</text>
+</svg>
