@@ -1271,8 +1271,8 @@ the limit. Both are strictly below \(0.983\).
 \section{What a supporting line tells us about a rival}\label{sec:polygon}
 
 \begin{corollary}[One-wave uniqueness through \(kR=2.3005\)]\label{cor:polygon}
-Let a bounded planar sound-soft obstacle have one-sided Lipschitz boundary
-and connected exterior. If it fits in a closed disk of radius \(R\) with
+Let a compact planar sound-soft obstacle be the closure of its interior
+and have connected exterior. If it fits in a closed disk of radius \(R\) with
 \(kR\le4601/2000\), its exact complex far field for any one prescribed
 incident plane wave determines it among all such obstacles. Only the
 true obstacle has a size restriction. The same conclusion holds through
@@ -1282,6 +1282,8 @@ true obstacle has a size restriction. The same conclusion holds through
 \begin{proof}
 Measure length in units of \(1/k\), center the disk at zero and take the
 incident wave to be \(e^{ix}\). Suppose a rival gives the same pattern.
+We first give the argument for a Lipschitz wall.
+Appendix~\ref{sec:rough-plane} removes the wall regularity assumption.
 Slide a line toward it from infinity, with outward normal \(v\).
 At first contact the rival stays on the inner side of the line.
 We first give the calculation at \(kR=2.15\) and count the modes
@@ -2220,5 +2222,80 @@ zeros on the entire inner part of the path. On the far part, every
 wall crossing requires \(|w|=1\), and the earlier modulus count gives
 another \(O(A^2)\) roots. The proof, including the choice of direction,
 is in \texttt{239-quadratic-connected.md}.
+
+
+\clearpage
+\section{Recovering a solid with an arbitrary wall}\label{sec:rough-plane}
+
+A compact solid \(D=\overline{\interior D}\) with connected exterior
+can have cusps or infinitely many components. Use the variational
+sound-soft condition on such a solid. The total field \(W_D\),
+extended by zero through \(D\), is locally in \(H^1\), and its
+compact smooth cutoffs belong to \(H^1_0(E_D)\).
+A Dirichlet function vanishes on the excluded set except possibly
+on a set of zero \(H^1\) capacity, using its quasi-continuous
+representative. We call this vanishing \emph{quasi-everywhere}.
+The direct problem in this setting is described by
+\href{https://arxiv.org/html/2601.19456v2#S1}{Chandler-Wilde and Sadeghi}.
+
+\paragraph{Enclose the chamber in place of a rival.}
+Suppose \(kR\le2.3005\) and the true field has a bounded nonzero
+chamber \(C\). In units \(k=1\), apply the successive supporting
+barriers of Corollary~\ref{cor:polygon} to \(D\cup\overline C\).
+A contact that violates a barrier lies outside the true disk,
+where the pressure \(U\) is analytic. It vanishes at the contact
+point \(p\in\partial C\). If a real quadrature has nonzero gradient
+at \(p\), its local zero curve divides a small box into two sides.
+The other quadrature must vanish along that curve near \(p\).
+Otherwise the complex zero would be isolated and the punctured
+box would lie in \(C\), crossing the barrier. One whole open side
+of the curve belongs to \(C\), so the curve itself has the tangent
+and curvature required at a supporting wall. If both gradients
+vanish, the critical endpoint of the contact test applies directly.
+
+The coefficient estimates used only the variational energy identity
+on a disk, the radiation condition, and the trace on a free outer
+circle. The energy identity still follows by testing with a cutoff
+times the zero-extended field, and the limiting argument for a
+disk touching \(D\) is unchanged. Thus the same polygon contains \(C\).
+Its two real quadratures are Dirichlet functions on \(C\). Indeed
+a localized native field vanishes quasi-everywhere outside its
+open nonzero set. Restricting a Dirichlet function to an open
+component and extending it by zero preserves the Dirichlet
+condition, by approximation with compact smooth tests.
+The two quadratures and the strictly lower ground state would
+give three modes in the polygon, contradicting its certified
+two-mode count. The whole nonzero exterior is therefore connected.
+The same argument applies for the small right-hand extension of
+the radius in Corollary~\ref{cor:polygon}, shrinking \(\delta\) so
+that \(2.3005+\delta<j_{0,1}\).
+
+\paragraph{Why this identifies a rough solid.}
+Suppose \(K\) gives the same far field, and let \(G\) be the unbounded
+component of \(E_K\cap E_D\). The fields agree on \(G\). In each
+ball compactly inside \(E_D\), the field \(U1_G\) belongs locally
+to \(H^1\). To see this, localize \(W_K\) inside \(E_D\) and restrict
+to the component \(G\) of the common exterior, extending by zero.
+Where \(U\ne0\), division by \(U\) gives a characteristic function
+in \(H^1_{\rm loc}\). Its weak gradient vanishes, so it is constant
+on the connected nonzero exterior, and equals one near infinity.
+The remaining analytic zeros have area zero. Consequently
+\(W_D=W_K\) almost everywhere in \(E_D\), hence quasi-everywhere there.
+
+The difference \(V=W_K-W_D\) is supported in \(D\) and vanishes
+quasi-everywhere on \(K\). Test the rival equation with \(V\).
+On \(D\) the native field and its weak gradient vanish almost
+everywhere, while outside \(D\) the difference and its gradient
+vanish. It follows that
+\[
+                 \int |\nabla V|^2=k^2\int |V|^2 .
+\]
+A slightly larger disk than the true disk still has first
+Dirichlet eigenvalue above \(k^2\), so \(V=0\).
+The open balls where the common extended pressure vanishes
+almost everywhere have union \(\interior D\). Indeed no such
+ball can meet the connected exterior, by unique continuation.
+The closure of this union recovers \(D\), and the same description
+recovers \(K\) whenever \(K\) is the closure of its interior.
 
 \end{document}
