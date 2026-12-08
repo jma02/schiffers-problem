@@ -132,8 +132,9 @@ wave. Checking these restrictions together gives uniqueness
 for any planar solid contained in a closed disk of radius \(2.3006/k\)
 (Corollary~\ref{cor:polygon}). Since the wavelength is \(2\pi/k\),
 the largest such disk spans about \(0.732\) wavelengths across its diameter.
-For a disk of radius \(2.3675/k\), one wave still leaves at most two
-candidates (Appendix~\ref{sec:resonant-enclosure}). At every planar
+For a disk of radius \(2.368/k\), one wave leaves at most two candidates
+in the wall class defined below. Any other prescribed incident direction
+separates a possible pair (Appendix~\ref{sec:resonant-enclosure}). At every planar
 size the list also has a bound that can be given before measuring the
 pattern. For \(A=\max(1,kR)\), its base-two logarithm is
 \(O(A^5)\) (Corollary~\ref{cor:far-wall}). The number of
@@ -167,6 +168,11 @@ inclusion-minimal \(H\in\F(F)\) with \(b(H)\ge\lceil\log_2 L\rceil\).
 If it has \(L_c>0\) connected members, one of those members has at
 least \(L_c-1\) bounded chambers.
 \end{theorem}
+
+Here inclusion-minimal means that no other candidate is a proper subset
+of \(H\). For example, three candidates force at least two disjoint
+bounded chambers in the field of one candidate. This is what makes an
+upper bound on the number of chambers an upper bound on the list.
 
 \subsection*{Why should two candidates produce a bounded chamber?}
 Suppose, for a moment, that two matching solids \(K,W\) are strictly
@@ -244,7 +250,14 @@ with multiplicity.
 \subsection*{Relation to earlier work}
 The classical spectral argument bounds
 the number of directions at which a fixed pair of distinct obstacles can
-agree at a specified frequency \cite[Sec.~2]{CK}. Colton and Sleeman gave
+agree at a specified frequency \cite[Sec.~2]{CK}. Combined with
+Theorem~\ref{thm:main}, this gives a two-measurement conclusion at every
+size. For the measured first pattern there are finitely many pairs of
+candidates, each with finitely many directions of agreement. Any second
+direction outside their union distinguishes the entire list. In
+particular, every sufficiently small nonzero turn from the first
+direction works. The size of that turn can depend on the first pattern.
+Colton and Sleeman gave
 a sufficient number of illuminations for obstacles in an a priori enclosure
 \cite{CS}. Liu's almost-sure separation theorem fixes two distinct obstacles
 before varying the wave \cite[Theorem~2.1]{Liu}. Stefanov and Uhlmann
@@ -1740,7 +1753,7 @@ it would again require three modes.
 \Needspace{9\baselineskip}
 \section{How far away could a matching rival lie?}\label{sec:resonant-enclosure}
 
-\paragraph{At most two candidates through \(kR=2.3675\).}
+\paragraph{At most two candidates through \(kR=2.368\).}
 Three distinct candidates would give two disjoint chambers of a single
 field. Each chamber contributes three independent trial functions
 (Lemma~\ref{lem:cost}), so an enclosure with at most five modes through
@@ -1765,9 +1778,27 @@ The enlarged face changes which supporting line can touch the rival first
 in two small angular sectors. Checking those sectors and the remaining
 part of the oblique face encloses every rival. The new polygon still has
 at most five modes through one, by a count on 50,822 upper-half cells
-of width \(1/30\) (\texttt{329-enclosure.py}). This rules out a list of
-three. A single hidden chamber only requires three modes, so this argument
-still allows a second candidate.
+of width \(1/30\) (\texttt{329-enclosure.py}).
+
+At \(kR=2.368\), use two polygons. One has more room behind the true
+disk, the other more room in front of it. Each still holds at most five
+modes. Suppose the union of all candidates protruded from both polygons.
+Expand each polygon about the disk center until it encloses the union.
+For the first polygon the last point of contact must lie on its forward
+face. For the second it must lie on one of its rear oblique faces. Both
+supporting lines leave the true disk strictly on their inner side. The
+true field therefore reaches each contact from the unbounded common
+exterior and vanishes there with its tangential derivative. This holds
+even if different candidates supply the two points.
+
+The restrictions at the two contacts now act on the same outgoing
+Fourier coefficients of the true field. Using also the permitted
+curvature at the forward contact, the interval test excludes all
+72 pairs of contact regions. Hence one polygon contains the whole list,
+including its filled union. The two spectral counts give at most three
+even and two odd modes each, while a third candidate would need six
+(\texttt{329-enclosure-pair.py}). A second candidate would need only one
+hidden chamber, and its three modes would fit.
 
 A second candidate must also be too large to fit in \emph{any} disk of
 radius \(3.805/k\). Even if the true disk has radius \(2.37/k\), the
@@ -1794,13 +1825,13 @@ needs three (\texttt{231-list-two.py}, option \texttt{--opposite-supports}). Thu
 pair. The outward half-planes miss both solids and reach infinity, so
 both contacts can be read from the true exterior field.
 
-Through \(kR=2.3675\), any distinct second incident direction separates
+Through \(kR=2.368\), any distinct second incident direction separates
 the last pair, even one fixed before the experiment. The separation
 grows at least linearly with the angle for that pair. Indeed four
 independent real Dirichlet fields in a connected discrepancy would
 give a nonzero combination with vanishing value and gradient at one
 interior point. Its alternating nodal sectors meet at least three nodal
-domains, requiring two lower modes in addition to the four. The polygon
+domains, requiring two lower modes in addition to the four. The enclosing polygon
 has only five modes in all. Two distinct matching directions supply
 four such fields by taking both quadratures. A match whose first angular
 derivative also agrees supplies four by taking the total field and its

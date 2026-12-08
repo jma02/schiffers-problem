@@ -31,6 +31,8 @@ Add `--from-scratch` to recompute the coarse guards and every applicable inherit
 
 ## Three forward intervals at 2.368
 
+The joint wall test with a second polygon gives a complete two-candidate proof at this radius. The three intervals below are still obligations for confining the family in the first polygon alone. [Two-polygon proof](329-enclosure-pair.md)
+
 At true radius \(296/125\), use the upper face factors
 \[
 (1027/1024,\ 513/512,\ 513/512,\ 129/128,\ 513/512,\ 257/256,\ 1).

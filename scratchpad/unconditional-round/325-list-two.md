@@ -1,6 +1,10 @@
-# A four-candidate bound from one wave at true radius 2.368
+# At most two candidates from one wave at true radius 2.368
 
-Suppose a planar sound-soft obstacle fits in a disk of radius \(2.368/k\). Fix the wavenumber and incident plane wave. At most **four** compact one-sided \(C^{1,\mathrm{Dini}}\) obstacles with connected exterior give its full complex far field. At most three of them have connected material. The disk bounds only the true obstacle. Rivals can have any size and any number of material components.
+A planar sound-soft obstacle in a disk with \(kR\le296/125=2.368\) has at most **two** matching compact one-sided \(C^{1,\mathrm{Dini}}\) solids with connected exterior, for one fixed incident plane wave and its full complex far field. The radius bound applies only to the true obstacle. Rivals can have any size or number of material components. Two alternative five-mode polygons share the same preliminary enclosure. If neither contains the whole candidate family, two supporting contacts must occur for the same native wave. The joint pressure, tangency and curvature test excludes every such pair on 1,208 spatial product cells. [Full two-candidate proof and replay](329-enclosure-pair.md)
+
+## A preliminary four-candidate bound
+
+The first enclosure at this radius gives at most four candidates, including at most three with connected material.
 
 Scale to \(k=1\). Let \(Q\) be the seven-face polygon with reflected lower faces proposed in [the spectral margin calculation](315-list-two.md). Apply the radius-32 guard at the true radius \(296/125\). Starting inside that disk, two support tests give \(x<10.5\) and \(|y|<7\) on every candidate. These two checks close on 87,282 polar boxes. Then test the upper and axial faces of \((9/8)Q\), using the coarse rectangle and the cones where the corresponding face could realize the largest dilation about the origin. Reflection across the incident axis handles the lower faces. All 15 panels of this stage close, on 144,986 polar boxes through depth six. The disk itself lies inside every face. The maximum-dilation argument therefore places every matching obstacle inside \((9/8)Q\). [Support tests and cone argument](231-list-two.md)
 
