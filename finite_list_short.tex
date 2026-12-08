@@ -257,6 +257,10 @@ candidates, each with finitely many directions of agreement. Any second
 direction outside their union distinguishes the entire list. In
 particular, every sufficiently small nonzero turn from the first
 direction works. The size of that turn can depend on the first pattern.
+For small turns along a chosen circle, a single observation angle selected
+from the first list suffices. Two fixed observation angles also preserve the
+size of every pairwise pattern difference, up to list-dependent factors,
+throughout the rotation (Appendix~\ref{sec:second-receivers}).
 Colton and Sleeman gave
 a sufficient number of illuminations for obstacles in an a priori enclosure
 \cite{CS}. Liu's almost-sure separation theorem fixes two distinct obstacles
@@ -2397,6 +2401,62 @@ Thus, with \(L_0=0\),
  L_s \le O_s(A^{2s})+O_s(A^{5s-3})+O(A^4\log(2+A))L_{s-1}.
 \]
 Induction yields the asserted bound, beginning with \(L_1=O(A^2)\).
+\end{proof}
+
+\clearpage
+\section{How many receivers does the second wave need?}\label{sec:second-receivers}
+
+Keep the first measurement as in Theorem~\ref{thm:main}. Choose an open
+receiver aperture \(I\), however narrow. In the plane let the incident
+direction \(d\) vary around the circle. In higher dimensions choose any
+great circle of incident directions through the original direction \(d_1\).
+
+\begin{corollary}
+Two fixed observation directions \(\theta_1,\theta_2\in I\) and a complex
+weight \(a\) can be chosen from the first list with the following property.
+For every pair of candidates and every incident direction on the circle,
+write \(A(\hat x,d)\) for the difference of their predicted far fields.
+There are constants \(0<c\le C\), common to this list, such that
+\[
+ c\,\|A(\cdot,d)\|_{L^2(I)}
+ \le |A(\theta_1,d)+a A(\theta_2,d)|
+ \le C\,\|A(\cdot,d)\|_{L^2(I)} .
+\]
+For all sufficiently small nonzero turns from \(d_1\), the single
+reading at \(\theta_1\) distinguishes the whole list.
+\end{corollary}
+
+Thus the receivers can stay in place while the incoming wave turns.
+The lower bound preserves even a small difference between two patterns.
+Its constant depends on the candidates and the aperture.
+
+\begin{proof}
+Parameterize the incident circle by angle. For each pair the full
+patterns agree at only finitely many angles, by the fixed-pair spectral
+argument recalled in Section~1. At each such angle \(p\), take the first
+angular derivative of \(A\) that is nonzero as a receiver pattern,
+of order \(r_p\). It exists by real analyticity in incidence. That
+derivative is analytic in the observation direction too, so it is
+nonzero on a dense open subset of \(I\). Choose \(\theta_1\) in the
+intersection of these finitely many sets for the whole list. Then
+\(f(d)=A(\theta_1,d)\) has exactly order \(r_p\) at every agreement
+angle for its pair, including \(d_1\). This proves the single-reading
+assertion near \(d_1\).
+
+Each such \(f\) has only finitely many other zeros. At each of them
+the two full patterns differ. Choose \(\theta_2\) where all these
+finitely many differences are nonzero. Put \(g(d)=A(\theta_2,d)\).
+Where \(g\ne0\), cancellation of the weighted reading would require
+\(a=-f(d)/g(d)\). These ratios trace countably many smooth curve
+segments in the complex plane and hence cover zero area. At a true
+agreement angle at most one weight cancels the leading coefficient
+of \(f\). Choose \(a\) outside all the excluded values for every pair.
+
+The weighted reading now has precisely the full pattern's zeros and
+their orders. At a zero of order \(r_p\), divide both gaps by the
+\(r_p\)-th power of angular distance to \(p\). Both limits are positive.
+Their ratio therefore extends to a positive continuous function on the
+circle. Taking its extrema over the finitely many pairs gives \(c,C\).
 \end{proof}
 
 \end{document}
