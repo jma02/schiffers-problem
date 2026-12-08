@@ -32,6 +32,8 @@ The [partial manifest](323-native-progress.jsonl) saves 404 certified pieces. At
 
 Two axial rectangles remained open at 2.301 under the original subdivision limits. Their keys are \((-1,2,-1)\) and \((1,0,3)\). The first uncovered terminal box reported by the original verifier has rear outward coordinate interval \([37635,37643]/8192\) and ordinate interval \([273,274]/1024\). The forward box begins at \(X\), extends to \(102549707/16777216\), and has ordinate in \([100,101]/1024\). These are interval-check failures only. The Cartesian and fitted-wall sweeps were stopped after saving their completed pieces. **The full sufficient radius remains 2.3006.**
 
+The weighted rim calculation subsequently excluded contacts throughout that forward terminal box and the larger box obtained by doubling both side lengths from its lower-left corner. It covers the full range of wall curvatures and allows arbitrary higher angular coefficients. The surrounding forward rectangle and the rear rectangle still require full coverage. [Proof and replay](328-weighted-forward.md)
+
 The [replay](323-native-replay.py) audits unique keys, original wall partition and axial bounds, inherited checks, high-radius polar coverage and the merged Cartesian set. The first command reports completed versus required counts. The second recomputes only the accepted pieces at their own radii and compares their interval-check counts with the manifest. The earlier full 2.3006 verifier is independent of this partial record.
 
 ~~~sh
