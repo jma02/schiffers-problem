@@ -1,0 +1,60 @@
+% Our shared proof notebook. Write below "My notes" and save this file.
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.45em}
+\pagestyle{empty}
+
+\begin{document}
+{\LARGE\bfseries One plane wave, how many obstacles?\par}
+
+\section*{The experiment}
+Fix a dimension \(n\ge 2\), a wavenumber \(k>0\), and a unit incident
+direction \(d\). The wavelength is \(2\pi/k\). An obstacle \(D\) is a
+nonempty bounded solid equal to the closure of its interior. Its fluid
+exterior \(E_D=\mathbb R^n\setminus D\) is connected. The solid itself
+may have several pieces. We can take \(C^2\) walls for this discussion.
+The finite-list theorem also covers one-sided \(C^{1,\mathrm{Dini}}\) walls.
+
+The incoming wave is \(e^{ikx\cdot d}\). The total pressure \(U_D\) is
+the incoming wave plus the outgoing scattered wave \(u_D^s\). A
+sound-soft wall has zero total pressure.
+\[
+  U_D=e^{ikx\cdot d}+u_D^s,\qquad
+  (\Delta+k^2)U_D=0\ \text{in }E_D,\qquad U_D=0\ \text{on }\partial D.
+\]
+For each observation direction \(\hat x\), the far field \(F_D(\hat x)\)
+gives the amplitude and phase of the scattered wave at large distance
+after accounting for its known decay and travel phase. The experiment
+gives the entire function \(F_D\) for the one incoming direction \(d\).
+
+\section*{What we want to prove}
+Given an attainable pattern \(F\), how many obstacles could have
+produced it? Our goal is to prove
+\[
+  \#\{D:\ F_D(\hat x)=F(\hat x)\ \text{for every }\hat x\in S^{n-1}\}
+  <\infty .
+\]
+Whether this number must always equal one is the open uniqueness question.
+
+\section*{Our first proof paragraph}
+Suppose two candidates \(K\) and \(W\) give the same pattern and
+\(K\subset\operatorname{int} W\). Their outgoing scattered fields have
+the same far field, so Rellich's lemma gives equality outside a large
+ball. Unique continuation carries the equality throughout the connected
+exterior of \(W\). Approaching its wall from outside gives
+\[
+                   U_K\big|_{\partial W}=U_W\big|_{\partial W}=0.
+\]
+The wall of \(W\) lies in fluid when \(K\) is the obstacle, so \(U_K\)
+is continuous right across it.
+
+\textbf{Next sentence.} Pick a point \(x\) between the two walls with
+\(U_K(x)\ne 0\). Why must every path in the fluid from \(x\) to infinity
+pass through a point where \(U_K=0\)?
+
+\section*{My notes}
+% Type your thoughts on the blank line below. Plain text and \(math\) both work.
+
+\end{document}
