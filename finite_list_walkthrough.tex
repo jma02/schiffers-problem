@@ -1,0 +1,303 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,microtype,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[pdfauthor={},pdftitle={Why one plane wave leaves a finite list},
+  colorlinks=true,urlcolor=teal!50!black,linkcolor=teal!50!black]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.48em plus .05em minus .03em}
+\setlength{\abovedisplayskip}{.5em}
+\setlength{\belowdisplayskip}{.5em}
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\AF}{\mathcal A_F}
+\newcommand{\stephead}[1]{\medskip\textbf{#1}\par\nobreak}
+\definecolor{sea}{HTML}{226476}
+\definecolor{rock}{HTML}{DAD7D1}
+
+\begin{document}
+{\LARGE\bfseries Why one plane wave leaves a finite list\par}
+\smallskip
+{\large A walkthrough of the proof}
+
+Fix a wavenumber \(k>0\) and a direction \(d\) in dimension \(n\ge2\).
+Send in \(e^{ikd\cdot x}\) and record the complex far field \(F\) in every
+observation direction. A \emph{candidate} is a sound-soft solid that gives
+exactly this pattern. We allow any nonempty bounded solid equal to the
+closure of its interior, with connected exterior and one-sided
+\(C^{1,\mathrm{Dini}}\) walls. For a first reading, picture \(C^2\) walls.
+The solid can have several pieces.
+
+\stephead{What two candidates would mean}
+Imagine that a small candidate \(K\) lies strictly inside another candidate
+\(W\). Outside \(W\) their total fields agree. Since the wall of \(W\) has
+zero pressure, the field of \(K\) must vanish there too. Stand in the gap
+at a point \(x\) where the field of \(K\) is nonzero. Every path from \(x\)
+to infinity crosses the old wall of \(W\).
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
+  \draw[very thick,sea] (0,0) ellipse (2.15cm and .86cm);
+  \filldraw[fill=rock,draw=black!70] (-.8,.03) ellipse (.57cm and .38cm);
+  \node at (-.8,.03) {\(K\)};
+  \fill (.62,.12) circle (1.65pt) node[above] {\(x\)};
+  \draw[->,dashed] (.62,.12) to[bend right=11] (3.13,.12);
+  \node[anchor=west] at (3.17,.12) {toward infinity};
+  \draw[sea] (1.03,-.76) -- (1.43,-1.05) -- (2.1,-1.05);
+  \node[anchor=west,sea] at (2.13,-1.05) {\(\partial W\), where \(U_K=0\)};
+\end{tikzpicture}
+\end{center}
+
+A \emph{chamber} of \(D\) consists of all points reachable from a given
+point in its fluid along paths on which its complex total field \(U_D\)
+stays nonzero. The chamber of \(x\) in the picture is bounded. Further
+zeros in the gap could make it smaller. Write \(b(D)\) for the number of
+bounded chambers of \(D\).
+
+\stephead{The finite-list theorem}
+There are finitely many candidates. If there are \(L\), some
+inclusion-minimal candidate \(H\) satisfies
+\[
+                         b(H)\ \ge\ \lceil\log_2 L\rceil .
+\]
+Inclusion-minimal means that no candidate is a proper subset of \(H\).
+If \(L_c>0\) candidates are connected, one of those has at least \(L_c-1\)
+bounded chambers.
+
+For three candidates, the theorem promises two bounded chambers in the
+field of \emph{one} candidate. Comparing pairs separately might give a
+chamber in one field and a second chamber in another. Those two chambers
+could occupy the same space. The proof constructs a candidate whose
+chambers can actually be counted together.
+
+\begin{center}
+\begin{tikzpicture}[font=\small,>=Stealth]
+  \node (s) at (0,0) {\(\{D_1,D_2,D_3\}\)};
+  \node (t) at (3.3,.45) {\(\{D_1,D_2\}\)};
+  \node (d3) at (3.3,-.52) {\(D_3\)};
+  \node (d1) at (6.0,.81) {\(D_1\)};
+  \node (d2) at (6.0,-.10) {\(D_2\)};
+  \draw[->,very thick,sea] (s) -- (t);
+  \draw[->,very thick,sea] (t) -- (d1);
+  \draw[->,black!65] (s) -- (d3);
+  \draw[->,black!65] (t) -- (d2);
+\end{tikzpicture}\par
+{\small Two steps on the highlighted path produce two chambers\\
+in a single matching obstacle \(H\subseteq D_1\).}
+\end{center}
+
+\newpage
+\section*{How much room is there for chambers?}
+Write \(E_D=\R^n\setminus D\) for the fluid and \(U_D=e^{ikd\cdot x}+w_D\)
+for the total field. The scattered field \(w_D\) is outgoing. If two
+candidates have the same \(F\), the outgoing difference has zero far field.
+Rellich's lemma gives equality outside a large ball. Unique continuation
+of Helmholtz solutions carries it throughout the common fluid connected
+to infinity.
+
+\stephead{One compact set contains all the bounded chambers}
+For one candidate, choose a ball so large that \(|w_D|<1\) outside it.
+The incident wave has modulus one, so the total field is nonzero there.
+Now follow any nonzero-field path from far away toward \(D\). Could it
+first hit the wall of a second candidate? Up to such a hit the two fields
+agree. Continuity and the second candidate's zero boundary value would
+make the first field zero at the hit. Thus the path stays in the second
+candidate's unbounded chamber as well. Reversing the roles proves that
+both candidates have exactly the same unbounded chamber, denoted \(\AF\).
+
+Its complement \(H_F=\R^n\setminus\AF\) is closed and contained in the
+ball just chosen. It contains every candidate and every bounded chamber
+of every candidate. Write \(|H_F|\) for its volume.
+
+\stephead{Each bounded chamber takes up a positive volume fixed by \(k\)}
+Let \(A\) be a bounded chamber of \(D\). Both \(\Re U_D\) and \(\Im U_D\)
+vanish on its boundary and solve \(-\Delta u=k^2u\) inside. This remains
+a Dirichlet eigenvalue problem even for an irregular chamber. For each
+real part or imaginary part \(u\), the functions
+\((u-\epsilon)_+-(-u-\epsilon)_+\) are supported compactly inside \(A\)
+and converge to \(u\) in \(H^1(A)\). Hence \(u\in H^1_0(A)\).
+
+The two modes are independent. A real linear relation on \(A\) would
+continue throughout the connected \(E_D\). Along \(x=td\) it would give
+\(a\cos(kt)+b\sin(kt)\to0\), since the scattered field decays. Only
+\(a=b=0\) has this property. The lowest Dirichlet eigenvalue of the
+connected chamber is simple and has a positive eigenfunction. Thus
+\(k^2\) lies above it, and each real mode, being orthogonal to that
+positive function, must change sign.
+
+Let \(v_k\) be the volume of the ball whose first Dirichlet eigenvalue
+is \(k^2\). Testing the equation with the positive and negative parts
+of one mode gives Rayleigh quotient \(k^2\) on each sign set.
+Faber--Krahn says the ball minimizes the first eigenvalue at fixed
+volume. Each sign set must therefore have volume at least \(v_k\).
+The disjoint chambers of one candidate each cost at least \(2v_k\),
+and its solid uses some positive volume as well. Consequently
+\[
+          2v_k b(D)< |H_F|,\qquad
+          b(D)\le m_F:=\left\lceil\frac{|H_F|}{2v_k}\right\rceil-1 .
+\]
+
+\newpage
+\section*{How does a list of shapes become a tree?}
+Start with any \emph{finite} family \(S\) of candidates. Denote by
+\(O(S)\) the common fluid accessible from infinity while avoiding every
+solid in \(S\). Paths here may cross zeros. All the fields agree in
+\(O(S)\). Its frontier is covered by candidate walls. Thus for \(D\in S\)
+the field \(U_D\) is zero wherever that frontier lies in \(D\)'s fluid.
+Approach from \(O(S)\) and use the zero trace of whichever candidate
+owns the wall.
+
+\stephead{A patch at which two candidates make different choices}
+If all of \(\partial O(S)\) were material for every candidate, then
+\(O(S)\) would be both open and closed in every connected \(E_D\).
+All exteriors, hence all solids, would be equal. When \(|S|\ge2\), take a
+frontier point in the fluid of one candidate and a small ball still in
+that fluid. The other walls give a finite closed cover of the frontier
+there. Pick a point away from the relative boundaries of these closed
+sets, which are nowhere dense. Locally each wall then contains the
+frontier or misses it. In a graph box for a wall that contains it, the
+fluid side is connected, meets \(O(S)\) and misses its frontier. The
+whole fluid side belongs to \(O(S)\), so the frontier is an open wall
+patch. Split into the candidates with this wall and the candidates
+with fluid at the chosen point. Repeat until every leaf is one candidate.
+
+\stephead{Why keeping the patch keeps a whole component}
+Two candidates that share an open patch facing their common exterior
+must share its entire connected wall component. Here is why a shared
+patch cannot start to peel apart, even at a point of zero field gradient.
+Write the walls locally as height graphs with fluid above them. At the
+edge of agreement they have the same tangent plane. For each total field
+use the real lift \(e^{ks}\Re U(x)\), harmonic in \((x,s)\). It is nonzero
+as a function, by the traveling wave at infinity. The Dini boundary
+expansion gives a nonzero leading homogeneous harmonic polynomial and
+the corresponding expansion for the gradient. The lifts agree in an
+open cone above both walls, so their leading polynomial \(P\) is the
+same. The zero wall trace gives \(P=0\) on the lifted tangent plane.
+
+If there were a separation, take a ball in the graph base tangent to
+the closure of the open agreement set from the outside. Unequal heights
+are dense in that ball. At its contact point the graphs have equal first
+derivatives. Along directions entering the ball, sample nearby unequal
+heights. The lower wall's lift vanishes at its own wall. At the upper
+end of the gap it also vanishes, by equality of the two fields just
+above the upper wall. Rolle's theorem gives a point between them with zero vertical
+derivative. On rescaling at the contact point, both ends approach the
+same tangent direction. The gradient expansion makes the vertical
+derivative of \(P\) zero on an open part of the tangent plane, hence on
+all of it by polynomiality. Its normal derivative is therefore zero as
+well. Harmonicity successively sets every higher normal derivative to
+zero, contradicting \(P\ne0\). Thus local agreement is closed as well
+as open on both connected wall components. The boundary input is
+\href{https://ems.press/content/serial-article-files/39111\#page=2}{Kenig and Zhao, Theorem 1.1}.
+
+\newpage
+\section*{Why each step contributes a chamber}
+Follow one path down the tree, ending at a candidate \(D\). Removing
+candidates allows more paths from infinity. Along each edge, the common
+exterior either grows or stays fixed. Keeping the fluid candidates always
+makes it grow. Keeping the wall candidates can do either.
+
+\stephead{When the common exterior grows}
+Write \(O\subsetneq O'\) for the old and new exteriors. Their difference
+contains a ball outside \(\overline O\). Indeed these sets are the interiors
+of their closures. Each candidate exterior has this property by the
+one-sided wall condition, finite intersections preserve it, and a
+connected ball in such an intersection meeting its unbounded component
+belongs to that component. Somewhere in the new ball \(U_D\ne0\) by
+unique continuation. The chamber of that point stays in
+\(O'\setminus\overline O\). To leave, a nonzero-field path in \(E_D\)
+would have to cross one of the two frontiers, where \(U_D=0\).
+The chamber is bounded since \(O\) already contains the far exterior.
+Different growth steps add disjoint layers.
+
+\stephead{When the common exterior stays fixed}
+This edge keeps the wall candidates. They all contain the material
+component enclosed by their shared wall \(\Gamma\). Indeed \(\Gamma\)
+separates its bounded interior \(B\) from infinity, and any fluid inside
+would have no path to infinity in the candidate's exterior. Thus the
+leaf \(D\) contains all of \(\overline B\). A discarded candidate \(D_j\)
+has fluid at the patch and a nonzero-field point just inside \(B\).
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \begin{scope}
+    \draw[sea!22,line width=7pt] (0,0) ellipse (1.43cm and .65cm);
+    \filldraw[fill=rock] (0,0) ellipse (1.43cm and .65cm);
+    \node at (0,0) {solid \(\overline B\)};
+    \node at (0,-.98) {Before replacement};
+  \end{scope}
+  \begin{scope}[xshift=5.0cm]
+    \draw[sea!22,line width=7pt] (0,0) ellipse (1.43cm and .65cm);
+    \draw[dashed,sea,thick] (0,0) ellipse (1.43cm and .65cm);
+    \filldraw[fill=rock] (.24,.00) ellipse (.42cm and .28cm);
+    \fill (-.96,.08) circle (1.6pt) node[above] {\(x\)};
+    \node at (0,-.98) {After replacement};
+  \end{scope}
+\end{tikzpicture}\par
+{\small The blue collar is fluid in both pictures. The dashed old wall
+still has zero field wherever it becomes fluid.}
+\end{center}
+
+Why can we use \(D_j\)'s field inside \(B\)? A thin outside collar around
+the \emph{whole} \(\Gamma\) is free of every retained solid. The collar is
+connected and meets \(O\) at the patch, so it belongs to the retained
+family's common exterior. On this edge that exterior equals the old
+\(O\). Hence the discarded field and the leaf field agree all around
+the collar. In particular \(U_{D_j}=0\) on every part of \(\Gamma\) in
+its fluid. The chamber of \(x\) stays inside \(B\).
+
+\newpage
+\section*{Put the chambers in one field and count}
+At every fixed-exterior step replace the component \(\overline B\) of
+the leaf \(D\) by \(D_j\cap\overline B\). This is the material the
+discarded candidate leaves inside that component. Later splits cannot
+select the same component again. Every remaining candidate already
+contains the whole component, whereas splitting requires some candidate
+to have fluid there. The replaced components of \(D\) are therefore
+distinct, compact and separated.
+
+Each collar was free of \(D_j\), so every component of \(D_j\) that
+meets \(\overline B\) stays wholly inside it. Thus all replacements keep
+whole solid components with their original wall regularity. Call the
+result \(H\subseteq D\). Use \(U_D\) in the old fluid and \(U_{D_j}\)
+in the fluid opened at each replacement. These fields agree on open
+collars, so they define one Helmholtz solution, zero on every remaining
+wall and equal to \(U_D\) near infinity. A new fluid point can follow a
+path in \(E_{D_j}\) out to its collar and then a path in \(E_D\) to infinity.
+Thus \(E_H\) is connected and the field gives the original \(F\).
+The new solid is nonempty. An empty solid would have zero scattered
+field, whereas the incident plane alone cannot vanish on the original
+nonempty solid's wall.
+
+All the chambers we counted survive. A chamber in the old fluid can
+reach newly opened fluid only across an old wall, where the continued
+field vanishes. Each chamber from a discarded field stays inside its own
+replaced component for the same reason. We now have a \emph{single}
+matching obstacle \(H\) with at least one distinct chamber per edge.
+
+\stephead{The two bounds on list length}
+A path of length \(h\) therefore satisfies \(h\le b(H)\le m_F\).
+A binary tree of depth \(m_F\) has at most \(2^{m_F}\) leaves. This bound
+applies to every finite subfamily, with the same \(m_F\). An infinite
+list would admit a larger finite subfamily. Hence the whole list is
+finite and \(L\le2^{m_F}\).
+
+In the tree for the whole list a longest path has length at least
+\(\lceil\log_2 L\rceil\). Choose an inclusion-minimal candidate
+contained in its witness \(H\). Its field agrees with \(U_H\) throughout
+the connected old exterior. Every part of the old wall now in fluid
+still has zero field, so every old chamber persists.
+
+For the connected candidates alone, each wall branch contains just
+one solid because a connected candidate with that wall component is
+exactly \(\overline B\). Repeatedly following the fluid branch therefore removes
+one candidate at a time. Its \(L_c-1\) growth steps supply that many
+distinct chambers in the last candidate. Thus \(L_c\le 1+m_F\).
+\hfill\(\square\)
+
+\smallskip
+\textit{For example,} if \(|H_F|=4v_k\), then \(m_F=1\). Three
+candidates would require two chambers in one field. Those alone would
+use all \(4v_k\), leaving no volume for its solid. At most two candidates
+can fit that datum.
+\end{document}

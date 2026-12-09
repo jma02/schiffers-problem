@@ -5,6 +5,7 @@ can finitely many incident plane waves at one fixed frequency determine an
 obstacle from its far-field patterns?
 
 - [Problem setup](problem_setup.pdf)
+- [Finite-list proof walkthrough (PDF)](finite_list_walkthrough.pdf) · [Walkthrough source](finite_list_walkthrough.tex)
 - [Research notes and reproduction instructions](scratchpad/README.md)
 - [Research protocol for one-wave uniqueness](RESEARCH_PROTOCOL.md) · [Current proof audit and ledger](scratchpad/unconditional-round/341-review.md)
 
