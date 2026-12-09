@@ -6,10 +6,13 @@ obstacle from its far-field patterns?
 
 - [Problem setup](problem_setup.pdf)
 - [Research notes and reproduction instructions](scratchpad/README.md)
+- [Research protocol for one-wave uniqueness](RESEARCH_PROTOCOL.md) · [Current proof audit and ledger](scratchpad/unconditional-round/341-review.md)
 
 The notes report partial results, not a general proof or counterexample.
 
 **One prescribed plane wave leaves a finite list of compatible sound-soft obstacles.** Fix any positive frequency and the full complex far field. In every dimension \(n\ge2\), the theorem covers bounded obstacles with connected exterior and \(C^{1,\mathrm{Dini}}\) walls. In the plane it also covers Lipschitz walls with a tangent except at finitely many points, with no common bound on the number of corners. Whether a single wave can have two distinct candidates remains open. [Short paper on the finite-list theorem (PDF)](finite_list_short.pdf) · [Short paper’s LaTeX source](finite_list_short.tex) · [Extended manuscript with the planar results](finite_list.pdf) · [Extended LaTeX source](finite_list.tex)
+
+**The contours of near-field intensity give the same finite list.** Suppose the unit plane illuminates the obstacle and the receivers occupy an open patch of fluid connected to infinity in the common exterior of the candidates. Knowing which points lie on the same local contour of total intensity determines the full complex far field, even when the numerical intensity, incident direction and wavenumber are unknown. The result holds in every dimension \(n\ge2\) for exact data. Two candidates on the same list necessarily have identical contours there. [Contour theorem and proof](scratchpad/unconditional-round/341-intensity-contours.md)
 
 **A closed screen with one enclosed cavity admits at most two nearby candidates, even at a multiple resonance.** This holds in every dimension and on each fixed bounded frequency band. Here closeness refers to convergence of the Dirichlet energy spaces. Two distinct matching candidates nearby would have to cross, close off a common fluid pocket, and generate a third variational match away from the screen. At arbitrary size there is also a quantitative test for a proposed pair. If their screened potentials are close, at least two Dirichlet eigenvalues of the trapped common fluid must lie strictly above \(k^2\) in an explicit interval. [Local list theorem](scratchpad/unconditional-round/335-screen-list.md) · [Eigenvalue test](scratchpad/unconditional-round/335-pocket-window.md)
 
