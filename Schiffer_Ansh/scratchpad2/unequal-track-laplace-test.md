@@ -137,4 +137,18 @@ using (6). The same estimate holds on a smaller fixed \(x\)-disk about \(x_*\), 
 
 By (5) this bound propagates to every fixed bounded interval of logarithmic arguments. Indeed \(A(x)\) has log modulus \(O(r)\) from above on any fixed chain of disks in the \(x\)-plane starting at \(x_*\). Applying the three-circle theorem on successively overlapping disks of fixed radii propagates the upper bound \(-c r\log r\) with a smaller positive constant, since only finitely many steps are needed. Thus \({\cal H}\) is bounded in a sector of opening greater than \(\pi\) at infinity, with decay at least \(e^{-c|\zeta|}\) on a boundary ray. The half-plane Jensen argument of [the two-track theorem](two-pole-track-rigidity.md) forces \({\cal H}=0\). This contradicts its pole from Section 1 and proves the assertion.
 
-**Limit.** The strict inequality of orders in (2) makes \(K/r\to\infty\) and \(r\to\infty\). Equal poles require a different comparison. A single entire plane has order one on both edges and does not satisfy (1).
+## 5. Consequence for a vertical trace of exponential type
+
+Retain the zero identity (2) and the hypotheses on \(u\), but replace the expansion of \(h\) in (1) by \(|h(Y)|\le C e^{C|Y|}\) on every fixed bounded interval of unwrapped angles. Assume for convenience that the initial vertical access is the positive ray from 0 in the translated coordinate. Then
+\[
+                       H(\zeta)=\int_0^\infty e^{-\zeta y}h(y)\,dy
+\]
+continues holomorphically along every path avoiding zero.
+
+Indeed the estimates (5) through (12), including the extension of the terminal rays in (7), use only this exponential bound on \(h\) and the corresponding Cauchy bound on \(h'\). They give the identity \({\cal H}=0\) for the determinations in (4). Turn the terminal vertical ray back along the finite angular adjustment from the initial positive direction, co-rotating \(\zeta\) in the opposite direction at sufficiently large modulus. The terminal horizontal ray can also be turned to maintain its decay, continuing \(u'\) on its logarithmic exterior. This recovers the original vertical path on the positive ray. Integration by parts now gives
+\[
+                 \zeta H(\zeta)=-\int_0^\infty e^{\lambda z/\zeta}u'(z)\,dz .
+\]
+The right side continues on the log cover of \(\zeta\ne0\) by the sublinear growth of \(u'\). The same reasoning applies if the chosen vertical access is a compact path followed by a positive ray, interpreting \(H\) on that contour.
+
+**Limit.** The strict inequality of orders in (2) makes \(K/r\to\infty\) and \(r\to\infty\). Equal poles require a [different comparison](equal-track-laplace-test.md). A single entire plane has order one on both edges and does not satisfy (1).
