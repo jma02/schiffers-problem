@@ -91,3 +91,14 @@ Use Green's representation on $\partial K'$ for the exterior scattered field, wi
 This is impossible. Every unbounded sequence would have a subsequence with normalized direction converging on the Hermitian unit sphere. This proves the corollary.
 
 The compact-source estimates use finitely many square-root signs. The even-dimensional turn analysis for a continuing path does not by itself give this pointwise result. Even in odd dimensions a bounded joint hypersurface may reach the boundary of the continuation domain at finite complex points. The proof does not forbid that alternative.
+
+## 4. Additional consequences
+
+The boundedness corollary extends to an analytic $K$ for which the complement of every orthogonal two-dimensional projection of $K^\circ$ is connected in the projection plane. Indeed erode the whole wall by a sufficiently small inward displacement to get $K'\Subset K^\circ$ with the same layer representation argument. The set $\mathbb C\setminus (2h\cdot K^\circ)$ is connected and unbounded since the two parts of $h$ form a scaled orthogonal pair. It is disjoint from $2h\cdot K'$ and therefore also from its polynomial hull. The contradiction in §3 applies. For instance the condition holds for the union of two disjoint analytic convex bodies. In a projection their open convex images either intersect, in which case the union is star-shaped, or are separated by a line. In the latter case each point outside the union can escape to infinity in its closed half-plane while avoiding the one open convex image there. To see this choose a supporting separation through the point from that image and follow a ray in the intersection of the two closed half-planes through the point, parallel to the separating line if needed.
+
+There is also a rate for the convex hull estimate in §2 on compact angular charts with $d\cdot h\ne0$. Normalize by $\xi=d\cdot X$, put $h=F(0,\beta)$ and $q=X^2/\xi$. Uniformly in $|\alpha|=1$,
+\[
+             \Re(\alpha q)\le\max_{y\in\Sigma}\Re(2\alpha h\cdot y)
+                                  +C/|\xi|.
+\]
+Indeed for fixed $\beta,\alpha$ let $u$ be the left side minus the maximum. The uniform bound on $q$ gives $Y=h+O(1/|\xi|)$. Wherever $u>C_1/|\xi|$ with $C_1$ sufficiently large, $\Re(\alpha (X-y)^2/\xi)\ge1/|\xi|$ for all sources. Thus $1\le|(X-y)^2|\le C|\xi|$, enough for the same strip bound with uniform constants. On the resulting slice compare $u$ to the two exponential barriers of §2 plus $2C_1\Re(t^{-2})$. This last term dominates $C_1/|\xi|$ at the new curved boundary since $\Re(t^{-2})\ge 1/(2|t|^2)$ far down the strip. The other boundaries are as before. Sending $T_1\to\infty$ gives the estimate since the remaining exponential decays faster than $|t|^{-2}$. The argument is uniform over compact subcharts.
