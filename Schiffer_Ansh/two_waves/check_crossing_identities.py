@@ -55,5 +55,37 @@ def check_identities():
     print("All recurrence, radial elimination and source coefficient checks passed.")
 
 
+def check_diffraction():
+    """Compare the expansion with actual outgoing radial waves at two radii."""
+    ctx.prec = 224
+    i = acb(0, 1)
+    pi = arb.pi()
+    for order in (0, 1, 4, 20):
+        errors = []
+        for radius in map(arb, (10000, 20000)):
+            H = acb(radius.bessel_j(order), radius.bessel_y(order))
+            phase = radius - order*pi/2 - pi/4
+            target = H * (pi*radius/2).sqrt() * (-i*phase).exp()
+            term = acb(1)
+            partial = term
+            for h in range(1, 5):
+                term = term * i * (4*order**2 - (2*h-1)**2) / (8*h*radius)
+                partial = partial + term
+            errors.append(abs(target - partial))
+        # Leading remainder after four corrections has order R^(-5).
+        assert 31 < errors[0]/errors[1] < 33
+
+    # The forced moments cancel the propagation factor in (5) at t=1.
+    for h in range(1, 9):
+        coefficient = acb(0)
+        for q in range(h+1):
+            moment = -(i**q) * factorial(2*q) / (2**q * factorial(q))
+            coefficient += ((-i/2)**(h-q) / factorial(h-q)
+                            * moment / factorial(2*q))
+        assert coefficient.contains(0)
+    print("Outgoing phase, remainder ratios and moment cancellations passed.")
+
+
 if __name__ == "__main__":
     check_identities()
+    check_diffraction()
