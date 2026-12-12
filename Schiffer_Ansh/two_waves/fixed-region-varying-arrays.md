@@ -20,10 +20,16 @@ with $D\ne D'$, $d_1\ne d_2$, and the following properties.
 2. $C$ lies in the exterior of $D$, and the two total fields of $D$
    vanish on $\partial C$, using their continuous exterior traces.
 
-If $D$ is contained in a fixed ball $B_R$ with a margin, there are only
-**finitely many triples**. There is no prescribed far field or prescribed
-direction in this statement, and no size restriction on $D'$. Without
-the bound on $D$ there are at most countably many triples.
+There are only **finitely many triples** under either of the following
+separate hypotheses.
+
+* $D$ is contained in a fixed ball $B_R$ with a margin.
+* The number of connected components of $\partial D$ is bounded.
+  Their sizes and locations are unrestricted.
+
+There is no prescribed far field or prescribed direction in this
+statement, and neither bound is needed on $D'$. Without either bound
+on $D$ there are at most countably many triples.
 
 In particular take two fixed walls $K\Subset W$ with
 $C=W\setminus\overline K$ connected and having the stated multiplicity.
@@ -39,7 +45,9 @@ Assume the closures of the auxiliary and central parts are separated
 and the obstacles are admissible. Equality of the patterns gives the
 required zeros by Rellich's lemma. Thus within a fixed ball only
 finitely many choices of the **whole array and both directions** can
-work. Even without a radius bound there is no nonconstant continuous
+work. The same holds for arrays of at most a fixed number of disks
+anywhere in the plane, with their radii and centers all free. Even
+without either bound there is no nonconstant continuous
 family of such choices on an interval. Use the Hausdorff metric on
 closed solids and the usual metric on unordered pairs of directions.
 A connected countable subset of a metric space is a singleton, by
@@ -234,7 +242,7 @@ bound for the whole family.
 For each of the finitely many data pairs the one-wave finite-list
 theorem, applied to either measurement, leaves only finitely many
 possibilities for both $D$ and $D'$. Taking a countable union over
-integer radii proves the last assertion of the theorem.
+integer radii proves countability without a common ball.
 
 **An extra restriction for (2).** If two choices have different data
 pairs, their bounded $H_{ij}$ contains $C$ and a full fluid collar of
@@ -247,7 +255,66 @@ the fifth Dirichlet eigenvalue of that available region is at most
 $k^2$ by the min-max principle. The stronger planar area bound applies
 here too.
 
-## 3. What survives at higher multiplicity
+## 3. Replacing the radius by a bound on the number of components
+
+Still take one representative per distinct data pair. Fix any one
+representative $i$. There are only finitely many possible $H_{ij}$
+for this fixed $i$, even without a radius bound on the others.
+Indeed $U_{i,1}$ is nonzero outside a ball enclosing $D_i$ because its
+scattered part tends to zero. Every $H_{ij}$ is bounded and its whole
+boundary is in that ball by the zero traces proved in Section 1.
+The set itself is then inside the ball, for instance by maximizing
+the distance to the center on its compact closure. Counting the
+components of $E_i\setminus Z_i$ inside this particular ball as in
+Section 2 gives the desired finiteness. The bound may depend on $i$.
+
+Now suppose infinitely many representatives remain. Select one of
+them as $i$. After discarding $i$ and passing to an infinite subset
+we have
+
+$$
+                         H_{ij}=H
+             \quad\text{for every remaining }j .
+$$
+
+Some point of $\partial H$ lies in $E_i$. Otherwise $H$ would be
+relatively closed as well as open in the connected unbounded $E_i$.
+Near that point, $\partial H$ consists of a smooth patch of
+$\partial D_j$ for any one remaining $j$, with exterior side in $H$.
+Indeed the chart lies inside $E_i$ and its connected fluid half meets
+$H$. Every other remaining obstacle contains this same patch in its
+boundary with the same exterior side. For two remaining indices
+$j,\ell$, the component $H_{j\ell}$ contains $H$, so the change of
+basis on $H_{j\ell}$ applies next to the patch. The common-patch
+argument from Section 2 shows that **one whole connected boundary
+component is shared by all remaining obstacles**.
+
+This component is new. Its patch in $E_i$ prevents it from belonging
+to $D_i$, whereas all components fixed in earlier steps belonged to
+every member of the group from which $i$ was selected. After $m$
+selections the surviving infinite subset therefore has at least $m$
+distinct complete boundary components in common. A uniform component
+bound makes this impossible. Finiteness of the
+triples follows from the finite-list theorem as before.
+
+In particular, in any sequence of distinct triples with the fixed
+$C$, both the enclosing radii and the numbers of boundary components
+of $D$ must tend to infinity. For (2) the [disjoint array
+argument](disjoint-auxiliary-arrays.md) adds that some auxiliary
+material must still meet a fixed ball for every nonempty array.
+
+**Consequence for symmetry.** If a connected group of rotations about
+a fixed point preserves $C$, it preserves each realizing obstacle
+$D,D'$ and fixes each of the two directions. Indeed simultaneous
+rotation of any triple gives a continuous family of triples for the
+same $C$ and $k$, all satisfying a common radius bound on $D$. Its
+image in the finite set is a singleton. Connectedness also prevents
+interchange of the two distinct directions. This conclusion about
+the entire geometry uses exact multiplicity four. The
+[infinitesimal rotation argument](two-prescribed-symmetries.md) gives
+the direction restriction also at higher multiplicities.
+
+## 4. What survives at higher multiplicity
 
 For **any** finite dimension $h$ of the real Dirichlet eigenspace on
 the fixed $C$, there are at most countably many individual incident
@@ -268,6 +335,38 @@ to the outside of the chosen ball. Each obstacle permits such a chain
 by connectedness. There are only countably many choices of ball and
 chain. In particular a continuous change in direction on an interval
 cannot be achieved by varying the exterior obstacles alone.
+
+**Choosing the relative angle before observing either wave.** Suppose
+that, in a proposed class of comparisons, every two-wave ambiguity
+would have a region as in item 2 of the theorem of the form
+
+$$
+                          x_0+sQ C_0 ,
+$$
+
+where $Q$ is orthogonal, $s>0$ and $C_0$ belongs to a given countable
+list of bounded connected open sets. No multiplicity bound is required.
+There is a **countable set of angles** outside which every prescribed
+pair distinguishes every comparison in the class. Indeed transform
+back to $C_0$. The frequency becomes $ks$ and the directions become
+$Q^T d_j$, up to harmless constant phase factors in the waves. The
+number $(ks)^2$ must be a Dirichlet eigenvalue on $C_0$, giving only
+countably many possibilities. At each of these frequencies Section 4
+gives a countable set of directions in the normalized coordinates.
+The angles between pairs of them form a countable set, unchanged on
+returning to physical coordinates. One can therefore select an angle
+in any prescribed nonempty open interval in $(0,\pi)$ before
+measuring anything.
+
+For a **finite** list, an upper bound on $ks$, and a bound on the
+number of boundary components of $D$, assume further that none of the
+allowed eigenvalues has multiplicity above four. Then the exceptional
+angles form a **finite** set. There are only finitely many eigenvalues
+in the range, multiplicities below four are excluded by independence,
+and Section 3 applies at each remaining eigenvalue after normalization.
+In particular all sufficiently small positive angles work uniformly
+for this class, without using the first measurement. This assertion
+provides no numerical lower bound for the first exceptional angle.
 
 **What worked and what remains.** At multiplicity four, the basis
 property transfers the entire set of zero traces between two different
