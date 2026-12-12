@@ -34,8 +34,9 @@ structure Monopole (U : Type) [NormedAddCommGroup U] (amp H : ℝ → ℂ) where
 
 structure Reads (P : Probe U Y) (W : Window Y) {amp H : ℝ → ℂ} (M : Monopole U amp H) : Prop where
   incident : ∀ θ x, x ∈ W.points → W.eval x (P.kernel θ) = incidentPhase θ x
-  hankel : ∀ y x, x ∈ W.points → W.eval x (P.hankel y) = H (dist x y)
-  scatter : ∀ d f x, x ∈ W.points → 2 ≤ dist x d.center →
+  hankel : ∀ y, (∀ z ∈ W.points, 2 ≤ dist z y) → ∀ x, x ∈ W.points → W.eval x (P.hankel y) = H (dist x y)
+  scatter : ∀ d : Disk, 0 < d.radius → d.radius < 1 → (∀ z ∈ W.points, 2 ≤ dist z d.center) →
+    ∀ f x, x ∈ W.points →
     W.eval x (P.emit d f) = M.scatter d f x
 
 omit [IsScalarTower ℝ ℂ Y] [CompleteSpace Y] in
@@ -49,25 +50,27 @@ theorem Reads.expansion (P : Probe U Y) (W : Window Y) {amp H : ℝ → ℂ}
   let C := max B (2*A)
   have hC := hB.trans (le_max_left B (2*A))
   have hC' := zero_le_one.trans hC
-  refine ⟨C,hC,τ,hτ,?_⟩
+  refine ⟨C,hC,min τ 1,lt_min hτ zero_lt_one,?_⟩
   filter_upwards [trans,tendsto_natCast_atTop_atTop.eventually_ge_atTop (2*W.radius+4)] with n ht hn s hs θ
   have hN : (0:ℝ) < n := by linarith only [hn,W.radius_nonneg]
   have hS := sqrt_pos.mpr hN
   let y := polar ((n:ℝ)+s) θ
   have distance (x : ℂ) (hx : x ∈ W.points) : (n:ℝ)/2 ≤ dist x y :=
     (translation_distance hN hs.1 (by linarith only [hn]) θ (W.bounded x hx)).1
+  have far (x : ℂ) (hx : x ∈ W.points) : 2 ≤ dist x y := by
+    linarith only [distance x hx,hn,W.radius_nonneg]
   constructor
   · intro t ht₀ htτ
     apply W.sup_norm _ _ (by positivity)
     intro x hx
     let d : Disk := ⟨y,t⟩
     have h₂ : 2 ≤ dist x y := by linarith only [distance x hx,hn,W.radius_nonneg]
-    have he := rem d ht₀ htτ (inc y) x h₂
+    have he := rem d ht₀ (htτ.trans_le (min_le_left ..)) (inc y) x h₂
     change ‖M.scatter d (inc y) x-amp t*M.zeroValue (inc y)*H (dist x y)‖ ≤ _ at he
     rw [val] at he
     simp only [map_sub,map_smul,smul_eq_mul]
     change ‖W.eval x (P.emit d (inc y)) - (amp t * incidentPhase a y)*W.eval x (P.hankel y)‖ ≤ _
-    rw [reads.scatter d (inc y) x hx h₂,reads.hankel y x hx]
+    rw [reads.scatter d ht₀ (htτ.trans_le (min_le_right ..)) far (inc y) x hx,reads.hankel y far x hx]
     have hm := mul_le_mul_of_nonneg_left (hi y) (show 0 ≤ A*t^2/sqrt (dist x y) by positivity)
     rw [mul_one] at hm
     have hsqrt : sqrt (n:ℝ)/2 ≤ sqrt (dist x y) := by
@@ -82,12 +85,12 @@ theorem Reads.expansion (P : Probe U Y) (W : Window Y) {amp H : ℝ → ℂ}
   constructor
   · apply W.sup_norm _ _ (by positivity)
     intro x hx
-    rw [reads.hankel _ _ hx]
+    rw [reads.hankel _ far _ hx]
     exact ((ht s hs θ x (W.bounded x hx)).1).trans (div_le_div_of_nonneg_right (le_max_left ..) hS.le)
   · apply W.sup_norm _ _ (by positivity)
     intro x hx
     simp only [map_sub,map_smul,smul_eq_mul]
-    rw [reads.hankel _ _ hx,reads.incident _ _ hx]
+    rw [reads.hankel _ far _ hx,reads.incident _ _ hx]
     exact ((ht s hs θ x (W.bounded x hx)).2).trans (div_le_div_of_nonneg_right (le_max_left ..) (by positivity))
 
 theorem RadialAsymptotic.decay {H : ℝ → ℂ} {κ : ℂ} (h : RadialAsymptotic H κ)
@@ -169,7 +172,7 @@ theorem Monopole.far_bound {amp H : ℝ → ℂ} (M : Monopole U amp H)
 omit [IsScalarTower ℝ ℂ Y] [CompleteSpace Y] in
 theorem Reads.operator_bound (P : Probe U Y) (W : Window Y) {amp H : ℝ → ℂ} (M : Monopole U amp H)
     (reads : Reads P W M) {K : ℝ} (hK : 0 ≤ K) {d : Disk} {δ : ℝ}
-    (hδ : 2 ≤ δ) (hstr : 0 ≤ strength d) (distance : ∀ x ∈ W.points, δ ≤ dist x d.center)
+    (hdpos : 0 < d.radius) (hd1 : d.radius < 1) (hδ : 2 ≤ δ) (hstr : 0 ≤ strength d) (distance : ∀ x ∈ W.points, δ ≤ dist x d.center)
     (bound : ∀ f x, 2 ≤ dist x d.center →
       ‖M.scatter d f x‖ ≤ K*strength d / sqrt (dist x d.center) * ‖f‖) :
     ‖P.emit d‖ ≤ K * strength d / sqrt δ := by
@@ -178,7 +181,7 @@ theorem Reads.operator_bound (P : Probe U Y) (W : Window Y) {amp H : ℝ → ℂ
   apply W.sup_norm _ _ (by positivity)
   intro x hx
   have dist' := distance x hx
-  rw [reads.scatter d f x hx (hδ.trans dist')]
+  rw [reads.scatter d hdpos hd1 (fun z hz => hδ.trans (distance z hz)) f x hx]
   apply (bound f x (hδ.trans dist')).trans
   exact mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_left (mul_nonneg hK hstr)
     (sqrt_pos.mpr (by linarith)) (sqrt_le_sqrt dist')) (norm_nonneg f)
@@ -226,13 +229,13 @@ def Charts.system (C : Charts X P U) {amp H : ℝ → ℂ} (M : Monopole U amp H
     have hf := far d hd (ht.trans_le (min_le_left ..))
     constructor
     · intro hn
-      apply central.operator_bound _ _ _ (zero_le_one.trans hK) (by linarith) hstr _ hf
+      apply central.operator_bound _ _ _ (zero_le_one.trans hK) hd (ht.trans_le (min_le_right ..)) (by linarith) hstr _ hf
       intro x hx
       have d' := norm_sub_norm_le d.center x
       rw [norm_sub_rev,←dist_eq_norm] at d'
       linarith only [d',C.centralWindow.bounded x hx]
     · intro z hz
-      apply (loc z).operator_bound _ _ _ (zero_le_one.trans hK) (by linarith) hstr _ hf
+      apply (loc z).operator_bound _ _ _ (zero_le_one.trans hK) hd (ht.trans_le (min_le_right ..)) (by linarith) hstr _ hf
       intro x hx
       have d' := mem_closedBall.mp (C.local_points z hx)
       linarith only [d',dist_comm x d.center,dist_triangle d.center x z]

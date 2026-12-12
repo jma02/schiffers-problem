@@ -48,7 +48,8 @@ theorem DiskFields.responseFamily (fields : DiskFields D a) (hκ : κ ≠ 0) {am
   have planeId := fields.sum_identity v D hm hκ n mono good pair _ planeIn (R planeIn)
     (fun s j q hq => fields.plane_local (v.center (n s) j) q hq) ((solve _ _).mpr rfl)
   have outId (c : X) := fields.sum_identity v D hm hκ n mono good pair _ (outIn c) (R (outIn c))
-    (fun s j q hq => fields.launch_local c (v.center (n s) j) q hq) ((solve _ _).mpr rfl)
+    (fun s j q hq => fields.launch_local c (v.center (n s) j)
+        (by rw [v.norm_center]; exact (good s).trans (le_add_of_nonneg_right (v.shift_nonneg ..))) q hq) ((solve _ _).mpr rfl)
   let w (c : X) := summed v fields.scatter n (R planeIn) + summed v fields.scatter n (R (outIn c))
   let i : Response fields plane := {
     configuration := S

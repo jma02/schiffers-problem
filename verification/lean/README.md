@@ -39,17 +39,19 @@ For each pair, choose [one bounded open comparison region](FiniteAgreementDomain
 
 ## Proposed counterexample
 
-**The result is conditional.** Start with [OneWaveConclusion.lean](OneWaveConclusion.lean). The theorem `pair_of_radial_and_trace_data` concludes that one configuration gives two strictly nested central regions and the same outer disks. The two unit-frequency solutions coincide throughout the larger exterior. [OneWavePhysical.lean](OneWavePhysical.lean) gives the physical statement `Pair` and proves that such a pair gives a list of at least two candidates.
+**The result is conditional.** Start with [OneWaveReference.lean](OneWaveReference.lean). The theorem `pair_of_fixed_expansions` takes data on fixed annuli and for individual sources. It concludes that one configuration gives two strictly nested central regions and the same outer disks. The two unit-frequency solutions coincide throughout the larger exterior. [OneWavePhysical.lean](OneWavePhysical.lean) gives the physical statement `Pair` and proves that such a pair gives a list of at least two candidates.
 
 | Step | Checked content |
 |---|---|
-| [Disk response](OneWaveDiskResponse.lean) | The selected array has separated [disks](OneWaveDiskGeometry.lean). Its physical field cancels on each disk and restricts to the same central field used in the coefficient equation. The [probe bounds](OneWaveDiskKernel.lean) use the specified isolated-disk estimates. |
+| [Wiener algebra](OneWaveWiener.lean) | The norm, convolution, evaluation and projection are constructed on a weighted two-sided sequence space. [Radial data](OneWaveContinuationRadial.lean) supply the two scalar equations and their reference derivatives. |
+| [Moving levels](OneWaveMoving.lean) | The [implicit graph](OneWaveGraph.lean) agrees with the [physical level](OneWaveLevelPhysical.lean) by a uniform scalar uniqueness estimate. [Derivative bounds](OneWaveLevelParameter.lean) give spatial convergence from continuous point evaluations. The residual and its derivative are constructed on these levels. |
+| [Disk response](OneWaveDiskResponse.lean) | The selected array has separated [disks](OneWaveDiskGeometry.lean). Its physical field cancels on each disk and restricts to the same central field used in the coefficient equation. The [probe bounds](OneWaveDiskKernel.lean) use the specified isolated-disk estimates only when the whole observation region stays away from the source. |
 | [Finite selection](OneWaveRealization.lean) | [Angular decay](OneWaveAngularDecay.lean), ring estimates and the [small return theorem](OneWaveReturn.lean) select a finite array and solve the exact equation under the derivative hypotheses. |
 | [Derivative](OneWaveDerivative.lean) | The Fourier trace formula and radial hypotheses give surjectivity in the central coefficients. |
 | [Two walls](OneWaveTrace.lean) | The negative projections and inner constant, together with the trace identities, give zero inner trace and outer trace $icz$. An [integrated current](OneWaveFlux.lean) eliminates $c$ when the specified volume factor is nonzero. [Reference and stability](OneWaveFluxReference.lean) give an independent criterion for this factor. |
 | [Physical solids](OneWavePieces.lean) and [fields](OneWaveEmitted.lean) | Check analytic walls, connected exteriors, exterior Helmholtz equations, zero extensions, radiation and identical full complex far fields. |
 
-The statement still requires realizations of its hypotheses. These include the Bessel and Hankel identities and estimates, local solution spaces and isolated-disk maps, and a differentiable trace map with its relationship to the actual moving levels. The [interval calculations](../README.md) are separate. The Lean result alone does not establish existence of an ambiguous pair.
+The statement still requires realizations of its hypotheses. These include the Bessel and Hankel identities and estimates, the physical expansions of the regular and outgoing fields on fixed annuli, and the isolated-disk maps with their radiation estimates. The moving trace map and its derivative follow from the fixed expansions. The [interval calculations](../README.md) are separate. The Lean result alone does not establish existence of an ambiguous pair.
 
 ## Replay
 

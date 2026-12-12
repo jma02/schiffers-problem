@@ -64,7 +64,7 @@ theorem C2ZeroOn.mul_fixed {A : Type*} [NormedField A] [NormedAlgebra ℝ A] [Co
   apply le_of_eq
   field_simp
 
-private theorem analytic_norm {z : ℂ} (hz : z ≠ 0) : AnalyticAt ℝ (fun x : ℂ ↦ ‖x‖) z := by
+theorem analytic_norm {z : ℂ} (hz : z ≠ 0) : AnalyticAt ℝ (fun x : ℂ ↦ ‖x‖) z := by
   have hs : AnalyticAt ℝ (fun x : ℂ ↦ ‖x‖^2) z := by
     have H := (((Complex.reCLM.analyticAt z).mul (Complex.reCLM.analyticAt z)).add
       ((Complex.imCLM.analyticAt z).mul (Complex.imCLM.analyticAt z)))

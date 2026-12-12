@@ -72,7 +72,7 @@ structure DiskFields (D : DiskSystem X P U) (a : ℝ) where
   central_ext : ∀ f g, (∀ x ∈ closedBall (0:ℂ) D.L, centralValue f x = centralValue g x) → f=g
   outgoingInput : X → ℂ → ℂ
   plane_local : ∀ y q, ‖q‖ ≤ 1 → localValue (D.incident y) q = incidentPhase a (y+q)
-  launch_local : ∀ c y q, ‖q‖ ≤ 1 → localValue (D.launch y c) q = outgoingInput c (y+q)
+  launch_local : ∀ c y, 2*D.L+3 ≤ ‖y‖ → ∀ q, ‖q‖ ≤ 1 → localValue (D.launch y c) q = outgoingInput c (y+q)
   scatter : Disk → U → ℂ → ℂ
   own_wall : ∀ d : Disk, 0 < d.radius → d.radius < 1 → ∀ f x, dist x d.center = d.radius →
     scatter d f x = -localValue f (x-d.center)
@@ -247,7 +247,8 @@ theorem Physics.arrayFamily (hκ : κ ≠ 0) {amp : ℝ → ℂ}
     rw [phys.background_trace S x hx,map_add,Pi.add_apply,eq x hx]
   · intro c u sol
     have eq := phys.reconstruction v D hm hκ n mono good pair _ _ u
-      (fun s j q hq => phys.launch_local c (v.center (n s) j) q hq) sol
+      (fun s j q hq => phys.launch_local c (v.center (n s) j)
+        (by rw [v.norm_center]; exact (good s).trans (le_add_of_nonneg_right (v.shift_nonneg ..))) q hq) sol
     apply phys.central_ext
     intro x hx
     rw [phys.returned_trace S c x hx,eq x hx]
