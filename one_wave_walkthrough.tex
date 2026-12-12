@@ -619,6 +619,62 @@ see the \source{one_wave_certificate}{certificate}. These are research
 drafts. Lean checks selected lemmas. The full proof awaits expert review.
 
 \newpage
+\pagehead{What happens if we turn the wave?}{turn}
+
+Keep the obstacle fixed. Index an experiment by its wave vector
+\(\xi=kd\), so that the incident field is \(\exp(\ii\xi\cdot x)\).
+Call \(\xi\) \emph{exceptional} if a different obstacle gives exactly
+the same complex far field in that experiment.
+
+\sub{An example with three small cores}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small,>=Stealth]
+ \draw[muted!65,->] (-2,0)--(2,0);
+ \draw[muted!65,->] (0,-1.9)--(0,1.9);
+ \draw[muted!60] (0,0) circle (1.55);
+ \draw[sea,very thick,->] (0,0)--(37:1.55) node[above right]{\(\xi_1\)};
+ \draw[rust,very thick,->] (0,0)--(217:1.55) node[below left]{\(\xi_2\)};
+ \draw[ink,thick,->] (0,0)--(128:1.55) node[above left]{\(\xi\)};
+ \node[muted] at (0,-2.25) {same frequency};
+ \foreach \y/\l/\col/\count in {1.27/1/sea/4,0/2/rust/2,-1.27/0/ink/1}{
+   \foreach \x in {5.1,6.44,7.78}{\fill[ink] (\x,\y) circle (.2);}
+   \ifnum\l=1
+     \foreach \x in {5.1,6.44}{\draw[sea,dashed,very thick] (\x,\y) circle (.5);}
+   \fi
+   \ifnum\l=2 \draw[rust,dashed,very thick] (7.78,\y) circle (.5);\fi
+   \ifnum\l=0 \node[ink] at (3.8,\y){\(\xi\)};\else
+      \node[\col] at (3.8,\y){\(\xi_{\l}\)};\fi
+   \node[anchor=west,\col] at (8.72,\y) {list length \count};
+ }
+ \node[muted] at (6.6,-2.25) {one fixed obstacle};
+\end{tikzpicture}
+\end{center}
+\capline{The dark cores are physical. Each dashed curve is a zero of
+the pressure for that incident wave. We omit the common disks.}
+
+The first input allows two independent fillings. The reverse input
+allows only the third filling. Every other direction gives a singleton.
+So exactly the same solid has list lengths \(4,2,1\) depending on the
+direction. No second solid survives both of the exceptional experiments.
+
+\sub{How much can we prescribe?}
+In the plane, choose any upper frequency and any finite set of nonzero
+wave vectors in that band. The \source{one_wave_exceptions}{proof for
+exceptional waves} constructs one obstacle with precisely these
+exceptions. At each exception we can prescribe a different number of
+independent fillings. The proof has to keep the chosen zero curves
+while ruling out extra curves for a continuum of other inputs.
+
+\callout{A rival that works for two directions at once would answer
+a different question. That question remains open in these drafts.}
+
+\sub{And for a hard wall?}
+The condition becomes \(\partial_\nu U=0\).
+A \source{one_wave_hard}{separate construction} gives at least
+\(2^q\) choices for one wave in every dimension. It does not yet
+count every possible hard-wall rival.
+
+\newpage
 \pagehead{My notes}{notes}
 
 \capline{Open \texttt{one\_wave\_walkthrough.tex} in VS Code and write

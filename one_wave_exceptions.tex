@@ -1,0 +1,910 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,hypcap=false]{caption}
+\usepackage[colorlinks=true,linkcolor=teal!60!black,urlcolor=teal!60!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pd}{\partial}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\Phiout}{\tfrac{\ii}{4}H_0^{(1)}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\usepackage{booktabs}
+\newcommand{\XiM}{\mathcal I}
+\newcommand{\XiB}{\mathcal B_*}
+\newcommand{\Rk}{R_{\rm max}}
+\newcommand{\br}{\boldsymbol r}
+\newcommand{\bxi}{\boldsymbol\xi}
+\newcommand{\um}{U_\xi}
+\newcommand{\umr}{U_{\xi_l}}
+\newcommand{\ph}{\varphi}
+\newcommand{\HM}{\mathcal H}
+\begin{document}
+
+\begin{center}
+ {\LARGE\bfseries Prescribing the exceptional plane waves\\[2pt]
+ of one sound-soft obstacle\par}
+ \medskip
+ {\large An exact result in a bounded frequency band in the plane\par}
+ \medskip
+ {\small Research draft for verification}
+\end{center}
+
+\section{One obstacle, many different one-wave experiments}
+
+In the plane fix a nonzero wave vector \(\xi\). The incident field is
+\(P_\xi(x)=\exp(\ii \xi\cdot x)\), so the wavenumber and direction are
+\(k=|\xi|\) and \(d=\xi/k\). For a nonempty bounded open solid \(D\)
+with one-sided \(C^2\) walls and connected exterior \(E_D\), write
+\(U_\xi\) for its total field. It solves \((\Delta+k^2)U_\xi=0\)
+in \(E_D\), vanishes on the wall, and differs from \(P_\xi\) by an
+outgoing field. Write \(\calL_D(\xi)\) for the full list of solids
+in this class giving the same complex far field in all observation
+directions as \(D\) at this one input. An input is exceptional for
+\(D\) if the list contains a different solid.
+
+\begin{theorem}\label{thm:exceptions}
+Fix \(K_*>0\), a finite set of distinct vectors
+\[
+          \XiM=\{\xi_1,\ldots,\xi_m\}
+                     \subset \{0<|\xi|\le K_*\}
+\]
+and a positive integer \(q_l\) for each vector. For every \(\eta>0\)
+there is \emph{one} solid \(D\) as above with
+\(K_* \mathcal H^1(\partial D)<\eta\), consisting of finitely many
+strictly convex real-analytic components, such that
+\begin{align}
+ \calL_D(\xi)&=\{D\}
+          &&(0<|\xi|\le K_*,\ \xi\notin\XiM),\label{eq:off}\\
+ |\calL_D(\xi_l)|&=2^{q_l}
+          &&(1\le l\le m).\label{eq:on}
+\end{align}
+More precisely, take disjoint index sets \(I_l\) of cardinalities
+\(q_l\) and write \(I=\bigcup I_l\). The solid has the form
+\[
+      D=A\cup\bigcup_{i\in I} K_i.
+\]
+Here \(A\) is a finite union of disks. There are \(K_i\Subset W_i\),
+all strictly convex analytic Jordan domains, such that
+\[
+ \calL_D(\xi_l)=
+ \left\{A\cup\bigcup_{i\notin I_l}K_i\cup\bigcup_{i\in I_l}T_i:
+                       T_i\in\{K_i,W_i\}\right\}.
+\]
+The closed disks of \(A\) and all \(\overline W_i\) are pairwise
+disjoint. No size or component restriction is placed on a rival.
+\end{theorem}
+
+In particular, at \emph{one fixed frequency} any finite set of incident
+directions can be exactly the exceptional set. Opposite directions
+are allowed. All the lists for different wave vectors intersect only
+at the true \(D\). Thus for this \(D\) any two distinct inputs in the
+band identify \(D\). This last assertion concerns the constructed
+reference. It leaves the two-input question for arbitrary pairs open.
+
+\subsection*{What the quantifiers say}
+
+For example, prescribe a hundred directions on the same frequency
+circle. One fixed solid can have a rival for every one of those
+experiments and for no other direction on that circle. The rivals
+change with the input. The example is consistent with a finite
+exceptional set for each fixed solid, while excluding a uniform bound
+on its cardinality over all solids. Arbitrarily small total perimeter
+does not restore such a bound when the components can be far apart.
+
+\clearpage
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+\definecolor{sea}{HTML}{007878}\definecolor{ink}{HTML}{173448}
+\definecolor{rust}{HTML}{B84B1F}
+\draw[->,ink!60] (-1.95,0)--(1.93,0);
+\draw[->,ink!60] (0,-1.75)--(0,1.8);
+\draw[ink!60] (0,0) circle(1.55);
+\draw[->,sea,very thick] (0,0)--(37:1.13) node[above right] {\(\xi_1\)};
+\draw[->,rust,very thick] (0,0)--(217:1.13) node[below left] {\(\xi_2\)};
+\draw[->,ink,thick] (0,0)--(128:1.3) node[above left] {\(\xi\)};
+\node[ink] at (0,-2.08) {inputs in the band};
+\foreach \y/\a/\b/\c/\l/\n in {1.17/1/1/0/1/4,0/0/0/2/2/2,-1.17/0/0/0/0/1}{
+  \foreach \x/\flag in {5/\a,6.28/\b,7.56/\c}{
+    \fill[ink] (\x,\y) circle (.19);
+    \ifnum\flag=1\draw[sea,line width=1pt,dashed] (\x,\y) circle (.46);\fi
+    \ifnum\flag=2\draw[rust,line width=1pt,dashed] (\x,\y) circle (.46);\fi
+  }
+  \ifnum\l=0\node[ink] at (3.7,\y) {\(\xi\)};\fi
+  \ifnum\l=1\node[sea] at (3.7,\y) {\(\xi_1\)};\fi
+  \ifnum\l=2\node[rust] at (3.7,\y) {\(\xi_2\)};\fi
+  \node[ink,anchor=west] at (8.4,\y) {list length \(\n\)};
+}
+\node[ink] at (6.7,-2.08) {same three cores in each experiment};
+\end{tikzpicture}
+\captionof{figure}{An example with \(q_1=2,\ q_2=1\). Each dashed
+wall can independently replace the solid inside it at that input.
+The common disks are omitted, and the wall shapes are schematic.}
+\end{center}
+
+\subsection*{Outline and dependencies}
+
+We refer to \emph{One incident plane wave and many sound-soft
+obstacles in the plane} as \emph{Construction}, to its supplement
+\emph{Exactly \(2^q\) candidates in a one-wave list} as \emph{Count},
+and to \emph{Shaping the local field with one ring of identical disks}
+as \emph{Ring}. We use their local and propagation estimates.
+The proof does not assume finiteness of the exceptional set of a
+general obstacle.
+
+First we arrange the intended walls, keeping them fitted to their own
+input even when the other sites move. Then we add small disks and
+refit the walls. The first variations of the resulting fields have
+different oscillation rates as the center of a trial disk tends to
+infinity. These rates let us control spatial derivatives at any
+unprescribed input. At a prescribed input, differentiation in the
+wave vector supplies an extra power of distance. This isolates that
+input from all nearby ones using just two points of each outer wall.
+We can then deal with a compact set of remaining inputs.
+
+\section{A counting criterion}
+
+Call a closed disk \emph{small} if its diameter is less than
+\(\pi/K_*\). No open subset of a small disk can carry a nonzero
+Dirichlet mode of eigenvalue at most \(K_*^2\). Extend by zero into
+a parallel strip of width less than \(\pi/K_*\) and use the
+one-dimensional Dirichlet inequality. We will allow one small disk
+to contain a cluster of tiny components.
+
+\begin{lemma}\label{lem:count}
+Suppose a proposed list at \(\xi\) consists of the binary choices
+of Theorem~\ref{thm:exceptions} at some subset \(J\subset I\),
+possibly empty. Suppose that the field of \(D\) vanishes on every
+\(\partial W_i\) for \(i\in J\), with no zero in
+\(W_i\setminus\overline K_i\). Denote by \(D_+\) the largest choice.
+Assume the components of \(D_+\), except the \(W_i\) just used, lie
+strictly inside finitely many disjoint small closed disks disjoint
+from those \(\overline W_i\). In the exterior of the union of the
+small disks and these \(\overline W_i\), suppose the complex zeros
+are locally discrete. Then the proposed list is the entire list,
+provided every \(K_i\) also fits in a small disk.
+\end{lemma}
+
+\begin{proof}
+The field restricts to the physical solution of every choice. Outside
+the protective disks and the selected outer components, the nonzero
+set is path connected, by detours around finitely many disjoint
+closed Jordan regions and around isolated zeros on compact paths.
+A further component of the nonzero set of \(E_{D_+}\) would have to
+lie inside one protective disk. Its real and imaginary restrictions
+have zero boundary values and belong to \(H^1_0\) there by approximating
+each real part \(v\) with
+\((v-\epsilon)_+-(-v-\epsilon)_+\). This would contradict the strip
+inequality. Thus the nonzero set of the largest exterior is connected
+and dense.
+
+For any matching solid \(B\), Rellich and unique continuation give
+equality on the unbounded common fluid with \(D_+\). Its relative
+boundary in \(E_{D_+}\) consists of zeros, so all the nonzero region
+lies in it. Consequently \(\overline B\subset\overline{D_+}\).
+In the unbounded common fluid with \(D\) each zero-free gap is either
+entirely present or entirely absent by the same relative boundary
+argument. If absent, every point of the outer wall lies in
+\(\overline B\), since a missing point would admit a ball joining the
+gap to \(E_{D_+}\). Connectedness of \(E_B\) forces the whole filling.
+
+For the resulting choice \(T\) we have \(\overline B\subset\overline T\).
+Every open missing component in \(T\setminus\overline B\) lies inside
+one small disk, since the selected full fillings cannot be missing.
+The field of \(B\) vanishes on its boundary by the boundary condition
+and agreement from \(E_T\). The same truncation and strip argument
+is impossible by unique continuation in \(E_B\). Since both solids
+are interiors of their closures, \(B=T\).
+\end{proof}
+
+For later use, a complex Helmholtz solution has locally discrete zeros
+in any open region where it has no real-analytic zero arc. Indeed,
+away from singular zeros of its real part, apply the one-variable
+identity theorem on that part's analytic nodal curves. At a zero of
+order \(p\), the leading harmonic polynomial gives \(2p\) simple
+angular zeros. Divide the analytic expansion in polar coordinates by
+\(r^p\) and apply the analytic implicit function theorem at each
+angle, including \(r=0\). This gives only finitely many analytic
+branches there, on which the same argument applies. For the fields
+used here the real part cannot vanish identically on any open set,
+by continuation to the incident plane.
+
+\section{Fitting all the designated walls on the same solid}
+
+Write \(k_l=|\xi_l|\), \(d_l=\xi_l/k_l\), and let \(a(i)\) be the
+label of \(i\), so that \(i\in I_{a(i)}\).
+At one site only its designated incident field chooses the geometry.
+Each other incident field scatters off the smaller wall thus chosen.
+
+\subsection{The local choices, including the other incidences}
+
+Choose \(q=\sum_l q_l\) small-core versions of Proposition~2 of
+\emph{Construction}, one for each site, after rescaling by \(1/k_{a(i)}\).
+Take \(m>0\) for now. At site \(i\), let \(r_i\) and \(R_i\) be
+the two undeformed radii. We may take \(r_i\) so small that the
+perturbed inner components all fit strictly in small disks and their
+total perimeter is below \(\eta/(4K_*)\). Choose also the auxiliary
+radii and fixed large reporting radii \(L_i>R_i\) as there, avoiding
+a zero of the reference radial field at \(L_i\). In this paragraph
+all coordinates are centered at the site.
+
+For \(\xi_l\) with \(l\ne a(i)\), use locally a regular input
+\[
+         p^*_{il}(r,\theta)=J_n(k_l r)\e^{\ii n\theta},
+                       \qquad n> k_l L_i .
+\]
+At the perfectly circular smaller wall the total field is a nonzero
+complex constant times \(\e^{\ii n\theta}F(r)\), where
+\(F(r_i)=0,\ F'(r_i)=1\), by the Bessel Wronskian. The equation
+\[
+                 (rF')'=(n^2/r-k_l^2r)F
+\]
+gives \(F,F'>0\) for \(r_i<r\le L_i\). Hence this total field
+has no further zeros up to the reporting circle. This remains true
+for small changes of the incident field in the uniform norm on the
+closed reporting disk and of the smaller wall in a sufficiently
+smooth norm. In a collar, use the positive radial derivative of the
+rotated real part on each ray after bringing the wall back to the
+reference circle. Outside the collar use a positive minimum on the
+compact annulus.
+
+Here and below we use the following elementary continuity of the
+forward problem. On a circle between the wall and the reporting
+circle impose the exact outgoing Dirichlet-to-Neumann condition on
+the difference from the input. Pull back the inner wall by a smooth
+radial interpolation equal to the identity near that circle.
+The Dirichlet variational operator with this outer condition is
+invertible by the forward problem (a compact perturbation of a
+coercive form, with zero kernel by radiation). The perturbation of
+its coefficients is smooth in the wall graph in any fixed sufficiently
+high \(C^r\) norm. Inversion near this operator, followed by boundary
+regularity on smaller collars, gives continuity with first spatial
+derivatives up to the moving wall and differentiability in the
+parameters. More explicitly, on a collar multiply the equation by
+a cutoff and use the Dirichlet estimates on the fixed smooth domain
+to bootstrap the \(H^1\) bound. The differentiated equation has the
+coefficient derivative applied to the previous solution, and gives
+the same conclusion with two extra derivatives of the coefficients.
+Near the outer circle one can instead work in an enlarged annulus.
+The incident derivatives needed here are controlled on smaller disks
+by interior estimates. Green representation then gives continuity
+also out to the reporting radius and outgoing decay for the correction.
+These facts apply to the analytic wall maps in \emph{Construction}
+in every fixed finite smooth norm by their collar estimates.
+
+Only after fixing all these finitely many neighborhoods choose the
+designated inputs \(\hat p_{i,a(i)}\) as in Section~2 of \emph{Count}.
+They can be arbitrarily close to the first angular reference.
+For clarity, the regular perturbation there adds a tiny multiple of
+\(J_{n+1}(k_{a(i)}r)\e^{\ii(n+1)\theta}\). At each further zero
+circle of radius \(c>R_i\), the first variation of the imaginary
+quadrature on the real zero graph is a pure harmonic of order \(n\).
+The two-wall correction has amplitude at most
+\(C_c(R_i/c)^{2n}\) times that of the regular mode by the bounded
+paired inverse. A single large \(n\) works for the finite set of
+circles. The resulting additional zeros are all simple, meaning the
+two real gradients are independent. The selected shell is zero-free
+and the radial derivative on each selected wall is nowhere zero,
+by closeness to the base. All assertions persist on a small neighborhood.
+Take \(\hat p_{il}=p^*_{il}\) at the other inputs. In particular
+the perturbed smaller wall still has all the preceding properties at
+the other incidences.
+
+Write \(p_{il}\) for the actual regular input on the reporting disk.
+On a small closed product ball around the \(\hat p_{il}\), wall \(K_i\)
+and its alternative \(W_i\) depend only on \(p_{i,a(i)}\).
+The outgoing correction \(w_{il}\) for \(K_i\) at input \(p_{il}\)
+is the two-wall correction if \(l=a(i)\), and the ordinary exterior
+correction otherwise. It depends continuously differentiably on the
+full input vector. Its value and first derivative in the vector
+are bounded by \(C r^{-1/2}\) at \(r\ge2L_i\). This includes the
+effect of varying \(K_i\) on an undesignated incident field.
+
+\subsection{Illumination at finitely many frequencies}\label{sec:ring}
+
+We record explicitly the changes to Theorem~1 of \emph{Ring} for the
+finite set \(\XiM\). On any fixed disk, each total field for the
+same finite array can approximate a separately specified smooth
+Herglotz wave of its own frequency. The return operator from each
+outgoing field has norm \(O(n^{-1/2})\) in the weighted supremum
+of that theorem, where \(n\) is now the number of possible vertices
+per ring. We may make the sum of disk radii arbitrarily small.
+
+Use the two regular polygons of radii \(n\) and \(n+B\), with
+\(B>4\) fixed so that \(z_l=\e^{-2\ii k_l B}\ne1\) for every \(l\).
+Use the common disk radius \(t=\exp(-\pi\sqrt n/(2a))\).
+The zero-order scattering coefficient is
+\(-\ii a/\sqrt n+O_{a,k_l}(1/n)\) for every one of the frequencies.
+The neglected orders have the same bounds as in \emph{Ring} with
+fixed frequency constants, using a small nonresonant local reporting
+circle if needed. The large-distance coefficient for the disk at
+\((n+c)\omega\), \(c=0,B\), is
+\[
+  n^{-1}L_l\e^{\ii(n+c)(k_l+\xi_l\cdot\omega)}
+                 \e^{-\ii k_l\omega\cdot x},\qquad
+  L_l=-\ii a\sqrt{2/(\pi k_l)}\,\e^{-\ii\pi/4},
+\]
+up to \(O(n^{-3/2})\) on each fixed compact set. In the convolution
+estimate of \emph{Ring} the chord phase is multiplied by \(k_l\).
+Its second derivative on offset scales \(D\) is still comparable
+to \(D/n^2\) with constants depending on the fixed frequencies.
+Thus the exact interaction bound is \(O(n^{-1/6})\) in the same
+root mean square norm for every subset of vertices.
+
+Choose a smooth density \(g_l\) approximating the desired change
+from the plane in the convention \(\int g_l(\omega)
+\e^{-\ii k_l\omega\cdot x}\dd\sigma(\omega)\).
+For the real occupancy weights use
+\[
+ p_{c,\omega}=\tfrac12+2\Re\sum_l
+       G_{l,c}(\omega)\e^{-\ii(n+c)(k_l+\xi_l\cdot\omega)},\qquad
+ G_{l,B}=\frac{g_l}{L_l(1-z_l)},\qquad G_{l,0}=-z_l G_{l,B}.
+\]
+Take \(a\) sufficiently large so that the weights are between zero
+and one. The nonoscillating terms sum to \(g_l\). The cross terms
+with nonzero vector \(\xi_l\pm\xi_b\) vanish in the limit by the
+exponential sum estimate of \emph{Ring}, uniformly on the fixed disk.
+The only other possibility is \(\xi_l=-\xi_b\), in which case the
+two wavenumbers coincide and
+\(\sum_{c=0,B}\e^{2\ii k_b c}\overline{G_{b,c}}=0\).
+Rounding the weights in the product of the target \(L^2\) spaces
+works for these frequencies exactly as in \emph{Ring}. Since
+\(nt\to0\), the total perimeter bound follows. This proves the
+stated simultaneous illumination and return estimates.
+
+\subsection{Closing all the equations}
+
+Translate the sites to centers \(x_i\) at pairwise distances at
+least \(s_0\), with disjoint closed reporting disks. Use the targets
+\[
+                H_l(x)=\sum_{i\in I}\hat p_{il}(x-x_i).
+\]
+Each is a smooth Herglotz wave. Its undesired terms at any one
+reporting disk have size \(O(s_0^{-1/2})\).
+Choose a disk \(B_M\) containing all the reporting disks well inside,
+then the preceding array \(A_0\), outside \(B_{2M+1}\).
+With translated corrections and brackets for restriction and
+translation back to the \(i\)-th site, solve
+\begin{equation}\label{eq:feedback}
+   p_{il}=\left[P_{\xi_l}+\sum_{j\ne i}w_{jl}
+                   +\calB_{A_0,k_l}\left(P_{\xi_l}+\sum_j w_{jl}\right)
+             \right]_i .
+\end{equation}
+Here \(\calB_{A_0,k}\) is the outgoing field canceling its argument
+on \(A_0\) at frequency \(k\). Every dependence of the right side
+on \(p\), including through a wall determined by a different input,
+passes either between separated sites or through the array. Thus
+choose \(s_0\) large, then the illumination and return errors sufficiently
+small, to make the right side a contraction with derivative norm below
+\(1/2\) mapping the closed product ball strictly inside itself. Indeed
+the cross terms and their derivatives cost \(O(s_0^{-1/2})\), and after
+\(s_0,M\) are fixed the weighted norms of the outgoing sums and their
+derivatives are bounded. The image of the center can be brought within
+a quarter of the chosen ball radius. Choose \(A_0\) also with
+perimeter below \(\eta/(4K_*)\).
+
+The physical field of the smaller choice at every designated input
+is now the prescribed plane plus all its outgoing corrections. At
+that input the \(W_i\) of precisely the assigned group have been
+fitted in addition to all the \(K_i\). So far this proves inclusion
+of the displayed choices in the lists. The invertible derivative of
+the coupled residual allows further changes of the common disks.
+
+
+\section{The effect of adding small disks}\label{sec:variation}
+
+We will use finitely many additional centers in a fixed small open
+ball \(Y\) in the unbounded region outside the reporting disks and
+the original array. Reserve this ball before selecting the centers.
+We may repeat the procedure in a smaller open subball that avoids all
+centers already used and their closed disks. A disk already added
+becomes part of the fixed array in the next step.
+
+\subsection{Differentiability and the physical source}
+
+At a new center \(y\), a parameter \(t>0\) gives disk radius
+\(\exp(-1/t)\), and \(t=0\) means no disk. Write
+\(\Phi_k(x,y)=(\ii/4)H_0^{(1)}(k|x-y|)\). The isolated disk correction
+\(S_{k,y}(t)\) on inputs regular near \(y\) satisfies
+\begin{equation}\label{eq:point}
+ S_{k,y}(0)=0,\qquad
+ S'_{k,y}(0)f=-2\pi f(y)\Phi_k(\cdot,y).
+\end{equation}
+This is the small-disk derivative of Section~4 of \emph{Count},
+with a change of scale. The convergence with its first parameter
+derivative holds in every fixed smooth norm on separated compact sets,
+also with fixed finite \(k\)-derivatives on compact positive frequency
+intervals in the following coordinates.
+
+For detail, take a small reporting radius \(\rho\) with \(k\rho<1\)
+on a slightly larger compact frequency interval, and use the continuous
+trace on that circle as input. The regular modes divide its Fourier
+coefficients by \(J_n(k\rho)\). The ratios for the outgoing modes are
+\(-J_n(kr)/H_n^{(1)}(kr)\), \(r=\exp(-1/t)\).
+The differentiated ratios are \(2\ii/(\pi t^2 H_n^{(1)}(kr)^2)\)
+by the Wronskian. In order zero the normalized regular input is
+\(f(y)\), and the limit of this derivative is \(-\ii\pi/2\).
+The other differentiated terms sum to \(O(r^2/t^2)\) on separated
+compacta, by the factorial estimates of \emph{Count}. Indeed on a
+small complex neighborhood of the positive \(k\) interval the
+integer-order expansions give, for \(n\ge1\),
+\[
+ |J_n(k\rho)|\ge c(|k|\rho/2)^n/n!,\qquad
+ |H_n^{(1)}(kr)|\ge c(n-1)!(2/(|k|r))^n .
+\]
+For the second bound the principal finite sum of \(Y_n\) dominates
+uniformly as \(r\to0\), including \(n=1\) by its own expansion.
+The kernel at a separated receiver and any fixed spatial derivatives
+cost at most a polynomial in \(n\) times \((n-1)! C^n\).
+Thus the series estimate persists for complex \(k\), and Cauchy
+estimates yield the asserted \(k\)-derivatives. For open parameter
+charts extend \(S_{k,y}\) to \(t<0\) by \(tS'_{k,y}(0)\). Only positive
+parameters will be used for an actual disk.
+
+For the finite design equations \eqref{eq:feedback}, introduce regular
+incoming fields on the new disks as additional unknowns at each of
+the \(m\) inputs. Add each new disk's correction to every incoming
+sum except its own and include the new corrections in the field to
+which the old array responds. As in Section~4 of \emph{Count}, at
+zero parameters the residual derivative is block triangular, with
+the old invertible derivative and identities on the new unknowns
+on its diagonal. This remains true each time we start from a solution
+with invertible derivative. The implicit function theorem thus
+recomputes the \(K_i,W_i\) and all designated fields continuously
+differentiably. The coupled derivative stays invertible. At zero, the
+derivative in each new coordinate is exactly the derivative with
+that center alone.
+
+When we include the added disks in the fixed array, we can eliminate
+their incoming traces. Their own diagonal block in the residual
+derivative starts at the identity and remains invertible. The reduced
+derivative is the Schur complement of that block, so it too is
+invertible. By uniqueness of the forward solution, the reduced
+equations are \eqref{eq:feedback} for the enlarged array.
+
+For any test input \(\xi\), use the true obstacle, with every \(K_i\).
+The ordinary forward solution on the old components depends smoothly
+on their prescribed motions and on the positive frequency. This
+follows from the same fixed-domain argument as in Section~3, using
+a large enclosing circle and the exact outgoing operator. Its symbol
+\(kH_n^{(1)\prime}(kR)/H_n^{(1)}(kR)\) is smooth in \(k\) in operator
+norm from \(H^{1/2}\) to \(H^{-1/2}\) by the large-order expansions,
+uniformly on a compact band. For the newly added disks use
+\eqref{eq:point} and the additional incoming traces just described,
+now with the old obstacle's forward solution operator. At zero
+parameters the new trace residual has identity derivative in those
+traces. This gives the solution with joint continuity of its spatial
+and wave-vector derivatives and their first parameter variations
+on separated compact sets. Compactness in frequency gives one
+parameter box on any compact positive band. These statements also
+apply to the field near a designated outer wall, an interior curve
+of the true exterior.
+
+Let \(G_k(x,y)\) be the outgoing Dirichlet Green function of the
+current true exterior, with singular part \(\Phi_k(x,y)\). It is
+symmetric by the bilinear Green identity. Write \(V_{\xi,y}(x)\)
+for the derivative of the true total field on adding the disk at
+\(y\), with all designated pairs recomputed. It has the form
+\begin{equation}\label{eq:variation}
+ V_{\xi,y}(x)=-2\pi U_\xi(y)G_k(x,y)
+       +\mathcal M_{\xi,x}
+           \left(\big(U_{\xi_l}(y)\Phi_{k_l}(\cdot,y)\big)_{l=1}^m\right).
+\end{equation}
+The map \(\mathcal M_{\xi,x}\) is bounded real linear on restrictions
+of the indicated incident fields near the old array and the reporting
+disks of the sites. It is independent of \(y\). Indeed, with walls
+held fixed, the new point wave in \eqref{eq:point} plus its response
+from the old obstacle gives the first term. In the differentiated
+design equations the forcing at input \(l\) consists only of the
+new point wave, its old-array response and restrictions of those
+waves to the old sites. Application of the fixed inverse and then the
+wall maps gives the velocities of the \(K_i,W_i\) as bounded real
+linear functions of those restrictions. The ordinary field variation
+for the moving true walls completes the second term. Equivalently
+its boundary values are \(-v_\nu\partial_\nu U_\xi\) on each moving
+wall of normal velocity \(v_\nu\). All the \(y\)-dependence is in
+the displayed loads. For points \(x\) in a compact part of the true
+fluid, the same representation applies to spatial derivatives, with
+the operator differentiated in \(x\). The velocities use just the
+design inputs. Differentiation in the \emph{test} variable \(\xi\)
+differentiates the operator in the second term, not its loads.
+
+The loads depend real analytically on \(y\) outside the closed site
+reporting disks and old array components. The outgoing factor is
+evaluated at positive separation there, and the old-array response
+uses only traces on its fixed boundaries. This region, denoted by
+\(O\), is connected and remains connected after removal of a point.
+We choose trial centers in an open subset of \(Y\cap O\).
+When \(y=r\omega\) tends to infinity along a fixed direction,
+the \(l\)-th load has the norm expansion
+\begin{equation}\label{eq:freq}
+     r^{-1/2}\e^{\ii r\lambda_l(\omega)}h_l(\omega)
+               +O(r^{-1}),\qquad
+      \lambda_l(\omega)=k_l+\xi_l\cdot\omega ,
+\end{equation}
+where \(h_l\) is a nonzero constant times
+\(\exp(-\ii k_l\omega\cdot x')\) in the load coordinate \(x'\).
+This follows from the outgoing expansion of the fundamental solution
+on fixed compact sets and \(U_{\xi_l}(y)=P_{\xi_l}(y)+O(r^{-1/2})\).
+Real linearity permits both frequency signs.
+
+\subsection{Three rank statements}
+
+\begin{lemma}\label{lem:rank}
+One may restrict the trial centers to any nonempty open ball in
+\(Y\cap O\). The following spans are over the reals.
+\begin{enumerate}
+\item At a designated input \(\xi_l\) and a fixed observation point
+\(x\in O\) outside \(\overline Y\), the values \(V_{\xi_l,y}(x)\)
+span \(\C\).
+\item At any \(\xi\notin\XiM\), \(k>0\), and \(x\in E_D\) outside
+\(\overline Y\), the spatial derivatives of \(V_{\xi,y}\) at \(x\)
+through order two span all complex jets satisfying the Helmholtz
+equation at \(x\).
+\item On one assigned wall \(\partial W_i\) for input \(\xi_l\),
+choose two distinct fixed polar angles. Write \(x_j\) for the two
+points on that wall and \(u_j=\partial_r U_{\xi_l}(x_j)\ne0\).
+Define the real matrix with two rows
+\[
+       M_j=\Im\big(\overline{u_j}\,\nabla_\xi U_{\xi_l}(x_j)\big),
+                       \qquad j=1,2 ,
+\]
+where \(\nabla_\xi\) differentiates the test input with the obstacle
+fixed. Under addition of disks and recomputation of the wall,
+the first variations of this matrix span all real two-by-two
+matrices. The two points follow the wall at their chosen angles.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For the first assertion, at fixed \(x\in O\) the second term of
+\eqref{eq:variation} is analytic in \(y\) across \(x\). The same is
+true of the regular part of the Green function. If a nonzero real
+functional annihilated the values on the trial ball, continuation
+would give that identity on \(O\setminus\{x\}\). The logarithmic
+coefficient in the singular part gives
+\[
+              \Re(c U_{\xi_l}(y))J_0(k_l|x-y|)=0
+\]
+near \(x\) for a nonzero complex constant \(c\). Indeed an analytic
+function plus a log times an analytic function can vanish on a
+punctured ball only if the logarithmic coefficient vanishes, as is
+seen along each radius. This forces a fixed phase of \(U_{\xi_l}\)
+to vanish in an open set, in conflict with its traveling plane at
+infinity.
+
+For the second assertion write a possible annihilator as
+\(\Re L_x\), with \(L_x\) a complex linear differential functional
+on the spatial derivatives. Continue the identity in \(y\) to large
+radii in \(O\), removing \(x\) if necessary. In particular the
+observation point can be inside a reporting disk. At infinity write
+\[
+          L_x G_k(x,r\omega)
+               =r^{-1/2}\e^{\ii kr}g(\omega)+O(r^{-3/2}).
+\]
+After multiplication by \(\sqrt r\) the annihilator identity consists
+of a finite trigonometric sum in \(r\) plus \(o(1)\). The direct
+term has frequencies \(\pm(k+\xi\cdot\omega)\), and all others have
+frequencies \(\pm\lambda_l(\omega)\) by \eqref{eq:freq}.
+For all but finitely many \(\omega\), the direct positive frequency is
+nonzero and distinct from all other frequencies since the affine functions
+on the circle are nonnegative and different by \(\xi\notin\XiM\).
+Multiplying by the opposite exponential and averaging in \(r\)
+forces \(g(\omega)=0\). Continuity gives the same at every direction.
+
+Rellich and unique continuation now give \(L_x G_k(x,y)=0\) on
+\(E_D\setminus\{x\}\). For any local Helmholtz solution \(f\) near
+\(x\) choose a smooth cutoff \(\chi\) equal to one near \(x\) and
+supported in that neighborhood. In the Green representation of
+\(\chi f\) the forcing \(-(\Delta+k^2)(\chi f)\) is separated
+from \(x\). Applying \(L_x\) gives \(L_x f=0\). Every compatible
+second jet is realized by such a solution, for example by a combination
+of the regular angular modes of orders \(0,1,2\) about \(x\).
+Their lowest homogeneous terms give the free harmonic polynomials at
+each degree, and the equation fixes the traces of the higher tensors.
+The annihilator was zero on the jet space.
+
+
+For the third assertion, a real functional on the two rows is given
+by vectors \(v_1,v_2\in\R^2\). The changes of the marked points and
+of \(u_j\) under the new disk are \(O(r^{-1/2})\) as \(y=r\omega\)
+goes to infinity, by the load estimate and the fixed inverse.
+Derivatives in the test wave vector of the second term in
+\eqref{eq:variation} have the same bound. The derivative
+of the first term differentiates its oscillatory phase. If
+\[
+    G_{k_l}(x_j,r\omega)=r^{-1/2}\e^{\ii k_l r}
+                          g_j(\omega)+O(r^{-3/2}),
+\]
+then
+\[
+ \left.\partial_{\xi,v_j} V_{\xi,r\omega}(x_j)\right|_{\xi=\xi_l}
+  = -2\pi\ii r^{1/2}\e^{\ii r\lambda_l(\omega)}
+              (v_j\cdot(d_l+\omega))g_j(\omega)+O(1).
+\]
+The expansions with one frequency derivative follow by representing
+the outgoing terms on any fixed enclosing circle and differentiating
+the Hankel kernel and boundary data. In particular the derivative
+of the scattered part of \(U_\xi(r\omega)\) is \(O(r^{1/2})\), which
+costs only \(O(1)\) after multiplication by the Green function.
+
+An annihilator on the trial ball continues as before. Divide by
+\(\sqrt r\) and isolate the positive frequency for
+\(\omega\ne-d_l\). Up to one common nonzero constant the resulting
+identity is
+\[
+             \sum_{j=1}^2\overline{u_j}
+                (v_j\cdot(d_l+\omega))g_j(\omega)=0 .
+\]
+This is the vanishing far field of the outgoing solution in \(y\)
+\[
+   \sum_{j=1}^2\overline{u_j}
+        \left(v_j\cdot d_l+\frac1{\ii k_l}v_j\cdot\nabla_y\right)
+                              G_{k_l}(x_j,y).
+\]
+Its wall trace is immaterial for Rellich's lemma. By continuation it
+vanishes off the two points in the connected fluid. The dipole
+singularity at each point cannot be canceled by its own logarithmic
+term or by the other point. Since \(u_j\ne0\), each \(v_j=0\).
+\end{proof}
+
+\section{Two finite choices of parameters}
+
+\subsection{Fixed protective disks and a bounded range of observations}
+
+Choose disjoint small closed disks strictly containing the respective
+\(K_i\), each strictly inside its \(W_i\). Take further disjoint small
+closed disks around individual array components and one small closed
+disk strictly containing \(\overline Y\), all outside the site
+reporting disks. The latter protective disks can be chosen in advance
+with positive separation, with the trial ball far from the original
+array. All strict margins persist under small perturbations. Fix a
+ball \(B_{\Rk}\) enclosing this entire geometry, including the
+reserved disk and the reporting disks.
+
+There is a \(k_0>0\) below all the designated frequencies such that
+no input with \(0<k<k_0\) is exceptional, uniformly for the obstacles
+we construct in this ball. We give a short independent proof in the
+appendix. On the compact band \(k_0\le k\le K_*\), choose \(S\)
+large enough that \(|U_\xi|\ge3/4\) outside \(B_S\) for the initial
+geometry, with all the protective disks strictly inside \(B_S\).
+The bound follows uniformly by exterior representation and continuity
+of the Cauchy data on a fixed enclosing circle. For either of our
+two subsequent finite parameter families we can keep \(|U_\xi|>1/2\)
+there, using the same representation and sufficiently small changes.
+The choice of the remote radius \(S\) imposes no lower bound on the
+distance of the new centers. They stay in \(Y\).
+
+\subsection{Protecting the designated inputs and their neighborhoods}
+
+At each prescribed vector the local analysis already gives, inside
+the reporting disks and outside the protective core disks, only the
+prescribed zero curves and simple isolated zeros. There are no zeros
+on the reporting circles. For that vector, the possible zeros away
+from all the reporting disks, the protective disks of the array and
+the reserved disk form a set contained in a compact part of \(O\)
+outside \(\overline Y\). More explicitly, omit a thin outer collar
+of every site reporting circle where all the prescribed fields stay
+nonzero, uniformly under small changes. What remains outside the site
+disks, up to radius \(S\) and outside the interiors of the protective
+disks of the array and of \(Y\), is a compact subset of \(O\)
+separated from the old walls and the trial centers.
+
+By Lemma~\ref{lem:rank}(1) finitely many centers suffice to make
+the derivative in the parameters onto \(\C\) at all these points
+for every designated input separately. Indeed choose rank witnesses
+at a point, use continuity in position, and take a finite subcover.
+Adjoin witnesses for Lemma~\ref{lem:rank}(3) at each assigned wall,
+using any two distinct angular marks there. The union works since
+the first variations at zero are unchanged by including other
+zero-radius disks. Choose small disjoint reporting neighborhoods in
+\(Y\) for these finitely many centers. All ranks persist on a small
+box of strictly positive parameters, by continuity. No joint rank
+for different designated wave vectors is needed.
+
+For almost every parameter in that box, the zeros at each designated
+input in the indicated observation region are simple. Indeed the
+zero set of the joint evaluation map in position and parameters is
+a \(C^1\) manifold by surjectivity. Its projection to parameter
+space has equal source and target dimensions. Regular values give
+invertible spatial derivative at each zero. Apply Sard's theorem on
+open neighborhoods of the compact region. Simultaneously require
+every marked matrix to be invertible. The map to each matrix is a
+submersion. The singular matrices are the rank-one stratum of
+positive codimension and the zero matrix. Their preimages have
+measure zero. Only finitely many conditions are involved.
+Fix such positive parameters with total added perimeter below
+\(\eta/(4K_*)\). We have exactly the lists at the designated inputs
+by Lemma~\ref{lem:count}. In particular the disks protecting small
+cores can be omitted from that lemma when their corresponding larger
+components have been selected for the largest choice.
+
+We next protect an entire neighborhood of each \(\xi_l\), including
+against the next changes of parameters. In a thin annulus about an
+assigned \(\partial W_i\) use its actual radial function \(r_i(\theta)\)
+and the nonzero weight
+\[
+          c_i(\theta)=
+           \overline{\partial_r U_{\xi_l}(r_i(\theta),\theta)} .
+\]
+All fields here are expressed in site coordinates. For \(\xi\) near
+\(\xi_l\), the real equation \(\Re(c_i(\theta)U_\xi(r,\theta))=0\)
+has a unique nearby radial graph at all angles, since the radial
+derivative at the base is \(|c_i|^2\). Take the imaginary part there,
+calling it \(Q_i(\theta,\xi)\). It is real analytic in \(\theta\)
+for every test vector since the weight, wall and fluid field are
+analytic. If there were a complex zero arc in this collar,
+\(Q_i(\cdot,\xi)\) would vanish identically. In particular its two
+marked values would vanish. At \(\xi_l\) the derivative of those
+values in \(\xi\) is precisely the matrix of Lemma~\ref{lem:rank}(3),
+since evaluation-point motion contributes a real number before
+taking the imaginary part. Invertibility isolates \(\xi_l\).
+
+These exclusion neighborhoods can be kept fixed for sufficiently
+small changes in any further finite family of parameters preserving
+the designated wall equations. To see the uniformity, on a small
+convex wave-vector ball the two-value derivative, multiplied by its
+fixed inverse at the base, stays within \(1/2\) of the identity.
+The values still vanish at \(\xi_l\). Integration on segments gives
+uniqueness there. The collar graphs continue to exist with the same
+strict margins. On the remaining compact observation set outside
+all protective disks and away from these wall collars, all zeros at
+\(\xi_l\) are simple. This property persists by compactness and
+continuity in the field and its first spatial derivatives. One can
+use overlapping collars with nonzero edges. At the designated inputs
+also retain the zero-free gaps down to the actual inner walls by
+the local construction. Consequently there are disjoint open balls
+\(B_l\) about the \(\xi_l\) where the lists are as claimed. For
+\(\xi\ne\xi_l\) in such a ball use Lemma~\ref{lem:count} with
+\(J=\varnothing\), protecting each small core. At \(\xi_l\) use
+\(J=I_l\). The assertion holds within the frequency band.
+
+\subsection{Eliminating extra inputs on the remaining compact set}
+
+Use the compact input set
+\[
+          C=\{k_0\le|\xi|\le K_*\}\setminus\bigcup_l B_l .
+\]
+For positions take the closed \(S\)-disk minus the interiors of all
+the protective disks, including the ones around the small cores.
+There is no exclusion of any large site reporting disk here.
+The observation set is separated from every true wall. Choose
+a fresh open ball inside \(Y\), avoiding the finitely many old
+disks and their reporting neighborhoods. Such a ball may be reserved
+at the outset.
+
+By Lemma~\ref{lem:rank}(2) and compactness choose finitely many
+centers there to make the parameter derivative onto the compatible
+second jets at every point of the product. Use the same union argument
+as before. Five complex coordinates suffice, namely the value, the
+two first derivatives and the two independent entries of the
+trace-free Hessian. The remaining trace is \(-k^2 U\), so the
+coordinates vary smoothly with the frequency.
+Surjectivity is retained on an open neighborhood of the compact
+product for all sufficiently small positive parameters. Shrink
+the box also for the first choice's stability conditions, for
+the exterior estimate and for added perimeter below \(\eta/(4K_*)\).
+
+Here is why the controls eliminate \emph{every} zero arc for
+\emph{every} remaining vector. On a real-analytic regular arc
+parametrized by arclength write \(t,n\) for its unit tangent and
+normal, and \(\kappa\) for its signed curvature. At every point of
+a zero arc we have
+\[
+                 U=0,\qquad U_t=0,\qquad U_{tt}+\kappa U_n=0 .
+\]
+The subscripts on the field denote fixed Cartesian tensor contractions
+at that point. The third equation comes from differentiating twice
+along the arc. For fixed \(t,\kappa\) these are three independent
+complex equations on compatible jets. Indeed one may set the value,
+the tangential derivative and the pure tangential second derivative
+successively, taking the normal derivative to be zero and using the
+Helmholtz equation for the second normal derivative.
+
+The joint map to the six real left sides is a submersion in the disk
+parameters. There are six other real variables, two for \(x\), two for
+\(\xi\), one for the angle of \(t\), and one for \(\kappa\).
+With \(p\) disk parameters, the zero manifold therefore has dimension
+\(p\). By Sard's theorem its projection onto the parameter box has
+a null set of critical values. Countably many charts suffice even
+for unbounded curvature, and open neighborhoods cover the edges of
+the compact band. At a regular value the solutions in
+\((x,\xi,t,\kappa)\) are locally discrete. An actual analytic zero
+arc would supply a nonconstant continuous family of solutions at
+one fixed \(\xi\), which is impossible.
+
+Choose a positive regular value, and fix the
+resulting solid once and for all. For every remaining input there
+are only locally discrete exterior zeros off the protective disks
+by the observation after Lemma~\ref{lem:count}. The lemma with
+\(J=\varnothing\) proves uniqueness. Together with the first choice,
+the low-frequency estimate and the four strict perimeter budgets this proves
+Theorem~\ref{thm:exceptions}. If there are no designated inputs, one
+sufficiently small disk works by the low-frequency estimate after
+rescaling the upper frequency. \qed
+
+
+\clearpage
+\appendix
+\section{Uniform control at the lower end of the frequency band}
+
+For completeness, some absolute \(\epsilon_*>0\) suffices for
+one-plane uniqueness when the true solid fits in a disk of radius
+\(\epsilon_*/k\). Only existence of a positive constant is needed.
+Here is a short proof that requires no compactness of the varying
+boundaries.
+
+Scale to \(k=1\). On a circle of fixed small radius \(r\), the
+outgoing Dirichlet-to-Neumann operator \(T\) has multipliers
+\(H_n'(r)/H_n(r)\), \(n\ge0\), using absolute angular order and
+\(H_n=H_n^{(1)}\). Choose \(r\) so small that
+\[
+              -\Re\big(H_n'(r)/H_n(r)\big)>2r
+                        \quad\text{for all }n .
+\]
+For \(n=0\) the left side is asymptotic to
+\(1/(r\log(1/r))\). For \(n\ge1\), use
+\(H_n'=H_{n-1}-n H_n/r\) and
+\(|H_{n-1}(r)|\le|H_n(r)|\), the latter immediate from the positive
+integrand in Nicholson's formula in the appendix of \emph{Construction}.
+
+For a function \(v\) on \(B_r\) zero in the obstacle, integration of
+\(\operatorname{div}(x|v|^2)\) and Cauchy--Schwarz give
+\[
+    \int_{B_r}|v|^2\le r\int_{\partial B_r}|v|^2
+                                  +r^2\int_{B_r}|\nabla v|^2 .
+\]
+Thus the real part of the form
+\(\int(|\nabla v|^2-|v|^2)-\langle Tv,v\rangle_{\partial B_r}\)
+controls the \(H^1\) norm squared of the zero extension with a
+constant independent of the obstacle. Here the integral in the
+form is on the fluid, and the zero trace allows extension by zero.
+
+If the true solid fits inside \(B_\epsilon\), lift its scattered
+trace with \(-\chi P\), where \(\chi=1\) through radius \(\epsilon\),
+zero from \(r/4\) onwards and linear in \(\log |x|\) between.
+The squared gradient integral of \(\chi\) is
+\(2\pi/\log(r/(4\epsilon))\), and its \(L^2\) norm tends to zero.
+The scattered field minus this lift has zero obstacle trace.
+Testing its variational equation with itself and using coercivity
+bounds its \(H^1\) norm by a constant times \(\|\chi P\|_{H^1}\).
+The outgoing condition is exact on the outer circle. Hence the
+scattered field tends uniformly to zero in \(C^1\) on the fixed
+circle of radius \(r/2\) by interior estimates, and uniformly beyond
+radius \(r\) by exterior Green representation. These bounds are
+uniform in the incident direction and in the shape of the true solid.
+
+For small enough \(\epsilon\), every rival therefore lies inside
+\(B_r\). Otherwise approach a farthest point along its outward ray
+in the unbounded common fluid. The true field would vanish there,
+although the plane has modulus one and the scattered field has
+modulus below one. If the two solids differ, after exchanging them
+there is a nonempty component of the first exterior outside the
+closure of the unbounded common fluid. It is contained in \(B_r\)
+and the first total field vanishes on its boundary by equality from
+that fluid and the two Dirichlet conditions. The truncation argument
+of Lemma~\ref{lem:count} gives an impossible Dirichlet mode in a
+disk of diameter \(2r<\pi\). This proves the uniform assertion.
+
+\end{document}

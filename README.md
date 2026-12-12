@@ -24,6 +24,7 @@ One common thin solid \(A\) shapes the illumination. On every outer wall \(\part
 |---|---|
 | How could a physical incident plane give two different obstacles? | [Planar construction](one_wave_construction.pdf) · [Source](one_wave_construction.tex) |
 | Why are there no extra sound-soft rivals? | [Exact count](one_wave_exact_count.pdf) · [Higher dimensions](one_wave_dimensions.pdf) |
+| Can one solid have exactly the exceptional directions we prescribe? | [Prescribing the exceptional plane waves, including a bounded frequency band](one_wave_exceptions.pdf) · [Source](one_wave_exceptions.tex) · [Checks](scratchpad/unconditional-round/345-exceptions.md) |
 | Can all the illuminating disks be identical? | [One ring of identical disks](one_wave_ring.pdf) |
 | Can a sound-hard obstacle have a rival? | [Neumann construction giving at least \(2^q\) choices](one_wave_hard.pdf) |
 | Can the two pieces simply be joined by a thin bridge? | [Planar area obstruction](scratchpad/unconditional-round/344-bridge.md) |
