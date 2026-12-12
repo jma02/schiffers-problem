@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Fractional terms at a meeting of two zero curves](fractional-terms-at-a-simple-pole.md).** In the local planar test with positive derivative ratio below one, suppose the second coordinate has a convergent fractional expansion starting with $B/t$. If the first nonintegral power after factoring out $B/t$ has exponent $\alpha<5$, two prescribed nonopposite directions suffice. For $\alpha<4$ a single prescribed direction suffices. [Bessel integral check](check_fractional_cross_product.py)
+
 * **[One wave for images of eccentric circles](one-wave-at-a-simple-pole.md).** Under the same meromorphic continuation assumption as the earlier two-wave result, a single prescribed direction now suffices even at a simple pole. A conserved integral separates the two possible leading profiles. The remaining solution contradicts a full circuit around the closed outer wall. [Checks at pairs of Bessel zeros](check_pole_pairing.py)
 
 * **[When two continued zero curves merge](two-merging-zero-curves.md).** For two prescribed planar waves, consider two simultaneous zeros on the same branch that meet in a free coordinate disk. Under the stated path-length bound, boundedness of the other coordinate forces a convergent expansion in fractional powers there. Three independent real solutions already eliminate the possible logarithm. A local example shows that branching can occur without the scattering conditions. [Symbolic check](check_merging_curves.py)
