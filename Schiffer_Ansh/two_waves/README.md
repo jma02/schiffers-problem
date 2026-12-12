@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Sharp error after calibrating both inputs](sharp-error-after-calibrating-two-waves.md).** For the planar one-annulus array with $M$ controlled orders in each sign, prepare the two actual central inputs to accuracy $(C/M)^M$. If the first full pattern agrees, the second differs by at least $\exp(-2M\log M-O(M))$. A choice of the disk radii and walls attains the same leading exponent with no deliberately inserted error. The proof includes repeated scattering and yields a three-coefficient test for more general arrays. [Interval checks](check_first_omitted.py)
+
 * **[Two local arcs and two waves](two-local-arcs-and-two-waves.md).** Two prescribed waves distinguish planar obstacles if the indicated short analytic wall arcs have reflection equations that continue along the specified paths and meet with unequal rates. The rest of both walls can be merely $C^2$. There is no global nesting requirement, and other components are allowed away from the paths. An explicit example uses a noncircular outer arc. [Exact checks](check_two_arcs.py)
 
 * **[Images of eccentric nested circles](two-waves-and-eccentric-circles.md).** In the plane let the walls be $F(\{|w|=1\})$ and $F(\{|w-c|=R\})$, where $c>0$ and $R>1+c$. For a regular univalent exterior map with a simple pole at infinity, a meromorphic continuation to one specified parameter along the stated path suffices for any two distinct directions. The simple-pole case at that parameter uses both waves. When $F$ is rational the [earlier rational-map theorem](../scratchpad2/rational-centered-continuation.md) already gives one-wave uniqueness. [Checks](check_eccentric_circles.py)
