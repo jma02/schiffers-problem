@@ -1,0 +1,58 @@
+name = "schiffer"
+defaultTargets = ["Schiffer"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+
+[[lean_lib]]
+name = "Schiffer"
+roots = [
+  "FiniteChamberCost",
+  "FiniteComparison",
+  "FiniteContact",
+  "FiniteContactChart",
+  "FiniteFarField",
+  "FiniteFields",
+  "FiniteGeometry",
+  "FiniteGraphCharts",
+  "FiniteList",
+  "FinitePhysicalCost",
+  "FiniteQuadratures",
+  "FiniteRellichDensity",
+  "FiniteRellichMoments",
+  "FiniteRellichPolynomial",
+  "FiniteRellichRadialWeak",
+  "FiniteScattering",
+  "FiniteShape",
+  "FiniteWallExpansion",
+  "FiniteWalls",
+  "FiniteWitness",
+  "OneWaveArray",
+  "OneWaveAssembly",
+  "OneWaveDensity",
+  "OneWaveExterior",
+  "OneWaveFrequency",
+  "OneWaveHard",
+  "OneWaveLayer",
+  "OneWaveModes",
+  "OneWaveNicholson",
+  "OneWaveProjection",
+  "OneWaveRealization",
+  "OneWaveReturn",
+  "OneWaveRing",
+  "OneWaveRow",
+  "OneWaveSingleRing",
+  "OneWaveStream",
+  "OneWaveSubstitution",
+  "OneWaveWedge",
+  "Scattering",
+  "WaveFreeSpace",
+  "WaveOutgoing",
+  "WavePlane",
+  "WaveRellich",
+  "WaveRellichConclusion",
+  "WaveRellichIntegrals",
+  "finite_list_count",
+]

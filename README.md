@@ -20,7 +20,7 @@ Once the first pattern is known, all but finitely many second directions disting
 
 ## Working with the papers
 
-Both manuscripts are research drafts. The [verification record](verification/README.md) separates the analytic arguments, selected Lean proofs and interval calculations. The [numerical experiments](numerics/README.md) illustrate what receivers measure and how the example behaves.
+Both manuscripts are research drafts. The [Lean proof map](verification/lean/README.md) identifies the checked theorems and their hypotheses. The [verification record](verification/README.md) also covers the interval calculations. The [numerical experiments](numerics/README.md) illustrate what receivers measure and how the example behaves.
 
 Open either main `.tex` file at the repository root in VS Code. With Make and pdfLaTeX, run `make` for the two papers, `make counterexample` or `make finite-list` for one, and `make walkthroughs` for the illustrated guides. PDFs are kept beside their sources.
 
