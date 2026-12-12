@@ -65,12 +65,8 @@ variable {X P U : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
   [NormedAddCommGroup U] [NormedSpace ℝ U] [NormedSpace ℂ U] [IsScalarTower ℝ ℂ U] [CompleteSpace U]
   (D : DiskSystem X P U)
 
-/-- Physical data for the central and unit-disk probes. The space 'exterior'
-contains the homogeneous outgoing fields of the finite array. The uniqueness
-property is the exterior Dirichlet problem for prescribed cancelling trace.
-None of these data refers to ring interactions or a fixed-point solution. -/
-structure Physics (D : DiskSystem X P U) (a : ℝ) (plane : P)
-    (background : Configuration D.L → P) (returned : Configuration D.L → X → P) where
+/-- Restrictions and boundary traces of the isolated-disk scattering fields. -/
+structure DiskFields (D : DiskSystem X P U) (a : ℝ) where
   localValue : U →ₗ[ℝ] (ℂ → ℂ)
   centralValue : P →ₗ[ℝ] (ℂ → ℂ)
   central_ext : ∀ f g, (∀ x ∈ closedBall (0:ℂ) D.L, centralValue f x = centralValue g x) → f=g
@@ -84,6 +80,11 @@ structure Physics (D : DiskSystem X P U) (a : ℝ) (plane : P)
     ∀ f q, ‖q‖ ≤ 1 → localValue ((D.localAt y).emit d f) q = scatter d f (y+q)
   central : ∀ d : Disk, 0 < d.radius → d.radius < 1 → 2*D.L+3 ≤ ‖d.center‖ →
     ∀ f x, x ∈ closedBall (0:ℂ) D.L → centralValue (D.central.emit d f) x = scatter d f x
+
+/-- Optional identification with a previously specified solution of the
+global obstacle problem, via exterior uniqueness. -/
+structure Physics (D : DiskSystem X P U) (a : ℝ) (plane : P)
+    (background : Configuration D.L → P) (returned : Configuration D.L → X → P) extends DiskFields D a where
   exterior : Configuration D.L → Submodule ℝ (ℂ → ℂ)
   single_exterior : ∀ S, ∀ d ∈ S.val, ∀ f, scatter d f ∈ exterior S
   correction : Configuration D.L → (ℂ → ℂ) → ℂ → ℂ
@@ -98,13 +99,34 @@ structure Physics (D : DiskSystem X P U) (a : ℝ) (plane : P)
 variable {plane : P} {background : Configuration D.L → P} {returned : Configuration D.L → X → P}
   (phys : Physics D a plane background returned)
 
-theorem Physics.reconstruction {m : ℕ} (hm : 0 < m) (hκ : κ ≠ 0) (n : Fin m → ℕ) (mono : StrictMono n)
+
+def summed {m : ℕ} (scatter : Disk → U → ℂ → ℂ) (n : Fin m → ℕ) (u : ∀ s, Fin (n s) → U) : ℂ → ℂ := by
+  classical
+  exact ∑ s, ∑ j ∈ Finset.univ.filter (fun j : Fin (n s) => g (θ a (n s) j) ≠ 0),
+    scatter (v.site m (n s) j) (u s j)
+
+def fieldSpan (scatter : Disk → U → ℂ → ℂ) (S : Finset Disk) :=
+  Submodule.span ℝ {w | ∃ d ∈ S, ∃ f, scatter d f = w}
+
+omit [NormedAddCommGroup U] [NormedSpace ℝ U] [NormedSpace ℂ U] [IsScalarTower ℝ ℂ U] [CompleteSpace U] in
+theorem summed_mem {m : ℕ} (scatter : Disk → U → ℂ → ℂ) (n : Fin m → ℕ) (u : ∀ s, Fin (n s) → U) :
+    summed v scatter n u ∈ fieldSpan scatter (v.disks m n) := by
+  classical
+  apply Submodule.sum_mem
+  intro s _
+  apply Submodule.sum_mem
+  intro j hj
+  exact Submodule.subset_span ⟨_,(v.mem_disks n _).mpr ⟨s,j,(Finset.mem_filter.mp hj).2,rfl⟩,_,rfl⟩
+
+omit [NormedSpace ℂ P] [IsScalarTower ℝ ℂ P] [CompleteSpace P]
+  [NormedSpace ℂ U] [IsScalarTower ℝ ℂ U] [CompleteSpace U] in
+theorem DiskFields.sum_identity (phys : DiskFields D a) {m : ℕ} (hm : 0 < m) (hκ : κ ≠ 0) (n : Fin m → ℕ) (mono : StrictMono n)
     (good : ∀ s, 2*D.L+3 ≤ (n s:ℝ)) (pair : ∀ s r, s < r → v.compatible (n s) (n r))
     (inc : ℂ → ℂ) (f u : ∀ s, Fin (n s) → U)
     (data : ∀ s j q, ‖q‖ ≤ 1 → phys.localValue (f s j) q = inc (v.center (n s) j + q))
     (sol : f + OneWave.Array.interaction (fun s r => D.block v m (n s) (n r)) u = u) :
-    let S : Configuration D.L := ⟨v.disks m n,v.valid hm hκ n good pair⟩
-    ∀ x ∈ closedBall (0:ℂ) D.L, phys.correction S inc x =
+    (∀ d ∈ v.disks m n, ∀ x, dist x d.center = d.radius → summed v phys.scatter n u x = -inc x) ∧
+    ∀ x ∈ closedBall (0:ℂ) D.L, summed v phys.scatter n u x =
       phys.centralValue (∑ s, D.centerMap v m (n s) (u s)) x := by
   classical
   let S : Configuration D.L := ⟨v.disks m n,v.valid hm hκ n good pair⟩
@@ -114,8 +136,6 @@ theorem Physics.reconstruction {m : ℕ} (hm : 0 < m) (hκ : κ ≠ 0) (n : Fin 
   let total := ∑ s, ∑ j ∈ Finset.univ.filter (active s), wave s j
   have member (s : Fin m) (j : Fin (n s)) (hj : active s j) : disk s j ∈ S.val :=
     (v.mem_disks n _).mpr ⟨s,j,hj,rfl⟩
-  have ext : total ∈ phys.exterior S := Submodule.sum_mem _ fun s _ => Submodule.sum_mem _ fun j hj =>
-    phys.single_exterior _ _ (member s j (Finset.mem_filter.mp hj).2) _
   have wall (d : Disk) (hd : d ∈ S.val) (x : ℂ) (hx : dist x d.center = d.radius) : total x = -inc x := by
     obtain ⟨b,i,hi,rfl⟩ := (v.mem_disks n _).mp hd
     let y := v.center (n b) i
@@ -169,10 +189,9 @@ theorem Physics.reconstruction {m : ℕ} (hm : 0 < m) (hκ : κ ≠ 0) (n : Fin 
     simp only [Finset.sum_apply,Finset.sum_filter,ite_apply,Pi.zero_apply]
     rw [all]
     linear_combination result
-  change ∀ x ∈ closedBall (0:ℂ) D.L, phys.correction S inc x = _
+  refine ⟨wall,?_⟩
   intro x hx
-  have id := phys.unique S inc total ext wall x hx
-  rw [id]
+  change total x = _
   simp only [total,Finset.sum_apply,map_sum,DiskSystem.centerMap,collectSites_apply]
   apply Finset.sum_congr rfl
   intro s _
@@ -180,6 +199,28 @@ theorem Physics.reconstruction {m : ℕ} (hm : 0 < m) (hκ : κ ≠ 0) (n : Fin 
   intro j hj
   have hd := S.property.1 _ (member s j (Finset.mem_filter.mp hj).2)
   exact (phys.central _ hd.1 hd.2.1 hd.2.2 _ _ hx).symm
+
+omit [NormedSpace ℂ P] [IsScalarTower ℝ ℂ P] [CompleteSpace P]
+  [NormedSpace ℂ U] [IsScalarTower ℝ ℂ U] [CompleteSpace U] in
+theorem Physics.reconstruction {m : ℕ} (hm : 0 < m) (hκ : κ ≠ 0) (n : Fin m → ℕ) (mono : StrictMono n)
+    (good : ∀ s, 2*D.L+3 ≤ (n s:ℝ)) (pair : ∀ s r, s < r → v.compatible (n s) (n r))
+    (inc : ℂ → ℂ) (f u : ∀ s, Fin (n s) → U)
+    (data : ∀ s j q, ‖q‖ ≤ 1 → phys.localValue (f s j) q = inc (v.center (n s) j + q))
+    (sol : f + OneWave.Array.interaction (fun s r => D.block v m (n s) (n r)) u = u) :
+    let S : Configuration D.L := ⟨v.disks m n,v.valid hm hκ n good pair⟩
+    ∀ x ∈ closedBall (0:ℂ) D.L, phys.correction S inc x =
+      phys.centralValue (∑ s, D.centerMap v m (n s) (u s)) x := by
+  classical
+  let S : Configuration D.L := ⟨v.disks m n,v.valid hm hκ n good pair⟩
+  obtain ⟨wall,central⟩ := phys.toDiskFields.sum_identity v D hm hκ n mono good pair inc f u data sol
+  have ext : summed v phys.scatter n u ∈ phys.exterior S := by
+    apply (show fieldSpan phys.scatter S.val ≤ phys.exterior S from ?_) (summed_mem v phys.scatter n u)
+    apply Submodule.span_le.mpr
+    rintro _ ⟨d,hd,w,rfl⟩
+    exact phys.single_exterior S d hd w
+  change ∀ x ∈ closedBall (0:ℂ) D.L, phys.correction S inc x = _
+  intro x hx
+  exact (phys.unique S inc _ ext wall x hx).trans (central x hx)
 
 include phys in
 /-- The target can be approximated by actual plane backgrounds with
@@ -195,7 +236,7 @@ theorem Physics.arrayFamily (hκ : κ ≠ 0) {amp : ℝ → ℂ}
       R < ‖z‖ → ‖⨍ t in Icc a (a+2*π), g t • (D.localAt z).kernel t‖ < ε) :
     Realization.ArrayFamily plane target background returned := by
   apply D.buildFamily hκ hplane hmode targetMode scalar centralExp localExp densityDecay
-  intro g v m hm n mono good pair
+  intro g v m hm n mono good pair _
   let S : Configuration D.L := ⟨v.disks m n,v.valid hm hκ n good pair⟩
   refine ⟨S,?_,?_⟩
   · intro u sol

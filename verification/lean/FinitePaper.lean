@@ -1,5 +1,5 @@
 import FiniteLocal
-import FiniteDiniGraph
+import FiniteDiniImplicit
 import FiniteAdaptive
 
 /-!
@@ -23,6 +23,13 @@ abbrev graphCandidates (p : Wave E) := p.candidatesWith GraphAt
 
 theorem graphCandidates_subset (p : Wave E) : p.graphCandidates ⊆ p.candidates :=
   p.candidatesWith_subset (fun _ _ h => h.diniAt)
+
+/-- The chart and regular defining-function formulations give exactly the
+same family, even when the input pattern is unattainable. -/
+theorem graphCandidates_eq (p : Wave E) : p.graphCandidates = p.candidates := by
+  refine Subset.antisymm p.graphCandidates_subset ?_
+  rintro D ⟨hne,hd,h⟩
+  exact ⟨hne,hd.compact,hd.regular,hd.exterior,fun x hx => (hd.wall x hx).graphAt,h⟩
 
 theorem graph_list (p : Wave E) (hn : 2 ≤ Module.finrank ℝ E) :
     ∃ (u : Set E → E → ℂ) (m : ℕ), (∀ D ∈ p.graphCandidates, p.Solves D (u D)) ∧

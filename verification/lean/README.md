@@ -13,7 +13,7 @@ Start with [`Schiffer.Wave.one_wave_graph`](FinitePaper.lean). It takes a wave w
 
 An inclusion-minimal candidate has no strictly smaller candidate contained in it. The proof does not require a smallest member of the whole list.
 
-The [wall chart](FiniteDiniGraph.lean) uses the paper's integral condition $\int_0^1\omega(t)\,dt/t < \infty$. Passing to a summable sequence of dyadic bounds gives the [defining function formulation](Scattering.lean). The [general theorem](FiniteTheorem.lean) works with those defining functions. The [local restriction proof](FiniteLocal.lean) keeps both witnesses in the specified class. In particular, `Wave.finite_list_C2` proves the same bounds if the list is restricted to C² walls.
+The [wall chart](FiniteDiniGraph.lean) uses the paper's integral condition $\int_0^1\omega(t)\,dt/t < \infty$. Passing to a summable sequence of dyadic bounds gives the [defining function formulation](Scattering.lean). The [reverse conversion](FiniteDiniImplicit.lean) proves that those defining functions have graph charts with an integral Dini modulus. `Wave.graphCandidates_eq` identifies the two families exactly. The [general theorem](FiniteTheorem.lean) works with the defining functions. The [local restriction proof](FiniteLocal.lean) keeps both witnesses in the specified class. In particular, `Wave.finite_list_C2` proves the same bounds if the list is restricted to C² walls.
 
 | Step | Checked content |
 |---|---|
@@ -39,9 +39,17 @@ For each pair, choose [one bounded open comparison region](FiniteAgreementDomain
 
 ## Proposed counterexample
 
-In [Scattering.lean](Scattering.lean), `Schiffer.Wave.nonunique_of_extra_wall` checks the final implication from a smaller field vanishing on a larger wall to two distinct physical candidates. The proof preserves the whole complex pattern, including the radiation condition. Producing the field with both walls is the remaining existence problem.
+**The result is conditional.** Start with [OneWaveConclusion.lean](OneWaveConclusion.lean). The theorem `pair_of_radial_and_trace_data` concludes that one configuration gives two strictly nested central regions and the same outer disks. The two unit-frequency solutions coincide throughout the larger exterior. [OneWavePhysical.lean](OneWavePhysical.lean) gives the physical statement `Pair` and proves that such a pair gives a list of at least two candidates.
 
-[OneWaveDerivative.lean](OneWaveDerivative.lean) proves partial surjectivity from a Fourier trace formula and modal hypotheses. [OneWaveRealization.lean](OneWaveRealization.lean) proves that the ring approximation and derivative hypotheses yield an exact zero of the reduced equation for an actual finite configuration. [OneWaveDensity.lean](OneWaveDensity.lean) and [OneWaveSingleRing.lean](OneWaveSingleRing.lean) cover the illumination approximation and phase tuning under their displayed kernel estimates. [OneWaveDiskPhysical.lean](OneWaveDiskPhysical.lean) builds the array family from single-disk and field assumptions, using [separation](OneWaveDiskGeometry.lean), [row bounds](OneWaveDiskBounds.lean) and [probe estimates](OneWaveDiskProbe.lean). [OneWaveExterior.lean](OneWaveExterior.lean) proves path connectedness outside the finite disjoint convex layout. See the [other modules and numerical checks](../README.md) for their precise scopes. The physical kernel bounds, the construction of the deformed walls and the identification of the full field with the reduced equations remain essential.
+| Step | Checked content |
+|---|---|
+| [Disk response](OneWaveDiskResponse.lean) | The selected array has separated [disks](OneWaveDiskGeometry.lean). Its physical field cancels on each disk and restricts to the same central field used in the coefficient equation. The [probe bounds](OneWaveDiskKernel.lean) use the specified isolated-disk estimates. |
+| [Finite selection](OneWaveRealization.lean) | [Angular decay](OneWaveAngularDecay.lean), ring estimates and the [small return theorem](OneWaveReturn.lean) select a finite array and solve the exact equation under the derivative hypotheses. |
+| [Derivative](OneWaveDerivative.lean) | The Fourier trace formula and radial hypotheses give surjectivity in the central coefficients. |
+| [Two walls](OneWaveTrace.lean) | The negative projections and inner constant, together with the trace identities, give zero inner trace and outer trace $icz$. An [integrated current](OneWaveFlux.lean) eliminates $c$ when the specified volume factor is nonzero. [Reference and stability](OneWaveFluxReference.lean) give an independent criterion for this factor. |
+| [Physical solids](OneWavePieces.lean) and [fields](OneWaveEmitted.lean) | Check analytic walls, connected exteriors, exterior Helmholtz equations, zero extensions, radiation and identical full complex far fields. |
+
+The statement still requires realizations of its hypotheses. These include the Bessel and Hankel identities and estimates, local solution spaces and isolated-disk maps, and a differentiable trace map with its relationship to the actual moving levels. The [interval calculations](../README.md) are separate. The Lean result alone does not establish existence of an ambiguous pair.
 
 ## Replay
 

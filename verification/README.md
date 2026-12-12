@@ -78,4 +78,4 @@ With a prebuilt cache one can export its corresponding `LEAN_PATH` first. Otherw
 | [OneWaveHard](lean/OneWaveHard.lean) | Streamline and determinant implications, gauge conversion, modal ratio tests and passage from small-core hypotheses to simultaneous separation |
 | [OneWaveStream](lean/OneWaveStream.lean) | On a strictly monotone arc, at most two selected intersections across all rooms given the boundary error bound. Also the phase gain along a backward crossing under current and derivative assumptions |
 
-The Bessel identities, Green kernel estimates, and the realization of the proposed counterexample as physical obstacles still require additional proofs. See the [mathematical ledger](../scratchpad/unconditional-round/343-one-wave.md) for the dependencies.
+[OneWaveConclusion.lean](lean/OneWaveConclusion.lean) joins the finite array and projected equations to a physical pair under explicit input hypotheses. The Bessel identities, isolated-disk estimates and moving-wall equations still require additional proofs. See the [mathematical ledger](../scratchpad/unconditional-round/343-one-wave.md) for the dependencies.

@@ -62,6 +62,7 @@ theorem Layout.compatible_dist {s n : ℕ} (h : v.compatible s n) (i : Fin s) (j
   dsimp [Layout.compatible] at h
   linarith only [h,d,v.shift_nonneg n j,v.shift_le s i]
 
+omit [NormedSpace ℂ P] [IsScalarTower ℝ ℂ P] [CompleteSpace P] [NormedSpace ℂ U] [IsScalarTower ℝ ℂ U] [CompleteSpace U] in
 theorem DiskSystem.input_norm (n : ℕ) : ‖D.planeInput v n‖ ≤ 1 :=
   (pi_norm_le_iff_of_nonneg zero_le_one).mpr fun j => D.incident_norm (v.center n j)
 
@@ -77,15 +78,18 @@ private theorem on_rings_decay {f : ℂ → ℝ} (hf : ∀ ε > 0, ∃ R : ℝ, 
     rw [v.norm_center]; linarith only [hn,v.shift_nonneg n j])).le)
   simpa only [Real.dist_eq,sub_zero,abs_of_nonneg (hb _)] using h.trans_lt (half_lt_self hε)
 
+omit [NormedSpace ℂ P] [IsScalarTower ℝ ℂ P] [CompleteSpace P] [NormedSpace ℂ U] [IsScalarTower ℝ ℂ U] [CompleteSpace U] in
 theorem DiskSystem.launch_tendsto : Tendsto (fun n => ‖D.launchMap v n‖) atTop (𝓝 0) :=
   on_rings_decay v D.launch_decay (fun _ => norm_nonneg _) (fun _ _ h h' => ContinuousLinearMap.norm_pi_le_of_le h' h)
 
+omit [NormedSpace ℂ P] [IsScalarTower ℝ ℂ P] [CompleteSpace P] [IsScalarTower ℝ ℂ U] [CompleteSpace U] in
 theorem DiskSystem.density_tendsto
     (decay : ∀ ε > 0, ∃ R : ℝ, ∀ z : ℂ, R < ‖z‖ →
       ‖⨍ t in Icc a (a+2*π), g t • (D.localAt z).kernel t‖ < ε) :
     Tendsto (fun n => ‖D.densityInput v n‖) atTop (𝓝 0) :=
   on_rings_decay v decay (fun _ => norm_nonneg _) (fun _ _ h h' => (pi_norm_le_iff_of_nonneg h).mpr h')
 
+omit [NormedSpace ℂ P] [IsScalarTower ℝ ℂ P] [CompleteSpace P] [NormedSpace ℂ U] [IsScalarTower ℝ ℂ U] [CompleteSpace U] in
 /-- One common transfer constant works for the self-interactions and for any
 fixed earlier receiving ring. For the reverse direction each fixed emitting
 ring tends to zero at infinity in operator norm. -/
@@ -134,6 +138,7 @@ theorem DiskSystem.operator_bounds (hg : Density.SupportedInside a (a+2*π) g) (
     · intro j hj
       exact near j hj.1 (hsmall j hj.1) _ (by linarith only [v.compatible_dist compat i j,Nat.cast_nonneg (α:=ℝ) n])
 
+omit [NormedSpace ℂ P] [IsScalarTower ℝ ℂ P] [CompleteSpace P] [NormedSpace ℂ U] [IsScalarTower ℝ ℂ U] [CompleteSpace U] in
 /-- The finitely many active sources of an already chosen ring have a
 vanishing collective field at far receiving disks. -/
 theorem DiskSystem.earlier_decay {r : ℕ}
@@ -161,6 +166,7 @@ theorem DiskSystem.earlier_decay {r : ℕ}
   have hsum : (r:ℝ)*c < ε := by dsimp [c]; rw [← mul_div_assoc,div_lt_iff₀ (by positivity)]; nlinarith [mul_nonneg (Nat.cast_nonneg (α:=ℝ) r) hε.le]
   simpa only [Real.dist_eq,sub_zero,abs_of_nonneg (norm_nonneg _)] using bnd.trans_lt hsum
 
+omit [NormedSpace ℂ U] [IsScalarTower ℝ ℂ U] [CompleteSpace U] in
 theorem DiskSystem.center_limit (hg : Density.SupportedInside a (a+2*π) g) (hκ : κ ≠ 0)
     {amp : ℝ → ℂ} (scalar : ScalarExpansion amp)
     (prop : D.central.Expansion a κ D.incident amp) {m : ℕ} (hm : 0 < m) :
@@ -175,6 +181,7 @@ theorem DiskSystem.center_limit (hg : Density.SupportedInside a (a+2*π) g) (hκ
   intro j _
   by_cases h : g (θ a n j) = 0 <;> simp [h]
 
+omit [NormedSpace ℂ P] [IsScalarTower ℝ ℂ P] [CompleteSpace P] in
 theorem DiskSystem.local_limit (hg : Density.SupportedInside a (a+2*π) g) (hκ : κ ≠ 0)
     {amp : ℝ → ℂ} (scalar : ScalarExpansion amp)
     (prop : ∀ z, (D.localAt z).Expansion a κ D.incident amp) {m : ℕ} (hm : 0 < m) (s : ℕ) :
@@ -208,6 +215,36 @@ private theorem decay_of_falloff (f : ℂ → ℝ) (d : ℂ) {C : ℝ} (hC : 0 �
   have := (div_lt_iff₀ hε).mp hs
   linarith only [this]
 
+/-- A bounded diagonal and later blocks, together with the small contribution
+of each earlier block, give a unique solution for arbitrary local input. -/
+theorem finite_inverse {m : ℕ} (hm : 0 < m) {V : Fin m → Type}
+    [∀ j, NormedAddCommGroup (V j)] [∀ j, NormedSpace ℝ (V j)] [∀ j, CompleteSpace (V j)]
+    (B : ∀ s r, V r →L[ℝ] V s) {A : ℝ} (hA : 1 ≤ A) (hsize : 4*A ≤ m)
+    (later : ∀ s r, s ≤ r → ‖B s r‖ ≤ A/m)
+    (earlier : ∀ s r, r < s → ‖B s r‖ ≤ 1/(4*exp (4*A)*m)) :
+    ∃ R : (∀ j, V j) → (∀ j, V j), ∀ f u, f + OneWave.Array.interaction B u = u ↔ R f = u := by
+  have hA' := zero_lt_one.trans_le hA
+  have hm' : 0 < (m:ℝ) := by exact_mod_cast hm
+  let ρ := exp (4*A/m)
+  have hρ : 1 < ρ := Real.one_lt_exp_iff.mpr (by positivity)
+  have hp : ρ^m = exp (4*A) := by rw [← exp_nat_mul]; congr 1; field_simp
+  have rise : 1+4*(A/m) ≤ ρ := by convert Real.add_one_le_exp (4*A/m) using 1; ring
+  have rows := OneWave.Array.geometric_row_bound (fun s r => ‖B s r‖) (fun _ _ => norm_nonneg _)
+    (a:=A/m) (ρ:=ρ) (by positivity) ((div_le_iff₀ hm').mpr (by linarith)) hρ rise later ?_
+  · obtain ⟨R,solve,_⟩ := OneWave.Array.weighted_resolvent B _ (one_le_pow₀ hρ.le)
+      (fun j => one_le_pow₀ hρ.le) (fun j => pow_le_pow_right₀ hρ.le j.isLt.le) rows
+    exact ⟨R,solve⟩
+  · intro s
+    let J := Finset.univ.filter (fun r : Fin m => r<s)
+    have bound : (∑ r ∈ J, ‖B s r‖) ≤ ∑ _r ∈ J, 1/(4*exp (4*A)*m) :=
+      Finset.sum_le_sum fun r hr => earlier s r (Finset.mem_filter.mp hr).2
+    rw [Finset.sum_const,nsmul_eq_mul] at bound
+    have hj : (J.card:ℝ) ≤ m := by exact_mod_cast (Finset.card_le_univ J).trans_eq (Fintype.card_fin m)
+    have h := bound.trans (mul_le_mul_of_nonneg_right hj (by positivity))
+    change ρ^m * (∑ r ∈ J, ‖B s r‖) ≤ 1/4
+    rw [hp]
+    exact (mul_le_mul_of_nonneg_left h (exp_pos _).le).trans_eq (by field_simp)
+
 /-- Consequences of one-disk expansions, decay, and physical identification.
 The output configuration is definitionally the finite set of active disks. -/
 theorem DiskSystem.buildFamily {ι : Type*} {plane target : P} {background : ι → P}
@@ -219,7 +256,9 @@ theorem DiskSystem.buildFamily {ι : Type*} {plane target : P} {background : ι 
     (densityDecay : ∀ g, Density.SupportedInside a (a+2*π) g → ∀ ε > 0, ∃ R : ℝ, ∀ z : ℂ,
       R < ‖z‖ → ‖⨍ t in Icc a (a+2*π), g t • (D.localAt z).kernel t‖ < ε)
     (phys : ∀ {g} (v : Layout a g κ) (m : ℕ), 0 < m → ∀ n : Fin m → ℕ, StrictMono n →
-      (∀ s, 2*D.L+3 ≤ (n s:ℝ)) → (∀ s r, s < r → v.compatible (n s) (n r)) → ∃ i : ι,
+      (∀ s, 2*D.L+3 ≤ (n s:ℝ)) → (∀ s r, s < r → v.compatible (n s) (n r)) → (∃ R : (∀ s, Fin (n s) → U) → (∀ s, Fin (n s) → U), ∀ f u,
+        f + OneWave.Array.interaction (fun s r => D.block v m (n s) (n r)) u = u ↔ R f = u) →
+      ∃ i : ι,
       (∀ u, (fun s => D.planeInput v (n s)) + OneWave.Array.interaction (fun s r =>
           D.block v m (n s) (n r)) u = u →
         background i = plane + ∑ s, D.centerMap v m (n s) (u s)) ∧
@@ -234,7 +273,7 @@ theorem DiskSystem.buildFamily {ι : Type*} {plane target : P} {background : ι 
   obtain ⟨v⟩ := exists_layout hg hκ
   obtain ⟨A,hA,est⟩ := D.operator_bounds v hg hκ
   refine ⟨_,A,hA,hplane ▸ happrox,?_⟩
-  intro m hm _
+  intro m hm hsize
   obtain ⟨localEst,innerEst⟩ := est m hm
   obtain ⟨K,hK,τ,hτ,kernelBound⟩ := D.single_bound
   obtain ⟨B,_,hB⟩ := v.strength_bound hg hκ
@@ -242,29 +281,7 @@ theorem DiskSystem.buildFamily {ι : Type*} {plane target : P} {background : ι 
   let r (j : ℕ) := j+N
   have rmono : StrictMono r := fun _ _ h => Nat.add_lt_add_right h N
   have hr : Tendsto r atTop atTop := rmono.tendsto_atTop
-  refine ⟨{
-    V := fun j => Fin (r j) → U
-    block := fun j k => D.block v m (r j) (r k)
-    center := fun j => D.centerMap v m (r j)
-    incident := fun j => D.planeInput v (r j)
-    densityWave := fun j => D.densityInput v (r j)
-    restrictOutgoing := fun j => D.launchMap v (r j)
-    admissible := fun j => 2*D.L+3 ≤ (r j:ℝ)
-    compatible := fun j k => v.compatible (r j) (r k)
-    local_bounds := ?_
-    inner_bound := fun j => hr.eventually (innerEst (r j))
-    density_decay := (D.density_tendsto v (densityDecay g hg)).comp hr
-    outgoing_decay := (D.launch_tendsto v).comp hr
-    from_earlier := ?_
-    to_center := (D.center_limit v hg hκ scalar centralExp hm).comp hr
-    to_earlier := fun j => (D.local_limit v hg hκ scalar localExp hm (r j)).comp hr
-    physical := fun n hn good pair => phys v m hm (r ∘ n) (rmono.comp hn) good pair
-  }⟩
-  · filter_upwards [hr.eventually localEst,hr.eventually (tendsto_natCast_atTop_atTop.eventually_ge_atTop (2*D.L+3))] with j h hj
-    exact ⟨hj,h.1,h.2,D.input_norm v (r j)⟩
-  · intro j
-    change Tendsto ((fun s => ‖D.block v m s (r j)‖) ∘ r) atTop (𝓝 0)
-    apply Filter.Tendsto.comp _ hr
+  have prev (j : ℕ) : Tendsto (fun s => ‖D.block v m s (r j)‖) atTop (𝓝 0) := by
     apply D.earlier_decay v m
     intro i hi
     let d := v.site m (r j) i
@@ -273,6 +290,38 @@ theorem DiskSystem.buildFamily {ι : Type*} {plane target : P} {background : ι 
     have nonneg : 0 ≤ K*strength d := mul_nonneg (zero_le_one.trans hK) (add_nonneg (inv_nonneg.mpr hlog) (sq_nonneg _))
     apply decay_of_falloff _ d.center nonneg
     exact (kernelBound d ht (hN (r j) (Nat.le_add_left N j) i hi)).2
+  have hm' : 0 < (m:ℝ) := by exact_mod_cast hm
+  let tiny := 1/(4*exp (4*A)*m)
+  have htiny : 0 < tiny := by dsimp [tiny]; positivity
+  refine ⟨{
+    V := fun j => Fin (r j) → U
+    block := fun j k => D.block v m (r j) (r k)
+    center := fun j => D.centerMap v m (r j)
+    incident := fun j => D.planeInput v (r j)
+    densityWave := fun j => D.densityInput v (r j)
+    restrictOutgoing := fun j => D.launchMap v (r j)
+    admissible := fun j => 2*D.L+3 ≤ (r j:ℝ) ∧ ‖D.block v m (r j) (r j)‖ ≤ A/m
+    compatible := fun j k => v.compatible (r j) (r k) ∧ ‖D.block v m (r j) (r k)‖ ≤ A/m ∧
+      ‖D.block v m (r k) (r j)‖ ≤ tiny
+    local_bounds := ?_
+    inner_bound := by
+      intro j
+      filter_upwards [hr.eventually (innerEst (r j)),hr.eventually ((prev j).eventually_lt_const htiny)] with t h₁ h₂
+      exact ⟨⟨h₁.1,h₁.2,h₂.le⟩,h₁.2⟩
+    density_decay := (D.density_tendsto v (densityDecay g hg)).comp hr
+    outgoing_decay := (D.launch_tendsto v).comp hr
+    from_earlier := fun j => (prev j).comp hr
+    to_center := (D.center_limit v hg hκ scalar centralExp hm).comp hr
+    to_earlier := fun j => (D.local_limit v hg hκ scalar localExp hm (r j)).comp hr
+    physical := fun n hn good pair => phys v m hm (r ∘ n) (rmono.comp hn)
+      (fun s => (good s).1) (fun s t h => (pair s t h).1)
+      (finite_inverse hm (fun s t => D.block v m (r (n s)) (r (n t))) hA hsize (by
+        intro s t h; rcases h.eq_or_lt with rfl | h
+        · exact (good s).2
+        · exact (pair s t h).2.1) (fun s t h => (pair t s h).2.2))
+  }⟩
+  · filter_upwards [hr.eventually localEst,hr.eventually (tendsto_natCast_atTop_atTop.eventually_ge_atTop (2*D.L+3))] with j h hj
+    exact ⟨⟨hj,h.1⟩,h.1,h.2,D.input_norm v (r j)⟩
 
 end
 end OneWave.DiskGeometry
