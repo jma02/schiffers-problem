@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[When two continued zero curves merge](two-merging-zero-curves.md).** For two prescribed planar waves, consider two simultaneous zeros on the same branch that meet in a free coordinate disk. Under the stated path-length bound, boundedness of the other coordinate forces a convergent expansion in fractional powers there. Three independent real solutions already eliminate the possible logarithm. A local example shows that branching can occur without the scattering conditions. [Symbolic check](check_merging_curves.py)
+
 * **[Finitely many distant arrays at arbitrary multiplicity](finite-remote-arrays-at-any-multiplicity.md).** Fix planar central walls $K\Subset W$ with connected gap of Dirichlet multiplicity $h\ge4$ at $k^2$ and $\overline K\subset B_r$. Among arrays of at most $N$ disks outside $\overline B_{(2^{h-1}-1)r}$ and disjoint from $\overline W$, only finitely many arrays and direction pairs can match both patterns. No lower size or gap bound is needed. Enclosure and finiteness of the directions hold without $N$.
 
 * **[Finite bound for planar disk arrays](finite-dimensional-disk-data.md).** At fixed frequency an affine space of far fields of complex dimension $r$ contains data from at most $2^r$ pairs of a finite array of separated disks and an incident direction. This includes arrays that overlap one another across different configurations. [Circular series check](check_disk_indicator.py)
