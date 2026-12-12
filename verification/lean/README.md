@@ -2,9 +2,17 @@
 
 Both manuscripts use the [same scattering problem](Scattering.lean). A solid is the closure of the material. Its complement is connected. Each boundary point has a one-sided C¹ chart with a Dini modulus for the derivative. The class allows several material components. A candidate must be nonempty. A solution is a continuous total field extended by zero on the solid, real analytic in the exterior, solving Helmholtz there and obeying the decay, Sommerfeld and full complex far-field limits. The wave vector has the form $kd$ with $k>0$ and $\|d\|=1$.
 
+## The two main statements
+
+Open [SchifferResults.lean](SchifferResults.lean) first. `Schiffer.Incidence.planar` combines the two results as statements about the same forward map. For every positive wave number and unit direction in the plane there are distinct nested solids with a **nonzero** common observation, every observation has a finite list, and all but finitely many second directions separate the list. A suitable second direction can be chosen arbitrarily close to the first.
+
+[WaveMeasurement.lean](WaveMeasurement.lean) defines the map. Its domain at each incidence consists of the solids admitting a classical solution with the [uniform inverse-radius error](WaveExpansion.lean). The output is a function on the unit sphere. `Incidence.farField_eq` shows that any solution gives exactly that output. For the second measurement, injectivity is asserted on those members of the first list which admit a solution for that measurement. Existence is proved for both members of the constructed pair. General forward existence for arbitrary solids is a separate question in Lean.
+
 ## Finite list
 
-Start with [`Schiffer.Wave.one_wave_graph`](FinitePaper.lean). It takes a wave with a fixed pattern and the dimension condition $N\ge2$. The companion theorem `Wave.graph_list` gives the full [ListResult](FiniteList.lean). The proof derives the required scattering and boundary estimates in Lean. Writing $F$ for the candidate family, $b(H)$ for the number of bounded connected components of the nonzero set of the field of $H$, and $F_c$ for candidates with connected material, this gives
+For the full asymptotic expansion, [`Schiffer.Wave.measured_list`](WaveMeasurement.lean) gives both witness bounds. Given one solution satisfying this expansion, Rellich makes every matching solution equal to it near infinity. Thus all candidates inherit the same remainder estimate. `measured_eq_graph` proves equality of the two lists for attained patterns, preserving inclusion-minimality.
+
+The underlying theorem is [`Schiffer.Wave.one_wave_graph`](FinitePaper.lean). It takes a wave with a fixed pattern and the dimension condition $N\ge2$. The companion theorem `Wave.graph_list` gives the full [ListResult](FiniteList.lean). The proof derives the required scattering and boundary estimates in Lean. Writing $F$ for the candidate family, $b(H)$ for the number of bounded connected components of the nonzero set of the field of $H$, and $F_c$ for candidates with connected material, this gives
 
 - $F$ is finite and there is a common finite $m$ with $b(H)\le m$ on $F$.
 - $|F|\le 2^m$ and $|F_c|\le m+1$.
@@ -64,10 +72,23 @@ The theorem `OneWave.planar_pair` also gives the [geometry after scaling](OneWav
 
 ## Replay
 
-Open this directory as a Lean project in VS Code. The [toolchain](lean-toolchain) and [mathlib revision](lakefile.toml) are pinned. For a fresh project, run `lake update`, `lake exe cache get` and `lake build` here. With the pinned mathlib checkout already built, the audit from the repository root is
+Open this directory as a Lean project in VS Code. The [toolchain](lean-toolchain) and [mathlib revision](lakefile.toml) are pinned. For a fresh project, run `lake update`, `lake exe cache get` and `lake build` here. Then run `make check-lean` from the repository root. To use a separate built mathlib checkout, run
 
 ```sh
 bash verification/check_lean.sh /absolute/path/to/mathlib4
+```
+
+To inspect the statements directly, a Lean buffer in this project can contain
+
+```lean
+import SchifferResults
+
+#check OneWave.Open.counterexample
+#check Schiffer.Wave.measured_list
+#check Schiffer.Incidence.planar
+#print axioms OneWave.Open.counterexample
+#print axioms Schiffer.Wave.measured_list
+#print axioms Schiffer.Incidence.planar
 ```
 
 The runner checks every local module from source, then collects axiom dependencies for all safe declarations. Finally [the replay script](../kernel_replay.lean) submits each module's compiled proof objects to Lean's kernel again in an environment containing just its imports. This uses the same Lean kernel as the original build. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. A passed audit verifies each implication with its declared premises. It cannot certify that a premise holds for a physical configuration. Set `LEAN_JOBS=2` for a smaller parallel build.

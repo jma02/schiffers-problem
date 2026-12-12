@@ -1,6 +1,6 @@
 # What has been verified
 
-Both scattering arguments are research drafts. Start with the [Lean proof map](lean/README.md) for the exact statements and their scope. The two interval calculations below are separate from the Lean build.
+Both scattering arguments are research drafts. Start with the [Lean proof map](lean/README.md) for the exact statements and their scope. The [combined Lean result](lean/SchifferResults.lean) states that the planar far-field map is finite-to-one and fails to be injective for every prescribed incident wave. The interval calculations below are separate from the Lean build.
 
 | Manuscript | What you can check |
 |---|---|
@@ -15,7 +15,7 @@ The [forward uniqueness proof](lean/WaveForwardUniqueness.lean) identifies the f
 
 ## Finite-list proof
 
-[FinitePaper.lean](lean/FinitePaper.lean) proves `Wave.one_wave_graph` for classical solutions with C¹,Dini graph walls in dimension at least two. The list is finite, with an exponential bound witnessed by one inclusion-minimal member and a linear bound for the connected sublist. The [adaptive two-wave proof](lean/FiniteAdaptive.lean) gives a finite exceptional set of second directions. The [proof map](lean/README.md) explains the boundary estimates and distinguishes the checked Sobolev bound from the sharper manuscript constant.
+[WaveMeasurement.lean](lean/WaveMeasurement.lean) proves `Wave.measured_list` in the full asymptotic convention of the problem. [FinitePaper.lean](lean/FinitePaper.lean) proves `Wave.one_wave_graph` for classical solutions with C¹,Dini graph walls in dimension at least two. The list is finite, with an exponential bound witnessed by one inclusion-minimal member and a linear bound for the connected sublist. The [adaptive two-wave proof](lean/FiniteAdaptive.lean) gives a finite exceptional set of second directions. The [proof map](lean/README.md) explains the boundary estimates and distinguishes the checked Sobolev bound from the sharper manuscript constant.
 
 The [original tree-counting file](lean/finite_list_count.lean) is still independently runnable with just the Lean core library. Use `lean verification/lean/finite_list_count.lean` from the repository root.
 
@@ -58,7 +58,9 @@ The [integer checker](one_wave/cell_rational.py) and [Arb checker](one_wave/cell
 
 ## Replay the Lean proofs
 
-Replay with Lean 4.24.0 and a built mathlib4 checkout at commit `f897ebcf72cd16f89ab4577d0c826cd14afaafc7` (v4.24.0). The script checks the commit and compiler, then rebuilds the modules with Python 3.9 or newer and checks their axiom dependencies. With the correct Lean and Lake on the path, from the repository root run
+With [the local Lean project](lean/README.md#replay) set up, run `make check-lean` from the repository root. The verifier rebuilds the proof in a new directory. The positive control accepted a proof of `True`. Separate negative controls rejected an undeclared proof obligation written with `sorry`, a local axiom, a proof depending on `Lean.ofReduceBool` via `native_decide`, and an attempted proof of `False` using `True.intro`.
+
+For a separate installation, replay with Lean 4.24.0 and a built mathlib4 checkout at commit `f897ebcf72cd16f89ab4577d0c826cd14afaafc7` (v4.24.0). The script checks the commit and compiler, then rebuilds the modules with Python 3.9 or newer and checks their axiom dependencies. With the correct Lean and Lake on the path, from the repository root run
 
 ```sh
 bash verification/check_lean.sh /absolute/path/to/mathlib4

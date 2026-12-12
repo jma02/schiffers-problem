@@ -18,9 +18,13 @@ To see the connection, start at a point in the gap where the field is nonzero. E
 
 Once the first pattern is known, all but finitely many second directions distinguish its entire list. The exceptional directions can depend on that pattern. The general problem for **two directions fixed in advance** remains open here.
 
+## Machine-checked statements
+
+The [combined theorem](verification/lean/SchifferResults.lean) gives a direct answer for the plane. For every prescribed $k>0$ and unit $d$, the far-field map is **finite-to-one and fails to be injective**. The observation is a function on the unit circle. The map is defined on obstacles admitting the specified classical scattering solution. Lean constructs both solutions in the ambiguous pair and proves forward uniqueness. A general existence theorem for every possible obstacle is outside this formalization.
+
 ## Working with the papers
 
-Lean checks the [planar pair](verification/lean/OneWaveCounterexample.lean), the [finite-list bound](verification/lean/FinitePaper.lean), and the [adaptive second wave](verification/lean/FiniteAdaptive.lean). The [proof map](verification/lean/README.md) gives the exact statements. Both manuscripts are research drafts. The extensions to exact counts and particular numerical arrays require separate arguments. The [verification record](verification/README.md) also covers the interval calculations. The [numerical experiments](numerics/README.md) illustrate what receivers measure and how the example behaves.
+For the detailed statements see the [open planar pair](verification/lean/OneWaveOpen.lean), the [finite-list bound](verification/lean/WaveMeasurement.lean), and the [adaptive second wave](verification/lean/FiniteAdaptive.lean). Run `make check-lean` after the [Lean project setup](verification/lean/README.md#replay). Both manuscripts are research drafts. The extensions to exact counts and particular numerical arrays require separate arguments. The [verification record](verification/README.md) also covers the interval calculations. The [numerical experiments](numerics/README.md) illustrate what receivers measure and how the example behaves.
 
 Open either main `.tex` file at the repository root in VS Code. With Make and pdfLaTeX, run `make` for the two papers, `make counterexample` or `make finite-list` for one, and `make walkthroughs` for the illustrated guides. PDFs are kept beside their sources.
 

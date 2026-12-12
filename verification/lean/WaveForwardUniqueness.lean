@@ -15,7 +15,8 @@ open Schiffer.Forward
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {p q : Wave E} {D : Set E} {u v : E → ℂ}
 
-private theorem same_data (hu : q.Solves D v) (hk : p.k=q.k) (hd : p.d=q.d)
+/-- The values assigned to the pattern off the unit sphere are immaterial. -/
+theorem Solves.of_same_data (hu : q.Solves D v) (hk : p.k=q.k) (hd : p.d=q.d)
     (hF : EqOn p.F q.F (sphere 0 1)) : p.Solves D v := by
   have pl : p.plane=q.plane := by ext x : 1; simp [plane,hk,hd]
   have sc : p.scattered v=q.scattered v := by funext x; exact congrArg (v x - ·) (congrFun pl x)
@@ -95,7 +96,7 @@ theorem Solves.forward_unique (hn : 2 ≤ Module.finrank ℝ E) (hD : Solid D)
     (hu : p.Solves D u) (hv : q.Solves D v) (hk : p.k=q.k) (hd : p.d=q.d) :
     u=v ∧ EqOn p.F q.F (sphere 0 1) := by
   have hF := Solves.forward_pattern hD hu hv hk hd
-  have hv' := same_data hv hk hd hF
+  have hv' := hv.of_same_data hk hd hF
   have eq := p.rellich hn D D u v hD hD hu hv'
   haveI : Nontrivial E := Module.nontrivial_of_finrank_pos (by omega : 0<Module.finrank ℝ E)
   obtain ⟨K,hK,h⟩ := mem_cocompact.mp eq
