@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* [Two conformal levels with a branch at the center](two-levels-at-a-branched-center.md) excludes matching even one wave when the common exterior map continues along one path to a convergent series in fractional powers at zero with leading growth different from a simple pole. It also treats an ordinary simple pole. The proof allows a change of sheet and uses a finite interval of unwrapped angles. Here the pair consists of the two levels themselves, with no extra components.
+
 * [Weak arrays on incomplete rings](weak-arrays-on-incomplete-rings.md) rules out a two-wave interpolation near the circular pair even with arbitrarily clustered common sound-soft components of small total capacity. Their limiting positions may lie on finitely many concentric rings beyond $b^2/a$, each missing an arc, with no common gap. The proof treats arbitrary finite source measures and derives the response of actual arrays under a nonvanishing condition on the radii.
 
 * [Current, hidden area and the two-wave list](current-and-two-wave-lists.md) bounds the number $L$ of obstacles matching **both** prescribed waves. Put $S=\max(1,kR)$ and take $Q=S^2$ in general or $Q=S$ for a star-shaped true obstacle centered at a star center. Then $\log_2 L\le C Q^2/(1-|d_1\cdot d_2|)$ for nonparallel directions. For all distinct pairs, including opposites, $\log_2 L\le C_\epsilon Q^{2+\epsilon}/|d_1-d_2|$. Section 1 sharpens the forward-ray and radius results below, replacing the original $S^4$ scale by **$S^2$** for arbitrary planar obstacles through [Jonathan Ma's angular bound](../../finite-list/one_wave_native.tex#L895).
