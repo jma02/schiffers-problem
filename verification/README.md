@@ -1,11 +1,17 @@
 # What has been verified
 
-Both scattering arguments are research drafts. Start with the [Lean proof map](lean/README.md) for the exact statements and remaining inputs. The two interval calculations below are separate from the Lean build.
+Both scattering arguments are research drafts. Start with the [Lean proof map](lean/README.md) for the exact statements and their scope. The two interval calculations below are separate from the Lean build.
 
 | Manuscript | What you can check |
 |---|---|
-| [Proposed counterexample](../one_wave_pair.tex) | [Selected Lean proofs](#selected-lean-proofs) for steps in the analytic argument and [interval checks](#interval-bounds-for-the-prescribed-layouts) for a separate computer-assisted construction |
+| [Planar counterexample](../one_wave_pair.tex) | [Existence proof in Lean](#planar-pair) and [interval checks](#interval-bounds-for-the-prescribed-layouts) for a separate computer-assisted construction |
 | [Finite-list theorem](../finite_list_short.tex) | [Finite-list proof in Lean](#finite-list-proof) and [radial estimates](#fixed-cell-of-scaled-radius-12781) for a companion packing argument |
+
+## Planar pair
+
+[OneWave.counterexample](lean/OneWaveCounterexample.lean) takes only a positive wave number and a unit direction in the plane. It produces a pattern with a finite list containing two distinct nested obstacles with analytic walls. Their total fields agree throughout the exterior of the larger one. [OneWave.planar_pair](lean/OneWaveCounterexample.lean) specifies the strictly convex central pieces and the common finite collection of disks. The exterior of each obstacle is connected. The theorem permits disconnected material.
+
+The proof constructs all the required fields, including the [central outgoing series](lean/OneWaveAngularEmission.lean) and the [response of one disk](lean/OneWaveIsolated.lean). It uses no interval data. Neither the exact length of this list nor a prescribed number of disks follows from this theorem.
 
 ## Finite-list proof
 
@@ -50,7 +56,7 @@ uv run --no-project --python 3.11 --with python-flint==0.9.0 python verification
 
 The [integer checker](one_wave/cell_rational.py) and [Arb checker](one_wave/cell.py) both pass. The first also rejects a source circle too far inwards and the original singular column at angular order two. The margin \(T-b^2/h\) lies in \([0.000016983392,0.000016983393]\). The analytical parts of the proof choose the opening, number of disks, and size of the final perturbation by existence. This check certifies the reference radial data only. Section 8 of the paper gives the order of growth without a numerical radius.
 
-## Selected Lean proofs
+## Replay the Lean proofs
 
 Replay with Lean 4.24.0 and a built mathlib4 checkout at commit `f897ebcf72cd16f89ab4577d0c826cd14afaafc7` (v4.24.0). The script checks the commit and compiler, then rebuilds the modules with Python 3.9 or newer and checks their axiom dependencies. With the correct Lean and Lake on the path, from the repository root run
 
@@ -58,7 +64,7 @@ Replay with Lean 4.24.0 and a built mathlib4 checkout at commit `f897ebcf72cd16f
 bash verification/check_lean.sh /absolute/path/to/mathlib4
 ```
 
-With a prebuilt cache one can export its corresponding `LEAN_PATH` first. Otherwise the script asks `lake env` in the supplied checkout for it. The compiler used here has commit `797c613eb9b6d4ec95db23e3e00af9ac6657f24b`. The [runner](check_lean.py) rebuilds the entire local import graph in a temporary directory and inspects every safe local declaration with Lean's axiom collector. It rejects a new axiom, an unfinished proof, or a dependency outside `propext`, `Classical.choice`, and `Quot.sound`. A theorem can have hypotheses and still pass this audit. See the [proof map](lean/README.md) for the hypotheses that remain.
+With a prebuilt cache one can export its corresponding `LEAN_PATH` first. Otherwise the script asks `lake env` in the supplied checkout for it. The compiler used here has commit `797c613eb9b6d4ec95db23e3e00af9ac6657f24b`. The [runner](check_lean.py) rebuilds the entire local import graph in a temporary directory and inspects every safe local declaration with Lean's axiom collector. It rejects a new axiom, an unfinished proof, or a dependency outside `propext`, `Classical.choice`, and `Quot.sound`. A theorem can have hypotheses and still pass this audit. See the [proof map](lean/README.md) for the hypotheses of the top-level theorems. Some auxiliary modules below study variants under additional hypotheses.
 
 | File | Scope of checked deduction |
 |---|---|
@@ -78,4 +84,4 @@ With a prebuilt cache one can export its corresponding `LEAN_PATH` first. Otherw
 | [OneWaveHard](lean/OneWaveHard.lean) | Streamline and determinant implications, gauge conversion, modal ratio tests and passage from small-core hypotheses to simultaneous separation |
 | [OneWaveStream](lean/OneWaveStream.lean) | On a strictly monotone arc, at most two selected intersections across all rooms given the boundary error bound. Also the phase gain along a backward crossing under current and derivative assumptions |
 
-[OneWaveConstruction.lean](lean/OneWaveConstruction.lean) joins the reference field, the moving-wall equations and the finite array. The radial functions and all-orders separation have proofs from their defining integrals and series. The construction still takes the outgoing central series and isolated-disk response as inputs. See the [mathematical ledger](../scratchpad/unconditional-round/343-one-wave.md) for the dependencies.
+[OneWaveConstruction.lean](lean/OneWaveConstruction.lean) joins the reference field, the moving-wall equations and the finite array. The radial functions and all-orders separation have proofs from their defining integrals and series. The [top-level theorem](lean/OneWaveCounterexample.lean) supplies the outgoing central series and isolated-disk response. See the [mathematical ledger](../scratchpad/unconditional-round/343-one-wave.md) for the dependencies.

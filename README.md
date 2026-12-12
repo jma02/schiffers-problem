@@ -4,14 +4,14 @@ Send a single plane wave toward a sound-soft obstacle. Measure the amplitude and
 
 | Start here | Main manuscript | Reading guide |
 |---|---|---|
-| **Can two obstacles give exactly the same data?** | [Proposed counterexample](one_wave_pair.tex) · [6-page PDF](one_wave_pair.pdf) | [Construction and checks](counterexample/README.md) · [Illustrated walkthrough](counterexample/one_wave_walkthrough.tex) |
+| **Can two obstacles give exactly the same data?** | [Planar counterexample](one_wave_pair.tex) · [6-page PDF](one_wave_pair.pdf) | [Construction and checks](counterexample/README.md) · [Illustrated walkthrough](counterexample/one_wave_walkthrough.tex) |
 | **Can infinitely many obstacles give the same data?** | [Finite-list theorem](finite_list_short.tex) · [PDF](finite_list_short.pdf) | [Proof and bounds](finite-list/README.md) · [5-page walkthrough](finite-list/finite_list_walkthrough.tex) |
 
 ## How the two arguments fit together
 
 Fix the wavenumber $k>0$ and incident direction $d$. Write $L(F)$ for the number of obstacles producing the full complex pattern $F$. Consider bounded obstacles with $C^2$ walls and connected exterior. The solid itself may have several pieces. The finite-list proof also covers one-sided $C^{1,\mathrm{Dini}}$ walls.
 
-- **The proposed counterexample** constructs a planar pattern with $L(F)\geq 2$. The field for the smaller obstacle already vanishes along a second, enclosing curve. Filling the gap up to that curve leaves the exterior field unchanged.
+- **The counterexample** constructs a planar pattern with $L(F)\geq 2$. The field for the smaller obstacle already vanishes along a second, enclosing curve. Filling the gap up to that curve leaves the exterior field unchanged.
 - **The finite-list theorem** gives $L(F)<\infty$ for every attainable pattern in every dimension $n\geq 2$, with no common size bound. One candidate must have at least $\lceil\log_2 L(F)\rceil$ bounded chambers in its field.
 
 To see the connection, start at a point in the gap where the field is nonzero. Every path to infinity crosses the outer zero curve, so the point lies in a bounded chamber. The [exact-count draft](counterexample/one_wave_exact_count.tex) uses $q$ independent choices of wall to produce exactly $2^q$ candidates for any positive integer $q$.
@@ -20,7 +20,7 @@ Once the first pattern is known, all but finitely many second directions disting
 
 ## Working with the papers
 
-Both manuscripts are research drafts. The [Lean proof map](verification/lean/README.md) identifies the checked theorems and their hypotheses. The [verification record](verification/README.md) also covers the interval calculations. The [numerical experiments](numerics/README.md) illustrate what receivers measure and how the example behaves.
+Lean checks the [planar pair](verification/lean/OneWaveCounterexample.lean), the [finite-list bound](verification/lean/FinitePaper.lean), and the [adaptive second wave](verification/lean/FiniteAdaptive.lean). The [proof map](verification/lean/README.md) gives the exact statements. Both manuscripts are research drafts. The extensions to exact counts and particular numerical arrays require separate arguments. The [verification record](verification/README.md) also covers the interval calculations. The [numerical experiments](numerics/README.md) illustrate what receivers measure and how the example behaves.
 
 Open either main `.tex` file at the repository root in VS Code. With Make and pdfLaTeX, run `make` for the two papers, `make counterexample` or `make finite-list` for one, and `make walkthroughs` for the illustrated guides. PDFs are kept beside their sources.
 

@@ -2,7 +2,9 @@
 
 [Main proof in LaTeX](../one_wave_pair.tex) · [Six-page PDF](../one_wave_pair.pdf) · [Illustrated walkthrough](one_wave_walkthrough.pdf) · [Editable walkthrough](one_wave_walkthrough.tex)
 
-The proposed counterexample starts with **one prescribed plane wave**. For each $k>0$ and $d\in S^1$, the planar construction seeks two distinct sound-soft obstacles with the same complex far field in every observation direction. Both have connected exteriors. Their material has several components.
+The counterexample starts with **one prescribed plane wave**. For each $k>0$ and $d\in S^1$, the planar construction gives two distinct sound-soft obstacles with the same complex far field in every observation direction. Both have connected exteriors. The material may have several components.
+
+[The Lean theorem](../verification/lean/OneWaveCounterexample.lean) proves existence for every prescribed wave. The [proof map](../verification/lean/README.md#planar-counterexample) follows the construction from the radial fields through the disk response to the two physical solutions. The proof is existential and leaves the number of disks unspecified.
 
 ## The step that makes the two obstacles indistinguishable
 
@@ -24,7 +26,7 @@ The hard part is making **both real and imaginary parts** vanish on the whole cu
 | [2–4](../one_wave_pair.tex#L144) | Start with two circular zeros of a model field. Solve for both walls and the outgoing correction as the local input varies. Check the [high angular orders](../one_wave_pair.tex#L212) and the [bounded inverse](../one_wave_pair.tex#L278). |
 | [5–6](../one_wave_pair.tex#L343) | Use a finite collection of disks to produce an admissible local input. Check that the [wave scattered back by the disks](../one_wave_pair.tex#L406) is included in the same solution. |
 
-The six-page argument aims to exhibit **at least two** candidates. It does not have to classify all possible obstacles. The [proof audit](../scratchpad/unconditional-round/343-one-wave.md) records the estimates, controls, rejected arguments and remaining review questions.
+The six-page argument exhibits **at least two** candidates. It does not have to classify all possible obstacles. The [proof audit](../scratchpad/unconditional-round/343-one-wave.md) records the estimates, controls, rejected arguments and remaining review questions.
 
 ## From one pair to a whole list
 

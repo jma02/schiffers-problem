@@ -188,5 +188,183 @@ theorem HankelOutgoing.far_term_bounds {H : ℕ → ℂ → ℂ} {κ : ℂ} (h :
     change ‖c k‖/d*((‖v‖*(K/sqrt R*d)+‖v‖*(K/sqrt R*d))/2) ≤ ‖c k‖*(K/sqrt R)*‖v‖
     exact (by field_simp; ring : _ = _).le
 
+theorem HankelAnalytic.term_analytic {H : ℕ → ℂ → ℂ} (h : HankelAnalytic H)
+    (t : ℝ) (c : ℤ → ℂ) (y : ℂ) (k : ℤ) {x : ℂ} (hx : x ≠ y) :
+    AnalyticAt ℝ (angularTerm H t c y k) x :=
+  analyticAt_const.mul ((h.signed_analytic k (sub_ne_zero.mpr hx)).comp
+    (f:=fun w : ℂ => w-y) (analyticAt_id.sub analyticAt_const))
+
+private theorem derivative_sum_far {H : ℕ → ℂ → ℂ} (h : HankelAnalytic H)
+    {t : ℝ} (ht : 0 < t) (ht' : t ≤ 1) {c : ℤ → ℂ} (hc : Summable c) {y x : ℂ}
+    (hx : 33 ≤ dist x y) {K : ℝ} (hK : 0 ≤ K)
+    (bound : ∀ z : ℂ, 32 ≤ dist z y → ∀ k, ‖fderiv ℝ (angularTerm H t c y k) z‖ ≤
+      ‖c k‖ * (K/sqrt (dist z y))) :
+    HasSum (fun k => fderiv ℝ (angularTerm H t c y k) x) (fderiv ℝ (angularField H t c y) x) := by
+  let S := ball x 1
+  have cent : x ∈ S := mem_ball_self zero_lt_one
+  have separated (z : ℂ) (hz : z ∈ S) : 32 ≤ dist z y := by
+    have zc := mem_ball.mp hz
+    linarith only [hx,zc,dist_triangle_left x y z]
+  have major (k : ℤ) (z : ℂ) (hz : z ∈ S) : ‖fderiv ℝ (angularTerm H t c y k) z‖ ≤ ‖c k‖*K := by
+    have sep := separated _ hz
+    apply (bound z sep k).trans
+    apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
+    exact div_le_self hK (Real.one_le_sqrt.mpr (by linarith only [sep]))
+  have total := (hc.norm.mul_right K).of_norm_bounded (fun k => major k x cent)
+  have diff := hasFDerivAt_tsum_of_isPreconnected (hc.norm.mul_right K) isOpen_ball
+    (convex_ball x 1).isPreconnected
+    (fun k z hz => (h.term_analytic t c y k (dist_pos.mp (by linarith only [separated z hz]))).differentiableAt.hasFDerivAt)
+    major cent (h.summable_field ht hc (ht'.trans (by linarith only [hx]))) cent
+  exact diff.fderiv.symm ▸ total.hasSum
+
+/-- Absolute summability of the far coefficients for the unit angular
+series. This uses a lower bound for positive orders and nonvanishing for zero. -/
+private theorem far_coeff_summable {H : ℕ → ℂ → ℂ} (h : HankelAnalytic H)
+    {t : ℝ} (ht : 0 < t) (ht' : t ≤ 1) {δ : ℝ} (hδ : 0 < δ)
+    (low : ∀ n : ℕ, δ*(n.factorial:ℝ)/t^(n+1) ≤ ‖H (n+1) t‖)
+    {c : ℤ → ℂ} (hc : Summable c) : Summable (fun k => ‖c k/signedRadial H k t‖) := by
+  let m := min δ ‖H 0 t‖
+  have pm : 0 < m := lt_min hδ (norm_pos_iff.mpr (h.nonzero _ _ ht))
+  have all (k : ℤ) : m ≤ ‖signedRadial H k t‖ := by
+    rw [norm_signedRadial]
+    generalize k.natAbs = j
+    cases j with
+    | zero => exact min_le_right ..
+    | succ n =>
+      have hp : (1:ℝ) ≤ n.factorial := by exact_mod_cast Nat.factorial_pos n
+      have H1 := le_mul_of_one_le_right hδ.le hp
+      exact ((min_le_left ..).trans H1).trans (((le_div_iff₀ (pow_pos ht _)).mpr
+        (mul_le_of_le_one_right (by positivity) (pow_le_one₀ ht.le ht'))).trans (low n))
+  apply Summable.of_nonneg_of_le (fun _ => norm_nonneg _) _ (hc.norm.div_const m)
+  intro k
+  rw [norm_div]
+  exact div_le_div_of_nonneg_left (norm_nonneg _) pm (all k)
+
+private def arrayPattern (H : ℕ → ℂ → ℂ) (κ : ℂ) (t : ℝ) (c : ℤ → ℂ) (y q : ℂ) :=
+  ∑' k, c k/signedRadial H k t * (cis (-⟪q,y⟫_ℝ)*cylindricalPattern κ k q)
+
+private theorem arrayPattern_on_direction {H : ℕ → ℂ → ℂ} {κ : ℂ} {t : ℝ} {c : ℤ → ℂ}
+    (cs : Summable (fun k => ‖c k/signedRadial H k t‖)) {y q : ℂ} {V : ℕ → ℂ}
+    (hq : ‖q‖=1) (hv : Tendsto V atTop (𝓝 q)) (hu : ∀ᶠ n in atTop, ‖V n‖=1) :
+    Tendsto (fun n => arrayPattern H κ t c y (V n)) atTop (𝓝 (arrayPattern H κ t c y q)) := by
+  apply tendsto_tsum_of_dominated_convergence (cs.mul_right ‖κ‖)
+  · intro k
+    have nq : q ≠ 0 := norm_pos_iff.mp (hq.symm ▸ zero_lt_one)
+    have pow := (hv.const_mul (-Complex.I)).zpow₀ k (Or.inl (mul_ne_zero (neg_ne_zero.mpr Complex.I_ne_zero) nq))
+    have phase := continuous_cis.continuousAt.tendsto.comp (hv.inner (tendsto_const_nhds (x:=y))).neg
+    exact (phase.mul (pow.const_mul κ)).const_mul _
+  · filter_upwards [hu] with n hn k
+    rw [norm_mul,norm_mul,cis_norm,one_mul,norm_pattern _ hn]
+
+private theorem angularField_frame {H : ℕ → ℂ → ℂ} {κ : ℂ} (h : HankelOutgoing H κ)
+    {t : ℝ} (ht : 0 < t) (ht' : t ≤ 1) {c : ℤ → ℂ} (hc : Summable c) (y q : ℂ)
+    {X : ℕ → ℂ} (hn : Tendsto (fun n => ‖X n‖) atTop atTop) (hq : ‖q‖=1)
+    (hdir : Tendsto (fun n => angularUnit (X n)) atTop (𝓝 q)) {K : ℝ} (hK : 0 ≤ K)
+    (bound : ∀ x : ℂ, 32 ≤ dist x y → ∀ k : ℤ,
+      ‖angularTerm H t c y k x‖ ≤ ‖c k‖*(K/sqrt (dist x y)) ∧
+      ‖fderiv ℝ (angularTerm H t c y k) x‖ ≤ ‖c k‖*(K/sqrt (dist x y))) :
+    let A := arrayPattern H κ t c y q
+    Tendsto (fun n => farScale (X n)*angularField H t c y (X n)) atTop (𝓝 A) ∧
+    Tendsto (fun n => farScale (X n)*fderiv ℝ (angularField H t c y) (X n) (angularUnit (X n))) atTop (𝓝 (Complex.I*A)) := by
+  let a (n : ℕ) := ‖X n‖
+  let b (n : ℕ) := dist (X n) y
+  have ratio := (shifted_frame y q hn hq hdir).1
+  have roots : Tendsto (fun n => sqrt (b n)/sqrt (a n)) atTop (𝓝 1) := by
+    simpa only [Function.comp_def,sqrt_div (norm_nonneg _),sqrt_one,a,b,dist_eq_norm] using
+      Real.continuous_sqrt.continuousAt.tendsto.comp ratio
+  have near : ∀ᶠ n in atTop, 33 ≤ b n ∧ sqrt (a n) ≤ 2*sqrt (b n) ∧ ‖angularUnit (X n)‖ = 1 := by
+    filter_upwards [(shifted_distance_atTop y hn).eventually_ge_atTop 33, hn.eventually_gt_atTop 0,
+      roots.eventually (lt_mem_nhds (by norm_num : (1/2:ℝ)<1))] with n sep p hq'
+    exact ⟨sep,by linarith only [(lt_div_iff₀ (sqrt_pos.mpr p)).mp hq'],angularUnit_norm (norm_pos_iff.mp p)⟩
+  let v (k : ℤ) := c k/signedRadial H k t*(cis (-⟪q,y⟫_ℝ)*cylindricalPattern κ k q)
+  let U (n : ℕ) (k : ℤ) := farScale (X n)*angularTerm H t c y k (X n)
+  let D (n : ℕ) (k : ℤ) := farScale (X n)*fderiv ℝ (angularTerm H t c y k) (X n) (angularUnit (X n))
+  have both : ∀ᶠ n in atTop, ∀ k, ‖U n k‖ ≤ ‖c k‖*(2*K) ∧ ‖D n k‖ ≤ ‖c k‖*(2*K) := by
+    filter_upwards [near] with n hn' k
+    obtain ⟨sep,root,dir⟩ := hn'
+    have raw := bound (X n) (show 32 ≤ b n by linarith) k
+    have sn := sqrt_pos.mpr (show 0 < b n by linarith)
+    have common : sqrt (a n)*(‖c k‖*(K/sqrt (b n))) ≤ ‖c k‖*(2*K) := by
+      apply (mul_le_mul_of_nonneg_right root (by positivity : 0 ≤ ‖c k‖*(K/sqrt (b n)))).trans
+      exact (by field_simp : _ = _).le
+    have der := (fderiv ℝ (angularTerm H t c y k) (X n)).le_opNorm (angularUnit (X n))
+    rw [dir,mul_one] at der
+    constructor <;> dsimp only [U,D] <;> rw [norm_mul,farScale_norm]
+    · exact (mul_le_mul_of_nonneg_left raw.1 (sqrt_nonneg _)).trans common
+    · exact (mul_le_mul_of_nonneg_left (der.trans raw.2) (sqrt_nonneg _)).trans common
+  have frames (k : ℤ) := h.term_frame t c k y q hn hq hdir
+  have maj := hc.norm.mul_right (2*K)
+  have uv := tendsto_tsum_of_dominated_convergence (f:=U) (g:=v) maj (fun k => (frames k).1)
+    (both.mono (fun _ e k => (e k).1))
+  have dv := tendsto_tsum_of_dominated_convergence (f:=D) (g:=fun k => Complex.I*v k) maj (fun k => (frames k).2)
+    (both.mono (fun _ e k => (e k).2))
+  constructor
+  · apply uv.congr'
+    filter_upwards [near] with n qn
+    exact ((h.summable_field ht hc (ht'.trans (by linarith only [qn.1] : 1 ≤ b n))).hasSum.mul_left _).tsum_eq
+  · change Tendsto _ _ (𝓝 (Complex.I * ∑' k, v k))
+    rw [←tsum_mul_left]
+    apply dv.congr'
+    filter_upwards [near] with n qn
+    have ds := derivative_sum_far h.toHankelAnalytic ht ht' hc qn.1 hK (fun w hw k => (bound w hw k).2)
+    exact ((((ContinuousLinearMap.apply ℝ ℂ (angularUnit (X n))).hasSum ds).mul_left _)).tsum_eq
+
+/-- The full angular expansion satisfies all three physical radiation
+conditions after any translation. The far pattern is the absolutely
+convergent sum of the individually translated signed patterns. -/
+theorem HankelOutgoing.angularField_radiates {H : ℕ → ℂ → ℂ} {κ : ℂ} (h : HankelOutgoing H κ)
+    {t : ℝ} (ht : 0 < t) (ht' : t ≤ 1) {δ : ℝ} (hδ : 0 < δ)
+    (low : ∀ n : ℕ, δ*(n.factorial:ℝ)/t^(n+1) ≤ ‖H (n+1) t‖)
+    {c : ℤ → ℂ} (hc : Summable c) (y : ℂ) : Radiates (angularField H t c y) := by
+  obtain ⟨K,hK,bnd⟩ := h.far_term_bounds ht ht' hδ low
+  have cs := far_coeff_summable h.toHankelAnalytic ht ht' hδ low hc
+  let F := arrayPattern H κ t c y
+  let w := angularField H t c y
+  have frames (X : ℕ → ℂ) (hn : Tendsto (fun n => ‖X n‖) atTop atTop) (q : ℂ)
+      (hq : ‖q‖=1) (hd : Tendsto (fun n => angularUnit (X n)) atTop (𝓝 q)) :=
+    angularField_frame h ht ht' hc y q hn hq hd hK (bnd c y)
+  refine ⟨tendsto_cocompact_of_directions ?_,tendsto_cocompact_of_directions ?_,F,tendsto_cocompact_of_directions ?_⟩
+  · intro X hn q hq hd
+    have val := (frames X hn q hq hd).1
+    have growth : Tendsto (fun n => sqrt ‖X n‖) atTop atTop := by
+      apply Filter.tendsto_atTop.2
+      intro a
+      filter_upwards [hn.eventually_ge_atTop (a^2)] with n he
+      exact (le_abs_self a).trans (sqrt_sq_eq_abs a ▸ sqrt_le_sqrt he)
+    have scale : Tendsto (fun n => (sqrt ‖X n‖)⁻¹) atTop (𝓝 0) :=
+      tendsto_inv_atTop_zero.comp growth
+    apply tendsto_zero_iff_norm_tendsto_zero.mpr
+    have e := scale.mul val.norm
+    rw [zero_mul] at e
+    apply e.congr'
+    filter_upwards [hn.eventually_gt_atTop 0] with n hn'
+    change (sqrt ‖X n‖)⁻¹ * ‖farScale (X n)*w (X n)‖ = ‖w (X n)‖
+    rw [norm_mul,farScale_norm,←mul_assoc,inv_mul_cancel₀ (sqrt_pos.mpr hn').ne',one_mul]
+  · intro X hn q hq hd
+    obtain ⟨val,der⟩ := frames X hn q hq hd
+    have E := der.sub (val.const_mul Complex.I)
+    rw [sub_self] at E
+    apply tendsto_zero_iff_norm_tendsto_zero.mpr
+    apply (tendsto_zero_iff_norm_tendsto_zero.mp E).congr'
+    apply Eventually.of_forall
+    intro n
+    change ‖farScale (X n)*fderiv ℝ w (X n) (angularUnit (X n))-Complex.I*(farScale (X n)*w (X n))‖ =
+      ‖Wave.spreading (X n) • (fderiv ℝ w (X n) (Wave.direction (X n)) - Complex.I*w (X n))‖
+    rw [wave_spreading_plane,wave_direction_plane]
+    rw [show farScale (X n)*fderiv ℝ w (X n) (angularUnit (X n))-Complex.I*(farScale (X n)*w (X n)) =
+      farScale (X n)*(fderiv ℝ w (X n) (angularUnit (X n))-Complex.I*w (X n)) by ring,norm_mul,farScale_norm,
+      norm_smul,Real.norm_of_nonneg (sqrt_nonneg _)]
+  · intro X hn q hq hd
+    have val := (frames X hn q hq hd).1
+    have hu : ∀ᶠ n in atTop, ‖angularUnit (X n)‖=1 :=
+      (hn.eventually_gt_atTop 0).mono (fun _ h => angularUnit_norm (norm_pos_iff.mp h))
+    have pat := arrayPattern_on_direction (κ:=κ) (y:=y) cs hq hd hu
+    have e := val.sub pat
+    rw [sub_self] at e
+    apply e.congr'
+    apply Eventually.of_forall
+    intro n
+    simp [wave_spreading_plane,wave_direction_plane,farScale,cis,Complex.real_smul,mul_assoc,F]
+
 end
 end OneWave.DiskGeometry

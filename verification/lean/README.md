@@ -37,9 +37,11 @@ The count applies to every pattern, including an unattainable one. It quantifies
 
 For each pair, choose [one bounded open comparison region](FiniteAgreementDomain.lean). Finite sets of [ball averages](FiniteRank.lean) distinguish its zero-boundary solutions by a [translation estimate](FiniteRankTranslation.lean). This bounds the dimension even for irregular domains. [Independence of distinct incident waves](FiniteAgreementIndependent.lean) then gives [finite agreement](FiniteRankDirections.lean).
 
-## Proposed counterexample
+## Planar counterexample
 
-**The result is conditional.** Start with [OneWaveConstruction.lean](OneWaveConstruction.lean). The theorem `pair_of_sources` asks for the outgoing field of each absolutely summable central expansion and the response of a single disk. It chooses the reference radii and fields, builds the observation operators, and obtains one configuration with two strictly nested central regions and the same outer disks. The two unit-frequency solutions coincide throughout the larger exterior. [OneWavePhysical.lean](OneWavePhysical.lean) gives the physical statement `Pair` and proves that such a pair gives a list of at least two candidates.
+Start with [`OneWave.counterexample`](OneWaveCounterexample.lean). Its only inputs are $k>0$ and a unit direction $d$ in the plane. It gives a pattern, two strictly nested solids with analytic walls, and their total fields. Both solve the same scattering problem and agree throughout the larger solid's exterior. The list for this pattern is finite and has at least two members.
+
+The theorem `OneWave.planar_pair` also gives the [geometry after scaling](OneWaveScale.lean). The central pieces are strictly convex, and both solids contain the same finite family of disjoint disks. Connectedness is required of the fluid. The number of disks is existential. Neither the explicit numerical layouts nor the longer exact-count and higher-dimensional extensions are part of this statement.
 
 | Step | Checked content |
 |---|---|
@@ -48,13 +50,15 @@ For each pair, choose [one bounded open comparison region](FiniteAgreementDomain
 | [Reference field](OneWaveReferenceTarget.lean) | A phase argument supplies a [second simple zero](OneWaveReferenceZeros.lean). The Herglotz average and one outgoing coefficient give the reference field. The [regular space](OneWaveRegular.lean), its [interior equation](OneWaveRegularInterior.lean), and [angular series](OneWaveRegularExpansion.lean) give the [fixed expansions](OneWaveContinuationRegular.lean). |
 | [Wiener algebra](OneWaveWiener.lean) | The norm, convolution, evaluation and projection are constructed on a weighted two-sided sequence space. [Radial data](OneWaveContinuationRadial.lean) supply the two scalar equations and their reference derivatives. |
 | [Moving levels](OneWaveMoving.lean) | The [implicit graph](OneWaveGraph.lean) agrees with the [physical level](OneWaveLevelPhysical.lean) by a uniform scalar uniqueness estimate. [Derivative bounds](OneWaveLevelParameter.lean) give spatial convergence from continuous point evaluations. The residual and its derivative are constructed on these levels. |
+| [Radiating series](OneWaveAngularEmission.lean) | [Interior limits](OneWaveRegularLimits.lean) give analyticity and the Helmholtz equation for the actual sum. [Outgoing estimates](OneWaveAngularRadiation.lean) give decay, the Sommerfeld condition and the complex far field. |
+| [Isolated disk](OneWaveIsolated.lean) | [Read out the regular input](OneWaveDiskReadout.lean), cancel its boundary trace with an outgoing series and bound the error uniformly on separated observation windows. |
 | [Disk response](OneWaveDiskResponse.lean) | The selected array has separated [disks](OneWaveDiskGeometry.lean). Its physical field cancels on each disk and restricts to the same central field used in the coefficient equation. The [probe bounds](OneWaveDiskKernel.lean) use the specified isolated-disk estimates only when the whole observation region stays away from the source. |
 | [Finite selection](OneWaveRealization.lean) | [Angular decay](OneWaveAngularDecay.lean), ring estimates and the [small return theorem](OneWaveReturn.lean) select a finite array and solve the exact equation under the derivative hypotheses. |
 | [Derivative](OneWaveDerivative.lean) | The Fourier trace formula and radial hypotheses give surjectivity in the central coefficients. |
 | [Two walls](OneWaveTrace.lean) | The negative projections and inner constant, together with the trace identities, give zero inner trace and outer trace $icz$. An [integrated current](OneWaveFlux.lean) eliminates $c$ when the specified volume factor is nonzero. [Reference and stability](OneWaveFluxReference.lean) give an independent criterion for this factor. |
 | [Physical solids](OneWavePieces.lean) and [fields](OneWaveEmitted.lean) | Check analytic walls, connected exteriors, exterior Helmholtz equations, zero extensions, radiation and identical full complex far fields. |
 
-The statement still requires realizations of its hypotheses. The two precise obligations are `Observation.Emitter` for the central series and `Observation.Isolated` for a single disk. The [window and probe construction](OneWaveProbe.lean) uses only separated source and observation regions. [OneWaveReference.lean](OneWaveReference.lean) derives the moving trace map and its derivative from the fixed expansions. The [interval calculations](../README.md) are separate. The Lean result alone does not establish existence of an ambiguous pair.
+[OneWaveConstruction.lean](OneWaveConstruction.lean) assembles the reference fields, the [observation windows](OneWaveProbe.lean), the [moving trace map](OneWaveReference.lean) and the finite array. `OneWave.unit_pair` supplies the two remaining inputs of that assembly, the outgoing series and the isolated disk response, by the proofs above. [Scaling](OneWaveScale.lean) then recovers the prescribed wave number and direction. The [interval calculations](../README.md) are separate.
 
 ## Replay
 
