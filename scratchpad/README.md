@@ -1,6 +1,8 @@
 # Problem 1: do finitely many incident plane waves identify the obstacle?
 
-**Status: no general proof or counterexample.** The data are the *complex*
+**Current one-wave result.** The [new handover](unconditional-round/343-one-wave.md) describes a proposed exact sound-soft counterexample with several material components and an exact list attaining the chamber bound. Start with the [walkthrough](../one_wave_walkthrough.pdf). The case of one connected body and the question of several directions fixed in advance remain open here.
+
+The data are the *complex*
 far field in all observation directions at one fixed \(k\), for each of the
 specified incident directions separately. A finite set of incident
 directions does not give an open set in the product of spheres, so the
@@ -87,7 +89,7 @@ pair of directions works for every possible pattern.
 
 | Quantifiers | What the bound means |
 | --- | --- |
-| One fixed \(k,d\); every attainable first pattern \(A\) | Its fiber is **finite**, not known to be a singleton. There is no universal numerical fiber-size bound here. |
+| One fixed \(k,d\); every attainable first pattern \(A\) | Its fiber is **finite**. The [new counterexample draft](unconditional-round/343-one-wave.md) gives examples of arbitrarily large finite fibers. |
 | Fix \(A\), then draw one further direction with an absolutely continuous law | **Two waves total** identify every member of that fiber with probability one: its set of bad second directions is finite. The exceptional set depends on \(A\). |
 | Fix any infinite sequence of distinct directions in advance; then fix \(D\) | Some finite prefix identifies \(D\). The proof does not bound that length uniformly over all \(D\). |
 | One fixed \(k,d\) and a 3D reference satisfying [the capacity bound](capacity-control.md) or [the dilute-array bound](cluster-enclosure.md) | **One wave**, no probability qualifier and no restriction on any admissible **soft rival**. These hypotheses on the reference are not necessary conditions for uniqueness. |

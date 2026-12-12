@@ -1,0 +1,594 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,hypcap=false]{caption}
+\usepackage[colorlinks=true,linkcolor=teal!60!black,urlcolor=teal!60!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pd}{\partial}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\Phiout}{\tfrac{\ii}{4}H_0^{(1)}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\usepackage{booktabs}
+\begin{document}
+
+\begin{center}
+ {\LARGE\bfseries Two nested sound-hard walls for one\\[2pt]
+ prescribed plane wave\par}
+ \medskip
+ {\large A construction in every dimension \(N\ge2\)\par}
+ \medskip
+ {\small Research draft for verification}
+\end{center}
+
+\section{The result}
+
+For \(k>0,\ d\in S^{N-1}\) prescribe \(P(x)=\exp(\ii k d\cdot x)\).
+In the connected exterior of a bounded open obstacle \(D\) let
+\(U_D=P+w_D\) satisfy \((\Delta+k^2)U_D=0\), \(\partial_\nu U_D=0\)
+on \(\partial D\), with \(w_D\) outgoing. The datum is the full
+complex far field of \(w_D\), for this one \(P\).
+
+\begin{theorem}\label{thm:many}
+For every \(N\ge2\), \(k,d\) as above and integer \(q\ge1\), there are
+a common obstacle \(A\) and connected domains
+\(K_i\Subset W_i\), \(1\le i\le q\), with
+\(\overline A,\overline W_1,\ldots,\overline W_q\) pairwise disjoint,
+such that the \(2^q\) obstacles
+\[
+              A\cup\bigcup_{i=1}^q D_i,\qquad D_i\in\{K_i,W_i\},
+\]
+have identical fields outside the largest one. All have real-analytic
+boundary and connected exterior.
+
+In the plane \(A\) can consist of congruent disks centered on one
+circle. The changing components are strictly convex. For any
+\(\epsilon>0\) each \(K_i\) can fit in a disk of radius
+\(\epsilon/k\) and its \(W_i\) in a concentric disk of radius
+\((j'_{1,1}+\epsilon)/k\), where \(j'_{1,1}\) is the first positive
+zero of \(J'_1\). For \(N\ge3\) the components are solids of
+revolution with strictly convex sections in a meridian half-plane
+away from the axis.
+\end{theorem}
+
+The count here is a lower bound. We make no assertion of a finite
+Neumann list. The small radii concern the changing pieces only.
+The material is disconnected, as permitted in Problem~1.
+
+\subsection*{Why the Neumann equation has two manageable parts}
+
+A complex pressure \(u\) has real current \(J=\Im(\bar u\nabla u)\).
+Near our two reference circles the current travels around the
+center. A sound-hard wall has to follow a streamline. Choosing a
+level of a stream function makes this first condition automatic.
+The second condition is that the two real gradients of pressure be
+parallel. We can express that without differentiating a moving graph.
+The absence of a second derivative loss will be important.
+
+For the physical illumination we use \emph{Shaping the local field with
+one ring of identical disks} (called \emph{Ring} below). For the lift to
+higher dimension we use the kernel lemma in Section~2 of the
+companion \emph{Dimensions} paper. Neither input assumes the
+sound-hard inverse conclusion.
+
+\section{Two walls for an open set of local inputs in the plane}
+
+Scale to \(k=1\). Use polar coordinates \(z=r\e^{\ii\theta}\), put
+\(H_n=J_n+\ii Y_n=H_n^{(1)}\), and set
+\[
+ Z=J_1+\beta Y_1,\qquad p_*=(1+\ii\beta)J_1(r)\e^{\ii\theta},
+ \qquad w_*=-\ii\beta H_1(r)\e^{\ii\theta}.
+\]
+Then \(p_*+w_*=Z(r)\e^{\ii\theta}\).
+Choose \(\beta<0\) sufficiently close to zero. There are simple roots
+\(a<1<b\) of \(Z'\) with
+\begin{equation}\label{eq:roots}
+       a\sim2\sqrt{|\beta|/\pi},\qquad
+       b\to c:=j'_{1,1},\qquad 1.8<c<1.9 .
+\end{equation}
+Indeed \(J'_1(r)=1/2+O(r^2)\),
+\(Y'_1(r)=2/(\pi r^2)+O(1+|\log r|)\).
+For instance \(J'_1/Y'_1\) is strictly increasing near zero by the
+Wronskian and the differential equation. Also \(J_1>0\) on \((0,2]\)
+by its alternating series. The identity
+\((rJ'_1)'=(1/r-r)J_1\) and the alternating series for \(J'_1\)
+at \(1.8\) and \(1.9\) give the asserted first zero (the terms through
+degree eight with the next-term error suffice).
+At \(j=a,b\) we have
+\[
+       Z(j)\ne0,\qquad Z''(j)=-(1-j^{-2})Z(j)\ne0 .
+\]
+
+Let \(\calP_L\) denote complex Helmholtz solutions on \(B_L\),
+continuous on \(\overline B_L\), with uniform norm. Fix \(0<h<a\).
+For
+\[
+        C\in X=\left\{C:\sum_{m\in\Z}(1+|m|)|C_m|<\infty\right\}
+\]
+write
+\begin{equation}\label{eq:series}
+    w_C(r,\theta)=\sum_{m\in\Z} C_m
+          \frac{H_{|m|}(r)}{H_{|m|}(h)}\e^{\ii m\theta},\qquad r>h.
+\end{equation}
+It is outgoing, with derivatives on fixed compact collars in \(r>h\)
+bounded by constants times \(\|C\|_X\), by large-order decay and
+Green representation on a fixed circle. The base sequence \(C^*\)
+has \(C^*_1=-\ii\beta H_1(h)\) and other coefficients zero.
+All implicit function theorems below are over the reals.
+
+\begin{proposition}\label{prop:local}
+For every sufficiently small \(|\beta|>0\) with \(\beta<0\), one can
+choose \(L>b\) such that each \(p\) in a neighborhood of \(p_*\) in
+\(\calP_L\) admits a common outgoing correction \(w_{C(p)}\) for two
+nested real-analytic strictly convex Neumann walls close to the circles
+of radii \(a,b\). The sequence depends real analytically on \(p\)
+with \(C(p_*)=C^*\).
+\end{proposition}
+
+\subsection{Streamlines and the second wall equation}
+
+For \(u=p+w_C\), put
+\[
+    A=\Im(\bar u u_\theta),\qquad B=r\Im(\bar u u_r),
+       \qquad \alpha=-A\,\frac{\dd r}{r}+B\,\dd\theta.
+\]
+The equation implies \(\operatorname{div}J=0\), or \(\dd\alpha=0\).
+The mean \(\mu\) of \(B\) on a circle is independent of its radius in
+\(h<r<L\). The form \(\alpha-\mu\dd\theta\) is exact there since its
+integral along a circle is zero. For each \(j=a,b\) let \(\psi_j\)
+be its real primitive with mean zero on \(r=j\). A level
+\(\psi_j=\tau_j\) at \(\mu=0\) has zero normal current.
+At the base \(A=Z^2,\ B=0\), so
+\(\pd_r\psi_j=-Z(j)^2/j\) on \(r=j\). Small changes of the inputs and
+of the real levels \(\tau_a,\tau_b\) give real-analytic radial graphs
+near the reference circles, close in \(C^2\).
+
+There remains the real equation on each graph
+\begin{equation}\label{eq:det}
+             D_j=\frac{\Im(\overline{u_r}\,u_\theta)}{Z(j)}=0 .
+\end{equation}
+Indeed \(A\ne0\) there by continuity. The determinant equation makes
+\(u_r\) a real multiple of \(u_\theta\), and therefore \(\pd_\nu u\)
+is a real multiple of \(u_\theta\). For zero normal current this
+multiple has to vanish.
+
+\subsection{Continuation with one derivative}
+
+Choose \(j<\ell_j<j^2/h\) and \(L>L_*>\max_j\{\ell_j,j^2/h\}\),
+avoiding all zeros \(J_n(L_*)=0\). Use the Laurent algebra
+\[
+   \calA_j=\left\{f=\sum f_m z^m:
+           \sum |f_m|\max\{h^m,\ell_j^m\}<\infty\right\}.
+\]
+Its norm is the displayed sum. The projection
+\(\Pi_-f=(h^{-n}f_{-n})_{n\ge1}\) is bounded into \(\ell^1\).
+At fixed \(z\) substitute
+\[
+   r=j\sqrt{1+s},\qquad \zeta=r^2/z,\qquad \e^{\ii\theta}=z/r .
+\]
+Continue the conjugate of a physical expression by conjugating its
+coefficients and radial factors on the real axis and reversing angular
+signs before this substitution. In particular \(H_n^{(1)}\) becomes
+\(H_n^{(2)}\). Real and imaginary parts are continued by their
+expressions using the physical conjugates.
+
+For scalar complex \(s\) in a fixed small disk, \(u,u_r,u_\theta\)
+and their physical conjugates have bounded \(\calA_j\) norms, at most
+\(C_j(\|p\|_\infty+\|C\|_X)\). Here \(u_r\) is taken at fixed angle
+\emph{before} continuation. To verify the bound, for \(n\ge1\) the
+normalized outgoing factors at angular orders \(-n,n\) are
+\[
+ \frac{r^n H_n(r)}{h^n H_n(h)}
+                  \left(\frac{h}{z}\right)^n,\qquad
+ \frac{r^n H_n(r)}{h^n H_n(h)}
+                  \left(\frac{hz}{r^2}\right)^n .
+\]
+The leading quotient is uniformly bounded by the fixed-argument
+large-order expansions, and the two powers have norm at most one
+since \(h\ell_j<|r|^2\). Each derivative costs at most one factor
+\(C_j(1+n)\), by \(H_n'=nH_n/r-H_{n+1}\).
+For the regular modes the bounds are constant multiples of
+\[
+   (1+n)\|p\|_\infty\big[(\ell_j/L_*)^n+(|r|^2/(hL_*))^n\big],
+\]
+by taking the Fourier coefficients at \(L_*\) and using the expansion
+of \(J_n\). Both ratios are strictly below one. These estimates apply
+with either sign of the physical conjugation. The Bessel estimates are
+detailed in the appendix of the planar sound-soft construction.
+
+Thus \(A,B,D_j\) continue in this algebra. For \(\psi_j\) use the
+following explicit primitive on the same annulus,
+\begin{equation}\label{eq:primitive}
+ \psi_j(z,s)=\pd_\theta^{-1}(B(z,0)-\mu)
+       +\int_0^s\frac{-A(z,\sigma)+\ii(B(z,\sigma)-\mu)}
+                           {2(1+\sigma)}\dd\sigma .
+\end{equation}
+At \(s=0\), \(\mu=[z^0]B(z,0)\) and \(\pd_\theta^{-1}\) divides
+each nonconstant Laurent coefficient by \(\ii m\), with zero mean.
+The integral is along a segment at fixed \(z\), where
+\(\dd\theta=\ii\dd r/r\). The continued form is closed, as follows
+first on the real slice from the PDE and then by analytic continuation.
+The expression therefore has the correct differential in both variables
+and agrees with the normalized real primitive on the physical collar.
+Using the subtracted period makes \eqref{eq:primitive} valid even
+before the equation \(\mu=0\) has been solved.
+
+For all these expressions the series in the scalar \(s\) has
+\(\calA_j\)-valued coefficients bounded by \(C\delta^{-l}\) in
+degree \(l\) on bounded parameter balls, by Cauchy's estimate for a
+fixed small disk of radius \(\delta\). Multiplication by \(s(z)^l\)
+and summation therefore give real-analytic maps into \(\calA_j\)
+when \(\|s\|_{\calA_j}<\delta\). In particular this argument does
+not differentiate a substituted function \(s(z)\).
+
+At the base the derivative in \(s\) of \(\psi_j\) is multiplication
+by \(-Z(j)^2/2\) at zero. The implicit function theorem gives a small
+\(s_j\in\calA_j\) solving \(\psi_j(z,s_j(z))=\tau_j\).
+On the actual radial graph the small scalar root
+\(|z|^2/j^2-1\) also solves this equation, hence equals \(s_j(z)\).
+For uniqueness uniformly in \(z\) the scalar derivative stays within
+half the modulus of its nonzero base value on a small disk, so its
+integral along the segment between two different roots cannot vanish.
+We use \(F_j(z)=D_j(z,s_j(z))\) below. It is real on the physical
+level curve. If its negative Laurent coefficients vanish, it extends
+holomorphically throughout the inside of that curve. Its imaginary
+part vanishes inside by the maximum principle, so the function is a
+real constant. Setting \(\Re[z^0]F_j=0\) therefore gives the full
+determinant equation.
+
+\section{The derivative of the two-wall equations}
+
+Use the real affine constraint
+\[
+                   \Im(C_1/H_1(h))=-\beta .
+\]
+The unknowns are the remaining components of \(C\) and the two real
+levels \(\tau=(\tau_a,\tau_b)\). Impose
+\begin{equation}\label{eq:system}
+        \mu=0,\qquad
+        \Pi_-F_j=0,\qquad \Re[z^0]F_j=0\quad(j=a,b).
+\end{equation}
+At fixed \(p=p_*\) the derivative of the normalized flux \(\mu\)
+under \(\dot C_1=tH_1(h)\) for real \(t\) is
+\[
+            t j Z(j)Y_1'(j)=2t/\pi ,
+\]
+using \(Z'(j)=0\) and the Wronskian. Other modes have zero mean and
+neither level enters. We first solve the flux equation for this scalar.
+
+For variations tangent to zero flux, let \(f(\theta)\) be the radial
+wall displacement from \(j\) and write
+\(\e^{-\ii\theta}\dot u_r(j,\theta)=A_1+\ii B_1\).
+Tangency of the current, or differentiation of
+\(\psi_j=\tau_j\) along the curve, gives
+\[
+        f'=j^2 B_1/Z(j),\qquad
+        \dot D_j\big|_{\rm moving}=A_1+Z''(j)f .
+\]
+Indeed \(B+\partial_r\psi_j\,\partial_\theta r=0\) at zero period,
+and \(\dot B=jZ(j)B_1\) there. At the base \(D_j\) is constant on
+each circle. Thus using the old angular parameter rather than the
+moving complex coordinate contributes no tangential derivative.
+Equivalently the derivative of \(F_j\) on the fixed circle agrees
+with the displayed moving derivative since \(F_j=0\) identically at
+the base. For the pure level variation \(\dot\tau_j\),
+\(f=-j\dot\tau_j/Z(j)^2\). Each constant equation has nonzero diagonal
+coefficient \(-j Z''(j)/Z(j)^2\) on its own level.
+
+Write \(\alpha_j=j^2-1\). For \(n\ge1\) the coefficient at angular
+order \(-n\) of the moving determinant is the coefficient of
+\(A_1-(\ii\alpha_j/n)B_1\) there. Multiplication by \((j/h)^n\)
+transfers it to the projection on the inner circle. Thus on
+\((\dot C_{1-n},\overline{\dot C_{1+n}})\) the two rows are
+\begin{equation}\label{eq:matrix}
+  \frac{(j/h)^n}{2}
+  \left(
+    (1-\alpha_j/n)\frac{H'_{n-1}(j)}{H_{n-1}(h)},\
+    (1+\alpha_j/n)\overline{\frac{H'_{n+1}(j)}{H_{n+1}(h)}}
+  \right),\qquad j=a,b .
+\end{equation}
+Every free complex index occurs once. Divide the two columns by
+\(1+|1-n|\) and \(1+|1+n|\), respectively. The large-order limits
+of the rows are
+\[
+                    -\tfrac12(1/h,\ h/j^2)
+\]
+by the fixed-argument expansions and the derivative recurrence.
+The limit matrix is nonsingular.
+
+\begin{lemma}\label{lem:blocks}
+For the roots in \eqref{eq:roots} and all sufficiently small
+\(|\beta|>0\), \(\beta<0\), every matrix \eqref{eq:matrix}
+is nonsingular.
+\end{lemma}
+
+\begin{proof}
+The second entry is nonzero by the Wronskian. Proportionality would
+require equal values at \(a,b\) of
+\[
+         G_n(r)=\frac{(n+1-r^2)H'_{n-1}(r)}
+                      {(n-1+r^2)\overline{H'_{n+1}(r)}} .
+\]
+For \(n\ge3\) the prefactor is positive on \(0<r<2\).
+For both \(m=n-1,n+1\) one has \(J_m'(r)>0\) on that interval.
+Indeed \(J_m\) starts positive and increasing, and
+\((rJ_m')'=(m^2/r-r)J_m\) keeps it so. Thus
+\(\theta_m=\arg H'_m\) can be chosen in \((-\pi/2,\pi/2)\), where
+\[
+      \theta_m'(r)=\frac{2(1-m^2/r^2)}{\pi r|H'_m(r)|^2}<0
+\]
+by the Wronskian and the Bessel equation. The phase
+\(\theta_{n-1}+\theta_{n+1}\) decreases strictly within
+\((-\pi,\pi)\), excluding equality for every \(n\ge3\) at once.
+
+For \(n=2\) one has \(G_2(a)\to0\) by the expansions at zero, while
+\(G_2(c)\ne0\) since \(c^2>3\).
+For \(n=1\), \(H'_0=-H_1\sim2\ii/(\pi r)\) and
+\(H'_2\sim8\ii/(\pi r^3)\) at zero, whence
+\(G_1(a)\to-1/2\). At \(c\), the identity
+\[
+          H'_2=(1-2/r^2)H_1+2H'_1/r
+\]
+and \(J'_1(c)=0\) show that the numerator and denominator of
+\(G_1(c)\) have the same nonzero real part
+\((c^2-2)J_1(c)\). Their ratio cannot be \(-1/2\).
+Continuity finishes the two remaining cases.
+\end{proof}
+
+For each fixed sufficiently small negative \(\beta\), the limiting
+matrix and Lemma~\ref{lem:blocks} now give a uniformly bounded inverse
+over all \(n\) after weighting. The flux scalar, paired modes and
+two level scalars give a bounded real isomorphism onto
+\(\R\times(\ell^1)^2\times\R^2\). The analytic implicit function
+theorem solves \eqref{eq:system} near \(p_*\). Section~2 gives
+the actual Neumann condition pointwise on both walls. The walls
+remain strictly convex and nested by \(C^2\) closeness and enclose
+the auxiliary circle. Exterior Neumann uniqueness identifies the
+common outgoing correction. This proves Proposition~\ref{prop:local}.
+\qed
+
+\section{Supplying the physical plane}
+
+For the planar case choose \(\beta\) first, then a closed ball
+\(\calU\) of radius \(\delta>0\) about \(p_*\) in \(\calP_L\).
+Choose them small enough for the size claims of Theorem~\ref{thm:many}
+by \eqref{eq:roots} and continuity. On this ball the local solution
+map \(p\mapsto X(p)=(C(p),\tau(p))\) has bounded derivative. This
+uses continuity of its derivative at \(p_*\). For \(|x|\ge 2L\)
+the outgoing field \(w(p)=w_{C(p)}\) and its Lipschitz bound in \(p\)
+are both \(O(|x|^{-1/2})\), by exterior Green representation.
+
+Place the centers \(z_1,\ldots,z_q\) sufficiently far apart, at
+distances greater than \(4L\) from each other. The smooth Herglotz
+wave \(H=\sum_i p_*(\,\cdot-z_i)\) is within \(\delta/8\) of the
+desired translate on each reporting disk \(B_L(z_i)\). Indeed the
+first angular mode has a smooth density and decays as \(O(r^{-1/2})\).
+For \(\boldsymbol p\in\calU^q\) set
+\(w_i=w(p_i)(\,\cdot-z_i)\). The map from \(\boldsymbol p\) to the
+incoming fields \(\sum_{i\ne j}w_i\) on the respective disks has
+maximum norm below \(\delta/8\) and Lipschitz constant below \(1/4\)
+by increasing the separations if needed.
+
+Choose \(M\) large enough to contain all the reporting disks in
+\(B_M\) with a positive margin. On \(|x|\ge2M\) both the field
+\(\sum_i w_i\) and its Lipschitz bound decay as \(C|x|^{-1/2}\).
+Use Theorem~1 of \emph{Ring} with this \(M\), Neumann disks and one
+direction, making \(P+\calB_A P\) approximate \(H\) to \(\delta/8\)
+and the return term and its Lipschitz constant smaller than
+\(\delta/8\) and \(1/4\), respectively. Now fix this finite array,
+with disk radii below one. The equations
+\[
+    p_j=\left[P+\calB_A\left(P+\sum_i w_i\right)
+                   +\sum_{i\ne j}w_i\right](z_j+\,\cdot\,)
+                   \quad\text{on }\overline B_L
+\]
+define a contraction of \(\calU^q\) into itself. At its fixed point
+\[
+                   U=P+\calB_A\left(P+\sum_i w_i\right)+\sum_i w_i
+\]
+has zero normal derivative on every array disk and equals \(p_j+w(p_j)\)
+in the local coordinates of each wall collar. Every term except the
+plane is outgoing. The components have disjoint convex closures, hence
+their exterior is connected by detours around finitely many disks or
+convex domains. This proves the planar assertion. In the notation of
+\emph{Ring} the array is closed. Here and below take its interior when
+specifying an open obstacle.
+
+
+\section{A finite-radius lift to higher dimensions}
+
+Here we verify the changes to Sections~2 and 3 of \emph{Dimensions}
+required for a Neumann boundary. Rotate the prescribed direction to
+the \(s\)-axis. In meridian coordinates \((s,t)\) write \(\rho=T+t\)
+for the physical distance to this axis and \(\gamma=(N-2)/2\).
+For an invariant physical field \(U\) the gauged field \(u=(\rho/T)^\gamma U\)
+satisfies
+\[
+ \left(\partial_s^2+\partial_t^2+1+\gamma(1-\gamma)/\rho^2\right)u=0,
+ \qquad D_\xi u=\partial_\xi u-
+                   \frac{\gamma\partial_\xi\rho}{\rho}u
+             =(\rho/T)^\gamma\partial_\xi U .
+\]
+The potential is real. Hence the current defined using \(u\) has
+zero divergence in the meridian plane and gives exactly the closed
+form used in \eqref{eq:primitive}. For the new wall equation use
+\begin{equation}\label{eq:gauge}
+          \frac{\Im(\overline{D_r u}\,D_\theta u)}{Z(j)}=0 .
+\end{equation}
+Here \(r,\theta\) are polar coordinates about the local site in that
+plane. Since \(\Im(\bar u D_\xi u)=\Im(\bar u\partial_\xi u)\),
+zero normal current and \eqref{eq:gauge} imply
+\(D_\nu u=0\) wherever \(A\ne0\), exactly the physical condition.
+On a fixed reporting region all the gauge corrections converge to zero
+with their derivatives, also on the fixed complex neighborhoods used
+below.
+
+\subsection{The planar inverse with every interaction included}
+
+In the product over all sites let \(x=(C,\tau)\) denote the full list
+of free coordinates in the gauge of Section~3. Write the local
+equations after solving for the level graphs as \(E(x,p)=0\).
+The planar map \(x=X(p)\) has invertible partial derivative \(E_x\)
+at the solution, by Proposition~\ref{prop:local} and shrinking the
+input neighborhood. Given arbitrary \(x\) nearby, the incoming fields
+on all reporting disks are \(p=p_0+Bx\), an affine function of the
+coordinates, by the linear array solve. Here affine gauge spaces are
+translated to vector spaces. Thus at the planar solution the derivative
+of the coupled residual is
+\[
+    E_x+E_p B=E_x(I-X'(p) B).
+\]
+By Section~4, \(\|BX'(p)\|\le1/2\). The other order also has an
+invertible identity minus product since
+\[
+       (I-X'B)^{-1}=I+X'(I-BX')^{-1}B .
+\]
+This uses the flux equation at \emph{each} site and both real constant
+equations there.
+
+\subsection{The array and the first derivatives of the layers}
+
+Fix all the preceding planar parameters and positions before sending
+\(T\) to infinity. Let \(G_T\) be the outgoing orbit kernel of
+Section~2 of \emph{Dimensions}. It is the angular integral of the
+\(N\)-dimensional outgoing fundamental solution multiplied by
+\((\rho\rho')^\gamma\). At squared meridian distance \(w\) the kernel
+lemma gives \(G_T=A_T\log w+B_T\) on the fixed bounded complex
+coordinate sets, with holomorphic coefficients converging on slightly
+larger sets to those of \(\Phi_2(w)=(\ii/4)H_0(\sqrt w)\).
+Undoing the gauge produces an outgoing physical wave from the source
+orbit. In particular there is no boundary source on the axis.
+
+Use layers on meridian circles with normalized angular measure
+\(\dd\phi/(2\pi)\) and densities in the space
+\(\mathcal W=\{f:\sum |f_m|<\infty\}\). At a site prescribe density
+\[
+ f_m=\frac{C_m}{(\ii/4)J_{|m|}(h)H_{|m|}(h)} .
+\]
+The denominator is nonzero since \(h<1\), and is asymptotic to
+\(1/(4\pi|m|)\). Thus this identifies \(X\) of \eqref{eq:series}
+with \(\mathcal W\). In the planar limit the exterior wave is exactly
+\eqref{eq:series}, by the single-circle multiplier formula of
+\emph{Dimensions}.
+
+We need operator convergence up to one physical derivative on the
+continued graphs, including at their auxiliary radius. At the same
+site put \(v=\e^{\ii\phi}\). The logarithm is
+\[
+       2\log r+\log(1-hv/z)+\log(1-h/(v\zeta)).
+\]
+First differentiate at fixed physical angle or radius and then
+continue. One such derivative multiplies each logarithmic series
+coefficient of order \(l\ge1\) by a factor bounded by \(C l\), canceled
+by its \(1/l\). Expand any regular coefficient as \(\sum_p D_p v^p\).
+We have \(\sum_p\|D_p\|_{\calA_j}<\infty\) uniformly and convergence
+in this norm, by holomorphy in slightly larger annuli in both
+variables. This also applies to the regular coefficient derivatives.
+For the term touching the inner circle the resulting sum is bounded by
+\[
+     C\sum_{p\in\Z}\sum_{l\ge1}\|D_p\|_{\calA_j}|f_{-l-p}|
+       \ \le\ C\left(\sum_{p\in\Z}\|D_p\|_{\calA_j}\right)
+                         \|f\|_{\mathcal W},
+\]
+where \(p\) runs over all integers. Indeed \(\|(h/z)^l\|_{\calA_j}=1\).
+The other series has geometric margin. Continued physical conjugates
+have the same bounds. The other sources lie outside the reporting
+disk, and both \(|z|\) and \(|\zeta|\) on each graph chart are
+strictly below \(L\). Their kernels give convergent analytic cross
+terms. The convergence is uniform for the scalar \(s\) of the graph
+parametrization in a fixed small complex disk, with that \(s\)
+independent of the axial coordinate.
+
+At an array circle of radius \(t_0<1\) the exterior trace of the
+layer and its radial derivative are taken in \(\mathcal W\).
+For \(z=r u_0\), \(|u_0|=1\), \(\zeta=r/u_0\), the log is
+\[
+       2\log r+\log(1-(t_0/r)v/u_0)+\log(1-(t_0/r)u_0/v).
+\]
+Now both series touch at \(r=t_0\). The same bound works for both
+signs. The radial limit exists for every density, first for finite
+Fourier sums by the summable coefficient bound and then by density
+and uniform boundedness. We need no operator norm limit as \(r\downarrow t_0\).
+At the boundary itself the operators converge in norm as
+\(T\to\infty\) by convergence of the regular coefficients. The same
+argument applies to the angular derivative. In particular the
+exterior fields have the required traces. The boundary operator used
+on the array is \(D_\nu\), with the gauge correction above.
+
+The planar diagonal normal trace on a disk has multipliers
+\[
+       (\ii/4)J_{|m|}(t_0)H'_{|m|}(t_0)
+                \longrightarrow -1/(4\pi t_0).
+\]
+They never vanish by \(t_0<1\) and the Wronskian. This is an
+isomorphism of \(\mathcal W\), and the cross terms are compact by
+analytic separation. A null vector is smooth by the diagonal formula
+and smoothing of the cross terms. The layer it produces is zero
+outside by exterior Neumann uniqueness. Its trace is continuous
+across each disk, so it is zero inside by \emph{Dirichlet}
+nonresonance at this small radius. The normal derivative jump then
+gives zero density. Fredholm invertibility and the operator convergence
+just proved give the array inverse for all large finite \(T\).
+
+\subsection{Restoring the walls}
+
+Add to \((\rho/T)^\gamma\e^{\ii s}\) all site layers and the array layers
+enforcing zero physical normal derivative. The field and its first
+derivatives in the continued charts converge in the indicated algebra
+norms to the planar ones as affine functions of \(x\).
+Use \eqref{eq:primitive} separately at each site with its own period,
+then the gauged determinant \eqref{eq:gauge}. Cauchy estimates in the
+scalar graph variable give convergence with first derivatives on a
+smaller ball after substitution, just as in Section~2. The derivative
+for the level graph equation is still invertible by closeness to the
+planar solution. Hence the reduced residuals \(F_T(x)\) converge in
+\(C^1\) on a neighborhood to the planar coupled map. Equivalently
+retain the graph equations and use block elimination at the limiting
+solution.
+
+The limiting derivative \(J_0\) is invertible. The maps
+\(x\mapsto x-J_0^{-1}F_T(x)\) contract a small closed ball about the
+planar solution into itself for all sufficiently large \(T\), by the
+derivative and value estimates. This supplies exact zeros at finite
+\(T\). On physical collars the fields converge with all fixed
+derivatives. The level graphs are real analytic and strictly convex,
+with \(A\ne0\) on both by the original choice of neighborhood. The
+same scalar root and maximum principle argument as in Section~2
+gives the full determinant equations and hence both physical Neumann
+conditions.
+
+Revolve the meridian solids and undo the gauge. All supporting circles
+at the changing sites lie strictly inside the smaller solids. The
+array layers use only their own physical walls. The physical field
+has exactly the incident plane plus outgoing waves. The open meridian
+half-plane with the finitely many disjoint closed sections removed is
+path connected by small detours, and is joined to the unobstructed
+axis. Revolution gives connected exterior, while disjointness and
+strict nesting ensure \(2^q\) distinct obstacles. The selected
+field solves the exterior problem for every choice, so exterior
+uniqueness proves Theorem~\ref{thm:many}. Scale by \(1/k\) and rotate
+back to the prescribed direction. \qed
+
+\end{document}

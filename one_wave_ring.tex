@@ -1,0 +1,391 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,hypcap=false]{caption}
+\usepackage[colorlinks=true,linkcolor=teal!60!black,urlcolor=teal!60!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pd}{\partial}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\Phiout}{\tfrac{\ii}{4}H_0^{(1)}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\usepackage{booktabs}
+\begin{document}
+
+\begin{center}
+ {\LARGE\bfseries Shaping the local field with one ring\\[2pt]
+ of identical disks\par}
+ \medskip
+ {\large Sound-soft and sound-hard scattering in the plane\par}
+ \medskip
+ {\small Research draft for verification}
+\end{center}
+
+\section{What one ring can do}
+
+A single incident plane can produce nearly any prescribed illumination on
+a fixed disk if enough tiny disks surround it. Our only design choice,
+once their common size and distance are fixed, is which vertices of a
+regular polygon receive a disk. We prove a bound for all repeated
+scattering that holds for \emph{every} choice of vertices.
+
+Take \(k=1\) and fix one boundary condition on all the obstacles,
+Dirichlet or Neumann. For a finite union \(A\) of disjoint closed
+disks and a regular Helmholtz field \(f\) near them let \(\calB_A f\)
+be the outgoing solution such that \(f+\calB_A f\) satisfies this
+homogeneous boundary condition. A Herglotz wave is
+\[
+   H_g(x)=\int_{S^1}g(\omega)\e^{-\ii\omega\cdot x}\dd\sigma(\omega),
+\]
+where \(\sigma\) is normalized arclength. We use smooth densities.
+
+\begin{theorem}\label{thm:focus}
+Fix \(M>0\), distinct directions \(d_1,\ldots,d_m\in S^1\), target
+Herglotz waves \(H^{(1)},\ldots,H^{(m)}\) and \(\epsilon>0\). Write
+\(P_l(x)=\e^{\ii d_l\cdot x}\). There is a constant \(a>0\) such
+that for every sufficiently large integer \(N\) we can put identical
+disks at a subset of the points
+\[
+ y_{c,j}=(N+c)\omega_j,\qquad
+ \omega_j=(\cos(2\pi j/N),\sin(2\pi j/N)),\quad 0\le j<N.
+\]
+Use \(c=0\) alone if no two directions are opposite. Otherwise allow
+\(c=0,5\pi/2\). The disk radius \(t\) is given by
+\[
+   \log(1/t)=\pi\sqrt N/(2a)\quad\text{for Dirichlet},\qquad
+   \pi t^2/4=a/\sqrt N\quad\text{for Neumann}.
+\]
+For this same finite array \(A\) we have
+\begin{align}
+ \max_l\|P_l+\calB_A P_l-H^{(l)}\|_{C(\overline B_M)}&<\epsilon ,
+       \label{eq:focus}\\
+ \|\calB_A v\|_{C(\overline B_M)}
+     &\le C_a N^{-1/2}\sup_{|x|\ge2M}\sqrt{|x|}\,|v(x)|
+       \label{eq:return}
+\end{align}
+for every outgoing Helmholtz field \(v\) outside \(\overline B_M\).
+All centers are outside \(B_{2M+1}\).
+\end{theorem}
+
+For Dirichlet disks even the sum of their circumferences tends to zero.
+There is no such conclusion for the Neumann disks. For several prescribed
+incidences the assertion concerns \emph{approximate local illumination}.
+Making one fixed pair of walls work for all those inputs is another problem.
+
+\section{Each isolated disk}
+
+Let \(\sigma_B\) be \(0\) for Dirichlet and \(1\) for Neumann. Put
+\(H_n=H_n^{(1)}\), the outgoing Hankel function, and
+\(\kappa=\sqrt{2/\pi}\,\e^{-\ii\pi/4}\).
+For \(x\) at distance \(r\ge2\) from a center \(y\), the single disk
+response \(S_y f\) satisfies
+\begin{equation}\label{eq:one}
+ S_y f(x)=-\frac{\ii a}{\sqrt N}
+ \left[f(y)H_0(r)+2\sigma_B\nabla f(y)\cdot\nabla_x H_0(r)\right]
+ +O_a\left(\frac{1+\log N}{N\sqrt r}\right)
+                         \|f\|_{C(\overline B_1(y))}.
+\end{equation}
+Here \(f\) solves \((\Delta+1)f=0\) in \(B_1(y)\) and is continuous
+on its closure. All constants are independent of the center.
+
+To verify the formula, the regular angular modes about \(y\) have
+radial factor \(J_n\) for absolute order \(n\). The outgoing multiplier
+on their coefficients is \(-J_n(t)/H_n(t)\) for Dirichlet and
+\(-J'_n(t)/H'_n(t)\) for Neumann. The constant regular coefficient is
+\(f(y)\), and the first angular terms sum to
+\(2J_1(r)\nabla f(y)\cdot(x-y)/r\). The expansions at zero give
+\[
+ -\frac{J_0(t)}{H_0(t)}
+     =-\frac{\ii\pi}{2\log(1/t)}+O(\log^{-2}(1/t)),\quad
+ -\frac{J'_n(t)}{H'_n(t)}
+     =(-1)^{n+1}\frac{\ii\pi t^2}{4}
+          +O(t^4|\log t|)\quad(n=0,1).
+\]
+Since \(H_0'=-H_1\), the derivative term has the sign in \eqref{eq:one}.
+
+For clarity, the error is uniform over all incident angular modes.
+For \(n\ge1\) and small \(t\) the recurrence for \(Y_n\), starting
+with \(Y_1(t)<Y_0(t)<0\), gives
+\[
+ |Y_n(t)|\ge c_0(n-1)!\,t^{-n},\qquad
+ |Y_n'(t)|=|Y_{n-1}(t)-(n/t)Y_n(t)|\ge (n/(2t))|Y_n(t)|.
+\]
+Indeed \(|Y_{n+1}|\ge(n/t)|Y_n|\) with the same sign at each step.
+At radius one the recurrence and the derivative identity give
+\(|H_n(1)|+|H_n'(1)|\le C(1+n)(n-1)!\,3^n\).
+For unit-norm \(f\), interior derivative estimates give \(O(t)\)
+for every nonconstant coefficient of \(f\) at \(t\), and \(O(t)\)
+for every coefficient of order \(n\ge2\) of \(\pd_r f\) there, after
+subtracting \(\nabla f(y)\cdot(x-y)/r\). Thus on the radius-one
+circle the two Cauchy traces of all neglected orders sum absolutely
+to \(O(t^2)\) for Dirichlet and \(O(t^4)\) for Neumann. Exterior
+Green representation adds the factor \(O(r^{-1/2})\) at \(r\ge2\).
+This proves \eqref{eq:one}.
+
+For fixed bounded \(x\), the direction from \(y_{c,j}\) to \(x\)
+is \(-\omega_j+O(1/N)\). The large distance asymptotics give
+\begin{align}
+ S_{y_{c,j}}P_l(x)
+  &=\frac{L_l(\omega_j)}N\e^{\ii\psi_{l,c,j}}\e^{-\ii\omega_j\cdot x}
+     + O_{a,M}((1+\log N)N^{-3/2}),\label{eq:plane}\\
+ L_l(\omega)&=-\ii a\kappa(1+2\sigma_B d_l\cdot\omega),\qquad
+ \psi_{l,c,j}=(N+c)(1+d_l\cdot\omega_j).\nonumber
+\end{align}
+The two possible zeros of \(L_l\) in the hard case will be avoided.
+
+\section{All the interactions, for every subset of vertices}
+
+Use the norm
+\[
+ \|f\|_X^2=N^{-1}\sum_y\|f_y\|_{C(\overline B_1(y))}^2
+\]
+on lists of local regular Helmholtz fields, including vertices where
+a disk may subsequently be omitted. Write \(b_y=1\) for a selected
+vertex and \(0\) otherwise. Define
+\[
+ (Tf)_y(x)=\sum_{y'\ne y} b_{y'} S_{y'}f_{y'}(x)\quad(x\in\overline B_1(y)),
+ \qquad Lf=\left.\sum_{y'} b_{y'} S_{y'} f_{y'}\right|_{\overline B_M}.
+\]
+We claim
+\begin{equation}\label{eq:exact}
+      \|T\|_{X\to X}\le C_a N^{-1/6},\qquad
+      \|L\|_{X\to C(\overline B_M)}\le C_{a,M}.
+\end{equation}
+The second bound follows from \eqref{eq:one} by Cauchy--Schwarz
+since each summand is \(O_{a,M}(1/N)\) times the local norm.
+For the first, taking absolute values throughout would only give a
+bounded norm. We retain the oscillation.
+
+\subsection{An exponential sum estimate}
+
+On an interval of length \(D\ge1\) suppose a real phase \(F\) satisfies
+\(0<\lambda\le |F''|\le C\lambda\), with \(0<\lambda\le1\).
+On this interval and each subinterval,
+\begin{equation}\label{eq:vdc}
+ \left|\sum_{j}\e^{\ii F(j)}\right|
+      \le C'(D\sqrt\lambda+1/\sqrt\lambda).
+\end{equation}
+Indeed the consecutive increments \(\Delta_j=F(j+1)-F(j)\) are
+monotone, with successive differences between \(\lambda\) and
+\(C\lambda\) in magnitude. They meet \(O(1+D\lambda)\) periods of
+length \(2\pi\). Per period at most \(O(1/\sqrt\lambda)\) terms lie
+within \(\sqrt\lambda\) of a multiple of \(2\pi\). On the remaining
+interval write each summand as
+\((\e^{\ii F(j+1)}-\e^{\ii F(j)})/(\e^{\ii\Delta_j}-1)\).
+The inverse denominator has supremum and total variation
+\(O(1/\sqrt\lambda)\) there, by integrating its derivative in
+\(\Delta\). Summation by parts proves \eqref{eq:vdc}, absorbing any
+end terms. A weight with supremum plus total variation \(B\) costs
+only the additional factor \(B\).
+
+In particular, for a fixed nonzero vector \(v\) and smooth amplitude
+\(a_0\) on the circle,
+\begin{equation}\label{eq:net}
+       \frac1N\sum_{j=0}^{N-1} a_0(\omega_j)\e^{\ii N v\cdot\omega_j}
+                \longrightarrow 0 .
+\end{equation}
+Remove small arcs about the two zeros of \(v\cdot\omega\).
+Off these arcs the second derivative in the index \(j\) has magnitude
+comparable to \(1/N\), so the normalized sum tends to zero for any
+fixed removal. Bound the removed terms by their fraction times the
+supremum and then shrink the arcs. This argument is uniform in a
+bounded set of \(C^1\) amplitudes.
+
+\subsection{Estimating the field on whole receiving disks}
+
+Write \(R_j\) for rotation by \(2\pi j/N\). Use receiver points
+\(x=y_{c,i}+R_i z\), \(|z|\le2\), and give the source gradient at
+\(y_{c',j}\) in coordinates rotated by \(R_j\). For fixed rings
+\(c,c'\) and fixed \(z\), the map from all source values and gradients
+to sampled values in the leading term of \eqref{eq:one}, before
+multiplication by \(-\ii a/\sqrt N\), is a matrix of convolutions in
+the cyclic index. Indeed after rotating by \(R_i^{-1}\), all entries
+depend only on \(l=j-i\bmod N\). The factors \(b_{y'}\) act on the
+input first, with norm at most one. The same-site entry on one ring
+is zero. For different rings the entry \(l=0\) is bounded since
+\(5\pi/2-2>2\).
+
+Let \(\rho_l=2N\sin(\pi l/N)\) for \(1\le l<N\). In the new frame the
+displacement from source to receiver is
+\[
+    N(\omega_0-\omega_l) + c\omega_0-c'\omega_l+z
+                =\rho_l e_l+v_l,\qquad
+    e_l=(\sin(\pi l/N),-\cos(\pi l/N)).
+\]
+The distance is at least \(\rho_l-2\) by the chord formula for
+concentric rings. Its expansion is
+\(\rho_l+e_l\cdot v_l+O(1/\rho_l)\). Thus each convolution entry has
+the form
+\[
+      \rho_l^{-1/2}\e^{\ii\rho_l}A(l/N,z)+O(\rho_l^{-3/2})
+\]
+with \(A\) bounded in \(C^1\) of the first variable, uniformly in
+\(|z|\le2\). For the value kernel one has
+\(A=\kappa\e^{\ii e_l\cdot v_l}\). For a gradient component multiply
+by \(2\sigma_B\ii\) times the corresponding component of \(R_l^{-1}e_l\).
+The finitely many small-chord terms can be absorbed by increasing the
+error constant. Since \(\rho_l\ge4\min(l,N-l)\), the error has bounded
+absolute sum.
+
+The discrete Fourier transform diagonalizes each cyclic convolution.
+For a frequency \(p\) the phase in its multiplier is
+\(\rho_l-2\pi pl/N\), up to the sign of \(p\).
+On a dyadic interval \(D\le l\le 2D\) in \(1\le l\le N/2\) the
+second derivative has magnitude comparable to \(D/N^2\). The weight
+has supremum plus variation \(O(D^{-1/2})\). By \eqref{eq:vdc} and
+the absolute bound the contribution is at most
+\[
+               C\min\{\sqrt D,\ D/N+N/D\}.
+\]
+Sum the first estimate through \(D=N^{2/3}\) and the second thereafter.
+The other half uses \(N-l\). The multiplier norm is \(O(N^{1/3})\),
+uniform in \(p,z,c,c'\).
+
+Center values and gradients are bounded by the unit-disk uniform norm.
+Restoring the factor \(a/\sqrt N\), the leading operator has norm
+\(O_a(N^{-1/6})\) into normalized \(\ell^2\) at each fixed \(z\).
+The error in \eqref{eq:one} has operator norm \(O_a((1+\log N)/\sqrt N)\)
+by its absolute row and column sums, since
+\(\sum_{l=1}^{N-1}\rho_l^{-1/2}=O(\sqrt N)\).
+These bounds hold at every \(|z|\le2\), where all source distances
+are at least two for large \(N\). Integrate the squared norm in \(z\).
+The exact incoming field on each receiving disk is Helmholtz in
+\(B_2(y)\), so its supremum on \(B_1(y)\) is bounded by a constant
+times its \(L^2(B_2(y))\) norm. This proves \eqref{eq:exact}.
+The integration is essential here since the maximizing point can
+differ from disk to disk.
+
+\subsection{The full response}
+
+For large \(N\) the exact fields incident on the disks are
+\(u=(I-T)^{-1}f\), where \(f\) is the list of restrictions of the input.
+Indeed \(u=f+Tu\). On each occupied disk its own isolated response
+therefore cancels the prescribed boundary operator of the incoming sum.
+Exterior uniqueness identifies the outgoing sum as \(\calB_A f\).
+Consequently
+\[
+   \left.\calB_A f\right|_{\overline B_M}= L(I-T)^{-1}f,\qquad
+   \|L(I-T)^{-1}f-Lf\|\le C_{a,M}N^{-1/6}\|f\|_X .
+\]
+A plane wave has \(X\)-norm at most \(\sqrt2\).
+An outgoing input in \eqref{eq:return} has \(X\)-norm at most
+\(\sqrt{2/(N-1)}\) times the stated supremum. This proves the return
+bound for every choice of occupied vertices.
+
+
+\section{Choosing the occupied vertices}
+
+Choose smooth \(g_l\) such that
+\(\|P_l+H_{g_l}-H^{(l)}\|_{C(\overline B_M)}<\epsilon/2\).
+To do this subtract from the target density a smooth unit-mass bump
+close to \(-d_l\). Its Herglotz wave approximates \(P_l\) uniformly
+there. In the Neumann case remove small arcs at the two zeros of
+\(1+2d_l\cdot\omega\) by a smooth cutoff. The error is bounded by
+the removed \(L^1\) mass. We can therefore assume \(g_l\) vanishes in
+a neighborhood of those zeros.
+
+Let \(s=1\) or \(2\) be the number of rings. Put
+\[
+ G_l(\omega)=\frac{g_l(\omega)}{sL_l(\omega)},\qquad
+ p_{c,j}=\frac12+2\Re\sum_{l=1}^m G_l(\omega_j)\e^{-\ii\psi_{l,c,j}},
+\]
+extending the quotients by zero where necessary. Choose \(a\) so large
+that \(\sum_l\|G_l\|_\infty<1/8\), hence \(1/4<p_{c,j}<3/4\).
+First weight the main term of \eqref{eq:plane} by these real numbers.
+
+For the input \(P_l\), the term \(G_l\e^{-\ii\psi_{l,c,j}}\) cancels
+the phase exactly. The resulting Riemann sum over all rings tends to
+\(H_{g_l}\). The term \(1/2\) gives a vanishing sum by \eqref{eq:net},
+as do all the other terms with nonzero vector \(d_l-d_b\) or \(d_l+d_b\).
+The bounded radial offsets only introduce smooth amplitude factors.
+The only remaining possibility is the conjugate term for \(d_b=-d_l\).
+In this case \(s=2\), and the product of phases is \(\e^{2\ii(N+c)}\).
+The two rings cancel it exactly because \(\e^{5\pi\ii}=-1\).
+Convergence is uniform on the target disk by the uniformity in
+\eqref{eq:net}.
+
+It remains to realize the weights with actual disks. Let \(V_y\) be the
+vector of the \(m\) leading fields in \eqref{eq:plane} for vertex \(y\).
+In the Hilbert space \(L^2(B_{M+1})^m\) each has norm \(O_{a,M,m}(1/N)\).
+Starting with \(e=0\), choose \(b_y\) successively as \(0\) or \(1\)
+to minimize \(\|e+(b_y-p_y)V_y\|^2\) and replace \(e\) by that vector.
+The minimum is bounded by the weighted average of the two values,
+\[
+   (1-p_y)\|e-p_y V_y\|^2+p_y\|e+(1-p_y)V_y\|^2
+       =\|e\|^2+p_y(1-p_y)\|V_y\|^2 .
+\]
+Thus the final squared norm is \(O_{a,M,m}(1/N)\). Each component
+of this error solves Helmholtz, so the uniform error on \(\overline B_M\)
+tends to zero. The error terms of \eqref{eq:plane} sum absolutely to
+\(o(1)\). The repeated scattering bound in Section~3 holds for this
+same choice of vertices. This proves \eqref{eq:focus} and
+Theorem~\ref{thm:focus}. \qed
+
+\section{A further bound at the disks themselves}
+
+One may also require, at every occupied disk, that the exact incident
+field excluding that disk's own response converges to the plane in
+the local uniform norm. This holds for all the finitely many inputs
+simultaneously. We give the extra step since small errors on average
+do not by themselves imply this assertion at each vertex.
+
+For the subset just chosen delete every occupied \(y\) for which
+\(\|(TP_l)_y\|_\infty>N^{-1/12}\) for some \(l\).
+By \eqref{eq:exact} there are \(O_{a,m}(N^{5/6})\) such vertices.
+This changes the isolated sum on the target by \(O_{a,M,m}(N^{-1/6})\).
+The change at any vertex is \(O_{a,m}(N^{-1/12})\), since by the
+chord bound the contributions of any \(r\) disks there sum in
+absolute value to at most
+\(C_a N^{-1/2}\sum_{l=1}^r l^{-1/2}\).
+Restrict now to the retained vertices and use \(T\) for the resulting
+interaction. Its \(X\)-norm bound is unchanged by restriction and
+zero extension. In the maximum of the site norms it has norm \(O_a(1)\).
+By the same row bound and Cauchy--Schwarz,
+\[
+ \|T\|_{X\to\infty}\le C_a\sqrt{1+\log N},\qquad
+ \|T^2\|_{\infty\to\infty}
+          \le C_a\sqrt{1+\log N}\,N^{-1/6}.
+\]
+The inverse \((I-T)^{-1}=(I+T)(I-T^2)^{-1}\) is therefore uniformly
+bounded in maximum norm, proving the extra assertion since
+\(\|TP_l\|_\infty=O_{a,m}(N^{-1/12})\) there. The focus and return
+bounds continue to hold, using sufficiently large \(N\).
+
+\subsection*{Consequences for the two-wall construction}
+
+Take \(m=1\). This paper can replace Section~3 of
+\emph{One incident plane wave and many sound-soft obstacles in the
+plane}. Every shared disk in that construction can now have the same
+radius, with all centers on one circle. The exact field is still chosen
+by the contraction in Section~4 of that paper. The additional
+maximum-norm bound above also supplies the local control of the
+primary disks used in the exact-count argument. Auxiliary disks used
+in the latter argument need not have the same size or lie on the ring.
+
+For a sound-hard wall the same illumination theorem works with the
+Neumann boundary condition, but the local two-wall problem is different.
+It is treated separately in \emph{Two nested sound-hard walls for one
+prescribed plane wave}.
+
+\end{document}

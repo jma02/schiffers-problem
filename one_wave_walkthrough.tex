@@ -1,0 +1,643 @@
+% !TeX program = pdflatex
+% Proof notebook. Type in the "My notes" section at the end.
+% Build from the repository root so the numerics/ figures resolve.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.02in,right=1.02in,top=.97in,bottom=.94in,
+ headheight=24pt,headsep=18pt,footskip=32pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scale=.96]{sourcesanspro}
+\usepackage{microtype,graphicx,booktabs,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta}
+\usepackage[pdftitle={How one plane wave can miss a change of wall},
+  pdfauthor={},colorlinks=true,linkcolor=sea,urlcolor=sea,filecolor=sea]{hyperref}
+\definecolor{ink}{HTML}{173448}
+\definecolor{sea}{HTML}{007878}
+\definecolor{rust}{HTML}{B84B1F}
+\definecolor{aqua}{HTML}{DBF1ED}
+\definecolor{mist}{HTML}{ECF2F5}
+\definecolor{clay}{HTML}{FAE5D9}
+\definecolor{muted}{HTML}{4B6572}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.47em}
+\setlength{\abovedisplayskip}{.55em}
+\setlength{\belowdisplayskip}{.55em}
+\setlength{\abovedisplayshortskip}{.2em}
+\setlength{\belowdisplayshortskip}{.3em}
+\renewcommand{\arraystretch}{1.16}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\color{muted}Inverse scattering\quad\textcolor{sea}{/}\quad One prescribed plane wave}
+\fancyhead[R]{\sffamily\color{muted}Research draft}
+\fancyfoot[L]{\sffamily\small\color{muted}Proof walkthrough\quad\textcolor{sea}{/}\quad Sound-soft obstacles}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink!22}\leaders\hrule height .55pt\hfill}}
+\raggedbottom
+\newcommand{\pagehead}[2]{\pdfbookmark[1]{#1}{#2}{\sffamily\bfseries\color{ink}\fontsize{22}{24}\selectfont #1\par}\smallskip}
+\newcommand{\sub}[1]{\smallskip{\large\sffamily\bfseries\color{sea}#1\par}\nobreak}
+\newcommand{\capline}[1]{{\small\sffamily\color{muted}#1\par}}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}%
+ \colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\fig}[2][1]{\par{\centering\includegraphics[width=#1\linewidth]{numerics/one_wave_#2.pdf}\par}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\B}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\pd}{\partial}
+\newcommand{\Dmin}{D_{\! -}}
+\newcommand{\Dmax}{D_{\! +}}
+\newcommand{\K}{\textcolor{sea}{K}}
+\newcommand{\W}{\textcolor{rust}{W}}
+\newcommand{\dir}{\hat x}
+\newcommand{\source}[2]{\href{run:#1.pdf}{#2}}
+\begin{document}
+\pagehead{How one plane wave can miss a change of wall}{experiment}
+
+Send a wave from the left. Listen in \emph{every} direction. Suppose you know
+both the amplitude and the phase of the scattered wave perfectly.
+Can you tell which of these two obstacles is in the fluid?
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\sffamily\small]
+\foreach \xx/\pick in {0/0,7.85/1}{
+ \begin{scope}[shift={(\xx,0)}]
+ \draw[muted!72,thick] (0,0) circle (2.15);
+ \foreach \a in {0,15,...,345}{
+   \draw[muted!70] (\a:2.15) -- (\a:2.23);
+ }
+ \foreach \a in {22,56,...,326}{
+   \draw[->,muted!80] (\a:1.86) -- (\a:2.46);
+ }
+ \foreach \x in {-3.53,-3.26,-2.99}{
+  \draw[sea!56,line width=.75pt] (\x,-.80) -- (\x,.8);
+ }
+ \draw[->,thick,sea] (-3.72,0) -- (-2.39,0);
+ \node[sea] at (-3.28,1.06) {\(d\)};
+ \foreach \a in {9,28,49,68,85,108,124,151,176,190,207,232,249,268,291,313,326,352}{
+  \fill[ink] (\a:{1.65+.073*sin(5*\a)}) circle (2.2pt);
+ }
+ \foreach \a in {8,43,72,117,139,166,191,212,247,270,321,339}{
+  \fill[ink] (\a:{1.36+.07*sin(4*\a)}) circle (1.6pt);
+ }
+ \ifnum\pick=0
+  \fill[aqua] (0,0) circle (.90);
+  \filldraw[draw=sea,fill=sea!28,line width=1.05pt] (0,0) circle (.48);
+  \draw[rust,line width=1.0pt,dash pattern=on 2.6pt off 1.8pt] (0,0) circle (.90);
+  \node[sea] at (0,0) {\(\boldsymbol K\)};
+  \node[ink] at (0,-2.78) {Smaller obstacle \(\ A\cup\K\)};
+ \else
+  \filldraw[draw=rust,fill=clay,line width=1.05pt] (0,0) circle (.90);
+  \node[rust] at (0,0) {\(\boldsymbol W\)};
+  \node[ink] at (0,-2.78) {Larger obstacle \(\ A\cup\W\)};
+ \fi
+ \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+\capline{The dark dots are separate disks \(A\), identical on both sides.
+The outer gray circle represents all listening directions. The dashed
+orange curve on the left lies in the fluid. On the right it is a solid wall.
+The diagram exaggerates the disks and simplifies the central shapes.}
+
+\sub{What the receivers know}
+The incident wave is \(P(x)=\e^{\ii k d\cdot x}\). Its wavenumber
+\(k>0\) gives wavelength \(2\pi/k\). The total pressure \(U=P+w\)
+satisfies \((\Delta+k^2)U=0\) outside the obstacle and \(U=0\) on every
+sound-soft wall. In the plane the outgoing scattered wave has the form
+\[
+              w(r\dir)=\frac{\e^{\ii kr}}{\sqrt r}
+                           \big(F(\dir)+o(1)\big),\qquad r\to\infty .
+\]
+The measurement is the complex function \(F\) on the whole circle for one
+fixed \(d\). The exterior must be connected. The material may have several pieces.
+
+\sub{What would make the experiment ambiguous?}
+Suppose the field of the smaller obstacle also vanishes on the dashed curve,
+all the way around. Fill in the gap. The old field outside the new wall
+still solves the wave equation, has zero trace on every wall, and has the
+same incoming and outgoing parts. Uniqueness of the forward problem
+makes it the physical field for the larger obstacle as well.
+
+\callout{\textbf{The draft's answer is no.} For every prescribed \(k,d\)
+we construct a pair for which \(U_{A\cup K}|_{\pd W}=0\), even though
+the field is nonzero throughout the open gap. The finite-list bound
+is sharp (page~5). Two pieces of material suffice (page~6).}
+
+\newpage
+\pagehead{Two places where the whole wave is zero}{local}
+
+Use units with \(k=1\). Near the center write \(z=x_1+\ii x_2=r\e^{\ii\theta}\).
+Start with a field that already has two zero circles,
+\[
+           U_*(r,\theta)=Z(r)\e^{\ii\theta},
+           \qquad Z(r)=J_1(r)+\beta Y_1(r).
+\]
+Here \(J_1,Y_1\) are the two real radial solutions of the Helmholtz
+equation in angular order one. The factor \(\e^{\ii\theta}\) rotates
+the phase once around the origin. When \(Z(r)=0\) both the real and
+imaginary parts vanish at \emph{every} angle.
+\fig{profile}
+\capline{The shaded interval gives the fluid between two consecutive
+zeros \(a<b\). Adding a little \(Y_1\) creates a small first zero.
+Its singularity at the origin lies inside either choice of solid.}
+
+\sub{Why this is only a starting point}
+The Bessel field decays at infinity, whereas the incident plane has
+modulus one. In fact, \emph{the two walls cannot stay concentric circles}.
+In an annulus \(a<r<b\) between such circles, angular order \(m\)
+costs at least \(m^2/b^2\) in the Dirichlet energy per unit squared norm.
+At \(k=1\) only finitely many orders survive. Their Bessel sum extends
+throughout the punctured plane and decays at infinity. Unique continuation
+would force this decay on the physical total field, even with distant
+disks present. Moving the walls is essential.
+
+Split the example into a regular input \(p_*\) and an outgoing correction
+\(w_*\). Since \(H_1^{(1)}=J_1+\ii Y_1\),
+\[
+        p_*=(1+\ii\beta)J_1(r)\e^{\ii\theta},\qquad
+        w_*=-\ii\beta H_1^{(1)}(r)\e^{\ii\theta},
+            \qquad p_*+w_*=U_*.
+\]
+Here \(p_*\) describes the wave arriving at the central site. The
+outgoing term can be generated by sources hidden inside the inner wall.
+
+\callout{\textbf{The key local statement.} On a sufficiently large fixed
+disk, \emph{every} regular Helmholtz field \(p\) sufficiently close to
+\(p_*\) admits an outgoing correction \(w(p)\) and two nested
+real-analytic walls on which \(p+w(p)=0\). The same correction works
+for both walls.}
+
+\sub{Why an open neighborhood is enough}
+We only need to bring a plane wave into that neighborhood. Then the
+walls can move to fit the actual arriving wave. The next page explains
+why moving the walls works for an infinite series of angular modes.
+Page~4 explains how the common disks deliver the arriving wave.
+
+\newpage
+\pagehead{How the walls move together}{graphs}
+
+For \(u=p+w\), split \(u/z\) into its real and imaginary parts \(P_u,Q_u\).
+At the reference field these are \(Z(r)/r\) and zero. The derivative of
+\(Z(r)/r\) at either root \(j=a,b\) is \(Z'(j)/j\ne0\). Thus on each
+ray the real equation \(P_u=0\) picks out a nearby radius. The remaining
+task is to arrange that \(Q_u\) vanishes along both of the curves we get.
+
+\sub{Evaluate the two equations at one radius}
+Pick \(h<a\). Express an outgoing correction by its angular coefficients
+\(C_m\) at \(h\), requiring \(\sum_m |C_m|<\infty\). At radius \(r>h\)
+a mode of high order \(|m|\) is smaller by about \((h/r)^{|m|}\).
+Trying to undo this decay separately at \(a\) and \(b\) would amplify
+tiny errors exponentially.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\sffamily\small]
+\draw[sea,line width=.95pt] (0,0) circle (.94);
+\draw[rust,line width=.95pt] (0,0) circle (1.57);
+\draw[ink,dashed,thick] (0,0) circle (.5);
+\fill[ink] (0,0) circle (1.3pt);
+\node at (-.25,0) {\(h\)};
+\node[sea] at (147:1.16) {\(a\)};
+\node[rust] at (58:1.79) {\(b\)};
+\draw[->,thick,sea] (-43:.94) -- (-43:.51);
+\draw[->,thick,rust] (17:1.57) -- (17:.53);
+\node[anchor=west,text width=9.3cm,align=left] at (2.34,.88)
+{Treat \(z\) and \(\bar z\) as independent variables. Continue each wall as
+\(\zeta=j^2(1+s_j(z))/z\). On the real wall \(\zeta=\bar z\).};
+\node[anchor=west,text width=9.3cm,align=left] at (2.34,-.71)
+{This lets us compare the two equations at \(|z|=h\), inside both
+walls. It continues the equations. It does not put physical fluid
+inside the obstacle.};
+\end{tikzpicture}
+\end{center}
+
+For each \(n\ge1\), changing \(C_{1-n}\) and \(\overline{C_{1+n}}\) controls
+one negative Laurent coefficient of \(Q_u\) on each graph. After removing
+a common factor, the two-by-two derivative matrices tend to
+\[
+           \begin{pmatrix} 1/h & -h/a^2\\ 1/h&-h/b^2\end{pmatrix}.
+\]
+The determinant is nonzero since \(a\ne b\). A strict comparison of Hankel
+functions handles every finite order. The inverses are therefore bounded
+uniformly in \(n\). Absolute summability on the continued annuli is what
+lets the argument work for the whole series. This is the convergence
+step beyond the earlier calculation to each finite perturbation order.
+
+\sub{Why the last two constants vanish}
+Solving for all the negative coefficients makes the continued \(Q_u\)
+holomorphic inside each curve. On the curve it is real. Its imaginary part
+is harmonic and zero on the boundary, so it is zero inside. A real-valued
+holomorphic function is constant. The remaining free scalar makes the
+inner constant zero. If the outer trace is \(u=\ii c z\), conservation of
+flux gives \(c\Re\int_{\pd W}\bar z\,\partial_\nu u\,ds=0\).
+The integral is nonzero near the reference, so \(c=0\) too.
+
+\callout{\textbf{A useful check.} If the two radii were equal, the two
+rows of the matrix would coincide. If the reference field had no
+angular factor, the two paired orders would have equal magnitude.
+The first angular mode and the distinct radii do different jobs.}
+
+\newpage
+\pagehead{One plane wave supplies the input}{disks}
+
+The incident field in the experiment is always \(P(x)=\e^{\ii d\cdot x}\).
+The central object also receives waves scattered by all the little disks.
+Those returning waves let us change the \emph{local} input.
+
+\sub{How one distant disk changes the wave at the center}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\sffamily\small]
+\filldraw[fill=mist,draw=muted,dashed] (1.5,0) circle (1.34);
+\draw[sea,thick] (1.5,0) circle (.36);
+\draw[rust,thick] (1.5,0) circle (.70);
+\node[ink] at (1.5,-1.69) {central site};
+\foreach \a in {-26,-12,0,10,18,29}{
+ \fill[ink] ({1.5+(8.60+.13*sin(5*\a))*cos(\a)},{(8.60+.13*sin(5*\a))*sin(\a)*.46}) circle (2.35pt);
+}
+\draw[->,thick,sea] (5.45,1.94)--(8.97,1.94);
+\node[sea,anchor=south] at (7.24,2.02) {incident plane};
+\draw[->,thick,rust] (9.02,1.85)--(2.82,.30);
+\node[rust,rotate=14] at (5.14,1.21) {disk response};
+\draw[->,thick,muted,dashed] (2.9,-.48)--(9.63,-1.66);
+\node[muted,rotate=-10] at (5.83,-1.32) {wave from the center};
+\draw[<->,ink] (1.54,.05)--(10.01,.05);
+\node[fill=white,inner sep=2pt,text=ink] at (6.25,.02) {distance about \(N\)};
+\node[align=left,anchor=west,ink] at (10.56,.01) {part of one ring\\of separate disks};
+\end{tikzpicture}
+\end{center}
+
+Use \(m\) rings and up to \(N\) disks on a ring of radius about \(N\).
+A tiny sound-soft disk in the plane has scattering strength of order
+\(1/\lvert\log(\text{radius})\rvert\). Choose that strength at scale
+\(1/(m\sqrt N)\). The wave loses a further factor of \(1/\sqrt N\)
+traveling from the disk to the center. The possible total is
+\[
+                N \cdot \frac{1}{m\sqrt N}\cdot\frac1{\sqrt N}
+                 =\frac1m .
+\]
+Move each disk a little in the radial direction to set its arrival phase.
+These phases let the rings add up to a good approximation of \(p_*-P\)
+on the central disk. A wave from the center loses an extra factor
+\(1/\sqrt N\) before it even reaches the array.
+
+\sub{Why all the repeated scattering matters}
+The disks also illuminate one another. The proof chooses the next ring
+so far away that it receives very little from every earlier ring. Its
+own contribution is designed on the central region \emph{and} the
+earlier rings. A weighted norm then bounds the sum of all repeated
+reflections. We fix a finite array \(A\) after meeting these estimates.
+
+Write \(\B_A f\) for the outgoing response of this entire array to \(f\).
+Including the wave \(w(p)\) from the central site, its actual input solves
+\[
+            p=\big[P+\B_A P+\B_A w(p)\big]_{\text{central disk}} .
+\]
+The last term changes by less than half the change in \(p\). Iteration
+converges to an exact solution in the neighborhood from page~2.
+The physical field is \(U=P+w(p)+\B_A(P+w(p))\). It is zero on the array
+by definition, and equals \(p+w(p)\) near the two central walls.
+This is where approximate illumination leads to exact equality.
+
+\newpage
+\pagehead{Where the finite-list bound is sharp}{list}
+
+A \emph{chamber} of an obstacle is a connected region of the fluid along
+which one can move without ever meeting a zero of the complex pressure,
+taken as large as possible. Write \(b(H)\) for the number of bounded
+chambers of candidate \(H\). Our finite-list theorem says that if a
+pattern has \(L\) candidates, some inclusion-minimal candidate \(H\)
+has \(b(H)\ge\lceil\log_2 L\rceil\). Inclusion-minimal means no
+strictly smaller obstacle on the list lies entirely inside \(H\).
+In our examples a single member lies inside \emph{all} the others.
+
+\sub{One chamber for each independent choice}
+Put the central sites far apart. Solve for their inputs together,
+including the fields from all the other sites. At each of \(q\) sites
+either wall then works in the \emph{same} field. Here are the four
+choices for \(q=2\), leaving the shared array out of the picture.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\foreach \i/\a/\b/\n in {0/K/K/2,1/K/W/1,2/W/K/1,3/W/W/0}{
+ \begin{scope}[shift={({3.92*\i},0)}]
+ \foreach \x/\s in {-.79/\a,.79/\b}{
+   \edef\wall{\s}\def\inner{K}
+   \ifx\wall\inner
+   \filldraw[draw=rust,fill=aqua,dashed,thick] (\x,0) circle (.654);
+   \filldraw[draw=sea,fill=sea!27,thick] (\x,0) circle (.30);
+   \node[sea] at (\x,0) {\(K\)};
+   \else
+   \filldraw[draw=rust,fill=clay,thick] (\x,0) circle (.654);
+   \node[rust] at (\x,0) {\(W\)};
+   \fi
+ }
+ \node[ink] at (0,-1.06) {\(b=\n\)};
+ \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+\capline{Each pale green annulus is a bounded chamber. Moving to the
+larger obstacle at that site fills it. A zero of only the real part of
+the pressure would not separate chambers.}
+
+\sub{Why there are no other solid candidates in these examples}
+The exact-count proof chooses the field to have no further zero inside
+any gap and no further separating zero surface outside the largest
+choice. Near the center a small angular perturbation breaks the extra
+Bessel zero circles. Elsewhere a few additional disks allow independent
+changes in both real pressure components. The two walls are solved again
+after adding the disks.
+
+A rival cannot put solid material in the connected nonzero exterior.
+In a gap it must leave the whole gap open or fill it. A partial filling
+would require a further zero inside. If it misses material only inside
+a small core or array disk, the missing part must support a standing
+Dirichlet wave. The components can be chosen too thin to support one.
+
+\callout{The smallest choice \(H=A\cup K_1\cup\cdots\cup K_q\) is
+contained in every other candidate. The construction gives
+\[
+       b(H)=q,\qquad L=2^q,\qquad b(H)=\lceil\log_2 L\rceil .
+\]
+The list for each pattern is finite. Its length has no uniform bound
+as the measured pattern varies, even at the same \(k,d\).}
+
+\newpage
+\pagehead{Two pieces of material suffice}{reflector}
+
+For the simplest exact list take \(q=1\). There is another way to supply
+the field on page~2. Use one long, thin obstacle \(A\) with a gently
+rippled surface. Only the central piece changes. Rotate the picture so
+that the plane wave comes from above.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\sffamily\small]
+\foreach \x in {-6,-5.4,-4.8,-4.2,1.9,2.5,3.1,3.7,4.3,4.9,5.5,6.1}
+ \draw[->,sea] (\x,2.82)--(\x,2.05);
+\node[sea] at (-1.15,2.57) {incoming plane \(\e^{-\ii y}\)};
+\filldraw[fill=aqua,draw=rust,dashed,thick] (-1.65,1.12) circle (.86);
+\filldraw[fill=sea!32,draw=sea,thick] (-1.65,1.12) circle (.38);
+\node[sea] at (-1.65,1.12) {\(\boldsymbol K\)};
+\draw[muted] (-2.50,1.19)--(-3.42,1.42)--(-3.61,1.42);
+\node[anchor=east,rust] at (-3.61,1.42) {other wall \(\pd W\)};
+\draw[<->,muted] (-1.65,.19)--node[anchor=east] {\(R\)}(-1.65,-.71);
+\draw[draw=ink,line width=2.65pt,line cap=round] (-6.35,-.78)--(1.2,-.78)
+ plot[domain=1.2:5.6,samples=220] (\x,{-.78+.135*sin(375*(\x-1.2))*sin(180*(\x-1.2)/4.4)^2})
+ --(6.35,-.78);
+\foreach \x/\y in {1.88/.69,3.04/1.00,4.77/1.26}
+ \draw[->,rust,thick] (\x,-.57)--(-.65,\y);
+\node[ink] at (-3.7,-1.16) {shared obstacle \(A\)};
+\node[ink] at (3.51,-1.16) {shallow ripples};
+\end{tikzpicture}
+\end{center}
+\capline{A schematic of the reflector method. Both alternatives contain
+the same thin solid. There is fluid all the way between it and the
+central piece. The orange arrows show some reflected paths.}
+
+\sub{How can such a small ripple matter?}
+On a flat line the incident and reflected waves add to
+\(\e^{-\ii y}-\e^{\ii y}\). Moving the line up a little by \(h(x)\)
+gives a first correction with pressure \(2\ii h(x)\) on the old line.
+Put the target at height \(R\) and choose each ripple to compensate for
+the phase of the trip to the target. Over a length comparable to \(R\)
+the contributions then add coherently. At \(k=1\) their combined size is
+\[
+ \underbrace{R}_{\text{length}}\,
+ \underbrace{R^{-1/2}}_{\text{height of ripple}}\,
+ \underbrace{R^{-1/2}}_{\text{propagation}}
+ =1.
+\]
+The range of angles under which the target sees the ripples lets us
+approximate the local input we want. The proof bounds the higher
+corrections and the wave returned to the target, cuts the line to a
+finite length, and gives it positive thickness. We solve for the exact
+walls after these changes.
+
+\sub{How one reflector can serve a whole row}
+Along a flat wall the wave from a source and the opposite wave from its
+mirror image almost cancel. For sites at a fixed height and horizontal
+distance \(s\), the two paths differ in length by \(O(1/s)\). The
+coupling therefore falls like \(s^{-3/2}\). The sum over all other
+sites stays small at a fixed large spacing. Controlling the two ends
+of the finite reflector takes a separate estimate.
+
+\callout{For every \(q\ge1\), a ball of radius \(C_N q/k\) suffices for
+an exact list of \(2^q\) choices with \(q+1\) components apiece.
+The constant is existential. For \(q=1\), the \emph{entire} list is
+\(\{A\cup K,A\cup W\}\). The connected exterior assumption holds for both.}
+
+\newpage
+\pagehead{What a numerical experiment looks like}{numerics}
+
+Here is a separate, finite example at \(k=1\), \(d=(1,0)\). It uses
+367 common disks of radius \(0.0002883263\) with centers between 23.89
+and 40.93 units from the origin. The initial central circles have radii
+\(3.831706\) and \(7.015587\), the first two positive roots of \(J_1\).
+The wavelength in these coordinates is \(2\pi\).
+
+\fig{setup}
+\capline{Left, the actual disk centers, with enlarged markers. The two
+alternative walls are drawn together. Right, computed \(|U|\) for the
+smaller obstacle. The green center is material. The orange contour lies
+in the fluid and traces the second wall.}
+
+\sub{A control that ought to fail}
+Choose the outer array to create a local input near
+\(J_1(r)\e^{\ii\theta}+0.0005\,J_3(r)\e^{3\ii\theta}\).
+Keep the original circular central walls and solve the two forward
+problems separately. The largest measured difference over 1,440
+angles is \(3.92\times 10^{-4}\). Leaving the circles fixed gives
+distinguishable patterns.
+
+Now allow the walls to move. Solve the paired equations on an auxiliary
+circle of radius \(3.5\). In the resulting geometry the inner wall moves
+by at most about \(0.00768\) radially and the outer wall by \(0.00233\).
+The changes are hard to see on the scale of the setup.
+
+\fig{patterns}
+\capline{Two separate forward solves, one per adjusted wall, with
+identical common disks. The solid and dashed curves overlap.
+The forward direction is \(0^\circ\). Both pressure components matter.}
+
+\newpage
+\pagehead{How much should we trust the plots?}{checks}
+
+\fig{verification}
+\capline{Left, radial changes magnified by \(10^3\). Right, the largest
+residual of the common field on the two central walls at angles between
+grid points, and the largest difference between the two independently
+fitted far fields. Both are absolute errors.}
+
+\sub{Repeat the forward problem from the geometry}
+A second program reads the two radius graphs and the common disk positions.
+For each obstacle separately it fits the incident plane plus outgoing waves
+to zero pressure on the actual walls. It uses direct evaluation at each
+point, bypassing the translation formulas and the paired wall equations
+used to design the experiment. It receives no instruction to make the two
+far fields agree.
+
+\begin{center}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+\textsf{Maximum complex far-field gap} & \textsf{Original circles} & \textsf{Adjusted walls}\\
+\midrule
+1,440 directions, translated expansions & \(3.92\times10^{-4}\) & \(3.55\times10^{-15}\)\\
+4,093 directions, direct evaluation & \(3.93\times10^{-4}\) & \(1.28\times10^{-14}\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The adjusted far field reaches magnitude \(31.86\). In the second program
+the largest pressure residual at fresh points was below \(9.0\times10^{-15}\)
+on the central walls and \(2.1\times10^{-14}\) across the 367 small disks.
+At this scale the final digits are sensitive to floating-point rounding.
+
+\callout{\textbf{What the calculation establishes.}
+The two solvers agree on a loss of distinguishability at numerical precision.
+The existence proof on pages 2--4 uses an open neighborhood and a finite
+array chosen to meet estimates. There is no certified bound here putting
+these particular 367 disks inside that neighborhood.}
+
+\sub{What to check first in the proof}
+The most sensitive part is the estimate for the negative angular modes
+at the auxiliary circle. Check Lemma~3 and the next two subsections of
+\source{one_wave_construction}{the planar construction}. Then check why
+the precise finite array still works after all waves scattered between
+its disks are included. The numerical experiment is independent of both
+of those mathematical steps.
+
+\newpage
+\pagehead{From a calculation to an existence proof}{certificate}
+
+The 367-disk example shows what we would see on an instrument.
+For a rigorous check, we used two \emph{different} arrays. We now
+fix the centers exactly and allow small changes to the disk radii.
+The goal is to prove that some choice of the radii and both central
+walls makes the boundary equations hold exactly.
+
+\fig{certified}
+\capline{The plotted centers are the input coordinates in the verification
+files. Markers are enlarged. Dashed circles give the enclosures. Green
+and orange show the two reference walls, not their microscopic changes.
+Both panels use the same scale and the same incident plane \(\e^{\ii x}\).}
+
+\sub{What gets checked}
+Each common disk has a dominant circular average and a much smaller
+angle-dependent part. First we let the disk radii correct the low angular
+orders arriving at the center. We bound the high orders that remain,
+including the effect of the center on the disks. The local theorem of
+pages 2--3 now has an explicit tolerance for its input.
+
+Use these bounds to make a map from trial corrections to improved
+corrections. The two numbers in the last column bound the sizes of the
+two output vectors when each input vector has maximum norm at most
+\(10^{-8}\). The proof uses interval arithmetic with outward error bounds.
+
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+\textsf{Disks} & \textsf{Matched orders} & \textsf{Disk radii below}
+ & \textsf{Output bounds}\\
+\midrule
+500 & \(-44,\ldots,44\) & \(7.5\cdot10^{-8}\)
+ & \(1.3\cdot10^{-10},\ 3.2\cdot10^{-10}\)\\
+1,790 & \(-48,\ldots,48\) & \(6.9\cdot10^{-9}\)
+ & \(4.9\cdot10^{-9},\ 3.2\cdot10^{-11}\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+All four bounds are smaller than \(10^{-8}\). A continuous map from this
+closed product of finite-dimensional balls to itself has a fixed point.
+There the trial corrections satisfy the actual equations. Each central
+wall lies within \(2\cdot10^{-7}\) radially of its reference circle.
+
+\callout{The \source{one_wave_certificate}{computer-assisted proof}
+gives \emph{at least two} candidates in each panel. It includes
+analytical estimates for every omitted order. The exact count on
+pages 5--6 comes from separate constructions.}
+
+\newpage
+\pagehead{The scope of the result}{scope}
+
+\sub{The same ambiguity in higher dimensions}
+In three dimensions, imagine moving the planar drawing far above a
+horizontal axis and revolving it around that axis. Each disk sweeps out
+a solid torus. The plane travels parallel to the axis. In a plane through
+the axis let \(s\) denote the coordinate along it and \(\rho\) the
+distance from it.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small,>=Stealth]
+ \draw[->,muted] (-1.7,-1.29)--(4.0,-1.29) node[below left] {axis \(s\)};
+ \draw[<->,muted] (-.95,-1.26)--(-.95,.90) node[midway,left] {\(\rho\)};
+ \draw[sea,->,thick] (-1.72,-.82)--(.05,-.82) node[right] {\(d\)};
+ \filldraw[fill=aqua,sea,thick] (1,.90) circle (.28);
+ \draw[rust,thick] (1,.90) circle (.59);
+ \foreach \x/\y in {-.27/1.05,.46/1.90,1.61/1.82,2.27/.80,.11/.24,2.18/.09,2.98/1.12}{
+   \fill[ink] (\x,\y) circle (2.3pt);
+ }
+ \draw[->,sea,thick] (4.13,.60)--(5.77,.60) node[midway,above] {revolve};
+ \begin{scope}[shift={(8.86,.30)}]
+  \draw[muted,dashed] (-3.05,0)--(2.95,0);
+  \foreach \x/\r/\col/\lw in {-1.41/1.70/ink/1.7,-1.06/1.08/ink/2.0,-.65/1.63/ink/1.7,0/1.12/rust/19,1.29/1.77/ink/1.7,1.62/.84/ink/1.6,2.07/1.45/ink/1.6}{
+   \draw[draw=\col!80,line width=\lw pt] (\x,0) ellipse ({.46*\r} and \r);
+  }
+  \draw[muted,->] (1.77,0)--(3.05,0);
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+\capline{A meridian section and a schematic family of tubes. The
+revolved solids remain separate. The common tubes and the axisymmetric
+incident wave permit a two-variable description.}
+
+Simply rotating the old solution would leave an extra radial term in the
+wave equation. In dimension \(N\), multiplying the field by
+\(\rho^{(N-2)/2}\) gives a planar equation with an extra potential
+\((N-2)(4-N)/(4\rho^2)\). The outgoing field also feels the opposite
+side of each tube. The higher-dimensional proof controls both effects,
+then solves the two wall equations again at a large \emph{finite} radius.
+
+\sub{What the drafts claim}
+For every \(N\ge2\), \(k>0\), prescribed direction \(d\), and integer \(q\ge1\),
+the construction gives a pattern with exactly \(2^q\) solid candidates.
+The one-wave uniqueness assertion in this class would therefore be false.
+All the candidates have real-analytic walls and connected exterior.
+The material has several components. The argument leaves the question
+for a single connected solid unresolved.
+
+\sub{Where to read next}
+Start with the \source{one_wave_construction}{planar proof} for the first
+pair. The \source{one_wave_exact_count}{counting argument} rules out
+extra rivals. The \source{one_wave_dimensions}{higher-dimensional proof}
+treats tubes. For a single shared solid, read the
+\source{one_wave_reflector}{reflector proof} and then
+\source{one_wave_two_components}{the exact count with one reflector}.
+Section~6 of the latter gives the linear enclosure. For actual numbers,
+see the \source{one_wave_certificate}{certificate}. These are research
+drafts. Lean checks selected lemmas. The full proof awaits expert review.
+
+\newpage
+\pagehead{My notes}{notes}
+
+\capline{Open \texttt{one\_wave\_walkthrough.tex} in VS Code and write
+below any heading on this page. The equations and figures above can
+stay open in the PDF preview.}
+
+\sub{The first step I want to check}
+% Add your own notes here. Plain text and \(math\) both work.
+
+
+\vspace{1.25in}
+\sub{How this fits the finite-list theorem}
+% The identity b(H) = log_2 L is attained by the least candidate.
+
+
+\vspace{1.25in}
+\sub{Questions for our meeting}
+% The construction needs an open set of local fields, closure of the
+% moving-wall equations, and a physical incident plane at infinity.
+
+
+\end{document}

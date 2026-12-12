@@ -1,0 +1,1074 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{needspace}
+\usepackage[colorlinks=true,linkcolor=teal!60!black,urlcolor=teal!60!black,
+  citecolor=teal!60!black,pdftitle={One incident plane wave in higher dimensions}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\Hank}{H^{(1)}}
+\newcommand{\pd}{\partial}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calY}{\mathcal Y}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\vphi}{\varphi}
+\newcommand{\avint}{\int_0^{2\pi}\!}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ds}{\frac{\dd\theta}{2\pi}}
+\begin{document}
+
+
+\begin{center}
+ {\LARGE\bfseries One incident plane wave in higher dimensions\par}
+ \medskip
+ {\small Supplement to \emph{One incident plane wave and many
+ sound-soft obstacles in the plane}\par}
+ \smallskip
+ {\small Research draft for verification}
+\end{center}
+
+\begin{abstract}
+Rotate a fixed planar configuration about a distant axis parallel to
+the incident plane wave. The resulting obstacles are bounded tubes.
+Their meridian equation tends locally to the planar equation, but the
+wall conditions involve continuation to a circle where the singular
+part of a layer potential is still present. We prove convergence there
+in the required operator norm. This lets us solve for two zero walls
+at each site for a finite distance to the axis. A second argument
+excludes all other candidates, including those without axial symmetry.
+\end{abstract}
+
+\section{The result and the planar input}
+
+In \(\R^N\), fix \(k>0\) and \(d\in S^{N-1}\). An admissible obstacle
+is a nonempty bounded open set \(D\) with one-sided \(C^2\) boundary
+and connected exterior \(E_D=\R^N\setminus\overline D\).
+The total field \(U_D=\e^{\ii k d\cdot x}+w_D\) solves
+\((\Delta+k^2)U_D=0\) in \(E_D\), with zero Dirichlet data and
+outgoing \(w_D\). Write \(F_D\) for the coefficient of
+\(r^{-(N-1)/2}\e^{\ii kr}\) in \(w_D(r\hat x)\) for all
+\(\hat x\in S^{N-1}\). Define
+\[
+                  \mathcal L(F)=\{D\text{ admissible}: F_D=F\}.
+\]
+
+\begin{theorem}\label{thm:revolve}
+For each \(N\ge3\), each \(k,d\) as above, and every positive integer
+\(q\), some pattern \(F\) has precisely the list
+\[
+     \mathcal L(F)=
+       \left\{A\cup\bigcup_{i=1}^q D_i:\ D_i\in\{K_i,W_i\}\right\},
+          \qquad K_i\Subset W_i .
+\]
+In particular \(|\mathcal L(F)|=2^q\). All components of \(A\) and
+all \(W_i\) have pairwise disjoint closures. Each component of each
+choice is a real-analytic tube obtained by revolving a strictly convex
+planar domain disjoint from the axis. There are finitely many components.
+The total fields of all choices agree in the exterior of the largest
+choice.
+\end{theorem}
+
+For \(N=3\) the components are solid tori. The exterior is connected
+even though the material is disconnected. The hypothesis of axial
+symmetry enters only the construction. The list permits competitors
+of arbitrary shape and size. The planar small-perimeter conclusion
+is separate, since the areas of the revolved walls can be large.
+
+We set \(k=1\) and take \(d\) along the first coordinate. Rotation
+and dilation restore the given \(d,k\). We refer to the two planar
+papers as \emph{Construction} and \emph{Exact count}. First we prove
+the existence of the displayed family, then that it can be made
+exhaustive.
+
+\subsection{What we need from the planar construction}
+
+Fix a \emph{finite} planar configuration from Sections 2 and 3 of
+\emph{Exact count}, before the auxiliary disks of its last section.
+Use \(\beta>0\) so small that the inner sections are contained in
+disks of radius less than one. Use \(0<h<\min(a,1)\) for the
+auxiliary circle, where \(a<b\) are the first two positive zeros
+of \(Z=J_1+\beta Y_1\). Make every actual array radius less than
+\(1/2\). These choices are allowed in that construction.
+Keep the following fixed.
+\begin{itemize}
+\item There are \(q\) sites with disjoint closed reporting disks
+of radius \(L>b^2/h\), and a finite array of circular disks with
+disjoint closed unit reporting disks, all disjoint from the site disks.
+\item At each site two zero walls are selected using an unknown
+outgoing sequence \(C\in\ell^1(\Z;\C)\), normalized at \(h\).
+The real affine constraint is
+\(\Im(C_1/H_1^{(1)}(h))=-\beta\).
+For a given regular local field \(p\), one first solves the real
+quadrature equation on each complexified graph. Write
+\(E(C,p)\) for the remaining paired negative Laurent coefficients
+and the one real mean, as in Section 2 of \emph{Construction}.
+The derivative \(E_C\) in the gauge subspace is invertible at the
+reference, hence throughout a sufficiently small neighborhood.
+The local solution is \(C=C(p)\). We use these letters also for
+the products over all sites.
+\item With the array equations solved, the incident fields at the
+sites are \(p=p_0+BC\), for a bounded linear \(B\) and fixed \(p_0\).
+Here \(B\) includes the other sites and all the array returns. The
+planar solution satisfies
+\(\|B C'(p)\|\le1/2\) by the contraction estimate on the closed
+incident-field ball, with fixed point in its interior.
+\item On each site disk the shell between the walls is zero-free,
+the other zeros outside the larger wall are simple, and the reporting
+circle is zero-free. The rotated real part of the total field on
+each unit reporting circle of the array is strictly positive for a
+suitable constant rotation for that circle.
+\end{itemize}
+All the margins may depend on the fixed configuration. We shall
+move the axis only after fixing them. The first three properties
+suffice to construct matching obstacles.
+
+\section{An outgoing kernel in the meridian plane}
+
+Use physical coordinates \((s,\rho\omega)\in\R\times\R^{N-1}\),
+where \(\rho\ge0\), \(\omega\in S^{N-2}\). In a neighborhood of
+\(\rho=T\) write \(x=(s,t)\) with \(\rho=T+t\).
+Revolution sends a meridian set \(D\) to
+\[
+          \{(s,(T+t)\omega):(s,t)\in D,\ \omega\in S^{N-2}\}.
+\]
+For \(T\) large all the fixed reporting disks lie in \(\rho>0\).
+Put \(\gamma=(N-2)/2\). For an invariant physical field \(U\), set
+\(u=(\rho/T)^\gamma U\). The equation for \(u\) is
+\begin{equation}\label{eq:potential}
+     \left(\partial_s^2+\partial_t^2+1+
+                 \frac{\gamma(1-\gamma)}{\rho^2}\right)u=0 .
+\end{equation}
+The potential is real, so the imaginary part of Green's identity
+on every meridian shell has exactly its planar form.
+
+Write \(\Phi_N(w)\) for the outgoing fundamental solution of
+\(-\Delta-1\) at \emph{squared} distance \(w\). Thus, with
+\(\nu=(N-2)/2\),
+\[
+       \Phi_N(w)=\frac{\ii}{4}
+              (2\pi\sqrt w)^{-\nu}H_\nu^{(1)}(\sqrt w).
+\]
+For \(y=(s',t')\), \(\rho'=T+t'\), let \(e\) be a fixed unit vector
+in \(\R^{N-1}\). Use ordinary surface measure and set
+\begin{equation}\label{eq:kernel}
+  G_T(x,y)=(\rho\rho')^\gamma
+     \int_{S^{N-2}}\Phi_N\big((s-s')^2+|\rho e-\rho'\omega|^2\big)
+                   \dd\omega .
+\end{equation}
+Multiplication by \((T/\rho)^\gamma\) turns this into a physical
+outgoing superposition supported on the source orbit, regular also
+on the axis. This observation will give radiation without any
+condition imposed on a truncated meridian problem.
+
+\begin{lemma}\label{lem:kernel}
+Put \(w=(s-s')^2+(t-t')^2\). On every fixed bounded complex polydisk
+of the four meridian coordinates, for all sufficiently large \(T\),
+\[
+               G_T(x,y)=A_T(x,y)\log w+B_T(x,y)
+\]
+for positive real distances and by continuation, with coefficients
+holomorphic on a neighborhood of the closed polydisk. These
+coefficients converge uniformly there to the corresponding
+coefficients of \(\Phi_2(w)\). In particular all derivatives converge
+on smaller polydisks. The diagonal coefficient is exactly
+\(A_T(y,y)=-1/(4\pi)\). For fixed finite \(T\) the same local
+decomposition with that coefficient holds near each positive-radius
+diagonal point.
+\end{lemma}
+
+\begin{proof}
+Set \(D=2\sqrt{\rho\rho'}\), using the positive branch for positive
+radii, so \(D=2T+O(1)\) on the polydisk. The chord variable
+\(v=D\sin(\theta/2)\), with \(\theta\) the angle from \(e\), gives
+\begin{equation}\label{eq:chord}
+ G_T=|S^{N-3}|\int_0^D v^{N-3}
+       (1-v^2/D^2)^{(N-4)/2}\Phi_N(w+v^2)\dd v .
+\end{equation}
+We first use real \(D\) and \(w>0\). Given a bound \(|w|\le Q\)
+choose a fixed \(b_0\) with \(b_0^2>4Q+1\), increasing it if needed.
+
+\emph{The integral up to \(b_0\).}
+In this part the weight \(f(v^2)=(1-v^2/D^2)^{(N-4)/2}\) is holomorphic
+on \(|v^2|\le 4b_0^2\) and tends to one with all derivatives on
+smaller disks. We show that the integral is a holomorphic coefficient
+times \(\log w\) plus a holomorphic remainder, both continuous under
+this convergence of weights.
+
+For \(N\ge5\) use the dimension recurrence
+\[
+             \Phi_N(w+v^2)=-\frac1{2\pi v}
+                       \frac{\dd}{\dd v}\Phi_{N-2}(w+v^2),
+\]
+which follows by differentiating the Hankel formula. Integration by
+parts gives a holomorphic upper endpoint term and the same type of
+integral in dimension \(N-2\), with weight
+\[
+              \frac{(N-4)f(u)+2u f'(u)}{2\pi},\qquad u=v^2 .
+\]
+The lower endpoint vanishes for \(w>0\). The surface factor is kept
+outside until the end.
+
+In dimension four the same integration by parts gives the lower term
+\(f(0)\Phi_2(w)/(2\pi)\), a holomorphic upper term and a multiple
+of
+\(\int_0^{b_0^2} f'(u)\Phi_2(w+u)\dd u\).
+Here \(\Phi_2(\xi)=A(\xi)\log\xi+B(\xi)\) with \(A,B\) entire and
+\(A(0)=-1/(4\pi)\), by the order-zero Bessel series. For the log term
+change to \(\xi=w+u\), expand \(f'(\xi-w)A(\xi)\) in \(\xi\)
+and integrate each \(\xi^l\log\xi\) explicitly. The upper endpoint
+is holomorphic, and the lower endpoint gives holomorphic terms and
+terms in \(w^{l+1}\log w\). The series converge normally, because
+\(|\xi|\le b_0^2+Q\) lies strictly inside the uniform radius of
+expansion.
+
+In dimension three,
+\(\Phi_3(\xi)=\e^{\ii\sqrt{\xi}}/(4\pi\sqrt{\xi})\).
+The sine contribution is entire. For the other term we expand
+\(f(v^2)\cos\sqrt{w+v^2}\) in powers of \(v^2\).
+The needed integrals \(I_l=\int_0^{b_0}v^{2l}(w+v^2)^{-1/2}\dd v\)
+satisfy
+\[
+ I_0=\log(b_0+\sqrt{w+b_0^2})-\tfrac12\log w,\qquad
+ 2l I_l=b_0^{2l-1}\sqrt{w+b_0^2}-(2l-1)w I_{l-1}
+ \quad(l\ge1).
+\]
+The two holomorphic coefficients of \(I_l\) are bounded by
+\(C_{b_0} b_0^{2l}\) on \(|w|\le Q\) by this recurrence. Cauchy's
+estimate for the power series on \(|v^2|=2b_0^2\) gives normal
+convergence and continuity in the weights.
+
+In each base dimension the logarithmic coefficient at \(w=0\)
+depends only on \(f(0)\). The recurrence preserves this property.
+For the original weight \(f(0)=1\), the coefficient, including
+surface measure, is \(-1/(4\pi)\). This follows directly in dimensions
+three and four, then from
+\(|S^{N-3}|(N-4)/(2\pi)=|S^{N-5}|\) for \(N\ge5\).
+For the assertion at any fixed positive radius one may instead take
+\(b_0\) small compared with \(D\), and then \(Q\) small compared
+with \(b_0^2\). The rest of the finite integral is locally holomorphic
+by an affine change of interval to a fixed interval, retaining the
+integrable endpoint power.
+
+\emph{The integral from \(b_0\) to \(D\).}
+Write \(a_0=(N-4)/2>-1\). Deform the contour upward to the ray
+\(b_0+\ii[0,\infty)\) minus the ray \(D+\ii[0,\infty)\).
+The branches are the continuations from the real interval. For real
+\(D,w\) the integrand is holomorphic over the open rectangle used for
+the deformation. The small arc at \(D\) contributes zero in the limit
+since \(a_0>-1\). The top edge tends to zero by outgoing exponential
+decay. These ray integrals also give the holomorphic continuation for
+\(|w|\le Q\), \(D=2T+O(1)\) complex. Indeed use the root
+\(\sqrt{v^2+w}=v+O_Q(1/|v|)\) and factor the weight as
+\((1-v/D)^{a_0}(1+v/D)^{a_0}\). Neither factor crosses a cut on the
+first ray for large \(T\), and on the second ray \(1-v/D=-\ii\tau/D\)
+at height \(\tau>0\).
+
+For clarity, the fixed-order outgoing Hankel asymptotic in the right
+half-plane gives, on either ray,
+\[
+    |\Phi_N(w+v^2)|\le C |v|^{-(N-1)/2}\e^{-\tau},
+\]
+with a constant allowing the bounded imaginary shift of \(D\).
+On the first ray the remaining factors grow at most polynomially in
+\(\tau\), uniformly in \(T\). The weight there tends to one.
+On the second ray \(|v|\asymp T+\tau\) and
+\[
+       |1-v^2/D^2|\asymp(\tau/T)(1+\tau/T).
+\]
+Thus the entire integrand on that ray is bounded by
+\(C T^{-1/2}\tau^{a_0}(1+\tau)^{C_N}\e^{-\tau}\).
+In dimension three the factor \(\tau^{-1/2}\) is integrable.
+These estimates give uniform convergence on the complex parameter
+sets, by first truncating the integrable tails.
+
+\emph{Identification of the limit.}
+The limiting near integral and first ray give precisely \(\Phi_2(w)\).
+To see this first change the wavenumber to \(1+\ii\varepsilon\) with
+\(\varepsilon>0\). Integration of the \(N\)-dimensional fundamental
+solution over the transverse \(\R^{N-2}\) gives the two-dimensional
+fundamental solution at this wavenumber, by setting the transverse
+Fourier frequency to zero. The integral converges by exponential
+decay, and the fundamental singularity is locally integrable.
+In radial transverse coordinates this is the weight-one integral
+to infinity with the surface factor in \eqref{eq:chord}. Its tail can
+be turned to the first ray by the same exponential decay in the
+quadrant. Let \(\varepsilon\downarrow0\) using the uniform bound on
+that ray, first for real \(w>0\). Uniqueness of a decomposition into
+a holomorphic term and a holomorphic multiple of \(\log w\) at zero
+identifies the two limiting coefficients. Indeed a nonzero first
+Taylor term multiplying \(\log w\) cannot be holomorphic there.
+Continuation gives the identification on the whole disk.
+\end{proof}
+
+In dimension four the integral can be checked without a contour
+deformation. Direct integration gives
+\(G_T=\Phi_2(w)-\Phi_2(w+D^2)\).
+The second term describes the contribution from the opposite end
+of the chord.
+
+\section{Solving the wall equations at a finite radius}
+
+We give the details at the auxiliary circle. An estimate with a
+fixed positive distance from this circle would lose the uniform
+inverse for the two walls.
+
+\subsection{Single layers and the touching contour}
+
+On a meridian circle of radius \(t_0\) centered at \(c\), use the
+potential
+\[
+        S_{T,c,t_0} f(x)=
+          \int_0^{2\pi}G_T(x,c+t_0\e^{\ii\phi}) f(\phi)
+                                      \frac{\dd\phi}{2\pi}.
+\]
+We identify the meridian plane with \(\C\) for this formula. Use the
+following spaces, defined by their Fourier coefficients.
+\[
+ \mathcal D=\left\{f:\sum_{m\in\Z}\frac{|f_m|}{1+|m|}<\infty\right\},
+ \qquad
+ \mathcal W=\left\{g:\sum_{m\in\Z}|g_m|<\infty\right\}.
+\]
+The indicated sums are the norms. A density in \(\mathcal D\) can be
+a distribution. Define its layer first for finite Fourier sums and
+pass to the limit. On separated compact sets the kernel is smooth,
+so this limit exists with all spatial derivatives. The physical
+layer obtained by undoing the factor \((\rho/T)^\gamma\) is regular
+on the axis away from the sources by the orbit integral. It is outgoing,
+as follows by taking limits in exterior Green representation on an
+enclosing sphere for the finite sums.
+
+For a site use \(t_0=h\), and for \(j=a,b\) the annular algebra
+\[
+ \calA_j=\left\{\sum g_m z^m:
+           \sum|g_m|\max(h^m,\ell_j^m)<\infty\right\},
+              \qquad j<\ell_j<j^2/h .
+\]
+As in \emph{Construction}, \(z,\zeta\) are independent continuations
+of the local complex coordinate and its conjugate. First take a
+scalar \(\sigma\) sufficiently close to zero and put
+\(\zeta=j^2(1+\sigma)/z\). With \(v=\e^{\ii\phi}\) the log in
+Lemma~\ref{lem:kernel} splits into
+\begin{equation}\label{eq:split}
+ \log\big(j^2(1+\sigma)\big)
+     +\log(1-hv/z)+\log(1-h/(v\zeta)).
+\end{equation}
+The two series for the last terms fix the branches, agreeing with the
+real log on the physical graph. The last series has a strict geometric
+margin. The middle one touches its circle of convergence.
+
+To control this term, expand a regular coefficient of the kernel as
+\(\sum_p D_p(z,\sigma)v^p\). For both \(A_T,B_T\),
+\[
+            \sum_p(2+|p|)\|D_p(\cdot,\sigma)\|_{\calA_j}\le C .
+\]
+The same sum for the differences from the planar coefficients tends
+to zero uniformly on a smaller closed \(\sigma\)-disk. Indeed the
+coefficient is holomorphic on slightly enlarged annuli in both
+\(z\) and \(v\), so Cauchy estimates give summable geometric margins
+in both directions. Integration of the middle log times this
+coefficient and \(f\) gives
+\[
+             -\sum_{l\ge1,p}\frac{(h/z)^l}{l}
+                                 D_p(z,\sigma) f_{-l-p} .
+\]
+Its algebra norm is bounded by
+\(\sum_p(2+|p|)\|D_p\|_{\calA_j}\|f\|_{\mathcal D}\),
+since \((1+|l+p|)/l\le 2+|p|\) and
+\(\|(h/z)^l\|_{\calA_j}=1\). This proves convergence even at
+the inner circle. The other terms have the same bound.
+
+The argument applies to the continued physical conjugate as well.
+Conjugate the kernel on the real slice and continue it holomorphically
+before graph substitution. The conjugate density has coefficients
+\(\overline{f_{-m}}\), preserving its norm. For a source on another
+circle the two factors of the squared distance are separated from
+zero throughout the graph. In fact both \(|z|\) and \(|\zeta|\)
+are strictly less than \(L\), and each such source is outside the
+closed reporting disk. The log splits by expanding about the
+nonzero center difference, with strict margins. This gives the
+same operator convergence for these layers and for the elementary
+incident field \((\rho/T)^\gamma\e^{\ii s}\) to its planar limit.
+Taylor expansion in the scalar \(\sigma\) and multiplication in
+\(\calA_j\) now give convergence also after substitution of a
+small \(\sigma(z)\in\calA_j\), with first derivatives on smaller
+balls. This is the Cauchy estimate argument of Section 2 of
+\emph{Construction}. Factors \(1/z\) and \(1/\zeta\) are bounded
+there.
+
+\subsection{The fixed array and the coordinates at the sites}
+
+On a circular array wall use the trace space \(\mathcal W\).
+For the trace of a layer on its own circle, put
+\(z=r u,\ \zeta=r/u,\ |u|=1,\ r>t_0\).
+The logarithm now splits as
+\[
+        2\log r+\log(1-(t_0/r)v/u)+\log(1-(t_0/r)u/v).
+\]
+At \(r=t_0\) both series touch. The same summation estimate, once
+for each sign, shows that the exterior trace exists in \(\mathcal W\)
+for every \(f\in\mathcal D\). Indeed one takes the radial limit
+termwise first on finite densities and then uses the uniform bound.
+The trace operators themselves, evaluated at \(r=t_0\), converge
+in operator norm as \(T\to\infty\). Cross traces between distinct
+circles have strict separation and are compact, by truncation of
+their doubly analytic kernels. This analysis concerns fixed radii,
+even when they are extremely small.
+
+In the plane the single-circle trace has multipliers
+\begin{equation}\label{eq:mult}
+       m_n(t_0)=\frac{\ii}{4}J_{|n|}(t_0)H_{|n|}^{(1)}(t_0)
+                \sim\frac1{4\pi|n|}\quad (|n|\to\infty).
+\end{equation}
+This follows by separation into a regular interior mode and an
+outgoing exterior mode with continuous trace and radial derivative
+jump \(-\e^{\ii n\theta}/(2\pi t_0)\), using the Wronskian.
+None vanish for \(0<t_0<1\), by the series for \(J_n\) and the
+Wronskian. Thus the planar diagonal trace maps are isomorphisms
+\(\mathcal D\to\mathcal W\).
+
+For the array the full planar trace map is invertible. It is an
+isomorphism plus a compact operator, and a null vector must vanish.
+Indeed every self trace of a null vector equals the negative of a
+sum of analytic cross traces. Formula~\eqref{eq:mult} then shows
+its density is smooth. The layer is zero in the exterior by
+Dirichlet uniqueness and in every disk by the absence of a
+Dirichlet eigenvalue at one. The derivative jump gives zero density.
+The Fredholm alternative proves invertibility. Operator convergence
+keeps this finite-array inverse bounded and convergent for all large
+\(T\).
+
+At each site take the density \(f_n=C_n/m_n(h)\) on the circle
+of radius \(h\). This is a fixed isomorphism from the sequence
+space of \(C\) to \(\mathcal D\). For the planar kernel the outgoing
+field outside \(h\) is exactly the normalized series in
+\emph{Construction}. For finite \(T\) we use the same coordinates
+and gauge. The supporting circles remain strictly inside both walls.
+
+\subsection{Restoring the two walls}
+
+Given all site coordinates \(C\), form \(u\) by adding to
+\((\rho/T)^\gamma\e^{\ii s}\) the \(q\) site layers and those array
+layers which give zero total trace on the array. The last densities
+are found using the array inverse just proved. On the complex graphs
+at the two walls of each site take the two quadratures
+\[
+       \mathsf P=\tfrac12(u/z+u^\sharp/\zeta),\qquad
+       \mathsf Q=\tfrac1{2\ii}(u/z-u^\sharp/\zeta).
+\]
+Here the local \(z\) is measured from the site, and the sharp sign
+denotes continuation of the physical conjugate. The functions on
+the graphs, as maps of \(C\) and the graph variables, converge in
+\(C^1\) on a small ball to the planar maps.
+
+First solve \(\mathsf P=0\) for the graphs. At the planar reference
+the graph derivative for radius \(j\) is multiplication by
+\(Z'(j)/2\ne0\). It stays invertible near the chosen planar solution.
+After eliminating these graphs, impose on \(\mathsf Q\) its negative
+Laurent coefficients at \(h\) on both graphs and the real part of
+its constant coefficient at the first graph, all equal to zero.
+The limiting map in the gauge coordinates is
+\[
+                 C\longmapsto E(C,p_0+BC).
+\]
+At the planar solution its derivative is
+\[
+          E_C+E_p B=E_C(I-C'(p)B).
+\]
+Since \(\|BC'(p)\|\le 1/2\),
+\[
+ (I-C'(p)B)^{-1}= I+C'(p)(I-BC'(p))^{-1}B .
+\]
+In particular the coupled derivative is invertible. By elimination
+of the graph variables the derivative of the full system is
+invertible as well.
+
+For every sufficiently large finite \(T\) there is a solution of
+this system approaching the planar one, with invertible derivative.
+Indeed for maps \(F_T\) converging in \(C^1\) as above and an invertible
+limiting derivative \(J\) at a limiting zero, \(x\mapsto x-J^{-1}F_T(x)\)
+is a contraction on a sufficiently small fixed closed ball about
+the zero and maps the ball into itself for large \(T\). The same
+argument works on smaller balls. No differentiability in \(1/T\)
+is required.
+
+For real positions, the two zero curves of \(\Re(u/z)\) are analytic
+radial graphs by the nonzero radial derivatives. The layer estimates
+give convergence with derivatives on their physical collars, and hence
+strict convexity of the sections, nesting and inclusion of the auxiliary
+circle. The complex graphs agree with these real curves by uniqueness
+of the small scalar root, just as in \emph{Construction}.
+On each curve the remaining quadrature is real. Its vanishing negative
+coefficients extend it holomorphically throughout the interior. The
+maximum principle makes it constant, and the inner constant is zero.
+On the outer curve \(u=\ii c z\), \(c\) real. Apply the imaginary
+part of Green's identity for \eqref{eq:potential} in the intervening
+annulus to obtain
+\[
+                c\,\Re\int_{\Gamma_b}\bar z\,\pd_\nu u\dd s=0 .
+\]
+The integral stays nonzero by convergence to the planar solution.
+Thus \(c=0\) at every site.
+
+The physical field \(U=(T/\rho)^\gamma u\) now has the original plane
+as incidence. All other terms are outgoing. The orbit integrals define
+them directly on the axis. Each site source stays inside both its
+possible tubes, and the array sources are supported on the array walls.
+The solved field is continuous up to the walls, with zero trace.
+It also has finite local energy up to each wall. Indeed in a smooth
+collar solve \(-\Delta v=U\) with zero data on the wall and the smooth
+data \(U\) on the other edge. The Poisson solution is continuous
+and in \(H^1\) by ordinary Dirichlet regularity for bounded right hand
+side. The continuous harmonic difference \(U-v\) vanishes by the
+maximum principle. This applies to the solved field without imposing
+an energy requirement on arbitrary layer densities.
+Hence the same total field by restriction solves every exterior problem.
+In \(\rho>0\) the exterior is the product of a half-plane with finitely
+many disjoint closed Jordan disks removed and \(S^{N-2}\). Both
+factors are path connected, and the axis joins this region. The tubes
+are bounded and have real-analytic boundaries. Exterior uniqueness
+proves equality of all \(2^q\) patterns. This already gives the
+nonuniqueness assertion of Theorem~\ref{thm:revolve}.
+
+\section{Excluding every extra candidate}
+
+For the rest of the proof \(T\) is fixed and large. We work with
+the physical field, using the gauged field in layer equations.
+On the site reporting disks the zero-free shells, simplicity in
+the outer part, and nonvanishing on the reporting circles persist
+from the planar example. Indeed the convergence is uniform with
+derivatives on compact collars and the radial derivative of the
+first quadrature stays away from zero at the selected walls.
+These properties persist also for small changes in the solved
+system.
+
+On the array reporting circles the strict rotated inequalities
+persist. They imply nonvanishing in the fluid between each small
+array disk and its reporting circle. Indeed a tube with section
+in a disk of radius \(l\le1\) lies in a slab of width \(2l\)
+in the axial coordinate. The one-dimensional Dirichlet inequality
+on lines parallel to the axis gives
+\begin{equation}\label{eq:tube}
+              \lambda_1(\text{tube})\ge\frac{\pi^2}{4l^2}>1 .
+\end{equation}
+Apply it first to smooth compactly supported functions extended
+by zero and then by closure. Testing the rotated real part against its negative part
+and applying the strong minimum principle proves the nonvanishing
+as in \emph{Exact count}. Inequality~\eqref{eq:tube} also applies
+to functions without rotation symmetry.
+
+\subsection{An auxiliary tube of vanishing thickness}
+
+Let \(O\) be the open half-plane \(\rho>0\) with the closed site
+and array reporting disks removed. We also consider its axis edge.
+The zero set outside the reporting tubes is compact, since the
+reporting boundaries have no zeros and \(U=\e^{\ii s}+o(1)\) at
+infinity in physical space. Take \(S\) large enough to enclose the
+reporting tubes and have \(|U|>3/4\) outside the physical ball \(B_S\).
+Choose possible auxiliary centers \(y\) from an open meridian ball
+\(Y\Subset O\) with their orbits outside \(\overline B_{S+2}\).
+We will add finitely many very thin tubes with centers in \(Y\),
+resolving both walls at every site.
+
+Use a circular meridian disk of radius \(t=\exp(-1/\epsilon)\)
+at \(y\) for \(\epsilon>0\), and zero scattering at \(\epsilon=0\).
+For the moment use the gauged variables. The single layer on the
+circle, as an operator \(\mathcal D\to\mathcal W\), is
+\begin{equation}\label{eq:small}
+       M_\epsilon+R_\epsilon,\qquad
+       (M_\epsilon f)_n=
+       \begin{cases}
+       ((2\pi\epsilon)^{-1}+B_T(y,y)) f_0,&n=0,\\
+       f_n/(4\pi |n|),&n\ne0 .
+       \end{cases}
+\end{equation}
+Here \(\|R_\epsilon\|=O(t/\epsilon)\) and
+\(\|\partial_\epsilon R_\epsilon\|=O(t/\epsilon^3)\).
+Indeed in the local kernel expansion replace \(A_T,B_T\)
+by their values at the center. At the circle the log is
+\(2\log t+\log|\e^{\ii\theta}-\e^{\ii\phi}|^2\).
+The last term has zero mean and nonzero Fourier coefficients
+\(-1/|n|\) in \(\theta-\phi\). The errors in the analytic
+coefficients on fixed enlarged angle annuli are \(O(t)\),
+with derivatives \(O(t/\epsilon^2)\) since \(t'=t/\epsilon^2\).
+The summation estimate for the touching logs gives both bounds.
+
+The diagonal inverse \(M_\epsilon^{-1}\) is bounded
+\(\mathcal W\to\mathcal D\) and extends \(C^1\) to zero. Its
+constant multiplier is \(2\pi\epsilon/(1+2\pi\epsilon B_T(y,y))\).
+For an incident gauged field \(g\) analytic on a fixed neighborhood
+of \(y\), the trace is \(g(y)+O(t)\) in \(\mathcal W\), with
+derivative \(O(t/\epsilon^2)\), uniformly for bounded analytic norms.
+Solving for the density with negative incident trace by
+\((I+M_\epsilon^{-1}R_\epsilon)^{-1}M_\epsilon^{-1}\) gives zero
+density at zero and derivative \(-2\pi g(y)\) in the constant mode.
+Off the center the radiated gauged field is thus \(C^1\) down to
+zero, with derivative
+\[
+                       -2\pi g(y) G_T(x,y).
+\]
+The estimates hold in separated analytic neighborhoods, as follows
+by the same Cauchy bounds. In particular they hold for site graph
+evaluation, since those graphs are separated from the new centers
+in both complex coordinates. The latter assertion uses continuation
+of the separated kernel, which we detail next.
+
+\subsection{How the new fields enter the old equations}
+
+An auxiliary center can be very far from the complex polydisks in
+Lemma~\ref{lem:kernel}. Use only its real Cauchy data on the old
+reporting circles. Any regular gauged field \(v\) on a neighborhood
+of a closed site disk \(B_L\) satisfies, in the disk,
+\begin{equation}\label{eq:repr}
+ v(x)=\int_{\pd B_L}\big(G_T(x,y)\pd_\nu v(y)
+                     -v(y)\pd_{\nu_y}G_T(x,y)\big)\dd s_y .
+\end{equation}
+Indeed \(G_T\) is symmetric, solves \eqref{eq:potential} off its
+diagonal, and its logarithm has the fundamental normalization.
+The kernel here involves only the fixed configuration. It continues
+to the complex graphs with strict margins in both variables because
+\(|z|,|\zeta|<L\). This gives bounded evaluation of the incoming
+field on those graphs, in precisely the algebra norms above, from
+the two real-circle traces. In particular analytic dependence of
+these data on a remote source position suffices for analytic
+dependence of the graph equations on it. For the old array circles
+ordinary separated trace evaluation suffices.
+
+For any finite selection of distinct centers in \(Y\), use pairwise
+disjoint small closed reporting disks about them outside
+\(\overline B_S\) in physical coordinates, with positive cylindrical
+radius. Make their tubes small enough for \eqref{eq:tube} to exceed
+one and for a fixed rotation of \(U\) to have positive real part on
+each entire reporting disk. Include the new densities as variables.
+The old array densities may be retained as variables too, their
+trace block being invertible. Each new density equation sets that
+density equal to the isolated response \eqref{eq:small}, with
+incident field given by the plane and every other layer. All these
+incident fields are analytic near that center with bounds linear
+in the norms of the other densities plus a constant. This follows
+from separation, also for other new layers whose source radii tend
+to zero.
+
+The system is \(C^1\) in the variables and in the parameters
+\(\boldsymbol\epsilon\) through zero. To work on an open parameter
+set, extend each isolated density response for negative parameter
+by its linear term at zero, and the corresponding source
+parametrization by radius zero. For off-source evaluations the
+shrinking radius has zero derivative at zero. At zero the density
+residuals of the new tubes have derivative the identity in their
+densities and zero in the old variables. The whole derivative in
+the unknowns is block triangular with invertible diagonal blocks.
+The implicit function theorem gives \(C^1\) solutions. At small
+positive parameters the flux argument still applies, so these are
+physical solutions for all the recomputed wall choices.
+
+\subsection{Two real variations, including on the axis}
+
+For fixed observation point \(X\) outside the original reporting
+tubes and in the closed ball \(\overline B_S\), let \(V_y(X)\) be the
+physical derivative from adding one tube at \(y\in Y\). For the
+coordinate corresponding to \(y\) the same derivative occurs for
+any finite choice containing it. Define \(Y_\omega=(s',\rho'\omega)\)
+for \(y=(s',t')\). Division by the positive real number
+\((\rho')^{N-2}\) gives
+\begin{equation}\label{eq:var}
+   \frac{V_y(X)}{(\rho')^{N-2}}=
+       -2\pi U(y)\int_{S^{N-2}}\Phi_N(|X-Y_\omega|^2)\dd\omega
+                  +E_X(y),
+\end{equation}
+where \(U(y)\) means the invariant physical value.
+
+To see the normalization, put \(g(y)=(\rho'/T)^\gamma U(y)\)
+in the isolated derivative and undo the factor \((\rho/T)^\gamma\)
+at the target in \eqref{eq:kernel}. This gives the first term.
+The remaining term is the response through the old equations.
+After division it extends real analytically throughout \(O\) and
+through the axis in the physical source coordinates, including
+when the source orbit reaches \(X\). Indeed the right hand side for
+the linearized old system uses only the first term evaluated on
+the old reporting disks, with Cauchy data as in \eqref{eq:repr}.
+For \(y\in O\) the kernel there is separated and real analytic in
+the source, uniformly on the fixed compact reporting sets locally
+in \(y\). Near the axis one can average the analytic point kernel
+over rotations of the full source vector in \(\R^{N-1}\), giving an
+analytic function through the axis. The base physical \(U\) has
+the same regularity. All other operations, including the inverse
+of the old derivative and evaluation at \(X\), are fixed bounded
+real-linear maps. The scalar divided out in \eqref{eq:var} passes
+through those maps. This argument continues only the derivative
+formula, without moving an actual positive-radius tube through
+the old objects.
+
+We claim the \(V_y(X)\) span \(\C\) over \(\R\). Suppose a nonzero
+real-linear functional \(\ell\) annihilates all of them. Analyticity
+continues the resulting identity from \(Y\) throughout the connected
+meridian region \(O\) minus the target point if it is in \(O\).
+There are two cases.
+
+\emph{Off the axis.}
+Near the target meridian \(x\) the logarithmic part of the orbit
+integral in \eqref{eq:var} is
+\[
+                A_T(x,y)(\rho\rho')^{-\gamma}\log|x-y|^2 .
+\]
+Its coefficient is real and nonzero near the diagonal. Indeed
+\(\Im\Phi_N\) is entire in squared distance by the Bessel series,
+so the imaginary part of the orbit integral is analytic there.
+The logarithmic coefficient must be real on the real slice. Hence
+the annihilator identity forces \(\ell(U(y))=0\) near \(x\).
+A nonzero analytic first term on any ray multiplied by the log
+could not be canceled by the analytic remainder.
+
+\emph{On the axis.}
+The orbit integral is exactly
+\(|S^{N-2}|\Phi_N(|X-Y_e|^2)\). We have an identity in the full
+physical source variable near \(X\), off \(X\), by rotational
+invariance and continuity. Since the imaginary part is analytic,
+\[
+             \Re\Phi_N(|X-Y_e|^2)\,\ell(U(Y_e))
+\]
+must extend analytically through \(X\). If the Helmholtz solution
+\(\ell(U)\) has a first nonzero homogeneous Taylor term \(H_m\)
+of degree \(m\) at \(X\), then \(H_m\) is harmonic by the equation.
+Project on \(H_m\) on spheres of radius \(r\) centered at \(X\),
+using the unit sphere as angular variable. The projection of any
+analytic function is \(O(r^m)\) by orthogonality to all polynomials
+of lower degree. Yet the displayed product has a nonzero leading
+projection of order \(r^{m+2-N}\), since
+\(\Re\Phi_N(r^2)\sim c_N r^{2-N}\) with \(c_N\ne0\).
+This is impossible. Thus \(\ell(U)=0\) locally also in this case.
+
+Either conclusion extends to the exterior by unique continuation.
+On the axis the incident factor \(\e^{\ii s}\) takes values \(1\)
+and \(\ii\) along sequences tending to infinity, and the scattered
+wave decays. This contradicts \(\ell\ne0\), proving the claim.
+
+\subsection{A finite choice and the full list}
+
+By compactness of the exterior zero set in the closed meridian
+half-plane, finitely many auxiliary centers supply rank two in
+the parameter derivative on a neighborhood of that set, uniformly
+for sufficiently small parameters. If it is empty no new tubes are
+needed. Otherwise use a small open box of strictly positive
+parameters. As in \emph{Exact count}, project the joint zero manifold
+to this box. On the open meridian the dimensions agree, so \(C^1\)
+Sard gives simple spatial zeros for almost every parameter. On the
+axis the zero manifold has dimension one less than that of the
+box, so its projection has measure zero. We can ensure both properties
+at once.
+
+No additional uncontrolled zeros appear. On the compact remainder
+inside \(\overline B_S\) outside the reporting tubes the fields
+converge uniformly. Outside \(B_S\), excluding the new reporting
+tubes, the same is true by compact convergence and exterior Green
+representation of the outgoing difference beyond a large sphere
+containing all tubes. Positivity on the old and new array reporting
+circles persists and \eqref{eq:tube} applies in their surrounding
+annuli. The site conclusions persist by the strict local margins
+already noted. In particular, on the exterior of the largest choice
+there are only isolated zeros in the open meridian and no axis
+zeros. The physical nonzero set is dense and path connected. Off
+axis it is a half-plane with the closed component sections and a
+relatively closed discrete set removed, times \(S^{N-2}\).
+Any nonzero point on the axis joins it by a short segment.
+
+Write \(D_-\) and \(D_+\) for the smallest and largest choices,
+including all auxiliary tubes. For any admissible rival \(D\),
+equality of fields holds on the unbounded common exterior with
+either choice, by Rellich's lemma and unique continuation. The
+boundary of that common exterior inside the reference exterior
+lies on \(\pd D\), hence has zero reference field. With \(D_+\)
+as reference, path connectedness and density of its nonzero set
+therefore imply \(D\subset\overline{D_+}\).
+
+With \(D_-\) as reference each connected zero-free shell
+\(W_i\setminus\overline K_i\) is wholly in the unbounded common
+exterior or wholly missed. In the first case there is no rival
+material in that shell. In the second, \(\pd W_i\subset\overline D\),
+since any missing boundary point would give passage to the exterior
+of \(D_+\). Connectedness of \(E_D\) then forces the entire
+\(\overline W_i\subset\overline D\). Thus \(D\) lies in the closure
+of the corresponding choice \(D_0\), and any missing open material
+can only be in an inner tube or a common array tube.
+
+If \(D\ne D_0\), regularity gives a nonempty component \(V\) of
+\(D_0\setminus\overline D\). The rival field vanishes on its boundary
+by its own trace and equality from the exterior of \(D_0\).
+Its restrictions have real and imaginary parts in \(H^1_0(V)\)
+by truncation as in Lemma 2 of \emph{Exact count}, and at least
+one is nonzero by unique continuation. This would give
+\(\lambda_1(V)\le1\), impossible by extension by zero and
+\eqref{eq:tube} for the containing tube. Thus the list is exactly
+the claimed family, with no symmetry assumption on \(D\).
+Rotation and rescaling finish the proof of
+Theorem~\ref{thm:revolve}. \qed
+
+
+\section{A linear enclosure in every dimension}
+\label{sec:linear}
+
+The preceding proof fixes \(q\) before sending the axis far away.
+We give a separate choice of configurations for which the outer
+radius grows at most linearly with \(q\).
+
+\begin{theorem}\label{thm:size}
+In Theorem~\ref{thm:revolve} one can take all members to have at
+most \(C_N q\) material components and to lie in the cylinder
+\[
+                  |ks|\le C_N,\qquad k\rho\le C_N q .
+\]
+The constant depends only on the dimension. The list is still exact
+among regular closed solids with connected exterior.
+\end{theorem}
+
+Together with the planar strip result this gives, for every fixed
+\(N\ge2\), lists of length at least \(2^{c_N kR}\) in a ball of
+radius \(R\) for all sufficiently large \(kR\). The use of a
+cylinder in this statement allows the axis to pass through the
+center of the enclosing ball.
+
+\subsection{Two propagation paths between separated tubes}
+
+Work at \(k=1\). For a fixed number \(L_0\), take source and target
+offsets \((u,v),(s,t)\) bounded by \(L_0\), with cylindrical radii
+\(\rho'=R_i+v\), \(\rho=R_j+t\), where \(R_i,R_j\in[T,2T]\).
+Set \(d_0=|R_j-R_i|\), \(\sigma=\operatorname{sgn}(R_j-R_i)\)
+and \(S=R_i+R_j\). We use \(G\) for the kernel in
+\eqref{eq:kernel} expressed in these physical radii.
+Its dependence on the choice of meridian origin is only through
+those radii.
+
+\begin{lemma}\label{lem:paths}
+Uniformly as \(d_0\to\infty\),
+\begin{equation}\label{eq:twopaths}
+ G=\frac{\e^{\ii\pi/4}}{\sqrt{8\pi}}\left(
+     \frac{\e^{\ii d_0+\ii\sigma(t-v)}}{\sqrt{d_0}}
+      +\e^{-\ii\pi\gamma}\frac{\e^{\ii S+\ii(t+v)}}{\sqrt S}
+                                        \right)+O(d_0^{-3/2}).
+\end{equation}
+The estimate holds on arbitrary fixed complex polydisks of offsets
+and for every fixed number of their derivatives. No lower bound on
+\(d_0/T\) is required.
+\end{lemma}
+
+\begin{proof}
+Put \(a=\gamma-1\), \(A=\sqrt{(s-u)^2+(\rho-\rho')^2}\),
+\(B=\sqrt{(s-u)^2+(\rho+\rho')^2}\) with positive real branches,
+and \(\Delta=B^2-A^2\). Change the chord variable in
+\eqref{eq:chord} to the physical distance \(z\). The result is
+\[
+ |S^{N-3}|\int_A^B z\Phi_N(z^2)
+            \left(\frac{(z^2-A^2)(B^2-z^2)}{\Delta}\right)^a\dd z .
+\]
+For real offsets deform to the two upward rays from \(A\) and
+\(B\), with a minus sign on the latter. Both endpoint powers are
+integrable since \(a>-1\). On the ray \(z=E+\ii\eta\) the quantity
+in parentheses factors into \(2A\ii\eta\) at \(E=A\), or
+\(-2B\ii\eta\) at \(E=B\), times
+\[
+      \left(1+\frac{\ii\eta}{2E}\right)
+      \left(1\mp\frac{\ii\eta}{B-A}\right)
+      \left(1+\frac{\ii\eta}{B+A}\right),
+\]
+with the minus sign at \(A\). These factors specify the analytic
+continuations of the powers from the interval. Uniformly on any
+fixed complex polydisk, the imaginary shifts of \(A,B\) are bounded,
+\(\Re A\asymp d_0\), and \(\Re B,\Re(B-A),\Re(B+A)\asymp T\).
+Thus the factors and their inverses have at most polynomial growth
+in \(\eta\). Their product to power \(a\) differs from one by
+\(O(\eta/|E|)\) for \(0<\eta<c|E|\) with a small fixed \(c>0\).
+
+Use the outgoing expansion
+\[
+   z\Phi_N(z^2)=
+     \frac{\ii}{4}(2\pi)^{-\gamma}\sqrt{\frac2\pi}\,
+     z^{1/2-\gamma}
+     \e^{\ii z-\ii\pi\gamma/2-\ii\pi/4}\big(1+O(1/|z|)\big).
+\]
+On the shorter part of each ray replacement of the powers of \(z\)
+by powers of \(E\) costs relative error \(O((1+\eta)/|E|)\).
+The remaining tail is exponentially small by the polynomial bounds
+and \(\e^{-\eta}\). Integration against
+\(\eta^{\gamma-1}\e^{-\eta}\dd\eta\) gives \(\Gamma(\gamma)\).
+The constant follows from
+\(|S^{N-3}|2^{\gamma-1}\Gamma(\gamma)=(2\pi)^\gamma\).
+The phase on the second ray relative to the first is
+\(-\e^{-\ii\pi(\gamma-1)}=\e^{-\ii\pi\gamma}\).
+Finally \(A=d_0+\sigma(t-v)+O(d_0^{-1})\) and
+\(B=S+t+v+O(S^{-1})\). This proves \eqref{eq:twopaths}.
+The ray bounds are uniform on slightly larger complex polydisks,
+so Cauchy estimates give the derivative assertion.
+\end{proof}
+
+\subsection{Canceling both leading terms}
+
+Take one fixed planar cell from Section 2 of \emph{Exponential
+one-wave lists in a strip}, with \(2a<1\) in the planar notation.
+It has the central pair, a fixed array, and finitely many additional
+small disks whose radii depend on four real parameters. The two
+planar far-field values in the two transverse directions vanish
+at the solved cell. Their derivative in the four parameters, after
+solving the other equations, is invertible. The calibration radii
+are strictly positive, less than one, on a closed neighborhood of
+these parameter values.
+
+Represent the entire cell by the single layers of Section 3, with
+the fixed planar coordinates for the central source circle.
+Index the source circles by \(\alpha\), let \(f_\alpha\) denote
+their densities in \(\mathcal D\), and let \(v_\alpha(\theta)\)
+be the transverse offset of a source point from the cell center.
+Keep two complex moment equations in the unknowns,
+\begin{equation}\label{eq:moments}
+        \sum_\alpha\int_0^{2\pi}
+            \e^{\pm\ii v_\alpha(\theta)} f_\alpha(\theta)
+                   \frac{\dd\theta}{2\pi}=0 .
+\end{equation}
+In the planar limit these are precisely the two calibration equations
+up to a nonzero constant and order, by the far-field expansion of
+\(\Phi_2\). Pairing a density with a smooth phase means its Fourier
+pairing, continuous against \(C^2\) functions by the
+\(\mathcal D\) norm.
+
+For a cell at radius \(R_i\) use the gauge \((\rho/R_i)^\gamma\).
+We explain the uniform dependence on added incident fields.
+Use one fixed input space for all radii. On each elementary reporting
+disk (the site disk and each individual unit disk) take bounded
+holomorphic functions of the two independent local complex
+coordinates on the open bidisk of that same radius. Use the maximum
+of the sup norms. The added input is a perturbation of the gauged
+plane, which is included separately. A regular physical incoming
+wave defined on a neighborhood of that closed disk admits this
+continuation after gauging. Indeed apply \eqref{eq:repr} on a slightly
+larger circle, using the strict margins in both factors of the
+logarithm. The kernel lemma applies on all these fixed local disks
+for sufficiently large \(R_i\). Only the final physical inputs need
+to solve \eqref{eq:potential}. Independent holomorphic inputs give
+well-defined residuals even before this is imposed.
+
+At the planar solution the derivative of the equations in all the
+unknowns is invertible. With the four strengths fixed, eliminate the
+array trace and graph variables as in Section 3. The central part
+has the invertible derivative there. Each extra disk in isolation
+has the invertible diagonal trace \eqref{eq:mult}. At the large
+separations chosen in the strip proof the interaction between this
+central group and the extra disks, and among the extra disks, is
+arbitrarily small in operator norm. Indeed the number of disks is
+already fixed, and the separated Green transfers and their local
+derivatives are \(O(r^{-1/2})\) for separation \(r\). This holds
+also on the fixed complex graphs by the Hankel expansion on bounded
+complex offsets. The isolated inverses are uniformly bounded on
+the compact positive strength intervals. We can require the
+separations in the strip proof large enough for this perturbation
+argument as well. The remaining four-dimensional derivative is the
+calibration derivative of that proof, since at fixed strengths the
+same unique local solutions and the same outgoing waves are used.
+
+All cell residuals converge in \(C^1\) on a small neighborhood as
+\(R_i\to\infty\). For the moving radii \(t_0\) the only singular
+term in the self trace is the angular log already estimated in
+Section 3. In
+\(2\log t_0+\log|\e^{\ii\theta}-\e^{\ii\phi}|^2\)
+the angular singularity is independent of the parameters. Differentiating
+the analytic coefficients is covered by the same estimates.
+The moment equations are smooth in the positive radii.
+The perturbation by a fixed inverse used in Section 3 therefore
+gives a fixed input ball about zero and, on it, uniformly bounded
+and Lipschitz choices of all densities, graphs and strengths for
+\(R_i\) sufficiently large. The derivative in the unknowns remains
+invertible. Both equations \eqref{eq:moments} hold throughout the
+input ball. With physical inputs the strict local properties used
+in Section 4 persist by choosing this ball small enough. In particular
+the meridian flux closes the last scalar at each site.
+
+\subsection{The row, the axis, and the count}
+
+Place \(q\) copies at \(R_i=(q+i)D_0\), \(1\le i\le q\), with
+\(D_0\) a sufficiently large fixed spacing. The radii lie between
+\(T=qD_0\) and \(2T\). The field from cell \(i\) in the gauge of
+cell \(j\) is the sum of its gauged layers times
+\((R_i/R_j)^\gamma\), bounded as a factor by \(2^\gamma\).
+Both leading terms in \eqref{eq:twopaths} vanish by
+\eqref{eq:moments}. Consequently the transfer into the input space
+of cell \(j\) has size and Lipschitz constant at most
+\[
+                        C(|i-j|D_0)^{-3/2}.
+\]
+The derivative bounds on the remainder justify this even for
+moving radii. Two source angle derivatives bound the pairing with
+a density, and one further derivative controls change of the source
+position. The moment equalities hold for each of the two inputs
+being compared.
+
+Sum these transfers at each cell. The maximum row bound is at most
+\(2C D_0^{-3/2}\sum_{n\ge1}n^{-3/2}\), independent of \(q\).
+Choose \(D_0\) so this is below half the fixed input radius and
+below \(1/2\), also ensuring separation of the reporting disks.
+The contraction gives exact physical incident fields in all cells,
+with an invertible linearized system. Undoing the gauges gives
+one plane plus the sum of physical outgoing fields for every
+binary choice. All centers have \(|s|=O(1)\), \(\rho=O(q)\),
+and there are \(O(q)\) components before the last perturbation.
+
+To keep this size in the final count, choose the auxiliary centers
+in a zero-free open ball \(Y\) just beyond the last cell in the
+meridian, with closure in \(O\). Such a ball exists by unique
+continuation. Its radius may depend on \(q\). In the variation
+argument of Section 4, the old equations now include the moments
+and the row equations. Their derivative is still invertible and
+only input on the individual reporting disks is required.
+For source dependence on \(y\in O\) use \eqref{eq:repr} on a
+slightly larger circle at each disk, chosen locally in \(y\) to
+keep it separated. This yields analytic dependence in the fixed
+bidisk input norms. It works also across the axis after dividing
+out the source orbit factor. Thus \eqref{eq:var} and the rank proof
+hold for all exterior targets away from \(\overline Y\).
+
+Four distinct auxiliary centers suffice. Apply the incidence argument
+of Section 4 of the strip paper to
+\(\Re(\e^{-\ii\theta} V_y(X))\).
+For a fixed target and unit functional the function of the center
+is real analytic and nontrivial. At a vanishing value choose a
+least-order nonzero derivative and remove one differentiation.
+The resulting function vanishes there and has nonzero gradient in
+that center. For four centers the four gradients in the disjoint
+center variables are independent. For each of the countably many
+choices of derivatives the corresponding incidence manifold has
+dimension \(2+1+8-4=7\) off axis, or \(1+1+8-4=6\) on axis.
+Here the target varies in the meridian or on the axis, respectively.
+All needed spatial derivatives are continuous by separation and
+the old bounded inverse. The projections into \(Y^4\) have measure
+zero. Choose centers outside these null sets and the diagonals.
+They give rank two simultaneously on the original exterior zero set.
+Take disjoint small reporting disks inside \(Y\).
+
+The two-stratum Sard argument of Section 4 now applies. For the
+nonvanishing check omit the new reporting disks from the compact
+remainder and choose the large sphere for the far estimate after
+all centers have been fixed. The elementary reporting boundaries
+keep their strict margins, and the classification proof applies,
+including the rough-solid conclusion of the appendix of
+\emph{Exact count}. Four added tubes preserve both size estimates.
+Scaling gives Theorem~\ref{thm:size}. \qed
+
+\end{document}

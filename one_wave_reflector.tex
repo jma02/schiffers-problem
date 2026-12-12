@@ -1,0 +1,595 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,hypcap=false]{caption}
+\usepackage[colorlinks=true,linkcolor=teal!60!black,urlcolor=teal!60!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pd}{\partial}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\Phiout}{\tfrac{\ii}{4}H_0^{(1)}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries One thin reflector is enough\par}
+\medskip
+{\large A two-component construction for one incident plane wave\par}
+\medskip
+{\small Research draft for verification}
+\end{center}
+
+\section{The objective}
+
+Imagine holding a small target in front of a very wide, thin sound-soft
+reflector. We want to prescribe, to any given accuracy, the wave that
+illuminates the target. We also want very little of the wave scattered
+by the target to return to it. Here we prove both assertions for one
+bounded, connected reflector using the same single plane wave throughout.
+
+\begin{theorem}\label{thm:two}
+Fix \(k>0\), \(d\in S^1\), \(q\ge1\) an integer and \(\eta>0\).
+There exist a real-analytic Jordan domain \(A\) and \(q\) pairs of
+strictly convex real-analytic Jordan domains \(K_j\Subset W_j\)
+with \(\overline A,\overline W_1,\ldots,\overline W_q\) pairwise disjoint
+such that the \(2^q\) distinct sound-soft obstacles
+\[
+             A\cup\bigcup_{j=1}^q D_j,\qquad D_j\in\{K_j,W_j\},
+\]
+have identical complex far fields for the incident wave
+\(\exp(\ii k d\cdot x)\). Each has \(q+1\) components and connected
+exterior. The reflector \(A\) can lie in a strip of width \(\eta/k\)
+normal to \(d\), and the least obstacle can have area less than
+\(\eta/k^2\).
+\end{theorem}
+
+The basic case is \(A\cup K\) and \(A\cup W\). The two components
+of each obstacle play different roles. The thin component \(A\) shapes
+the illumination, and the other component changes its entire boundary.
+For an exact count of all rivals see the companion
+\emph{Counting the choices with one reflector}. The present proof gives
+the displayed family independently of that count.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
+  \definecolor{ink}{HTML}{17324D}
+  \definecolor{mirror}{HTML}{007D78}
+  \definecolor{ochre}{HTML}{C36B27}
+  \foreach \x in {-5.55,-4.6,-3.65,-2.7,2.4,3.35,4.3,5.25}{
+    \draw[->,thin,ink!65] (\x,2.4)--(\x,1.64);
+  }
+  \node[ink,above,font=\small] at (0,2.15) {one incident plane wave};
+  \draw[mirror!45,fill=mirror!7] (-1.25,1.16) circle [radius=.83];
+  \draw[mirror,thick] (-1.25,1.16) circle [radius=.51];
+  \fill[ochre!45] (-1.25,1.16) circle [radius=.20];
+  \draw[ochre,thick] (-1.25,1.16) circle [radius=.20];
+  \node[ink,anchor=east,font=\small] at (-2.18,1.05) {target};
+  \draw[thick,mirror] (-5.9,-.58)--(1.42,-.58)
+    plot[domain=1.42:4.95,samples=190] (\x,{-.58+.12*sin(300*(\x-1.42))*sin(51*(\x-1.42))^2})
+    --(5.85,-.58) arc[start angle=90,end angle=-90,radius=.055]
+    --(4.95,-.69)
+    plot[domain=4.95:1.42,samples=190] (\x,{-.69+.12*sin(300*(\x-1.42))*sin(51*(\x-1.42))^2})
+    --(-5.9,-.69) arc[start angle=-90,end angle=-270,radius=.055];
+  \foreach \x in {1.8,2.8,4.6}
+    \draw[->,ochre,thick] (\x,-.43)--(-.48,{.86+.115*(\x-1.8)});
+  \draw[<->,ink!75] (-1.25,.24)--node[left,font=\small] {\(R\)} (-1.25,-.55);
+  \node[mirror,below,font=\small] at (-3.28,-.76) {common thin reflector \(A\)};
+  \node[ochre,below,font=\small] at (3.20,-.86) {shallow ripples};
+\end{tikzpicture}
+\captionof{figure}{A schematic cross-section for \(q=1\).
+The ripples occupy a length of order \(R\), with height of order
+\(R^{-1/2}\). The target walls are drawn as circles for legibility.}
+\end{center}
+
+\section{The illumination statement}
+
+Scale and rotate to \(k=1\) and \(P(x,y)=\e^{-\ii y}\). Write
+\(B_M\) for the disk of radius \(M\) centered at zero. For an obstacle
+\(A\) and an incident field \(f\) defined near it, let \(\calB_A f\)
+be the outgoing exterior field with Dirichlet trace \(-f\). A Herglotz
+wave is an integral of unit plane waves over the unit circle against
+a finite complex measure.
+
+\begin{proposition}\label{prop:reflector}
+Let \(M>1\), \(H\) a Herglotz wave, and \(\epsilon>0\).
+There is a bounded real-analytic Jordan domain \(A\) outside
+\(\overline B_{2M}\), in a horizontal strip of width less than
+\(\epsilon\), such that
+\begin{align}
+  \|P+\calB_A P-H\|_{C(\overline B_M)}&<\epsilon,\label{eq:near}\\
+  \|\calB_A v\|_{C(\overline B_M)}&\le\epsilon
+       \sup_{|X|\ge2M}\sqrt{|X|}\,|v(X)| \label{eq:echo}
+\end{align}
+for every outgoing Helmholtz field \(v\) outside \(\overline B_M\).
+The area of \(A\) can be arbitrarily small, and its distance from the
+origin arbitrarily large.
+\end{proposition}
+
+We first work in coordinates with the reflector near \(y=0\) and
+the target center \(c_R=(0,R)\). We take \(R\) through positive
+multiples of \(2\pi\), so translation of \(c_R\) to zero preserves
+\(P\). There are three separate choices of scale.
+\begin{enumerate}
+\item Choose the ripple profile, then its distance \(R\), using an
+infinite Dirichlet line as the reference problem.
+\item With \(R\) fixed, truncate the line to a sufficiently long
+screen of half-length \(S\). The ripple stays on a fixed compact set
+as \(S\) increases.
+\item With \(R,S\) fixed, thicken the screen to a sufficiently thin
+solid and approximate its boundary by an analytic one.
+\end{enumerate}
+There is no statement that these limits commute.
+
+\section{An infinite reflecting line}
+
+Write \(L=-\Delta-1\), \(\Phi(X)=\Phiout(|X|)\), so \(L\Phi=\delta_0\).
+Use the Fourier transform \(\hat f(\xi)=\int \e^{-\ii x\xi}f(x)\dd x\)
+in the horizontal variable. Set
+\[
+ \mu(\xi)=\sqrt{1-\xi^2},\qquad
+ \Re\mu,\Im\mu\ge0,\qquad m(\xi)=\frac{\ii}{2\mu(\xi)} .
+\]
+The transformed free kernel is \(m(\xi)\e^{\ii\mu|y-z|}\)
+for source height \(z\). This follows by solving the one-dimensional
+equation with the derivative jump \(-1\), first with positive
+absorption and then by passage to the limit. The singularities at
+\(\xi=\pm1\) are integrable. In the upper half-plane the Dirichlet
+resolvent \(R_\infty\) has kernel
+\begin{equation}\label{eq:half}
+     g_\xi(y,z)=\frac{\sin(\mu\min(y,z))}{\mu}
+                         \e^{\ii\mu\max(y,z)},\qquad y,z>0,
+\end{equation}
+by subtraction of the image. We use the reflected formula below the
+line, with no transmission between the two half-planes.
+
+\subsection{Uniform estimates for a long ripple}
+
+For right sides supported in \(0<y<1\), the map \(R_\infty\)
+from \(L^2\) to \(H^2\) on \(0<y<2\) is bounded independently of
+the horizontal extent of the support. Indeed
+\(|g_\xi(y,z)|\le\min(y,z)\) for real or purely imaginary \(\mu\).
+Plancherel and Cauchy--Schwarz give the \(L^2\) estimate on \(0<y<3\).
+Odd reflection of the solution and source across \(y=0\), and interior
+elliptic estimates with a uniformly locally finite cover, give the
+\(H^2\) bound. The same kernel bound gives an \(L^2\) estimate in
+any fixed-height window high above the source. Interior estimates give
+\begin{equation}\label{eq:lift}
+     \|R_\infty f\|_{C^r(\overline B_M(c_R))}
+                     \le C_{M,r}\|f\|_2\qquad (R>M+3)
+\end{equation}
+for each fixed \(r\). Both estimates also hold below by reflection.
+
+Fix \(a\in C_c^\infty((1,2);\C)\), put
+\(\phi(s)=\sqrt{1+s^2}\), and choose the real height
+\begin{equation}\label{eq:profile}
+ h(x)=R^{-1/2}\left(a(x/R)\e^{-\ii R\phi(x/R)}
+                 +\overline{a(x/R)}\e^{\ii R\phi(x/R)}\right).
+\end{equation}
+The \(C^2\) norm is \(O_a(R^{-1/2})\). With a fixed smooth cutoff
+\(\chi\) equal to one near zero and supported in \((-1,1)\),
+use the diffeomorphism
+\[
+              T_h(x,y)=(x,y+\chi(y)h(x)).
+\]
+In the original coordinates the pullback of the physical equation
+has operator \(L+D_h\). Here \(D_h\) is supported in
+\(J_R=(R,2R)\times(-1,1)\). Between \(H^2\) and \(L^2\) there,
+taken separately on each side of the line,
+\[
+      \|D_h\|\le C_a R^{-1/2},\qquad
+      \|D_h-D'_0[h]\|\le C_a R^{-1}.
+\]
+Indeed the pulled-back second derivatives have coefficients smooth
+in \(\chi h',1+\chi' h\) near \((0,1)\), and the first-order terms
+also involve second derivatives of \(\chi h\), linearly. These are
+supremum bounds on coefficients, independent of the length of \(J_R\).
+
+Let \(U_0\) be the unperturbed total field. The change in the
+pulled-back field is \(R_\infty f\), where the equation for its
+compactly supported forcing is
+\begin{equation}\label{eq:neumann}
+          (I+D_h R_\infty)f=-D_h U_0\quad\text{on }J_R .
+\end{equation}
+The operator on the left is invertible by the Neumann series with
+inverse norm at most two for all sufficiently large \(R\). Away from
+the support of \(T_h-I\), the change is also the physical change.
+
+\subsection{The wave incident from above}
+
+For the incoming plane the unperturbed total field is
+\(U_0=\e^{-\ii y}-\e^{\ii y}\) above the line and zero below.
+Its piecewise \(H^2(J_R)\) norm is \(O(\sqrt R)\). Thus
+\(\|f\|_2=O_a(1)\), while
+\(\|f+D'_0[h]U_0\|_2=O_a(R^{-1/2})\).
+The last error contributes \(O_{a,M}(R^{-1/2})\) on the target by
+\eqref{eq:lift}.
+
+On the target the linear term \(-R_\infty D'_0[h]U_0\) is the outgoing
+upper half-plane solution with boundary value
+\(-h\pd_y U_0(x,0)=2\ii h(x)\). To see this, write \(V=\chi h\pd_y\).
+Differentiating \(T_h^* L(T_h^*)^{-1}\) at zero gives
+\(D'_0[h]=VL-LV\). Subtracting \(VU_0\) from the pulled-back linear
+term therefore yields a homogeneous solution with exactly that trace.
+The subtraction is compactly supported. Equivalently, in horizontal
+Fourier variables the solution above the support is a multiple of
+\(\e^{\ii\mu y}\), so the prescribed trace determines it.
+
+The Poisson kernel at height \(Y>0\) is
+\(-2\pd_Y\Phi(x,Y)\), by \eqref{eq:half}. At \((u,R+v)\)
+the distance from \((Rs,0)\) is
+\[
+          R\phi(s)+(-su+v)/\phi(s)+O_M(R^{-1}).
+\]
+Consequently the first variation on the target, uniformly on
+\(u^2+v^2\le M^2\), is
+\begin{equation}\label{eq:arc}
+   \frac{2\ii\e^{-\ii\pi/4}}{\sqrt{2\pi}}
+     \int_1^2 a(s)\phi(s)^{-3/2}
+              \exp\!\left(\ii\frac{-su+v}{\phi(s)}\right)\dd s
+                   +O_{a,M}(R^{-1}).
+\end{equation}
+Indeed \(-2\pd_Y\Phi=(\ii/2)(Y/r)H_1^{(1)}(r)\). Its leading
+phase cancels the phase of \(a\) in \eqref{eq:profile}. The conjugate
+term has phase \(2R\phi(s)\) and is \(O_{a,M}(R^{-1})\) after one
+integration by parts, since \(\phi'\) is bounded below on \([1,2]\).
+
+The integral in \eqref{eq:arc} can approximate any Herglotz wave
+on the target. To verify this, a continuous complex linear functional
+on \(C(\overline B_M)\) annihilating every such integral must annihilate
+each plane wave whose direction lies on the open arc
+\((-s,1)/\phi(s)\). Its value on a plane wave is analytic in the
+angular parameter, by the locally uniformly convergent exponential
+series on the bounded disk. It therefore vanishes on all plane waves,
+hence on their integrals. Hahn--Banach gives the desired density.
+
+Apply this to \(H(u,v)-(\e^{-\ii v}-\e^{\ii v})\), choosing \(a\)
+first. Then choose \(R\) sufficiently large. The actual illumination
+produced by \eqref{eq:neumann} is as close to \(H\) as required.
+
+\subsection{The return from a source at the target}
+
+For \(v\) as in \eqref{eq:echo}, normalize the weighted supremum to one.
+In coordinates centered at \(c_R\), multiply \(v\) by a smooth radial
+cutoff \(\psi\) equal to zero through radius \(2M+1\) and to one
+beyond \(2M+2\). Extend by zero at the center. The outgoing free-space
+solution for \(f_v=L(\psi v)\) is exactly \(\psi v\), by uniqueness.
+These sources are supported in a fixed annulus about the target and
+have uniformly bounded \(L^2\) norms by interior estimates. For large
+\(R\) the annulus is above the ripple. This device also identifies the
+physical return for any bounded reflector near which \(\psi=1\).
+The total outgoing solution forced by \(f_v\) equals
+\(\psi v+\calB_A v\), and only its second term is present on the target.
+
+For the flat line the forced solution above it is \(\psi v\) minus
+its mirror image, and is zero below. The image on the target has
+size \(O_M(R^{-1/2})\). On \(J_R\) both original and image are
+\(O_M(R^{-1/2})\) with their first two derivatives, by the weighted
+bound and interior estimates. Hence the piecewise \(H^2(J_R)\)
+norm is bounded. Equation~\eqref{eq:neumann} gives
+\(\|f\|_2=O_{a,M}(R^{-1/2})\). By \eqref{eq:lift} the full return
+is \(O_{a,M}(R^{-1/2})\) on the target, uniformly in \(v\).
+
+\section{Truncating the line}
+
+We now prove the local limit that permits both of the preceding
+estimates to survive truncation. Write \(\Sigma_S=[-S,S]\times\{0\}\).
+A Dirichlet screen has zero trace on both faces, with locally finite
+energy at its ends. Denote its outgoing resolvent for \(L\) by \(R_S\).
+
+\begin{lemma}\label{lem:screen}
+On any fixed bounded rectangle the plane-wave total field for
+\(\Sigma_S\) tends to the flat-line total field in \(C^r\) on each
+closed half of the rectangle, for every fixed \(r\). For volume
+sources supported in any fixed bounded rectangle, \(R_S\to R_\infty\)
+in operator norm from \(L^2\) to piecewise \(H^2\) on any fixed
+bounded rectangle.
+\end{lemma}
+
+\begin{proof}
+The proof uses the single layer on the horizontal line. For a
+density \(\sigma\) its potential is
+\[
+    {\calL}\sigma(x,y)=\frac1{2\pi}\int_{\R}
+       m(\xi)\e^{\ii x\xi+\ii\mu(\xi)|y|}\hat\sigma(\xi)\dd\xi .
+\]
+Initially one can take smooth compactly supported densities. Use
+the Hilbert space of densities with norm
+\[
+   \|\sigma\|_{\calH}^2=\frac1{2\pi}\int_{\R}|m(\xi)|
+                                  |\hat\sigma(\xi)|^2\dd\xi ,
+\]
+and its subspace \(\calH_S\) defined by closure of the smooth
+densities supported compactly in \((-S,S)\). These subspaces increase
+with dense union. Indeed one can approximate the Fourier data in the
+weighted \(L^2\) space by smooth compactly supported functions away
+from \(\pm1\), then truncate the inverse transforms in the Schwartz
+topology.
+
+The trace form is
+\[
+    b(\sigma,\tau)=\frac1{2\pi}\int m(\xi)
+                     \hat\sigma(\xi)\overline{\hat\tau(\xi)}\dd\xi,
+    \qquad
+    \Re\big(\e^{-\ii\pi/4}b(\sigma,\sigma)\big)
+                     =2^{-1/2}\|\sigma\|_{\calH}^2 .
+\]
+In particular it is coercive after a fixed rotation. The projection
+\(P_S\) characterized by \(P_S\sigma\in\calH_S\) and
+\(b(P_S\sigma,\tau)=b(\sigma,\tau)\) for all \(\tau\in\calH_S\)
+is uniformly bounded and \(P_S\to I\) strongly, by density.
+
+Here are details connecting this form to physical solutions.
+The layer is bounded into \(H^1\) on bounded rectangles. At bounded
+frequencies use Cauchy--Schwarz and local integrability of \(|m|\),
+also after one derivative on either side. At \(|\xi|>2\) use
+Plancherel and \(\int_\R|\e^{\ii\mu |y|}|^2\dd y=O(1/|\xi|)\).
+The layer has a common trace on the two sides and its trace paired
+against a smooth test density gives \(b\). A member of \(\calH_S\)
+is supported on \([-S,S]\) as a distribution, since the norm controls
+\(H^{-1/2}(\R)\). Its layer is the outgoing free fundamental solution
+convolved with this compact distribution on the line, by approximation
+and the Fourier formula. Thus solving the trace equation on
+\(\calH_S\) gives the physical solution. The endpoints impose no
+extra condition in the finite-energy space. A point has zero \(H^1\)
+capacity in the plane, by a logarithmic radial cutoff. After a
+bounded truncation of a zero-trace function one can cut out the ends
+and use the ordinary half-plane zero-trace approximation along the
+open segment. Green's identity with such tests, Rellich's lemma and
+connectedness give uniqueness for the outgoing screen problem.
+
+Two compact operators will be useful. For any bounded rectangle
+\(K\) the maps
+\[
+   \sigma\longmapsto {\calL}\sigma|_K:\calH\to L^2(K),\qquad
+   f\longmapsto Bf:L^2(K)\to\calH,\quad
+   \widehat{Bf}(\xi)=\int \e^{\ii\mu(\xi)|z|}\hat f(\xi,z)\dd z
+\]
+are Hilbert--Schmidt. Here \(f\) is extended by zero and only its
+first variable is Fourier transformed. With the weight included,
+both squared kernels are proportional to
+\(|m(\xi)|\exp(-2\Im\mu(\xi)|z|)\), integrated over \(K\) and
+\(\xi\). The preceding estimates give integrability both at grazing
+and at infinity.
+
+For a compact volume source the free trace is \(m\widehat{Bf}\)
+in Fourier variables. Subtracting \(\calL Bf\) gives the image
+solution on the two half-planes. Subtracting \(\calL P_S Bf\)
+gives the finite-screen solution. The difference tends to zero
+in local \(L^2\) operator norm since \(B\) is compact and \(P_S\)
+converges strongly with a uniform bound. On any larger fixed
+rectangle it solves the homogeneous equation on each side with
+zero trace for \(S\) large. Odd reflection and interior estimates
+prove the claimed \(H^2\) convergence. They also give piecewise
+\(H^2\) regularity for the original solutions by reflecting the
+\(L^2\) source oddly.
+
+\medskip
+\noindent\textbf{The plane wave requires one more argument.}
+Its trace is one. The full-line density for trace one is the constant
+\(1/m(0)\), which does not belong to \(\calH\).
+Let \(\omega\in C_c^\infty((-1/2,1/2))\) have integral one, and set
+\(h_T=\mathbf1_{[-T,T]}*\omega\). Use \(h_{S-1}/m(0)\) as the trial
+density inside the segment and \(h_{S+1}\) as the extension of the
+desired trace from the segment. The trial trace minus the desired one
+extends to a distribution with Fourier transform
+\[
+   \frac{m-m(0)}{m(0)}\,\widehat h_{S-1}
+                       +\widehat h_{S-1}-\widehat h_{S+1}.
+\]
+These residuals are bounded and tend weakly to zero in the dual
+space with Fourier weight \(|m|^{-1}\). Indeed the first summand is
+a difference of translates of a fixed element with spectrum
+\((m-m(0))\hat\omega/(\ii\xi m(0))\). This belongs to the indicated
+space since \(m-m(0)=O(\xi^2)\) at zero, the grazing singularities
+are integrable in weighted square, and \(\hat\omega\) decays rapidly.
+The second difference consists of two translated smooth functions
+of fixed compact support. Translates to infinity tend weakly to zero
+by the Riemann--Lebesgue lemma and Cauchy--Schwarz.
+
+If \(\sigma_S\) gives trace one on the segment, the errors
+\(\sigma_S-h_{S-1}/m(0)\) are bounded in \(\calH\) by coercivity.
+Every weak limit pairs to zero under \(b\) against each compact
+smooth density, hence is zero. The resulting layer errors tend
+strongly to zero in local \(L^2\) by compactness.
+
+Finally \(\calL h_T\to m(0)\e^{\ii|y|}\) locally uniformly. In the
+Fourier integral insert
+\(\widehat h_T=2\sin(T\xi)\hat\omega(\xi)/\xi\). Subtract from
+\(m\hat\omega\e^{\ii x\xi+\ii\mu|y|}\) its value at zero times a smooth
+compact cutoff equal to one near zero. The remainder divided by
+\(\xi\) varies continuously in \(L^1\) on compact parameter sets.
+Its integral against \(\sin(T\xi)\) tends uniformly to zero there.
+The constant term gives the asserted limit by the Dirichlet integral.
+Thus \(P-\calL\sigma_S\) tends to \(P-\e^{\ii|y|}\) in local
+\(L^2\), giving the two desired fields. Odd reflection of their
+difference gives the \(C^r\) statement.
+\end{proof}
+
+For fixed sufficiently large \(R\), choose \(S>2R+2\).
+Apply \eqref{eq:neumann} with \(R_S\) and the corresponding
+unperturbed finite-screen fields in place of the infinite ones.
+The change of variables is the identity near the endpoints. By
+Lemma~\ref{lem:screen} the operators \(D_hR_S\) converge in norm
+on \(L^2(J_R)\). The plane-wave right sides converge, and the
+right sides for \(f_v\) converge uniformly on the normalized class.
+The inverses therefore converge in norm. On the target, the same
+lemma and \(H^2\) embedding give convergence of the resulting fields
+in the required uniform norm. Transforming back verifies both the
+Dirichlet condition and the radiation condition at this finite \(S\).
+We have proved the two estimates, with any prescribed strict margins,
+for the bounded curved screen \(T_h(\Sigma_S)\).
+
+\section{Giving the screen positive thickness}
+
+Let \(\Gamma=T_h(\Sigma_S)\), with \(R,S\) now fixed. Use
+\[
+   A_\delta=T_h\big(\{(x,y):x^2/(S+\delta)^2+y^2/\delta^2<1\}\big).
+\]
+The domains have smooth Jordan boundaries. Their closures decrease
+to \(\Gamma\) as \(\delta\downarrow0\). They have vanishing area, and
+they lie in \(|y|\le\delta+\|h\|_\infty\). We give the convergence
+argument since the curvature near an end need not stay bounded.
+
+\subsection{A common variational space}
+
+Take a large disk \(B\) containing the reflectors, sources, and
+target well inside. For a compact \(K\) in its interior use the closed
+subspace \(V_K\) of \(H^1(B)\) obtained by closure of smooth functions
+on \(\overline B\) vanishing near \(K\). Thus solutions are extended
+by zero through solid material. For the screen this is the zero-trace
+space on the two faces, by the endpoint cutoff argument above.
+If \(T\) denotes the exterior outgoing Dirichlet-to-Neumann operator
+on \(\pd B\), use the form
+\[
+      a(u,v)=\int_B(\nabla u\cdot\nabla\bar v-u\bar v)
+                     -\langle T u,v\rangle_{\pd B}.
+\]
+For a volume source the load is \(\int_B f\bar v\). For the plane
+wave the load is the boundary pairing with
+\(\pd_\nu P-TP\). Both are independent of the obstacle.
+
+On a circle of radius \(b\), \(T\) has symbols
+\(H_{|n|}^{(1)\prime}(b)/H_{|n|}^{(1)}(b)\). These are \(O_b(1+|n|)\)
+by the large-order estimate and recurrence, and have nonpositive
+real parts since \(|H_n^{(1)}(b)|\) decreases with \(b\) by
+Nicholson's formula. Thus the form is bounded and
+\begin{equation}\label{eq:gard}
+     \Re a(u,u)+2\|u\|_2^2\ge\|u\|_{H^1(B)}^2 .
+\end{equation}
+On each of the spaces in question this gives Fredholm solvability
+by compactness of \(H^1(B)\hookrightarrow L^2(B)\) and outgoing
+uniqueness. The latter follows by the flux identity, Rellich's lemma
+and connectedness of the exterior. These arguments also apply to
+the curved screen.
+
+The spaces \(V_{\overline A_\delta}\) increase with dense union in
+\(V_\Gamma\), since any fixed neighborhood of \(\Gamma\) eventually
+contains \(\overline A_\delta\). The inverse bounds are uniform for
+small \(\delta\). Otherwise we could take solutions of unit \(H^1\)
+norm with loads tending to zero, pass to a weak \(H^1\) and strong
+\(L^2\) limit, and test against the dense union to obtain the
+homogeneous problem in \(V_\Gamma\). Its only solution is zero,
+contradicting \eqref{eq:gard}. The same argument with a fixed load
+gives weak convergence to the screen solution and strong \(L^2\)
+convergence. For strong \(H^1\) convergence one can approximate the
+limit by a member of the union and use the uniform inverse bound on
+the difference of the variational equations.
+
+This convergence is uniform on compact families of loads in
+\(H^1(B)^*\). The bounded set of sources \(f_v\) has relatively compact
+image in that dual by compactness of the adjoint of the embedding
+into \(L^2(B)\). On an open neighborhood of the target all the
+equations are independent of \(\delta\). Interior
+estimates upgrade convergence there to the uniform norm. None of
+these estimates requires comparing pulls of high-frequency sources
+near a moving boundary.
+
+\subsection{An analytic solid}
+
+Fix a sufficiently small positive \(\delta\).
+Approximate a smooth regular parametrization of its Jordan curve
+in \(C^2\) by a trigonometric polynomial embedding. These curves
+are real analytic. Their interiors converge in area, and lie in the
+prescribed strip if the previous choices had strict margins.
+The solutions converge as well. In a fixed tubular neighborhood,
+represent a nearby curve as a small normal graph and extend its
+displacement by a cutoff to a diffeomorphism equal to the identity
+away from the wall. After pullback to the fixed domain the form changes
+by \(o(1)\) in operator norm, since the Jacobian and first derivatives
+converge uniformly to those of the identity. The loads at the sources
+and outer boundary are unchanged. Bounded inverse perturbation
+and interior estimates give the required uniform convergence.
+
+We can therefore preserve both strict inequalities from the previous
+steps for an actual analytic solid. Translation by \(-c_R\) gives
+Proposition~\ref{prop:reflector}.
+\qed
+
+\section{Closing the experiment}
+
+\begin{proof}[Proof of Theorem~\ref{thm:two}]
+We use the local two-wall proposition of
+\emph{One incident plane wave and many sound-soft obstacles in the
+plane}, Section 2. We recall the precise input. In a sufficiently
+large fixed disk of radius \(L\), every regular incident field \(p\)
+near
+\[
+              p_*=(1+\ii\beta)J_1(r)\e^{\ii\theta},\qquad\beta>0,
+\]
+in the uniform norm admits two nested strictly convex analytic
+Dirichlet walls. The same outgoing correction \(w(p)\) works on both.
+It is real analytic in \(p\) as a map into the Cauchy data on a
+fixed circle surrounding both walls. In particular its exterior
+weighted supremum with weight \(\sqrt{|x|}\) and the corresponding
+Lipschitz constant are bounded on a small closed ball of inputs.
+For small \(\beta\) the reference inner radius is asymptotic to
+\(2\sqrt{\beta/\pi}\).
+
+Choose \(\beta\) small, then a ball of radius \(\delta_0>0\) small
+enough that the sum of the \(q\) inner areas is below \(\eta/2\).
+Separate \(q\) centers \(z_i\) by large distances. The sum
+\(H=\sum_i p_*(\cdot-z_i)\) is a Herglotz wave and on each site
+differs from the desired translated incident field by
+less than \(\delta_0/8\), by Bessel decay. With
+\(w_i=w(p_i)(\cdot-z_i)\), \(v=\sum_i w_i\), the cross terms
+\(\sum_{j\ne i} w_j\) on the sites have Lipschitz constant below
+\(1/4\) in the maximum product norm and size below \(\delta_0/8\)
+at the central input. This follows from the same decay bound for
+\(w\), by increasing the separations.
+
+Take \(M\) large enough to contain all closed site disks well
+inside \(B_M\). On \(|X|\ge2M\), the norm
+\(\sup\sqrt{|X|}\,|v(X)|\) and its Lipschitz constant are bounded
+by finite constants for this fixed configuration.
+Use Proposition~\ref{prop:reflector}, with accuracy small enough
+that the background error is below \(\delta_0/8\) and that
+\(\calB_A v\) has size below \(\delta_0/8\) and Lipschitz constant
+below \(1/4\) at the sites. Take the area of \(A\) below \(\eta/2\)
+and its strip width below \(\eta\). Then
+\[
+          p_i\ \longleftarrow\
+          \left[P+\calB_A P+\sum_{j\ne i}w_j+\calB_A v\right]
+                                                  (z_i+\cdot)
+\]
+is a strict contraction of the product ball into itself, by the
+preceding bounds. At its fixed point the actual field
+\[
+                     U=P+v+\calB_A(P+v)
+\]
+vanishes on the reflector and on both walls at every site. Its
+scattered part is outgoing. Each choice of filled walls is a union
+of disjoint closed Jordan disks after taking closures and has
+connected exterior. Uniqueness of the exterior problem proves the
+far-field equalities. Scaling lengths by \(1/k\) and rotating restores
+the prescribed experiment.
+\end{proof}
+
+\medskip
+\noindent\textbf{Dependencies.}
+Only the final section uses the local wall construction.
+The reflector estimates do not use the many-disk approximation.
+The Bessel identities used for the outer variational form are given
+in the appendix of the planar construction. The auxiliary screens
+disappear before the actual two walls are chosen.
+\end{document}

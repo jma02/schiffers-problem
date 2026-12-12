@@ -1,5 +1,30 @@
 # Reproducing the finite-list experiments
 
+## One-wave construction and controls
+
+The [illustrated walkthrough](../one_wave_walkthrough.pdf) uses three separate planar layouts. The following commands use the 367-disk example in [one_wave_centers.csv](one_wave_centers.csv). Run from the repository root. We used Python 3.11.13, NumPy 2.4.6, SciPy 1.17.1, Matplotlib 3.10.9 and mpmath. The dense solves can take several minutes.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+python numerics/one_wave_demo.py --save /tmp/one-wave-demo.npz
+python numerics/one_wave_direct.py /tmp/one-wave-demo.npz
+python numerics/one_wave_plots.py /tmp/one-wave-demo.npz
+python numerics/one_wave_certificate_plot.py
+```
+
+The first solver uses translated cylindrical expansions to solve for the two central radius graphs, then fits each exterior field. The second solver independently fits the wave equation to the supplied geometry using direct evaluation. Its two forward problems have no matching constraint. The largest sampled complex differences in the two far fields were
+
+| Solver | Angles | Central circles held fixed | Adjusted graphs |
+|---|---:|---:|---:|
+| Translated | 1,440 | 3.92e−4 | 3.55e−15 |
+| Direct | 4,093 | 3.93e−4 | 1.28e−14 |
+
+The peak far-field magnitude was about 31.86. The adjusted differences are at floating-point precision and can vary with the machine. This simulation does not certify equality. [Geometry and pressure](one_wave_setup.pdf) · [Reference radial profiles](one_wave_profile.pdf) · [Complex far fields](one_wave_patterns.pdf) · [Displacements and convergence](one_wave_verification.pdf)
+
+The last command plots the exact center locations for the separate 500- and 1,790-disk calculations. It does not run the proof checker. [Layouts](one_wave_certified.pdf) · [Replay instructions and scope of the computer checks](../verification/README.md)
+
+## Earlier experiments in the short paper
+
 Appendix A of the [short paper](../finite_list_short.pdf) gives the planar experiments below. Run the commands from the repository root. The reference environment used Python 3.11, NumPy 2.4.2, SciPy 1.17.0 and Matplotlib 3.10.8.
 
 ## One incident wave and full angular coverage

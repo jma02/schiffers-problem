@@ -1,0 +1,432 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{needspace}
+\usepackage[colorlinks=true,linkcolor=teal!60!black,urlcolor=teal!60!black,
+  citecolor=teal!60!black,pdftitle={Exponential one-wave lists in a strip}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\Hank}{H^{(1)}}
+\newcommand{\pd}{\partial}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calY}{\mathcal Y}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\vphi}{\varphi}
+\newcommand{\avint}{\int_0^{2\pi}\!}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ds}{\frac{\dd\theta}{2\pi}}
+\begin{document}
+
+\begin{center}
+ {\LARGE\bfseries Exponential one-wave lists in a strip\par}
+ \medskip
+ {\small Quantitative supplement to \emph{One incident plane wave and
+ many sound-soft obstacles in the plane}\par}
+ \smallskip
+ {\small Research draft for verification}
+\end{center}
+
+\section{A size lower bound}
+
+Fix a positive wavenumber \(k\), a unit incident direction \(d\) in
+the plane and a unit vector \(e\) perpendicular to \(d\). We take the
+full complex far field for the incident wave \(\e^{\ii k d\cdot x}\).
+The list of a pattern includes all bounded nonempty open sound-soft
+obstacles with one-sided \(C^2\) walls and connected exterior that
+produce it. Multiple material components are allowed.
+
+\begin{theorem}\label{thm:linear}
+There is an absolute constant \(C\) such that for every \(k,d\)
+as above and every integer \(q\ge1\), some pattern has exactly
+\(2^q\) members in its full list. Each has at most \(Cq\) components
+and lies in the rectangle
+\[
+                 |k x\cdot d|\le C,\qquad |k x\cdot e|\le C q .
+\]
+The components are strictly convex with real-analytic walls.
+The list consists of a common array of disks and \(q\) independent
+choices between a smaller and a larger domain at each site.
+\end{theorem}
+
+In particular, among obstacles in a prescribed disk of radius \(R\),
+the largest possible list size is at least \(2^{c kR}\) for all
+sufficiently large \(kR\) and an absolute \(c>0\). Indeed the rectangle
+fits in a disk of radius \(\sqrt{2}Cq/k\). The constants obtained here
+can be very large. We make no assertion that the same constants also
+permit arbitrarily small total perimeter.
+
+We use the two companion proofs, called the \emph{construction} and
+the \emph{exact-count supplement}. Work at \(k=1\) and write
+\(P(x)=\e^{\ii d\cdot x}\). The main step is to prepare one finite
+configuration with two choices at its center. We arrange that its
+outgoing correction has zero far-field coefficient in both directions
+along the line on which we will place the copies. This cancellation
+will hold for every nearby local illumination, with the geometry
+selected for that illumination. A field of order \(r^{-1/2}\) along
+the line would give a divergent sum over the copies. The cancellation
+reduces this bound to \(O(r^{-3/2})\).
+
+\section{One configuration with two prescribed far-field zeros}
+
+\subsection{The input and output spaces}
+
+Take the \(q=1\) configuration obtained at the end of Section 3 of
+the exact-count supplement, before its final exterior perturbation.
+Denote it by the \emph{central configuration}. It has a pair of walls
+\(K\Subset W\) in a reporting disk \(B_L\), plus finitely many fixed
+disks each inside its own unit reporting disk. All reporting disks have
+disjoint closures. A local input means a regular Helmholtz field on
+each of these closed reporting disks, with maximum uniform norm on
+the product. Inputs on distinct disks may be specified independently.
+
+For every input \(f\) close to the restrictions of \(P\), there are
+two walls and a common outgoing correction \(Q(f)\). On each reporting
+disk the sum of the given input and this correction vanishes on the
+applicable wall or walls. The output includes the Cauchy data of the
+\emph{outgoing correction} on the reporting circles and on a fixed larger
+circle enclosing the whole configuration. Only values of the input
+on the closed disks are required. The outgoing data and the central walls depend continuously
+differentiably on the input, with the wall dependence taken in \(C^2\).
+
+Here are the details for independent inputs. Write \(f_c\) for the
+central input and \(f_A\) for the collection on the array. Replace the
+single-site equation of the exact-count supplement by
+\[
+       p=f_c+\left.\calB_{A_0}(f_A+w(p))\right|_{\overline B_L}.
+\]
+The fixed array response \(\calB_{A_0}\) is bounded linear on this
+product by the disk equations. The derivative in \(p\) of the right
+side has norm less than \(1/2\) at the solution for \(P\). Thus the
+implicit function theorem applies, and
+\[
+             Q(f)=w(p)+\calB_{A_0}(f_A+w(p)).
+\]
+The trace bounds follow from the individual outgoing representations.
+The strict conditions proved in the exact-count supplement persist
+after shrinking the input neighborhood. In particular \(K\) lies
+inside a disk of radius below \(j_{1,1}\), the fluid between the walls
+has no zeros, the exterior zeros in \(B_L\) are simple, and the field
+has no zeros on its reporting circle. The array has strictly positive
+rotated real parts on its reporting circles, hence in the fluid
+annuli as well.
+
+For any outgoing field \(w\) outside a bounded region, use the notation
+\[
+ \mathcal D(w)=(w_\infty(e),w_\infty(-e))\in\C^2
+\]
+for its two coefficients of \(r^{-1/2}\e^{\ii r}\). Green representation
+makes these continuous linear functionals of the enclosing Cauchy data.
+
+\subsection{Four real parameters}
+
+Use an additional disk of radius \(t=\exp(-1/s)\) for \(s>0\).
+For the disk centered at zero under \(P\), the two coefficients at
+\(\pm e\) are equal by reflection in the \(d\) axis. Write their
+common value as \(a(s)\). The derivative calculation of Section 4 of
+the exact-count supplement, followed by Green representation, gives
+\[
+    a(0)=0,\qquad
+    a'(0)=-\frac{\ii\pi}{2}\sqrt{\frac2\pi}\e^{-\ii\pi/4}\ne0 ,
+         \qquad a\in C^1([0,s_0]).
+\]
+Translating this isolated disk to \(y\) multiplies the two coefficients
+by the phases
+\[
+             \big(\e^{\ii(d-e)\cdot y},\e^{\ii(d+e)\cdot y}\big).
+\]
+The factors \(\e^{\ii d\cdot y}\) come from the input at the translated
+center and \(\e^{\mp\ii e\cdot y}\) from the path to the observer.
+Since \(d-e,d+e\) are linearly independent, each pair of unit complex
+numbers is attained on a translate of a full lattice in the plane.
+Finitely many such positions can be chosen with arbitrarily large
+separations from each other and the central configuration.
+
+Use the following real basis of \(\C^2\).
+\[
+       v_1=(1,1),\quad v_2=(1,-1),\quad
+       v_3=(\ii,\ii),\quad v_4=(\ii,-\ii).
+\]
+For each \(j\), use \(m\) disks with phase pair \(v_j\) and \(m\)
+with phase pair \(-v_j\), of strengths
+\[
+                  s_{j,\pm}=(B\pm u_j)/m .
+\]
+The variables are \(u=(u_1,\ldots,u_4)\in\R^4\). When all groups and
+the central configuration are treated in isolation under \(P\), their
+sum of directional coefficients is
+\[
+   F_m(u)=\mathcal D(Q(P))
+       +m\sum_{j=1}^4\big[a((B+u_j)/m)-a((B-u_j)/m)\big]v_j .
+\]
+On bounded parameter sets with \(B>\max_j|u_j|\) this converges
+in \(C^1\) as \(m\to\infty\) to the affine isomorphism
+\[
+    F_*(u)=\mathcal D(Q(P))+M u,\qquad
+                  M u=2a'(0)\sum_{j=1}^4 u_j v_j .
+\]
+Indeed continuity of \(a'\) at zero controls both the derivatives
+and the differences by integration. Let \(u_*\) be the zero of
+\(F_*\). Choose \(B>\|u_*\|+2\) first and work on the closed unit
+ball about \(u_*\). Then choose \(m\) so large that the \(C^1\) error
+is as small as needed. All the new disks have positive radius
+throughout this parameter ball and can be made arbitrarily small.
+
+\subsection{Restoring every interaction}
+
+We show that with this finite \(m\) fixed, the actual directional
+map for \(P\) is arbitrarily close to \(F_m\) in \(C^1\) as the
+separations increase. Regard the central configuration as one object
+and each of the \(8m\) new disks as another. Use the independent input
+spaces above for the first object and regular incident fields on a
+unit disk at each new center. Write \(Q_j(u,f_j)\) for their respective
+outgoing corrections in local coordinates, including the dependence
+of the new radii on \(u\). On the central object the correction is
+independent of \(u\) at fixed input. Let \(P_j\) be the translated
+restrictions of \(P\).
+
+Use Green representation on a fixed circle for each object to transfer
+its outgoing Cauchy data to the reporting disks of another. If all
+separations exceed \(T\) and \(T\) is sufficiently large, the transfer
+norms are \(O(T^{-1/2})\). The circles at the new centers can have
+radius one. The unknown returning inputs \(r_i\) satisfy
+\[
+            r_i=\sum_{j\ne i}\mathcal T_{ij} Q_j(u,P_j+r_j),
+\]
+where \(\mathcal T_{ij}\) includes taking the output data and translating
+the resulting field. All correction maps have bounded first derivatives
+on a common small neighborhood of these inputs, uniformly on the
+parameter ball. For the central object this follows by continuity at
+the base input. For the disks it follows from their \(C^1\) dependence
+in operator norm, the compact strength intervals and the unit modulus
+of all input translation phases.
+
+The right hand side at zero and its two derivative norms in \(r,u\)
+are \(O_m(T^{-1/2})\). For large \(T\) it is a contraction into a small
+fixed ball, with solution satisfying
+\[
+                 \|r\|+\|D_u r\|=O_m(T^{-1/2}).
+\]
+The derivative estimate follows by inverting the identity minus the
+derivative of this contraction. Each new disk is linear in its input
+and its strength derivative is also a bounded linear operator on
+inputs. Hence replacing \(P_j\) by \(P_j+r_j\) changes the sum of its
+two far-field coefficients by \(O_m(T^{-1/2})\) in \(C^1\) on the
+parameter ball. The central object obeys the same estimate since it
+has no direct \(u\) dependence. Translation of output coefficients
+only multiplies by phases of modulus one, independent of \(u\).
+This proves the claimed approximation for the exact directional map
+\(F(u)\).
+
+Choose \(m\), then the positions with sufficiently large \(T\), so
+that on the parameter ball
+\[
+     \|M^{-1}F(u_*)\|<1/4,\qquad
+     \sup_u\|I-M^{-1}D_uF(u)\|<1/2.
+\]
+The map \(u\mapsto u-M^{-1}F(u)\) is a contraction into that ball.
+It has an interior fixed point at which \(F=0\) and \(D_uF\) is
+invertible. The central input stays as close to \(P\) as required.
+At every new unit circle, after rotation by the conjugate of the local
+plane phase, the real part stays positive since \(\cos(1)>0\) and
+both the returns and the isolated correction on that circle are small.
+The latter is small by the choice of \(m\). Shrinking input neighborhoods
+preserves these strict properties.
+
+We have now fixed all positions. Allow the external input \(f\) to
+vary near \(P\) independently on \emph{every elementary reporting
+disk}, meaning \(B_L\) and each individual unit disk. The interaction
+equations still solve by the implicit function theorem. So does
+the equation for the two coefficients, since its derivative in \(u\)
+is invertible. Denote the combined outgoing correction by \(\mathcal Q(f)\).
+For all these inputs it satisfies
+\begin{equation}\label{eq:directions}
+               \mathcal D(\mathcal Q(f))=0 .
+\end{equation}
+All Cauchy data on a fixed circle around this entire configuration
+are bounded and Lipschitz on a small closed input ball. At each
+exterior point outside the elementary reporting disks one can also
+evaluate \(\mathcal Q(f)\) using the individual outgoing fields, with
+\(C^1\) dependence on \(f\). All estimates now concern one fixed
+finite configuration. We call it a cell.
+
+\section{A row of cells at constant spacing}
+
+Enclose the cell and its reporting disks in a disk of fixed radius
+\(S_0\). Let \(w=\mathcal Q(f)\) or
+\(w=\mathcal Q(f)-\mathcal Q(f')\). For \(|x|\le S_0\), the outgoing
+Green representation and its first far-field term give
+\[
+   w(\pm re+x)
+     =r^{-1/2}\e^{\ii r}\e^{\pm\ii e\cdot x}w_\infty(\pm e)
+                         +O(r^{-3/2})\|\operatorname{Tr} w\| ,
+\]
+where \(\operatorname{Tr}\) is the pair of Cauchy data on the enclosing
+circle with the uniform norm. To bound the remainder uniformly for
+bounded offsets, expand \(|\pm re+x-y|=r\pm e\cdot(x-y)+O_{S_0}(1/r)\)
+in the fundamental solution and its \(y\)-normal derivative on the
+circle. The leading term vanishes in both cases by \eqref{eq:directions}.
+Thus transfer to a cell a distance \(r\) along the line has size
+and Lipschitz constant at most \(C_0r^{-3/2}\).
+
+Take \(q\) translates centered at \(z_j=jDe\) for \(1\le j\le q\).
+The plane has the same expression in every translated coordinate
+system because \(d\cdot e=0\). On each elementary reporting disk of
+cell \(j\), solve for its incident field by the equations
+\begin{equation}\label{eq:chain}
+       f_j(x)=P(x)+\sum_{i\ne j}
+                  \mathcal Q(f_i)(z_j-z_i+x).
+\end{equation}
+The maximum norm of the sum and its Lipschitz constant are bounded by
+\[
+             2C_0 D^{-3/2}\sum_{l\ge1}l^{-3/2}.
+\]
+Choose \(D>4S_0\) large enough that this number is below half the
+cell input radius and below \(1/2\). This fixes \(D\) independently
+of \(q\). The contraction principle gives a solution in the interior
+of the product ball. Then
+\[
+             U(x)=P(x)+\sum_{i=1}^q\mathcal Q(f_i)(x-z_i)
+\]
+is the physical field for all \(2^q\) choices. On every elementary
+reporting disk this follows by \eqref{eq:chain} and the cell identities.
+All scattered parts are outgoing and the possible singularities are
+inside the retained material. There are \(O(q)\) components in a strip
+of constant width and length \(O(q)\).
+
+This already proves the exponential lower bound using only the
+displayed choices. The next step excludes any additional candidates,
+including those that might extend outside the strip.
+
+\section{Excluding additional candidates at linear cost}
+
+All local properties of Section 3 of the exact-count supplement hold
+on the elementary reporting disks, including the strictly positive
+rotated traces around all the small disks. Let \(O\) be the connected
+exterior of the closed elementary reporting disks. The set of zeros
+\(Z_0\) of \(U\) there is compact in \(O\), since the traces on the
+reporting circles are nonzero and \(U=P+o(1)\) at infinity. If it is
+empty, the classification lemma of the supplement already applies.
+
+Take a small open ball \(Y\Subset O\) in the strip, just beyond the
+last cell, on whose closure \(U\) has no zero. This is possible by
+unique continuation in any free open ball there. Its size may depend
+on \(q\). We add at most four common disks with centers in \(Y\).
+
+\subsection{Variation through the row of cells}
+
+The response of the whole row to independent external inputs on
+its elementary disks is \(C^1\) near the original plane. To see this,
+replace the first term of \eqref{eq:chain} by those external inputs
+and apply the implicit function theorem at the fixed point.
+All the cell equations, including \eqref{eq:directions}, are retained.
+Evaluation of the outgoing response at \(x\in O\) uses the individual
+reporting circles. Its derivative in the inputs is bounded for each
+such \(x\), locally uniformly in \(x\) also after spatial differentiation.
+
+For a center \(y\in Y\), add a disk of radius \(\exp(-1/s)\) and
+differentiate at zero strength, as in Section 4 of the exact-count
+supplement. The derivative of the total field at \(x\in O\setminus\{y\}\)
+is
+\[
+       V_y(x)=g_y(x)+E(x,y),\qquad
+       g_y(x)=-\tfrac{\ii\pi}{2}U(y)H_0^{(1)}(|x-y|).
+\]
+Indeed the new disk sees \(U\) at zero strength and its first variation
+is the displayed point source. The derivative of the row response
+applied to the restrictions of \(g_y\) to the elementary reporting
+disks gives \(E(x,y)\). The new disk and the row solve the two coupled
+equations with the same triangular derivative at zero strength as in
+the supplement. For several disks all individual variations at zero
+are unchanged.
+
+For fixed \(x\in O\) the remainder is real analytic in \(y\) throughout
+\(O\), including at \(y=x\). This follows because the input restrictions
+are real analytic in \(y\) there and the derivative of the row response
+is fixed and bounded. It is essential here that the inputs are needed
+only on the elementary disks. A center \(y\) may lie inside the large
+circle surrounding a cell. The formulas also give continuous first
+spatial derivatives in \(x\) after any fixed number of \(y\)-derivatives
+away from \(x=y\), by the individual Green representations.
+
+Consequently, for every \(x\in O\setminus\overline Y\), the numbers
+\(V_y(x)\) for \(y\in Y\) span \(\C\) over \(\R\). Otherwise analytic
+continuation of a vanishing real projection to a punctured neighborhood
+of \(x\) gives a log coefficient \(J_0(|x-y|)\ell(U(y))\) that must
+vanish to every order. The argument in the supplement gives \(\ell=0\).
+
+\subsection{Four centers suffice simultaneously}
+
+Write \(\ell_\theta(v)=\Re(\e^{-\ii\theta}v)\) and
+\(h(x,\theta,y)=\ell_\theta(V_y(x))\). At rank failure for four
+centers there must exist \(x\in O\setminus\overline Y\) and a unit
+functional \(\ell_\theta\) with
+\[
+                h(x,\theta,y_j)=0,\qquad j=1,2,3,4.
+\]
+At each such tuple, \(h(x,\theta,\cdot)\) is real analytic and
+nontrivial on the connected ball \(Y\). For each \(j\) take a
+nonvanishing partial derivative in \(y_j\) of least order there.
+The order is positive. Removing one differentiation from that
+multi-index gives a derivative \(h_j^*\) which vanishes at the tuple
+and has a nonzero gradient in its own \(y_j\).
+
+For each of the countably many choices of these four derivatives,
+the equations \(h_j^*=0\) on the open set of nonzero indicated
+gradients cut out a \(C^1\) submanifold of codimension four. The
+gradients are independent since the four center variables are disjoint.
+The ambient variables have dimension \(2+1+8=11\). Each resulting
+seven-dimensional manifold projects to a null subset of the
+eight-dimensional space \(Y^4\), by countably many locally Lipschitz
+charts. The union over the derivative choices still has measure zero.
+Thus four distinct centers may be chosen for which the parameter
+derivative has rank two at every \(x\in Z_0\).
+
+Choose disjoint small reporting disks of radii at most one about those
+centers inside \(Y\) so that a suitable real rotation of \(U\) is
+strictly positive on each closed disk. For the four independent
+strengths the bounded coupled equations and the rank just proved
+give the regular-value argument of the supplement. Explicitly, rank
+persists on a neighborhood of the compact \(Z_0\) for small parameters.
+The zero manifold over a small open box of positive strengths has
+dimension four. A regular value of its projection to the box gives
+only simple spatial zeros in that neighborhood.
+
+Outside the neighborhood, omit the interiors of the four new reporting
+disks when applying uniform convergence on compact sets. On their
+reporting circles the rotated positive real parts persist, and the
+minimum principle handles the fluid annuli. The old local strict
+conditions persist by continuity. Uniform convergence at infinity
+follows by Green representation on a circle enclosing the row and
+the four centers. Its radius, and any cutoff used to locate the base
+zeros, may depend on \(q\). Only the positions of the material components
+enter the enclosure in Theorem~\ref{thm:linear}.
+
+The classification lemma now gives the exact count. The four extra
+disks are inside the chosen ball near the end of the row. Enlarging
+the fixed constants, translating the midpoint to the origin and
+scaling lengths by \(1/k\) proves the theorem. Rotation of the initial
+construction handles arbitrary \(d\) with the same constants. \qed
+
+\end{document}

@@ -1,0 +1,1273 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[colorlinks=true,linkcolor=teal!60!black,urlcolor=teal!60!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pd}{\partial}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\Phiout}{\tfrac{\ii}{4}H_0^{(1)}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Counting the choices with one reflector\par}
+\medskip
+{\large Exact lists with \(q+1\) material components\par}
+\medskip
+{\small Research draft for verification}
+\end{center}
+
+\begin{abstract}
+For one prescribed incident plane wave, we construct a sound-soft
+far-field pattern with exactly \(2^q\) compatible obstacles, each having
+\(q+1\) connected components. One component is a common thin reflector.
+At each of \(q\) other sites there is a choice of two nested walls.
+In particular two components suffice for a list of exactly two.
+The proof uses a temporary corner in the reflector to obtain two
+independent real variations of the complex pressure. The corner is
+removed before the experiment is specified. The final boundaries are
+real analytic.
+\end{abstract}
+
+\section{What is counted}
+
+In \(\R^N\), \(N\ge2\), fix \(k>0\) and \(d\in S^{N-1}\). Let \(D\)
+range over nonempty bounded open sets with one-sided \(C^2\) boundary
+and connected exterior \(E_D=\R^N\setminus\overline D\). The material
+can be disconnected. For the incident plane \(\e^{\ii k d\cdot x}\)
+the total field \(U_D\) solves \((\Delta+k^2)U_D=0\) in \(E_D\),
+vanishes on \(\pd D\), and differs from the plane by an outgoing field.
+Let \(F_D\) be the full complex far field, the coefficient of
+\(r^{-(N-1)/2}\e^{\ii kr}\) in the scattered field along every ray.
+Write \(\calL(F)=\{D:F_D=F\}\).
+
+\begin{theorem}\label{thm:list}
+For every \(N,k,d\) as above, every integer \(q\ge1\) and every
+\(\eta>0\), there is a pattern \(F\) with precisely the list
+\[
+          \calL(F)=\left\{A\cup\bigcup_{i=1}^q D_i:
+                                   D_i\in\{K_i,W_i\}\right\}.
+\]
+The sets \(A,K_i,W_i\) are connected domains with real-analytic
+boundary, \(K_i\Subset W_i\), and \(\overline A,\overline W_1,\ldots,
+\overline W_q\) are pairwise disjoint. All \(2^q\) choices have
+connected exterior and give the same field outside the largest
+choice. The common component \(A\) lies in a slab of width less than
+\(\eta/k\) normal to \(d\). In the plane the components are Jordan
+domains, the changing components are strictly convex, and the area of
+the least choice can be made smaller than \(\eta/k^2\). For \(N\ge3\)
+the components are solids of revolution obtained from Jordan domains
+off the axis.
+\end{theorem}
+
+The count includes nonsymmetric competitors with any number of
+components and no size restriction. Section~\ref{sec:bulk} gives
+a quantitative construction with the same exact count and component
+count in a ball of radius \(C_N q/k\). The thin reflector there can
+be homeomorphic to a ball even when \(N\ge3\). The area conclusion
+above is separate.
+
+\subsection*{How to read the argument}
+
+The case \(q=1\) is the pair \(A\cup K,\ A\cup W\) from
+\emph{One thin reflector is enough}. That paper alone gives
+nonuniqueness in the plane. Here we have to exclude a different
+possibility. Even after constructing both walls, the same field
+could have other zero surfaces outside \(A\cup W\). An additional
+obstacle might use one of those surfaces. We vary the reflector and
+recompute the two walls to remove this possibility.
+
+We use the following companion texts.
+\begin{itemize}
+\item \emph{Construction} is \texttt{one\_wave\_construction.tex}.
+We use its local wall result in Section 2.
+\item \emph{Reflector} is \texttt{one\_wave\_reflector.tex}.
+It supplies a single thin component and small feedback.
+\item \emph{Exact count} is \texttt{one\_wave\_exact\_count.tex}.
+We use its Section 2 on the local zero set, and its appendix for the
+optional rough-boundary conclusion.
+\item \emph{Dimensions} is \texttt{one\_wave\_dimensions.tex}.
+Sections 2 and 3 give the outgoing orbit kernel and convergence of the
+equations at the two local walls. These are needed only for \(N\ge3\).
+\end{itemize}
+
+\section{Preparing the configuration}
+
+Set \(k=1\) and rotate so \(P=\e^{\ii s}\), with \(s\) the first
+coordinate. Use \(t\) as the second planar coordinate. A slab below
+means an interval in \(s\) times the other coordinates. All the
+following inclusions and inequalities have strict margins.
+
+\subsection{A fixed reporting region}
+
+Use \(q\) well separated closed site disks of radius \(L\).
+Section 2 of \emph{Exact count} gives an open ball of regular
+incident fields on each site with the following properties. Start
+at \((1+\ii\beta)J_1(r)\e^{\ii\theta}\), with \(\beta>0\) small,
+and first make the small regular perturbation described there to
+break the further zero circles. The map assigning the common outgoing
+correction and the two walls is real analytic on a neighborhood of
+that ball. The inner domain is contained in a disk of radius less than
+one, and we can require its area to be less than \(\eta/(3q)\).
+The open shell between the walls is zero-free. Beyond the larger
+wall and through radius \(L\) there are only simple zeros of the
+complex field and no zeros on the reporting circle. Here a simple
+zero means that the derivative of the real and imaginary parts with
+respect to the two coordinates has rank two.
+
+Use the closing argument of \emph{Reflector} on a sufficiently small
+closed ball about this perturbed target. The perturbed target is still
+a finite sum of regular Bessel modes, hence a Herglotz wave decaying at
+infinity. All separation and contraction estimates apply after reducing
+the radius of the ball. Call the common component \(A\). Choose it
+inside the interior of a smooth closed Jordan disk \(J\), both in
+a slab of width below \(\min(\pi,\eta)\) and far from all reporting
+disks. One can take a small enlargement of \(A\). Require also
+\(|A|<\eta/3\) in the planar problem. We will allow small changes of
+\(A\) in the interior of \(J\).
+
+We record invertibility, since it is important that changing \(A\)
+can be followed by solving the wall equations again. In the notation
+of \emph{Construction}, write \(C\) for the \(q\) sequences of
+outgoing coefficients in their real affine gauges, and \(p\) for the
+local regular incidents. After solving the first real equations for
+the complexified graphs, the remaining two negative Laurent projections
+and the inner real mean form the equation \(E(C,p)=0\).
+The partial derivative \(E_C\) is invertible near the reference field,
+with local solution \(C=C(p)\). With the reflector solved, the input
+is \(p_0+BC\), including all other sites and the reflections from
+\(A\). The feedback satisfies \(\|BC'(p)\|\le1/2\).
+Thus the derivative in the gauge coordinates,
+\[
+ E_C+E_pB=E_C(I-C'(p)B),\qquad
+ (I-C'B)^{-1}= I+C'(I-BC')^{-1}B ,
+\]
+is invertible. This is true also before eliminating the graphs, by
+their invertible derivative. All inequalities on the site disks
+persist for sufficiently small changes.
+
+\subsection{Passing to higher dimension}\label{sec:lift}
+
+For \(N=2\) continue directly to Section~\ref{sec:stability}.
+For \(N\ge3\) write points as \((s,\rho\omega)\) with
+\(\omega\in S^{N-2},\ \rho=T+t\). Revolve the planar domains and
+reporting regions around the axis \(\rho=0\). Take \(T\) large so
+they all stay off the axis. For invariant fields put
+\(\gamma=(N-2)/2\), \(u=(\rho/T)^\gamma U\). The meridian equation is
+\begin{equation}\label{eq:meridian}
+       \left(\Delta_{s,t}+1+\frac{\gamma(1-\gamma)}{(T+t)^2}\right)u=0.
+\end{equation}
+The gauge factor is positive. The kernel \(G_T\) of Section 2 of
+\emph{Dimensions} is the free outgoing fundamental solution integrated
+over the source orbit, multiplied by \((\rho\rho')^\gamma\).
+On fixed bounded complex coordinate sets it has the form
+\[
+     G_T(x,y)=A_T(x,y)\log((s-s')^2+(t-t')^2)+B_T(x,y),
+        \qquad A_T(y,y)=-1/(4\pi),
+\]
+with holomorphic coefficients converging with derivatives on smaller
+sets to the planar coefficients.
+
+We detail the one change in the proof of Section 3 of \emph{Dimensions}.
+There the common material was a union of circular disks. Here it
+is one thin Jordan disk of general shape. In the meridian use its
+smooth regular periodic parametrization \(\alpha\) and the trace
+operator
+\[
+  (S_T f)(u)=\int_0^{2\pi}G_T(\alpha(u),\alpha(v)) f(v)\dd v,
+   \qquad S_T:H^{-1/2}(S^1)\to H^{1/2}(S^1).
+\]
+Arclength is absorbed into the density. These operators converge
+in norm to the planar one. Indeed the logarithm on the curve is
+\(\log|2\sin((u-v)/2)|^2\) plus a smooth function, since the ratio
+of squared chord lengths is smooth and positive even on the diagonal.
+Convolution with this logarithm has nonzero-mode multipliers
+\(-2\pi/|n|\). A smooth coefficient in \(u,v\) can be expanded in its
+double Fourier series. Each modulation by frequency \(l\) costs at
+most \(C(1+|l|)^{1/2}\) in these Sobolev norms. Absolute summation
+proves the stated norm convergence.
+
+The planar operator is an isomorphism. For clarity, the diagonal
+coefficient times the convolution, with its mean multiplier replaced
+by one, is an isomorphism. The difference is compact. A smooth
+coefficient vanishing on \(u=v\) is divisible by \(\e^{\ii(u-v)}-1\)
+with smooth quotient. The product with the logarithm then has
+convolution multipliers \(O((1+|n|)^{-2})\) by differencing. Thus
+the remainder gains two derivatives apart from a smooth kernel, by
+the same modulation argument. Any element in the kernel is smooth
+by bootstrapping. Its single layer vanishes outside by exterior
+uniqueness and inside by the slab inequality
+\begin{equation}\label{eq:slab}
+        \int|\nabla f|^2\ge\frac{\pi^2}{w^2}\int|f|^2,\qquad
+        f\in H^1_0(\text{slab of width }w),\qquad w<\pi ,
+\end{equation}
+which follows by integration along the normal lines. The distributional
+equation of the layer gives zero density. Fredholm theory proves the
+claim. Consequently \(S_T\) has bounded convergent inverses for
+large \(T\). For smooth data its densities are smooth by the same
+diagonal calculation.
+
+Use the site layers on their fixed inner circles as in
+\emph{Dimensions}. All interactions with the reflector are separated.
+For example the change in the regular field on a site can be evaluated
+from its two real Cauchy traces on the reporting circle by Green
+representation with \(G_T\). This is bounded into the Laurent graph
+equations with their first derivatives. Indeed both complex position
+variables stay strictly inside radius \(L\) there, so the logarithm
+from a source on that circle splits into two convergent power series
+with geometric margins. This is also the representation used in
+Section 4 of \emph{Dimensions}. The only touching source circle is
+the site's own circle, treated in its Section 3. Thus after eliminating
+the reflector layer the wall equations converge in \(C^1\) to the
+planar system. Its invertible derivative gives a nearby solution
+with invertible derivative for every sufficiently large \(T\).
+One can use the contraction obtained by multiplying the residual
+by the inverse of the limiting derivative and subtracting from the
+identity on a small ball.
+
+As there, the real potential in \eqref{eq:meridian} preserves the
+flux identity that makes the last outer constant vanish. The
+solutions on the site collars converge with derivatives, and the
+site margins above persist. The physical fields extend to the axis
+and are outgoing after subtraction of the plane. At this stage the
+large radius \(T\) is still free. Section~\ref{sec:wedge} will
+exclude a countable set of its values.
+
+\subsection{Changing only the reflector}\label{sec:stability}
+
+In either dimension we now work at a fixed physical scale. When
+\(N\ge3\) the allowed changes of the reflector are invariant under
+rotations fixing the axis. In the plane we impose no symmetry.
+In both cases the site layers can be kept as the only outgoing
+unknowns other than the reflector response. For fixed coordinates
+\(C\), let \(v_C\) be their physical sum, and write
+\begin{equation}\label{eq:total}
+               U(C,A)= P+v_C+\calB_A(P+v_C).
+\end{equation}
+Here \(\calB_A f\) denotes the outgoing field with trace \(-f\)
+on the common component. We use only real Cauchy traces at the
+reporting circles for any changes coming from \(A\). The complex
+graph equations act on those data by bounded operators as in
+Section~\ref{sec:lift}, or by ordinary planar Green representation
+when \(N=2\).
+
+We justify three stability facts to be used with \eqref{eq:total}.
+A small Lipschitz graph change with small \(W^{1,\infty}\) norm
+preserves the solution, with recomputed sites and invertible
+derivative. Smooth finite-parameter variations on smooth open
+patches give \(C^1\) dependence. Finally a corner can be rounded
+by uniformly bi-Lipschitz changes supported on shrinking neighborhoods,
+giving convergence on every compact set away from the changed wall.
+
+On a fixed large ball use the exact outgoing
+boundary operator \(\Lambda\) and the subspace of \(H^1\) on the
+fluid side with zero Dirichlet data on the obstacle. The form is
+\[
+   a(u,v)=\int(\nabla u\cdot\nabla\bar v-u\bar v)
+                  -\langle \Lambda u,v\rangle_{\text{outer sphere}} .
+\]
+The outgoing operator \(\Lambda\) has nonpositive real part.
+Its degree \(l\) multiplier at radius \(b\) is the logarithmic
+derivative of \(r^{-(N-2)/2}H_{l+(N-2)/2}^{(1)}(r)\) there.
+For integer orders use Nicholson's modulus formula. For half-integer
+orders the same formula holds, or one can use the positive polynomial
+in \(1/r^2\) for \(r|H_{l+1/2}^{(1)}(r)|^2\). The multipliers grow
+at most linearly by the large-order asymptotics. Hence addition of a
+large fixed multiple of the \(L^2\) form gives coercivity. Compact
+embedding and outgoing uniqueness give a bounded inverse. The
+inhomogeneous Dirichlet data in \eqref{eq:total} can be lifted by
+\(-\chi(P+v_C)\) with a fixed cutoff \(\chi=1\) near all the
+changed walls and zero outside the interior of \(J\). In particular
+the new forcing is supported away from the changes.
+
+A change of variables \(F\) equal to the identity outside this
+neighborhood replaces the principal coefficient by
+\(|\det DF|(DF)^{-1}(DF)^{-t}\) and the mass coefficient by
+\(|\det DF|\). A small \(W^{1,\infty}\) perturbation of the identity
+is small in form norm. Smooth parameter dependence gives that same
+dependence in form norm. In the rounding limit the coefficients
+are uniformly bounded and elliptic and converge almost everywhere
+to the original ones. If the inverse bounds were unbounded, unit
+solutions with loads tending to zero would have a weak \(H^1\) and
+strong \(L^2\) limit solving the homogeneous problem, by dominated
+convergence on fixed test functions. The limit is zero, contradicting
+uniform coercivity after the mass shift. For each fixed load, applying
+the inverse to the difference of the forms on the limiting solution
+now gives strong \(H^1\) convergence. This is uniform for compact
+sets of loads. The lifted forcings for a bounded set of \(C\)'s
+are relatively compact by separation from the site sources and
+interior derivative bounds. Interior estimates give convergence
+in the two real reporting traces, in operator norm for the linear
+part in \(C\).
+
+These results imply the corresponding \(C^1\) convergence in the
+site unknowns. The invertible coupled derivative therefore permits
+recomputation of the walls in all three assertions. On compact
+subsets of the common fluid away from the sources we have convergence
+of the physical fields with derivatives. Beyond a large fixed sphere,
+Green representation gives uniform convergence of the outgoing
+differences up to infinity.
+
+\section{A local test at an auxiliary corner}\label{sec:wedge}
+
+The following lemma is used only at an intermediate reflector. The
+angle will be chosen arbitrarily close to a straight angle, and the
+two rays are straight in the actual meridian coordinates. We include
+the details of the corner expansion since a formal matching of
+powers would leave a question of completeness.
+
+\begin{lemma}\label{lem:rigid}
+Take a sector of opening \(\pi/\nu\), where \(\nu\) is a positive
+quadratic irrational near one. Let \(u,v\) be finite-energy complex
+solutions in a neighborhood of the tip, zero on both rays, of
+\[
+                 (\Delta+Q)f=0,\qquad
+ Q=1\quad\text{or}\quad Q=1+c_0/(T+t_*+\xi_1)^2 .
+\]
+Here \(c_0,t_*\) and the direction of the Cartesian coordinate
+\(\xi_1\) through the tip are fixed and real. For the second
+potential exclude a countable set of sufficiently large positive
+\(T\). Suppose \(\Re u,\Im u\) are linearly independent on every
+open subregion. If on one face near the tip
+\begin{equation}\label{eq:prod}
+                 \Re\big((\pd_n u)(\pd_n v)\big)=0 ,
+\end{equation}
+then locally \(v=\ii c\bar u\) for a real constant \(c\).
+The exceptional set is independent of the solutions.
+\end{lemma}
+
+The choice of angle has content. In the half-plane \(y>0\) the fields
+\[
+ u=(1+\ii x)\sin y,\qquad
+ v=(x^2+\ii x)\sin y+y\cos y-\sin y
+\]
+solve the constant-coefficient equation and vanish on \(y=0\).
+They satisfy \(\pd_y v=\ii x\,\overline{\pd_y u}\) there.
+The factor varies with \(x\), and the conclusion fails.
+
+\subsection{Convergent corner modes}
+
+Use polar coordinates \(r,\theta\) about the tip,
+\(0<\theta<\pi/\nu\), with the tested ray at zero. Write
+\[
+         Q=\sum_{j\ge0}r^j q_j(\theta),\qquad
+          \|q_j\|_\infty\le A B^j.
+\]
+The bound can be uniform on a complex disk of small
+\(z=(T+t_*)^{-1}\) about zero, since the second potential equals
+\(1+c_0z^2/(1+zr\cos(\theta-\theta_*))^2\) for a fixed angle
+\(\theta_*\). At \(z=0\) it equals the planar potential one.
+
+Put \(d_m=m\nu\), \(e_m=\sin(d_m\theta)\), \(m\ge1\).
+Construct the real modes for real \(z\)
+\begin{equation}\label{eq:basis}
+  P_m=r^{d_m}\sum_{l\ge0}r^l p_{m,l}(\theta),\qquad
+  p_{m,0}=e_m,\quad p_{m,1}=0 ,
+\end{equation}
+where the higher coefficients have Dirichlet endpoints and satisfy
+\[
+       p_{m,l}=R_{m,l}\sum_{j=0}^{l-2}q_j p_{m,l-2-j},
+   \qquad R_{m,l}=\left(-\pd_\theta^2-(d_m+l)^2\right)^{-1}.
+\]
+For \(l\ge1\) the resolvent exists and
+\begin{equation}\label{eq:div}
+   \|R_{m,l}\|_{2\to2}\le C\frac{l}{m+l},\qquad
+   \|\pd_\theta R_{m,l}\|_{2\to2}\le C l .
+\end{equation}
+In the sine basis the divisors factor as
+\((n\nu-d_m-l)(n\nu+d_m+l)\). We have
+\(|s\nu-l|\ge c/l\) for all integral \(s\) and \(l\ge1\).
+It suffices to consider \(s>0\) comparable to \(l\). Substituting
+\(l/s\) into an integral quadratic polynomial with root \(\nu\)
+gives a nonzero rational of magnitude at least \(s^{-2}\), and
+the polynomial has bounded derivative near \(\nu\).
+This proves \eqref{eq:div} including the derivative estimate, since
+the derivative contributes a factor \(n\nu\) in norm.
+
+First use \(l/(m+l)\le1\) in induction to obtain
+\(\|p_{m,l}\|_2\le C K^l\) for \(K\) large. Indeed the convolution
+costs \(A K^{l-2}\sum_{j\ge0}(B/K)^j\) times the induction constant.
+Then use both bounds of \eqref{eq:div} and the coefficient equation
+once more. For \(l\ge2\),
+\begin{align}
+ \|p_{m,l}\|_2&\le C l K^l/(m+l),\nonumber\\
+ \|p'_{m,l}\|_2&\le C lK^l,\qquad
+ \|p''_{m,l}\|_2\le C l(m+l)K^l . \label{eq:coeff}
+\end{align}
+This proves convergence on a small sector, with the required
+derivatives away from the tip, and bounds the face derivatives
+by one-dimensional Sobolev embedding. Each coefficient is polynomial
+in \(z\) since the recursion is finite at every order.
+
+These modes give every finite-energy Dirichlet solution. To see
+this, choose a small radius \(R\) where the solution's angular
+trace belongs to \(H^1_0(0,\pi/\nu)\). Almost every radius works by
+slicing and the ray traces. The map
+\[
+            e_m\longmapsto R^{-d_m}P_m(R,\cdot)
+\]
+on that space is within \(O(R^2)\) of the identity in operator norm.
+Indeed each unnormalized basis vector changes in \(H^1\) norm by
+at most \(C R^2\) by \eqref{eq:coeff}. The normalized columns are
+therefore bounded by \(C R^2/m\), which is square summable. Inverting
+the map gives the prescribed trace by a series
+\(\sum_m a_m R^{-d_m}P_m\), with \(\sum m^2|a_m|^2<\infty\).
+Its leading harmonics have orthogonal Dirichlet energies proportional
+to \(m|a_m|^2\). For each remaining column the energy norm is bounded
+by \(CR^2\), since \(r\pd_r\) multiplies the \(l\)-th term by
+\(d_m+l\), canceled by the first bound of \eqref{eq:coeff}, and
+the angular derivative has the second bound. Integration uses
+\(\int_0^R (r/R)^{2d_m}r^{2l}\dd r/r=R^{2l}/(2d_m+2l)\).
+As \(\sum |a_m|<\infty\), the series converges in \(H^1\).
+It is the required solution by the Dirichlet energy inequality on
+a sufficiently small sector, whose first eigenvalue exceeds
+\(\|Q\|_\infty\) by scaling.
+
+\subsection{Identifying the products}
+
+Expand \(u=\sum u_m P_m\), \(v=\sum v_m P_m\), absorbing the powers
+of \(R\) into the coefficients. Using the sector's outward normal
+on the ray at zero,
+\(-r\pd_nP_m=\pd_\theta P_m\). On smaller radii the series for the
+products converge absolutely by \eqref{eq:coeff}, the trace bound on
+\(a_m\), and geometric decay of \((r/R)^{d_m}\).
+In \(r^2\) times \eqref{eq:prod}, the powers are
+\((m+n)\nu+l\), with \(l\) a nonnegative integer. Irrationality
+separates different sums \(m+n\). These exponents are locally finite,
+so coefficients are determined successively by taking the lowest
+power and passing to \(r=0\).
+
+Fix \(m+n=p\). There are \(d=\lfloor p/2\rfloor\) unordered pairs.
+For the planar potential write \(\alpha=m\nu,\ \beta=n\nu\),
+\(s=\alpha+\beta\), and
+\[
+       f_\alpha(x)=\sum_{k\ge0}\frac{(-x/4)^k}{k!(1+\alpha)_k}.
+\]
+Here \((b)_k=b(b+1)\cdots(b+k-1)\) and \((b)_0=1\).
+Separation gives \(\pd_\theta P_m(r,0)=\alpha r^\alpha f_\alpha(r^2)\).
+The coefficient of \(x^k\) in \(f_\alpha f_\beta\) is
+\begin{equation}\label{eq:vander}
+   \frac{(-1/4)^k(s+k+1)_k}
+        {k!\prod_{j=1}^k(\alpha\beta+js+j^2)} .
+\end{equation}
+Indeed multiplying the convolution by
+\((1+\alpha)_k(1+\beta)_k\) and removing \((-1/4)^k\) leaves
+\[
+  \sum_{l=0}^k\binom{\alpha+k}{k-l}\binom{\beta+k}{l}
+   =\binom{s+2k}{k}
+\]
+by the binomial series.
+
+Use the \(d\) rows with shifts \(0,2,\ldots,2d-2\).
+Remove the nonzero row and column factors of \eqref{eq:vander}.
+For a column \(x=\alpha\beta\) multiply by
+\(\prod_{j=1}^{d-1}(x+js+j^2)\). The rows are now evaluations of
+monic polynomials of successive degrees \(d-1,d-2,\ldots,0\).
+The \(d\) values of \(x\) are distinct because the sum is fixed.
+The matrix is invertible.
+
+For the second potential use the very same shifts, with the full
+product coefficients from \eqref{eq:basis}, including the products
+of odd terms. For each \(p\) the determinant is polynomial in \(z\)
+and takes the nonzero value just computed at zero. Excluding its
+roots for all \(p\) removes at most countably many \(T\).
+For either potential, \eqref{eq:prod} therefore implies
+\[
+                     \Re(u_m v_n+u_n v_m)=0\qquad(m,n\ge1).
+\]
+In particular \(\Re(u_m v_m)=0\).
+
+Identify \(\C\) with its real Euclidean plane. The \(u_m\) span this
+plane, since the modes are real and the two phases of \(u\) are
+independent. Choose two basis coefficients. The real linear map
+taking those coefficients to the corresponding \(\bar v_m\)'s
+is skew-symmetric by the last identities. Pairing any other index
+with both basis indices forces \(\bar v_m\) to be the same map
+applied to \(u_m\). Such a map is multiplication by a real multiple
+of \(\ii\). Conjugating proves Lemma~\ref{lem:rigid}. \qed
+
+\section{Changing the pressure while keeping both walls}
+
+\subsection{Choosing the tip before the angle}
+
+Fix a point of the smooth planar reflector profile and use it as
+the intended tip. Fix a sequence of positive quadratic irrationals
+\(\nu_j\to1\) with \(\nu_j\ne1\), using a wedge bisector normal
+to the original tangent. The location and ray orientations for each
+\(j\) are fixed in the meridian coordinates. For \(N\ge3\), apply
+Lemma~\ref{lem:rigid} with \(t_*\) the tip's second coordinate,
+\(c_0=\gamma(1-\gamma)\), and discard the countable union of
+exceptional radii for all \(j\). Fix a sufficiently large remaining
+\(T\) in Section~\ref{sec:lift}. For \(N=2\) no exclusions are needed.
+
+In tangent coordinates with the original wall \(y=g(x)\),
+\(g(0)=g'(0)=0\), replace it near zero by the two lines \(y=b|x|\)
+giving fluid angle \(\pi/\nu_j\), choosing the sign of \(b\) to
+match the fluid side. Interpolate with a smooth cutoff at distance
+\(\delta\). The change has \(W^{1,\infty}\) norm \(O(|b|+\delta)\)
+and can be extended in a local box by a vertical cutoff. The same
+construction in meridian coordinates lifts to a rotation-invariant
+change off the axis. Choose \(j\) large enough and \(\delta\) small
+enough to use Section~\ref{sec:stability} and preserve all margins.
+Solve the site equations again. The provisional reflector, still
+denoted by \(A\), has one corner in its profile and is smooth away
+from that point.
+
+\subsection{The pressure derivative includes the moving sites}
+
+For \(N=2\) let \(O\) be the plane outside \(\overline A\) and
+the closed reporting disks. For \(N\ge3\) use the corresponding
+open meridian half-plane \(\rho>0\) with those closed sections
+removed, and also consider observation points on the axis. In both
+cases \(O\) is connected, and removing an additional point leaves
+it connected. We use \(X\) for a physical observation point with
+these coordinates.
+
+\begin{lemma}\label{lem:rank}
+At every such \(X\) the real derivatives of the recomputed field
+\(U(X)\), under smooth real normal displacements supported compactly
+in the open straight face of the corner, span \(\C\). In higher
+dimension displacements are invariant under the rotations about
+the axis.
+\end{lemma}
+
+\begin{proof}
+Take the normal \(n\) pointing into the fluid. For an allowed
+displacement \(h n\), first hold the site coefficients \(C\) fixed
+in \eqref{eq:total}. Its Eulerian derivative \(q_h\) is the outgoing
+solution in \(E_A\) with trace \(-h\pd_n U\) on that face and zero
+elsewhere. Indeed the variational pullback gives a derivative in
+\(H^1\), and subtracting the transport term gives the derivative
+at fixed positions. The deformation is supported in a smooth portion
+of the wall, with smooth physical field there, so this subtraction
+is in \(H^1\) locally and gives the stated trace. Differentiation
+away from the wall gives the homogeneous equation. The site sources
+are fixed in this differentiation and cancel, so \(q_h\) extends
+through their entire reporting regions.
+
+Write \(\operatorname{Tr} q_h\) for the two real-circle Cauchy
+traces at every reporting circle, using complex field values and
+normal derivatives. They may be taken on the meridian sections
+in higher dimension, with smooth gauge factors absorbed into the
+trace maps. Differentiating the coupled system and applying the
+inverse from Section~\ref{sec:stability} shows that the full
+pressure derivative has the form
+\begin{equation}\label{eq:derivative}
+             \dot U_h(X)=q_h(X)+L_X(\operatorname{Tr}q_h),
+\end{equation}
+where \(L_X\) is a bounded real linear map to \(\C\) for the
+supremum norms on the trace pairs. In fact the derivative of the
+residual at fixed site variables uses only the incoming
+\(q_h\) at the sites. Green representation on the reporting circles
+bounds this term in the graph equations by those traces. The inverse
+gives the derivative of all the site variables. Evaluation of the
+response to those variables at \(X\) is bounded by separation, and
+includes the additional reflection in \(A\). This proves
+\eqref{eq:derivative} without assuming complex linearity of the
+wall equations.
+
+Suppose that \(\Re(\lambda\dot U_h(X))=0\) for every \(h\)
+and some nonzero \(\lambda\in\C\). A bounded real functional
+\(L\) on a complex space is the real part of the complex linear
+functional \(f\mapsto L(f)-\ii L(\ii f)\). Apply this to the
+second term after multiplying by \(\lambda\), using its real part.
+One may first extend the real functional to the whole product
+of continuous trace spaces by Hahn--Banach. By the representation
+of bounded functionals on continuous functions we have
+\begin{equation}\label{eq:annihilate}
+  0=\Re\left(\lambda q_h(X)
+          +\int q_h(Z)\dd\mu_0(Z)
+          +\int \pd_{n_Z}q_h(Z)\dd\mu_1(Z)\right)
+\end{equation}
+with finite complex measures carried by the reporting circles. In
+higher dimension distribute each point mass kernel uniformly over
+its rotational orbit, and rotate the reporting normal with it.
+This does not change the integrals for invariant \(q_h\). Use the
+same probability average on the orbit of \(X\), denoted \(\delta_X^o\),
+which for a point on the axis or in dimension two is simply a unit
+point mass.
+
+Let \(\mathcal G_A(Z,Y)\) be the outgoing Dirichlet Green function
+of \(E_A\) for \(-\Delta-1\). It is the free fundamental solution
+plus the outgoing correction of its wall values. It is symmetric
+without conjugation by Green's second identity, since the two
+outgoing terms cancel at infinity. In the variable \(Y\) form
+\begin{equation}\label{eq:adjoint}
+   V(Y)=\lambda\int\mathcal G_A(Z,Y)\dd\delta_X^o(Z)
+      +\int\mathcal G_A(Z,Y)\dd\mu_0(Z)
+      +\int\pd_{n_Z}\mathcal G_A(Z,Y)\dd\mu_1(Z).
+\end{equation}
+This field has finite energy near the corner and zero trace there.
+Indeed the source sets are separated from the reflector, the free
+terms and their source derivatives are smooth on its neighborhood,
+and its exterior response is bounded in local \(H^1\) by the form
+estimate. On compact subsets of the open face the normal derivatives
+can be taken through the integrals by local boundary regularity.
+Green representation for \(q_h\) now turns \eqref{eq:annihilate}
+into
+\[
+         \int_{\text{face}} h\,\Re\big((\pd_n U)(\pd_n V)\big)
+                                                        \dd S=0 .
+\]
+The overall normal sign is immaterial. In higher dimension the
+surface element gives a positive angular factor times
+\(\rho^{N-2}\) on the open face. Both functions are invariant,
+so the pointwise real product vanishes there. Gauging both fields
+multiplies the product by a positive factor because their traces
+vanish.
+
+The two real phases of the total \(U\) are independent on every
+open patch of fluid near the tip. Otherwise a real combination
+would vanish in the connected exterior of the largest choice by
+unique continuation. The plane takes phases \(1,\ii\) along
+sequences at infinity where the scattered part tends to zero.
+The same independence holds after gauging.
+Lemma~\ref{lem:rigid} yields \(V=\ii c\bar U\) near the tip and
+then by unique continuation through \(O\) away from the observation
+orbit. This is impossible. The last two terms of \eqref{eq:adjoint}
+are regular near \(X\), whereas the first has a nonzero logarithmic
+singularity in the plane and also off the axis in the meridian,
+by the local logarithm of \(G_T\). All gauge and orbit-normalization
+factors there are nonzero. At a point of the axis the first term
+has the free \(N\)-dimensional point singularity of order
+\(|X-Y|^{2-N}\), which can be approached from \(\rho>0\).
+The physical field \(U\) is smooth there. This contradiction proves
+the lemma.
+\end{proof}
+
+\section{Removing the corner and ruling out every other obstacle}
+
+\subsection{A finite choice of displacements}
+
+Keep the fixed closed neighborhood \(J\) of the reflector within
+its narrow slab. Use the same symbol for its rotation when needed.
+Work in the exterior, including the boundary, of this neighborhood
+and of the closed site reporting regions, in a large ball. In the
+meridian include the axis. Replace the ball by a larger one if
+necessary so \(|U|>3/4\) outside it. Call this compact set of
+observation coordinates \(K_0\). All these points stay away from
+the provisional reflector and site sources. On the reporting
+circles there are no zeros.
+
+The zeros in \(K_0\) form a compact set. If this set is nonempty,
+Lemma~\ref{lem:rank} and compactness provide finitely many real
+displacements whose parameter derivatives have rank two near every
+one of its points. Use their finite linear combination with small
+real coefficients as parameters. There is also room to enlarge
+the observation neighborhoods slightly at the artificial boundaries
+of \(K_0\). The rank persists for small parameters by \(C^1\)
+dependence. On the compact complement no new zeros occur, by
+uniform convergence. The joint zero set off axis is a \(C^1\)
+manifold of dimension equal to the number of parameters. Project
+onto the parameters. A regular value makes the spatial derivative
+in the two meridian coordinates invertible at every zero, since
+the derivative in parameters surjects onto \(\R^2\). On the axis
+the joint zero set has dimension one less than the number of
+parameters. Its projection has measure zero. Sard's theorem in
+these dimensions needs only \(C^1\). Thus a single arbitrarily
+small choice makes all zeros in \(K_0\) simple in the two spatial
+coordinates and eliminates all zeros there on the axis. If the
+original compact zero set was empty, take no displacements.
+
+Every selected displacement is supported away from the tip. Round
+that tip within neighborhoods shrinking to it. In the local graph
+replace \(b|x|\) by \(b\delta\,g(x/\delta)\) for a fixed smooth
+\(g\) equal to \(|x|\) outside \([-1,1]\). These changes extend by
+vertical cutoffs in boxes of size \(O(\delta)\) to uniformly
+bi-Lipschitz maps, using the smallness of \(|b|\). Apply
+Section~\ref{sec:stability}. For sufficiently small \(\delta>0\)
+the recomputed fields retain every stated property on \(K_0\),
+by compactness and \(C^1\) convergence there. Finally approximate
+the entire smooth reflector profile by a real-analytic Jordan
+embedding in \(C^2\) and solve again. The same open conditions
+persist, including all site margins. Uniform exterior control follows
+from Green representation on a fixed enclosing sphere. We keep the
+reflector in the interior of \(J\) and preserve the planar area
+bound. This gives actual real-analytic components in every dimension.
+
+\subsection{The thin slab eliminates any uncontrolled chamber}
+
+Let
+\[
+            D_-=A\cup\bigcup_i K_i,\qquad
+            D_+=A\cup\bigcup_i W_i .
+\]
+For every binary choice the common field on \(E_{D_-}\), restricted
+to the chosen exterior, is an exact solution by the wall equations,
+the inner sources lying inside both choices. The exteriors are path
+connected. In the plane one can detour around disjoint closed Jordan
+disks. In higher dimensions take the product of the meridian exterior
+off the axis with the connected sphere \(S^{N-2}\), then adjoin
+the axis.
+
+We show that \(\{U\ne0\}\cap E_{D_+}\) is path connected. Outside
+\(J\) all zeros there are simple in the two coordinates and none
+are on the axis. This uses the site conclusions inside the reporting
+regions and the construction on \(K_0\) elsewhere. Removing a
+relatively closed discrete set from a connected planar open region
+preserves path connectedness, by slightly detouring a compact path.
+The product description and the nonvanishing axis give the same
+conclusion for the physical region outside \(J\) in higher dimension.
+Every nonzero point on its artificial boundary can be joined to
+that region locally.
+
+Any further component of the nonzero set must lie inside \(J\).
+On it the field is nonzero and vanishes on the boundary, either
+by continuity or by the Dirichlet condition. The real and imaginary
+parts restricted to the component belong to \(H^1_0\) there. For a
+real part \(f\), truncate to
+\((f-\epsilon)_+-(-f-\epsilon)_+\), which has compact support
+there and converges in \(H^1\). Testing the equation by the
+restriction gives equality of the Dirichlet energy and squared
+\(L^2\) norm. Extension by zero to the slab of \(J\) contradicts
+\eqref{eq:slab}. Hence there is no further component. This is why
+no assertion about simple zeros arbitrarily close to the rounded
+reflector is needed.
+
+\subsection{Classifying an arbitrary rival}
+
+Let \(D\) have the same data. Write \(G_\pm\) for the unbounded
+component of \(E_D\cap E_{D_\pm}\). Rellich's lemma and unique
+continuation give equality of the total fields there. A point of
+\(\pd G_\pm\) inside \(E_{D_\pm}\) must lie on \(\pd D\) and
+therefore has zero reference field. Indeed a small ball in both
+exteriors meeting \(G_\pm\) belongs to it.
+
+The connected nonzero region of \(E_{D_+}\) meets infinity and
+cannot leave \(G_+\). It is dense by unique continuation.
+Consequently \(\overline D\subset\overline{D_+}\), using that
+\(D\) is open. Then \(E_{D_+}\subset G_-\).
+Each connected zero-free shell \(W_i\setminus\overline K_i\)
+lies entirely in \(G_-\) or is missed entirely. In the first case
+there is no rival material in the shell. In the second, every point
+of \(\pd W_i\) lies in \(\overline D\), since an open ball around
+a missing point would connect the shell to \(E_{D_+}\) within the
+common exterior of \(D,D_-\). Connectedness of \(E_D\) now forces
+\(\overline W_i\subset\overline D\).
+
+Let \(D_0\) be the resulting choice, using \(K_i\) in the first case
+and \(W_i\) in the second. We have \(\overline D\subset\overline D_0\)
+and any open missing material is confined to \(A\) or one of the
+inner components. If \(D\ne D_0\), regularity gives a nonempty
+connected component \(V\) of \(D_0\setminus\overline D\).
+The rival field vanishes on its boundary by its own trace and
+equality from \(E_{D_0}\). It is nonzero on some open subset by
+unique continuation in \(E_D\). Truncation as above gives a nonzero
+Dirichlet mode of energy one. This contradicts \eqref{eq:slab},
+since \(A\) lies in the narrow slab and the projection of each
+inner component onto the \(s\)-axis has width less than two, also
+after revolution. Thus \(D=D_0\). Rotation and
+rescaling give Theorem~\ref{thm:list}. \qed
+
+\subsection*{Rough solid competitors}
+
+The appendix of \emph{Exact count} proves a stronger classification
+using only the following inputs. The largest exterior has a connected
+nonzero set, the shells are connected and zero-free, and all common
+and inner components are individually in slabs of width less than
+\(\pi/k\). We have just verified these hypotheses. In particular
+the same list, after taking closures, holds among compact material
+sets \(D=\overline{\operatorname{int}D}\) with connected exterior
+admitting the variational sound-soft field. Here each compact
+cutoff of the zero extended field is in \(H^1_0(\R^N\setminus D)\),
+and the equation and radiation condition hold in the exterior.
+For general compact sets the possible additional zero sets and
+sets of zero capacity must be treated as in that appendix.
+
+\clearpage
+\section{One reflector and a linear enclosure}\label{sec:bulk}
+
+\begin{theorem}\label{thm:linear}
+For each \(N\ge2\) there is a finite \(C_N\) such that for
+every prescribed \(k>0,\ d\in S^{N-1}\) and every \(q\ge1\) there is
+a pattern \(F\) whose full list consists of exactly \(2^q\) candidates,
+\[
+   \calL(F)=\left\{A\cup\bigcup_{i=1}^q D_i:
+                       D_i\in\{K_i,W_i\}\right\},\qquad K_i\Subset W_i .
+\]
+Each has \(q+1\) connected real-analytic components with disjoint
+closures, all lying in one ball of radius \(C_N q/k\).
+The common component can be diffeomorphic to a ball and of arbitrarily
+small volume. The varying components are Jordan domains for \(N=2\)
+and solids of revolution with strictly convex meridian sections
+off the axis for \(N\ge3\). The count also holds for regular closed
+variational competitors.
+\end{theorem}
+
+The assertion about volume is for the common reflector alone.
+One can require any fixed smaller upper bound on its scaled thickness,
+allowing the enclosure constant to depend on that bound.
+
+The difficulty here is uniformity in \(q\). A separate construction
+of the reflector from an incident target with \(q\) terms can lose
+all control of the required distance. Instead we place identical
+ripples along a single screen. The flat Dirichlet plane cancels the
+leading interaction between separated sites by the method of images.
+The finite screen must be long enough for the error of truncating
+that plane to remain small after summation over all sites. We give
+both estimates below.
+
+\subsection{A row of sites and a finite screen}
+
+Normalize to \(k=1\) and write the incident plane as
+\(P=\e^{-\ii y}\), taking \(s=-y\) in the earlier coordinates.
+Write the tangential coordinate as \(x\in\R^n\), \(n=N-1\).
+For \(n\ge2\) use invariant fields and set \(\rho=|x|\) and
+\(\gamma=(n-1)/2\). For \(n=1\), take the signed coordinate
+\(\rho=x\), \(\gamma=0\) and impose no symmetry. Thus there is
+one site at each positive position in the planar construction.
+
+Take a spacing \(D\) and set
+\[
+      T_i=(q+i)D\quad (1\le i\le q),\qquad S=5qD,\qquad
+             \Sigma_S=\{(x,0): |x|\le S\}.
+\]
+A cell means a fixed bounded rectangle of the two coordinates
+\((\rho-T_i,y)\). We can enlarge these rectangles by any fixed
+margin before choosing \(D\). Their sizes include the central site,
+its reporting circles, and the ripple used for that site, all fixed
+independently of \(q,D\). For an invariant field \(U\), measure
+the field in cell \(i\) by \(u_i=(\rho/T_i)^\gamma U\) in ordinary
+two-variable norms. Use the same convention for sources. In particular
+a unit cell \(L^2\) source has physical \(L^2\) norm bounded by
+\(C T_i^\gamma\). Constants below can depend on \(N\) and on
+the fixed cell dimensions.
+
+Let \(R_S\) be the outgoing resolvent of \(-\Delta-1\) with the
+Dirichlet screen \(\Sigma_S\), and \(R_\infty\) the two-sided flat
+Dirichlet plane resolvent. Use piecewise \(H^2\) up to \(y=0\).
+The screen edge stays outside all the enlarged cells.
+
+\begin{lemma}\label{lem:bulk}
+For sufficiently large \(D\), uniformly in \(q\), the following
+estimates hold.
+\begin{enumerate}
+\item From a cell \(i\) to a distinct cell \(j\), the
+\(L^2\to H^2\) bound for \(R_\infty\) is
+\(C(|i-j|D)^{-3/2}\). In each diagonal cell the operator converges
+to the two-dimensional flat Dirichlet resolvent as \(D\to\infty\).
+\item From any cell to any cell the \(L^2\to H^2\) bound for
+\(R_S-R_\infty\) is \(C S^{-3/2}\).
+\item In every cell the plane-wave total field for the flat
+screen differs from the one for the infinite plane by at most
+\(C S^{-1/4}\) in the cell norm \(H^2\).
+\end{enumerate}
+\end{lemma}
+
+\subsection{Direct and reflected paths}
+
+For \(N=2\) the kernel on one side of the plane is the difference
+of the direct and reflected free kernels. For fixed bounded heights
+and large horizontal separation \(a\), the two squared distances
+differ by a bounded amount. Differentiating the free kernel in
+squared distance gives a bound \(O(a^{-3/2})\).
+
+For \(N\ge3\) we need this same estimate after averaging over
+orbits. The free kernel \(\Phi_N\) at squared distance satisfies
+\(\Phi_N'(w)=-\pi\Phi_{N+2}(w)\), by the Hankel recurrence.
+For radial positions \(\rho,\rho'>0\), include a squared height
+difference \(u\ge0\), and define
+\[
+     a=\sqrt{(\rho-\rho')^2+u},\quad
+     b=\sqrt{(\rho+\rho')^2+u},\quad p=(N-4)/2 .
+\]
+When \(a\ge1\) we claim the uniform estimate
+\begin{equation}\label{eq:derorbit}
+  (\rho\rho')^\gamma
+  \left|\int_{S^{N-2}}
+    \Phi_{N+2}\big(|\rho e-\rho'\omega|^2+u\big)\dd\omega\right|
+                           \le C_N a^{-3/2},
+\end{equation}
+where \(e\) is a unit radial direction. To prove this, the angular
+change to path length \(r\) gives the integral, including the powers
+of the two radii, as
+\[
+ |S^{N-3}|\int_a^b
+ \left(\frac{(r^2-a^2)(b^2-r^2)}{b^2-a^2}\right)^p
+                  r\,\Phi_{N+2}(r^2)\dd r .
+\]
+Split smoothly into \(r-a\le2(b-a)/3\) and
+\(b-r\le2(b-a)/3\). On the first part put \(l=r-a\), and on the
+second put \(l=b-r\). On either part the quantity in parentheses
+is comparable to \(lr\). Indeed in its four linear factors the
+opposite endpoint difference divided by \(b-a\) stays bounded
+above and below, and \((r+a)(r+b)/(b+a)\) is comparable to \(r\).
+The derivatives of order \(m\) of each factor raised to power \(p\)
+cost at most \(C_m l^{-m}\) relative to its size.
+Fixed-order Hankel asymptotics give
+\[
+    r\,\Phi_{N+2}(r^2)=\e^{\ii r}r^{-(N-1)/2}h(r),\qquad
+           |h^{(m)}(r)|\le C_m r^{-m},\quad r\ge1 .
+\]
+For the derivative bounds apply Cauchy estimates to the normalized
+Hankel function on disks of radius \(r/2\) using its asymptotic
+in a closed sector about the positive ray.
+
+Thus the amplitude after removing \(\e^{\ii r}\) is bounded by
+\(C l^p r^{-3/2}\), with the same derivative costs in \(l\),
+including the smooth partition. On \(l\le1\) this is integrable
+since \(p>-1\). On dyadic ranges \(l\asymp L\ge1\) take a smooth
+dyadic partition, integrate by parts \(m>p+1\) times, and bound
+each integral by \(C_m a^{-3/2}L^{p+1-m}\). The sum proves
+\eqref{eq:derorbit}, including \(N=3\).
+
+Within one half-space the transfer kernel in the gauges is the
+difference of the two orbit kernels for heights \(y'\) and \(-y'\),
+times \((T_i/T_j)^\gamma\) for transfer from \(i\) to \(j\).
+This factor is bounded by \(2^\gamma\). The change of squared
+distance has magnitude \(4|yy'|\), so integration
+of \eqref{eq:derorbit} gives the asserted off-diagonal decay
+in each enlarged cell. Across the plane the transfer is zero.
+In a diagonal cell, Section~\ref{sec:lift} gives convergence of the
+direct and image kernels in local \(L^2\) of both variables since
+their logarithmic singularities are square integrable. This gives
+the diagonal operator limit in \(L^2\). For \(n=1\) the diagonal
+already is planar. Interior elliptic estimates, with odd reflection
+at \(y=0\), upgrade the off-diagonal estimates and the diagonal
+limit to the claimed \(H^2\) bounds on smaller rectangles.
+In the diagonal comparison the gauges introduce the bounded
+extra potential \(\gamma(1-\gamma)/\rho^2=O(D^{-2})\), so the
+difference equation has an additional right side tending to zero
+in \(L^2\). The individual diagonal solutions are bounded there
+by the kernel estimate. This proves part 1.
+
+
+\subsection{The cost of the screen edge}
+
+Use tangential Fourier variables \(\xi\in\R^n\) and write
+\[
+   \mu=\sqrt{1-|\xi|^2},\qquad \Re\mu,\Im\mu\ge0,\qquad
+   m(\xi)=\frac{\ii}{2\mu},\qquad
+   b(\sigma,\tau)=(2\pi)^{-n}\int_{\R^n}
+             m\hat\sigma\,\overline{\hat\tau}\dd\xi .
+\]
+We use \(b\) for the form in this subsection. Let \(\calH\) have
+squared norm given by the same integral with \(|m||\hat\sigma|^2\),
+and let \(\calH_S\) be the closure of smooth densities supported
+compactly in \(|x|<S\). The layer \(\calL\sigma\) has transform
+\(m\e^{\ii\mu|y|}\hat\sigma\). As in \emph{Reflector},
+\[
+             \Re(\e^{-\ii\pi/4}b(\sigma,\sigma))
+                                =2^{-1/2}\|\sigma\|_{\calH}^2 .
+\]
+Write \(P_S,Q_S\) for the bounded projections onto \(\calH_S\)
+characterized by
+\[
+   b((I-P_S)\sigma,\tau)=0,\qquad
+   b(\tau,(I-Q_S)\sigma)=0 \quad(\tau\in\calH_S).
+\]
+Both error norms are bounded by \(1+\sqrt2\) times the best
+approximation error. The physical layer and zero-trace interpretation
+are unchanged in higher dimensions. Indeed \(|m|\) is locally
+integrable at the unit sphere, and for \(|\xi|>2\) the vertical
+integral of \(|\e^{\ii\mu|y|}|^2\) is \(O(1/|\xi|)\).
+Plancherel in \(x\) gives the high-frequency \(H^1\) bound for the
+layer. The compact screen rim, of codimension two, has zero \(H^1\)
+capacity by the same logarithmic cutoff in tubular distance as for
+the two endpoints in \emph{Reflector}. These facts suffice for
+the variational trace, Green identity and outgoing uniqueness.
+
+For a volume source \(f\) supported in one cell define
+\[
+  \widehat{B_+ f}(\xi)=\int\e^{\ii\mu|y|}\hat f(\xi,y)\dd y,\qquad
+  \widehat{B_- f}(\xi)=\int\e^{-\ii\bar\mu|y|}\hat f(\xi,y)\dd y .
+\]
+They lie in \(L^2\) by Plancherel and bounded vertical support,
+and in \(\calH\) since the Fourier transforms are bounded on compact
+sets by the physical \(L^1\) norm of \(f\).
+We claim the quantitative tail bound
+\begin{equation}\label{eq:tailcell}
+   \dist_{\calH}(B_\pm f,\calH_S)\le C S^{-3/4}
+   \quad\text{if }\|f\|_{L^2(\R^N)}\le1 .
+\end{equation}
+Use invariant sources for \(n\ge2\).
+At tangential radius \(r=|x|\ge S/2\), sources in a cell have
+tangential radius at most \(2S/5+O(1)\), so the separation is at
+least \(c r\). The kernel of \(B_+\) away from the projection of
+the sources is the half-space Poisson kernel
+\(-2\pd_{|y|}\Phi_N(|x-x'|^2+y^2)\), with the derivative taken
+in height. This follows from the Fourier formula, including the
+limiting delta trace at height zero. The kernel of \(B_-\) is its
+complex conjugate. Using \eqref{eq:derorbit} for the derivative
+and integrating the source on its orbits gives
+\begin{equation}\label{eq:taildecay}
+                   |B_\pm f(x)|\le C r^{-\gamma-3/2}.
+\end{equation}
+In this bound one factor \((\rho')^\gamma\) of the source element
+\((\rho')^{2\gamma}\dd\rho'\dd y\) is absorbed by the kernel
+estimate, and the other by Cauchy--Schwarz against the unit
+physical norm. For \(n=1\) use the two-dimensional kernel
+directly on both tails.
+
+On \(L<r<2L\), \(L\ge S/2\), let \(v\) denote the restriction
+of this tail, extended by zero. Its physical \(L^2\) norm is
+\(O(L^{-1})\) by \eqref{eq:taildecay}. For \(1/2<|\xi|<2\),
+\[
+ |\hat v(\xi)|\le C\int_L^{2L}r^{2\gamma}
+               r^{-\gamma-3/2}r^{-\gamma}\dd r
+                     \le C L^{-1/2}.
+\]
+For \(n\ge2\) the last decay factor is the absolute bound on the
+angular integral of \(\exp(-\ii r\omega\cdot\xi)\), by the
+fixed-order Bessel formula for spherical means. For \(n=1\) the
+ordinary \(L^1\) bound is enough. In the grazing band
+\(\big||\xi|-1\big|\le L^{-1}\), the integral of \(|m|\) is
+\(O(L^{-1/2})\), hence the squared weighted norm there is
+\(O(L^{-3/2})\). Elsewhere \(|m|\le C\sqrt L\), giving the same
+bound by Plancherel. Summing the norms over the dyadic shells gives
+\eqref{eq:tailcell}. Indeed the retained \(L^2\) density supported
+in \(r\le S/2\) lies in \(\calH_S\) by mollification, using
+\(L^1\) convergence near grazing and \(L^2\) convergence at high
+frequency.
+
+For sources \(f,g\) of physical \(L^2\) norm one at any two cells,
+use the physical inner product linear in its first slot. The free
+trace is \(m\widehat{B_+ f}\). Subtracting the layers for the finite
+and infinite screens gives
+\begin{align*}
+  \langle(R_S-R_\infty)f,g\rangle
+      &=b((I-P_S)B_+ f,B_-g)\\
+      &=b((I-P_S)B_+ f,(I-Q_S)B_-g).
+\end{align*}
+The norm is \(O(S^{-3/2})\) by \eqref{eq:tailcell}. Testing with
+invariant \(g\) suffices since the solution is invariant. Conversion
+to the cell norms costs at most \(C(T_i/T_j)^\gamma\).
+The difference is homogeneous with zero trace under each cell,
+so odd reflection and the local elliptic estimate prove part 2.
+
+For part 3, use a smooth compact cutoff
+\(\chi_S(x)=\chi(x/S)\) equal to one on a neighborhood of
+\(|x|\le S\). Its dual norm with weight \(|m|^{-1}\)
+is \(O(S^{n/2})\) by scaling. Let \(\sigma_S\in\calH_S\) solve
+\(b(\sigma_S,\tau)=\langle\chi_S,\tau\rangle\) on \(\calH_S\),
+so \(\calL\sigma_S\) has trace one. Then
+\[
+ \langle\calL\sigma_S,g\rangle
+       =b(\sigma_S,Q_S B_-g)
+       =\langle\chi_S,Q_S B_-g\rangle .
+\]
+Dropping \(Q_S\) costs \(O(S^{n/2-3/4})\) for a physical unit
+test in a cell. The remaining pairing tests the Poisson extension
+of \(\chi_S\). That extension differs on the cells from
+\(\e^{\ii|y|}\) by \(O_m(S^{-m})\) pointwise for every fixed
+positive integer \(m\). To see this, expand the multiplier
+\(\e^{\ii\mu|y|}\) about \(\xi=0\) up to degree \(m-1\) for
+\(|\xi|\le1/2\), uniformly at bounded heights. Integrated against
+\(S^n\hat\chi(S\xi)\) the remainder costs \(O_m(S^{-m})\).
+The complementary integrals of the multiplier and of the polynomial
+are rapidly decreasing by the Schwartz bound. All nonconstant
+terms in the polynomial give derivatives of \(\chi_S\), zero at the
+cells. Finally divide the physical \(L^2\) error by \(T_j^\gamma\),
+which is comparable to \(S^{(n-1)/2}\).
+This gives \(O(S^{-1/4})\) in the cell norm, and the same
+homogeneous reflection estimate proves part 3. This completes
+Lemma~\ref{lem:bulk}. \qed
+
+\subsection{Replicating one controlled cell}
+
+Choose a fixed planar incident target near the first angular mode,
+including the perturbation that breaks the additional zero circles
+as in Section 2 of \emph{Exact count}. Use one site with inner disk
+contained in a disk of radius less than one. The upper half-plane
+calculation of \emph{Reflector}, Section 3, gives a fixed ripple
+profile \(h_R(x)\) on \(R<x<2R\), and a fixed target height
+\(R\in2\pi\mathbb N\), such that the plane illumination is as
+close to that target as required and the return operator is as
+small as required. In applying the approximation one may rotate
+the two coordinates to use \(s=-y\). The plane has the same
+phase about every site. Take \(R\) large enough also that the
+ripple has height below \(1/10\). The one-site contraction in
+\emph{Reflector} therefore applies already to this infinite-plane
+problem. The coupled derivative is invertible by the argument of
+Section 2 above. Only the local incident field and the bounded
+return were used in this assertion. No bounded obstacle has been
+specified at this step.
+
+Repeat this one cell at all \(q\) sites \((T_i,R)\) in the
+\((\rho,y)\) variables. On the flat screen apply the global change
+\[
+     (x,y)\longmapsto
+          \left(x,y+\chi_0(y)\sum_i h_R(\rho-T_i)\right)
+\]
+using the vertical cutoff of \emph{Reflector}. The supports of
+the displacements are disjoint for sufficiently large \(D\).
+The diffeomorphism fixes \(\rho\), so it commutes with the gauge
+factor and the extra potential in \eqref{eq:meridian}.
+In cell coordinates the differential perturbation \(D_h\) of
+\(-\Delta-1\) is exactly the planar one, supported on the union
+\(J_h\) of the \(q\) ripple patches. In particular its norm from
+piecewise \(H^2\) to \(L^2\) in maximum cell norms is bounded
+independently of \(q\).
+
+Here is a formula that includes all direct and reflected site
+interactions. For the site coordinates \(C_i\) use the physical
+outgoing field \(v_i\) of the inner source circle as in
+\emph{Dimensions}, or the planar outgoing series for \(N=2\).
+Choose a cutoff \(\psi_i\) zero on the closed reporting disk and
+a neighborhood, and one beyond a slightly larger fixed disk. All
+these disks are above the ripple patches. Define
+\[
+             F_i=[-\Delta,\psi_i]v_i .
+\]
+This is a regular source in the transition annulus. Its cell \(L^2\)
+norm is bounded by \(C\|C_i\|_1\) uniformly, and its expression
+in cell variables converges in operator norm to the planar one,
+by separated kernel convergence. Multiplication by the gauge
+turns this commutator into the planar commutator on the gauged
+field, since the extra potential commutes with \(\psi_i\).
+
+Let \(U_S^0\) be the plane-wave total field on the flat finite
+screen. Before restoring the singular parts at the sites, the
+pulled-back fields are
+\begin{equation}\label{eq:bulkfeedback}
+       H=U_S^0+R_S\sum_i F_i,\qquad
+       f=-(I+D_h R_S|_{J_h})^{-1} D_h H,\qquad
+       V=H+R_S f .
+\end{equation}
+In the inverse, sources are supported on \(J_h\) and the differential
+output is restricted to that same set. The transition annuli are
+unchanged by the pullback. In physical coordinates, after undoing
+the change, add
+\[
+                          \sum_i(1-\psi_i)v_i .
+\]
+This makes the total equation homogeneous off the inner source
+circles, since those terms have forces \(-F_i\) there. Near each
+site the regular incident is precisely \(V\) in physical coordinates
+and the only remaining term is \(v_i\). In particular the terms
+in \(R_S\sum_i F_i\) already include waves arriving from the
+other sites. All scattered parts outside the finite screen and
+site region are outgoing.
+
+For operator bounds use the maximum norm over cells. Include the
+ripple patches, source annuli and slightly enlarged reporting disks
+in the fixed cell rectangles. Lemma~\ref{lem:bulk} bounds the
+difference of the transfer operators from a direct sum of identical
+planar diagonal operators by
+\begin{equation}\label{eq:sum}
+    o_{D\to\infty}(1)
+       +C D^{-3/2}\sum_{m\ge1}m^{-3/2}+C q S^{-3/2}
+       =o_{D\to\infty}(1)
+\end{equation}
+uniformly in \(q\), since \(S=5qD\). The gauge factor on the
+plane field differs from one in each fixed cell by \(O(D^{-1})\)
+with two derivatives. The plane inputs thus cost at most
+\(C(S^{-1/4}+D^{-1})\) in the comparison. The repeated planar
+inverse in \eqref{eq:bulkfeedback} has norm at most two, by the
+choice of \(R\) in \emph{Reflector}. Bounded inverse perturbation
+and \eqref{eq:sum} prove existence of the displayed inverse for
+large \(D\) and convergence of the input map \(C\mapsto V\)
+at all the sites. The map is affine, so its linear part converges
+in norm as well.
+
+For clarity about the complex equations, \(V\) is homogeneous on
+the enlarged reporting disks. Its real Cauchy traces on the smaller
+circles converge by the \(H^2\) estimates on the enlarged disks,
+the trace theorem and interior regularity. The limiting equation
+for the regular field is planar, while the finite one in its
+gauge includes the potential in \eqref{eq:meridian}. Compare
+the two Green representations from Section~\ref{sec:lift} with
+their own kernels. The kernel convergence with strict complex
+margins and the trace convergence give operator convergence in
+the graph algebras, including first derivatives in the graphs.
+For the site's own layer the touching-circle estimates from
+\emph{Dimensions} are uniform once \(\min_i T_i\to\infty\).
+The resulting full equations are \(C^1\)-close, uniformly in \(q\)
+on a fixed small product ball, to repeated copies of the one-site
+equations. Their diagonal derivative inverse has norm independent
+of \(q\) in the maximum product norm. The contraction argument
+of Section~\ref{sec:lift} applies with one sufficiently large \(D\)
+for all \(q\). It provides all the site margins and an invertible
+coupled derivative.
+
+\subsection{One thin solid and the exact count}
+
+We can now fix \(q\). All later accuracy requirements may depend
+on \(q\). To thicken the screen while retaining a flat open patch,
+choose a smooth nondecreasing function \(b_0\) on the nonnegative
+line, identically zero through \((.8S)^2\), with \(b_0(S^2)=1\),
+\(b_0'(S^2)>0\), and strictly increasing beyond \((.8S)^2\).
+Apply the same ripple diffeomorphism to the smooth domains
+\[
+        \left\{(x,y): b_0(|x|^2)+(y/\delta)^2<1\right\},
+                        \qquad \delta>0 .
+\]
+These are diffeomorphic to a ball. Before applying the diffeomorphism,
+the boundary intersects each ray once transversely, giving a smooth
+radial graph. Their closures decrease to the deformed screen and
+their volumes tend to zero with \(\delta\). The argument in Section 5
+of \emph{Reflector} for the variational limit applies in this
+dimension by the rim cutoff above and the sphere form of
+Section~\ref{sec:stability}. It gives convergence of the incident
+plane solution and of the resolvents applied to bounded sets of the
+annular sources, in the real reporting traces. The inverse of the
+coupled equations persists and the walls can be solved again.
+Choose small positive \(\delta\). Take a smooth larger flattened
+ball \(J\) containing the common material inside a slab of width
+less than \(\pi\), avoiding all site disks and contained in
+\(B_{2S}\). For instance one can use a sufficiently thin ellipsoid
+of tangential radius \(1.5S\), with vertical radius one for the
+height choices just made.
+
+For the temporary corner take a point on the upper flat face with
+\(\rho\in(2.7qD,3qD)\). This interval is disjoint from the ripples
+and strictly within the flat part. The ray orientations for a sequence
+of angles tending to the straight angle are fixed across this
+interval. When \(N\ge3\), choose the tip's \(\rho\) outside the
+countable exceptional union in Lemma~\ref{lem:rigid}, now with the
+tip radius itself playing the role of \(T+t_*\). Choose the small
+angle change next. The entire corner argument applies off the
+axis. The complement of the flattened ball in the open meridian
+half-plane, with the site disks removed, is connected. The same
+is true with the reflector in place of its larger neighborhood,
+since its meridian profile is an embedded arc between two points
+of the axis bounding the material against the axis. The two exterior
+axis rays join the off-axis fluid. The point-source argument on
+those rays and the dimension count there are unchanged.
+
+After selecting the finite displacements and rounding the corner,
+approximate the smooth boundary by an analytic one preserving the
+symmetry including at the poles. For example, take a smooth invariant
+defining function equal to signed distance in a narrow collar,
+constant negative further inside and constant positive further
+outside. Convolve with a narrow isotropic Gaussian. The result is
+real analytic, invariant under the rotations, and uniformly close
+in \(C^2\). Its zero set is a small normal graph with no additional
+components. For \(N=2\) use the same approximation without any
+symmetry. Recompute the sites as before. The volume of the common
+component can be made smaller than any prescribed bound by first
+choosing \(\delta\) and then making each later change sufficiently
+small. The slab argument in \(J\) and the proof of Theorem~\ref{thm:list}
+give the exact count, including the variational version. The
+reference field and the binary alternatives are actual physical
+solutions for these finite analytic solids.
+
+All components lie in \(B_{2S}\) after the fixed choice of \(D\).
+This gives \(C_N=10D\) before rescaling. No explicit numerical value
+is claimed for this constant. Rotation and dilation prove
+Theorem~\ref{thm:linear}. \qed
+
+\end{document}

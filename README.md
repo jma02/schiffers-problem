@@ -7,11 +7,34 @@ obstacle from its far-field patterns?
 - [Problem setup](problem_setup.pdf)
 - [Finite-list proof walkthrough (PDF)](finite_list_walkthrough.pdf) · [Walkthrough source](finite_list_walkthrough.tex)
 - [Research notes and reproduction instructions](scratchpad/README.md)
-- [Research protocol for one-wave uniqueness](RESEARCH_PROTOCOL.md) · [Current proof audit and ledger](scratchpad/unconditional-round/341-review.md)
+- [Research protocol for one-wave uniqueness](RESEARCH_PROTOCOL.md) · [Current proof audit and ledger](scratchpad/unconditional-round/343-one-wave.md)
 
-The notes report partial results, not a general proof or counterexample.
+## A proposed counterexample for one prescribed wave
 
-**One prescribed plane wave leaves a finite list of compatible sound-soft obstacles.** Fix any positive frequency and the full complex far field. In every dimension \(n\ge2\), the theorem covers bounded obstacles with connected exterior and \(C^{1,\mathrm{Dini}}\) walls. In the plane it also covers Lipschitz walls with a tangent except at finitely many points, with no common bound on the number of corners. Whether a single wave can have two distinct candidates remains open. [Short paper on the finite-list theorem (PDF)](finite_list_short.pdf) · [Short paper’s LaTeX source](finite_list_short.tex) · [Extended manuscript with the planar results](finite_list.pdf) · [Extended LaTeX source](finite_list.tex)
+**Start with the [illustrated walkthrough](one_wave_walkthrough.pdf) or [edit the notebook in LaTeX](one_wave_walkthrough.tex).** The new drafts give an exact construction for the sound-soft class in the problem setup. The exterior is connected. The material can have several pieces. Already two pieces per obstacle suffice. The drafts have undergone internal mathematical checks. The full proof awaits expert review.
+
+Fix any dimension \(N\ge2\), wavenumber \(k>0\), real direction \(d\) and integer \(q\ge1\). The construction gives a pattern for which the **entire** list consists of the \(2^q\) choices
+\[
+            A\cup\bigcup_{i=1}^q D_i,\qquad
+               D_i\in\{K_i,W_i\},\qquad K_i\Subset W_i .
+\]
+One common thin solid \(A\) shapes the illumination. On every outer wall \(\partial W_i\) the field for the least obstacle already vanishes. Each gap can therefore be filled independently. The least obstacle has exactly \(q\) bounded chambers, attaining the finite-list bound. All the examples fit in one ball of radius \(C_N q/k\) for a dimension-dependent constant. This leaves open uniqueness for a single connected body and the problem of two directions fixed in advance.
+
+| Question | Read |
+|---|---|
+| How could a physical incident plane give two different obstacles? | [Planar construction](one_wave_construction.pdf) · [Source](one_wave_construction.tex) |
+| Why are there no extra sound-soft rivals? | [Exact count](one_wave_exact_count.pdf) · [Higher dimensions](one_wave_dimensions.pdf) |
+| Can all the illuminating disks be identical? | [One ring of identical disks](one_wave_ring.pdf) |
+| Can a sound-hard obstacle have a rival? | [Neumann construction giving at least \(2^q\) choices](one_wave_hard.pdf) |
+| Can the two pieces simply be joined by a thin bridge? | [Planar area obstruction](scratchpad/unconditional-round/344-bridge.md) |
+| How many common components and how much space are needed? | [One reflector](one_wave_reflector.pdf) · [Exact list with one reflector, especially §6](one_wave_two_components.pdf) · [Alternative with disks](one_wave_linear_size.pdf) |
+| Are any sizes explicit? | [Computer-assisted planar proof for \(kR=40,52\)](one_wave_certificate.pdf) · [Arithmetic and Lean checks](verification/README.md) · [Illustrative simulation](numerics/README.md) |
+
+The analytic construction stands independently of the computation. The explicit planar layouts give at least two candidates. The simulation uses a third layout and measures agreement to floating-point precision.
+
+## Finite-list results
+
+**One prescribed plane wave leaves a finite list of compatible sound-soft obstacles.** Fix any positive frequency and the full complex far field. In every dimension \(n\ge2\), the theorem covers bounded obstacles with connected exterior and \(C^{1,\mathrm{Dini}}\) walls. In the plane it also covers Lipschitz walls with a tangent except at finitely many points, with no common bound on the number of corners. The construction above addresses whether two candidates can actually occur. [Short paper on the finite-list theorem (PDF)](finite_list_short.pdf) · [Short paper’s LaTeX source](finite_list_short.tex) · [Extended manuscript with the planar results](finite_list.pdf) · [Extended LaTeX source](finite_list.tex)
 
 **The contours of near-field intensity give the same finite list.** Suppose the unit plane illuminates the obstacle and the receivers occupy an open patch of fluid connected to infinity in the common exterior of the candidates. Knowing which points lie on the same local contour of total intensity determines the full complex far field, even when the numerical intensity, incident direction and wavenumber are unknown. The result holds in every dimension \(n\ge2\) for exact data. Two candidates on the same list necessarily have identical contours there. [Contour theorem and proof](scratchpad/unconditional-round/341-intensity-contours.md)
 

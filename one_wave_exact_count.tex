@@ -1,0 +1,743 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{needspace}
+\usepackage[colorlinks=true,linkcolor=teal!60!black,urlcolor=teal!60!black,
+  citecolor=teal!60!black,pdftitle={Exactly 2 to the q candidates in a one-wave list}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\Hank}{H^{(1)}}
+\newcommand{\pd}{\partial}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calY}{\mathcal Y}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\vphi}{\varphi}
+\newcommand{\avint}{\int_0^{2\pi}\!}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Int}{int}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ds}{\frac{\dd\theta}{2\pi}}
+\begin{document}
+
+\begin{center}
+ {\LARGE\bfseries Exactly \(2^q\) candidates in a one-wave list\par}
+ \medskip
+ {\small Supplement to \emph{One incident plane wave and many
+ sound-soft obstacles in the plane}\par}
+ \smallskip
+ {\small Research draft for verification}
+\end{center}
+
+\section{Counting every candidate}
+
+Fix \(k>0\) and \(d\in S^1\). Take as admissible the bounded, nonempty
+open sets \(D\subset\R^2\) with one-sided \(C^2\) boundary and connected
+exterior \(E_D=\R^2\setminus\overline D\). For the sound-soft Dirichlet
+problem with incident wave \(\e^{\ii k d\cdot x}\), let \(F_D\) be the
+full complex far-field pattern. The list for a pattern \(F\) is
+\[
+                 \mathcal L(F)=\{D\text{ admissible}:F_D=F\}.
+\]
+We impose no common size bound, bound on the number of components,
+or prior knowledge of any part of \(D\).
+
+\begin{theorem}\label{thm:count}
+For every positive integer \(q\) and every \(\eta>0\) there is a pattern \(F\) with
+\[
+              \mathcal L(F)=
+       \left\{A\cup\bigcup_{i=1}^q D_i: D_i\in\{K_i,W_i\}\right\}
+                 \qquad\text{and}\qquad |\mathcal L(F)|=2^q.
+\]
+Here \(A\) is a finite union of disks, \(K_i\Subset W_i\) are strictly
+convex real-analytic Jordan domains, and the closed disks of \(A\)
+and the \(\overline W_i\) are pairwise disjoint. The least member
+\(D_-=A\cup\bigcup_i K_i\) satisfies \(k\mathcal H^1(\pd D_-)<\eta\).
+\end{theorem}
+
+This proof uses the local construction, disk estimates and fixed point
+in Sections 2--4 of the companion paper, referred to as \emph{the
+construction}. We use \(k=1\) until rescaling at the end. Write
+\(j_{1,1}\) for the first positive zero of \(J_1\), and \(U\) for the common total field defined down to the
+inner walls, and set
+\[
+        D_-=A\cup\bigcup_i K_i,\qquad D_+=A\cup\bigcup_i W_i.
+\]
+A zero of a complex field is called simple if the spatial derivative
+of its pair of real and imaginary parts is invertible there.
+
+Three properties will settle the count.
+\begin{enumerate}
+\item Each \(K_i\) fits in a disk of radius strictly below \(j_{1,1}\).
+Every disk of \(A\) also has radius below \(j_{1,1}\).
+\item There are no zeros of \(U\) in \(W_i\setminus\overline K_i\).
+\item Every zero of \(U\) in \(E_{D_+}\) is simple.
+\end{enumerate}
+We first prove that they suffice. We then arrange the first two
+properties and the third near the central sites by choosing the local
+incident fields. Finally we add a finite number of small disks to
+arrange the third property everywhere else, preserving the two walls
+at each site.
+
+\subsection{Why these properties leave only the binary choices}
+
+\begin{lemma}\label{lem:classify}
+Suppose the \(2^q\) configurations in Theorem~\ref{thm:count} have the
+same total field by restriction from \(E_{D_-}\), and the three properties
+hold. They exhaust the full list.
+\end{lemma}
+
+\begin{proof}
+Let \(D\) give the same far field. For either reference \(D_\pm\),
+write \(G_\pm\) for the unbounded component of \(E_D\cap E_{D_\pm}\).
+Equality of total fields on \(G_\pm\) follows from Rellich's lemma and
+unique continuation. Any point of \(\pd G_\pm\) in \(E_{D_\pm}\) lies
+on \(\pd D\), so \(U=0\) there by continuity from \(G_\pm\). Indeed a
+point interior to both exteriors would have a connected neighborhood
+there meeting \(G_\pm\), while an interior material point could not
+be approached from \(G_\pm\).
+
+The nonzero set in \(E_{D_+}\) is path connected. Removing a relatively
+closed discrete set from a connected planar open set preserves path
+connectedness, by detouring around the finitely many removed points
+met by a compact polygonal path. This nonzero set is also dense. It
+contains points near infinity and cannot leave \(G_+\) without reaching
+a zero. Thus \(D\subset\overline{D_+}\).
+
+Next, \(G_-\) either contains all of \(W_i\setminus\overline K_i\)
+or misses it altogether, by connectedness and the second property.
+In the first case \(\overline D\) misses that open annulus. In the
+second case \(\pd W_i\subset\overline D\). Otherwise a ball about a
+missing point of \(\pd W_i\), disjoint from \(\overline D\) and
+\(\overline{D_-}\), would join the annulus to \(E_{D_+}\subset G_-\).
+The inclusion holds since \(D\subset\overline{D_+}\) and \(E_{D_+}\)
+is connected and unbounded. Connectedness of \(E_D\) now forces
+\(\overline W_i\subset\overline D\), since no path from its interior
+to infinity can cross \(\pd W_i\) in \(E_D\).
+
+Take \(T\) to be the listed configuration using \(K_i\) in the first
+case and \(W_i\) in the second. Then \(\overline D\subset\overline T\),
+using \(D=\operatorname{int}\overline D\) and the fact that an open
+set with no material in the annulus cannot have a material point on
+its outer edge. The only possible missing material in \(T\) is inside
+some \(K_i\) or a disk of \(A\).
+
+If \(D\ne T\), take a nonempty connected component \(V\) of
+\(T\setminus\overline D\). The physical field \(U_D\) vanishes on
+\(\pd V\). On \(\pd D\) this is its own condition, and at points of
+\(\pd T\) in \(E_D\) it follows by equality from the connected
+exterior \(E_T\). Both real phases of \(U_D\) belong to \(H^1_0(V)\).
+For a real phase \(f\), the difference
+\((f-t)_+-(-f-t)_+\) has compact support in \(V\) and tends to \(f\)
+in \(H^1(V)\) as \(t\downarrow0\) by truncation and the zero boundary
+values. Local \(H^1\) regularity up to the smooth wall suffices here.
+The phases solve the eigenvalue equation weakly and are linearly
+independent on \(V\). Otherwise a fixed real combination would vanish
+throughout \(E_D\) by unique continuation, contrary to the unit plane
+plus a decaying wave along \(x=td\).
+
+Hence \(\lambda_2(V)\le1\) for the Dirichlet Laplacian, counting
+multiplicity. But \(V\) lies in a disk of radius \(r<j_{1,1}\), where
+\(\lambda_2(B_r)=j_{1,1}^2/r^2>1\) by separation of variables. Indeed the
+lowest angular order one mode lies below the second radial mode by
+interlacing of \(J_0\) and \(J_1=-J_0'\), and higher angular orders
+increase the radial Rayleigh quotient. Extension by zero and min--max
+give a contradiction. Thus \(D=T\).
+\end{proof}
+
+\section{Choosing the local fields}
+
+\subsection{Choosing the first zero below the disk threshold}
+
+Fix \(\beta>0\) as in the construction. Let \(a<b\) be the first two
+positive zeros of \(Z=J_1+\beta Y_1\). We take \(\beta\) so small that
+\(2a<j_{1,1}\) and \(3\pi q a<\eta/3\). This is possible since
+\(a\sim2\sqrt{\beta/\pi}\). Now fix \(0<h<a\) and choose \(L>b^2/h\)
+sufficiently large for the local construction, with \(Z(L)\ne0\).
+At
+\[
+     p_*(r,\theta)=(1+\ii\beta)J_1(r)\e^{\ii\theta}
+\]
+the outgoing correction is \(-\ii\beta H_1^{(1)}(r)\e^{\ii\theta}\)
+and the total field is \(Z(r)\e^{\ii\theta}\).
+
+For \(p\) in a neighborhood of \(p_*\) in the uniform norm on
+\(\overline B_L\), the outgoing correction has the form
+\[
+ w_{C(p)}(r,\theta)=\sum_{\ell\in\Z} C_\ell(p)
+       \frac{H_{|\ell|}(r)}{H_{|\ell|}(h)}\e^{\ii\ell\theta},
+ \qquad H_n=H_n^{(1)} .
+\]
+The two walls close to \(a,b\) are real zero curves of
+\(\Re(\e^{-\ii\theta}(p+w_{C(p)}))\) on which the imaginary part
+vanishes as well. By continuity we may require \(K(p)\Subset B_{2a}\)
+and \(\mathcal H^1(\pd K(p))<3\pi a\).
+
+The shell stays free of zeros for all small perturbations of the base
+field. Away from fixed narrow collars of \(a,b\), this follows from
+the nonzero minimum of \(|Z|\) on the intervening compact interval.
+In each collar the radial derivative of the real quadrature after
+removing \(\e^{\ii\theta}\) stays strictly of one sign. It has just
+one real zero on each ray there, already on the selected wall.
+
+\subsection{Breaking the additional zero circles}
+
+There may be further zeros of \(Z\) between \(b\) and \(L\).
+We choose one regular perturbation
+\[
+                  p_\tau=p_*+\tau J_{n+1}(r)\e^{\ii(n+1)\theta},
+                    \qquad \tau\in\R .
+\]
+Write \(u_\tau=p_\tau+w_{C(p_\tau)}\), and use the two real
+quadratures of \(\e^{-\ii\theta}u_\tau\). For each further root \(c\),
+the first quadrature has a unique nearby radial zero
+\(r_c(\theta,\tau)\). Let \(Q_c\) denote the second quadrature
+evaluated there. It vanishes identically for \(\tau=0\).
+
+We claim that a single sufficiently large \(n\) makes
+\(\pd_\tau Q_c(\theta,0)\) a nonzero pure harmonic of order \(n\)
+at every such \(c\). The varying radial graph contributes nothing,
+since the second quadrature is identically zero at \(\tau=0\).
+The regular wave contributes \(J_{n+1}(c)\sin(n\theta)\).
+In the derivative of the projected equations in Section 2 of the
+construction, the regular perturbation contributes at each \(j=a,b\)
+only in the \(n\)-th negative coefficient, of magnitude
+\((j/h)^n |J_{n+1}(j)|/(2j)\). Thus only \(C_{1-n},C_{1+n}\) vary
+to first order, and by the uniform inverse proved there
+\[
+     |\dot C_{1-n}|+|\dot C_{1+n}|
+                   \le C(b/h)^n |J_{n+1}(b)|
+\]
+for all sufficiently large \(n\). Dots denote \(\tau\)-derivatives at
+the base point. The normalized outgoing factors at \(c\) are bounded
+by \(C_c(h/c)^n\) by the fixed-argument asymptotics. Their combined
+contribution is a harmonic of the same order and has amplitude at most
+\[
+       C_c(b/c)^n |J_{n+1}(b)|
+                     \le C_c'(b/c)^{2n}|J_{n+1}(c)|.
+\]
+Here \(J_{n+1}(c)\ne0\) for all large \(n\) by its series. Since the
+set of \(c\)'s is finite, the claim follows.
+
+Fix this \(n\) and take \(\tau\ne0\) sufficiently small. The
+functions \(Q_c(\cdot,\tau)/\tau\) converge in \(C^1\) as \(\tau\to0\)
+to the nonzero harmonics just found. Those harmonics have only simple
+zeros, so the same holds for the perturbed functions. Together with the nonzero radial derivative of the first
+quadrature, this says that the complex field has only simple zeros
+in these collars. On the rest of the closed region out to \(L\),
+away from all the zero collars, nonvanishing persists by compactness.
+
+Write \(\hat p=p_\tau\) for the resulting Herglotz wave. On a small
+open ball about \(\hat p\) in \(\calP_L\), the first two required
+properties hold locally and all zeros beyond the outer wall up to
+radius \(L\) are simple, with no zeros on that reporting circle.
+Indeed on the finitely many interior collars, uniform convergence of
+regular incident fields implies convergence with derivatives by
+interior estimates. The correction depends continuously on the
+incident field with all derivatives there. Near radius \(L\) the
+uniform norm alone preserves nonvanishing.
+
+\section{Realizing the local fields and keeping the array collars clear}
+
+We specify the small changes to the fixed point in the construction.
+Choose a closed ball \(X\) of radius \(\delta\) about \(\hat p\) inside
+the open neighborhood above. Write \(w(p)\)
+for the correction. By shrinking \(X\), for \(|x|\ge2R\) we have
+\[
+  \sqrt{|x|}\,|w(p)(x)|\le C_0,\qquad
+  \sqrt{|x|}\,|w(p)(x)-w(p')(x)|
+              \le C_0\|p-p'\|_\infty \qquad(p,p'\in X).
+\]
+Here \(b<R<L\) is a circle enclosing the two walls. The first bound
+allows a nonzero correction at \(\hat p\).
+
+Use the target \(H=\sum_i\hat p(\cdot-z_i)\) for sites of separation
+at least \(D>4L\). Write \(w_i(p_i)=w(p_i)(\cdot-z_i)\) and
+\(v=\sum_i w_i(p_i)\). Choose \(B_M\) containing all the local closed
+\(L\)-disks, and let \(A_0\) be the distant array with error and
+return bound \(\epsilon\) from the construction. The fixed point map
+has components
+\begin{equation}\label{eq:phi}
+ \Phi_i(\boldsymbol p)=
+  \left[P+\sum_{j\ne i}w_j(p_j)+\calB_{A_0}(P+v)\right]_{i}.
+\end{equation}
+Brackets restrict to the \(i\)-th \(L\)-disk and translate to zero.
+The operator \(\calB_{A_0}\) returns the outgoing field with trace
+the negative of its argument on the array. As in the construction,
+the Lipschitz constant of \(\Phi\) is at most
+\[
+        C_q(D^{-1/2}+\epsilon).
+\]
+The distance of \(\Phi(\hat p,\ldots,\hat p)\) from its input has
+the same bound after increasing \(C_q\). Indeed all off-site fields,
+including the translated Herglotz targets, decay as \(O(D^{-1/2})\)
+and the returned field of \(v\) is bounded by
+\(\sqrt{2}\,q C_0\epsilon\). Take \(D\) large and then \(\epsilon\)
+small enough that the two bounds are below \(1/2\) and \(\delta/4\),
+respectively. The fixed point is in the interior of \(X^q\).
+It gives the common physical field
+\[
+               U=P+v+\calB_{A_0}(P+v).
+\]
+
+Take the total perimeter of \(A_0\) below \(\eta/3\).
+We also arrange that there are no zeros in the unit disks around
+the array sites outside the sound-soft disks. In the notation of
+Section 3 of the construction, the exact incident fields seen by the
+array disks are \(f=(I-T)^{-1}(P+v)\) on their unit disks. The
+estimates there give
+\[
+       \|f-P\|_\infty
+           \le 4\e^{4C}\left(\frac{C+3}{m}
+                       +\frac{\sqrt2\,q C_0}{\sqrt{N_1-1}}\right).
+\]
+The symbol \(m\) denotes the number of rings, \(N_1\) the first
+radius parameter, and \(C\) is fixed by the chosen density before
+\(m,N_1\) are selected. We can make this as small as desired by the
+same choices that gave the required array estimates. On the unit
+circle at \(y\), the field is \(f_y+S_{y,t}f_y\), where \(t\)
+is its tiny disk radius. The proof of the single-disk estimate gives
+\(\|S_{y,t}f_y\|_{r=1}\le C'(\log(1/t))^{-1}\|f_y\|_\infty\).
+Since \(\Re(\overline{P(y)}P(x))\ge\cos(1)>0\) there, we can require
+\begin{equation}\label{eq:collar}
+        \Re(\overline{P(y)}U(x))>\tfrac12\cos(1)
+                  \qquad (|x-y|=1)
+\end{equation}
+at every site.
+
+This rotated real part is zero on the small wall and strictly positive
+in the intervening open annulus. Indeed the first Dirichlet eigenvalue
+of the unit disk exceeds one, so testing the equation against the
+negative part and applying the Poincar\'e inequality excludes negative
+values. A nonnegative solution satisfies \(\Delta f=-f\le0\) and hence
+is strictly positive inside by the strong minimum principle. The same
+argument works on any smaller reporting disk with positive outer data.
+
+\section{Removing any additional zero curves in the exterior}
+
+It remains to control the field outside all the reporting disks.
+Let \(O\) be the complement of the closed \(L\)-disks of the central
+sites and the closed unit disks of the array \(A_0\). These reporting
+disks have pairwise disjoint closures. Therefore \(O\) is connected,
+and remains connected after removal of one point. The base field has
+no zeros on \(\pd O\), and \(|U|\ge3/4\) outside a sufficiently large
+disk \(B_S\) containing all the reporting disks. Its zero set in
+\(O\) is thus a compact subset \(Z\) of \(O\cap B_S\).
+
+If \(Z=\varnothing\) there is nothing to do. Otherwise we will add
+finitely many auxiliary disks with centers in an open ball \(Y\)
+outside \(\overline B_{S+2}\). Whenever a disk is added we solve again
+for both walls at every central site. This distinguishes the perturbation
+from adding the same disk to two already fixed obstacles.
+
+\subsection{The derivative for a disk that starts with radius zero}
+
+Take a center \(y\) and a fixed reporting radius \(0<\rho\le1\).
+For \(s>0\) give the disk radius \(t=\exp(-1/s)\). Let \(S_y(s)\)
+be its outgoing correction for regular incidence on
+\(\overline B_\rho(y)\). Set \(S_y(0)=0\).
+
+\begin{lemma}\label{lem:deriv}
+On compact sets separated from \(y\), as an operator from local
+incident fields in the uniform norm to fields in \(C^1\), \(S_y\)
+is continuously differentiable from the right down to \(s=0\), with
+\begin{equation}\label{eq:point}
+       S'_y(0)f(x)=-\frac{\ii\pi}{2} f(y) H_0(|x-y|).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a regular mode \(f_l J_n(r)\e^{\ii l\theta}\) about \(y\),
+\(n=|l|\), the scattered coefficient of
+\(H_n(r)\e^{\ii l\theta}\) is \(-f_l J_n(t)/H_n(t)\).
+The Wronskian gives
+\[
+       \frac{\dd}{\dd s}\left(-\frac{J_n(t)}{H_n(t)}\right)
+                    =\frac{2\ii}{\pi s^2 H_n(t)^2}.
+\]
+For \(n=0\) this tends to \(-\ii\pi/2\) and \(f_0=f(y)\).
+For \(n\ge1\),
+\[
+      |f_l|\le C_\rho n!(2/\rho)^n\|f\|_\infty,\qquad
+      |H_n(t)|\ge c(n-1)!\,t^{-n}.
+\]
+The first estimate uses the trace at \(\rho\), where no \(J_n\)
+vanishes. The second was proved in the construction. On a fixed
+compact set with \(r\ge r_0>0\), the mode and its first derivatives
+are bounded by \(C(1+n)(n-1)!(2/r_0)^n\) for \(H_n(r)\e^{\ii l\theta}\).
+Thus the sum of the nonconstant differentiated terms is bounded by
+\[
+        \frac{C\|f\|_\infty}{s^2}
+             \sum_{n\ge1}n(1+n)
+                  \left(\frac{4t^2}{\rho r_0}\right)^n
+                         =O(t^2/s^2)\|f\|_\infty .
+\]
+Each multiplier tends to zero before differentiation. The bounds
+permit integration of the derivative series from zero and prove the
+operator statement. Extend to \(s<0\) by \(sS_y'(0)\) whenever an
+open parameter interval is needed.
+\end{proof}
+
+\subsection{The physical field with the central walls recomputed}
+
+For any finite selection of distinct \(y_1,\ldots,y_p\in Y\), choose
+\(0<\rho\le1\) so small that their closed reporting disks are disjoint,
+outside \(\overline B_S\), and for each one a rotation of \(U\) has
+strictly positive real part throughout that disk. This is possible by
+continuity and the choice of \(S\). Use parameters
+\(\boldsymbol s=(s_1,\ldots,s_p)\). In addition to the local incident
+fields \(\boldsymbol p\), use unknown regular incident fields \(f_l\)
+on the new reporting disks. Set
+\[
+ w_l^{\rm new}=S_{y_l}(s_l)f_l,\quad
+ w^{\rm new}=\sum_l w_l^{\rm new},\quad
+ B=\calB_{A_0}(P+v+w^{\rm new}),\quad v=\sum_i w_i(p_i).
+\]
+The coupled equations are
+\begin{align}
+  p_i&=\left[P+\sum_{j\ne i} w_j(p_j)+B+w^{\rm new}\right]_i ,
+                  \label{eq:coupled1}\\
+  f_l&=\left[P+v+B+\sum_{r\ne l}w_r^{\rm new}\right]_{\overline B_\rho(y_l)} .
+                  \label{eq:coupled2}
+\end{align}
+At zero parameter the second equation just restricts the original
+field \(U\). For the residuals (left minus right), the derivative in
+\((\boldsymbol p,\boldsymbol f)\) there is block triangular with
+diagonal entries \(I-D\Phi\) and \(I\). The first is invertible by
+the contraction bound, and the upper right entry vanishes since
+\(S_y(0)=0\).
+
+These are \(C^1\) maps between the indicated Banach spaces. Indeed
+all evaluations of a newly scattered field in the equations take
+place on separated disks, the fixed array map is bounded linear by
+its disk representation, and the central corrections are real
+analytic in their incident fields. The implicit function theorem
+therefore supplies a \(C^1\) solution near \(\boldsymbol s=0\).
+For small positive parameters,
+\[
+               U_{\boldsymbol s}=P+v+B+w^{\rm new}
+\]
+is the exact physical field on every binary choice of the recomputed
+walls, by \eqref{eq:coupled1}--\eqref{eq:coupled2} and exterior
+uniqueness. Off the reporting disks, \(U_{\boldsymbol s}(x)\)
+is jointly \(C^1\) in \(x,\boldsymbol s\) on compact sets away from
+the new centers, including at parameter zero by the same formulas.
+
+\subsection{Two independent real variations at every exterior point}
+
+For a single new center \(y\in Y\) denote the derivative at zero,
+including the change of the central walls, by \(V_y(x)\).
+The same derivative occurs in the corresponding coordinate of any
+finite selection, since each other new disk has zero scattering at
+parameter zero.
+
+\begin{lemma}\label{lem:rank}
+At each fixed \(x\in O\cap B_S\), the numbers \(V_y(x)\), \(y\in Y\),
+span \(\C\) over \(\R\).
+\end{lemma}
+
+\begin{proof}
+Put \(g_y(\xi)=-(\ii\pi/2)U(y)H_0(|\xi-y|)\). Differentiation of the
+coupled equations and \eqref{eq:point} gives
+\[
+         V_y(x)=g_y(x)+E_x(y),
+\]
+where \(E_x(y)\) extends real analytically to all \(y\in O\), including
+\(y=x\). Here is the extension explicitly. The derivatives of the
+central incident fields are
+\[
+  \dot{\boldsymbol p}=(I-D\Phi)^{-1}
+          \big([g_y+\calB_{A_0}g_y]_i\big)_i .
+\]
+Writing \(\dot v=\sum_i D w_i(p_i)[\dot p_i]\), the regular remainder
+is \(E_x(y)=\dot v(x)+\calB_{A_0}(g_y+\dot v)(x)\).
+All inputs from \(g_y\) in this remainder are its restrictions to the
+old reporting disks. They depend real analytically on \(y\in O\) in
+the uniform norm. Indeed at each such \(y\) the distances to these
+finitely many compact disks are positive, giving a common local complex
+neighborhood for the real analytic kernel in \(y\). Also \(U(y)\) is
+real analytic there. Every operator applied to these inputs is fixed
+and bounded over the reals. In particular, at any \(x\in O\) old
+array evaluation is bounded by its finite sum of Green representations
+on the unit circles, each a positive distance from \(x\).
+The extension concerns this derivative
+formula alone, so the moving center need not admit a fixed-size
+reporting disk as it approaches \(\pd O\).
+
+Suppose a nonzero real linear functional \(\ell:\C\to\R\) annihilates
+all \(V_y(x)\) for \(y\in Y\). Real analytic continuation gives the
+same identity on \(O\setminus\{x\}\). Near \(y=x\) it reads
+\begin{equation}\label{eq:log}
+        J_0(|x-y|)\ell(U(y))\log|x-y|+B_x(y)=0
+\end{equation}
+with \(B_x\) real analytic across \(x\). Indeed the logarithmic part
+of \(-(\ii\pi/2)H_0(r)\) is \(J_0(r)\log r\), and its remainder is
+analytic in \(r^2\). Both coefficients in \eqref{eq:log} must vanish
+near \(x\). On any ray from \(x\), if the logarithmic coefficient has
+a first nonzero Taylor term of degree \(m\), the other coefficient
+must vanish through degree \(m-1\). Dividing by the radial parameter
+to power \(m\) now leaves an unbounded logarithm plus a bounded term.
+This is impossible. Analyticity along the rays gives the assertion.
+
+Since \(J_0(0)=1\), it follows that \(\ell(U)\) vanishes near \(x\)
+and hence throughout \(O\). But \(U(td)=\e^{\ii t}+o(1)\) at
+infinity. Taking sequences with phases \(1\) and \(\ii\) gives
+\(\ell=0\), a contradiction. The argument also applies when \(U(x)=0\).
+\end{proof}
+
+\subsection{Choosing actual positive disk radii}
+
+At each \(x\in Z\) choose two centers giving independent derivatives.
+They remain independent on a neighborhood of \(x\). By compactness,
+finitely many such pairs suffice. Take their union, discarding repeated
+centers, and solve \eqref{eq:coupled1}--\eqref{eq:coupled2} with this
+finite set. There is an open neighborhood \(V\) of \(Z\) compactly
+contained in \(O\cap B_S\) on which the parameter derivative of
+\[
+                (x,\boldsymbol s)\longmapsto U_{\boldsymbol s}(x)
+                                  \in\R^2
+\]
+is surjective for all parameters sufficiently close to zero. This
+follows by continuity on finitely many smaller closed neighborhoods
+covering \(Z\).
+
+Restrict to a small positive open box \(0<s_l<s_*\). The zero set in
+\(V\) times this box is a \(C^1\) manifold of dimension \(p\).
+By Sard's theorem its projection to the \(p\)-dimensional box has
+regular values arbitrarily close to zero. Here \(C^1\) suffices
+because the dimensions are equal. At a regular value every spatial
+zero in \(V\) is simple. Indeed surjectivity of the tangent projection
+means that for each parameter variation \(b\) one can solve
+\[
+               D_x U_{\boldsymbol s}\,a
+                         =-D_{\boldsymbol s}U_{\boldsymbol s}\,b
+\]
+for the spatial variation \(a\). The right hand side fills \(\R^2\).
+
+We finish by accounting for the rest of the plane.
+\begin{itemize}
+\item On the compact set
+\((\overline O\cap\overline B_S)\setminus V\) the original field has
+a positive lower bound in modulus. Uniform convergence preserves
+nonvanishing there. On the central reporting disks the incident
+fields remain in the neighborhoods from Section 2, so the two forced
+walls persist, the intervening annuli are free of zeros and all other
+exterior zeros there are simple.
+\item On the old unit circles the strict rotated bounds persist, as
+does positivity after the chosen rotations on the new reporting
+circles. The convergence on these circles follows from the separated
+field formulas, including the single-disk estimate on its own
+reporting circle. The minimum principle argument of Section 3
+rules out zeros in each of the surrounding fluid annuli.
+\item Outside \(B_S\), away from the new reporting disks, convergence
+is uniform even on the unbounded region. First take a fixed circle
+enclosing every reporting disk. On it the Cauchy data of
+\(U_{\boldsymbol s}-U\) converge uniformly to zero. Exterior Green
+representation controls the outgoing difference uniformly beyond
+twice that radius. The remaining region is compact after removal of
+the open reporting disks and is separated from all new centers.
+Here the original modulus is at least \(3/4\).
+\end{itemize}
+These checks hold for all sufficiently small positive parameters.
+Choose a regular value among them and add those disks to \(A_0\)
+to obtain \(A\). Take their total perimeter below \(\eta/3\), as
+the centers are now fixed and finite. Together with the budgets for
+the inner walls and \(A_0\), this gives \(\mathcal H^1(\pd D_-)<\eta\).
+All three properties of
+Section 1 hold. Lemma~\ref{lem:classify} proves the exact count.
+Rescaling every length by \(1/k\) gives Theorem~\ref{thm:count}
+for the prescribed wavenumber. \qed
+
+
+\appendix
+\section{Sharpness of the chamber bound, with arbitrary solid rivals}
+\label{sec:rough}
+
+We now use closed material sets, taking the closures of all the
+domains above. This argument also applies to the higher-dimensional
+construction. It addresses two questions. Can rougher solids enlarge
+the list? How many bounded chambers does the least candidate actually
+have?
+
+Let \(F\) be one of the patterns just constructed. Choose the
+parameters so each inner component \(K_i\) and each component of \(A\)
+separately fits in an open slab of width less than \(\pi/k\).
+This is possible in the plane by taking \(2a<1\) at scale \(k=1\).
+For the tubes in the higher-dimensional paper use the axial coordinate.
+Different components may use different slabs. We use only the following
+properties of the construction, in any dimension \(N\ge2\).
+\begin{itemize}
+\item The binary choices have a common field \(U\) by restriction from
+the exterior of the least choice \(D_-\). The components are smooth,
+the larger sections \(W_i\) and components of \(A\) are pairwise
+separated, and \(K_i\subset\Int W_i\).
+\item Each open shell \(S_i=\Int W_i\setminus K_i\) is connected
+and zero-free. The open set
+\(\Omega=\{x\in E_{D_+}:U(x)\ne0\}\) is connected and dense in
+\(E_{D_+}\), where \(D_+\) is the greatest choice.
+\end{itemize}
+
+For a compact competitor \(D\) with connected complement \(E_D\)
+we use the variational sound-soft condition. Its zero-extended
+field \(v\) is locally \(H^1\) on \(\R^N\), every smooth compact
+cutoff of \(v\) belongs to \(H^1_0(E_D)\) by zero extension, and
+\(v\) solves the Helmholtz equation weakly in \(E_D\), with the
+prescribed incident plane and outgoing scattered part. Only the
+existence of such a field with the given pattern is required of a
+competitor.
+
+\begin{theorem}\label{thm:rough}
+Under the preceding properties, the full list among compact
+regular closed competitors \(D=\overline{\Int D}\) consists exactly
+of the \(2^q\) choices. A choice \(T\) using \(s\) of the larger
+components has
+\[
+                 b(T)=q-s
+\]
+bounded connected components of its nonzero total field in the fluid.
+Consequently the least member attains the bound in the finite-list
+theorem, with
+\[
+                    b(D_-)=q=\log_2|\mathcal L(F)|.
+\]
+
+More generally an arbitrary compact \(D\) with connected exterior
+matches if and only if for one binary choice \(T\)
+\[
+        T\subset D,\qquad
+        \{x\in D\setminus T:U_T(x)\ne0\}
+                \text{ has locally zero }H^1\text{ capacity}.
+\]
+Here \(U_T\) is the continuous zero extension of the physical field.
+Locally zero capacity means that each compact subset admits smooth
+compactly supported functions equal to one on a neighborhood of that
+subset with arbitrarily small \(H^1(\R^N)\) norm.
+In this case \(T=\overline{\Int D}\) and the two zero-extended
+fields agree almost everywhere.
+\end{theorem}
+
+\begin{proof}
+Let \(G\) be the unbounded component of \(E_D\cap E_{D_-}\).
+The matching data imply \(v=U\) there. We first propagate this
+equality without assuming a pointwise zero trace at every point
+of the rival wall.
+
+In any connected open subset \(O\) of \(E_{D_-}\) on which \(U\)
+is nonzero, \(\mathbf1_G v\in H^1_{\rm loc}(O)\).
+Indeed localize on a ball compactly contained in \(O\), multiply
+by a cutoff equal to one on that ball, and approximate the result
+in \(H^1\) by functions in \(C_c^\infty(E_D)\). On the ball each
+approximant can be restricted to \(G\) and set to zero elsewhere.
+The resulting functions are smooth there since \(\pd G\cap O\)
+lies in \(D\). Their \(H^1\) differences are bounded by those of the
+original approximants. The limit gives the claim. Division by the
+nonvanishing smooth \(U\) gives
+\[
+                      \mathbf1_G=\frac{\mathbf1_G v}{U}
+                                      \in H^1_{\rm loc}(O).
+\]
+A Sobolev indicator is constant almost everywhere on a connected
+open set. Differentiate \(f^2=f\) to get \((2f-1)\nabla f=0\).
+Thus \(G\) either misses \(O\) or has full measure in it.
+
+Apply this first to \(\Omega\), which meets \(G\) near infinity,
+and then to every \(S_i\). If \(G\) misses \(S_i\), every point
+of \(\pd W_i\) lies in \(D\). Otherwise a ball about a missing point
+disjoint from \(D\) and \(D_-\) would meet both \(G\) and \(S_i\),
+a contradiction. As \(E_D\) is connected, \(W_i\subset D\) in that
+case. Choose \(W_i\) at these sites and \(K_i\) at the others,
+obtaining \(T\). The zero set of a nontrivial analytic field in
+an open fluid has Lebesgue measure zero. The smooth outer walls
+are null as well. The full-measure conclusions therefore give
+\(v=U_T\) almost everywhere on \(E_T\).
+
+Let \(h=v-U_T\). This is a compactly supported \(H^1\) function.
+It vanishes in the filled \(W_i\), and hence is supported on the
+remaining inner components and the common material \(A\).
+We verify \(h\in H^1_0(E_D)\). For a smooth compact cutoff, the
+corresponding cutoff of \(U_T\) can be approximated in \(H^1\)
+by cutting out an exterior collar of width \(\delta\) at \(\pd T\).
+Indeed the extended field is zero inside and \(O(\delta)\) in the
+collar, with bounded exterior gradient, and the collar cutoff has
+gradient \(O(1/\delta)\). Each such approximation is also a smooth
+cutoff of \(v\) supported in \(E_T\) before multiplication by \(v\),
+so belongs to \(H^1_0(E_D)\). Taking a common large cutoff for
+the difference gives the claim.
+
+Test the weak equation of \(v\) with \(h\), using compactly supported
+approximations in a fixed ball. On \(T\) the value and weak gradient
+of \(U_T\) vanish almost everywhere, and off \(T\) the same holds
+for \(h\). It follows that
+\[
+              \int_{\R^N}|\nabla h|^2=k^2\int_{\R^N}|h|^2 .
+\]
+Split \(h\) by disjoint smooth cutoffs equal to one near the respective
+separated components of its support described above. On a slab of
+width \(w<\pi/k\), the one-dimensional Dirichlet inequality along
+the normal lines gives a lower bound \(\pi^2/w^2>k^2\) on each
+nonzero summand's Rayleigh quotient. Thus \(h=0\).
+If a point of \(T\) were outside \(D\), an open ball of its interior
+would meet \(E_D\), forcing \(v\) to vanish on an open part of that
+connected exterior. Unique continuation and the plane wave exclude
+this. Hence \(T\subset D\).
+
+For completeness we justify the capacity characterization directly.
+On a compact subset of \(D\setminus T\) where \(U_T\ne0\), take a
+smooth cutoff equal to one there with support inside
+\(\{U_T\ne0\}\), here meaning one on a neighborhood of the compact
+set. Approximate a cutoff of \(v=U_T\) equal to \(U_T\) on this
+support by smooth functions supported off \(D\). Multiplying the
+differences by the first cutoff divided by \(U_T\) and taking real
+parts gives the required small-norm functions.
+
+Conversely, suppose the capacity condition and \(T\subset D\)
+hold. For any compact cutoff of the continuous extended \(U_T\),
+truncate its real and imaginary parts toward zero by the amount
+\(\epsilon>0\), as in Lemma~\ref{lem:classify}. The truncated
+function has compact support in \(\{U_T\ne0\}\). Its support
+meets \(D\) in a compact set of zero capacity. Remove a neighborhood
+of this intersection by multiplying by one minus the small-norm
+cutoffs, which may be truncated to \([0,1]\). This converges in
+\(H^1\) along a subsequence by boundedness of the truncated field,
+the gradient product rule and dominated convergence. Each resulting
+function has compact support off \(D\), so belongs to \(H^1_0(E_D)\).
+Letting \(\epsilon\) tend to zero gives the variational trace
+condition. The equation in \(E_D\) and the behavior at infinity are
+inherited from \(U_T\).
+
+The excess \(D\setminus T\) has measure zero. Its part where the
+field is nonzero is a countable union of compact sets of zero
+capacity, and the remaining part lies in the analytic zero set in
+\(E_T\). Thus \(\overline{\Int D}=T\). Finally the nonzero set in
+\(E_T\) consists exactly of \(\Omega\) and the \(q-s\) retained
+open shells, separated by zero walls. This proves the chamber
+count and finishes the proof.
+\end{proof}
+
+The distinction for screens is necessary. For example, adding a
+small closed patch of an unselected outer wall to a choice with the
+inner wall leaves the field unchanged and still allows passage
+through the rest of the shell boundary. The patch has positive
+capacity. An isolated point, by contrast, has zero \(H^1\) capacity
+in these dimensions and may even be added at a nonzero field value.
+\end{document}

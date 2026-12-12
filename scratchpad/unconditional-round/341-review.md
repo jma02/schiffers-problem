@@ -1,5 +1,7 @@
 # One-plane Schiffer investigation: handover and ledger
 
+**Historical checkpoint.** The verdict below predates the [one-wave construction and new audit](343-one-wave.md).
+
 ## A. Verdict
 
 **Unresolved problem.** We have neither a general one-wave uniqueness proof nor two distinct admissible obstacles with the same one-wave far field. The strongest general result in the manuscript is the deterministic finite-list theorem. The exact-two enclosure isolates what a full proof must exclude. This round adds a **structural obstruction** to a proposed local proof and a **complete, independently reconstructed proof argument, not formally verified**, for an alternative measurement giving the same list. [Research protocol](../../RESEARCH_PROTOCOL.md) · [One-wave list](../../finite_list_short.tex#L165) · [Exact-two enclosure](../../finite_list.tex#L9385)

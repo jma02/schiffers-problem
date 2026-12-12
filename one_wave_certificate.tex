@@ -1,0 +1,724 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,hypcap=false]{caption}
+\usepackage[colorlinks=true,linkcolor=teal!60!black,urlcolor=teal!60!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pd}{\partial}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\Phiout}{\tfrac{\ii}{4}H_0^{(1)}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\usepackage{booktabs}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Two finite arrays for a single incident wave\par}
+\medskip
+{\large A computer-assisted existence argument in the plane\par}
+\medskip
+{\small Research draft for verification}
+\end{center}
+
+\section{What the calculation certifies}
+
+Let \(k=1\), \(P(x,y)=\exp(\ii x)\) and \(H_n=H_n^{(1)}=J_n+\ii Y_n\).
+All obstacles are bounded open sound-soft solids with connected
+exterior. The scattered field is outgoing and the measured far field
+is its full complex coefficient in every direction.
+
+\begin{theorem}\label{thm:certificate}
+In each row below there exist positive radii on the listed centers
+giving an array \(A\) of \(N\) disjoint disks, and strictly convex
+real-analytic Jordan domains \(K\Subset W\) disjoint from the array
+even after taking closures, such that \(A\cup K\) and \(A\cup W\)
+give identical fields outside \(\overline{A\cup W}\). The closures
+of both obstacles lie inside \(B_R(0)\). The radial functions of
+the two changing walls differ from \(j_{1,1}\) and \(j_{1,2}\),
+respectively, by less than \(2\cdot10^{-7}\).
+\[
+\begin{array}{rrrll}
+\toprule
+ N&R&\text{disk radius upper bound}&\text{center file}&
+                    \text{matched orders}\\
+\midrule
+500&52&7.5\cdot10^{-8}&\texttt{centers\_500.csv}&-44,\ldots,44\\
+1790&40&6.9\cdot10^{-9}&\texttt{centers\_1790.csv}&-48,\ldots,48\\
+\bottomrule
+\end{array}
+\]
+\end{theorem}
+
+The files are in \texttt{verification/one\_wave/} and their two
+integer columns are divided by \(2^{48}\). The centers are fixed.
+The disk radii vary slightly and the central walls need not be circles.
+A rotation and scaling by \(1/k\) give corresponding results for
+any \(k>0\) and any prescribed planar incidence. This argument gives
+at least two candidates. The exact-list theorem and the two-component
+construction in the companion papers are separate analytic arguments.
+
+\subsection*{Why a residual alone would be insufficient}
+
+The computation has two jobs. It bounds the inverse of the linearized
+wall equations, including their infinite tail. It also verifies
+inequalities putting a coupled map strictly inside a product of closed
+balls. A fixed point then satisfies the physical boundary conditions
+exactly. We make no assumption about a minimum possible nonzero
+difference of far fields.
+
+\section{A numerical radius for the local wall theorem}\label{sec:local}
+
+We give explicit constants for the argument of Section 2 of
+\emph{One incident plane wave and many sound-soft obstacles in the
+plane}, henceforth \emph{Construction}. We use the regular reference
+\(p_*=J_1(r)\e^{\ii\theta}\). Put
+\[
+ a=j_{1,1},\quad b=j_{1,2},\quad h=3.76,\quad
+ \ell_a=3.84,\quad\ell_b=7.03,\quad \delta=.01 .
+\]
+Write \(z=x+\ii y,\ \zeta=x-\ii y\). At each \(j=a,b\) continue
+the two variables independently by
+\[
+          \zeta=j^2(1+s)/z,\qquad r=j\sqrt{1+s},\qquad
+                    \e^{\ii\theta}=z/r .
+\]
+Use the Laurent algebra \(\calA_j\) with norm
+\(\|\sum f_m z^m\|_j=\sum|f_m|\max(h^m,\ell_j^m)\).
+Its weights are submultiplicative. A superscript \(\sharp\) denotes
+continuation of the complex conjugate of the physical field, conjugating
+radial functions on the real line and reversing angular orders.
+For a field \(f\) admitting this continuation use
+\[
+   [f]=\max_{j=a,b}\sup_{|s|\le\delta}
+       \max\{\|f/z\|_j,\|f^\sharp/\zeta\|_j\}.
+\]
+We require that these continuations be holomorphic in
+the scalar \(s\) in a neighborhood of the closed disk, as will hold
+by the strict estimates below.
+
+\begin{lemma}\label{lem:local}
+If \(p=p_*+f\) is regular in a disk containing the two walls and
+their collars and \([f]\le\epsilon\le10^{-12}\), there is a sequence
+\(C\in\ell^1(\Z;\C)\) with \(\|C\|_1\le337\epsilon\) for which
+\[
+               w_C=\sum_m C_m
+            \frac{H_{|m|}(r)}{H_{|m|}(h)}\e^{\ii m\theta}
+\]
+is an outgoing correction simultaneously on two strictly convex
+analytic walls near \(a,b\), with the radial accuracy of
+Theorem~\ref{thm:certificate}. The sequence can be chosen continuously
+in the indicated norm on the input. For real \(r\ge h\),
+\(|w_C|\le337\epsilon\).
+\end{lemma}
+
+\subsection{The linear constants}
+
+The checks are in \texttt{local\_bounds.py}. The script brackets
+\(a\) in \((3.83,3.84)\) and \(b\) in \((7.01,7.02)\) by opposite
+signs of \(J_1\). The zeros are identified by applying the interval
+Dirichlet inequality to \(\sqrt r J_1(r)\), which solves
+\(y''+(1-3/(4r^2))y=0\). Consecutive zeros have gap strictly larger
+than \(\pi\), also starting at zero since \(y=O(r^{3/2})\) there.
+The two brackets thus contain the first two zeros.
+
+Set \(G_n(x)=(x/h)^n H_n(x)/H_n(h)\) for \(n\ge0\) and
+\(F_n(x)=\ii\pi(x/2)^n H_n(x)/(n-1)!\) for \(n\ge1\).
+Then \(G_n(x)=F_n(x)/F_n(h)\) for \(n\ge1\), and
+\[
+          F_{n+1}=F_n-\frac{x^2}{4n(n-1)}F_{n-1}\qquad(n\ge2).
+\]
+At \(x=h,a,b\), compute through \(N_0+1\), \(N_0=512\).
+For \(D=x^2/(4(N_0-1))\), induction on consecutive maxima gives
+the upper bound \(B=\max(|F_{N_0-1}|,|F_{N_0}|)\e^D\) thereafter,
+since \(D=\sum_{n\ge N_0}x^2/(4n(n-1))\). Thus
+\[
+  |F_n-1|\le |F_{N_0}-1|+DB<.051,\qquad n\ge N_0 .
+\]
+In particular \(|G_n-1|\le e=2(.051)/(1-.051)\) on this tail.
+
+For \(u=p+w_C\), set
+\(\mathsf P=(u/z+u^\sharp/\zeta)/2\) and
+\(\mathsf Q=(u/z-u^\sharp/\zeta)/(2\ii)\).
+Use the real gauge \(\Im(C_1/H_1(h))=0\).
+The projection \(\Pi\) takes the negative Laurent coefficients
+weighted by \(h^{-n}\) at both radii, plus the real part of the
+inner constant. The output norm is the sum of the three norms.
+Thus \(\|\Pi\|\le2\) from the maximum of the two algebra norms
+since the constant uses no negative coefficient.
+
+The linear map \(L C=\Pi\mathsf Q(w_C,0)\) acts on
+\((C_{1-n},\overline{C_{1+n}})\), \(n\ge1\), by the two rows
+\[
+       \frac1{2\ii}
+           \left(G_{n-1}(j)/h,\ -h\overline{G_{n+1}(j)}/j^2\right),
+                \qquad j=a,b .
+\]
+This follows by extracting powers of \(z\) in the series.
+For the \(512\) finite blocks the script checks both column sums
+of the inverse are below \(167\). For larger \(n\), after removing
+\(1/(2\ii)\) the absolute determinant is bounded below by
+\[
+    d=(a^{-2}-b^{-2})-(a^{-2}+b^{-2})(2e+e^2)>0.
+\]
+The full inverse norm is bounded by \(2(1+e)(1/h+h/a^2)/d<44\)
+on those blocks. The real scalar block at order one has inverse
+norm \(a|H_1(h)|/|Y_1(a)|<4\). The pairs exhaust all remaining
+indices exactly once. This proves \(\|L^{-1}\|\le167\).
+
+Next \(G_n(j)\) has modulus below nine for every \(n\ge0\).
+For scalar \(s\) the radial functions at \(r=j\sqrt{1+s}\) satisfy
+\[
+ \pd_s G_n(r)=\frac{j^2 H_{n-1}(h)}{2h H_n(h)}G_{n-1}(r)
+       \quad(n\ge1),\qquad
+ \pd_s G_0(r)=-\frac{hH_1(h)}{2(1+s)H_0(h)}G_1(r).
+\]
+All coefficient moduli are below seven on \(|s|\le\delta\), using
+the computed values and the tail estimate for \(F_n(h)\).
+The subsystem through any order \(\ge1\) is closed. Gronwall along
+a radius gives \(|G_n(r)|\le9\e^{.07}\) simultaneously.
+The additional monomial factors of a normalized outgoing order
+have norm at most one, since they are \((h/z)^n\) or
+\((hz/r^2)^n\) and \(h\ell_j<j^2(1-\delta)\).
+The two divisors \(1/z,1/\zeta\) have norm at most \(1/h\).
+This proves \([w_C]\le3\|C\|_1\).
+At real radii the bound \(|w_C|\le\|C\|_1\) follows from the
+decrease of \(|H_n|\) with argument by Nicholson's formula. The
+outgoing property follows by exterior Green representation as in
+\emph{Construction}.
+
+\subsection{Two contractions}
+
+For the reference, \(\mathsf Q=0\) and
+\(\mathsf P=q(s)=J_1(r)/r=\alpha_j s+H(s)\), where
+\(\alpha_j=J_0(j)/2\) satisfies \(|\alpha_j|>.15\) and \(H\) starts
+at degree two. On \(|s|\le1/2\),
+\[
+     |q|\le \frac{\exp(j/(2(1+\sqrt{1/2})))}{j\sqrt{1/2}}<4
+\]
+by the angular integral for \(J_1\) and the bound on \(|r-j|\).
+On an algebra ball of radius \(u<1/2\), the norm and Lipschitz bound
+for \(H\) are therefore
+\[
+       B_0(u)=16u^2/(1-2u),\qquad
+       B_1(u)=8\big((1-2u)^{-2}-1\big)
+\]
+by Cauchy's coefficient estimates.
+
+Take \(0<\epsilon\le10^{-12}\). On \(\|C\|_1\le700\epsilon\)
+put \(A_0=2101\epsilon,\ u=10A_0,\ t=u/\delta\).
+The two quadratures of the perturbation \(f+w_C\), denoted by
+\(P_1,Q_1\), have Taylor coefficients in \(s\) bounded in each
+algebra by \(A_0\delta^{-l}\) in degree \(l\). Substitution of
+\(s(z)\) in the algebra is thus valid on \(\|s\|_j\le u\).
+The graph equation
+\[
+               s\longmapsto-(H(s)+P_1(s))/\alpha_j
+\]
+maps this ball to itself and has Lipschitz constant \(k_s<.001\).
+Indeed the respective bounds are
+\[
+ \frac{B_0(u)+A_0/(1-t)}{.15}<u,\qquad
+ k_s=\frac{B_1(u)+A_0/(\delta(1-t)^2)}{.15}.
+\]
+The fixed graphs are Lipschitz in \(C\) with constant bounded by
+\(3/((1-t)\,.15(1-k_s))<21\) and in \(f\) with constant below seven.
+
+For the second contraction use both fixed graphs \(s=s(C,f)\) and
+solve the projected equation by iterating
+\begin{equation}\label{eq:witeration}
+ C\longmapsto -L^{-1}\Pi
+       \big[\mathsf Q(f,0)+Q_1(s)-Q_1(0)\big].
+\end{equation}
+The Lipschitz constant in \(C\) is at most
+\[
+     k_C=334\left(\frac{3t}{1-t}
+             +\frac{21A_0}{\delta(1-t)^2}\right)<.004 .
+\]
+The two terms come from the change at fixed graph after subtracting
+degree zero, and the change of graph. At \(C=0\) the norm is at most
+\(334\epsilon/(1-t)<335\epsilon\). This proves invariance of the
+ball and gives \(\|C\|_1\le335\epsilon/(1-k_C)<337\epsilon\).
+In the same way the Lipschitz constant with respect to \(f\) after
+solving is bounded by
+\[
+    \frac{334}{1-k_C}\left(\frac1{1-t}+
+                \frac{7A_0}{\delta(1-t)^2}\right)<340.
+\]
+The scalar comparisons need only be checked at \(\epsilon=10^{-12}\)
+by monotonicity, after dividing the self-map bound by \(u\).
+For zero error the reference itself works.
+
+\subsection{Physical walls and the remaining real constant}
+
+Take \(|\Im\theta|\le.001\). For \(|\sigma|\le10^{-4}\) put
+\(z=j\sqrt{1+\sigma}\e^{\ii\theta}\). Then \(h<|z|<\ell_j\)
+by direct interval comparison at the two radii.
+On \(|\sigma|=u\), \(.15u-B_0(u)>A_0\). Rouch\'e's theorem
+on \(\mathsf P(z,\sigma)\), with \(z\) varying as just specified,
+gives a unique simple small root \(\sigma(\theta)\), analytic on
+the strip and real on the real axis by conjugation symmetry.
+The same comparison with \(z\) fixed and the algebraic graph
+solution identifies \(\sigma(\theta)=s_j(z)\) at this point.
+The radial function \(r=j\sqrt{1+\sigma(\theta)}\) differs from
+\(j\) by at most \(ju<2\cdot10^{-7}\). Cauchy's inequality gives
+\(|\sigma''|\le2u/(.001)^2<.043\), so its polar curvature has
+positive numerator by
+\[
+ \frac{r^2+2(r')^2-rr''}{r^2}
+       =1-\frac{\sigma''}{2(1+\sigma)}
+             +\frac{3(\sigma')^2}{4(1+\sigma)^2}.
+\]
+On real rays the derivative of \(\mathsf P\) in \(\sigma\) differs
+from \(\alpha_j\) by at most
+\(B_1(u)+A_0/(10^{-4}-u)<.001\). Here Cauchy's bound applies
+to the whole perturbation with \(z\) varying as well. The radial
+derivative therefore has a fixed nonzero sign on each wall.
+
+Equation~\eqref{eq:witeration} makes each continued \(\mathsf Q\)
+have no negative powers and hence extend holomorphically through
+the inner disk. It is real on the corresponding physical curve.
+The maximum principle for the imaginary part makes it constant
+there and throughout the enclosed domain. The inner mean equation
+gives zero on the inner wall. On the outer wall \(\Gamma_b\)
+the total field \(U=p+w_C\) equals \(\ii c z\), \(c\) real.
+The imaginary part of Green's identity between the walls gives
+\[
+    0=-c\,\Re\int_{\Gamma_b}\bar z\,\pd_\nu U\dd s,\qquad
+ \Re\int_{\Gamma_b}\bar z\,\pd_\nu U\dd s
+               =\int_{\Gamma_b}|z|^2\pd_\nu\mathsf P\dd s .
+\]
+The last equality uses
+\(\Im\int_{\Gamma_b}\bar z\,\pd_\nu z\dd s=0\) by harmonicity of
+\(z\) inside. The radial derivative test on this level curve
+gives a strict constant sign for its outward normal derivative.
+Thus \(c=0\), proving Lemma~\ref{lem:local}. \qed
+
+\section{Unknowns for a finite array}
+
+Hereafter \(m\) denotes an angular index and \(j,l\) label disks.
+Let \(y_j\) be their centers. The following are the exact real
+parameters of the two checks. There are \(2M+1\) matched orders,
+\(\lambda=1/\alpha\), and \(X=r_0-.001\).
+\[
+\begin{array}{rrrrr}
+\toprule
+ N&M&\alpha&r_0&R\\
+\midrule
+500&44&.095&34&52\\
+1790&48&.083&28.49&40\\
+\bottomrule
+\end{array}
+\]
+The verification checks \(r_0<|y_j|<R-.001\) and all distances
+\(d_{jl}=|y_j-y_l|>.098\) for \(l\ne j\). Use real controls
+\(\ell_j\) to set radii \(t_j\) by
+\begin{equation}\label{eq:strength}
+                  -Y_0(t_j)/J_0(t_j)=\lambda+\ell_j .
+\end{equation}
+On the relevant small interval \(J_0>0\) and the left side
+decreases continuously from infinity, by the Wronskian.
+
+Represent the field scattered from disk \(j\) by
+\[
+ V_j(x)=c_j H_0(|x-y_j|)+
+     \int_0^{2\pi} H_0(|x-y_j-t_j e_\varphi|)
+                        \rho_j(\varphi)\frac{\dd\varphi}{2\pi},
+ \qquad e_\varphi=(\cos\varphi,\sin\varphi).
+\]
+The density has zero mean and absolutely summable complex Fourier
+coefficients. Write \(V_j^\perp\) for the integral.
+The kernel identity for \(r<|y|\) is
+\begin{equation}\label{eq:graf}
+ H_0(|r e_\theta-y|)=
+  \sum_{m\in\Z} H_{|m|}(|y|)\e^{-\ii m\arg y}
+                     J_{|m|}(r)\e^{\ii m\theta}.
+\end{equation}
+It follows by separation, matching the regular and outgoing
+radial factors and the derivative jump using the Wronskian.
+For a layer on its own circle, the trace multiplier in order \(m\)
+is \(J_{|m|}(t_j)H_{|m|}(t_j)\), by taking the radial limit.
+Equivalently take the limit first for a single Fourier density.
+The logarithmic kernel on the circle is integrable and its exterior
+radial limits converge in \(L^1\), by domination near zero angle by
+a constant times \(1+|\log|\varphi||\). Uniform summation of the
+densities then gives the formula.
+
+Let \(w\) be the central outgoing correction, to be specified below.
+The field incident on disk \(j\) is
+\[
+ f_j=P+w+\sum_{l\ne j}V_l
+   =\sum_m a_{jm}J_{|m|}(r)\e^{\ii m\theta}
+            \quad\text{in local coordinates on }B_{.04}(y_j).
+\]
+The zero trace condition in each nonzero order is exactly
+\begin{equation}\label{eq:rho}
+                 \rho_{jm}=-a_{jm}/H_{|m|}(t_j)\quad(m\ne0).
+\end{equation}
+Indeed \(J_{|m|}(t_j)\ne0\) by the small-argument series.
+Define the matrix \(M_0\) by diagonal \(-1+\ii\lambda\) and
+off-diagonal \(-H_0(d_{jl})\), and \(P_0=(P(y_j))_j\).
+The mean equations, after division by \(J_0(t_j)\), become
+\begin{equation}\label{eq:mean}
+    (M_0c)_j+\ii\ell_j c_j-P(y_j)-w(y_j)
+                              -\sum_{l\ne j}V_l^\perp(y_j)=0.
+\end{equation}
+
+\subsection{Matching central coefficients}
+
+For \(|m|\le M\) choose a positive dyadic \(\gamma_m\le1\)
+by successive halving from one until
+\(\gamma_m|H_{|m|+1}(X)|<1\). Set
+\[
+  W_{mj}=\gamma_m H_{|m|}(|y_j|)\e^{-\ii m\arg y_j},\qquad
+  b_m=\gamma_m\big(\ii^{|m|}-\ii\mathbf1_{\{m=1\}}\big).
+\]
+The full regular incident on the central region is
+\(p=P+\sum_j V_j\). Its coefficients in \eqref{eq:graf} are
+required to be \(\ii\mathbf1_{\{m=1\}}\) for \(|m|\le M\).
+By the plane-wave expansion these residuals after weighting are
+\begin{equation}\label{eq:low}
+                      Wc+b+g^\perp=0 ,
+\end{equation}
+where \(g^\perp\) contains the weighted coefficients of
+\(\sum V_j^\perp\).
+
+\noindent\textbf{The distinction between a trial and a solution.}
+At a trial point impose the desired low coefficients by replacement
+when calling the local wall solver. Keep the actual high coefficients
+of \(p\) from the trial. Denote this modified regular field by
+\(\tilde p\). Apply Lemma~\ref{lem:local} to \(\tilde p/\ii\) and
+multiply its outgoing correction by \(\ii\) to obtain \(w\).
+The high tail estimate below applies at every trial point.
+At a fixed point \eqref{eq:low} restores \(\tilde p=p\), since
+the weights are nonzero. This avoids any requirement that the low
+coefficients be within \(10^{-12}\) during the iteration.
+
+\section{A map on closed balls}
+
+All finite vector norms from now on are complex sup norms or
+real sup norms as appropriate. Matrix norms are maximum absolute
+row sums. The program supplies three witnesses \(c^0,B,\mathsf R\).
+Here \(c^0\in\C^N\) is a vector of monopole coefficients, \(B\)
+is an approximate inverse to \(M_0\), and \(\mathsf R\) is a real
+\(N\times 2(2M+1)\) matrix. No exact inverse is assumed. Set
+\[
+ \begin{gathered}
+    A=WB,\quad F=-\ii A\operatorname{diag}(c^0),\quad
+    D=\ii B\operatorname{diag}(c^0),\quad
+    \mathsf R=(R_1,R_2),\quad R_c=R_1-\ii R_2 ,\\
+    e_0=\|M_0c^0-P_0\|,\qquad e_1=\|Wc^0+b\| .
+ \end{gathered}
+\]
+Here \(A\) and \(D\) are matrices within this section.
+For \(v\) complex write \(\operatorname{split}(v)=(\Re v,\Im v)^t\)
+for the column with real entries followed by imaginary ones.
+Take the two unknown finite residual coordinates
+\(f\in\C^N,\ g\in\C^{2M+1}\) of norm at most \(\eta=10^{-8}\).
+Use them to define
+\begin{equation}\label{eq:trial}
+ \ell=\mathsf R\operatorname{split}(g-Af)=\Re(R_c(g-Af)),\quad
+ z=Bf-D\ell,\qquad c=c^0+z .
+\end{equation}
+In particular all radius adjustments are real. The verification uses
+\begin{align*}
+ K_t&=\|R_c\|+\|R_c A\|,\\
+ K_z&=\|B\|+
+ \tfrac12\big(\|DR_c\|+\|D\bar R_c\|+
+              \|DR_c A\|+\|D\bar R_c\bar A\|\big),\\
+ \Delta_0&=\|I-M_0 B\|(1+\|c^0\|K_t)
+       +\|F\mathsf R-(I,\ii I)\|(1+\|A\|).
+\end{align*}
+Thus \(\|\ell\|\le d_\ell=K_t\eta\) and \(\|z\|\le d_z=K_z\eta\)
+by expansion of the real part into two terms. The linear terms of
+the two residuals approximate the identity with errors at most
+\(\Delta_0\eta\) in each coordinate. Indeed
+\[
+ \begin{aligned}
+  M_0z+\ii\operatorname{diag}(c^0)\ell-f
+       &=(M_0B-I)(f-\ii\operatorname{diag}(c^0)\ell),\\
+  Wz-g &=(F\mathsf R-(I,\ii I))\operatorname{split}(g-Af).
+ \end{aligned}
+\]
+Using the same \(R_c\) for both real blocks and the right-sided
+product \(M_0 B\) is important here.
+
+Define
+\[
+ \tau=2(1.001)\exp\left(-\gamma_{\rm E}
+                        -\frac{\pi}{2}(\lambda-d_\ell)\right)
+\]
+with Euler's constant \(\gamma_{\rm E}\). The interval check
+verifies \(\tau<10^{-6}\), the tighter bounds of the theorem, and
+\(-Y_0(\tau)<(\lambda-d_\ell)J_0(\tau)\).
+Equation~\eqref{eq:strength} therefore specifies positive radii less
+than \(\tau\), continuously for every trial. The exponential expression
+only proposes a test radius. The comparison uses the Bessel functions
+at that radius.
+
+\subsection{The nonconstant disk densities}
+
+Use an upper bound
+\[
+     S\ \ge\ \max_j \sum_{l\ne j}|H_1(d_{jl}-.041)|,\qquad
+     C_*=\|c^0\|+d_z .
+\]
+The third unknown is the collection of mean-zero densities, on the
+closed balls \(\sum_{m\ne0}|\rho_{jm}|\le D_*\) for each \(j\).
+Put
+\[
+     G=2+C_*S,\qquad D_*=4\tau G,\qquad
+     E=\tau D_* S,\qquad Q=\tau/.04 .
+\]
+These estimates use the decrease of \(|H_n(r)|\) in \(r\) and
+its increase in \(n\ge0\), both immediate from Nicholson's formula.
+
+On any observation disk \(B_{.04}(y_j)\) the absolute sum of
+the other monopoles is at most \(C_* S\).
+For the other mean-zero layers subtract their center kernels inside
+the integrals. Movement by at most \(\tau\) costs at most
+\(\tau|H_1(d_{jl}-.041)|\), since \(H_0'=-H_1\).
+Their total contribution is at most \(E\). For the central matching
+equations the analogous bound is
+\begin{equation}\label{eq:weighted}
+                   \|g^\perp\|\le N\tau D_* .
+\end{equation}
+Indeed the directional derivative of
+\(H_{|m|}(|y|)\e^{-\ii m\arg y}\) in any real unit direction
+has modulus at most \(|H_{|m|+1}(|y|)|\). The two polar ladder
+identities express it as a half-sum of orders \(|m|\pm1\) with
+unit phases, with \(H_0'=-H_1\) for order zero. All displaced
+centers have radius at least \(X\), so the weight makes this bound
+at most one.
+
+We show below that the central correction is bounded by \(10^{-8}\)
+at the disks. The disk incident then satisfies
+\(\|f_j\|_{C(\overline B_{.04}(y_j))}\le G+E\).
+The coefficients of orders \(m=\pm1\) have the sharper bound
+\[
+            |a_{jm}|\le1+C_* S+51(10^{-8}+E).
+\]
+For the plane these coefficients have modulus one. For other
+monopoles use \eqref{eq:graf}, and for \(w\) and the other
+mean-zero layers use the Fourier coefficient at radius \(.04\)
+divided by \(J_1(.04)>1/51\).
+
+For \(0<t\le10^{-6}\), \(n\ge1\), the Wronskian gives
+\[
+    J_n(t)Y_{n-1}(t)-J_{n-1}(t)Y_n(t)=2/(\pi t),
+    \qquad -Y_n(t)\ge\frac{(n-1)!}{\pi}(2/t)^n .
+\]
+In fact \(Y_0(t)<0\) by the ratio monotonicity and the check at
+\(10^{-6}\). Induct with \(0<J_j(t)\le(t/2)^j/j!\).
+For \(n\ge2\) the alternating series also gives
+\(J_n(.04)\ge(1-.04^2/8)(.04/2)^n/n!\).
+Thus the output of \eqref{eq:rho} for \(|m|=n\ge2\) has modulus
+at most \(\pi n Q^n(G+E)/(1-.04^2/8)\).
+Combining both signs and the first orders gives the verified
+strict bound
+\begin{equation}\label{eq:dens}
+   3.15\tau\,[1+C_* S+51(10^{-8}+E)]
+      +7(G+E)\frac{2Q^2}{(1-Q)^2}<D_* .
+\end{equation}
+The first constant uses \(2/|H_1(t)|\le\pi t\). The second uses
+\(\sum_{n\ge2}n Q^n\le2Q^2/(1-Q)^2\).
+
+\subsection{Every unmatched order on the central annuli}
+
+The trial coefficients and densities describe sources of total
+variation at most
+\[
+                  B_*=\sum_j|c^0_j|+N d_z+N D_* .
+\]
+Each central incident coefficient of absolute order \(n>M\)
+is bounded by \(1+B_*|H_n(X)|\) by \eqref{eq:graf}. At complex
+\(r=j\sqrt{1+s}\), \(|s|\le.01\), the bounds
+\[
+ \max(\ell_j,|r|^2/h)<T=13.36,\quad |r|^2<V=50.3,\quad
+      \max(\|1/z\|_j,\|1/\zeta\|_j)<D_0=.272
+\]
+hold for both \(j\). Consequently a regular mode \(J_n(r)\e^{\pm\ii n\theta}\)
+has continued norm before division at most
+\[
+             u_n\exp(V/(4(n+1))),\qquad
+              u_n=(T/2)^n/n!,
+\]
+by the series for \(J_n\). The conjugated modes satisfy the same
+bounds. For \(v_n=u_n|H_n(X)|\), the Hankel recurrence gives
+\[
+             v_{n+1}\le (T/X)v_n+
+                       \frac{T^2}{4n(n+1)}v_{n-1}.
+\]
+Writing \(l=M+1,\ r_*=.8\), the script checks
+\[
+       v_{l+1}<r_* v_l,\qquad
+       \frac{T}{X r_*}+
+       \frac{T^2}{4(l+1)(l+2)r_*^2}<1 .
+\]
+Induction gives \(v_{l+j}\le r_*^j v_l\).
+It follows, including both angular signs, that
+\begin{equation}\label{eq:tail}
+ [\tilde p/\ii-p_*]\le
+ \epsilon_*=
+ 2D_0\exp\left(\frac{V}{4(l+1)}\right)
+ \left(\frac{u_l}{1-T/(2(l+1))}+\frac{B_*v_l}{1-r_*}\right)
+      <10^{-12}.
+\end{equation}
+All estimates have strict margins in the geometric ratios and
+in the bounds on the complex domain. They give holomorphic convergence
+on a slightly larger disk. The trial field \(\tilde p\) is regular
+there in the sense needed in Lemma~\ref{lem:local}, since the
+low-order replacement is a finite sum of entire regular modes.
+Thus \(|w|\le337\epsilon_*<10^{-8}\) at the disks. This bound
+used only the trial ball bounds, so the proof of \eqref{eq:dens}
+is independent of a fixed-point assumption.
+
+\subsection{Closing the equations}
+
+On the product of all the balls, compute \(\ell,z,c\) and the
+radii from \eqref{eq:trial} and \eqref{eq:strength}, then \(\tilde p\)
+and \(w\) from the trial. Subtract the left sides of
+\eqref{eq:mean} and \eqref{eq:low} from \(f\) and \(g\), respectively.
+Replace the densities by the right side of \eqref{eq:rho}.
+Their invariance is \eqref{eq:dens}. For the other outputs the
+bounds proved above give the two tests
+\begin{align}
+    \|f_{\rm new}\|&\le
+     \Delta_0\eta+e_0+d_z d_\ell+E+337\epsilon_*<\eta,\label{eq:test1}\\
+    \|g_{\rm new}\|&\le
+     \Delta_0\eta+e_1+N\tau D_*<\eta.\label{eq:test2}
+\end{align}
+The quadratic term in the first line is the product of the two
+adjustments in \(\ii\ell_j c_j\). The checks are reported below.
+
+For completeness this gives a fixed point despite the infinite
+density sequences. Every fixed-order output is continuous.
+The uniform majorant in \eqref{eq:tail} makes the input of the
+wall solver continuous in the two algebra norms by finite truncation.
+The uniform bound by a constant times \(n Q^n\) in both signs
+makes the density outputs continuous in \(\ell^1\) with uniformly
+small tails. Truncate the density outputs and inputs to
+\(0<|m|\le J\), setting higher inputs to zero. The product of the
+finite balls is compact and convex in real coordinates.
+Brouwer gives a fixed point for each \(J\). The uniform tail
+bound and compactness on each finite projection give a subsequence
+converging in the product norm as \(J\to\infty\). The omitted
+output tails tend uniformly to zero, so its limit is a fixed point.
+
+At the limit \(\tilde p=p\). Therefore \(U=P+w+\sum_j V_j\) solves
+the Helmholtz equation on the exterior of the smaller choice, with
+all terms except \(P\) outgoing. The central source lies inside
+both walls. Equations~\eqref{eq:mean} and \eqref{eq:rho} make every
+disk trace zero. The two central traces vanish by the local lemma.
+The disjoint convex components give connected exteriors. The larger
+choice has the same solution by restriction and exterior uniqueness.
+This proves Theorem~\ref{thm:certificate}, subject to the following
+finite arithmetic checks. \qed
+
+
+\section{Finite checks and reproducibility}
+
+The following are strict upper bounds. Each column is checked
+with ball comparisons, including the conservative rounding in this
+table. The last two lines are compared with the same \(10^{-8}\).
+\[
+\begin{array}{lrr}
+ \toprule
+ & N=500 & N=1790\\
+ \midrule
+ S & 92&414\\
+ \max(e_0,e_1)&3\cdot10^{-14}&3\cdot10^{-14}\\
+ K_t&7500&82000\\
+ K_z&87&585\\
+ \Delta_0&10^{-6}&5\cdot10^{-5}\\
+ \tau&7.5\cdot10^{-8}&6.9\cdot10^{-9}\\
+ D_*&8.5\cdot10^{-6}&2.6\cdot10^{-6}\\
+ \epsilon_*&1.2\cdot10^{-15}&1.1\cdot10^{-14}\\
+ \text{bound in \eqref{eq:test1}}&1.3\cdot10^{-10}&4.9\cdot10^{-9}\\
+ \text{bound in \eqref{eq:test2}}&3.2\cdot10^{-10}&3.2\cdot10^{-11}\\
+ \bottomrule
+\end{array}
+\]
+
+In \texttt{verification/one\_wave}, run
+\texttt{python verify.py all}. The default without \texttt{all}
+runs only the smaller array. Both run \texttt{local\_bounds.py}.
+The recorded environment uses Python 3.11.13, NumPy 2.4.6, SciPy
+1.17.1 and python-flint 0.9.0 with FLINT 3.6.0.
+
+\subsection{What has to be trusted}
+
+NumPy and SciPy suggest \(c^0,B,\mathsf R\). The first two come
+from a floating-point solve with \(M_0\), the third from successively
+reweighted right inverses of the real and imaginary rows of \(F\).
+There is no need to trust their numerical accuracy. Their binary64
+values are used as dyadic numbers in the verification. Different
+linear algebra libraries may suggest slightly different witnesses.
+All products in the inequalities, including the inverse defects,
+are recomputed in real and complex balls using Arb and Acb.
+The verification relies on the stated ball arithmetic library, the
+code implementing the inequalities and the mathematical estimates
+in this note. It is a computer-assisted proof argument. It has
+not been checked end to end in a proof assistant.
+
+The center files have fixed SHA-256 hashes in the verifier.
+The coordinates, the comparison constants and the weights are
+enclosed directly from integers or decimal strings. Logs use
+floating point for human-readable diagnostics only.
+The distance bin for \(d=|y_j-y_l|\) is the integer \(\lfloor16d\rfloor\),
+computed by an integer square root on the scaled coordinates and a
+right shift by 44. For bin \(p\) use
+\(|H_1(\max(p/16,.098)-.041)|\) as the summand bounding \(S\).
+The row counts sum to \(N-1\). The angular factors in \(W\) use
+powers of \(\bar y_j/|y_j|\), with centers viewed as complex numbers.
+The program computes the Hankel values there by recurrence starting
+with orders zero and one at increased working precision.
+
+\subsection{Enclosing the pair interactions}
+
+For speed the pair kernel at \(d>1\) uses a Taylor table. Put
+\(a=p/16\ge1\) for an integer \(p\) chosen near \(16d\), and
+\(L=1/2\). The program checks \(|x|<.063\) for
+\(x=(d-a)/L\), irrespective of how \(p\) was suggested.
+Write \(H_0(a+Lx)=\sum h_n x^n\). With \(h_{-1}=0\),
+\(h_0=H_0(a)\), \(h_1=-L H_1(a)\), the Bessel equation gives
+\[
+       (n+1)(n+2)h_{n+2}
+       =-\frac L a(n+1)^2 h_{n+1}
+             -L^2 h_n-\frac{L^3}{a}h_{n-1}.
+\]
+The first two moduli are checked below two. The sum of absolute
+recurrence factors after division is bounded by
+\((n+1)/(2(n+2))+(1/4+1/8)/((n+1)(n+2))<1\).
+Induction bounds every coefficient by two. Degree 23 thus costs
+at most \(2(.063)^{24}/(1-.063)<10^{-27}\), added to each real
+and imaginary enclosure. Smaller separations use direct Bessel
+evaluation. Matrix arithmetic is at 112 bits with higher precision
+for special-function seeds and separate 192-bit local checks.
+
+\medskip
+\noindent\textbf{Scope.} The construction determines enclosures
+for actual solutions with the indicated centers. The trial radii,
+the circular reference walls and a plot of a numerical solution
+are not asserted to be exact physical configurations.
+\end{document}

@@ -1,0 +1,927 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{needspace}
+\usepackage[colorlinks=true,linkcolor=teal!60!black,urlcolor=teal!60!black,
+  citecolor=teal!60!black,pdftitle={One incident plane wave and many sound-soft obstacles}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\Hank}{H^{(1)}}
+\newcommand{\pd}{\partial}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calY}{\mathcal Y}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\vphi}{\varphi}
+\newcommand{\avint}{\int_0^{2\pi}\!}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ds}{\frac{\dd\theta}{2\pi}}
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries One incident plane wave and many\\[2pt]
+    sound-soft obstacles in the plane\par}
+  \medskip
+  {\small Research draft for verification}
+\end{center}
+
+\begin{abstract}
+We give a construction of distinct planar sound-soft obstacles with the
+same full complex far field for one prescribed incident plane wave.
+The obstacles have finitely many disjoint, strictly convex, real-analytic
+components and connected exterior. Two ingredients make the equality
+exact. First, every local incident field in a neighborhood of a first
+angular Bessel mode admits two nested Dirichlet walls with the same
+outgoing correction. Second, a common array of distant small disks
+brings a single plane wave into this neighborhood and has small response
+to waves returning from the two walls. A contraction accounts for the
+full interaction. With \(q\) separated pairs of walls the same construction
+gives at least \(2^q\) obstacles for one pattern. One of them can have
+arbitrarily small total perimeter at the prescribed wavenumber.
+\end{abstract}
+
+\section{The inverse problem}
+
+For a bounded open set \(D\subset\R^2\) with smooth boundary and connected
+exterior let \(U_D=P+w_D\) solve
+\[
+ (\Delta+k^2)U_D=0\quad\text{in }\R^2\setminus\overline D,\qquad
+ U_D|_{\pd D}=0,\qquad P(x)=\e^{\ii k d\cdot x},
+\]
+where \(k>0\), \(|d|=1\), and \(w_D\) is outgoing. Write \(F_D\) for the
+coefficient of \(r^{-1/2}\e^{\ii kr}\) in \(w_D(r\hat x)\) as a function
+of the observation direction \(\hat x\). The incident direction and the
+wavenumber are held fixed.
+
+\begin{theorem}\label{thm:many}
+For every \(k>0\), \(d\in S^1\), positive integer \(q\), and
+\(\eta>0\), there is a
+finite union \(A\) of disjoint open disks and there are \(q\) pairs
+\[
+             K_j\Subset W_j,\qquad 1\le j\le q,
+\]
+of strictly convex, real-analytic Jordan domains such that the closed
+disks of the array and the \(\overline W_j\) are pairwise disjoint.
+All \(2^q\) choices
+\[
+             D=A\cup\bigcup_{j=1}^q D_j,\qquad D_j\in\{K_j,W_j\},
+\]
+give exactly the same total field in the exterior of
+\(\overline A\cup\bigcup_j\overline W_j\), hence the same complex far field.
+Every \(D\) has connected exterior. For the smallest of the choices,
+\[
+             D_-=A\cup\bigcup_{j=1}^q K_j,\qquad
+             k\,\mathcal H^1(\pd D_-)<\eta.
+\]
+\end{theorem}
+
+The number of components is finite for each construction and can grow
+with \(q\). Even the case \(q=1\) uses multiple components. The question
+for a single connected obstacle is separate. The theorem concerns
+different patterns as \(q\) varies and is consistent with finiteness of
+the list for each individual pattern. Small total length here allows
+large separations between components.
+
+\subsection*{The two difficulties}
+
+Scale to \(k=1\). In polar coordinates consider
+\[
+                 J_1(r)\e^{\ii\theta}.
+\]
+This field vanishes on the first two positive zero circles of \(J_1\).
+We will also allow a small multiple of \(Y_1\) in the radial factor.
+Its singularity will lie inside both obstacles. That change produces
+a much smaller first zero circle. One needs to move both walls when
+the local incident field changes. Inward continuation from radius
+\(b\) to \(a<b\) can amplify angular order \(m\) by \((b/a)^{|m|}\).
+We continue the two boundary equations to the \emph{same auxiliary
+circle} inside both disks. There the leading factors cancel. After
+one real equation is set aside for conservation of flux, the derivative
+has a bounded inverse.
+
+The second difficulty is that the given illumination is a plane wave.
+To produce a desired change of illumination, split it equally among
+many widely separated rings of tiny disks. At distance \(N\) the
+outgoing wave of one disk reaches the center with a factor of order
+\(N^{-1/2}\). Small radial adjustments let these contributions add
+with prescribed phases. A wave traveling back from the center picks
+up another factor of order \(N^{-1/2}\). We estimate all the interactions
+between rings and then solve the local incident field equations by
+a contraction.
+
+Only the placement of the incident field in an open neighborhood uses
+approximation. We choose a \emph{finite} array, solve the coupled equations
+for that array, and then choose either of the two walls at each site.
+
+\section{A pair of walls for an open set of local incident fields}
+\label{sec:local}
+
+Write \(B_L\) for the open disk of radius \(L\) centered at zero and put
+\[
+ \calP_L=\{p\in C(\overline B_L;\C):(\Delta+1)p=0\text{ in }B_L\}
+\]
+with the sup norm. The equation in this definition can be taken in
+distributions, so the space is complete. For a smooth obstacle \(D\)
+compactly contained in \(B_L\), the outgoing correction for \(p\) is
+the radiating exterior Helmholtz solution with trace \(-p\) on its wall.
+This definition makes sense using just the local \(p\).
+
+For \(\beta\ge0\) define
+\begin{align}
+ Z(r)&=J_1(r)+\beta Y_1(r),\nonumber\\
+ p_*(r,\theta)&=(1+\ii\beta)J_1(r)\e^{\ii\theta},\qquad
+ w_*(r,\theta)=-\ii\beta H_1^{(1)}(r)\e^{\ii\theta}.
+ \label{eq:base}
+\end{align}
+Thus \(p_*+w_*=Z(r)\e^{\ii\theta}\). The first term is regular at
+the origin and the second is outgoing. Let \(a<b\) be the first two
+positive zeros of \(Z\). They are simple by uniqueness for the Bessel
+equation away from zero.
+
+For \(\beta>0\), \(a\) lies strictly between \(0\) and \(j_{1,1}\),
+and \(b\) lies between \(j_{1,1}\) and \(j_{1,2}\), where \(j_{1,n}\)
+is the \(n\)-th positive zero of \(J_1\). Indeed
+\[
+          (Y_1/J_1)'=\frac{2}{\pi r J_1^2}>0
+\]
+on each interval and the ratio runs from \(-\infty\) to \(+\infty\).
+The zeros occur at ratio \(-1/\beta\). Hence as \(\beta\downarrow0\),
+\begin{equation}\label{eq:tiny}
+          a\sim2\sqrt{\beta/\pi},\qquad b\longrightarrow j_{1,1}.
+\end{equation}
+For the first equivalence use \(J_1(r)\sim r/2\) and
+\(Y_1(r)\sim-2/(\pi r)\) at zero. At \(\beta=0\) itself the first
+two positive zeros are \(j_{1,1},j_{1,2}\).
+
+\begin{proposition}\label{prop:local}
+Fix \(\beta\ge0\). There are
+\(b<R<L\) and a ball about \(p_*\) in \(\calP_L\) on which one can
+choose \(K(p)\Subset W(p)\Subset B_R\) with the following properties.
+They are strictly convex real-analytic Jordan domains close to the disks
+of radii \(a,b\). Their two outgoing corrections agree throughout the
+exterior of \(\overline{W(p)}\). Denote the common correction there by
+\(w(p)\). Its Cauchy data on \(\pd B_R\) depend locally Lipschitz
+continuously on \(p\) in the uniform norm of both traces, and
+\(w(p_*)=w_*\). At \(p_*\) the walls are the two original circles.
+\end{proposition}
+
+We construct \(w\) first, using sources allowed inside the smaller disk.
+The walls will be two zero curves of \(u=p+w\). Throughout this section
+we regard complex Banach spaces as real spaces when applying the implicit
+function theorem.
+
+\subsection{One real equation locates the walls}
+
+Fix a radius \(0<h<a\) and put \(H_n=H_n^{(1)}=J_n+\ii Y_n\) for the
+outgoing Hankel function of integer order \(n\ge0\). Use an unknown
+sequence \(C\in\ell^1(\Z;\C)\) to define
+\begin{equation}\label{eq:outgoing}
+   w_C(r,\theta)=\sum_{m\in\Z} C_m
+     \frac{H_{|m|}(r)}{H_{|m|}(h)}\,\e^{\ii m\theta},\qquad r>h.
+\end{equation}
+The denominator never vanishes on the positive real axis by the Bessel
+Wronskian. On each compact subannulus of \(r>h\) the series converges
+with every derivative, bounded in each such norm by a constant times
+\(\|C\|_1\). Indeed the normalized radial factors decay like
+\((h/r)^{|m|}\) at large order. The field is outgoing, for example by
+applying the outgoing Green representation to the finite sums on a
+circle of radius greater than \(h\) and passing to the limit in their
+Cauchy data. This also bounds \(w_C\) at large \(r\) by
+\(O(r^{-1/2})\|C\|_1\).
+
+Identify \(x=(x_1,x_2)\) with \(z=x_1+\ii x_2=r\e^{\ii\theta}\). Define
+\[
+            P_u=\Re(u/z),\qquad Q_u=\Im(u/z).
+\]
+The reference sequence \(C^*\) has \(C^*_1=-\ii\beta H_1(h)\)
+and all other entries zero. At \(p=p_*, C=C^*\) the two quadratures
+are \(Z(r)/r\) and zero. For \(j=a,b\) the radial derivative of
+\(P_u\) at \(j\) is then \(Z'(j)/j\ne0\).
+Hence, near this base point, the real equation \(P_u=0\) determines
+two analytic Jordan curves \(\Gamma_j\), each a radial graph close in
+\(C^2\) to its original circle. This follows from the implicit function
+theorem on a collar of each circle and the interior derivative bounds
+for \(p,w_C\). A small enough neighborhood ensures strict convexity
+and nesting.
+
+The second equation is to make \(Q_u\) vanish along both curves. On a
+circle a real function is constant if its negative Fourier coefficients
+vanish. The following continuation gives a way to use that observation
+even though both curves move.
+
+\subsection{Both boundary equations on one auxiliary circle}
+
+Choose \(\ell_j>j\) so close to \(j\) that \(h\ell_j<j^2\). Choose
+\[
+ b<R<L,\qquad
+ \max_{j=a,b}\{\ell_j,j^2/h\}<L_*<L,
+ \qquad J_n(L_*)\ne0\quad(n\ge0).
+\]
+The last condition avoids a countable set. We shrink the parameter
+neighborhood so that both walls lie inside \(B_R\) and
+\(h<\min_{\Gamma_j}|z|\le\max_{\Gamma_j}|z|<\ell_j\) for \(j=a,b\).
+The strict inequalities hold on the original circles.
+Use the Banach algebra \(\calA_j\) of Laurent series with norm
+\[
+      \left\|\sum_{m\in\Z} f_m z^m\right\|_{\calA_j}
+      =\sum_{m\in\Z}|f_m|\max\{h^m,\ell_j^m\}.
+\]
+The weights are submultiplicative. Members are holomorphic on
+\(h<|z|<\ell_j\) and continuous on the closed annulus. Extracting
+the negative coefficients on \(|z|=h\) is a bounded map
+\[
+              \Pi_- f=(h^{-n}f_{-n})_{n\ge1}\in\ell^1(\mathbb N;\C).
+\]
+We use the convention \(\mathbb N=\{1,2,\ldots\}\).
+
+For the continuation treat \(z=x_1+\ii x_2\) and
+\(\zeta=x_1-\ii x_2\) as independent complex variables. Near the
+circle of radius \(j\) write
+\begin{equation}\label{eq:graph}
+     \zeta=\frac{j^2(1+s)}{z},\qquad r=j\sqrt{1+s},
+     \qquad \e^{\ii\theta}=z/r,
+\end{equation}
+using the branch with \(r=j\) at \(s=0\). First let \(s\) be a small
+complex number. In the polar series for \(u\), replace each
+\(\e^{\ii m\theta}\) by \((z/r)^m\), and denote the result by \(U\).
+To continue the physical conjugate field, conjugate the coefficients
+and radial functions on the positive real axis, continue these functions
+analytically in \(r\), and replace \(\e^{\ii m\theta}\) by
+\((z/r)^{-m}\). Denote the result by \(U^\sharp\). Thus \(H_n^{(1)}\)
+becomes \(H_n^{(2)}\). Define
+\begin{equation}\label{eq:pq}
+ \mathsf P_j(z,s)=\tfrac12\left(\frac{U}{z}+\frac{U^\sharp}{\zeta}\right),
+ \qquad
+ \mathsf Q_j(z,s)=\tfrac1{2\ii}\left(\frac{U}{z}-\frac{U^\sharp}{\zeta}\right).
+\end{equation}
+When \(\zeta=\bar z\) and \(r=|z|\), these are \(P_u,Q_u\).
+At the base field they are \(Z(r)/r,0\) identically in \(z,s\).
+
+\begin{lemma}\label{lem:algebra}
+For \(s\) in a neighborhood of zero in \(\calA_j\), substitution of
+\(s(z)\) in \eqref{eq:pq} is well defined in \(\calA_j\). Both maps
+are real analytic in \((p,C,s)\in\calP_L\times\ell^1\times\calA_j\).
+\end{lemma}
+
+\begin{proof}
+We give the bounds at the inner radius, where continuation could lose
+control of the high angular orders. We use the fixed-argument estimates
+as \(n\to\infty\)
+\begin{equation}\label{eq:fixedorder}
+ J_n(r)=\frac{(r/2)^n}{n!}(1+O(1/n)),\qquad
+ H_n^{(1,2)}(r)=\mp\frac{\ii(n-1)!}{\pi}(2/r)^n(1+O(1/n)).
+\end{equation}
+Here and below the notation \(H_n^{(1,2)}\) denotes the two choices,
+with the upper sign for \(H_n^{(1)}\). The estimates are uniform on
+closed complex disks sufficiently close to each fixed positive argument.
+We recall the special function facts used in the proof in
+Appendix~\ref{app:bessel}.
+
+Take a scalar disk \(|s|\le\delta\) small enough that
+\(h\ell_j<|r|^2\) and \(|r|^2/h<L_*\) throughout, with strict margins.
+The negative outgoing mode of order \(n\ge1\), omitting \(C_{-n}\), is
+\[
+       (h/z)^n\,\frac{r^n H_n(r)}{h^n H_n(h)}.
+\]
+The first factor has \(\calA_j\) norm one and the second stays bounded
+uniformly in \(n,s\) by \eqref{eq:fixedorder}. For the positive mode
+the first factor becomes \((hz/r^2)^n\), with norm at most one.
+The order zero term is bounded as well. These same bounds apply to
+the conjugated series with the signs of the angular orders exchanged.
+Consequently both series have norm at most a constant times \(\|C\|_1\).
+
+For the regular field write
+\[
+      p(r,\theta)=\sum_{m\in\Z}p_m J_{|m|}(r)\e^{\ii m\theta}.
+\]
+The radial Fourier equations and regularity at the origin give this
+expansion, and
+\(\abs{p_m J_{|m|}(L_*)}\le\|p\|_\infty\).
+By \eqref{eq:fixedorder} the two continued modes of order \(n\)
+are bounded in \(\calA_j\) by a constant times
+\[
+     \|p\|_\infty\left[
+         (\ell_j/L_*)^n+\left(|r|^2/(hL_*)\right)^n\right].
+\]
+These estimates are geometrically summable. The factors \(1/z\) and
+\(1/\zeta=z/r^2\) are bounded in the algebra.
+
+For scalar \(s\) we now have holomorphic functions with values in
+\(\calA_j\), bounded by \(M(\|p\|_\infty+\|C\|_1)\) on the disk.
+Their Taylor coefficients of degree \(l\) in \(s\) have the same bound
+times \(\delta^{-l}\) by Cauchy's estimate. Multiplying those coefficients
+by \(s(z)^l\) in the algebra gives norm-convergent power series when
+\(\|s\|_{\calA_j}<\delta\). The coefficients depend boundedly and
+real linearly on \((p,C)\), proving the claim.
+\end{proof}
+
+At the base point the derivative of \(\mathsf P_j\) in \(s\) is
+multiplication by \(Z'(j)/2\). The implicit function theorem gives
+an analytic choice \(s_j=s_j(p,C)\in\calA_j\) close to zero such that
+\(\mathsf P_j(z,s_j(z))=0\). On the physical curve \(\Gamma_j\) one has
+\[
+                s_j(z)=|z|^2/j^2-1 .
+\]
+Indeed the right side is also a small root there. Uniqueness holds
+pointwise uniformly in \(z\) because the scalar derivative in a small
+disk about zero stays within \(|Z'(j)|/4\) of \(Z'(j)/2\), by the
+preceding estimates. Integrating the derivative on the segment between
+two roots makes them equal. In particular the function
+\[
+                F_j(z)=\mathsf Q_j(z,s_j(z))
+\]
+is real on \(\Gamma_j\), where it equals \(Q_u\).
+
+If \(\Pi_-F_j=0\), the series for \(F_j\) extends holomorphically
+through the disk \(|z|\le h\). Its imaginary part vanishes on the Jordan
+curve \(\Gamma_j\), so vanishes throughout the enclosed domain by the
+maximum principle. A holomorphic function taking only real values on
+an open set is constant. Thus \(F_j\) is a real constant, including
+on \(\Gamma_j\), and that constant is its zeroth Laurent coefficient.
+
+\subsection{A uniformly invertible pair of equations in each order}
+
+Restrict \(C\) by the single real condition
+\(\Im(C_1/H_1(h))=-\beta\), and
+solve
+\begin{equation}\label{eq:system}
+       \Pi_- F_a=0,\qquad \Pi_- F_b=0,\qquad
+       \Re [z^0]F_a=0 .
+\end{equation}
+Here \([z^0]\) extracts the constant Laurent coefficient. One real
+condition at the outer wall remains, to be dealt with by flux.
+
+Since \(\mathsf Q_j\) vanishes identically at the base field, variation
+of \(s_j\) contributes zero to the first derivative there. Holding \(p\)
+fixed at \(p_*\), the derivative in the direction \(\dot C\) of entry
+\(n\ge1\) of \(\Pi_- F_j\) is
+\begin{equation}\label{eq:matrix}
+ \frac{(j/h)^n}{2\ii j}\!
+ \left(\frac{H_{n-1}(j)}{H_{n-1}(h)} \dot C_{1-n}
+ -\overline{\frac{H_{n+1}(j)}{H_{n+1}(h)} \dot C_{1+n}}\right).
+\end{equation}
+In fact division by \(z\) shifts angular order \(m\) to \(m-1\)
+and division of the conjugated series by \(\zeta\) gives \(1-m\).
+These two orders equal \(-n\) precisely at the indices displayed.
+
+For each \(n\), the rows \(j=a,b\) form an invertible complex matrix
+on \((\dot C_{1-n},\overline{\dot C_{1+n}})\). Proportional rows would require
+\[
+       |H_{n+1}(a)|/|H_{n-1}(a)|
+          = |H_{n+1}(b)|/|H_{n-1}(b)| ,
+\]
+which is impossible by the strict order comparison in
+Lemma~\ref{lem:nicholson}. Moreover, by \eqref{eq:fixedorder} the
+matrices, with the common factor \(1/(2\ii)\) removed, converge to
+\[
+     \begin{pmatrix}1/h&-h/a^2\\ 1/h&-h/b^2\end{pmatrix}.
+\]
+The nonzero determinant of this limit gives a uniform bound on the
+inverses. This is the point of comparing both equations at \(h\).
+The pairs use every index except \(1\) exactly once. For
+\(\dot C_1=tH_1(h)\), \(t\in\R\), the last entry of the derivative in
+\eqref{eq:system} is \(tY_1(a)/a\), nonzero for \(t\ne0\) by the
+Wronskian and \(J_1(a)+\beta Y_1(a)=0\). No other index enters that
+scalar equation.
+
+We have proved bounded invertibility from the real tangent subspace
+of \(\ell^1(\Z;\C)\) to
+\(\ell^1(\mathbb N;\C)^2\times\R\). A second use of the implicit
+function theorem now gives a real-analytic map \(C=C(p)\) with
+\(C(p_*)=C^*\) solving \eqref{eq:system} exactly.
+
+\subsection{The remaining constant}
+
+For our solution of \eqref{eq:system}, the field \(u=p+w_{C(p)}\)
+vanishes on \(\Gamma_a\) and equals \(\ii c z\) on \(\Gamma_b\) for
+some real \(c\). On the annulus between the curves it solves the
+Helmholtz equation. The imaginary part of Green's identity gives
+\[
+  0=\Im\int_{\Gamma_b}\bar u\,\pd_\nu u\dd s
+    =-c\,\Re\int_{\Gamma_b}\bar z\,\pd_\nu u\dd s .
+\]
+Here \(\nu\) points out of the annulus. At \(p=p_*\) the real integral
+is \(2\pi b^2Z'(b)\ne0\). It stays nonzero by continuity, so \(c=0\).
+
+Take the interiors of \(\Gamma_a,\Gamma_b\) for \(K(p),W(p)\).
+The field \(w_{C(p)}\) is outgoing and has boundary values \(-p\)
+on both walls. Exterior uniqueness therefore gives the two claimed
+corrections by restriction. A small closed ball about \(p_*\) lies in
+the domain of the construction and the derivative of \(C(p)\) is
+bounded there by continuity at \(p_*\). The trace bounds for
+\eqref{eq:outgoing} give the Lipschitz assertion of
+Proposition~\ref{prop:local}. \qed
+
+\section{Changing the local illumination with distant disks}
+\label{sec:array}
+
+For a finite union \(A\) of disks write \(\calB_A f\) for the outgoing
+solution in the exterior of \(A\) with trace \(-f\) on \(\pd A\).
+We use \(f\) only in a neighborhood of the disks. In particular, \(f\)
+can include waves radiated by objects near the origin. Write
+\(\dd\sigma\) for normalized arclength on \(S^1\). We call
+\[
+           H_g(x)=\int_{S^1} g(\omega)\e^{-\ii\omega\cdot x}
+                     \dd\sigma(\omega)
+\]
+a Herglotz wave with density \(g\).
+
+\begin{proposition}\label{prop:array}
+Fix a disk \(B_M\), a plane wave \(P(x)=\e^{\ii d\cdot x}\), a
+Herglotz wave \(H\) with smooth density, and \(\epsilon>0\). There is
+a finite union \(A\) of disks with disjoint closures outside
+\(\overline B_{2M}\) such that
+\begin{align}
+  \|P+\calB_A P-H\|_{C(\overline B_M)}&<\epsilon ,
+           \label{eq:focus}\\
+  \|\calB_A v\|_{C(\overline B_M)}
+       &\le\epsilon\sup_{|x|\ge2M}\sqrt{|x|}\,|v(x)|
+           \label{eq:return}
+\end{align}
+for every outgoing Helmholtz field \(v\) outside \(\overline B_M\).
+The disks may lie beyond any prescribed distance, and the sum of
+their radii may be arbitrarily small.
+\end{proposition}
+
+We give the estimates for the exact disk solutions. The interaction
+operator may have a large absolute row sum over all the disks. Its
+inverse will be bounded in a norm that weights the successive rings.
+
+\subsection{One small disk}
+
+Let \(S_{y,t}f\) be the outgoing correction of the disk of center \(y\)
+and radius \(t\), for a regular incident field \(f\) on
+\(\overline B_1(y)\). Throughout this section all norms on incident
+fields on such unit disks are uniform norms.
+
+\begin{lemma}\label{lem:disc}
+For \(t>0\) small and \(r=|x-y|\ge2\),
+\begin{align}
+ S_{y,t}f(x)&=\tau(t) f(y)H_0(r)+E(x),\qquad
+      |E(x)|\le C t^2 r^{-1/2}\|f\|_\infty, \label{eq:disk}\\
+ \tau(t)&=-\frac{J_0(t)}{H_0(t)}
+     =-\frac{\ii\pi}{2\log(1/t)}+O\big(\log^{-2}(1/t)\big).
+                 \label{eq:tau}
+\end{align}
+The constants are independent of the incident field, center and radius.
+\end{lemma}
+
+\begin{proof}
+The mean of \(f\) on the circle of radius \(t\) is \(J_0(t)f(y)\),
+by the regular radial equation for the angular mean. Formula
+\eqref{eq:tau} follows from \(J_0(t)=1+O(t^2)\) and
+\(Y_0(t)=(2/\pi)\log t+O(1)\).
+Every nonconstant Fourier coefficient of the trace is at most
+\(Ct\|f\|_\infty\) by an interior gradient bound. For order \(n\ge1\)
+the outgoing radial multiplier at radius one and its derivative there
+satisfy
+\[
+        \frac{|H_n(1)|+|H_n'(1)|}{|H_n(t)|}
+                        \le C(1+n)(2t)^n .
+\]
+Indeed at small \(t\), \(Y_0(t),Y_1(t)\) are negative with
+\(|Y_1(t)|\ge|Y_0(t)|\) and \(|Y_1(t)|\ge c/t\). The recurrence
+\(Y_{n+1}=(2n/t)Y_n-Y_{n-1}\) gives inductively
+\(|Y_{n+1}(t)|\ge(n/t)|Y_n(t)|\) with the same sign.
+Thus \(|H_n(t)|\ge c(n-1)!\,t^{-n}\). At radius one the upper bound
+follows from \eqref{eq:fixedorder} and \(H_n'=nH_n/r-H_{n+1}\).
+The two traces of the sum of all nonconstant outgoing modes at radius
+one are therefore \(O(t^2)\|f\|_\infty\). Green representation outside
+that circle gives the stated estimate at \(r\ge2\), using the usual
+\(O(r^{-1/2})\) bound on the outgoing fundamental solution and its
+first derivatives there.
+\end{proof}
+
+\subsection{One ring adds a small prescribed wave}
+
+First choose \(g\in C^\infty(S^1)\) supported away from \(-d\) so that
+\begin{equation}\label{eq:target}
+               \|P+H_g-H\|_{C(\overline B_M)}<\epsilon/2.
+\end{equation}
+To do this, cut a small arc about \(-d\) out of the density of \(H\),
+and subtract a smooth unit-mass bump very close to \(-d\) whose support
+misses \(-d\). The first error is bounded by the removed \(L^1\) mass,
+and the second by \(M\) times the maximum distance of the bump from
+\(-d\). Fix this \(g\) from now on. In particular,
+\[
+                    H_g(x)\longrightarrow0\qquad (|x|\to\infty)
+\]
+uniformly in direction. For instance, approximate \(g\) in \(L^1\) by
+trigonometric polynomials. Each angular mode gives a Bessel function
+of fixed order times an angular factor of modulus one and hence decays.
+
+Let \(m\) denote the number of rings. Each will contribute \(H_g/m\).
+On one ring take \(N\) equally spaced directions
+\(\omega_l=(\cos(2\pi l/N),\sin(2\pi l/N))\), \(0\le l<N\).
+Omit sites with \(g(\omega_l)=0\). With
+\[
+     \kappa=\sqrt{2/\pi}\,\e^{-\ii\pi/4},
+     \qquad \alpha_l=|g(\omega_l)|/|\kappa|,
+\]
+place the disk of radius \(t_l\) at \(y_l\), where
+\begin{equation}\label{eq:array}
+  t_l=\exp\left(-\frac{\pi m\sqrt N}{2\alpha_l}\right),\qquad
+  y_l=(N+s_l)\omega_l,\qquad
+  -\ii\kappa\alpha_l\,\e^{\ii(N+s_l)(1+d\cdot\omega_l)}
+                        =g(\omega_l).
+\end{equation}
+Since \(1+d\cdot\omega\) has positive minimum on the support of \(g\),
+the phase equation has a solution \(0\le s_l\le C_g\), uniformly in
+\(N\). The minimal distance of two centers is at least
+\(2N\sin(\pi/N)>5\) for \(N\) large. In particular the unit disks at
+the centers have disjoint closures.
+
+Write \(S_l=S_{y_l,t_l}\). We claim that for fixed \(m\), as
+\(N\to\infty\),
+\begin{equation}\label{eq:born}
+               \sum_l S_l P \longrightarrow H_g/m
+       \quad\text{uniformly on each fixed compact set}.
+\end{equation}
+Here each disk is illuminated by \(P\) alone. By \eqref{eq:tau},
+\(\tau(t_l)=-\ii\alpha_l/(m\sqrt N)+O_g(1/(m^2 N))\).
+Uniformly on the chosen compact set,
+\[
+   H_0(|x-y_l|)=\frac{\kappa}{\sqrt N}
+       \e^{\ii(N+s_l)-\ii\omega_l\cdot x}+O_g(N^{-3/2}),
+\]
+where the error may also depend on that set. Multiplying by
+\(\tau(t_l)P(y_l)\) gives
+\((mN)^{-1}g(\omega_l)\e^{-\ii\omega_l\cdot x}\) with error
+\(O_g(m^{-2}N^{-3/2}+m^{-1}N^{-2})\) per site. The other modes in
+\eqref{eq:disk} have exponentially small total contribution in
+\(\sqrt N\). This proves \eqref{eq:born} by the Riemann sum, including
+the zero terms at the omitted sites.
+
+For general local incident fields \(\|f_l\|_\infty\le1\), we will
+also need absolute bounds. Each term at distance at least two satisfies
+\begin{equation}\label{eq:abs}
+             |S_l f_l(x)|\le\frac{C_g}{m\sqrt N\sqrt{|x-y_l|}} .
+\end{equation}
+Thus the sum of absolute values is at most \(C_g/m\) for
+\(|x|\le N/2\). On the unit disk of any one site, the same bound holds
+for the sum over all \emph{other} sites of this ring. In fact the
+distance of sites with cyclic index difference \(1\le j\le N/2\)
+is at least \(2N\sin(\pi j/N)\ge4j\), so one sums at most twice
+\(\sum_{j\le N/2}(4j-1)^{-1/2}=O(\sqrt N)\).
+
+\subsection{All the interactions}
+
+Use the maximum norm on the product of the local incident-field spaces
+on a single ring. Denote the vector on ring \(s\) by \(f_s\). Write
+\(T_{sr}f_r\) for the fields radiated by the disks of ring \(r\) and
+restricted to the unit disks on ring \(s\), using \(\sum_l S_l f_{r,l}\)
+and excluding a site's own contribution. Let \(T=(T_{sr})\).
+Choose a constant \(C\ge1\) depending on \(g\) that works for the two
+absolute ring bounds just proved, and put \(\lambda=4C\).
+
+For any integer \(m\ge4C\), choose the ring parameters
+\(N_1,\ldots,N_m\) successively, from inside to outside. Require the
+following at each step.
+\begin{enumerate}
+\item The central disk and all earlier unit disks lie in \(B_{N_s/2}\),
+and the new unit disks are disjoint from them and outside \(B_{2M}\).
+On the new unit disks \(|H_g|<1/m\).
+\item The approximation \eqref{eq:born} for ring \(s\) has uniform
+error less than \(1/m^2\) on \(\overline B_M\) and on every earlier
+unit disk.
+\item The sum \(\sum_{r<s}\|T_{sr}\|\) is at most
+\(\e^{-\lambda}/(4m)\).
+\end{enumerate}
+All three hold for sufficiently large \(N_s\). The first two follow
+from decay and approximation on a previously fixed compact set. For the
+third, the earlier rings are finite and each term from them decays at
+the new locations, uniformly for unit-norm inputs by \eqref{eq:abs}.
+We can simultaneously make \(N_1\) arbitrarily large and the sum of
+all radii arbitrarily small by \eqref{eq:array}.
+
+For \(r\ge s\) the absolute bounds give \(\|T_{sr}\|\le C/m\).
+Use the weighted norm
+\[
+              \|f\|_\lambda=\max_{1\le s\le m}
+                              \e^{\lambda s/m}\|f_s\|_\infty.
+\]
+In this norm the contribution of \(r>s\) to each row is at most
+\[
+       \frac{C}{m}\sum_{j\ge1}\e^{-\lambda j/m}
+              =\frac{C}{m(\e^{\lambda/m}-1)}\le \frac14 .
+\]
+The diagonal contribution is at most \(C/m\le1/4\). For \(r<s\) the
+weight ratio is at most \(\e^\lambda\), so their contribution is at
+most \(1/(4m)\). Therefore
+\begin{equation}\label{eq:resolvent}
+       \|T\|_\lambda\le3/4,\qquad
+       \|(I-T)^{-1}\|_{\infty\to\infty}\le4\e^\lambda .
+\end{equation}
+This bound is independent of the number and sizes of the rings.
+
+For any incident field \(f\) given on the unit disks, the exact
+incident fields seen by the individual disks are \(u=(I-T)^{-1}f\).
+Indeed \(f+Tu=u\) there, so the sum of outgoing fields \(\sum S_l u_l\)
+over all rings cancels \(f\) on each disk boundary, since the disk's
+own correction cancels its own \(u_l\). Exterior uniqueness identifies
+that sum as \(\calB_A f\). Let \(L_A\) denote the sum of isolated
+responses evaluated on \(\overline B_M\). The absolute bounds give
+\begin{equation}\label{eq:A}
+       \calB_A f\big|_{\overline B_M}=L_A(I-T)^{-1}f,\qquad
+       \|L_A\|\le C
+\end{equation}
+in the unweighted product norm.
+
+Apply this first to the restrictions of \(P\). On ring \(s\), the
+sum of responses to \(P\) from all later rings differs from
+\((m-s)H_g/m\) by at most \(1/m\) by condition 2. Its norm is thus at
+most \(2/m\) by condition 1. The same-ring contribution is bounded by
+\(C/m\) and earlier rings contribute at most \(1/(4m)\). Hence
+\[
+  \|TP\|_\infty\le(C+3)/m,\qquad
+  \|(I-T)^{-1}P-P\|_\infty\le4\e^\lambda(C+3)/m .
+\]
+By condition 2, \(\|L_A P-H_g\|_\infty\le1/m\) on \(\overline B_M\).
+Using \eqref{eq:A} we conclude that
+\[
+       \|\calB_A P-H_g\|_\infty
+                \le \big(1+4C\e^\lambda(C+3)\big)/m .
+\]
+We can take \(m\) large enough to obtain \eqref{eq:focus} by
+\eqref{eq:target}.
+
+Finally the restriction of \(v\) to every unit disk has norm at most
+\((N_1-1)^{-1/2}\sup_{|x|\ge2M}\sqrt{|x|}\,|v(x)|\).
+Equations \eqref{eq:resolvent} and \eqref{eq:A} multiply this bound by
+at most \(4C\e^\lambda\). Choosing \(N_1\) sufficiently large after
+fixing \(m\) proves \eqref{eq:return} for the very same array. This
+proves Proposition~\ref{prop:array}. \qed
+
+\section{An exact solution with all the obstacles present}
+\label{sec:assemble}
+
+\begin{proof}[Proof of Theorem~\ref{thm:many}]
+Continue with \(k=1\). First choose \(\beta>0\) so small that
+\(3\pi q a<\eta/2\) by \eqref{eq:tiny}. Fix it for the whole
+construction. No estimate needs to be uniform as \(a\downarrow0\).
+Choose a closed ball
+\[
+           X=\{p\in\calP_L:\|p-p_*\|_\infty\le\delta\}
+\]
+in the neighborhood from Proposition~\ref{prop:local}, with
+\(\delta>0\) small enough for its Lipschitz assertion to hold on
+all of \(X\) and for every inner wall to have length below \(3\pi a\)
+by \(C^1\) continuity. The outgoing corrections then satisfy
+\begin{equation}\label{eq:decay}
+  |w(p)(x)-w(p')(x)|\le C_0|x|^{-1/2}\|p-p'\|_\infty
+           \qquad (|x|\ge 2R,\quad p,p'\in X).
+\end{equation}
+This follows by exterior Green representation from the two traces on
+the circle of radius \(R\). Increase \(C_0\) so that
+\(\sqrt{|x|}\,|w(p_*)(x)|\le C_0\) there and beyond.
+We may use the common series
+\eqref{eq:outgoing} to define each \(w(p)\) down to radius \(h\).
+
+Take \(q\) points \(z_1,\ldots,z_q\) with pairwise distances sufficiently
+large, in particular greater than \(4L\). The function
+\[
+                    H(x)=\sum_{j=1}^q p_*(x-z_j)
+\]
+is a Herglotz wave with smooth density. Indeed \(p_*\) has density
+\(\ii(1+\ii\beta)\e^{\ii\phi}\) for \(\omega=(\cos\phi,\sin\phi)\) with our sign
+convention, and translation multiplies that density by a smooth phase.
+Since \(p_*(x)=O(|x|^{-1/2})\), the points can be taken far enough
+apart that
+\begin{equation}\label{eq:close}
+      \max_j\|H(z_j+\cdot)-p_*\|_{C(\overline B_L)}<\delta/16 .
+\end{equation}
+With the product maximum norm on \(X^q\), put
+\[
+       w_i^{\boldsymbol p}(x)=w(p_i)(x-z_i),\qquad
+       v^{\boldsymbol p}=\sum_i w_i^{\boldsymbol p}.
+\]
+By \eqref{eq:decay} increase the separations if needed so that the map
+\[
+       \boldsymbol p\longmapsto
+          \left(\sum_{i\ne j} w_i^{\boldsymbol p}(z_j+\cdot)\right)_{j=1}^q
+\]
+has Lipschitz constant at most \(1/4\) into \(\calP_L^q\), and its
+value at \(\boldsymbol p_*=(p_*,\ldots,p_*)\) has norm below
+\(\delta/16\). The latter follows from the bound on \(w(p_*)\).
+For \(q=1\) both cross terms are zero.
+
+Now fix \(M\) large enough that every \(\overline B_L(z_j)\) lies
+in \(B_M\). For \(|x|\ge 2M\), \(|x-z_j|\ge |x|/2\) and
+\(|x-z_j|\ge2R\) after enlarging \(M\). Thus
+\begin{equation}\label{eq:sumreturn}
+   \sup_{|x|\ge2M}\sqrt{|x|}\,|v^{\boldsymbol p}(x)
+                 -v^{\boldsymbol p'}(x)|
+       \le\sqrt2\,q C_0\|\boldsymbol p-\boldsymbol p'\| .
+\end{equation}
+Apply Proposition~\ref{prop:array} to this \(M,H,P\), with
+\(\epsilon<\delta/16\) and
+\(\epsilon\sqrt2\,q C_0<\min\{1/4,\delta/16\}\).
+Fix the resulting finite array
+\(A\), taking its total perimeter below \(\eta/2\).
+
+For \(|y|\le L\) define the new local incident fields by
+\begin{equation}\label{eq:fp}
+ \begin{split}
+ \Phi_j(\boldsymbol p)(y)
+   ={}&(P+\calB_A P)(z_j+y)
+          +\sum_{i\ne j}w_i^{\boldsymbol p}(z_j+y)\\
+      &+\big(\calB_A v^{\boldsymbol p}\big)(z_j+y).
+ \end{split}
+\end{equation}
+Each term is regular on \(\overline B_L(z_j)\) in physical coordinates.
+The sum omits the correction radiated directly by site \(j\). Its wave
+that returns via the distant disks is included in the last term.
+By \eqref{eq:return} and \eqref{eq:sumreturn} this last term has
+Lipschitz constant at most \(1/4\), so \(\Phi\) has constant at most
+\(1/2\). At \(\boldsymbol p_*\) the two background approximation
+errors, the sum from the other sites, and the field returned by
+the array each have norm below \(\delta/16\), by
+\eqref{eq:focus}, \eqref{eq:close} and the bounds just chosen.
+Thus \(\|\Phi(\boldsymbol p_*)-\boldsymbol p_*\|<\delta/4\).
+Consequently \(\Phi\) maps the complete space \(X^q\) into itself.
+It has a fixed point \(\boldsymbol p\).
+
+For this fixed point consider the single field
+\begin{equation}\label{eq:actual}
+                U=P+v^{\boldsymbol p}+\calB_A(P+v^{\boldsymbol p}).
+\end{equation}
+Its trace on the disks of \(A\) is zero by the definition of
+\(\calB_A\). Near the two local walls at site \(j\), equation
+\eqref{eq:fp} gives
+\[
+                  U(z_j+y)=p_j(y)+w(p_j)(y).
+\]
+It therefore vanishes on both walls. At site \(j\) take either
+\(K_j=z_j+K(p_j)\) or \(W_j=z_j+W(p_j)\). Even the smaller choice
+contains the closed disk of radius \(h\) about \(z_j\) in its interior.
+Hence every term in \eqref{eq:actual} is defined in the exterior of
+every choice, and all the terms other than \(P\) are outgoing.
+
+The components have pairwise disjoint compact convex closures. Their
+complement is path connected, as a segment joining two exterior points
+can be detoured along disjoint small exterior collars of the components
+it meets. Exterior Dirichlet uniqueness identifies \eqref{eq:actual}
+with the physical solution for each choice. The \(2^q\) choices are
+distinct by strict nesting at each site. They agree as fields near
+infinity and hence have identical far fields. The total perimeter of
+\(D_-\) is below \(\eta/2+3\pi q a<\eta\).
+
+For general \(k>0\), replace each obstacle \(D\) by \(k^{-1}D\) and
+use the field \(x\mapsto U(kx)\). This preserves the prescribed
+direction and all the claimed equalities.
+\end{proof}
+
+\subsection*{What approximation does and does not do}
+
+The distant array by itself cannot turn \(P\) into exactly \(p_*\)
+on an open set near the center. Unique continuation would then force
+the decaying Bessel wave to equal a unit plane wave plus an outgoing
+wave at infinity. The construction only needs the strict inequality
+in \eqref{eq:focus}. For the chosen finite array, the local incident
+fields are the fixed point of \eqref{eq:fp}. Both walls are selected
+for those fields. Equality in \eqref{eq:actual} is an identity for
+that finite configuration.
+
+In particular \(q=1\) gives two different obstacles for one experiment.
+Their total fields agree at every point outside the larger obstacle.
+The common pattern cannot be zero. Rellich's
+lemma and connectedness would otherwise give the nonvanishing incident
+plane as the total field right up to a sound-soft wall.
+
+\section{A sharp size threshold for the component that changes}
+
+The small perimeter conclusion concerns the least member of the
+constructed family. A larger wall has to enclose a region wide enough
+for two independent real Dirichlet modes. We can determine the sharp
+radius for this local change, allowing arbitrary common components
+elsewhere.
+
+\begin{proposition}\label{prop:sharp}
+Let \(A\cup K\) and \(A\cup W\) be two admissible obstacles with the
+same far field for a single plane wave. Suppose \(K,W\) are nonempty
+bounded \(C^2\) Jordan domains, \(K\Subset W\), and
+\(\overline A\cap\overline W=\varnothing\). If \(W\) fits in a disk
+of radius \(r\), then \(kr>j_{1,1}\). The infimum of \(kr\) is
+\(j_{1,1}\), even if one requires \(k\mathcal H^1(\pd(A\cup K))\)
+to be smaller than any given positive number.
+\end{proposition}
+
+\begin{proof}
+Let \(u\) be the total field of \(A\cup K\). By equality in the
+connected exterior of \(A\cup W\), the trace of \(u\) on \(\pd W\)
+is zero. Thus \(\Re u,\Im u\) give two real Dirichlet eigenfunctions
+at \(k^2\) in \(W\setminus\overline K\). They are independent. Any
+real linear relation would hold throughout the connected exterior
+of \(A\cup K\) by unique continuation, and the asymptotic
+\(u(td)=\e^{\ii kt}+o(1)\) excludes it.
+
+Extend the two functions by zero into the enclosing disk. Every
+nonzero linear combination has Rayleigh quotient \(k^2\). Choose
+one orthogonal to the disk ground state. Its quotient is at least
+the second disk eigenvalue \(j_{1,1}^2/r^2\), by separation of
+variables and min--max. Equality would make this combination an
+eigenfunction on the disk. It vanishes on the open set \(K\), which
+contradicts unique continuation. This proves strictness.
+
+Conversely use \(q=1\) in the construction. Given any positive margin,
+choose \(\beta>0\) small so that \(b\) in \eqref{eq:tiny} lies within
+half the margin of \(j_{1,1}\) and the inner circumference is as small
+as desired. Shrink the incident-field neighborhood before choosing
+the array so the outer wall stays within the other half of the margin.
+After scaling, this gives the claimed infimum.
+\end{proof}
+
+The radius here encloses \(W\) alone. The common disks may be very far
+from it. No example in this argument puts the entire obstacle in a disk
+of radius close to \(j_{1,1}/k\).
+
+\appendix
+\section{Bessel estimates and the strict order comparison}
+\label{app:bessel}
+
+We specify the facts about cylindrical functions used above. For the
+series and recurrences one may use the NIST Digital Library of
+Mathematical Functions (DLMF),
+\href{https://dlmf.nist.gov/10.2}{\S10.2},
+\href{https://dlmf.nist.gov/10.8}{\S10.8} and
+\href{https://dlmf.nist.gov/10.6}{\S10.6}. The fixed-order far-field
+asymptotic used for \(H_0\) is
+\(H_0(r)=\kappa r^{-1/2}\e^{\ii r}(1+O(r^{-1}))\)
+as \(r\to+\infty\)
+(\href{https://dlmf.nist.gov/10.17}{\S10.17}).
+We include details of uniformity and strictness in the two order
+estimates.
+
+For \eqref{eq:fixedorder}, factor \((r/2)^n/n!\) out of the series
+for \(J_n\). The absolute sum after the leading term is bounded by
+\(\exp(|r|^2/(4(n+1)))-1\).
+The finite principal sum of \(Y_n\) for integer \(n\ge1\) is
+\[
+     -\frac1\pi\sum_{l=0}^{n-1}
+          \frac{(n-l-1)!}{l!}(r/2)^{2l-n}.
+\]
+Consecutive absolute terms have ratio
+\(|r|^2/(4(l+1)(n-l-1))\le |r|^2/(4(n-1))\)
+for \(0\le l\le n-2\).
+The other terms are a logarithmic multiple of \(J_n\) and a convergent
+series with the \(J_n\) factorial denominators and digamma factors
+bounded by \(C(1+\log(n+l+1))\). On compact disks about positive
+arguments avoiding the logarithmic cut their total is
+\(O((1+\log(n+1))|r/2|^n/n!)\). This gives the claimed uniform
+asymptotic for both Hankel functions.
+
+\begin{lemma}\label{lem:nicholson}
+If \(0\le l<n\) are integers, then
+\(r\mapsto |H_n(r)|/|H_l(r)|\) is strictly decreasing on \(r>0\).
+\end{lemma}
+
+\begin{proof}
+By \href{https://dlmf.nist.gov/10.9.E30}{Nicholson's formula},
+\[
+           |H_n(r)|^2=\frac8{\pi^2}\int_0^\infty
+                     K_0(2r\sinh t)\cosh(2nt)\dd t .
+\]
+Here \(K_\nu\) is the modified Bessel function of the second kind.
+The \href{https://dlmf.nist.gov/10.32.E9}{integral representation}
+\(K_\nu(x)=\int_0^\infty\e^{-x\cosh t}\cosh(\nu t)\dd t\)
+gives \(K_1=-K_0'>K_0>0\). The modified Bessel equation gives
+\[
+       \frac{\dd}{\dd x}\left(x\frac{K_0'(x)}{K_0(x)}\right)
+                  =x\left(1-\frac{K_1(x)^2}{K_0(x)^2}\right)<0 .
+\]
+Thus for \(0<a<b\) the function
+\(f(t)=K_0(2b\sinh t)/K_0(2a\sinh t)\) is strictly decreasing on
+\(t>0\), by taking its logarithmic derivative. The ratio
+\(g(t)=\cosh(2nt)/\cosh(2lt)\) is strictly increasing.
+Normalize \(K_0(2a\sinh t)\cosh(2lt)\dd t\) to a probability measure
+\(\mu\). Then
+\[
+ \int fg\dd\mu-\int f\dd\mu\int g\dd\mu
+  =\tfrac12\iint (f(t)-f(s))(g(t)-g(s))\dd\mu(t)\dd\mu(s)<0 .
+\]
+Dividing by \(\int g\dd\mu\) and using Nicholson's formula yields
+\(|H_n(b)|^2/|H_n(a)|^2<|H_l(b)|^2/|H_l(a)|^2\), as required.
+\end{proof}
+
+\end{document}
