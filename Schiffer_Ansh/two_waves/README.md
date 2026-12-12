@@ -29,7 +29,7 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
-* [Symmetry and the one-wave examples](two-prescribed-symmetries.md) shows that every distinct second direction distinguishes the members of the small-inner-radius sound-soft examples in every dimension $n\ge 2$. Applying this to all possible competitors for those patterns uses the exhaustive lists in the [one-wave construction](../../counterexample/).
+* [Symmetry and the one-wave examples](two-prescribed-symmetries.md) shows that every distinct second direction distinguishes the members of the small-inner-radius sound-soft examples in every dimension $n\ge 2$. Applying this to all possible competitors for those patterns uses the exhaustive lists in the [one-wave construction](../../counterexample/README.md).
 * [Four independent real solutions and an area bound](two-prescribed-eigenspaces.md) gives a necessary condition for exact agreement. In the plane each connected region of disagreement defined in that note must have area greater than $(3+3\cdot10^{-10})\pi j_{0,1}^2/k^2$, where $j_{0,1}$ is the first positive zero of $J_0$. In particular the bound applies to the area difference for nested obstacles.
 
 ## Other approaches
