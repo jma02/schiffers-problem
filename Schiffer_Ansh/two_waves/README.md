@@ -8,7 +8,9 @@ $$
 
 Does $F(\hat x,d_1)=F(\hat x,d_2)=0$ for **every** observation direction $\hat x$ force $D_1=D_2$? The results here leave that question undecided. The [adaptive argument](../two_wave.tex) uses the first pattern to select a second direction.
 
-## One complete pattern and finitely many samples of the second
+## One complete pattern and finitely many linear measurements of the second
+
+In the plane, even **arbitrary bounded linear measurements** of the second pattern can be matched exactly if only finitely many are chosen in advance. These may include Fourier coefficients, integrals over arcs or point evaluations in any combination. The same result holds simultaneously for any finite list of additional incident waves. The [proof for finite linear measurements](finite-linear-measurements.md) uses a small translation and an estimate for illumination away from the selected directions.
 
 In the plane, take **any** $k>0$, **any** pair $d_1\ne d_2$ (including opposite directions), **any** finite set $E\subset S^1$ and **any** $\epsilon>0$. There are two distinct sound-soft obstacles such that
 
@@ -24,7 +26,7 @@ Both have real analytic boundaries and connected exteriors. They consist of the 
 
 The strict lower bound in the last line matters. For each pair constructed here, at least one observation of the second wave distinguishes the obstacles. Enlarging $E$ or decreasing $\epsilon$ changes the construction. There is no common bound on how far away the auxiliary disks may be. Analyticity would give equality on the entire circle if a **single fixed pair** agreed on an infinite set with an accumulation point.
 
-* [Proof for finite sets of observations](two-prescribed-finite-receivers.md) gives the construction, including simultaneous constraints for finitely many additional waves.
+* [Proof for finite sets of observations](two-prescribed-finite-receivers.md) gives the original point-sample construction and the observation formula used in the generalization.
 * [Arrays of small disks](two-prescribed-array.md) proves the approximation and uniform estimates used in that proof.
 
 ## Restrictions on an exact counterexample
