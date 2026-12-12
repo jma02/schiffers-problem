@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Two waves in any finite-dimensional space](two-waves-in-any-finite-dimensional-space.md).** In every dimension and for every two distinct prescribed directions, including opposites, at most countably many obstacles have both patterns in a given finite-dimensional space. For a fixed region of disagreement there are at most countably many obstacle pairs and direction pairs, with no restriction on the Dirichlet multiplicity, radius or number of components. This removes the dimension bounds of the two earlier arguments below. [Integral check](check_axial_kernel.py)
+
 * **[Three independent changes in two patterns](three-dimensional-changes-of-two-patterns.md).** In every dimension, if the changes in the two measured columns span at most three complex dimensions, at most countably many sound-soft obstacles occur. This raises the fixed-region countability bound below to real Dirichlet multiplicity eleven. The proof uses both first and second derivatives on a wall. [Symbolic check](check_three_changes.py)
 
 * **[Countability from the dimension of the pattern changes](countability-from-variation-of-the-far-fields.md).** In every dimension, if all differences of the measured columns for $m$ fixed incidences lie in one complex space of dimension at most $m$, there are at most countably many sound-soft obstacles. Applied to two waves and a fixed region of disagreement, this gives countably many triples of obstacles and direction pairs through real Dirichlet multiplicity nine, including opposite directions and unrestricted common auxiliary components.
