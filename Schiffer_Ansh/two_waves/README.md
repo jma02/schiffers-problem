@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Continued annuli without growth bounds](annulus-without-growth-bounds.md).** A single wave at any positive frequency distinguishes two strictly nested planar Jordan walls whenever the conformal map of the gap continues holomorphically to the punctured plane. Both ends can be essential singularities of arbitrary growth. The same separated exterior obstacles may be present on both sides. This removes both growth assumptions in the next result. [Eight intersection checks](check_scaled_intersections.py)
+
 * **[Annulus maps of finite order at both ends](finite-growth-at-both-ends-of-an-annulus.md).** A single prescribed wave distinguishes two nested planar Jordan walls if the conformal map of the gap extends holomorphically to the punctured plane with $\log^+|F(t)|\le C(1+|t|^N+|t|^{-N})$. Both ends may be essential singularities. Arbitrary separated common exterior obstacles are allowed. [Checks of the two crossings](check_annulus_intersections.py)
 
 * **[Two waves in any finite-dimensional space](two-waves-in-any-finite-dimensional-space.md).** In every dimension and for every two distinct prescribed directions, including opposites, at most countably many obstacles have both patterns in a given finite-dimensional space. For a fixed region of disagreement there are at most countably many obstacle pairs and direction pairs, with no restriction on the Dirichlet multiplicity, radius or number of components. This removes the dimension bounds of the two earlier arguments below. [Integral check](check_axial_kernel.py)
