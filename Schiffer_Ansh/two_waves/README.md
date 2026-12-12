@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Two exterior levels at an arbitrary circular natural boundary](two-levels-at-any-circular-natural-boundary.md).** A single prescribed wave distinguishes any two exterior levels of a planar conformal map that has no continuation across any point of an inner circle, with no growth restriction at that circle. Four inverse paths suffice even if no large sector admits a single inverse. The two solids must be levels of the same map. [Checks](check_four_paths.py)
+
 * **[Two phases confine the whole list](two-phases-confine-the-whole-list.md).** Put $S=\max(1,kR)$, with $R$ the enclosing radius of the reference. Use $Q=S$ for a star-shaped reference in any dimension and $Q=S^2$ for any planar reference. If $p$ prescribed directions have diameter $\delta>0$, every match lies within $C_n Q\min(Q,1/\delta)/k$ of the center, and $p\log_2 L\le C_n Q^n\min(Q,1/\delta)$ for the full list of $L$ matches. This includes opposite directions. The proof also gives bounds from the measured fields for arbitrary shapes in higher dimensions.
 
 * **[Different maps and a common path](two-different-walls-at-a-finite-point.md).** One prescribed wave distinguishes two analytic Jordan walls under a condition on the continuations of their boundary equations along one path. In particular the two solids may be images of the unit disk under different univalent polynomials with real centers, positive linear coefficients and nonnegative higher coefficients satisfying the displayed derivative bound in the note. The argument also treats maps with fractional powers at infinity. No common conformal map or nesting is assumed.
