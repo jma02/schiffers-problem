@@ -1,52 +1,51 @@
+% !TeX program = pdflatex
+% Standalone manuscript. Run pdfLaTeX twice for the PDF bookmarks.
+% The diagram is drawn below. No data, bibliography or other files are required.
+%
+% Reading notes
+%   pp. 2--4   Solve for both walls for an open set of local inputs.
+%   pp. 5--6   Produce such an input with a finite set of sound-soft disks.
+%   p. 6       Check the boundary and radiation conditions for both choices.
+%
+% Space for comments and questions
+%   Local construction:
+%   Realization by an incident plane:
+%   Other questions:
 \documentclass[11pt,letterpaper]{article}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,microtype,needspace}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,calc}
-\usepackage[font=small,labelfont=bf,hypcap=false]{caption}
-\usepackage[colorlinks=true,linkcolor=teal!60!black,urlcolor=teal!60!black]{hyperref}
+\usetikzlibrary{arrows.meta}
+\IfFileExists{newtxmath.sty}{%
+  \IfFileExists{newtxtext.sty}{\usepackage{newtxtext,newtxmath}}{}%
+}{}
+\IfFileExists{sourcesanspro.sty}{\usepackage[scale=.92]{sourcesanspro}}{}
+\IfFileExists{microtype.sty}{\usepackage{microtype}}{}
+\usepackage[hidelinks,pdftitle={Two sound-soft obstacles, one plane wave},
+  pdfsubject={A planar counterexample for review},pdfauthor={}]{hyperref}
+
 \newtheorem{theorem}{Theorem}
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{corollary}[theorem]{Corollary}
-\numberwithin{equation}{section}
 \newcommand{\R}{\mathbb R}
 \newcommand{\C}{\mathbb C}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\ii}{\mathrm i}
 \newcommand{\e}{\mathrm e}
-\newcommand{\abs}[1]{\left|#1\right|}
-\newcommand{\norm}[1]{\left\|#1\right\|}
 \newcommand{\pd}{\partial}
 \newcommand{\dd}{\,\mathrm d}
-\newcommand{\calP}{\mathcal P}
-\newcommand{\calA}{\mathcal A}
 \newcommand{\calB}{\mathcal B}
-\newcommand{\calL}{\mathcal L}
-\newcommand{\calH}{\mathcal H}
-\newcommand{\calR}{\mathcal R}
-\newcommand{\Phiout}{\tfrac{\ii}{4}H_0^{(1)}}
-\DeclareMathOperator{\dist}{dist}
-\DeclareMathOperator{\supp}{supp}
+\newcommand{\ov}{\overline}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Pc}{\mathcal P}
 \renewcommand{\Re}{\operatorname{Re}}
 \renewcommand{\Im}{\operatorname{Im}}
-\usepackage{booktabs}
-\usepackage[T1]{fontenc}
-\usepackage{newtxtext,newtxmath}
-\usepackage[scale=.92]{sourcesanspro}
+
 \definecolor{ink}{HTML}{173448}
 \definecolor{sea}{HTML}{007878}
 \definecolor{rust}{HTML}{B84B1F}
 \definecolor{mist}{HTML}{E8F4F2}
 \newcommand{\sub}[1]{\par\medskip\noindent{\sffamily\bfseries\color{sea}#1}\enspace}
 \newcommand{\heading}[2]{\pdfbookmark[1]{#2}{s#1}{\Large\sffamily\bfseries\color{ink}#1\quad #2\par}\medskip}
-\newcommand{\HH}{H^{(1)}}
-\newcommand{\ds}{\frac{\dd\theta}{2\pi}}
-\newcommand{\ov}{\overline}
-\newcommand{\A}{\mathcal A}
-\newcommand{\Pc}{\mathcal P}
-\newcommand{\TA}{\mathcal T}
-\newcommand{\nn}{\nonumber}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt plus 1pt}
 \setlength{\abovedisplayskip}{7pt}
@@ -55,6 +54,7 @@
 \setlength{\belowdisplayshortskip}{4pt}
 \raggedbottom
 \begin{document}
+\pdfbookmark[1]{The experiment and the claim}{claim}
 
 \begin{center}
 {\LARGE\sffamily\bfseries\color{ink} Two sound-soft obstacles, one plane wave\par}
@@ -69,8 +69,12 @@ For a bounded open set \(D\) with smooth boundary and connected exterior
    (\Delta+k^2)U_D=0\ \text{in }E_D,\qquad U_D=0\ \text{on }\pd D,
    \qquad w_D\ \text{outgoing}.
 \]
-The measurement is the coefficient of \(r^{-1/2}\exp(\ii kr)\) in \(w_D\)
-in every direction. The material may have several components.
+The measurement is the full complex coefficient \(F_D(\hat x)\) in
+\[
+ w_D(r\hat x)=\frac{\e^{\ii kr}}{\sqrt r}
+ \big(F_D(\hat x)+O(r^{-1})\big)\qquad(\hat x\in S^1,\ r\to\infty).
+\]
+The material may have several components.
 
 \begin{theorem}
 For every such \(k,d\) there are two strictly convex real-analytic Jordan
@@ -120,8 +124,8 @@ Exterior Dirichlet uniqueness proves the claim. We construct that field
 below. Scale to \(k=1\) throughout.
 
 \sub{The two tasks.}
-Near the origin a regular wave \(p\) and a correction \(w\) radiating
-from inside \(K\) must have two nested zero curves. For a special Bessel
+Near the origin we want the sum \(p+w\) of a regular wave and a correction
+radiating from inside \(K\) to have two nested zero curves. For a special Bessel
 wave this is immediate. Pages 2--4 prove that the two curves persist
 when the regular wave changes a little, provided we adjust \(w\) as well.
 This includes a small linear dependence of \(p\) on the correction.
@@ -140,6 +144,7 @@ material and the problem with two directions fixed in advance.
 \heading{1}{Putting both moving walls in the same function space}
 
 Write \(H_n=J_n+\ii Y_n\) and \(z=x_1+\ii x_2=r\e^{\ii\theta}\).
+Here \(J_n,Y_n\) are the Bessel functions of first and second kind.
 Choose a small \(a>0\), subject to the restriction on page 4, and put
 \[
  \beta=-J_1(a)/Y_1(a),\qquad Z(r)=J_1(r)+\beta Y_1(r).
@@ -219,7 +224,9 @@ algebra. Uniformly near each fixed positive argument we use
  J_n(r)=\frac{(r/2)^n}{n!}(1+O(n^{-1})),\qquad
  J_n(r)\pm\ii Y_n(r)=\mp\frac{\ii (n-1)!}{\pi}(2/r)^n(1+O(n^{-1})).
 \]
-These follow from the power series. In the finite principal sum of \(Y_n\)
+These follow from the power series
+(\href{https://dlmf.nist.gov/10.2}{DLMF \S10.2},
+\href{https://dlmf.nist.gov/10.8}{\S10.8}). In the finite principal sum of \(Y_n\)
 the ratios of successive absolute terms are
 \(|r|^2/[4(l+1)(n-l-1)]\), \(0\le l\le n-2\), hence \(O(1/n)\).
 The logarithmic term and the remaining series with the \(J_n\) factorials
@@ -307,7 +314,7 @@ has a finite limit. Both are real analytic on the same open interval
 Choose \(a\) outside their countable union and keep it fixed.
 
 After dropping the common \(1/(2\ii)\), the rows tend as \(n\to\infty\)
-to \((1/h,-h/j^2)\) by page 3. The limiting matrix is invertible, so
+to \((1/h,-h/j^2)\) by page 3. Its two rows are independent because \(a\ne b\), so
 the inverses are uniformly bounded. Summing the block estimates therefore gives a bounded
 inverse in \(\ell^1\) on these pairs. They use all indices except
 \(1\) exactly once. On \(\dot C_1=tH_1(h)\), \(t\) real, the last
@@ -385,7 +392,9 @@ Put \(\kappa=\sqrt{2/\pi}\,\e^{-\ii\pi/4}\) and
  \quad -\ii\kappa\alpha_l\e^{\ii(N+s_l)(1+d\cdot\omega_l)}=g(\omega_l).
 \]
 We can choose \(0\le s_l\le c_g\) since \(1+d\cdot\omega_l\) is bounded
-below on the support. For fixed \(m\) on any fixed compact set,
+below on the support. For fixed \(m\), the Hankel asymptotic
+(\href{https://dlmf.nist.gov/10.17}{DLMF \S10.17})
+gives uniformly on any fixed compact set
 \[
  H_0(|x-y_l|)=\kappa N^{-1/2}\e^{\ii(N+s_l)-\ii\omega_l\cdot x}+O(N^{-3/2}).
 \]
