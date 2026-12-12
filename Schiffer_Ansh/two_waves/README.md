@@ -29,6 +29,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* [Trying to turn the two circular inputs into plane waves](plane-wave-terms-at-the-crossing.md) rules out any first-order change containing an individual plane wave, even with exterior layers under the geometric condition in that note. In particular, adding finitely many sufficiently small disks at fixed centers satisfying the nonvanishing condition cannot preserve exact agreement as the illumination starts to change. The proof allows both walls to move. [Algebra checks](check_crossing_identities.py)
+* [Continuation through the inner wall](continuation-through-the-inner-wall.md) shows that near the circular example, any two matching walls must depend on the first local input alone if they work for two inputs close to the specified circular waves. This removes the earlier extra assumption on continuation of the scattered wave inside the smaller obstacle.
 * [Symmetry and the one-wave examples](two-prescribed-symmetries.md) shows that every distinct second direction distinguishes the members of the small-inner-radius sound-soft examples in every dimension $n\ge 2$. Applying this to all possible competitors for those patterns uses the exhaustive lists in the [one-wave construction](../../counterexample/README.md).
 * [Four independent real solutions and an area bound](two-prescribed-eigenspaces.md) gives a necessary condition for exact agreement. In the plane each connected region of disagreement defined in that note must have area greater than $(3+3\cdot10^{-10})\pi j_{0,1}^2/k^2$, where $j_{0,1}$ is the first positive zero of $J_0$. In particular the bound applies to the area difference for nested obstacles.
 
