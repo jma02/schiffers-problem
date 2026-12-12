@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[All algebraic exterior maps](all-algebraic-exterior-levels.md).** Any two distinct levels of one regular univalent algebraic exterior map have different sound-soft patterns at every positive frequency and every prescribed incident direction. The argument resolves the fractional lower powers left by the branched-center proof below. It includes maps with other branch points inside the rim. The two levels are compared without auxiliary components.
+
 * [Two conformal levels with a branch at the center](two-levels-at-a-branched-center.md) excludes matching even one wave when the common exterior map continues along one path to a convergent series in fractional powers at zero with leading growth different from a simple pole. It also treats an ordinary simple pole. The proof allows a change of sheet and uses a finite interval of unwrapped angles. Here the pair consists of the two levels themselves, with no extra components.
 
 * [Weak arrays on incomplete rings](weak-arrays-on-incomplete-rings.md) rules out a two-wave interpolation near the circular pair even with arbitrarily clustered common sound-soft components of small total capacity. Their limiting positions may lie on finitely many concentric rings beyond $b^2/a$, each missing an arc, with no common gap. The proof treats arbitrary finite source measures and derives the response of actual arrays under a nonvanishing condition on the radii.
