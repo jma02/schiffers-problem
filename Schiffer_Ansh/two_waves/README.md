@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Cancellation strictly past twice the prepared order](past-twice-the-prepared-order.md).** Under the same near-circle and growth assumptions as the quadratic result below, exact equality forces every regular input error coefficient through order $(2+\epsilon)M$ to have modulus at most $e^{-\epsilon M}$, for some $\epsilon>0$. This includes the endpoint $2M$. A change of angular variable and a fourth-order calculation exclude a surviving term there. [Interval certificate](check_endpoint.py)
+
 * **[Quadratic restriction on both local inputs](quadratic-obstruction-to-distant-arrays.md).** Near the circles of orders 1 and 20, assume the inputs differ from the circular fields by at most $M^{-(1-o(1))M}$ on a fixed disk and grow at most subexponentially on the disk of radius $8M$. Exact agreement forces the error in every regular coefficient with $|m|/M\to u\in[1,2)$ to be at most $\exp((u\log(u/2)+o(1))M)$. Both signs and both waves are covered, without a prescribed array design. [Interval checks](check_quadratic_band.py)
 
 * **[Sharp error after calibrating both inputs](sharp-error-after-calibrating-two-waves.md).** For the planar one-annulus array with $M$ controlled orders in each sign, prepare the two actual central inputs to accuracy $(C/M)^M$. If the first full pattern agrees, the second differs by at least $\exp(-2M\log M-O(M))$. A choice of the disk radii and walls attains the same leading exponent with no deliberately inserted error. The proof includes repeated scattering and yields a three-coefficient test for more general arrays. [Interval checks](check_first_omitted.py)
