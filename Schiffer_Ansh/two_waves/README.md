@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Three independent changes in two patterns](three-dimensional-changes-of-two-patterns.md).** In every dimension, if the changes in the two measured columns span at most three complex dimensions, at most countably many sound-soft obstacles occur. This raises the fixed-region countability bound below to real Dirichlet multiplicity eleven. The proof uses both first and second derivatives on a wall. [Symbolic check](check_three_changes.py)
+
 * **[Countability from the dimension of the pattern changes](countability-from-variation-of-the-far-fields.md).** In every dimension, if all differences of the measured columns for $m$ fixed incidences lie in one complex space of dimension at most $m$, there are at most countably many sound-soft obstacles. Applied to two waves and a fixed region of disagreement, this gives countably many triples of obstacles and direction pairs through real Dirichlet multiplicity nine, including opposite directions and unrestricted common auxiliary components.
 
 * **[Cancellation strictly past twice the prepared order](past-twice-the-prepared-order.md).** Under the same near-circle and growth assumptions as the quadratic result below, exact equality forces every regular input error coefficient through order $(2+\epsilon)M$ to have modulus at most $e^{-\epsilon M}$, for some $\epsilon>0$. This includes the endpoint $2M$. A change of angular variable and a fourth-order calculation exclude a surviving term there. [Interval certificate](check_endpoint.py)
