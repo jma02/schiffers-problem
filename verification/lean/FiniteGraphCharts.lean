@@ -20,7 +20,7 @@ noncomputable section
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 omit [NormedSpace ℝ E] in
-private theorem same_frontier {a x : E} {D J : Set E} (hx : x ∈ frontier D)
+theorem same_frontier {a x : E} {D J : Set E} (hx : x ∈ frontier D)
     (hs : x ∈ localSides a D J) : x ∈ frontier J := by
   have he : ∀ᶠ y in 𝓝 x, y ∈ D ↔ y ∈ J := by
     filter_upwards [mem_interior_iff_mem_nhds.mp hs] with y hy

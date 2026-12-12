@@ -9,7 +9,7 @@ Both scattering arguments are research drafts. Start with the [Lean proof map](l
 
 ## Finite-list proof
 
-[FiniteScattering.lean](lean/FiniteScattering.lean) connects a measured far field to the finite list. The theorem `Wave.finite_list_of_expansion` assumes the indicated one-sided gradient expansion at the wall. The [proof map](lean/README.md) explains the remaining boundary analysis and the distinction between the proved Sobolev bound and the sharper manuscript constant.
+[FiniteTheorem.lean](lean/FiniteTheorem.lean) proves `Wave.one_wave_list` for classical solutions with C² walls in dimension at least two. The list is finite, with an exponential bound witnessed by one inclusion-minimal member and a linear bound for the connected sublist. The [proof map](lean/README.md) explains the boundary estimates and distinguishes the checked Sobolev bound from the sharper manuscript constant.
 
 The [original tree-counting file](lean/finite_list_count.lean) is still independently runnable with just the Lean core library. Use `lean verification/lean/finite_list_count.lean` from the repository root.
 

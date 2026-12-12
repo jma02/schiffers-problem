@@ -114,7 +114,7 @@ theorem upper_sea (hq : q ∈ closure (frontier D ∩ localSides a D J)) :
   rw [connectedComponentIn_eq hysea]
   exact hsub
 
-private theorem frontier_height {z : E × ℝ} (hz : z ∈ c.cylinder) (hs : c.coord z ∈ frontier D) :
+theorem frontier_height {z : E × ℝ} (hz : z ∈ c.cylinder) (hs : c.coord z ∈ frontier D) :
     z.2 = c.f z.1 := by
   have hm : z ∈ frontier (c.coord ⁻¹' D) := by rwa [← c.coord.preimage_frontier]
   rw [frontier_eq_closure_inter_closure] at hm
@@ -159,7 +159,7 @@ private theorem base_patch {z : E × ℝ} (hz : z ∈ c.cylinder) (hwall : c.coo
   filter_upwards [c.baseOpen.mem_nhds hz.1, hgraph (isOpen_interior.mem_nhds hs')] with y hy hsy
   exact c.graph_eq hy hsy
 
-private theorem base_limit (hq : q ∈ closure (frontier D ∩ localSides a D J)) :
+theorem base_limit (hq : q ∈ closure (frontier D ∩ localSides a D J)) :
     (c.coord.symm q).1 ∈ closure (interior {y | c.f y = c.g y}) := by
   apply mem_closure_iff_nhds.mpr
   intro U hU
@@ -207,6 +207,27 @@ private theorem vertical_data {U : Set E} {f g : E → ℝ} {W V : E → ℝ →
     ((h1.and h2).mono fun t h ↦ he y hy s t (hfg.trans h.1) h.1 h.2)
   rw [hzw, he', hzv]
 
+/-- An open coincidence patch on the chart base restores the common fluid
+side in the physical space. -/
+theorem localSides_of_base_patch (hq : q ∈ closure (frontier D ∩ localSides a D J))
+    (hc : (c.coord.symm q).1 ∈ interior {y | c.f y = c.g y}) : q ∈ localSides a D J := by
+  have hsea := c.upper_sea hq
+  apply mem_interior_iff_mem_nhds.mpr
+  have hb : ∀ᶠ x in 𝓝 q, c.coord.symm x ∈ c.cylinder :=
+    c.coord.symm.continuous.continuousAt (c.cylinder_open.mem_nhds c.center)
+  have hEq : ∀ᶠ x in 𝓝 q, c.f (c.coord.symm x).1 = c.g (c.coord.symm x).1 :=
+    (continuous_fst.comp c.coord.symm.continuous).continuousAt (mem_interior_iff_mem_nhds.mp hc)
+  filter_upwards [hb, hEq] with x hx hxfg
+  let z := c.coord.symm x
+  have hf : x ∉ D ↔ c.f z.1 < z.2 := by simpa [z] using c.fluidD _ hx
+  have hg : x ∉ J ↔ c.g z.1 < z.2 := by simpa [z] using c.fluidJ _ hx
+  have heq : c.f z.1 = c.g z.1 := hxfg
+  have hh (ht : c.f z.1 < z.2) : x ∈ sea a {D,J} := by
+    have hz : z ∈ c.upper := ⟨hx.1, by simpa [← heq] using ht, hx.2.2⟩
+    exact hsea ⟨z,hz,c.coord.apply_symm_apply x⟩
+  exact ⟨⟨fun h ↦ hh (hf.mp h), fun h ↦ sea_sub h D (by simp)⟩,
+    ⟨fun h ↦ hh (heq ▸ hg.mp h), fun h ↦ sea_sub h J (by simp)⟩⟩
+
 /-- At a limit of exposed wall patches the analytic no-branching theorem
 continues the two graph heights. The upper-cylinder lemma then identifies
 their common side with the sea in an open neighborhood. -/
@@ -223,21 +244,7 @@ theorem localSides_of_fields [NormedSpace ℝ E] [ProperSpace E]
     (fun y hy s t ht₁ ht₂ htH ↦ (hcommon y hy s t ht₂ ht₁ htH).symm)
   have hc := FiniteContact.shared_graph_continues c.baseOpen c.fCont c.gCont b₁ b₂
     d.expansionD d.expansionJ ⟨c.center.1, c.base_limit hq⟩
-  apply mem_interior_iff_mem_nhds.mpr
-  have hb : ∀ᶠ x in 𝓝 q, c.coord.symm x ∈ c.cylinder :=
-    c.coord.symm.continuous.continuousAt (c.cylinder_open.mem_nhds c.center)
-  have hEq : ∀ᶠ x in 𝓝 q, c.f (c.coord.symm x).1 = c.g (c.coord.symm x).1 :=
-    (continuous_fst.comp c.coord.symm.continuous).continuousAt (mem_interior_iff_mem_nhds.mp hc)
-  filter_upwards [hb, hEq] with x hx hxfg
-  let z := c.coord.symm x
-  have hf : x ∉ D ↔ c.f z.1 < z.2 := by simpa [z] using c.fluidD _ hx
-  have hg : x ∉ J ↔ c.g z.1 < z.2 := by simpa [z] using c.fluidJ _ hx
-  have heq : c.f z.1 = c.g z.1 := hxfg
-  have hh (ht : c.f z.1 < z.2) : x ∈ sea a {D,J} := by
-    have hz : z ∈ c.upper := ⟨hx.1, by simpa [← heq] using ht, hx.2.2⟩
-    exact hsea ⟨z,hz,c.coord.apply_symm_apply x⟩
-  exact ⟨⟨fun h ↦ hh (hf.mp h), fun h ↦ sea_sub h D (by simp)⟩,
-    ⟨fun h ↦ hh (heq ▸ hg.mp h), fun h ↦ sea_sub h J (by simp)⟩⟩
+  exact c.localSides_of_base_patch hq hc
 
 end GraphCylinder
 
