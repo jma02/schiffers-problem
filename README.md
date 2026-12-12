@@ -25,6 +25,7 @@ One common thin solid \(A\) shapes the illumination. On every outer wall \(\part
 | How could a physical incident plane give two different obstacles? | [Planar construction](one_wave_construction.pdf) · [Source](one_wave_construction.tex) |
 | Why are there no extra sound-soft rivals? | [Exact count](one_wave_exact_count.pdf) · [Higher dimensions](one_wave_dimensions.pdf) |
 | How long can the list get in a common planar disk? | [Area growth and an exact pair inside \(kR<12.781\)](one_wave_packing.pdf) · [LaTeX](one_wave_packing.tex) · [Verification ledger](scratchpad/unconditional-round/346-packing.md) |
+| How many candidates can match rotationally symmetric data in space? | [Quadratic exponent in every dimension \(N\ge3\)](one_wave_axis.pdf) · [Source](one_wave_axis.tex) · [Checks](scratchpad/unconditional-round/347-axis.md) |
 | Can one solid have exactly the exceptional directions we prescribe? | [Prescribing the exceptional plane waves, including a bounded frequency band](one_wave_exceptions.pdf) · [Source](one_wave_exceptions.tex) · [Checks](scratchpad/unconditional-round/345-exceptions.md) |
 | Can all the illuminating disks be identical? | [One ring of identical disks](one_wave_ring.pdf) |
 | Can a sound-hard obstacle have a rival? | [Neumann construction giving at least \(2^q\) choices](one_wave_hard.pdf) |

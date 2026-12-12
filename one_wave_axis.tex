@@ -1,0 +1,846 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,hypcap=false]{caption}
+\usepackage[colorlinks=true,linkcolor=teal!60!black,urlcolor=teal!60!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pd}{\partial}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\Phiout}{\tfrac{\ii}{4}H_0^{(1)}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\usepackage{booktabs}
+\definecolor{ink}{HTML}{173448}
+\definecolor{sea}{HTML}{007878}
+\definecolor{rust}{HTML}{B84B1F}
+\definecolor{mist}{HTML}{DBF1ED}
+\newcommand{\sstar}{s_*}
+\newcommand{\rhob}{\rho_*}
+\newcommand{\jj}{j_{1,1}}
+\newcommand{\nd}{\partial_\nu}
+\newcommand{\BT}{\overline B_T}
+\newcommand{\ax}{\mathrm{ax}}
+\newcommand{\dens}{\mathcal D}
+\newcommand{\kerG}{\mathsf G}
+\newcommand{\mZ}{\mathsf Z}
+\newcommand{\ext}{\mathrm{out}}
+\newcommand{\inter}{\mathrm{in}}
+\begin{document}
+
+
+\begin{center}
+{\LARGE\bfseries A quadratic exponent for one-wave lists\\[3pt]
+with rotationally symmetric data\par}
+\medskip
+{\large Sound-soft scattering in every dimension \(N\ge3\)\par}
+\medskip
+{\small Research draft for verification}
+\end{center}
+
+\section{The theorem}
+
+Fix \(N\ge3\), \(k>0\) and \(d\in S^{N-1}\). Use one incident
+plane \(P(X)=\exp(\ii k d\cdot X)\). The candidates are nonempty
+bounded open solids \(D\subset\R^N\) with one-sided \(C^2\)
+boundary and connected exterior \(E_D=\R^N\setminus\overline D\).
+The solid may have several components. Its total pressure \(U_D\)
+satisfies \((\Delta+k^2)U_D=0\) in \(E_D\), \(U_D=0\) on the wall
+and \(U_D-P\) is outgoing. The measured pattern \(F\) gives the
+complex far field of \(U_D-P\) in every observation direction.
+
+For \(x=kR\), let \(M_N^{\ax}(x)\) be the largest possible number
+of matching candidates compactly contained in \(B_R(0)\) for a
+pattern invariant under all rotations fixing \(d\). This condition
+is on the data. We do not impose any symmetry on the candidates.
+Define
+\[
+    \mZ_N(x)=\#\{(\ell,m):\ell\ge0,\ m\ge1,\
+                            j_{\ell+(N-2)/2,m}<x\} ,
+\]
+where the indices are integers and \(j_{\nu,m}\) denotes the \(m\)-th
+positive zero of \(J_\nu\).
+
+\begin{theorem}\label{thm:axis}
+Put \(\sstar=12.781\). Then
+\begin{gather*}
+   3\left\lceil\log_2 M_N^{\ax}(x)\right\rceil
+                               \le \mZ_N(x),\\
+  \frac{\pi}{4\sqrt3\,\sstar^2}
+ \le\liminf_{x\to\infty}\frac{\log_2 M_N^{\ax}(x)}{x^2}
+ \le\limsup_{x\to\infty}\frac{\log_2 M_N^{\ax}(x)}{x^2}
+ \le\frac1{24}.
+\end{gather*}
+The lower bound is realized in order of growth by examples for
+which the entire unrestricted candidate list fits inside the ball.
+\end{theorem}
+
+In particular the general maximum over all patterns in dimension
+\(N\) is at least \(2^{c_N x^2}\) for large \(x\). Without the
+symmetry of the pattern, the upper estimate above does not follow.
+The ordinary volume bound for the common ball gives an exponent
+of order at most \(x^N\).
+
+\subsection*{How we fit the examples inside the ball}
+
+Write \(X=(s,\rho\omega)\) in coordinates with \(d\) as first axis,
+so \(s=X\cdot d\), \(\rho\ge0\) and \(\omega\in S^{N-2}\).
+The meridian plane has coordinates \((s,\rho)\). A region there
+away from the axis generates a tube in \(\R^N\) by allowing every
+\(\omega\). In three dimensions the revolution of a disk gives a
+solid torus.
+
+\begin{proposition}\label{prop:axis}
+In units \(k=1\) there is a constant \(\rhob=\rhob(N)>\sstar\)
+with the following property. Take any finite packing of \(q\ge1\)
+open meridian disks of radius \(\sstar\) with centers
+\(x_i=(s_i,\rho_i)\), \(\rho_i\ge\rhob\). There is a pattern whose
+entire candidate list consists of the \(2^q\) choices
+\[
+       A\cup\bigcup_{i=1}^q B_i,\qquad
+          B_i\in\{K_i,W_i\},\qquad K_i\Subset W_i .
+\]
+Each \(K_i,W_i\) is a tube in its corresponding cell. The common
+part \(A\) is a finite union of tubes also contained in the cells.
+All the sections are strictly convex real-analytic Jordan domains.
+The closures of the common components and all \(\overline W_i\)
+are pairwise disjoint. No other solid of any size gives the pattern.
+\end{proposition}
+
+\begin{center}
+\begin{tikzpicture}[x=.98cm,y=.98cm,>=Stealth,font=\small]
+ \draw[ink!70,->] (-3.3,0)--(3.52,0) node[below] {\(s\)};
+ \draw[ink!70,->] (-3.3,0)--(-3.3,3.05) node[left] {\(\rho\)};
+ \draw[ink!40,dashed] (-3.26,.58)--(3.28,.58);
+ \node[ink,left] at (-3.28,.58) {\(\rhob\)};
+ \foreach \x/\y in {-2.25/1.1,-1.125/1.1,0/1.1,1.125/1.1,2.25/1.1,-1.6875/2.07,-.5625/2.07,.5625/2.07,1.6875/2.07}{
+  \begin{scope}[shift={(\x,\y)}]
+    \draw[ink!20] (0,0) circle (.55);
+    \foreach \a in {0,18,...,342}{\fill[ink] (\a:.49) circle (.014);}
+    \fill[sea] (0,0) circle (.125);
+    \draw[rust] (0,0) circle (.265);
+  \end{scope}
+ }
+ \draw[->,sea,thick] (3.62,1.38)--(5.06,1.38) node[midway,above] {revolve};
+ \begin{scope}[shift={(7.52,1.38)}]
+  \draw[ink!55,dashed] (-2.28,0)--(2.28,0);
+  \foreach \x/\r in {-1.35/1.05,-.45/1.05,.45/1.05,1.35/1.05,-.9/1.96,0/1.96,.9/1.96}{
+    \draw[line width=5pt,rust!82] (\x,0) ellipse ({.30*\r} and \r);
+    \draw[line width=2pt,sea!90!black] (\x,0) ellipse ({.30*\r} and \r);
+  }
+ \end{scope}
+\end{tikzpicture}
+\captionof{figure}{The packing is two-dimensional even though the
+material occupies higher-dimensional space. The right sketch shows
+some nested tube boundaries with the common pieces omitted. The
+vertical scale near the axis and all wall clearances are schematic.}
+\end{center}
+
+The critical quantifier is that the distance \(\rhob\) from the
+axis is fixed \emph{before} the packing is chosen. Moving an already
+solved planar array far out from the axis gives a solution for each
+\(q\), but the required distance could grow arbitrarily fast with
+\(q\). We instead build one closed cell first. Its remaining real
+equation vanishes exactly by conservation of flux. Only after this
+step do we need the external plane and the other cells. Their
+influence can be arbitrarily weak.
+
+We use three local manuscripts. \emph{Packing} is the planar proof
+\emph{How many obstacles can fit the same far field inside a given
+disk?} \emph{Dimensions} is the higher-dimensional tube construction,
+especially its Sections 2--4 on the orbit kernel. The splitting tree
+is from \emph{A finite list of sound-soft obstacles for one prescribed
+plane wave}. The arguments below explain where the estimates from
+these papers enter and which of them must be uniform.
+
+\section{What rotational data imply about a finite list}
+
+Let \(\mathcal G\) be the group \(SO(N-1)\) acting on the transverse
+coordinates. It is connected even at \(N=3\). If the far field
+is invariant and \(B\) is any candidate, all rotated copies of \(B\)
+give the same pattern since the plane is invariant. The full list
+is finite by the finite-list theorem. The map from \(\mathcal G\)
+to the closures of the candidates is continuous in Hausdorff distance,
+so its image is a singleton. A solid is the interior of its closure.
+Thus every candidate and its field are invariant.
+
+Apply the splitting tree to a nonempty finite subfamily \(S\)
+in the ball and use units \(k=1\). As in Section~7 of \emph{Packing},
+a path of length at least \(\lceil\log_2|S|\rceil\) supplies that many
+disjoint bounded chambers of one matching field, all inside \(B_x\).
+A chamber means a connected component of the nonzero set of the field
+in the fluid. The witness is also an invariant candidate. The orbit
+of a point in a chamber is connected and stays in the nonzero set,
+so each chamber is invariant. The two pressure phases are invariant
+and independent there. The positive normalized first Dirichlet
+eigenfunction is invariant as well by simplicity. Extend these three
+modes per chamber by zero. As in the planar argument, projection onto
+eigenvalues strictly below one in the ball is injective on their span.
+Indeed a vector in the kernel would solve the eigenvalue equation on
+the entire ball at one and vanish on the witness material. The spectral
+projection preserves invariance. We need only count the invariant
+modes below one.
+
+For each spherical degree \(\ell\) there is one invariant angular
+mode. For example an invariant homogeneous polynomial of that degree
+is a sum of multiples of \(s^{\ell-2j}\rho^{2j}\). The harmonic
+equation determines the coefficients successively from that of
+\(s^\ell\), since the coefficient from the transverse Laplacian
+on \(\rho^{2j}\) is \(2j(2j+N-3)\). Spherical separation therefore
+gives the count \(\mZ_N(x)\). This proves the finite upper bound.
+
+For its asymptotic, conjugate the spherical radial equation by
+\(r^{(N-1)/2}\), where \(r=|X|\). The radial Dirichlet problem has
+potential
+\[
+             \frac{(\ell+(N-2)/2)^2-1/4}{r^2}.
+\]
+It is nonnegative including at \(\ell=0,N=3\). The zero angular
+order contributes at most \(x/\pi\) by comparison on \((0,x)\).
+For every \(\ell\ge1\) compare with the same angular order of
+the planar disk. Its radial potential is \((\ell^2-1/4)/r^2\),
+no larger, and its multiplicity in the disk is two. These comparisons
+follow from min--max on the interval, first on compactly supported
+functions and then by form closure. For these nonnegative coefficients
+the regular radial solutions have the Dirichlet behavior at zero.
+Thus
+\[
+    \mZ_N(x)\le \tfrac12 N^{<}_{B_x^2}(1)+x/\pi
+                         \le x^2/8+O(x^{3/2}).
+\]
+Here \(B_x^2\) denotes the planar disk. The last inequality is the
+elementary square count in \emph{Packing}. The upper coefficient
+in Theorem~\ref{thm:axis} follows.
+
+\section{One closed cell away from the axis}\label{sec:local}
+
+We establish the uniform part of Proposition~\ref{prop:axis}.
+Take \(a,b,c,L,h,T,Z\) from the radial lemma in \emph{Packing}.
+Thus \(a=3.2749<\jj\), \(Z\) has successive zeros \(a,b,c,L\)
+and
+\[
+               0<h<a,\qquad b<c<b^2/h<T<L<\sstar .
+\]
+If needed vary \(h\) slightly within these strict margins to avoid
+the zeros of all \(J_m(h)\). The radial determinants are independent
+of \(h\).
+
+\subsection{The equations we transfer}
+
+Use local meridian coordinates \(x=(s-s_i,\rho-\rho_i)\), identified
+with \(z=r\e^{\ii\theta}\) about a cell center. Work at first on
+one disk, with an enclosing curve
+\[
+    \Sigma:\quad r=L+u_2\cos2\theta+v_2\sin2\theta+\lambda\cos n\theta ,
+\]
+where \(n\ge4\) will be fixed and the three real coefficients are
+small. The curve stays inside the cell and outside \(\BT\).
+Let \(\nu\) point out of the region bounded by the curve in question.
+
+For a complex interior field \(u\) near \(Z(r)\e^{\ii\theta}\),
+first solve \(\Re(u/z)=0\) for a nearby radial graph \(\Gamma_j\)
+at \(j=a,b\). As in Section~2 of \emph{Packing}, continue with
+independent \(z,\zeta\) replacing \(z,\bar z\), and
+\[
+     \zeta=j^2(1+\sigma)/z,\qquad
+     \|f\|_{\mathcal A_j}
+       =\sum_m |f_m|\max(h^m,\ell_j^m),\quad
+        f(z)=\sum_m f_m z^m,\quad j<\ell_j<j^2/h .
+\]
+Solve the first equation in that algebra for \(\sigma(z)\).
+The second equation sets all negative Laurent coefficients of
+the continued \(\Im(u/z)\) on this graph to zero, normalized at
+\(h\) in \(\ell^1\). We call the resulting pair of sequences
+\(\mathcal N(u)\). When it vanishes, the continued function
+extends holomorphically inside the graph and is real on its
+boundary. The maximum principle then gives
+\begin{equation}\label{eq:t}
+            u=\ii t_j z\quad\text{on }\Gamma_j,\qquad t_j\in\R .
+\end{equation}
+The constants are the remaining real means.
+
+In the plane, use the interior solution consisting of the hidden
+outgoing series \(W_C\) of \emph{Packing} minus the regular
+Dirichlet extension of its trace on \(\Sigma\). Its boundary
+condition on \(\Sigma\) is zero. Fix
+\(C_1=-\ii J_1(a)H_1^{(1)}(h)\), \(C_{-1}=0\).
+At \(\lambda=0\) the circular solution has all other \(C_m=0\)
+and \(u_2=v_2=0\). The derivative of \(\mathcal N\) in all the
+free \(C_m,u_2,v_2\) is invertible by the two-row calculation in
+Section~3 of \emph{Packing}. The same calculation there for breaking
+the extra circle uses only the derivative of a boundary oscillation
+at this closed reference. Thus, after solution of \(\mathcal N=0\),
+for some fixed large \(n\) the derivative in \(\lambda\) of the
+order \(n\) sine coefficient of \(\Im(u/z)\) on the real zero graph
+near \(c\) is nonzero. Its direct contribution is of order
+\((c/L)^{n-1}(1-(c/L)^2)\), and the ratio of the correction to
+this tends to zero as \(O((b/c)^{2(n-1)})\).
+Fix a small \emph{nonzero} \(\lambda\) for which this coefficient
+is nonzero and all the other open conditions persist. The planar
+closed solution and its invertible negative-row derivative are
+now fixed independently of every packing.
+
+\subsection{Why a single distance from the axis suffices}
+
+Put \(\gamma=(N-2)/2\). For an invariant physical solution \(U\)
+the locally normalized variable \(u=(\rho/\rho_i)^\gamma U\)
+satisfies
+\begin{equation}\label{eq:gauge}
+       \left(\Delta_{s,\rho}+1+
+                     \gamma(1-\gamma)/\rho^2\right)u=0 .
+\end{equation}
+The extra potential is real and tends to zero on every fixed
+local disk as \(\rho_i\to\infty\). We need convergence in the
+continued graph norms as well.
+
+For meridian points \(x=(s,\rho),y=(s',\rho')\) use the symmetric
+kernel
+\begin{equation}\label{eq:orbit}
+ \kerG(x,y)=(\rho\rho')^\gamma
+    \int_{S^{N-2}}\Phi_N\big((s-s')^2+|\rho e-\rho'\omega|^2\big)
+                                            \dd\omega .
+\end{equation}
+Here \(e\) is a transverse unit vector, surface measure is unnormalized
+and \(\Phi_N(w)\) is the outgoing fundamental solution of
+\(-\Delta-1\) at squared distance \(w\).
+By the kernel lemma in Section~2 of \emph{Dimensions}, in both
+local offset variables on any fixed complex polydisk, for all
+sufficiently large \(\rho_i\) we have
+\[
+        \kerG(x,y)=A(x,y)\log |x-y|^2+B(x,y) .
+\]
+The squared distance is continued by its real polynomial. The
+coefficients are holomorphic and converge uniformly, also with
+derivatives on smaller disks, to those of the planar fundamental
+solution. The diagonal value \(A(y,y)=-1/(4\pi)\) is exact.
+Off the diagonal the kernel solves \eqref{eq:gauge}. Only local
+complex estimates at one cell are needed. Interactions between
+cells will use real separated points.
+
+For the hidden field \(W_i(C)\) use the layer with kernel
+\eqref{eq:orbit} on \(r=h\), in measure \(\dd\theta/(2\pi)\)
+and with angular density coefficients
+\[
+    f_m=\frac{C_m}{(\ii/4)J_{|m|}(h)H_{|m|}^{(1)}(h)} .
+\]
+The denominator is nonzero and asymptotic to \(1/(4\pi|m|)\).
+Thus \(\sum |f_m|/(1+|m|)\le C\|C\|_1\). In the planar limit
+the exterior layer is exactly \(W_C\). Undoing the local gauge
+at finite \(\rho_i\) gives an outgoing physical superposition
+supported on the revolved source circle, smooth on the axis.
+These facts follow first on finite Fourier sums, then by convergence
+on separated compact sets and exterior Green representation.
+
+For the required operator convergence at \(h\), the essential part
+of the touching-contour estimate in Section~3 of \emph{Dimensions}
+is as follows. Put \(v=\e^{\ii\phi}\) at the source. In the
+logarithm split off
+\[
+      \log(1-hv/z)=-\sum_{l\ge1}(hv/z)^l/l .
+\]
+The other nonconstant term \(\log(1-h/(v\zeta))\) has a strict
+geometric margin and the constant is \(\log(j^2(1+\sigma))\).
+For a continued analytic coefficient with \(v\)-series
+\(\sum_p A_p(z,\sigma)v^p\), the difference from the planar one
+tends to zero in \(\sum_p(2+|p|)\|A_p\|_{\mathcal A_j}\) by
+Cauchy estimates on slightly enlarged annuli. For the term that
+touches \(h\), use \(\|(h/z)^l\|_{\mathcal A_j}=1\) and
+\((1+|l+p|)/l\le2+|p|\) to pair with \(f_{-l-p}\).
+This gives precisely operator-norm convergence from \(\ell^1\)
+of the \(C_m\), including for the continued conjugate. Uniform
+scalar holomorphy for small \(\sigma\) gives the same convergence
+after substitution, with first derivatives on a smaller ball.
+
+Denote by \(\mathcal P_i\) the regular interior Poisson operator
+for \eqref{eq:gauge} in \(\Sigma_i\). It is well defined for
+all large \(\rho_i\) and small shape changes, since at \(L\)
+the planar disk is nonresonant and the potential is a uniformly
+small perturbation. This is an assertion about the invariant
+sector of the physical problem. The full tube can have other
+angular resonances. As in Section~3 of \emph{Packing}, transport
+the shapes to a fixed domain, using cutoffs outside \(\BT\).
+Inverting the small perturbation gives convergence of the regular
+solutions with their shape and source derivatives in \(H^1\)
+and hence in all fixed smooth norms on smaller interior disks.
+For convergence in the graph norms choose \(b^2/h<T_0<T\) and use
+on the local circle of radius \(T_0\) the representation
+\begin{equation}\label{eq:green}
+ v(x)=\int_{\partial B_{T_0}}
+      \big(\kerG(x,y)\partial_{\nu_y}v(y)
+                       -v(y)\partial_{\nu_y}\kerG(x,y)\big)\dd s_y .
+\end{equation}
+The kernel is the fundamental solution of the gauged equation there.
+Both continued coordinates of the evaluation point have modulus
+strictly below \(T_0\), so the two logarithms have strict margins.
+Cauchy estimates now give the required norm convergence. In
+particular ordinary real Cauchy data on this local circle suffice.
+
+It follows that the map for the closed field
+\begin{equation}\label{eq:closed}
+        u_i^0=W_i(C_i)-\mathcal P_i(W_i(C_i)|_{\Sigma_i})
+\end{equation}
+converges in \(C^1\) in the negative-row equations to the fixed
+planar one. The first real graph equations stay invertible.
+By stability at an invertible zero, there is a threshold \(\rhob\)
+depending only on \(N\) and the fixed planar choices above which
+allows a solution for every \(\rho_i\ge\rhob\).
+It preserves the nonzero sine coefficient at \(c\). The normal
+derivative on \(\Sigma_i\) is nowhere zero by closeness to
+\(Z'(L)\e^{\ii\theta}\) in the real collars.
+
+\subsection{The two constant terms vanish in the closed cell}
+
+For either \(j=a,b\), let
+\[
+              I_{i,j}=\Re\int_{\Gamma_j}\bar z\,\nd u_i^0\dd s .
+\]
+The normal points out of the small region enclosed by \(\Gamma_j\).
+This number is close to \(2\pi j^2 Z'(j)\ne0\).
+Apply the imaginary part of Green's identity between \(\Gamma_j\)
+and \(\Sigma_i\), using \eqref{eq:t}. The potential is real and the
+outer trace is zero. Hence \(t_j I_{i,j}=0\), giving both required
+zeros exactly. This identity removes a possible error of fixed size
+from the curvature of the orbit. Such an error could dominate the
+driving plane at a cell deep inside a large packing.
+
+The two fitted graphs have nonvanishing radial derivative of the
+first quadrature. The gap has no other zeros. Outside them through
+radius \(T\), all zeros are isolated in the meridian plane. Indeed
+only the real graph near \(c\) can carry a zero there, and the
+other quadrature on it is analytic with a nonzero sine coefficient.
+These conclusions are stable for nearby solutions of the wall
+equations. In particular we have obtained a closed configuration
+cell by cell with one lower threshold on \(\rho_i\), without yet
+introducing the exterior plane.
+
+
+\section{Exciting all the cells with a single plane}
+
+Fix any finite packing satisfying this threshold. Every estimate
+from here on may depend on that packing. Let \(U^0\) be the physical
+total field of the prescribed plane for the filled outer tubes
+bounded by the \(\Sigma_i\). It is invariant. Use the normal
+derivative in the locally normalized variables
+\[
+             g_i=(\rho/\rho_i)^\gamma\nd U^0\big|_{\Sigma_i}.
+\]
+The gauge contributes no value term to this derivative because the
+trace of \(U^0\) is zero. At the closed solution choose smooth real
+weights \(1/2<w_i<3/2\) such that
+\[
+         f_i=\int_{\Sigma_i} w_i\overline{g_i}\,\nd u_i^0\dd s\ne0 ,
+\]
+where this is ordinary meridian arclength. Indeed \(g_i\) cannot
+vanish identically on a wall by uniqueness from zero Cauchy data
+in the connected exterior and the plane at infinity. The other
+factor has no zeros by the closed construction. Varying a constant
+weight by real smooth bumps gives a nonzero integral. Keep each
+chosen weight as a function of angle on the moving surface.
+
+First make the auxiliary interior field
+\begin{equation}\label{eq:drive}
+        u_i=u_i^0+\mathcal P_i
+                          (\varepsilon\e^{-\ii\alpha_i}w_i g_i).
+\end{equation}
+Here \(u_i^0\) on the right denotes the expression
+\eqref{eq:closed} at the current controls. The exterior \(g_i\)
+is also evaluated at the current shapes of all cells. All these
+operators are smooth in the controls by transport to the fixed
+smooth domains, as in \emph{Packing}. One may truncate the exterior
+at a large sphere with exact outgoing condition on the correction.
+At \(\varepsilon=0\) the negative-row derivative is block diagonal
+and invertible by the closed construction. Solve these rows with
+\(\varepsilon\) and the phases \(\alpha_i\) as parameters.
+
+For the inner constants \(t_{i,a}\) use the same flux calculation,
+now with \eqref{eq:drive} on \(\Sigma_i\). Denoting the current
+nonzero integrals by \(I_{i,a}\), we have the exact identity
+\begin{equation}\label{eq:pivot}
+ t_{i,a} I_{i,a}
+  =-\varepsilon\,\Im\left(
+            \e^{\ii\alpha_i}\int_{\Sigma_i}
+                           w_i\overline{g_i}\,\nd u_i\dd s\right).
+\end{equation}
+The sign uses the inward normal of the annulus at \(\Gamma_a\).
+After division by \(\varepsilon\), the right side at zero is
+\(-\Im(\e^{\ii\alpha_i} f_i)\). The closed solution is independent
+of all phases. Choose \(\alpha_i^0\) making \(\e^{\ii\alpha_i^0}f_i\)
+positive. The derivative of the divided system in the phases
+is diagonal with nonzero entries. The implicit function theorem
+gives a solution at small positive \(\varepsilon\), with invertible
+full residual derivative by the Schur complement. The outer
+constants vanish by the flux in the gap. Fix such an
+\(\varepsilon\). This order of choices avoids any uniform lower
+bound on the \(f_i\).
+
+\subsection{A large finite jump}
+
+We detail the transfer of Sections~4--5 of \emph{Packing} to the
+physical problem. Write \(c_i=\rho_i^\gamma\). Use the temporary
+incident expression in physical variables
+\[
+       I=P+\frac{\delta}{\varepsilon}\rho^{-\gamma}
+                    \sum_i c_i\e^{\ii\alpha_i} W_i(C_i).
+\]
+Its values at the axis use the physical orbit integrals. Seek a
+continuous field with \(U-I\) regular in each chamber, outgoing
+outside, and with derivative jump \(U/(\delta w_i)\) from
+inside to outside on the tubes \(\Sigma_i\).
+
+Take physical interior and exterior Dirichlet-to-Neumann maps
+\(\Lambda_{\inter},\Lambda_{\ext}\) on invariant traces, using
+the same outward chamber normals. The interior map exists on
+this subspace by \eqref{eq:gauge} and the meridian nonresonance.
+The exterior map is outgoing. For
+\(v=(\varepsilon/\delta)U|_{\cup_i\Sigma_i}\) we obtain
+\begin{align*}
+  (w^{-1}+\delta(\Lambda_{\inter}-\Lambda_{\ext}))v
+             &=\varepsilon g^{\rm phys}-\delta H^{\rm phys},\\
+ g_i^{\rm phys}&=\nd U^0|_{\Sigma_i},\qquad
+ H_i^{\rm phys}=\e^{\ii\alpha_i}c_i\rho^{-\gamma}\nd u_i^0|_{\Sigma_i}.
+\end{align*}
+This follows by writing the interior as
+\((\delta/\varepsilon)\) times a sum of the zero-trace singular
+field and the regular solution with trace \(v_i\). The derivative
+of the gauge on the former has zero trace contribution.
+
+The coercivity proof of Section~4 of \emph{Packing} applies on
+the invariant subspace in physical space. The surface measure
+after rotation is \(|S^{N-2}|\rho^{2\gamma}\dd s\), equivalent
+on the fixed collars to the meridian measure. Transport the forms
+with their Jacobians. In the integration by parts on a truncated
+exterior, the large-sphere outgoing operator at radius \(R_0\)
+has multipliers
+\[
+     -\gamma/R_0+
+          H_{\ell+\gamma}^{(1)\prime}(R_0)/H_{\ell+\gamma}^{(1)}(R_0)
+          =-\ell/R_0+O(1)
+\]
+by fixed-argument large-order asymptotics. Thus its negative real
+form is bounded below by a negative constant times the squared
+\(L^2\) trace. The interior trace theorem, compact lower-order
+terms and absorption give the uniform positive estimate in
+\(\|v\|_2^2+\delta\|v\|_{H^{1/2}}^2\) for small \(\delta\).
+The derivatives of the transported forms are bounded in the
+same norm, since the first-order operators retain their factor
+\(\delta\). The residual at \(\varepsilon w g^{\rm phys}\) is
+\(O(\delta)\) in \(L^2\) with its first derivatives. Solving the
+error equation and its derivatives gives
+\[
+         v-\varepsilon w g^{\rm phys}=O(\sqrt\delta)
+                                           \quad\text{in }H^{1/2}.
+\]
+Consequently in the local variables
+\((\varepsilon/\delta)\e^{-\ii\alpha_i}(\rho/\rho_i)^\gamma U\)
+we obtain \eqref{eq:drive} in the limit. This convergence includes
+the first control derivatives in the graph norms by interior
+estimates and \eqref{eq:green}. Stability at the invertible
+residual gives a solution at some \(\delta>0\). Fix that value.
+
+\subsection{Finite tubes in place of the jump}
+
+Set \(u=\rho^\gamma U\) globally. The physical layer kernel
+against meridian arclength is
+\((\rho'/\rho)^\gamma\kerG(x,y)\), by the factor
+\((\rho')^{2\gamma}\) in physical surface measure. Thus in this
+global gauge the layer for the jump is exactly the kernel
+\(\kerG(x,y)\) acting on \(u(y)/(\delta w_i(y))\) in meridian
+arclength. No additional orbit size belongs in the mesh weight.
+
+Use \(n_0\) equally spaced angles on each curve, \(\Delta=2\pi/n_0\).
+At a point \(y=y_i(\theta_j)\) on the meridian curve set
+\[
+    \mu=\frac{\Delta |y_i'(\theta_j)|}{\delta w_i(\theta_j)},\qquad
+                  r_{\rm disk}=\exp(-2\pi/\mu).
+\]
+Revolve the disk of this radius at \(y\) into a sound-soft tube.
+The proof of the mesh approximation in \emph{Packing} applies
+with the following local kernel checks.
+
+\begin{enumerate}
+\item On a curve, the squared distance between two meridian points
+factors as \(|\e^{\ii\theta}-\e^{\ii\phi}|^2\) times a smooth
+positive function. The local kernel and its shape derivative
+have bound \(C(1+|\log d_0|)\) and first angular derivative bound
+\(C/d_0\) for angular separation \(d_0\). Different curves stay
+separated. The step approximation on \(L^\infty\), omitting
+the equal cells, and its first control derivative therefore have
+errors \(O(\Delta(1+|\log\Delta|))\). The limiting equation is
+invertible by the physical transmission uniqueness above and
+compactness of the logarithmic layer.
+\item On a tiny meridian circle of radius \(r=r_{\rm disk}\) and
+center \(y\), freeze the coefficients \(A,B\) at \((y,y)\).
+The log becomes
+\(2\log r+\log|\e^{\ii\theta}-\e^{\ii\phi}|^2\).
+Since \(A(y,y)=-1/(4\pi)\), the constant charge \(\mu V\)
+in angular probability measure gives the diagonal term \(V\);
+the added \(B(y,y)\mu V\) is \(O(1/n_0)V\).
+The mean-zero multipliers are \(1/(4\pi|m|)\).
+The coefficient errors at the two disk arguments are \(O(r)\)
+on fixed slightly enlarged complex angle annuli and
+\(O(n_0 r)\) after one control derivative. Indeed translations
+differentiate both arguments and the common center, and
+\(|\dot r|\le Cn_0 r\). By Cauchy estimates the errors have the
+same bounds in the absolute Fourier sum with one target angular
+weight. Multiplication of the log convolution by each double
+Fourier term is modulation before and after convolution.
+It costs at most that target weight as a map from \(L^2\)
+to \(H^1\). The \(2\log r\) contribution costs one further
+power of \(n_0\). All these errors tend to zero exponentially
+up to polynomial factors.
+\item Distinct tiny circles have separation at least \(c/n_0\)
+in the meridian. Fixed-order derivatives on these pairs cost at
+most powers of \(n_0\). The error from replacing both arguments
+by the centers is exponentially small up to powers, including the
+control derivative and the sum over all the disks. On the reporting
+circles freeze the source argument before summing. The mean-zero
+parts then disappear, and the constant errors are summed with
+masses \(O(1/n_0)\).
+\end{enumerate}
+
+These are exactly the uniform estimates for the mean and mean-zero
+inverse in \emph{Packing}. They give \(C^1\) convergence of regular
+parts on the real local circles with Cauchy data, hence in the
+graph norms by \eqref{eq:green}. All source layers other than the
+site's own layer are regular on its reporting disk. The current
+packing is fixed, so factors \(c_i/c_j\) cost only constants.
+
+Solve the equations again at a sufficiently large finite \(n_0\)
+by the same invertible-derivative stability argument. Both walls
+at each site now have zero pressure and all open geometric and
+zero-set conditions persist. Each hides the entire local source.
+Thus in the exterior of every choice the only nonoutgoing term is
+the given plane. Physical exterior uniqueness identifies the
+constructed field, and all \(2^q\) choices give the same pattern.
+The section exteriors are path connected, and their products with
+the connected \(S^{N-2}\) join the axis. This also verifies the
+required connectedness of every exterior.
+
+
+\section{Counting all rivals and all cells}
+
+\subsection{Removing unwanted zero arcs outside the reporting tubes}
+
+At this point we have an invertible derivative in the control
+equations. As in Section~6 of \emph{Packing}, choose disjoint small
+closed meridian disks protecting the individual array pieces and
+one further disk for a reserve ball of trial centers. All are
+strictly within the cells, outside the reporting disks, and can
+have radii less than one. Leave a concentric smaller protection
+around each old piece for the loads in the inverse equations.
+In each site, place the core inside a disk of fixed radius
+\(r_*\in(a,\jj)\) inside the larger fitted wall. The margins
+can be secured in the closed construction. We may raise \(\rhob\)
+once to ensure the spectral condition below at every site.
+
+The physical total field of the all-inner choice is denoted \(U\).
+After omitting the reporting disks, their thin zero-free outer
+collars and the interiors of the small protective disks for the
+array and reserve, only a compact set of possible zeros needs
+to be considered. Include the axis and cut off at a sufficiently
+large radius by exterior decay. This cutoff can depend on the
+whole configuration and persists under small changes by exterior
+representation.
+
+For a trial meridian center \(y=(s',\rho')\) in the reserve, insert
+a tube with section radius \(\exp(-1/t)\). At \(t=0\) use zero
+scattering. In the global gauge the isolated first variation on
+an input \(v\) is \(-2\pi v(y)\kerG(\cdot,y)\). This follows
+from the constant multiplier
+\(1/(2\pi t)+B(y,y)\) and the mean-zero multipliers just computed.
+In fact the scattered field on separated compact sets is
+\[
+ -\frac{2\pi t}{1+2\pi t B(y,y)}\,v(y)\kerG(\cdot,y)+R(t).
+\]
+Only \(R\) and \(R'\) are exponentially small up to powers of
+\(1/t\), by the same coefficient estimates and the radius derivative
+\(\exp(-1/t)/t^2\). Replacing the fraction by \(2\pi t\) would
+generally introduce an \(O(t^2)\) correction, with \(O(t)\)
+derivative. The incoming traces for several new tubes
+therefore have identity residual derivative in their own variables
+at zero. The wall and old-array derivative remains invertible,
+so we may refit the entire system as in \emph{Packing}. The small
+tube argument in Section~4 of \emph{Dimensions} gives the same
+derivative in angular sequence norms.
+
+Let \(V_y(X)\) denote the physical first variation at an observation
+point \(X\), including the refit. Undoing the gauge gives
+\begin{equation}\label{eq:deriv}
+   \frac{V_y(X)}{(\rho')^{2\gamma}}=
+     -2\pi U(y)\int_{S^{N-2}}\Phi_N(|X-(s',\rho'\omega)|^2)
+                           \dd\omega + E_X(y) .
+\end{equation}
+Here \(E_X\) contains the old material response as well as its
+motion. For fixed \(X\) it is real analytic in \(y\) in the open
+meridian half-plane outside the closed reporting disks and the
+smaller load neighborhoods of the old array. In particular it is
+regular at the target meridian. Indeed the new free wave in
+\eqref{eq:deriv} enters the old linearized system only by
+restriction near the old array pieces and by its real Cauchy data
+on the local reporting circles, with \eqref{eq:green} for continuation.
+The fixed inverse, shape derivatives and evaluation at \(X\)
+are bounded real-linear operations on these data. The positive
+real factor divided out in \eqref{eq:deriv} passes through those
+operations. Near the axis, after that division, averaging the
+analytic separated point kernel over rotations of the full
+transverse source vector extends the remainder analytically
+through the axis.
+
+For each fixed \(X\) in the compact set the values \(V_y(X)\)
+span \(\C\) over \(\R\) as \(y\) varies in the reserve. Suppose
+a nonzero real functional \(\ell\) annihilates them. Continue
+the identity on the connected meridian region just specified,
+removing the one target meridian point when it is off the axis.
+For such a target the kernel has a logarithmic coefficient real
+and nonzero near the diagonal. Its diagonal value in the gauge
+is \(-1/(4\pi)\), and the imaginary part of the free fundamental
+solution is analytic in squared distance. The logarithmic
+coefficient of the annihilator identity forces \(\ell(U)=0\)
+on an open set as in the planar proof.
+
+For an axial target the integral is exactly
+\(|S^{N-2}|\Phi_N(|X-(s',\rho'e)|^2)\). The identity holds
+in a punctured physical ball by invariance. Its singular term
+\(\Re\Phi_N\,\ell(U)\) would have to extend analytically through
+the center. If the first nonzero homogeneous term of \(\ell(U)\)
+there is of degree \(m\), it is a harmonic polynomial \(H_m\).
+Projection of the product on \(H_m\) on spheres of radius \(r\)
+has a nonzero leading term of order \(r^{m+2-N}\), by the fundamental
+singularity \(C_N r^{2-N}\). The projection of an analytic function
+is \(O(r^m)\) by orthogonality to lower degrees. Since \(N>2\)
+this is impossible. Again a real phase vanishes identically,
+contradicting continuation to the incident plane.
+
+As in \emph{Packing}, finite subcovers and the implicit function
+theorem give a finite family of auxiliary tubes with arbitrarily
+small positive parameters for which the joint evaluation is
+submersive in the parameters on the compact observation set.
+Apply Sard's theorem to the zero manifold in meridian position
+and parameters, projecting to parameters. Off the axis its dimension
+equals the number of parameters. On the axis use the separate
+one-dimensional position stratum, giving dimension one less.
+A common regular choice leaves only simple meridian zeros
+off the axis and no axial zeros. The earlier conclusions about
+the reporting disks persist. In the half-plane a path can detour
+around locally discrete zeros, and it lifts to physical space
+since the transverse sphere is connected. In particular the
+exterior nonzero region outside the outer walls and the small
+protective tubes is connected.
+
+\subsection{The right eigenvalue for a protective tube}
+
+For clarity, the symmetry of a rival in this argument also follows
+directly without the finite-list upper bound. Each infinitesimal
+rotation \(X_{ab}\) in the transverse coordinates commutes with
+\(\Delta\). For any rival \(B\), \(X_{ab} U_B\) vanishes near
+infinity by Rellich and the invariant reference field. It vanishes
+in the whole connected \(E_B\). On the wall the gradient is
+\(\nu\nd U_B\), and \(\nd U_B\ne0\) on a dense subset of the wall
+by uniqueness from zero Cauchy data on an open patch. Thus all
+the rotation generators are tangent to the wall everywhere.
+Their flows preserve the compact \(C^2\) boundary and the unbounded
+component of its complement, hence the solid.
+
+A core protective tube can have several ordinary Dirichlet modes
+below one. For instance the meridian ground mode of a disk of
+radius \(r_*>a>j_{0,1}\), with the gauge undone, can be multiplied
+by transverse harmonics of degrees zero and one. Their Rayleigh
+quotients tend to \(j_{0,1}^2/r_*^2<1\) as the axis recedes.
+Using a full-tube second eigenvalue here would give an invalid
+argument.
+
+We need only the invariant second eigenvalue. For invariant
+zero-boundary functions, conjugation by \(\rho^\gamma\) changes
+the physical energy and mass, apart from the common factor
+\(|S^{N-2}|\), to
+\[
+       \int\big(|\nabla u|^2+\gamma(\gamma-1)\rho^{-2}|u|^2\big)
+                                  \dd s\dd\rho,\qquad
+       \int |u|^2\dd s\dd\rho .
+\]
+Integrate the cross term by parts, first on smooth functions
+supported inside the section, then by closure. Hence the second
+invariant eigenvalue on a core protective tube is at least
+\[
+     \frac{\jj^2}{r_*^2}
+        -\frac{\max\{\gamma(1-\gamma),0\}}{(\rho_i-r_*)^2}>1
+\]
+for our sufficiently large fixed threshold. The smaller tubes
+protecting the common pieces and reserve have full first eigenvalue
+above one, by the Dirichlet inequality in their axial slab of
+width less than two.
+
+Any connected component of an invariant open set is invariant
+because \(\mathcal G\) is connected. Thus a trapped nonzero
+component or a missing open component in the following argument
+supplies two \emph{invariant} independent real phases with zero
+boundary values. Independence follows by continuation to the
+plane. Their zero extensions belong to \(H^1_0\) of the containing
+tube by truncation of each real phase toward zero. They give a
+two-dimensional space of Rayleigh quotient one, contradicting
+the appropriate spectral bound.
+
+\subsection{Finishing the two counts}
+
+The nonzero set in the fluid of the largest choice is connected
+and dense. Indeed any further component would be trapped in a
+protective tube and has just been ruled out. Equality from the
+unbounded common fluid forces every rival inside the largest
+choice. In the unbounded common fluid with the least choice,
+each connected zero-free gap is either entirely present or
+entirely absent. In the second case all of its outer wall is in
+the rival closure, since a hole would join the two sides. The
+connected rival exterior then forces the full filling. A tube
+over a Jordan region away from the axis has exactly this separating
+boundary, since the bounded interior is its section times the
+connected \(S^{N-2}\). In the first case there is no rival
+material in the gap. Any remaining missing open component of
+the selected choice lies in a protective tube. The rival field
+vanishes on its boundary by agreement outside that choice and
+the rival's boundary condition. The preceding spectral argument
+excludes it. Equality of regular closed solids gives equality of
+the open obstacles. This proves Proposition~\ref{prop:axis}.
+
+Finally choose a triangular lattice of spacing \(2\sstar\) in
+the meridian plane. Keep centers in the disk of radius \(x-\sstar\)
+and above height \(\rhob\). This region has area
+\(\pi x^2/2+O_N(x)\). Averaging translations gives at least
+its area divided by \(2\sqrt3\,\sstar^2\) centers for some
+translation. The generated tubes fit in the physical ball of
+radius \(x\). Restoring \(k\) by dilation proves the lower bound
+of Theorem~\ref{thm:axis}. \qed
+
+\subsection*{Which parts are uniform?}
+
+The single-cell geometry and the minimum distance from the axis
+were chosen before the packing. The exterior weights, the small
+positive parameters, the number of perforations and the final
+auxiliary tubes may depend on all its cells. The proof gives no
+uniform minimum separation of individual tube walls and no bound
+on the condition number of the fitting step. The number \(12.781\)
+is a meridian cell radius. It is not a radius for the entire
+higher-dimensional example, which must also accommodate the
+distance from the axis. Replacing the numerical cell by one fixed
+small-core cell from Section~8 of \emph{Packing} gives the same
+quadratic exponent without the explicit lower coefficient.
+\end{document}

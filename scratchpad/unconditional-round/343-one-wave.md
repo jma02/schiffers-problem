@@ -2,6 +2,8 @@
 
 **Optimal planar growth exponent.** When counting every candidate fitting a common disk of radius \(R\), the largest possible \(\log_2 L\) has order \((kR)^2\). One can realize exactly \(2^q\) unrestricted choices in any packing of \(q\) disks of radius \(12.781/k\). The shared material has many components. A separate choice of radii gives the perimeter and enclosure tradeoff. [Proof and numerical scope](346-packing.md).
 
+**Rotationally symmetric data.** In every dimension \(N\ge3\), the corresponding maximum in a common ball also has logarithm of order \((kR)^2\) when the pattern is invariant under rotations fixing the incident direction. Any rival then inherits the symmetry. The examples give a lower bound for general data in space. [Proof and checks](347-axis.md).
+
 ## A. Verdict
 
 **Proposed counterexample with a complete mathematical argument in research drafts.** The drafts give distinct admissible sound-soft obstacles with identical complex far fields for one prescribed incident plane wave. They also give exact lists of unbounded length across patterns. The Neumann construction gives a separate nonuniqueness result. There has been substantial internal adversarial review and partial formal verification. The full proof has not been formalized or independently reviewed by an outside expert. No priority claim is intended.
@@ -112,7 +114,7 @@ Three numerical experiments must be kept separate.
 
 ## F. Consequences within this project
 
-The finite-list chamber inequality is attained for arbitrarily large list lengths. At fixed wavelength an enclosure radius proportional to \(\log L\) suffices in these examples, so an upper bound sublinear in \(kR\) for \(\log L\) cannot hold. Small total planar perimeter alone also gives no such bound. The one-ring estimate gives a separate result on local control of several incident fields, with exact multiple scattering included. The Neumann streamline method avoids differentiating the solved wall. These are mathematical consequences and proof devices. Their priority relative to the literature is unassessed here.
+The finite-list chamber inequality is attained for arbitrarily large list lengths. At fixed wavelength a radius of order \(\sqrt{\log L}\) suffices in the packing examples with many common pieces. For one common piece the available construction uses a radius of order \(\log L\). Small total planar perimeter alone also gives no such bound. The one-ring estimate gives a separate result on local control of several incident fields, with exact multiple scattering included. The Neumann streamline method avoids differentiating the solved wall. These are mathematical consequences and proof devices. Their priority relative to the literature is unassessed here.
 
 ## G. What remains uncertain
 
