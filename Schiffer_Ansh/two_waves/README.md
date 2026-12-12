@@ -10,6 +10,8 @@ Does $F(\hat x,d_1)=F(\hat x,d_2)=0$ for **every** observation direction $\hat x
 
 ## One complete pattern and finitely many linear measurements of the second
 
+**[Quantitative result for point samples](one-annulus-quantitative-matching.md).** In the plane at $k=1$, for any two distinct prescribed incident directions and any fixed finite set of receivers, the first pattern and the specified samples of the second can agree exactly while the remaining second-pattern error is positive and at most $\exp(-c\sqrt R\log R)$. The central area difference stays bounded below. All common disks fit between radii $R-1$ and $2R$, with exponentially small total perimeter. The proof also allows a growing grid of receivers with an explicit rate.
+
 In the plane, even **arbitrary bounded linear measurements** of the second pattern can be matched exactly if only finitely many are chosen in advance. These may include Fourier coefficients, integrals over arcs or point evaluations in any combination. The same result holds simultaneously for any finite list of additional incident waves. The [proof for finite linear measurements](finite-linear-measurements.md) uses a small translation and an estimate for illumination away from the selected directions.
 
 In the plane, take **any** $k>0$, **any** pair $d_1\ne d_2$ (including opposite directions), **any** finite set $E\subset S^1$ and **any** $\epsilon>0$. There are two distinct sound-soft obstacles such that
