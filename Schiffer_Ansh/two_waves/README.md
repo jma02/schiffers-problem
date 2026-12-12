@@ -31,6 +31,7 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* [Two walls given by one finite Laurent map](finite-laurent-annulus-exclusion.md) excludes every annulus in the nonsymmetric four-dimensional construction for even one prescribed plane wave at any frequency, with arbitrary common obstacles outside. Near the circular crossing these exclusions are dense even when the fourfold eigenvalue is kept exactly fixed.
 * [Symmetries of moving walls](moving-wall-symmetries.md) rules out every common nonidentity symmetry of the two central walls near the circular inputs when the auxiliary obstacles have small angular coverage. For distant disk arrays of arbitrary angular coverage, rotations are still excluded and reflections require opposite incident directions normal to the mirror. The array itself may be asymmetric.
 * [Recovering the outer disks from a fixed region](outer-disks-from-the-fixed-region.md) removes the radius and component-count bounds for sufficiently distant auxiliary disk arrays. At multiplicity four, if the inner obstacle fits in $B_r$ and all disks lie beyond $7r$, the incident axes and the disks at the exposed vertices of the hull of centers are fixed. Only finitely many arrays and direction pairs can work.
 * [A forced center value](forced-center-value.md) uses two Fourier coefficients of the first local input to determine, to first order, the value of the second local input at the center. This excludes certain narrow angular averages even when other changes to the second input are much larger than those to the first. [Interval verification](check_center_value.py)
@@ -49,6 +50,6 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Other approaches
 
-* [Nonsymmetric annuli](two-prescribed-annulus.md) constructs two different walls on which four independent real solutions vanish. The two incident fields are specified locally and have yet to be realized by two prescribed plane waves.
+* [Nonsymmetric annuli](two-prescribed-annulus.md) constructs two different walls on which four independent real solutions vanish. The two incident fields are specified locally. The [finite Laurent exclusion](finite-laurent-annulus-exclusion.md) explains why the same walls cannot be used for a plane-wave counterexample.
 * [Changing the inner components](two-prescribed-interior-controls.md) explains why a continuous construction for every nearby pair of local fields cannot use only finitely many shape parameters on either side. A construction for a particular pair could still work.
 * [Continuation of a common zero arc](two-prescribed-continuation.md) derives growth estimates for nonparallel directions. A bounded common zero curve remains possible under these estimates.
