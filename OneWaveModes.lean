@@ -1,3 +1,6 @@
+import Mathlib.Analysis.Analytic.IsolatedZeros
+import Mathlib.MeasureTheory.Topology
+import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Normed.Operator.Banach
 import Mathlib.Tactic.FieldSimp
@@ -307,5 +310,91 @@ theorem assemble_paired (C : ℤ → ℂ) : assembleCoefficients (C 1) (pairedCo
   · simp [assembleCoefficients, pairedCoefficients]
 
 end
+
+
+/-! ## A generic choice of the smaller radius
+
+On the open interval of allowed inner radii, real analyticity and different
+one-sided limits imply that the bad set for each paired order is discrete.
+No analyticity at the endpoint zero and no cutoff uniform in the order are used.
+-/
+
+section Generic
+
+open Set MeasureTheory
+
+theorem countable_bad_radii {R : ℝ} (hR : 0 < R)
+    (inner outer : ℕ → ℝ → ℝ) (b : ℕ → ℝ)
+    (hi : ∀ n, AnalyticOnNhd ℝ (inner n) (Ioo 0 R))
+    (ho : ∀ n, AnalyticOnNhd ℝ (outer n) (Ioo 0 R))
+    (hu : ∀ n, Tendsto (inner n) (𝓝[>] (0 : ℝ)) atTop)
+    (hf : ∀ n, Tendsto (outer n) (𝓝[>] (0 : ℝ)) (𝓝 (b n))) :
+    {a ∈ Ioo 0 R | ∃ n, inner n a = outer n a}.Countable := by
+  have single (n : ℕ) : {a ∈ Ioo 0 R | inner n a = outer n a}.Countable := by
+    have hne : ¬ EqOn (inner n) (outer n) (Ioo 0 R) := by
+      intro he
+      have hint : ∀ᶠ a in 𝓝[>] (0 : ℝ), a ∈ Ioo 0 R := Ioo_mem_nhdsGT hR
+      obtain ⟨a, ha, hia, hoa⟩ := (hint.and (((hu n).eventually (eventually_ge_atTop
+        (b n + 1))).and ((hf n).eventually_lt_const (lt_add_one (b n))))).exists
+      rw [he ha] at hia
+      exact hoa.not_ge hia
+    have hgood := ((hi n).eqOn_or_eventually_ne_of_preconnected (ho n)
+      isPreconnected_Ioo).resolve_left hne
+    haveI : DiscreteTopology (({a | inner n a ≠ outer n a}ᶜ ∩ Ioo 0 R) : Set ℝ) :=
+      discreteTopology_of_codiscreteWithin hgood
+    have hc : (({a | inner n a ≠ outer n a}ᶜ ∩ Ioo 0 R) : Set ℝ).Countable :=
+      TopologicalSpace.separableSpace_iff_countable.mp inferInstance
+    apply hc.mono
+    intro a ha
+    exact ⟨fun hn => hn ha.2, ha.1⟩
+  apply (countable_iUnion single).mono
+  intro a ha
+  obtain ⟨n, hn⟩ := ha.2
+  exact mem_iUnion.mpr ⟨n, ha.1, hn⟩
+
+/-- Choose a single radius smaller than any prescribed tolerance. -/
+theorem all_orders_separated {R ε : ℝ} (hR : 0 < R) (hε : 0 < ε)
+    (inner outer : ℕ → ℝ → ℝ) (b : ℕ → ℝ)
+    (hi : ∀ n, AnalyticOnNhd ℝ (inner n) (Ioo 0 R))
+    (ho : ∀ n, AnalyticOnNhd ℝ (outer n) (Ioo 0 R))
+    (hu : ∀ n, Tendsto (inner n) (𝓝[>] (0 : ℝ)) atTop)
+    (hf : ∀ n, Tendsto (outer n) (𝓝[>] (0 : ℝ)) (𝓝 (b n))) :
+    ∃ a ∈ Ioo 0 R, a < ε ∧ ∀ n, inner n a ≠ outer n a := by
+  have hc := countable_bad_radii hR inner outer b hi ho hu hf
+  by_contra! h
+  have hsub : Ioo 0 (min R ε) ⊆ {a ∈ Ioo 0 R | ∃ n, inner n a = outer n a} := by
+    intro a ha
+    obtain ⟨hr, he⟩ := lt_min_iff.mp ha.2
+    exact ⟨⟨ha.1, hr⟩, h a ⟨ha.1, hr⟩ he⟩
+  have hz := (hc.mono hsub).measure_zero volume
+  rw [Real.volume_Ioo, sub_zero, ENNReal.ofReal_eq_zero] at hz
+  exact (lt_min hR hε).not_ge hz
+
+/-- The shorter planar proof can choose an arbitrarily small inner radius,
+then a uniform inverse for every angular order with that fixed radius.
+The nth ratio compares orders n+2 and n. -/
+theorem choose_radius_and_inverse {R ε : ℝ} (hR : 0 < R) (hε : 0 < ε)
+    (H : ℕ → ℝ → ℂ) (b h : ℝ → ℝ) (limit : ℕ → ℝ)
+    (hr : ∀ a ∈ Ioo 0 R, 0 < h a ∧ a < b a)
+    (hnz : ∀ k j, 0 < j → H k j ≠ 0)
+    (hi : ∀ n, AnalyticOnNhd ℝ (fun a => ‖H (n+2) a‖ / ‖H n a‖) (Ioo 0 R))
+    (ho : ∀ n, AnalyticOnNhd ℝ (fun a => ‖H (n+2) (b a)‖ / ‖H n (b a)‖) (Ioo 0 R))
+    (hu : ∀ n, Tendsto (fun a => ‖H (n+2) a‖ / ‖H n a‖) (𝓝[>] (0 : ℝ)) atTop)
+    (hf : ∀ n, Tendsto (fun a => ‖H (n+2) (b a)‖ / ‖H n (b a)‖)
+      (𝓝[>] (0 : ℝ)) (𝓝 (limit n)))
+    (hl : ∀ r s, 0 < r → 0 < s → Tendsto (normalizedRatio H r s) atTop (𝓝 1)) :
+    ∃ a ∈ Ioo 0 R, a < ε ∧ ∃ K : ℝ, 0 ≤ K ∧
+      ∀ y : ℕ → ℂ × ℂ, Summable (fun k => pairNorm (y k)) →
+      ∃! x : ℕ → ℂ × ℂ, (∀ k, (fourierBlock H (h a) a (b a) k).act (x k) = y k) ∧
+        Summable (fun k => pairNorm (x k)) ∧
+        (∑' k, pairNorm (x k)) ≤ K * ∑' k, pairNorm (y k) := by
+  obtain ⟨a, ha, hsmall, hcmp⟩ := all_orders_separated hR hε
+    (fun n a => ‖H (n+2) a‖ / ‖H n a‖)
+    (fun n a => ‖H (n+2) (b a)‖ / ‖H n (b a)‖) limit hi ho hu hf
+  obtain ⟨hh, hab⟩ := hr a ha
+  exact ⟨a, ha, hsmall, fourier_bounded_inverse_l1 H hh ha.1 hab hnz hcmp
+    (hl _ _ hh ha.1) (hl _ _ hh (ha.1.trans hab))⟩
+
+end Generic
 
 end OneWaveModes

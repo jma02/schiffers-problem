@@ -91,7 +91,14 @@ def kernel(d, remainder):
     return taylor(j)(u) + remainder
 
 
-def exact_matrix(coords, order, lam, rmin, rmax, sep, weights):
+def direct_kernel(distance_squared):
+    """Direct Arb enclosure for dyadic centers, with no Taylor acceleration."""
+    with ctx.workprec(320):
+        d = arb(distance_squared).sqrt() / 2**48
+        return H(d, 0)
+
+
+def exact_matrix(coords, order, lam, rmin, rmax, sep, weights, *, direct=False):
     size = len(coords)
     z = [acb(arb(x) / 2**48, arb(y) / 2**48) for x, y in coords]
     plane = acb_mat(size, 1, [(acb(0, 1) * u.real).exp() for u in z])
@@ -113,17 +120,20 @@ def exact_matrix(coords, order, lam, rmin, rmax, sep, weights):
     # Integer annular bins for a conservative bound on all |H_1| row sums.
     # Both input files have all radii below 52, so 16*d < 2*52*16.
     count = [[0] * (2 * 52 * 16) for _ in range(size)]
-    error = arb(0, "1e-27")
-    ensure(2 * arb(".063") ** 24 / (1 - arb(".063")) < arb("1e-27"), "Taylor tail")
-    remainder = acb(error, error)
+    if not direct:
+        error = arb(0, "1e-27")
+        ensure(2 * arb(".063") ** 24 / (1 - arb(".063")) < arb("1e-27"), "Taylor tail")
+        remainder = acb(error, error)
     for j, u in enumerate(z):
         M[j, j] = acb(-1, lam)
         for i in range(j):
             d = abs(u - z[i])
             ensure(d > sep, f"Separation {i} and {j}")
-            M[i, j] = M[j, i] = -kernel(d, remainder)
             (x, y), (a, b) = coords[i], coords[j]
-            ix = isqrt((x - a) ** 2 + (y - b) ** 2) >> 44
+            distance_squared = (x - a) ** 2 + (y - b) ** 2
+            value = direct_kernel(distance_squared) if direct else kernel(d, remainder)
+            M[i, j] = M[j, i] = -value
+            ix = isqrt(distance_squared) >> 44
             count[i][ix] += 1
             count[j][ix] += 1
     # Bound |H_0| by |H_1| at the same radius.
@@ -155,7 +165,7 @@ def remove_identity(A):
     return A
 
 
-def verify(n, threads):
+def verify(n, threads, *, direct=False):
     """Run the existence test for one of two prescribed geometries."""
     order, alpha, lo, hi, digest = CASES[n]
     path = Path(__file__).with_name(f"centers_{n}.csv")
@@ -192,8 +202,11 @@ def verify(n, threads):
     ensure(len(coordinates) == n, "Unexpected disk count")
     c0, B0, R0 = finite_witnesses(coordinates, order, lam, weights, passes)
     log("Suggested witnesses computed")
+    if direct:
+        log("Direct 320-bit Arb evaluation of", n * (n - 1) // 2, "disk pairs")
     M, W, plane, geom = exact_matrix(
-        coordinates, order, lam, arb(lo), arb(hi) - arb(".001"), arb(".098"), weights
+        coordinates, order, lam, arb(lo), arb(hi) - arb(".001"), arb(".098"), weights,
+        direct=direct,
     )
     log("Geometry and Helmholtz matrices enclosed. Max H1 row", upper(geom))
     c = acb_mat(n, 1, c0.tolist())
@@ -390,8 +403,12 @@ if __name__ == "__main__":
         "case", choices=["500", "1790", "all"], nargs="?", default="500"
     )
     parser.add_argument("--threads", type=int, default=3)
+    parser.add_argument(
+        "--direct", action="store_true",
+        help="recompute each pair interaction directly at 320 bits (slower)",
+    )
     args = parser.parse_args()
     ensure(args.threads >= 1, "Use a positive number of threads")
     local_checks()
     for n in CASES if args.case == "all" else [int(args.case)]:
-        verify(n, args.threads)
+        verify(n, args.threads, direct=args.direct)

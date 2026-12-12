@@ -1,5 +1,7 @@
 # One incident plane wave can leave exactly two choices
 
+**For the shortest test of nonuniqueness, read the [six-page planar proof](../../one_wave_pair.pdf) or [its LaTeX source](../../one_wave_pair.tex).** This proves existence of two different obstacles. The separate exact-count argument rules out further rivals for selected examples.
+
 **Only the true scatterer confined.** In the plane, for \(A=\max(1,kR)\), the hidden area times \(k^2\) plus the base-two logarithm of the full list is \(O(A^{14/3})\). No radius bound is assumed on rivals. [Proof and checks](348-native.md).
 
 **Optimal planar growth exponent.** When counting every candidate fitting a common disk of radius \(R\), the largest possible \(\log_2 L\) has order \((kR)^2\). One can realize exactly \(2^q\) unrestricted choices in any packing of \(q\) disks of radius \(12.781/k\). The shared material has many components. A separate choice of radii gives the perimeter and enclosure tradeoff. [Proof and numerical scope](346-packing.md).
@@ -10,7 +12,7 @@
 
 **Proposed counterexample with a complete mathematical argument in research drafts.** The drafts give distinct admissible sound-soft obstacles with identical complex far fields for one prescribed incident plane wave. They also give exact lists of unbounded length across patterns. The Neumann construction gives a separate nonuniqueness result. There has been substantial internal adversarial review and partial formal verification. The full proof has not been formalized or independently reviewed by an outside expert. No priority claim is intended.
 
-The [illustrated notebook](../../one_wave_walkthrough.pdf) has an [editable source](../../one_wave_walkthrough.tex). For a first check of the disproof, it suffices to read **Sections 1–4 and the Bessel appendix of the [planar construction](../../one_wave_construction.pdf)**, with one site. The exact count, higher dimensions, computation and reflector estimates are independent further questions. The [previous ledger](341-review.md) predates the construction.
+The [illustrated notebook](../../one_wave_walkthrough.pdf) has an [editable source](../../one_wave_walkthrough.tex). An alternative derivation with a fixed reference pair is in Sections 1–4 and the Bessel appendix of the [longer construction](../../one_wave_construction.pdf). The exact count, higher dimensions, computation and reflector estimates are independent further questions. The [previous ledger](341-review.md) predates the construction.
 
 ## B. Statement and quantifiers
 
@@ -38,6 +40,13 @@ In particular \(q=1\) gives precisely two candidates, each with two pieces, and 
 The pattern and obstacles depend on the prescribed incidence. These are **one-wave** assertions. They do not give a fixed pair with equal data for two prescribed directions. The [finite-list theorem](../../finite_list_short.pdf) and the consequence for an adaptive second wave are consistent with all the examples.
 
 ## C. Proof and dependencies
+
+### The six-page proof and the longer version
+
+Both proofs solve for two moving walls, then use a real finite array to supply the local wave from a single plane at infinity. The shorter proof uses two simplifications.
+
+* Take \(a>0\) small, \(\beta=-J_1(a)/Y_1(a)\), and take the larger root \(b(a)\) near \(j_{1,1}\). For each fixed \(n\), the ratio \(|H_{n+1}|/|H_{n-1}|\) diverges at \(a\downarrow0\) and has a finite limit at \(b(a)\). Analyticity on the open interval excludes all but countably many \(a\) across all orders. Choose one such good \(a\) first, then use the invertible limiting matrix as \(n\to\infty\). No uniform smallness in \(a\) is assumed. The longer proof uses Nicholson's formula for any reference pair, including \(\beta=0\).
+* Write the local input as \(p=p_0+TC\), where \(p_0\) is the plane plus the isolated array response and \(T\) maps the outgoing coefficients to the correction returned by the array. At \(T=0\) the partial derivative in \(C\) is unchanged. The implicit function theorem therefore accounts for all interactions at once. The longer proof uses a contraction for this last step.
 
 ### A local pair of walls
 
@@ -87,6 +96,10 @@ For [hard walls](../../one_wave_hard.pdf) choose \(\beta<0\) small and take zero
 
 ## D. Verification record
 
+A separate reading of the six-page proof reconstructed the graph projection, normalized matrix, flux constraint and exact array map. A translation of \(J_1(r)e^{i\theta}\) translates both zero circles with no outgoing correction. A perturbation by \(\epsilon J_0\) instead gives a nonzero first-order correction in orders zero and two. In a numerical first-order check, halving \(\epsilon\) from 0.01 to 0.005 reduced each wall defect by about four. These controls test signs and indexing. The proof uses no numerical threshold.
+
+The last part of [OneWaveModes](../../OneWaveModes.lean) checks the countable exceptional set, simultaneous radius choice and bounded inverse under analyticity, asymptotic and nonvanishing inputs. [OneWaveReturn](../../OneWaveReturn.lean) checks the change to \(p_0+TC\) and existence for a single actual array under strict differentiability, partial surjectivity and closure of the attainable parameter pairs. Establishing those hypotheses for the concrete Helmholtz maps is still a mathematical argument.
+
 | Question assigned separately | What was checked | Limit of the check |
 |---|---|---|
 | Could continuing to \(h\) lose a derivative or an exponential factor? | Independent derivations of both angular signs, conjugation, physical graph identification, scalar gauge, limiting determinant and log-integral ratio. Fresh checks included \(n=1\) and the closed annulus. | The complete functional-analytic proof is in prose. |
@@ -120,11 +133,11 @@ The finite-list chamber inequality is attained for arbitrarily large list length
 
 ## G. What remains uncertain
 
-The central claim should receive independent specialist review. The shortest falsification attempt is to check [the graph substitution and negative-mode matrix](../../one_wave_construction.tex) against the actual real trace, followed by the array resolvent and order of parameter choices. A mistake in the subsequent counting, dimensional, reflector or arithmetic work would have to be assessed at that level. None of those results is an input to the initial planar disproof. The exact list with one reflector has more dependencies, especially the corner variation and the uniform finite-screen estimate. The stated constant \(C_N\) is not computed. The explicit layouts give at least two choices, not a certificate that there are no further ones.
+The central claim should receive independent specialist review. Start with pages 3–4 and 6 of the [minimal proof](../../one_wave_pair.pdf). The longer version gives more detail on [the graph substitution and negative-mode matrix](../../one_wave_construction.tex) against the actual real trace, followed by the array resolvent and order of parameter choices. A mistake in the subsequent counting, dimensional, reflector or arithmetic work would have to be assessed at that level. None of those results is an input to the initial planar disproof. The exact list with one reflector has more dependencies, especially the corner variation and the uniform finite-screen estimate. The stated constant \(C_N\) is not computed. The explicit layouts give at least two choices, not a certificate that there are no further ones.
 
 ## H. Next discriminating questions
 
-1. For the adviser meeting, check the one-site, one-wave planar proof first. Its reference parameter can be \(\beta=0\) if small inner size is unimportant. Keep the two estimates for the array separate. The required input is approximate and the required return norm must be small on a whole ball.
+1. For the adviser meeting, check the one-site, one-wave planar proof first. In the longer version its reference parameter can be \(\beta=0\) if small inner size is unimportant. Keep the two estimates for the array separate. The required input is approximate and the required return norm must be small on a whole ball.
 2. To attack connected material, one needs a mechanism compatible with the area obstruction in the plane. A crossing pair may enclose appreciable additional common fluid. Simple thinning of an attached bridge with no such change cannot work for the small-core examples.
 3. Multiple incident directions require simultaneous exact wall equations and enough independent real modes in the same discrepancy. Local approximation of each incident field alone does not address that rank condition.
 4. For Neumann exact counts, the unresolved possibility of a deeply buried component is particularly important. Arbitrarily thin necks can defeat diameter-only Neumann eigenvalue arguments. Any extra exclusion needs a continuation or spectral argument applicable to the actual measured column.

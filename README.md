@@ -11,7 +11,7 @@ obstacle from its far-field patterns?
 
 ## A proposed counterexample for one prescribed wave
 
-**Start with the [illustrated walkthrough](one_wave_walkthrough.pdf) or [edit the notebook in LaTeX](one_wave_walkthrough.tex).** The new drafts give an exact construction for the sound-soft class in the problem setup. The exterior is connected. The material can have several pieces. Already two pieces per obstacle suffice. The drafts have undergone internal mathematical checks. The full proof awaits expert review.
+**Start with the [six-page proof for one pair](one_wave_pair.pdf) or its [LaTeX source](one_wave_pair.tex).** The [illustrated walkthrough](one_wave_walkthrough.pdf) has space for notes in its [editable source](one_wave_walkthrough.tex). The new drafts give an exact construction for the sound-soft class in the problem setup. The exterior is connected. The material can have several pieces. Already two pieces per obstacle suffice. The drafts have undergone internal mathematical checks. The full proof awaits expert review.
 
 Fix any dimension \(N\ge2\), wavenumber \(k>0\), real direction \(d\) and integer \(q\ge1\). The construction gives a pattern for which the **entire** list consists of the \(2^q\) choices
 \[
@@ -22,7 +22,7 @@ One common thin solid \(A\) shapes the illumination. On every outer wall \(\part
 
 | Question | Read |
 |---|---|
-| How could a physical incident plane give two different obstacles? | [Planar construction](one_wave_construction.pdf) · [Source](one_wave_construction.tex) |
+| How can the same physical plane give identical data for two obstacles? | [One pair in six pages](one_wave_pair.pdf) · [Longer proof with many sites](one_wave_construction.pdf) · [Source](one_wave_construction.tex) |
 | Why are there no extra sound-soft rivals? | [Exact count](one_wave_exact_count.pdf) · [Higher dimensions](one_wave_dimensions.pdf) |
 | How long can the list get in a common planar disk? | [Area growth and an exact pair inside \(kR<12.781\)](one_wave_packing.pdf) · [LaTeX](one_wave_packing.tex) · [Verification ledger](scratchpad/unconditional-round/346-packing.md) |
 | What if only the true obstacle fits in the disk? | [Bounding all planar rivals and the area they can occupy](one_wave_native.pdf) · [Source](one_wave_native.tex) · [Checks](scratchpad/unconditional-round/348-native.md) |

@@ -20,6 +20,21 @@ class ControlTests(unittest.TestCase):
                     val = verify.kernel(d, acb(r, r))
                     self.assertTrue(val.overlaps(verify.H(d, 0)))
 
+    def test_dyadic_distances(self):
+        """Reconstruct distance from two exact integer offsets on the CSV grid."""
+        with ctx.workprec(144):
+            r = arb(0, "1e-27")
+            for dx, dy in ((2**45, 0), (3 * 2**46, 2**47),
+                           (2**52 - 5, 2**50 + 11), (103 * 2**48, 123)):
+                with self.subTest(dx=dx, dy=dy):
+                    square = dx**2 + dy**2
+                    length = abs(acb(dx, dy)) / 2**48
+                    accelerated = verify.kernel(length, acb(r, r))
+                    raw = verify.direct_kernel(square)
+                    self.assertTrue(accelerated.overlaps(raw))
+                    self.assertLess(raw.real.rad(), arb("1e-30"))
+                    self.assertLess(raw.imag.rad(), arb("1e-30"))
+
     def test_center_collision_rejected(self):
         with ctx.workprec(144):
             with self.assertRaisesRegex(ArithmeticError, "Separation"):

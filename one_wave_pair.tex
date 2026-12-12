@@ -1,0 +1,472 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,hypcap=false]{caption}
+\usepackage[colorlinks=true,linkcolor=teal!60!black,urlcolor=teal!60!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pd}{\partial}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\Phiout}{\tfrac{\ii}{4}H_0^{(1)}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\usepackage{booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scale=.92]{sourcesanspro}
+\definecolor{ink}{HTML}{173448}
+\definecolor{sea}{HTML}{007878}
+\definecolor{rust}{HTML}{B84B1F}
+\definecolor{mist}{HTML}{E8F4F2}
+\newcommand{\sub}[1]{\par\medskip\noindent{\sffamily\bfseries\color{sea}#1}\enspace}
+\newcommand{\heading}[2]{\pdfbookmark[1]{#2}{s#1}{\Large\sffamily\bfseries\color{ink}#1\quad #2\par}\medskip}
+\newcommand{\HH}{H^{(1)}}
+\newcommand{\ds}{\frac{\dd\theta}{2\pi}}
+\newcommand{\ov}{\overline}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Pc}{\mathcal P}
+\newcommand{\TA}{\mathcal T}
+\newcommand{\nn}{\nonumber}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\raggedbottom
+\begin{document}
+
+\begin{center}
+{\LARGE\sffamily\bfseries\color{ink} Two sound-soft obstacles, one plane wave\par}
+\smallskip
+{\sffamily A planar counterexample for review\par}
+\end{center}
+
+Send in \(P(x)=\exp(\ii k d\cdot x)\) for fixed \(k>0\) and \(d\in S^1\).
+For a bounded open set \(D\) with smooth boundary and connected exterior
+\(E_D=\R^2\setminus\ov D\), let \(U_D=P+w_D\) solve
+\[
+   (\Delta+k^2)U_D=0\ \text{in }E_D,\qquad U_D=0\ \text{on }\pd D,
+   \qquad w_D\ \text{outgoing}.
+\]
+The measurement is the coefficient of \(r^{-1/2}\exp(\ii kr)\) in \(w_D\)
+in every direction. The material may have several components.
+
+\begin{theorem}
+For every such \(k,d\) there are two strictly convex real-analytic Jordan
+domains \(K\Subset W\) and a finite union \(A\) of open disks, with the
+closed disks and \(\ov W\) pairwise disjoint, such that
+\[
+                  U_{A\cup K}=U_{A\cup W}\quad\text{in }E_{A\cup W}.
+\]
+In particular these distinct obstacles have identical complex far fields.
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\sffamily\small]
+\foreach \p/\X in {0/0,1/7.35}{
+ \begin{scope}[shift={(\X,0)}]
+ \foreach \a in {5,25,...,345}{
+   \fill[ink] (\a:1.46) circle (.058);
+ }
+ \foreach \t in {-.55,.0,.55}
+   \draw[sea,->] (-3.25,\t)--(-1.83,\t);
+ \node[sea] at (-2.62,.86) {\(P\)};
+ \ifnum\p=0
+  \fill[sea!78!black] (0,0) circle (.40);
+  \draw[rust,thick,dashed] (0,0) circle (.94);
+  \node[white] at (0,0) {\(K\)};
+  \draw[rust,thin] (39:.94)--(1.74,.88)--(2.06,.88);
+  \node[rust,right] at (2.02,.88) {\(U=0\)};
+ \else
+  \filldraw[fill=mist,draw=rust,thick] (0,0) circle (.94);
+  \node[rust] at (0,0) {\(W\)};
+ \fi
+ \draw[ink] (345:1.46)--(1.86,-.50);
+ \node[ink,right] at (1.83,-.50) {\(A\)};
+ \end{scope}
+}
+\end{tikzpicture}
+
+\small The field on the left is already zero on the dashed curve.
+On the right that curve is a wall.\\
+The sketch exaggerates the disks and suppresses the small changes in the two central curves.
+\end{center}
+
+\sub{Why a second zero curve suffices.}
+If \(U_{A\cup K}\) vanishes on \(\pd W\), restrict it to \(E_{A\cup W}\).
+The equation, incident plane and radiation condition survive restriction.
+Exterior Dirichlet uniqueness proves the claim. We construct that field
+below. Scale to \(k=1\) throughout.
+
+\sub{The two tasks.}
+Near the origin a regular wave \(p\) and a correction \(w\) radiating
+from inside \(K\) must have two nested zero curves. For a special Bessel
+wave this is immediate. Pages 2--4 prove that the two curves persist
+when the regular wave changes a little, provided we adjust \(w\) as well.
+This includes a small linear dependence of \(p\) on the correction.
+
+Pages 5--6 use small sound-soft disks far away to bring the actual plane
+wave into that open set. We bound both their effect on the plane and the
+wave they return when illuminated by \(w\). Page 6 closes the two
+equations for a single finite array. No limiting scatterer is used.
+
+\sub{Scope.}
+The pair depends on \(k,d\). The argument treats one incident direction
+and the full complex pattern. It leaves open the problem with connected
+material and the problem with two directions fixed in advance.
+
+\newpage
+\heading{1}{Putting both moving walls in the same function space}
+
+Write \(H_n=J_n+\ii Y_n\) and \(z=x_1+\ii x_2=r\e^{\ii\theta}\).
+Choose a small \(a>0\), subject to the restriction on page 4, and put
+\[
+ \beta=-J_1(a)/Y_1(a),\qquad Z(r)=J_1(r)+\beta Y_1(r).
+\]
+As \(a\downarrow0\), \(\beta\sim\pi a^2/4\). The simple first positive
+zero of \(J_1\) continues to a simple zero \(b=b(a)>a\) of \(Z\).
+The zero at \(a\) is simple by the Bessel equation.
+Our reference field is
+\[
+ \underbrace{(1+\ii\beta)J_1(r)\e^{\ii\theta}}_{p_*}
+ \ \underbrace{-\ii\beta H_1(r)\e^{\ii\theta}}_{w_*}
+                 = Z(r)\e^{\ii\theta}.
+\]
+Both desired circles are zeros. The singularity is inside the smaller one.
+
+Set \(\ell=2b,\ h=a^2/(4b),\ L=4b^2/h\). Let \(\Pc\) be the space of continuous
+complex functions on \(\ov B_L\) solving the Helmholtz equation in \(B_L\),
+with sup norm. It is complete by the distributional equation.
+For \(C\in\ell^1(\Z;\C)\) set
+\[
+    w_C=\sum_{m\in\Z} C_m\frac{H_{|m|}(r)}{H_{|m|}(h)}
+                                  \e^{\ii m\theta}\quad(r>h).
+\]
+The Wronskian makes all denominators nonzero. The series converges in
+every \(C^p\) norm on compact subannuli, by geometric decay in \(|m|\)
+from the estimates on page 3. Pass from finite sums to the limit in both
+traces on \(\pd B_L\). Exterior Green representation gives radiation and
+\(\sup_{r\ge2L}\sqrt r\,|w_C|\le c\|C\|_1\).
+Only \(C^*_1=-\ii\beta H_1(h)\) is nonzero at the reference field.
+
+\sub{What to solve.}
+Take \(u=p+w_C\). On physical points write
+\(P_u=\Re(u/z),\, Q_u=\Im(u/z)\).
+At the reference field \(P_u=Z(r)/r\) and \(Q_u=0\).
+For nearby \(p,C\) the two equations \(P_u=0\) near \(j=a,b\)
+define real-analytic radial graphs \(\Gamma_j\), by the nonzero radial
+derivatives. Interior estimates make them \(C^2\)-close to the circles,
+so they stay strictly convex and nested, in \(h<|z|<\ell\).
+We still need \(Q_u=0\) on both.
+
+\sub{Continue the equations.}
+We want to compare angular modes at one radius.
+Continuing naively from \(b\) to \(a\) can magnify order \(n\)
+by \((b/a)^n\). Use the same Laurent algebra for both graphs,
+\[
+  \A=\Big\{f=\sum f_m z^m:
+        \|f\|_{\A}=\sum |f_m|\max(h^m,\ell^m)<\infty\Big\}.
+\]
+The weights are submultiplicative, so this weighted \(\ell^1\) space is a
+Banach algebra. Evaluation is continuous on
+\(h\le |z|\le\ell\). Treat \(z,\zeta\) as independent
+complex coordinates. For \(j=a,b\) put
+\(\zeta=j^2(1+s)/z,\ r=j\sqrt{1+s}\), using the branch with \(r=j\)
+at \(s=0\).
+Continue \(u\) by replacing \(\e^{\ii m\theta}\) with \((z/r)^m\).
+For \(u^\sharp\) conjugate the coefficients, replace \(H_n\) by \(J_n-\ii Y_n\),
+and use \((z/r)^{-m}\). The continuations of the two equations are
+\[
+   P_j=\tfrac12(u/z+u^\sharp/\zeta),\qquad
+   Q_j=\tfrac1{2\ii}(u/z-u^\sharp/\zeta).
+\]
+When \(\zeta=\bar z\) these recover the physical real and imaginary parts.
+
+\newpage
+\heading{2}{An estimate with no loss at high angular orders}
+
+First let \(s\) be a complex scalar in a fixed small closed disk about zero.
+We claim that \(P_j,Q_j\) take values in \(\A\), holomorphically in \(s\),
+with norm bounded by \(c(\|p\|_\infty+\|C\|_1)\). The strict inequalities
+\[
+                     h\ell<|r|^2<hL_*,\qquad \ell<L_*,
+\]
+hold for both \(j\) after fixing \(L_*\in(L/2,L)\) away from the countably
+many zeros of all \(J_n\). The factors \(1/z,1/\zeta\) are bounded in the
+algebra. Uniformly near each fixed positive argument we use
+\[
+ J_n(r)=\frac{(r/2)^n}{n!}(1+O(n^{-1})),\qquad
+ J_n(r)\pm\ii Y_n(r)=\mp\frac{\ii (n-1)!}{\pi}(2/r)^n(1+O(n^{-1})).
+\]
+These follow from the power series. In the finite principal sum of \(Y_n\)
+the ratios of successive absolute terms are
+\(|r|^2/[4(l+1)(n-l-1)]\), \(0\le l\le n-2\), hence \(O(1/n)\).
+The logarithmic term and the remaining series with the \(J_n\) factorials
+are \(O((1+\log(n+1))|r/2|^n/n!)\) on the small complex disk.
+
+\sub{Outgoing orders.}
+For order \(-n\), \(n>0\), the multiplier of \(C_{-n}\) is
+\[
+       (h/z)^n\,\frac{r^nH_n(r)}{h^nH_n(h)} .
+\]
+The first factor has norm exactly one. The second is uniformly bounded.
+For \(+n\) replace the first factor by \((hz/r^2)^n\), of norm at most one.
+The conjugate continuation exchanges the signs and the same
+estimates hold. Thus the \(\ell^1\) norm of \(C\) controls both series
+even at the inner edge of the annulus.
+
+\sub{Regular orders.}
+Write \(p=\sum p_m J_{|m|}(r)\e^{\ii m\theta}\) by separation of variables
+and regularity at zero. Its trace on the circle of radius \(L_*\) gives
+\(|p_m J_{|m|}(L_*)|\le\|p\|_\infty\). The two orders of size \(n\)
+therefore cost at most
+\[
+       c\|p\|_\infty
+       \left[(\ell/L_*)^n+\big(|r|^2/(hL_*)\big)^n\right]
+\]
+in either continuation. This is geometrically summable. Order zero
+causes no difficulty.
+
+\sub{Moving the graphs.}
+Cauchy's estimate in the scalar \(s\) now gives an absolutely convergent
+Taylor series after substituting any \(s\in\A\) of sufficiently small norm,
+by the algebra inequality. Indeed if the scalar disk has radius \(\delta\),
+the coefficient of degree \(l\) is bounded in \(\A\) by
+\(c\delta^{-l}(\|p\|_\infty+\|C\|_1)\). The parameter dependence of each
+coefficient is bounded and real linear. The resulting maps are real analytic in
+\((p,C,s)\). At the reference field \(P_j=Z(r)/r\) and \(Q_j=0\)
+identically in \(z,s\). The derivative of \(P_j\) in \(s\) at zero is
+multiplication by \(Z'(j)/2\ne0\). The implicit function theorem therefore
+solves \(P_j=0\) for \(s_j\in\A\) near zero.
+
+On \(\Gamma_j\), the physical value \(|z|^2/j^2-1\) and \(s_j(z)\) are
+both small scalar roots of \(P_j(z,s)=0\). They agree since the scalar derivative stays
+within \(|Z'(j)|/4\) of \(Z'(j)/2\) uniformly on the annulus. Integrate
+along the segment between the roots. Thus
+\(F_j(z)=Q_j(z,s_j(z))\) is \emph{real on the actual curve}, where
+it equals \(Q_u\).
+
+\newpage
+\heading{3}{One invertible matrix for every pair of orders}
+
+Set \(\Pi_- f=(h^{-n} f_{-n})_{n\ge1}\), a bounded map to \(\ell^1\).
+If \(\Pi_- F_j=0\), then \(F_j\) extends holomorphically to \(|z|<\ell\).
+Its imaginary part vanishes on the Jordan curve \(\Gamma_j\), hence
+inside it by the maximum principle. Thus \(F_j\) is a real constant.
+
+Allow \(p=p_0+TC\) with parameters \(p_0\in\Pc\) and a bounded linear
+\(T:\ell^1\to\Pc\). At the reference point \(p_0=p_*,\,T=0,\,C=C^*\).
+Fix \(\Im(C_1/H_1(h))=-\beta\) and solve for the remaining real variables
+of \(C\) by imposing
+\[
+      \Pi_- F_a=0,\qquad \Pi_- F_b=0,\qquad \Re[z^0]F_a=0 .
+\]
+Here \([z^0]\) denotes the constant Laurent coefficient. These equations
+take values in \(\ell^1(\mathbb N_{\ge1};\C)^2\times\R\) and are real
+analytic, since evaluation \((T,C)\mapsto TC\) is bounded bilinear.
+In the derivative with respect to
+\(C\) at the reference point, \(TC\) contributes nothing and so does
+the variation of \(s_j\), since \(Q_j\) was identically zero. Division by
+\(z\) shifts order \(m\) to \(m-1\), and conjugation followed by division
+by \(\zeta\) gives \(1-m\). The \(n\)-th entry of row \(j\) has derivative
+\[
+ \frac{(j/h)^n}{2\ii j}
+  \left(\frac{H_{n-1}(j)}{H_{n-1}(h)}\,\dot C_{1-n}
+        -\ov{\frac{H_{n+1}(j)}{H_{n+1}(h)}\,\dot C_{1+n}}\right),
+                          \qquad n\ge1 .
+\]
+
+\sub{Choosing \(a\).}
+The two rows on \((\dot C_{1-n},\ov{\dot C_{1+n}})\) can be proportional
+only if \(|H_{n+1}|/|H_{n-1}|\) has the same value at \(a\) and \(b(a)\).
+For fixed \(n\) the first value tends to infinity as \(a\downarrow0\),
+including \(n=1\) since \(H_0\) grows only logarithmically. The second
+has a finite limit. Both are real analytic on the same open interval
+\(0<a<a_0\), so the forbidden set is discrete for each \(n\).
+Choose \(a\) outside their countable union and keep it fixed.
+
+After dropping the common \(1/(2\ii)\), the rows tend as \(n\to\infty\)
+to \((1/h,-h/j^2)\) by page 3. The limiting matrix is invertible, so
+the inverses are uniformly bounded. Summing the block estimates therefore gives a bounded
+inverse in \(\ell^1\) on these pairs. They use all indices except
+\(1\) exactly once. On \(\dot C_1=tH_1(h)\), \(t\) real, the last
+scalar derivative is \(tY_1(a)/a\), with no other orders contributing.
+This proves bounded invertibility in the stated real sequence spaces.
+
+\sub{The last scalar.}
+The implicit function theorem solves the equations for every
+\((p_0,T)\) sufficiently close to \((p_*,0)\) in sup and operator norm.
+Now \(u=0\) on \(\Gamma_a\), and \(u=\ii c z\) on \(\Gamma_b\) for real \(c\).
+The imaginary part of Green's identity between the walls gives
+\[
+   0=\Im\int_{\Gamma_b}\ov u\,\pd_\nu u\dd s
+     =-c\,\Re\int_{\Gamma_b}\bar z\,\pd_\nu u\dd s .
+\]
+The real integral is \(2\pi b^2 Z'(b)\ne0\) at the reference point.
+By continuity it stays nonzero. Thus \(c=0\) as well.
+
+\sub{What the array must supply.}
+The result holds for \emph{any} \(p_0,T\) in the open neighborhood just
+obtained. We will make \(p_0\) the plane plus the field scattered by the
+array alone. The extra term \(TC\) will be the field scattered by this
+same array in response to \(w_C\).
+
+\newpage
+\heading{4}{How a finite ring changes the incoming wave}
+
+We need the regular field near the origin to be close to \(p_*\) while the
+return from \(w_C\) is small. The target is an angular average of plane waves,
+since
+\[
+    \int_{S^1}\ii(\omega_1+\ii\omega_2)\e^{-\ii\omega\cdot x}\dd\sigma(\omega)
+                   =J_1(r)\e^{\ii\theta}
+\]
+for normalized arclength \(\sigma\), by differentiating the angular mean
+\(J_0(r)\). For any tolerance \(\epsilon>0\) choose a smooth complex density
+\(g\) supported away from \(-d\) with
+\[
+ H_g(x)=\int_{S^1}g(\omega)\e^{-\ii\omega\cdot x}\dd\sigma(\omega),
+            \qquad \|P+H_g-p_*\|_{\Pc}<\epsilon/2 .
+\]
+Cut a small arc around \(-d\) out of the density for \(p_*\), then subtract a
+smooth unit-mass bump close to, but missing, \(-d\). The errors are bounded
+by the removed mass in absolute value and \(L\) times the bump's maximum
+distance from \(-d\). Now fix \(g\). We have \(H_g(x)\to0\) uniformly as
+\(|x|\to\infty\), by approximation in \(L^1\) by trigonometric polynomials,
+whose individual modes give decaying Bessel waves.
+
+\sub{One disk.}
+For a regular input \(f\) on the closed unit disk at \(y\), let \(S_{y,t}f\)
+be the outgoing field with trace \(-f\) at radius \(t\ll1\). For
+\(R=|x-y|\ge2\), separation in angular modes gives
+\[
+ S_{y,t}f(x)=-\frac{J_0(t)}{H_0(t)}f(y)H_0(R)
+                +O(t^2R^{-1/2}\|f\|_\infty),\qquad
+ -\frac{J_0(t)}{H_0(t)}
+   =-\frac{\ii\pi}{2\log(1/t)}+O(\log^{-2}(1/t)).
+\]
+Indeed the mean of the input at \(t\) is \(J_0(t)f(y)\). Its other coefficients
+are \(O(t\|f\|_\infty)\) by interior gradient estimates.
+For \(n\ge1\) the recurrence for \(Y_n\), starting from
+\(-Y_1(t)\ge -Y_0(t)>0\) and \(-Y_1(t)\gtrsim 1/t\), gives
+\(-Y_n(t)\gtrsim(n-1)!\,t^{-n}\).
+Thus \((|H_n(1)|+|H'_n(1)|)/|H_n(t)|\lesssim(1+n)(2t)^n\)
+by the estimates on page 3 and \(H_n'=nH_n/r-H_{n+1}\).
+Sum both traces at radius one and use Green representation outside.
+
+\sub{One contribution of size \(1/m\).}
+We will use \(m\) rings. On one ring take \(N\) equispaced directions
+\(\omega_l\), omitting those with \(g(\omega_l)=0\).
+Put \(\kappa=\sqrt{2/\pi}\,\e^{-\ii\pi/4}\) and
+\(\alpha_l=|g(\omega_l)|/|\kappa|\). Use centers \(y_l\) and radii \(t_l\) given by
+\[
+ y_l=(N+s_l)\omega_l,\quad t_l=\exp\left(-\frac{\pi m\sqrt N}{2\alpha_l}\right),
+ \quad -\ii\kappa\alpha_l\e^{\ii(N+s_l)(1+d\cdot\omega_l)}=g(\omega_l).
+\]
+We can choose \(0\le s_l\le c_g\) since \(1+d\cdot\omega_l\) is bounded
+below on the support. For fixed \(m\) on any fixed compact set,
+\[
+ H_0(|x-y_l|)=\kappa N^{-1/2}\e^{\ii(N+s_l)-\ii\omega_l\cdot x}+O(N^{-3/2}).
+\]
+Thus \(S_lP\), with \(S_l=S_{y_l,t_l}\), has leading term
+\(g(\omega_l)\e^{-\ii\omega_l\cdot x}/(mN)\) with error \(O(N^{-3/2})\).
+The sum converges uniformly there to \(H_g/m\) by the Riemann sum.
+
+\newpage
+\heading{5}{All interactions and the physical solution}
+
+For unit-norm inputs, page 5 gives
+\(|S_l f_l(x)|\le c_g/(m\sqrt N\sqrt{|x-y_l|})\) at distances at least two.
+Consequently the sum of absolute values on \(|x|\le N/2\) is at most \(B/m\)
+with \(B\ge1\) fixed by \(g\). The same bound holds on each unit disk
+when its own term is omitted. Indeed sites \(j\) steps apart,
+\(1\le j\le N/2\), are separated by at least \(2N\sin(\pi j/N)\ge4j\),
+and \(\sum_{j\le N/2}(4j-1)^{-1/2}=O(\sqrt N)\).
+
+\sub{Choose the rings.}
+Let \(\lambda=4B\), and take \(m\ge4B\) as large as needed below.
+Each ring carries the finite product of the Banach spaces of continuous
+functions on its closed unit disks solving the Helmholtz equation inside.
+Use the maximum of their sup norms. Let \(M_{sr}\) take inputs on ring \(r\) to the sum of their isolated scattered waves
+on ring \(s\), omitting self-interaction. Choose \(N_s\) successively
+from inside out, as large as necessary so that
+\begin{enumerate}
+\setlength{\itemsep}{0pt}\setlength{\topsep}{2pt}
+\item all earlier unit disks and \(\ov B_L\) lie in \(B_{N_s/2}\), all new
+unit disks are disjoint from them and outside \(\ov B_{2L}\), and
+\(|H_g|<1/m\) on the new unit disks,
+\item the approximation to \(H_g/m\) on page 5 has error \(<1/m^2\)
+on \(\ov B_L\) and all earlier unit disks,
+\item \(\sum_{r<s}\|M_{sr}\|<\e^{-\lambda}/(4m)\).
+\end{enumerate}
+This uses decay of \(H_g\), convergence on a previously fixed compact
+set and decay from the finitely many earlier disks, respectively.
+
+\sub{Invert the interaction.}
+For \(r\ge s\), \(\|M_{sr}\|\le B/m\). In the norm
+\(\max_s\e^{\lambda s/m}\|f_s\|_\infty\), the contribution of \(r>s\)
+to any row is at most
+\(\frac{B}{m}\sum_{j\ge1}\e^{-\lambda j/m}=B/[m(\e^{\lambda/m}-1)]\le1/4\).
+The diagonal costs at most \(1/4\), and the earlier rings at most \(1/(4m)\).
+Thus \(\|(I-M)^{-1}\|_{\infty\to\infty}\le4\e^\lambda\) in the unweighted norm.
+Write \(D f\) for the sum of isolated responses on \(\ov B_L\), so
+\(\|D\|\le B\). For the union \(A\) of all disks let \(\calB_A f\) be the
+outgoing correction with trace \(-f\) on \(\pd A\). Then
+\(\calB_A f|_{\ov B_L}=D(I-M)^{-1}f\). Indeed the local inputs \(v=f+Mv\)
+give a sum of the \(S_l v_l\) that cancels \(f\) on every disk boundary.
+At each disk, its own term cancels the incident field plus every other
+term there. Exterior uniqueness identifies the sum.
+
+For input \(P\), later rings on ring \(s\) contribute within \(1/m\)
+of \((m-s)H_g/m\), of size at most \(1/m\) there. Thus
+\(\|MP\|_\infty\le(B+3)/m\) and \(\|DP-H_g\|_\infty\le1/m\).
+On the central disk the full interaction error is
+\[
+      \calB_A P-DP=D\big[(I-M)^{-1}-I\big]P
+                           =D(I-M)^{-1}MP .
+\]
+Combining this with the outgoing bound for \(w_C\) on page 2 gives
+\[
+ \|\calB_A P-H_g\|_{\Pc}\le\frac{1+4B\e^\lambda(B+3)}m,\qquad
+ \|\calB_A w_C\|_{\Pc}\le \frac{4B\e^\lambda c}{\sqrt{N_1-1}}\|C\|_1 .
+\]
+First choose \(m\), then
+\(N_1\) large enough for both right sides to have coefficients below
+\(\epsilon/2\). All later choices preserve these estimates.
+
+\sub{Conclusion.}
+In the equations of page 4 take \(p_0=P+\calB_A P,\ TC=\calB_A w_C\) restricted to \(\ov B_L\).
+For sufficiently small \(\epsilon\) we obtain \(C\) and the two walls.
+The one field
+\[
+                    U=P+w_C+\calB_A(P+w_C)
+\]
+vanishes on \(\pd A\) by definition. Near the two curves this is precisely
+\(p_0+TC+w_C\), so it vanishes on both. Their interiors \(K,W\) contain
+\(\ov B_h\), so every term solves the equation in either exterior.
+All terms except \(P\) are outgoing. Each exterior is path connected by
+detouring around the disjoint convex pieces along collars. Page 1 now
+applies. For general \(k\), take \(U(kx)\) and scale all lengths by \(1/k\). \hfill\(\square\)
+
+\end{document}

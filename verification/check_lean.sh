@@ -36,10 +36,11 @@ check_module() {
     fi
 }
 
-check_module Modes OneWaveModes fourier_bounded_inverse_l1 paired_tsum assemble_paired
+check_module Modes OneWaveModes fourier_bounded_inverse_l1 paired_tsum assemble_paired countable_bad_radii all_orders_separated choose_radius_and_inverse
 check_module Nicholson OneWave.Nicholson nicholson_integrable nicholson_strict_order_ratio fourier_mode_inputs
 check_module Substitution OneWaveSubstitution modes_to_algebra evaluate_substitute outgoing_mode_bounds regular_mode_bounds
 check_module Array OneWave.Array finite_ring_estimates
+check_module Return OneWave.Return solve_with_return exact_member_of_closure
 check_module Assembly OneWave.Assembly close_feedback full_list_card
 check_module Row OneWave.Row row_fixed_point fixed_spacing_rows
 check_module Layer OneWave.Layer absolute_bound radial_limit_varying traceOperator_tendsto coupled_inverse
