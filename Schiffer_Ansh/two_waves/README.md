@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Annulus maps of finite order at both ends](finite-growth-at-both-ends-of-an-annulus.md).** A single prescribed wave distinguishes two nested planar Jordan walls if the conformal map of the gap extends holomorphically to the punctured plane with $\log^+|F(t)|\le C(1+|t|^N+|t|^{-N})$. Both ends may be essential singularities. Arbitrary separated common exterior obstacles are allowed. [Checks of the two crossings](check_annulus_intersections.py)
+
 * **[Two waves in any finite-dimensional space](two-waves-in-any-finite-dimensional-space.md).** In every dimension and for every two distinct prescribed directions, including opposites, at most countably many obstacles have both patterns in a given finite-dimensional space. For a fixed region of disagreement there are at most countably many obstacle pairs and direction pairs, with no restriction on the Dirichlet multiplicity, radius or number of components. This removes the dimension bounds of the two earlier arguments below. [Integral check](check_axial_kernel.py)
 
 * **[Three independent changes in two patterns](three-dimensional-changes-of-two-patterns.md).** In every dimension, if the changes in the two measured columns span at most three complex dimensions, at most countably many sound-soft obstacles occur. This raises the fixed-region countability bound below to real Dirichlet multiplicity eleven. The proof uses both first and second derivatives on a wall. [Symbolic check](check_three_changes.py)
