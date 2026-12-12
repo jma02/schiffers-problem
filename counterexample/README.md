@@ -4,7 +4,7 @@
 
 The counterexample starts with **one prescribed plane wave**. For each $k>0$ and $d\in S^1$, the planar construction gives two distinct sound-soft obstacles with the same complex far field in every observation direction. Both have connected exteriors. The material may have several components.
 
-[The Lean theorem for open obstacles](../verification/lean/OneWaveOpen.lean) proves existence for every prescribed wave. The [proof map](../verification/lean/README.md#planar-counterexample) follows the construction from the radial fields through the disk response to the two physical solutions. The proof is existential and leaves the number of disks unspecified.
+[The Lean theorem for open obstacles](../verification/lean/ProblemOne.lean) proves existence for every prescribed wave. [The full geometry](../verification/lean/OneWaveOpen.lean) specifies the two Jordan domains and the common disks. The [proof map](../verification/lean/README.md#planar-counterexample) follows the construction from the radial fields through the disk response to the two physical solutions. The proof is existential and leaves the number of disks unspecified.
 
 ## The step that makes the two obstacles indistinguishable
 
@@ -15,6 +15,8 @@ U_{A\cup K}(x)=0 \qquad (x\in\partial W).
 $$
 
 Outside $A\cup W$ this field already satisfies the wave equation, the new boundary condition and the radiation condition for the original incident wave. Uniqueness of the forward problem therefore gives the same exterior field for both obstacles.
+
+[`OneWave.Open.extra_wall`](../verification/lean/ProblemOne.lean) proves this boundary identity and gives an entire bounded nonzero chamber in the gap.
 
 The hard part is making **both real and imaginary parts** vanish on the whole curve while keeping the prescribed plane wave at infinity.
 

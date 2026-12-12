@@ -14,7 +14,7 @@ Fix the wavenumber $k>0$ and incident direction $d$. Write $L(F)$ for the number
 - **The counterexample** constructs a planar pattern with $L(F)\geq 2$. The field for the smaller obstacle already vanishes along a second, enclosing curve. Filling the gap up to that curve leaves the exterior field unchanged.
 - **The finite-list theorem** gives $L(F)<\infty$ for every attainable pattern in every dimension $n\geq 2$, with no common size bound. One candidate must have at least $\lceil\log_2 L(F)\rceil$ bounded chambers in its field.
 
-To see the connection, start at a point in the gap where the field is nonzero. Every path to infinity crosses the outer zero curve, so the point lies in a bounded chamber. The [exact-count draft](counterexample/one_wave_exact_count.tex) uses $q$ independent choices of wall to produce exactly $2^q$ candidates for any positive integer $q$.
+The [extra-wall theorem](verification/lean/ProblemOne.lean) connects the proofs. Start at a point in the gap where the field is nonzero. Every path to infinity crosses the outer zero curve, so the point lies in a bounded chamber. The [exact-count draft](counterexample/one_wave_exact_count.tex) uses $q$ independent choices of wall to produce exactly $2^q$ candidates for any positive integer $q$.
 
 Once the first pattern is known, all but finitely many second directions distinguish its entire list. The exceptional directions can depend on that pattern. The general problem for **two directions fixed in advance** remains open here.
 
@@ -24,7 +24,7 @@ The [combined theorem](verification/lean/SchifferResults.lean) gives a direct an
 
 ## Working with the papers
 
-For the detailed statements see the [open planar pair](verification/lean/OneWaveOpen.lean), the [finite-list bound](verification/lean/WaveMeasurement.lean), and the [adaptive second wave](verification/lean/FiniteAdaptive.lean). Run `make check-lean` after the [Lean project setup](verification/lean/README.md#replay). Both manuscripts are research drafts. The extensions to exact counts and particular numerical arrays require separate arguments. The [verification record](verification/README.md) also covers the interval calculations. The [numerical experiments](numerics/README.md) illustrate what receivers measure and how the example behaves.
+For the detailed statements see the [open planar pair](verification/lean/ProblemOne.lean), the [finite-list bound](verification/lean/FiniteClassical.lean), and the [adaptive second wave](verification/lean/WaveOpenObstacle.lean). Run `make check-lean` after the [Lean project setup](verification/lean/README.md#replay). Both manuscripts are research drafts. The extensions to exact counts and particular numerical arrays require separate arguments. The [verification record](verification/README.md) also covers the interval calculations. The [numerical experiments](numerics/README.md) illustrate what receivers measure and how the example behaves.
 
 Open either main `.tex` file at the repository root in VS Code. With Make and pdfLaTeX, run `make` for the two papers, `make counterexample` or `make finite-list` for one, and `make walkthroughs` for the illustrated guides. PDFs are kept beside their sources.
 

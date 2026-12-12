@@ -1,12 +1,30 @@
 # Reading the Lean proofs
 
-Both manuscripts use the [same scattering problem](Scattering.lean). A solid is the closure of the material. Its complement is connected. Each boundary point has a one-sided C¹ chart with a Dini modulus for the derivative. The class allows several material components. A candidate must be nonempty. A solution is a continuous total field extended by zero on the solid, real analytic in the exterior, solving Helmholtz there and obeying the decay, Sommerfeld and full complex far-field limits. The wave vector has the form $kd$ with $k>0$ and $\|d\|=1$.
+## Start with the main theorems
 
-## The two main statements
+| Question | Lean statement |
+|---|---|
+| Does one wave always determine the obstacle? | [`Schiffer.problem_one`](ProblemOne.lean) gives two distinct bounded open $C^2$ obstacles with the same nonzero full complex observation for every prescribed incident wave in the plane. |
+| How many obstacles can there be? | [`Schiffer.Wave.classical_list`](FiniteClassical.lean) gives Theorem 1 of the finite-list paper, including both chamber bounds, for one-sided $C^{1,\mathrm{Dini}}$ graph walls in all dimensions $N\ge 2$. |
+| What links the two proofs? | [`OneWave.Open.extra_wall`](ProblemOne.lean) locates the outer zero curve in the smaller obstacle's fluid and a bounded nonzero chamber between the two central walls. |
+| What can a second wave determine? | [`Schiffer.Wave.open_two_waves` and `open_adaptive`](WaveOpenObstacle.lean) put the finite exception set and the arbitrarily small change of direction in the original open-obstacle class. |
 
-Open [SchifferResults.lean](SchifferResults.lean) first. `Schiffer.Incidence.planar` combines the two results as statements about the same forward map. For every positive wave number and unit direction in the plane there are distinct nested solids with a **nonzero** common observation, every observation has a finite list, and all but finitely many second directions separate the list. A suitable second direction can be chosen arbitrarily close to the first.
+[SchifferResults.lean](SchifferResults.lean) states the result in terms of the forward map. For every positive wave number and unit direction in the plane, the map is **finite-to-one and fails to be injective**. The choice of a separating second direction is allowed to depend on the first observation.
 
 [WaveMeasurement.lean](WaveMeasurement.lean) defines the map. Its domain at each incidence consists of the solids admitting a classical solution with the [uniform inverse-radius error](WaveExpansion.lean). The output is a function on the unit sphere. `Incidence.farField_eq` shows that any solution gives exactly that output. For the second measurement, injectivity is asserted on those members of the first list which admit a solution for that measurement. Existence is proved for both members of the constructed pair. General forward existence for arbitrary solids is a separate question in Lean.
+
+## What counts as a solution?
+
+A [classical field](WaveClassical.lean) is twice continuously differentiable in the exterior and continuous up to the boundary. The total field $u$ solves $\Delta u+k^2u=0$ there and vanishes on the boundary. For $k>0$ and $\|d\|=1$, the scattered field $w=u-e^{ikx\cdot d}$ satisfies
+
+$$
+r^{(N-1)/2}(\partial_r w-ikw)\to 0,
+\qquad r^{(N-1)/2} e^{-ikr}w(r\theta)=F(\theta)+O(1/r)
+$$
+
+uniformly in the observation direction $\theta$. Values inside the material are arbitrary in this definition. The [internal representation](Scattering.lean) uses the zero extension. `ClassicalField.extend` verifies that change, `ClassicalField.unique` gives uniqueness in the exterior, and `classicalList_eq` identifies the candidate sets. [OpenObstacle](WaveOpenObstacle.lean) uses a strict sublevel set in a regular $C^2$ wall chart. Its regularity proof shows that distinct open obstacles give distinct closures.
+
+The proof derives decay by using a sufficiently distant sphere to bound the pattern. It also proves interior analyticity. For a Helmholtz solution on $G$, the [lift](WaveHarmonicLift.lean) $e^{k\langle d,y\rangle}u(x)$ is harmonic on $G\times\mathbb R^N$. Multiply it by a [cutoff](WaveNewtonGreen.lean) equal to one near the chosen point. The Laplacian of the product is supported away from that point. A [regularized Newtonian kernel](WaveNewtonKernel.lean) and Green's identity [represent the lift](WaveHarmonicAnalytic.lean) locally by an [analytic potential](WaveNewtonAnalytic.lean). Restricting to $y=0$ recovers the original field.
 
 ## Finite list
 
@@ -47,9 +65,11 @@ For each pair, choose [one bounded open comparison region](FiniteAgreementDomain
 
 ## Planar counterexample
 
-Start with [`OneWave.Open.counterexample`](OneWaveOpen.lean) for the exact open-obstacle statement. Each central piece is a strictly convex Jordan domain. Their closures and the common family of disks have the required separations. The full exterior is connected in each experiment. The [uniform expansion](WaveExpansion.lean) includes the paper's $O(1/r)$ remainder inside the far-field parentheses.
+Start with [`OneWave.Open.counterexample`](OneWaveOpen.lean) for the detailed geometry. Each central piece is a strictly convex Jordan domain. Their closures and the common family of disks have the required separations. The full exterior is connected in each experiment. The [uniform expansion](WaveExpansion.lean) includes the paper's $O(1/r)$ remainder inside the far-field parentheses.
 
 Use [`OneWave.counterexample`](OneWaveCounterexample.lean) for the same construction in the finite-list convention. Its only inputs are $k>0$ and a unit direction $d$ in the plane. It gives a pattern, two strictly nested solids with analytic walls, and their total fields. Both solve the same scattering problem and agree throughout the larger solid's exterior. The list for this pattern is finite and has at least two members.
+
+For any [strictly nested open pair](WaveNestedPair.lean) with matching data, Rellich and continuation give agreement on the larger exterior. The smaller field vanishes on the whole larger boundary. It cannot vanish on the open gap, since that would force it to vanish all the way to infinity. The chamber through a nonzero gap point cannot cross the zero wall. For the constructed obstacles $A\cup K$ and $A\cup W$, this places a bounded chamber inside $W\setminus\overline K$.
 
 The theorem `OneWave.planar_pair` also gives the [geometry after scaling](OneWaveScale.lean). The central pieces are strictly convex, and both solids contain the same finite family of disjoint disks. Connectedness is required of the fluid. The number of disks is existential. Neither the explicit numerical layouts nor the longer exact-count and higher-dimensional extensions are part of this statement.
 
@@ -81,14 +101,19 @@ bash verification/check_lean.sh /absolute/path/to/mathlib4
 To inspect the statements directly, a Lean buffer in this project can contain
 
 ```lean
-import SchifferResults
+import ProblemOne
 
-#check OneWave.Open.counterexample
-#check Schiffer.Wave.measured_list
+#check Schiffer.problem_one
+#check Schiffer.Wave.classical_list
+#check OneWave.Open.extra_wall
 #check Schiffer.Incidence.planar
-#print axioms OneWave.Open.counterexample
-#print axioms Schiffer.Wave.measured_list
+#print axioms Schiffer.problem_one
+#print axioms Schiffer.Wave.classical_list
+#print axioms Schiffer.helmholtz_analytic
+#print axioms Schiffer.Wave.open_adaptive
+#print axioms Schiffer.Wave.open_two_waves
+#print axioms OneWave.Open.extra_wall
 #print axioms Schiffer.Incidence.planar
 ```
 
-The runner checks every local module from source, then collects axiom dependencies for all safe declarations. Finally [the replay script](../kernel_replay.lean) submits each module's compiled proof objects to Lean's kernel again in an environment containing just its imports. This uses the same Lean kernel as the original build. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. A passed audit verifies each implication with its declared premises. It cannot certify that a premise holds for a physical configuration. Set `LEAN_JOBS=2` for a smaller parallel build.
+The runner checks every local module from source, then collects axiom dependencies for all safe declarations. Finally [the replay script](../kernel_replay.lean) submits each module's compiled proof objects to Lean's kernel again in an environment containing just its imports. This uses the same Lean kernel as the original build. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. A passed audit checks each declaration with its premises. The open counterexample supplies both physical solutions. It has no unproved radial, disk-response or existence hypothesis. Set `LEAN_JOBS=2` for a smaller parallel build.
