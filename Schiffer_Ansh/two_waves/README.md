@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Different maps and a common path](two-different-walls-at-a-finite-point.md).** One prescribed wave distinguishes two analytic Jordan walls under a condition on the continuations of their boundary equations along one path. In particular the two solids may be images of the unit disk under different univalent polynomials with real centers, positive linear coefficients and nonnegative higher coefficients satisfying the displayed derivative bound in the note. The argument also treats maps with fractional powers at infinity. No common conformal map or nesting is assumed.
+
 * **[All algebraic exterior maps](all-algebraic-exterior-levels.md).** Any two distinct levels of one regular univalent algebraic exterior map have different sound-soft patterns at every positive frequency and every prescribed incident direction. The argument resolves the fractional lower powers left by the branched-center proof below. It includes maps with other branch points inside the rim. The two levels are compared without auxiliary components.
 
 * [Two conformal levels with a branch at the center](two-levels-at-a-branched-center.md) excludes matching even one wave when the common exterior map continues along one path to a convergent series in fractional powers at zero with leading growth different from a simple pole. It also treats an ordinary simple pole. The proof allows a change of sheet and uses a finite interval of unwrapped angles. Here the pair consists of the two levels themselves, with no extra components.
