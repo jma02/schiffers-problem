@@ -3,12 +3,15 @@ defaultTargets = ["Schiffer"]
 
 [[require]]
 name = "mathlib"
-git = "https://github.com/leanprover-community/mathlib4"
+git = "https://github.com/leanprover-community/mathlib4.git"
 rev = "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
 
 [[lean_lib]]
 name = "Schiffer"
 roots = [
+  "FiniteAdaptive",
+  "FiniteAgreementDomain",
+  "FiniteAgreementIndependent",
   "FiniteBoundaryDoubling",
   "FiniteChamberCost",
   "FiniteComparison",
@@ -17,6 +20,8 @@ roots = [
   "FiniteDilation",
   "FiniteDilationEnergy",
   "FiniteDilationMass",
+  "FiniteDiniGraph",
+  "FiniteDiniStar",
   "FiniteDoubling",
   "FiniteFarField",
   "FiniteFieldScale",
@@ -24,13 +29,18 @@ roots = [
   "FiniteGeometry",
   "FiniteGraphCharts",
   "FiniteList",
+  "FiniteLocal",
   "FiniteMass",
   "FiniteMassConvex",
   "FiniteMassPhysical",
   "FiniteMassWeight",
+  "FinitePaper",
   "FinitePhysicalCost",
   "FiniteQuadratures",
   "FiniteRadialDerivative",
+  "FiniteRank",
+  "FiniteRankDirections",
+  "FiniteRankTranslation",
   "FiniteRellichDensity",
   "FiniteRellichMoments",
   "FiniteRellichPolynomial",
@@ -52,6 +62,11 @@ roots = [
   "OneWaveAssembly",
   "OneWaveDensity",
   "OneWaveDerivative",
+  "OneWaveDiskArray",
+  "OneWaveDiskBounds",
+  "OneWaveDiskGeometry",
+  "OneWaveDiskPhysical",
+  "OneWaveDiskProbe",
   "OneWaveExterior",
   "OneWaveFrequency",
   "OneWaveHard",

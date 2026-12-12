@@ -28,13 +28,22 @@ def C2At (D : Set E) (x : E) : Prop :=
   ∃ g : E → ℝ, ContDiffAt ℝ 2 g x ∧ g x = 0 ∧ fderiv ℝ g x ≠ 0 ∧
     ∀ᶠ y in 𝓝 x, y ∈ D ↔ g y ≤ 0
 
+/-- A regular, one-sided C¹ defining function whose differential has a
+summable dyadic modulus on a fixed neighborhood of the point. -/
+def DiniAt {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] (D : Set X) (q : X) : Prop :=
+  ∃ g : X → ℝ, ContDiffAt ℝ 1 g q ∧ g q = 0 ∧ fderiv ℝ g q ≠ 0 ∧
+    (∀ᶠ y in 𝓝 q, y ∈ D ↔ g y ≤ 0) ∧
+    ∃ R > 0, ∃ a : ℕ → ℝ, (∀ n, 0 ≤ a n) ∧ Summable a ∧
+      ∀ x ∈ ball q R, ∀ y ∈ ball q R, ∀ n : ℕ, dist x y ≤ R*(1/2:ℝ)^n →
+        ‖fderiv ℝ g x-fderiv ℝ g y‖ ≤ a n
+
 /-- Allowing the empty set here permits the free-space experiment as a
 control. Physical candidates below are required to have material. -/
 structure Solid (D : Set E) : Prop where
   compact : IsCompact D
   regular : D ⊆ closure (interior D)
   exterior : IsPreconnected Dᶜ
-  wall : ∀ x ∈ frontier D, C2At D x
+  wall : ∀ x ∈ frontier D, DiniAt D x
 
 /-- A single experiment fixes both the incidence and the entire observed
 pattern. Only the values of F on the unit sphere enter the definition. -/

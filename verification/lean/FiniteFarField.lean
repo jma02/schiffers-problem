@@ -25,7 +25,7 @@ variable {p : Wave E} {D J : Set E} {u v : E → ℂ}
 
 /-- The equation and the regular wall are local conditions. -/
 def site (p : Wave E) (x : E) (D : Set E) (u : E → ℂ) : Prop :=
-  (x ∈ D → x ∈ closure (interior D)) ∧ (x ∈ frontier D → C2At D x) ∧
+  (x ∈ D → x ∈ closure (interior D)) ∧ (x ∈ frontier D → DiniAt D x) ∧
     (x ∉ D → laplacian u x = -(p.k^2) • u x)
 
 theorem site_congr {x : E} (hh : p.site x J v)
@@ -41,8 +41,8 @@ theorem site_congr {x : E} (hh : p.site x J v)
   · intro hw
     have hcl : x ∈ closure J := mem_closure_iff_frequently.mpr
       ((mem_closure_iff_frequently.mp hw.1).mp (h.mono fun _ e => e.1.mp))
-    obtain ⟨g,hg,hz,hn,he⟩ := hh.2.1 ⟨hcl,mt hi.self_of_nhds.mpr hw.2⟩
-    refine ⟨g,hg,hz,hn,?_⟩
+    obtain ⟨g,hg,hz,hn,he,hmod⟩ := hh.2.1 ⟨hcl,mt hi.self_of_nhds.mpr hw.2⟩
+    refine ⟨g,hg,hz,hn,?_,hmod⟩
     filter_upwards [h,he] with y hy hy' using hy.1.trans hy'
   · intro hd
     have eq : u =ᶠ[𝓝 x] v := h.mono fun _ e => e.2

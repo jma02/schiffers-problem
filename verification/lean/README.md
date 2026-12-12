@@ -1,10 +1,10 @@
 # Reading the Lean proofs
 
-Both manuscripts use the [same scattering problem](Scattering.lean). A solid is the closure of the material. Its complement is connected, and each boundary point admits a regular one-sided C² defining function. The class allows several material components. A candidate must be nonempty. A solution is a continuous total field extended by zero on the solid, real analytic in the exterior, solving Helmholtz there and obeying the decay, Sommerfeld and full complex far-field limits. The wave vector has the form $kd$ with $k>0$ and $\|d\|=1$.
+Both manuscripts use the [same scattering problem](Scattering.lean). A solid is the closure of the material. Its complement is connected. Each boundary point has a one-sided C¹ chart with a Dini modulus for the derivative. The class allows several material components. A candidate must be nonempty. A solution is a continuous total field extended by zero on the solid, real analytic in the exterior, solving Helmholtz there and obeying the decay, Sommerfeld and full complex far-field limits. The wave vector has the form $kd$ with $k>0$ and $\|d\|=1$.
 
 ## Finite list
 
-Start with [`Schiffer.Wave.one_wave_list`](FiniteTheorem.lean). It takes a wave with a fixed pattern and the dimension condition $N\ge2$. The companion theorem `Wave.finite_list` gives the full [ListResult](FiniteList.lean). All boundary and scattering estimates needed here are proved in the project. Writing $F$ for the candidate family, $b(H)$ for the number of bounded connected components of the nonzero set of the field of $H$, and $F_c$ for candidates with connected material, this gives
+Start with [`Schiffer.Wave.one_wave_graph`](FinitePaper.lean). It takes a wave with a fixed pattern and the dimension condition $N\ge2$. The companion theorem `Wave.graph_list` gives the full [ListResult](FiniteList.lean). The proof derives the required scattering and boundary estimates in Lean. Writing $F$ for the candidate family, $b(H)$ for the number of bounded connected components of the nonzero set of the field of $H$, and $F_c$ for candidates with connected material, this gives
 
 - $F$ is finite and there is a common finite $m$ with $b(H)\le m$ on $F$.
 - $|F|\le 2^m$ and $|F_c|\le m+1$.
@@ -13,27 +13,35 @@ Start with [`Schiffer.Wave.one_wave_list`](FiniteTheorem.lean). It takes a wave 
 
 An inclusion-minimal candidate has no strictly smaller candidate contained in it. The proof does not require a smallest member of the whole list.
 
+The [wall chart](FiniteDiniGraph.lean) uses the paper's integral condition $\int_0^1\omega(t)\,dt/t < \infty$. Passing to a summable sequence of dyadic bounds gives the [defining function formulation](Scattering.lean). The [general theorem](FiniteTheorem.lean) works with those defining functions. The [local restriction proof](FiniteLocal.lean) keeps both witnesses in the specified class. In particular, `Wave.finite_list_C2` proves the same bounds if the list is restricted to C² walls.
+
 | Step | Checked content |
 |---|---|
 | [Rellich](WaveRellichConclusion.lean) | Green tests and polar integration give radial equations for angular moments. A weighted energy estimate at infinity, induction over polynomial degree and [density](FiniteRellichDensity.lean) prove equality beyond a ball. |
 | [Free space](WaveFreeSpace.lean) | For an entire outgoing solution each mode has zero flux at the center. The outgoing condition then forces both weighted Cauchy data to vanish. |
 | [Reduction](FiniteFarField.lean) | One reference solution confines every rival and gives a common exterior field. No common size or pairwise agreement radius is assumed. |
-| [Geometry](FiniteShape.lean) and [charts](FiniteGraphCharts.lean) | C² defining functions supply the local geometry. Connectedness of each material boundary follows from the exterior topology and a covering-space argument. |
+| [Geometry](FiniteShape.lean) and [charts](FiniteGraphCharts.lean) | Regular C¹ defining functions supply the local geometry. Connectedness of each material boundary follows from the exterior topology and a covering-space argument. |
 | [Green identities](FiniteWeakEnergy.lean) | Smooth signed truncations give finite energy and allow testing across the zero set. This avoids assuming a classical normal derivative on the wall. |
 | [Dilation](FiniteDilationEnergy.lean) and [convexity](FiniteMassConvex.lean) | Mixed tests on nested fluid regions give a differential inequality for the weighted mass. A correction for the Helmholtz term makes its logarithm convex in log radius. |
-| [Doubling](FiniteBoundaryDoubling.lean) | Shift the center slightly into the fluid to get a [star-shaped region](FiniteStar.lean). Compare the masses of nested balls and iterate the resulting estimates at smaller scales. |
+| [Doubling](FiniteBoundaryDoubling.lean) | Shift the center slightly into the fluid to get a [star-shaped region](FiniteDiniStar.lean). The relative shifts are summable. [Iteration](FiniteDoubling.lean) bounds the product of errors from comparing the masses at nearby centers. |
 | [Thin layer](FiniteStripEnergy.lean) and [contact](FiniteStripContact.lean) | A vertical integration by parts bounds mass by squared gap width times energy. If two exposed walls separated, the mass in their gap would have to grow faster than the doubling bound allows. |
 | [Replacement](FiniteFields.lean) and [comparison](FiniteComparison.lean) | Replace the same piece of all owners of a shared wall before descending that branch. The replacements stay admissible and distinct. Each child has more accessible fluid. |
 | [Chamber witnesses](FiniteWitness.lean) | A branch charges distinct chambers to one terminal candidate. Induction uses the size of the finite subfamily, allowing replacements outside the starting subfamily. |
 | [Physical bound](FinitePhysicalCost.lean) | Positive material and both signs of the real field yield a strict volume bound using a proved [Sobolev cost](FiniteChamberCost.lean). The sharper version explicitly assumes the variational Faber–Krahn comparison. |
 
-The count applies to every pattern, including an unattainable one. It quantifies over classical solutions and requires no forward existence theorem. `Wave.candidates_empty_of_zero` checks the zero-pattern case. `Wave.Solves.same_pattern_unique` makes the chamber count independent of the chosen solution for a given solid and pattern. The alternative [expansion proof](FiniteScattering.lean) still takes a one-wall expansion as a premise. The main theorem uses the doubling proof above. The broader wall regularity, sharp spectral estimates and second-direction statements in the paper have separate proof obligations.
+The count applies to every pattern, including an unattainable one. It quantifies over classical solutions and requires no forward existence theorem. `Wave.candidates_empty_of_zero` checks the zero-pattern case. `Wave.Solves.same_pattern_unique` makes the chamber count independent of the chosen solution for a given solid and pattern. The alternative [expansion proof](FiniteScattering.lean) still takes a one-wall expansion as a premise. The main theorem uses the doubling proof above. Further estimates in the manuscript, including its explicit planar thresholds, require separate proofs.
+
+## A second wave
+
+[FiniteAdaptive.lean](FiniteAdaptive.lean) proves that the first pattern leaves only finitely many exceptional directions. Every sufficiently close, distinct direction separates the list, and `Wave.adaptive_second_wave` proves such a direction exists before its pattern is known. This is an adaptive choice. The proof gives no pair of directions fixed in advance for every possible first pattern.
+
+For each pair, choose [one bounded open comparison region](FiniteAgreementDomain.lean). Finite sets of [ball averages](FiniteRank.lean) distinguish its zero-boundary solutions by a [translation estimate](FiniteRankTranslation.lean). This bounds the dimension even for irregular domains. [Independence of distinct incident waves](FiniteAgreementIndependent.lean) then gives [finite agreement](FiniteRankDirections.lean).
 
 ## Proposed counterexample
 
 In [Scattering.lean](Scattering.lean), `Schiffer.Wave.nonunique_of_extra_wall` checks the final implication from a smaller field vanishing on a larger wall to two distinct physical candidates. The proof preserves the whole complex pattern, including the radiation condition. Producing the field with both walls is the remaining existence problem.
 
-[OneWaveDerivative.lean](OneWaveDerivative.lean) proves partial surjectivity from a Fourier trace formula and modal hypotheses. [OneWaveRealization.lean](OneWaveRealization.lean) proves that the ring approximation and derivative hypotheses yield an exact zero of the reduced equation for an actual finite configuration. [OneWaveDensity.lean](OneWaveDensity.lean) and [OneWaveSingleRing.lean](OneWaveSingleRing.lean) cover the illumination approximation and phase tuning under their displayed kernel estimates. [OneWaveExterior.lean](OneWaveExterior.lean) proves path connectedness outside the finite disjoint convex layout. See the [other modules and numerical checks](../README.md) for their precise scopes. The physical kernel bounds, the construction of the deformed walls and the identification of the full field with the reduced equations remain essential.
+[OneWaveDerivative.lean](OneWaveDerivative.lean) proves partial surjectivity from a Fourier trace formula and modal hypotheses. [OneWaveRealization.lean](OneWaveRealization.lean) proves that the ring approximation and derivative hypotheses yield an exact zero of the reduced equation for an actual finite configuration. [OneWaveDensity.lean](OneWaveDensity.lean) and [OneWaveSingleRing.lean](OneWaveSingleRing.lean) cover the illumination approximation and phase tuning under their displayed kernel estimates. [OneWaveDiskPhysical.lean](OneWaveDiskPhysical.lean) builds the array family from single-disk and field assumptions, using [separation](OneWaveDiskGeometry.lean), [row bounds](OneWaveDiskBounds.lean) and [probe estimates](OneWaveDiskProbe.lean). [OneWaveExterior.lean](OneWaveExterior.lean) proves path connectedness outside the finite disjoint convex layout. See the [other modules and numerical checks](../README.md) for their precise scopes. The physical kernel bounds, the construction of the deformed walls and the identification of the full field with the reduced equations remain essential.
 
 ## Replay
 

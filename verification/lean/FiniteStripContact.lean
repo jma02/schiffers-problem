@@ -45,7 +45,7 @@ theorem graph_point_frontier {b : Y} (hb : b ∈ c.base) : c.coord (b,c.f b) ∈
 theorem no_upper_gap {w : X → ℝ} (hw : Continuous w)
     (dbl : BoundaryDoubling μ w D q) (con : LayerContraction μ w c)
     (A : (Y × ℝ) ≃L[ℝ] X) (aff : ∀ z, c.coord z = q + A z)
-    (hf : ContDiffOn ℝ 2 c.f c.base) (hg : ContDiffOn ℝ 2 c.g c.base)
+    (hf : ContDiffOn ℝ 1 c.f c.base) (hg : ContDiffOn ℝ 1 c.g c.base)
     (hqD : q ∈ frontier D)
     (hqS : (c.coord.symm q).1 ∈ closure (interior {b | c.f b = c.g b})) :
     ∀ᶠ b in 𝓝 (c.coord.symm q).1, c.g b ≤ c.f b := by
@@ -61,7 +61,7 @@ theorem no_upper_gap {w : X → ℝ} (hw : Continuous w)
   have hPq : P b₀ = q := by simp [P,b₀,← htq]
   have hf' := (hf b₀ hb₀).contDiffAt (c.baseOpen.mem_nhds hb₀)
   have hg' := (hg b₀ hb₀).contDiffAt (c.baseOpen.mem_nhds hb₀)
-  have hgap : ContDiffAt ℝ 2 gap b₀ := hg'.sub hf'
+  have hgap : ContDiffAt ℝ 1 gap b₀ := hg'.sub hf'
   let S := interior {b | c.f b = c.g b}
   haveI : (𝓝[S] b₀).NeBot := mem_closure_iff_clusterPt.mp hqS
   have hs0 (b : Y) (hb : b ∈ S) : gap =ᶠ[𝓝 b] (fun _ ↦ 0) := by
@@ -69,18 +69,18 @@ theorem no_upper_gap {w : X → ℝ} (hw : Continuous w)
   have hgap0 : gap b₀ = 0 := tendsto_nhds_unique_of_eventuallyEq hgap.continuousAt.continuousWithinAt
     tendsto_const_nhds (by filter_upwards [self_mem_nhdsWithin] with b hb using (hs0 b hb).eq_of_nhds)
   have hdgap0 : fderiv ℝ gap b₀ = 0 := tendsto_nhds_unique_of_eventuallyEq
-    (hgap.fderiv_right (by decide : (1 : WithTop ℕ∞)+1 ≤ 2)).continuousAt.continuousWithinAt
+    (hgap.fderiv_right (by decide : (0 : WithTop ℕ∞)+1 ≤ 1)).continuousAt.continuousWithinAt
     tendsto_const_nhds (by filter_upwards [self_mem_nhdsWithin] with b hb
                            simpa using (hs0 b hb).fderiv_eq (𝕜 := ℝ))
   have ha (x : X) : c.coord.symm x = A.symm (x-q) := by
     apply A.injective
     rw [A.apply_symm_apply,eq_sub_iff_add_eq',← aff,c.coord.apply_symm_apply]
-  have hsi : ContDiff ℝ 2 c.coord.symm := by
-    change ContDiff ℝ 2 (fun x ↦ c.coord.symm x)
+  have hsi : ContDiff ℝ 1 c.coord.symm := by
+    change ContDiff ℝ 1 (fun x ↦ c.coord.symm x)
     simp_rw [ha]
     exact A.symm.contDiff.comp (contDiff_id.sub contDiff_const)
-  have hB : ContDiff ℝ 2 B := contDiff_fst.comp hsi
-  have hT : ContDiff ℝ 2 T := contDiff_snd.comp hsi
+  have hB : ContDiff ℝ 1 B := contDiff_fst.comp hsi
+  have hT : ContDiff ℝ 1 T := contDiff_snd.comp hsi
   have hH : ContDiffAt ℝ 1 H q := (hT.contDiffAt.sub (hg'.comp q hB.contDiffAt)).of_le (by decide)
   have hdG : HasStrictFDerivAt G (0 : X →L[ℝ] ℝ) q := by
     have h := (hgap.hasStrictFDerivAt (by decide)).comp q (hB.contDiffAt.hasStrictFDerivAt (by decide))
@@ -211,7 +211,7 @@ estimates imply local coincidence of the physical exterior sides. -/
 theorem localSides_of_layer_estimates {a : X} {w v : X → ℝ}
     (hq : q ∈ closure (frontier D ∩ localSides a D J)) (hw : Continuous w) (hv : Continuous v)
     (A : (Y × ℝ) ≃L[ℝ] X) (aff : ∀ z, c.coord z = q + A z)
-    (hf : ContDiffOn ℝ 2 c.f c.base) (hg : ContDiffOn ℝ 2 c.g c.base)
+    (hf : ContDiffOn ℝ 1 c.f c.base) (hg : ContDiffOn ℝ 1 c.g c.base)
     (hd : BoundaryDoubling μ w D q) (hj : BoundaryDoubling μ v J q)
     (hcon : LayerContraction μ w c) (hcon' : LayerContraction μ v c.swap) :
     q ∈ localSides a D J := by
@@ -256,7 +256,7 @@ def StripContraction (p : Wave E) : Prop :=
   ∀ D J u v, Solid D → Solid J → p.Solves D u → p.Solves J v → ∀ a, EqOn u v (sea a {D,J}) →
     ∀ q ∈ closure (frontier D ∩ localSides a D J), ∀ (H : Submodule ℝ E)
       (A : (H × ℝ) ≃L[ℝ] E) (c : GraphCylinder H q D J),
-      (∀ z, c.coord z = q + A z) → ContDiffOn ℝ 2 c.f c.base → ContDiffOn ℝ 2 c.g c.base →
+      (∀ z, c.coord z = q + A z) → ContDiffOn ℝ 1 c.f c.base → ContDiffOn ℝ 1 c.g c.base →
         LayerContraction μ (fun x ↦ (u x).re) c
 
 /-- Contact for physical solutions follows from the boundary doubling

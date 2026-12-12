@@ -1,4 +1,5 @@
 import Mathlib.Analysis.Convex.Slope
+import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Algebra.Order.Archimedean.Basic
 import Mathlib.Tactic.Linarith
@@ -7,8 +8,8 @@ import Mathlib.Tactic.FieldSimp
 /-!
 # Doubling estimates from nearby centers of convexity
 
-A center correction of size C r² perturbs a dyadic logarithmic ratio by a
-factor 1+O(C r). These factors have a bounded product down the dyadic scales.
+Shifting a center by a fraction a of the radius perturbs a dyadic logarithmic
+ratio by a factor 1+O(a). Summable fractions give a bounded product.
 -/
 
 namespace Schiffer.Doubling
@@ -128,51 +129,52 @@ theorem half_step {H : X → ℝ → ℝ} (comp : BallComparison H) {p z : X} {C
   rw [show 2*(r/2)=r by ring]
   linarith only [s₁, s₂, ordered, pert, area, corr, scale, err, sec]
 
-/-- A dyadic recursion whose factors have a summable linear error has a
-uniform bound. The exponent uses the exact partial geometric sum, so there
-is no dependence on the number of scales. -/
-theorem dyadic_iteration (f : ℝ → ℝ) {r₀ L B : ℝ} (hr₀ : 0 < r₀) (hL : 0 ≤ L) (hB : 0 ≤ B)
-    (base : f r₀ ≤ B) (step : ∀ r > 0, r ≤ r₀ → f (r/2) ≤ (1+L*r)*f r) (n : ℕ) :
-    f (r₀*(1/2)^n) ≤ B * exp (2*L*r₀) := by
-  let s (j : ℕ) := r₀*(1/2)^j
-  have pos (j : ℕ) : 0 < s j := by dsimp [s]; positivity
-  have small (j : ℕ) : s j ≤ r₀ := by
-    dsimp [s]
-    exact mul_le_of_le_one_right hr₀.le (pow_le_one₀ (by norm_num) (by norm_num))
-  have next (j : ℕ) : s (j+1) = s j / 2 := by dsimp [s]; rw [pow_succ]; ring
-  have bound (j : ℕ) : f (s j) ≤ B * exp (2*L*(r₀-s j)) := by
+/-- At the nth halving, the multiplicative loss may be as large as
+1 + L n. Summability gives one bound independent of the stopping scale. -/
+theorem dyadic_iteration (f L : ℕ → ℝ) {B : ℝ} (hL : ∀ n, 0 ≤ L n)
+    (hS : Summable L) (hB : 0 ≤ B) (base : f 0 ≤ B)
+    (step : ∀ n, f (n+1) ≤ (1+L n)*f n) (n : ℕ) :
+    f n ≤ B * exp (∑' j, L j) := by
+  have bound (j : ℕ) : f j ≤ B * exp (∑ i ∈ Finset.range j, L i) := by
     induction j with
-    | zero => simpa [s] using base
+    | zero => simpa using base
     | succ j ih =>
-      rw [next]
+      rw [Finset.sum_range_succ,add_comm _ (L j),exp_add]
       calc
-        _ ≤ (1+L*s j) * f (s j) := step _ (pos _) (small _)
-        _ ≤ (1+L*s j) * (B*exp (2*L*(r₀-s j))) :=
-          mul_le_mul_of_nonneg_left ih (by have := pos j; positivity)
-        _ ≤ exp (L*s j) * (B*exp (2*L*(r₀-s j))) :=
-          mul_le_mul_of_nonneg_right (by simpa [add_comm] using add_one_le_exp (L*s j))
+        _ ≤ (1+L j) * f j := step j
+        _ ≤ (1+L j) * (B * exp (∑ i ∈ Finset.range j, L i)) :=
+          mul_le_mul_of_nonneg_left ih (add_nonneg zero_le_one (hL j))
+        _ ≤ exp (L j) * (B * exp (∑ i ∈ Finset.range j, L i)) :=
+          mul_le_mul_of_nonneg_right (by simpa [add_comm] using add_one_le_exp (L j))
             (mul_nonneg hB (exp_pos _).le)
-        _ = B * exp (2*L*(r₀ - s j/2)) := by
-          rw [show 2*L*(r₀ - s j/2) = L*s j + 2*L*(r₀ - s j) by ring, exp_add]; ring
-  exact (bound n).trans (mul_le_mul_of_nonneg_left (exp_le_exp.mpr (by
-    have := mul_nonneg hL (pos n).le
-    linarith only [this])) hB)
+        _ = _ := by ring
+  exact (bound n).trans (mul_le_mul_of_nonneg_left
+    (exp_le_exp.mpr (hS.sum_le_tsum _ (fun i _ => hL i))) hB)
 
 /-- A uniform ratio at the single starting scale implies uniform doubling at
 every smaller radius. Mass positivity is needed at target centers and selected
 convexity centers. The ambient mass may vanish elsewhere. -/
 theorem uniform_doubling {H : X → ℝ → ℝ} {S : Set X} (comp : BallComparison H)
-    {C K r₀ B : ℝ} (hC : 0 ≤ C) (hK : 0 ≤ K) (hr₀ : 0 < r₀) (small : C*r₀ ≤ 1/16)
+    {a : ℕ → ℝ} {K r₀ B : ℝ} (ha : ∀ n, 0 ≤ a n ∧ a n ≤ 1/16) (hsum : Summable a)
+    (hK : 0 ≤ K) (hr₀ : 0 < r₀)
     (positive : ∀ p ∈ S, ∀ r > 0, 0 < H p r)
-    (centers : ∀ p ∈ S, ∀ r > 0, r ≤ r₀ → ∃ z : X, dist p z ≤ C*r^2 ∧
+    (centers : ∀ p ∈ S, ∀ n : ℕ, let r := r₀*(1/2:ℝ)^n
+      ∃ z : X, dist p z ≤ a n*r ∧
       (∀ t > 0, 0 < H z t) ∧
       ConvexOn ℝ (Iio (log (4*r))) (fun s => log (H z (exp s)) + K*(exp s)^2))
     (base : ∀ p ∈ S, H p (2*r₀) ≤ B * H p r₀) :
     ∃ D : ℝ, 1 ≤ D ∧ ∀ p ∈ S, ∀ r > 0, r ≤ r₀ → H p (2*r) ≤ D * H p r := by
-  let L := 28*C+12*K*r₀
+  let R (n : ℕ) := r₀*(1/2:ℝ)^n
+  let L (n : ℕ) := 28*a n + 12*K*(R n)^2
   let B₀ := log (max 1 B)+1
-  let M := B₀ * exp (2*L*r₀)
-  have hL : 0 ≤ L := by dsimp [L]; positivity
+  let M := B₀ * exp (∑' j, L j)
+  have hL (n : ℕ) : 0 ≤ L n := by have := (ha n).1; dsimp [L]; positivity
+  have hS : Summable L := by
+    have ht := (summable_geometric_of_lt_one (by norm_num : 0 ≤ (1/2:ℝ)^2)
+      (by norm_num)).mul_left (12*K*r₀^2)
+    apply ((hsum.mul_left 28).add ht).congr
+    intro n
+    simp only [L,R,mul_pow,← pow_mul, mul_assoc, mul_comm n 2]
   have hB₀ : 0 ≤ B₀ := by have := log_nonneg (le_max_left 1 B); dsimp [B₀]; linarith
   have hM : 0 ≤ M := mul_nonneg hB₀ (exp_pos _).le
   refine ⟨exp (2*M), one_le_exp (by positivity), ?_⟩
@@ -188,19 +190,24 @@ theorem uniform_doubling {H : X → ℝ → ℝ} {S : Set X} (comp : BallCompari
     apply log_le_log (div_pos (positive p hp _ (by positivity)) (positive p hp _ hr₀))
     apply (div_le_iff₀ (positive p hp _ hr₀)).2
     exact (base p hp).trans (mul_le_mul_of_nonneg_right (le_max_right ..) (positive p hp _ hr₀).le)
-  have step (s : ℝ) (hs : 0 < s) (hs₀ : s ≤ r₀) :
-      gain H p (s/2)+1 ≤ (1+L*s)*(gain H p s+1) := by
-    obtain ⟨z,hz,hpos,hconv⟩ := centers p hp s hs hs₀
-    have h := half_step comp hC hK hs ((mul_le_mul_of_nonneg_left hs₀ hC).trans small)
-      hz (positive p hp) hpos hconv
-    have h₁ := mul_le_mul_of_nonneg_left hs₀ (show 0 ≤ 12*K*s by positivity)
-    have h₂ := mul_nonneg (show 0 ≤ 12*K*r₀*s by positivity) (nonneg hs)
-    have h₃ := mul_nonneg hC hs.le
+  have step (n : ℕ) : gain H p (R (n+1))+1 ≤ (1+L n)*(gain H p (R n)+1) := by
+    have hs : 0 < R n := by dsimp [R]; positivity
+    have hnext : R (n+1) = R n/2 := by dsimp [R]; rw [pow_succ]; ring
+    obtain ⟨z,hz,hpos,hconv⟩ := centers p hp n
+    let C := a n / R n
+    have hC : 0 ≤ C := div_nonneg (ha n).1 hs.le
+    have he : C * R n = a n := div_mul_cancel₀ _ hs.ne'
+    have shift : dist p z ≤ C * (R n)^2 := by rwa [sq,← mul_assoc,he]
+    have h := half_step comp hC hK hs (he.le.trans (ha n).2) shift (positive p hp) hpos hconv
+    rw [mul_assoc 28 C, he] at h
+    have h₂ := mul_nonneg (show 0 ≤ 12*K*(R n)^2 by positivity) (nonneg hs)
+    rw [hnext]
     dsimp [L]
-    linarith only [h, h₁, h₂, h₃]
+    linarith only [h,h₂,(ha n).1]
   have dyadic (n : ℕ) : gain H p (r₀*(1/2)^n) ≤ M := by
-    have h := dyadic_iteration (fun s => gain H p s + 1) hr₀ hL hB₀ initial step n
-    change _ ≤ M at h
+    have h := dyadic_iteration (fun j => gain H p (R j) + 1) L hL hS hB₀
+      (by simpa [R] using initial) step n
+    change gain H p (r₀*(1/2)^n)+1 ≤ M at h
     linarith only [h]
   intro r hr hrr
   obtain ⟨n,lo,hi⟩ := exists_nat_pow_near_of_lt_one (div_pos hr hr₀) ((div_le_one hr₀).2 hrr)

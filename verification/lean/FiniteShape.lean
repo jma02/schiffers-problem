@@ -30,7 +30,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E
 
 /-- Regular defining functions for the one-sided wall of a solid. -/
 def RegularWall (D : Set E) : Prop :=
-  ∀ x ∈ frontier D, ∃ g : E → ℝ, ContDiffAt ℝ 2 g x ∧ g x = 0 ∧
+  ∀ x ∈ frontier D, ∃ g : E → ℝ, ContDiffAt ℝ 1 g x ∧ g x = 0 ∧
     fderiv ℝ g x ≠ 0 ∧ ∀ᶠ y in 𝓝 x, y ∈ D ↔ g y ≤ 0
 
 /-- The material and fluid halves are both preconnected at arbitrarily small
@@ -253,11 +253,14 @@ theorem shape_of_regular_wall [Nontrivial E] {D : Set E} (hc : IsCompact D)
     change IsPreconnected (frontier B)
     rwa [frontier_eq_closure_inter_closure, hB.closure_eq]
 
-/-- The one-sided C² solid predicate supplies the geometric hypotheses of the
+/-- The one-sided C¹,Dini solid predicate supplies the geometric hypotheses of the
 finite-list propagation and counting argument. -/
 theorem shape_of_solid {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     [FiniteDimensional ℝ F] [Nontrivial F] {D : Set F} (h : Schiffer.Solid D) : Shape D :=
-  shape_of_regular_wall h.compact h.regular h.exterior h.wall
+  shape_of_regular_wall h.compact h.regular h.exterior (by
+    intro q hq
+    obtain ⟨g,hg,hg₀,hg',he,_⟩ := h.wall q hq
+    exact ⟨g,hg,hg₀,hg',he⟩)
 
 end
 

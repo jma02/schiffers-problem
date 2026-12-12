@@ -1,7 +1,7 @@
 import FiniteMassWeight
 import Mathlib.MeasureTheory.Group.Integral
 import FiniteDoubling
-import FiniteStar
+import FiniteDiniStar
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 
 /-! # Weighted and ordinary boundary mass doubling -/
@@ -81,9 +81,9 @@ theorem rescale (u : E → ℝ) (z : E) {s : ℝ} (hs : 0 < s) :
   have inner (y : E) : f (z + s • y) = s^6 * (b y * u (z + s • y)^2) := by
     dsimp [f,kernel,b]
     rw [add_sub_cancel_left,norm_smul,Real.norm_of_nonneg hs.le,
-      show s^2-(s*‖y‖)^2 = s^2*(1-‖y‖^2) by ring,
-      ← mul_zero (s^2), ← mul_max_of_nonneg _ _ (sq_nonneg s)]
-    ring
+      show s^2-(s*‖y‖)^2 = s^2*(1-‖y‖^2) by ring1,
+      ← mul_zero (s^2), ← mul_max_of_nonneg _ _ (sq_nonneg s),mul_zero]
+    ring1
   simp_rw [inner] at ch
   rw [integral_const_mul] at ch
   change s^6 * scaled μ u z s = (s ^ Module.finrank ℝ E)⁻¹ * H μ u z s at ch
@@ -103,7 +103,7 @@ theorem convex_rescale {u : E → ℝ} {z : E} {K R : ℝ} (hp : ∀ s > 0, 0 < 
   change (n:ℝ) * t + (log (scaled μ u z (exp t)) + K*(exp t)^2) = log (H μ u z (exp t)) + K*(exp t)^2
   rw [scale,log_mul (pow_ne_zero _ (exp_pos _).ne') hp'.ne',log_pow,log_exp]
   dsimp [n,smul_eq_mul]
-  ring
+  ring1
 
 def ballMass (u : E → ℝ) (p : E) (r : ℝ) : ℝ := ∫ x in ball p r, u x ^ 2 ∂μ
 
@@ -123,7 +123,7 @@ theorem upper {u : E → ℝ} (hu : Continuous u) (p : E) {r : ℝ} (hr : 0 < r)
     ((square_int_ball μ hu p r).const_mul _) measurableSet_ball
   intro x _
   apply mul_le_mul_of_nonneg_right _ (sq_nonneg _)
-  rw [show r^6 = (r^2)^3 by ring]
+  rw [show r^6 = (r^2)^3 by ring1]
   exact pow_le_pow_left₀ (le_max_right ..) (max_le (sub_le_self _ (sq_nonneg _)) (sq_nonneg _)) _
 
 theorem ballMass_positive {u : E → ℝ} (hu : Continuous u) {U : Set E} (hU : IsOpen U)
@@ -143,7 +143,7 @@ theorem lower {u : E → ℝ} (hu : Continuous u) (p : E) {r : ℝ} (hr : 0 < r)
       have hx' : ‖x-p‖ ≤ r := by simpa only [dist_eq_norm] using (mem_ball.mp hx).le
       have h := pow_le_pow_left₀ (norm_nonneg _) hx' 2
       apply mul_le_mul_of_nonneg_right _ (sq_nonneg _)
-      rw [show r^6 = (r^2)^3 by ring]
+      rw [show r^6 = (r^2)^3 by ring1]
       exact pow_le_pow_left₀ (sq_nonneg r) (le_trans (by nlinarith only [h,sq_nonneg r]) (le_max_left ..)) _
     _ ≤ _ := setIntegral_le_integral (kernel_int μ hu p (by positivity))
       (Eventually.of_forall (fun x => mul_nonneg (kernel_nonneg ..) (sq_nonneg _)))
@@ -173,13 +173,11 @@ theorem local_doubling {D : Set E} (hD : Solid D) {q : E} (hq : q ∈ frontier D
       ConvexOn ℝ (Iio (log (4*r))) (fun t => log (scaled μ u z (exp t)) + K*(exp t)^2)) :
     ∃ ρ > 0, ∃ A ≥ 1, ∀ p ∈ frontier D ∩ ball q ρ, ∀ r > 0, r ≤ ρ →
       (∫ x in ball p (2*r), u x ^ 2 ∂μ) ≤ A * ∫ x in ball p r, u x ^ 2 ∂μ := by
-  obtain ⟨δ,hδ,C,hC,star⟩ := hD.local_star_centers hq
-  let r₀ := min (min (δ/4) (η/4)) ((1/16)/C)
-  have h0 : 0 < r₀ := lt_min (lt_min (by positivity) (by positivity)) (by positivity)
-  have hrδ : r₀ ≤ δ/4 := (min_le_left ..).trans (min_le_left ..)
-  have hrη : r₀ ≤ η/4 := (min_le_left ..).trans (min_le_right ..)
-  have small : C*r₀ ≤ 1/16 := by
-    rw [mul_comm]; exact (le_div_iff₀ hC).mp (min_le_right ..)
+  obtain ⟨δ,hδ,a,ha,hsum,star⟩ := (hD.wall q hq).local_star_centers
+  let r₀ := min (δ/4) (η/4)
+  have h0 : 0 < r₀ := lt_min (by positivity) (by positivity)
+  have hrδ : r₀ ≤ δ/4 := min_le_left ..
+  have hrη : r₀ ≤ η/4 := min_le_right ..
   let S := frontier D ∩ ball q (r₀/2)
   have comp := comparison μ hu
   have pos (z : E) (hz : z ∈ closure Dᶜ) (s : ℝ) (hs : 0 < s) : 0 < H μ u z s :=
@@ -197,22 +195,21 @@ theorem local_doubling {D : Set E} (hD : Solid D) {q : E} (hq : q ∈ frontier D
       _ ≤ H μ u q (3*r₀) := h₁
       _ = B * H μ u q (r₀/2) := by dsimp [B]; field_simp
       _ ≤ _ := mul_le_mul_of_nonneg_left h₂ hB
-  have centers (p : E) (hp : p ∈ S) (r : ℝ) (hr : 0 < r) (hrr : r ≤ r₀) :
-      ∃ z : E, dist p z ≤ C*r^2 ∧ (∀ s > 0, 0 < H μ u z s) ∧
+  have centers (p : E) (hp : p ∈ S) (n : ℕ) :
+      let r := r₀*(1/2:ℝ)^n
+      ∃ z : E, dist p z ≤ a n*r ∧ (∀ s > 0, 0 < H μ u z s) ∧
         ConvexOn ℝ (Iio (log (4*r))) (fun t => log (H μ u z (exp t)) + K*(exp t)^2) := by
+    let r := r₀*(1/2:ℝ)^n
+    have hr : 0 < r := by dsimp [r]; positivity
+    have hrr : r ≤ r₀ :=
+      mul_le_of_le_one_right h0.le (pow_le_one₀ (by norm_num) (by norm_num))
     have hpq : dist p q < r₀/2 := hp.2
-    obtain ⟨z,hz,hs⟩ := star p ⟨hp.1,show dist p q < δ by linarith⟩ r hr (by linarith)
-    have hc := (mul_le_mul_of_nonneg_left hrr hC.le).trans small
-    have hz' : dist z p ≤ r := by nlinarith only [hz,mul_le_mul_of_nonneg_right hc hr.le,hr]
-    obtain ⟨y,hyD,hy⟩ := Metric.mem_closure_iff.mp (front p hp.1) r hr
-    have yz : y ∈ ball z (4*r) := by
-      change dist y z < 4*r
-      linarith only [dist_triangle y p z,dist_comm y p,dist_comm z p,hy,hz',hr]
-    have hzD : z ∈ Dᶜ := by simpa using hs y ⟨yz,hyD⟩ 0 le_rfl zero_le_one
+    obtain ⟨z,hzD,hz,hs⟩ := star p ⟨hp.1,show dist p q < δ by linarith⟩ r₀ h0 (by linarith) n
+    have hz' : dist z p ≤ r := hz.trans (mul_le_of_le_one_left hr.le ((ha n).2.trans (by norm_num)))
     have zq : z ∈ ball q η := by change dist z q < η; linarith [dist_triangle z p q]
     have posz := pos z (subset_closure hzD)
     exact ⟨z,by rwa [dist_comm],posz,convex_rescale μ posz (conv z zq hzD r hr (by linarith) hs)⟩
-  obtain ⟨A,hA,double⟩ := Doubling.uniform_doubling comp hC.le hK h0 small
+  obtain ⟨A,hA,double⟩ := Doubling.uniform_doubling comp ha hsum hK h0
     (S := S) (fun p hp => pos p (front p hp.1)) centers base
   refine ⟨r₀/2,half_pos h0,A^2,by nlinarith,?_⟩
   intro p hp r hr hrr

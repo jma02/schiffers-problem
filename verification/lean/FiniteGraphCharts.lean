@@ -7,7 +7,7 @@ import Mathlib.Analysis.Calculus.Deriv.Slope
 # Simultaneous affine charts at limits of shared wall patches
 
 Nearby exposed patches rule out opposed one-sided defining functions. A
-single transverse direction then gives two C² graph heights in the same
+single transverse direction then gives two C¹ graph heights in the same
 affine cylinder, by the inverse function theorem.
 -/
 
@@ -60,17 +60,17 @@ private theorem positive_ray {g : E → ℝ} {x v : E} (hd : DifferentiableAt �
 
 private theorem common_direction {a q : E} {D J : Set E} {g h : E → ℝ}
     (hc : q ∈ closure (frontier D ∩ localSides a D J))
-    (hg : ContDiffAt ℝ 2 g q) (hh : ContDiffAt ℝ 2 h q) (hg' : fderiv ℝ g q ≠ 0)
+    (hg : ContDiffAt ℝ 1 g q) (hh : ContDiffAt ℝ 1 h q) (hg' : fderiv ℝ g q ≠ 0)
     (hh' : fderiv ℝ h q ≠ 0) (hD : ∀ᶠ z in 𝓝 q, z ∈ D ↔ g z ≤ 0)
     (hJ : ∀ᶠ z in 𝓝 q, z ∈ J ↔ h z ≤ 0) :
     ∃ v : E, 0 < fderiv ℝ g q v ∧ 0 < fderiv ℝ h q v := by
   have compat (v : E) (hv : 0 < fderiv ℝ g q v) : 0 ≤ fderiv ℝ h q v := by
     by_contra! hn
-    have hgC := ((hg.fderiv_right (by decide : (0 : WithTop ℕ∞)+1 ≤ 2)).continuousAt).clm_apply
+    have hgC := ((hg.fderiv_right (by decide : (0 : WithTop ℕ∞)+1 ≤ 1)).continuousAt).clm_apply
       (continuousAt_const (y := v))
-    have hhC := ((hh.fderiv_right (by decide : (0 : WithTop ℕ∞)+1 ≤ 2)).continuousAt).clm_apply
+    have hhC := ((hh.fderiv_right (by decide : (0 : WithTop ℕ∞)+1 ≤ 1)).continuousAt).clm_apply
       (continuousAt_const (y := v))
-    have hnq : ∀ᶠ z in 𝓝 q, ContDiffAt ℝ 2 g z ∧ ContDiffAt ℝ 2 h z ∧
+    have hnq : ∀ᶠ z in 𝓝 q, ContDiffAt ℝ 1 g z ∧ ContDiffAt ℝ 1 h z ∧
         0 < fderiv ℝ g z v ∧ fderiv ℝ h z v < 0 ∧
         (∀ᶠ y in 𝓝 z, y ∈ D ↔ g y ≤ 0) ∧ (∀ᶠ y in 𝓝 z, y ∈ J ↔ h y ≤ 0) :=
       (hg.eventually (by decide)).and <| (hh.eventually (by decide)).and <|
@@ -109,11 +109,11 @@ private theorem common_direction {a q : E} {D J : Set E} {g h : E → ℝ}
     exact add_pos_of_nonneg_of_pos (mul_nonneg hc'.le (compat v hv)) hw
 
 /-- A strict positive derivative in the last coordinate makes a level set
-a C² graph, with the positive fluid above it. -/
+a C¹ graph, with the positive fluid above it. -/
 private theorem graph_height {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
-    [CompleteSpace H] {G : H × ℝ → ℝ} (hG : ContDiffAt ℝ 2 G 0) (h₀ : G 0 = 0)
+    [CompleteSpace H] {G : H × ℝ → ℝ} (hG : ContDiffAt ℝ 1 G 0) (h₀ : G 0 = 0)
     (hv : 0 < fderiv ℝ G 0 (0,1)) :
-    ∃ f : H → ℝ, f 0 = 0 ∧ ContDiffAt ℝ 2 f 0 ∧
+    ∃ f : H → ℝ, f 0 = 0 ∧ ContDiffAt ℝ 1 f 0 ∧
       ∀ᶠ z : H × ℝ in 𝓝 0, 0 < G z ↔ f z.1 < z.2 := by
   let T := fderiv ℝ G 0
   let c := T (0,1)
@@ -142,7 +142,7 @@ private theorem graph_height {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ
     abel
   let A := ContinuousLinearEquiv.ofBijective L hk hr
   let F := fun z : H × ℝ ↦ (z.1, G z)
-  have hF : ContDiffAt ℝ 2 F 0 := contDiffAt_fst.prodMk hG
+  have hF : ContDiffAt ℝ 1 F 0 := contDiffAt_fst.prodMk hG
   have hFd : HasFDerivAt F (A : (H×ℝ) →L[ℝ] H×ℝ) 0 :=
     hasFDerivAt_fst.prodMk (hG.differentiableAt (by decide)).hasFDerivAt
   have hF₀ : F 0 = 0 := Prod.ext rfl h₀
@@ -151,15 +151,15 @@ private theorem graph_height {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ
   have he₀ : e 0 = 0 := hF₀
   have hy : (0 : H × ℝ) ∈ e.target := he₀ ▸ e.map_source hx
   have hi₀ : e.symm 0 = 0 := by simpa only [he₀] using e.left_inv hx
-  have hi : ContDiffAt ℝ 2 e.symm 0 := by
+  have hi : ContDiffAt ℝ 1 e.symm 0 := by
     rw [← he₀]
     exact hF.to_localInverse hFd (by decide)
   let f := fun y : H ↦ (e.symm (y,0)).2
   have hf₀ : f 0 = 0 := congrArg Prod.snd hi₀
-  have hiH : ContDiffAt ℝ 2 (fun y : H ↦ (y,(0:ℝ))) 0 := contDiffAt_id.prodMk contDiffAt_const
-  have hiH' : ContDiffAt ℝ 2 (fun y : H ↦ e.symm (y,0)) 0 :=
+  have hiH : ContDiffAt ℝ 1 (fun y : H ↦ (y,(0:ℝ))) 0 := contDiffAt_id.prodMk contDiffAt_const
+  have hiH' : ContDiffAt ℝ 1 (fun y : H ↦ e.symm (y,0)) 0 :=
     ContDiffAt.comp (f := fun y : H ↦ (y,(0:ℝ))) 0 hi hiH
-  have hf : ContDiffAt ℝ 2 f 0 := contDiffAt_snd.comp _ hiH'
+  have hf : ContDiffAt ℝ 1 f 0 := contDiffAt_snd.comp _ hiH'
   have hzero : ∀ᶠ y : H in 𝓝 0, G (y,f y) = 0 := by
     have hmap : Tendsto (fun y : H ↦ (y,(0:ℝ))) (𝓝 0) (𝓝 0) := continuousAt_id.prodMk continuousAt_const
     filter_upwards [hmap (e.open_target.mem_nhds hy)] with y hyt
@@ -221,16 +221,16 @@ private theorem split_axis [FiniteDimensional ℝ E] (T : E →L[ℝ] ℝ) (v : 
 
 private theorem affine_height {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     [CompleteSpace H] {q : E} (A : (H×ℝ) ≃L[ℝ] E) {g : E → ℝ} {D : Set E}
-    (hg : ContDiffAt ℝ 2 g q) (hg₀ : g q = 0) (hgv : 0 < fderiv ℝ g q (A (0,1)))
+    (hg : ContDiffAt ℝ 1 g q) (hg₀ : g q = 0) (hgv : 0 < fderiv ℝ g q (A (0,1)))
     (hD : ∀ᶠ z in 𝓝 q, z ∈ D ↔ g z ≤ 0) :
-    ∃ f : H → ℝ, f 0 = 0 ∧ ContDiffAt ℝ 2 f 0 ∧
+    ∃ f : H → ℝ, f 0 = 0 ∧ ContDiffAt ℝ 1 f 0 ∧
       ∀ᶠ z : H × ℝ in 𝓝 0, q + A z ∉ D ↔ f z.1 < z.2 := by
   let F := fun z ↦ q + A z
   let G := g ∘ F
   have hF₀ : F 0 = q := by simp [F]
-  have hF : ContDiff ℝ 2 F := contDiff_const.add A.contDiff
+  have hF : ContDiff ℝ 1 F := contDiff_const.add A.contDiff
   have hFd : HasFDerivAt F (A : (H×ℝ) →L[ℝ] E) 0 := A.hasFDerivAt.const_add q
-  have hg' : ContDiffAt ℝ 2 g (F 0) := hF₀.symm ▸ hg
+  have hg' : ContDiffAt ℝ 1 g (F 0) := hF₀.symm ▸ hg
   have hG := hg'.comp 0 hF.contDiffAt
   have hG₀ : G 0 = 0 := by simp [G,hF₀,hg₀]
   have hder := (hg'.differentiableAt (by decide)).hasFDerivAt.comp 0 hFd
@@ -245,11 +245,11 @@ private theorem affine_height {H : Type*} [NormedAddCommGroup H] [NormedSpace �
 
 private theorem make_cylinder {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     {q : E} {D J : Set E} (A : (H×ℝ) ≃L[ℝ] E) {f g : H → ℝ}
-    (hf₀ : f 0 = 0) (hg₀ : g 0 = 0) (hf : ContDiffAt ℝ 2 f 0) (hg : ContDiffAt ℝ 2 g 0)
+    (hf₀ : f 0 = 0) (hg₀ : g 0 = 0) (hf : ContDiffAt ℝ 1 f 0) (hg : ContDiffAt ℝ 1 g 0)
     (hD : ∀ᶠ z : H × ℝ in 𝓝 0, q + A z ∉ D ↔ f z.1 < z.2)
     (hJ : ∀ᶠ z : H × ℝ in 𝓝 0, q + A z ∉ J ↔ g z.1 < z.2) :
     ∃ c : GraphCylinder H q D J, (∀ z, c.coord z = q + A z) ∧ c.coord.symm q = 0 ∧
-      ContDiffOn ℝ 2 c.f c.base ∧ ContDiffOn ℝ 2 c.g c.base := by
+      ContDiffOn ℝ 1 c.f c.base ∧ ContDiffOn ℝ 1 c.g c.base := by
   obtain ⟨r,hr,hboth⟩ := Metric.mem_nhds_iff.mp (hD.and hJ)
   have hI : Ioo (-r) r ∈ 𝓝 (0:ℝ) := Ioo_mem_nhds (neg_lt_zero.mpr hr) hr
   have hfI : ∀ᶠ y in 𝓝 (0:H), f y ∈ Ioo (-r) r := hf.continuousAt (hf₀.symm ▸ hI)
@@ -257,8 +257,8 @@ private theorem make_cylinder {H : Type*} [NormedAddCommGroup H] [NormedSpace �
   have hh := (hf.eventually (by decide)).and ((hg.eventually (by decide)).and (hfI.and hgI))
   obtain ⟨b,hb,hhb⟩ := Metric.mem_nhds_iff.mp (inter_mem (ball_mem_nhds (0:H) hr) hh)
   let B := ball (0:H) b
-  have hfB : ContDiffOn ℝ 2 f B := fun y hy ↦ (hhb hy).2.1.contDiffWithinAt
-  have hgB : ContDiffOn ℝ 2 g B := fun y hy ↦ (hhb hy).2.2.1.contDiffWithinAt
+  have hfB : ContDiffOn ℝ 1 f B := fun y hy ↦ (hhb hy).2.1.contDiffWithinAt
+  have hgB : ContDiffOn ℝ 1 g B := fun y hy ↦ (hhb hy).2.2.1.contDiffWithinAt
   let e := A.toHomeomorph.trans (Homeomorph.addLeft q)
   have he (z) : e z = q + A z := rfl
   have heq : e.symm q = 0 := by
@@ -280,18 +280,18 @@ private theorem make_cylinder {H : Type*} [NormedAddCommGroup H] [NormedSpace �
   exact ⟨c,he,heq,hfB,hgB⟩
 
 /-- A limit of exposed common wall points has a single affine coordinate
-system in which both solids have C² one-sided graph descriptions. -/
+system in which both solids have C¹ one-sided graph descriptions. -/
 theorem exists_simultaneous_graph_cylinder {X : Type*} [NormedAddCommGroup X]
     [InnerProductSpace ℝ X] [FiniteDimensional ℝ X] {a q : X} {D J : Set X}
     (hD : Schiffer.Solid D) (hJ : Schiffer.Solid J)
     (hq : q ∈ closure (frontier D ∩ localSides a D J)) :
     ∃ (H : Submodule ℝ X) (A : (H×ℝ) ≃L[ℝ] X) (c : GraphCylinder H q D J),
       (∀ z, c.coord z = q + A z) ∧ c.coord.symm q = 0 ∧
-      ContDiffOn ℝ 2 c.f c.base ∧ ContDiffOn ℝ 2 c.g c.base := by
+      ContDiffOn ℝ 1 c.f c.base ∧ ContDiffOn ℝ 1 c.g c.base := by
   have hqD : q ∈ frontier D := closure_minimal inter_subset_left isClosed_frontier hq
   have hqJ : q ∈ frontier J := closure_minimal (fun x hx ↦ same_frontier hx.1 hx.2) isClosed_frontier hq
-  obtain ⟨g,hg,hg₀,hg',hgD⟩ := hD.wall q hqD
-  obtain ⟨h,hh,hh₀,hh',hhJ⟩ := hJ.wall q hqJ
+  obtain ⟨g,hg,hg₀,hg',hgD,_⟩ := hD.wall q hqD
+  obtain ⟨h,hh,hh₀,hh',hhJ,_⟩ := hJ.wall q hqJ
   obtain ⟨v,hv,hv'⟩ := common_direction hq hg hh hg' hh' hgD hhJ
   let H := LinearMap.ker (fderiv ℝ g q).toLinearMap
   obtain ⟨A,hA⟩ := split_axis (fderiv ℝ g q) v hv

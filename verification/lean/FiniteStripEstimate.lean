@@ -126,7 +126,7 @@ contraction of the layer mass. -/
 theorem layerContraction_of_field {w : X → ℝ} {k : ℝ} (hw : WeakEnergy.Field k Dᶜ w) (hJ : IsClosed J)
     (hwJ : ∀ x ∈ frontier J, c.coord.symm x ∈ c.base ×ˢ Ioo c.low c.high → w x = 0)
     (A : (Y × ℝ) ≃L[ℝ] X) (aff : ∀ z, c.coord z = q + A z)
-    (hf : ContDiffOn ℝ 2 c.f c.base) : LayerContraction μ w c := by
+    (hf : ContDiffOn ℝ 1 c.f c.base) : LayerContraction μ w c := by
   have hw0 (x : X) (hx : x ∈ D) : w x = 0 := hw.exterior x (by simpa using hx)
   intro M hM
   have hM0 : 0 ≤ M := by linarith

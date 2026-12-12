@@ -41,7 +41,7 @@ def Leading (Ω : Set Y) (f : Y → ℝ) (W : Y → ℝ → ℝ → ℝ) (b : Y)
 /-- Matching the first derivatives here uses only C¹ regularity on the
 base. No differentiability across the zero extension is used. -/
 theorem Leading.secant {Ω : Set Y} (ho : IsOpen Ω) {f g : Y → ℝ}
-    (hf : ContDiffOn ℝ 2 f Ω) (hg : ContDiffOn ℝ 2 g Ω)
+    (hf : ContDiffOn ℝ 1 f Ω) (hg : ContDiffOn ℝ 1 g Ω)
     {W : Y → ℝ → ℝ → ℝ} {b : Y} (hb : b ∈ Ω ∩ closure (interior {y | f y = g y}))
     (h : Leading Ω f W b) : Nonempty (FiniteContact.SecantExpansion Ω f g W b) := by
   let S := interior {y | f y = g y}
@@ -72,13 +72,13 @@ def wallLift (p : Wave E) (u : E → ℂ) (coord : Y × ℝ ≃ₜ E)
 
 end Leading
 
-/-- Boundary analysis still required for general C² obstacles. This is a
-statement about one physical solution in a single affine chart. -/
+/-- Optional expansion hypothesis for the alternative contact proof.
+It concerns one physical solution in a single affine chart. -/
 def BoundaryExpansion (p : Wave E) : Prop :=
   ∀ D u, Solid D → p.Solves D u → ∀ (H : Submodule ℝ E)
     (coord : (H × ℝ) ≃ₜ E) (q : E) (A : (H × ℝ) ≃L[ℝ] E),
     (∀ z, coord z = q + A z) →
-    ∀ (Ω : Set H) (f : H → ℝ) (l h : ℝ), IsOpen Ω → ContDiffOn ℝ 2 f Ω →
+    ∀ (Ω : Set H) (f : H → ℝ) (l h : ℝ), IsOpen Ω → ContDiffOn ℝ 1 f Ω →
       MapsTo f Ω (Ioo l h) →
       (∀ z ∈ Ω ×ˢ Ioo l h, coord z ∉ D ↔ f z.1 < z.2) →
       ∀ b ∈ Ω, Leading Ω f (p.wallLift u coord) b
@@ -106,7 +106,7 @@ theorem contact_in_chart (h : p.BoundaryExpansion)
     (he : EqOn u v (sea a {D,J})) (hq : q ∈ closure (frontier D ∩ localSides a D J))
     {H : Submodule ℝ E} (c : GraphCylinder H q D J)
     (A : (H × ℝ) ≃L[ℝ] E) (ha : ∀ z, c.coord z = q + A z)
-    (hf : ContDiffOn ℝ 2 c.f c.base) (hg : ContDiffOn ℝ 2 c.g c.base) :
+    (hf : ContDiffOn ℝ 1 c.f c.base) (hg : ContDiffOn ℝ 1 c.g c.base) :
     q ∈ localSides a D J := by
   apply c.localSides_of_fields hq
   refine ⟨p.wallLift u c.coord,p.wallLift v c.coord,

@@ -3,7 +3,7 @@ import FiniteMassPhysical
 import FiniteStripContact
 
 /-!
-# Local boundary doubling for a Helmholtz field on a C² exterior
+# Local boundary doubling for a Helmholtz field at a C¹,Dini wall
 
 This proof works with the real field itself, including the potential
 term in the frequency inequality. The expansion of the boundary gradient

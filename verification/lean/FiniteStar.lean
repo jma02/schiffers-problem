@@ -64,11 +64,11 @@ private theorem chord_positive {g : E → ℝ} {U : Set E} (hU : Convex ℝ U) {
 /-- The exterior of a C² solid is uniformly star-shaped in balls of radius
 `4*r` about centers at distance at most `C*r²` from the boundary. -/
 theorem Solid.local_star_centers {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
-    [FiniteDimensional ℝ X] {D : Set X} (hD : Solid D) {q : X} (hq : q ∈ frontier D) :
+    [FiniteDimensional ℝ X] {D : Set X} (hD : Solid D) {q : X} (hq : C2At D q) :
     ∃ ρ > 0, ∃ C > 0, ∀ p ∈ frontier D ∩ ball q ρ, ∀ r : ℝ, 0 < r → r < ρ →
       ∃ z : X, dist z p ≤ C*r^2 ∧ ∀ y ∈ ball z (4*r) ∩ Dᶜ, ∀ s : ℝ, 0 ≤ s → s ≤ 1 →
         z + s • (y-z) ∈ Dᶜ := by
-  obtain ⟨g,hg,-,hgrad,hwall⟩ := hD.wall q hq
+  obtain ⟨g,hg,-,hgrad,hwall⟩ := hq
   have hne : ∃ w, fderiv ℝ g q w ≠ 0 := by
     by_contra! h
     exact hgrad (ContinuousLinearMap.ext h)

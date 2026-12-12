@@ -9,7 +9,7 @@ Both scattering arguments are research drafts. Start with the [Lean proof map](l
 
 ## Finite-list proof
 
-[FiniteTheorem.lean](lean/FiniteTheorem.lean) proves `Wave.one_wave_list` for classical solutions with C² walls in dimension at least two. The list is finite, with an exponential bound witnessed by one inclusion-minimal member and a linear bound for the connected sublist. The [proof map](lean/README.md) explains the boundary estimates and distinguishes the checked Sobolev bound from the sharper manuscript constant.
+[FinitePaper.lean](lean/FinitePaper.lean) proves `Wave.one_wave_graph` for classical solutions with C¹,Dini graph walls in dimension at least two. The list is finite, with an exponential bound witnessed by one inclusion-minimal member and a linear bound for the connected sublist. The [adaptive two-wave proof](lean/FiniteAdaptive.lean) gives a finite exceptional set of second directions. The [proof map](lean/README.md) explains the boundary estimates and distinguishes the checked Sobolev bound from the sharper manuscript constant.
 
 The [original tree-counting file](lean/finite_list_count.lean) is still independently runnable with just the Lean core library. Use `lean verification/lean/finite_list_count.lean` from the repository root.
 
