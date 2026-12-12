@@ -1,5 +1,9 @@
 # Problem 1 with one incident plane wave
 
+**Two incident directions fixed in advance.** For any such pair and any finite set of observation angles in the plane, two different sound-soft obstacles can agree exactly on the entire first pattern and at all those angles on the second. Their second patterns can be arbitrarily close uniformly, yet they differ somewhere. Both waves remain nonzero in the region between the changing boundaries. [Proof and precise limits](scratchpad2/two-prescribed-finite-receivers.md) · [Continuous arrays for several inputs](scratchpad2/two-prescribed-array.md) · [Four independent modes in a nonsymmetric annulus](scratchpad2/two-prescribed-annulus.md)
+
+**Every second direction separates the small-inner-radius examples.** A continuous rotational symmetry of the region between the two boundaries restricts the possible incident directions, even if the rest of the obstacle lacks that symmetry. The planar and higher-dimensional examples with small inner radii cannot give a two-wave counterexample. [Proof and consequence for the exact lists](scratchpad2/two-prescribed-symmetries.md)
+
 **For every fixed admissible planar sound-soft obstacle and every fixed $k>0$, only finitely many incident directions can have a different matching obstacle.** Both solids may be disconnected and there is no uniform bound on the number of rival components. The rival can change with the direction. Each comparison uses one full complex far-field column. The argument excludes accumulation of distinct bad directions. It leaves open whether even one isolated bad direction can occur.
 
 [Proof of finiteness](scratchpad2/planar-finite-directions.md) · [First-exit argument](scratchpad2/angular-free-disk.md) · [Single-valued graph and simple connectivity](scratchpad2/angular-graph-without-holes.md) · [Earlier bounded-count proof](scratchpad2/bounded-count-angular-finiteness.md) · [Limit charts](scratchpad2/rough-angular-limit-chart.md)
