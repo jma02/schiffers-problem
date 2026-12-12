@@ -1,0 +1,1447 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,hypcap=false]{caption}
+\usepackage[colorlinks=true,linkcolor=teal!60!black,urlcolor=teal!60!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pd}{\partial}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\Phiout}{\tfrac{\ii}{4}H_0^{(1)}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\usepackage{booktabs}
+\definecolor{ink}{HTML}{173448}
+\definecolor{sea}{HTML}{007878}
+\definecolor{rust}{HTML}{B84B1F}
+\definecolor{mist}{HTML}{DBF1ED}
+\newcommand{\cellrad}{12.781}
+\newcommand{\jj}{j_{1,1}}
+\newcommand{\ph}{\varphi}
+\newcommand{\nd}{\partial_\nu}
+\newcommand{\sg}{\sigma}
+\newcommand{\dg}{\mathrm{d}}
+\newcommand{\cs}{\mathcal C}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\bR}{B_R}
+\newcommand{\bs}{\boldsymbol}
+\begin{document}
+
+
+\begin{center}
+{\LARGE\bfseries How many obstacles can fit the same far field\\[3pt]
+inside a given disk?\par}
+\medskip
+{\large A planar packing construction for one incident plane wave\par}
+\medskip
+{\small Research draft for verification}
+\end{center}
+
+\section{A sharp exponent for the size of a list}
+
+Fix \(k>0\) and \(d\in S^1\). Illuminate a nonempty bounded open
+solid \(D\subset\R^2\) with \(P(x)=\exp(\ii k d\cdot x)\). The fluid
+\(E_D=\R^2\setminus\overline D\) is connected and the boundary is
+one-sided \(C^2\). The solid may have several components. The total
+field \(U_D\) solves \((\Delta+k^2)U_D=0\) in the fluid, vanishes on
+the boundary and differs from \(P\) by an outgoing field. A pattern
+\(F\) records the complex far field of \(U_D-P\) in all observation
+directions.
+
+Write \(\calL(F)\) for all solids giving \(F\) in this experiment.
+For \(x=kR\) let
+\[
+   M(x)=\sup_F\#\{D\in\calL(F):\overline D\subset B_R(0)\}.
+\]
+Scaling and rotation remove the separate dependence on \(k,d\).
+Here the disk restricts every candidate that we count.
+
+\begin{theorem}\label{thm:packing}
+Let \(s=\cellrad\). Whenever \(q\ge1\) open disks of radius \(s/k\)
+with disjoint interiors fit inside \(B_R\), some pattern has an
+\emph{unrestricted} list of exactly \(2^q\) solids, all compactly
+contained in \(B_R\). In particular two distinct solids with a common pattern can
+both fit in a disk of scaled radius strictly below \(\cellrad\).
+There are bounds
+\[
+ \frac{\pi}{2\sqrt3\,s^2}
+ \ \le\ \liminf_{x\to\infty}\frac{\log_2 M(x)}{x^2}
+ \ \le\ \limsup_{x\to\infty}\frac{\log_2 M(x)}{x^2}
+ \ \le\ \frac1{12}.
+\]
+\end{theorem}
+
+The constants are separated. The conclusion about growth is that
+the logarithm of the largest list is of order \((kR)^2\). If only
+the true solid is known to fit in the disk, the lower bound still
+holds. The upper bound here uses the disk for the competing solids
+as well.
+
+\subsection*{What is in each disk?}
+
+Each disk contains a finite set of tiny common sound-soft disks and
+a pair \(K_i\Subset W_i\) of strictly convex real-analytic domains
+near concentric disks. Write \(A\) for the union of all the common
+disks. Their closures and the \(\overline W_i\) are mutually disjoint.
+The complete list is
+\begin{equation}\label{eq:list}
+        \calL(F)=\left\{ A\cup\bigcup_{i=1}^q D_i:
+                             D_i\in\{K_i,W_i\}\right\}.
+\end{equation}
+The total perimeter of \(A\) may be as small as desired. The core
+\(K_i\) has a positive size in the numerical choice of radii here.
+Section~\ref{sec:generic} also gives a proof without numerical checks
+and lets the perimeter of the least choice tend to zero in a larger
+enclosure.
+
+\clearpage
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+\begin{scope}[shift={(-.4,0)}]
+  \draw[ink!55] (0,0) circle (2.67);
+  \foreach \x/\y in {0/0,1.77/0,-1.77/0,.885/1.533,-.885/1.533,.885/-1.533,-.885/-1.533}{
+   \begin{scope}[shift={(\x,\y)}]
+     \draw[ink!20] (0,0) circle (.88);
+     \foreach \a in {0,12,...,348}{\fill[ink] (\a:.82) circle (.022);}
+     \fill[sea] (0,0) circle (.22);
+     \draw[rust,thick] (0,0) circle (.445);
+   \end{scope}
+  }
+  \node[ink] at (0,-3.03) {seven cells, \(2^7=128\) candidates};
+\end{scope}
+\begin{scope}[shift={(6.08,0)}]
+  \fill[mist] (0,0) circle (1.23);
+  \fill[sea] (0,0) circle (.62);
+  \draw[rust,very thick] (0,0) circle (1.23);
+  \draw[ink!20] (0,0) circle (2.60);
+  \foreach \a in {0,5,...,355}{\fill[ink] (\a:2.44) circle (.033);}
+  \foreach \a in {205,208,211}{\fill[ink] (\a:2.30) circle (.030);}
+  \node[white] at (0,0) {\(K\)};
+  \draw[->,rust] (.87,1.66) node[above] {\(\partial W\)} -- (58:1.26);
+  \draw[->,ink] (-1.60,2.69) node[above] {common disks} -- (122:2.47);
+  \node[ink] at (0,-3.03) {one cell, enlarged};
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{Each inner disk can be enlarged to its orange
+wall without changing the field outside that wall. A few auxiliary
+disks can share one small region in a single cell. The tiny disks,
+clearances and wall deformations are schematic.}
+\end{center}
+
+\subsection*{Why work with a chamber?}
+
+To obtain many independent choices, the space needed by a single
+pair must stay bounded as we add neighbors. A large array of distant
+scatterers can shape the field near one pair, but controlling the
+room for all the arrays is difficult.
+
+Instead we almost close a circular chamber around each pair. When
+closed, the chambers do not communicate through the exterior. We
+start with an exact standing radial mode times \(\e^{\ii\theta}\)
+inside each one. To see how the plane excites each chamber when the
+circles open a little, we need only a nonzero Fourier coefficient of
+the exterior normal derivative on each closed chamber. Its size can
+depend on the whole configuration. We can choose the opening as small
+as necessary \emph{after} fixing the configuration.
+
+Here is the order of the proof, in units with \(k=1\).
+Sections~\ref{sec:cell}--\ref{sec:closed} solve an auxiliary forced
+interior problem. Section~\ref{sec:strong} couples it to the plane
+by a large finite jump in the normal derivative. Section~\ref{sec:disks}
+replaces the jump by ordinary Dirichlet disks. These steps already
+supply at least \(2^q\) choices. Section~\ref{sec:exact} excludes
+every further rival. Section~7 counts how many cells fit
+and proves the upper bound.
+
+We use the Laurent projection method in Section~2 of
+\emph{One incident plane wave and many sound-soft obstacles in the
+plane} (called \emph{Construction}). We review the needed estimates,
+including the new linear equations. The upper bound uses the splitting
+argument in \emph{A finite list of sound-soft obstacles for one
+prescribed plane wave}, the short manuscript in this project.
+The enclosed examples below do not rely on the upper bound.
+
+\section{The circular calculation}\label{sec:cell}
+
+Write \(H_m=J_m+\ii Y_m\), and use the absolute order for negative
+angular indices. Choose
+\[
+     a=3.2749,\qquad h=3.27489,\qquad T=12.78090,\qquad
+     Z(r)=J_1(a)Y_1(r)-Y_1(a)J_1(r).
+\]
+Let \(b,c,L\) be the next three successive zeros of \(Z\) after
+\(a\). The two possible walls will be near \(a,b\). The radius \(h\)
+is for sources hidden inside both. The radius \(T\) is where we
+control the regular part of the field. The large circle at \(L\)
+will eventually be replaced by many small disks. We must also
+prevent the zero circle at \(c\) from giving another choice.
+
+\begin{lemma}[Radial data]\label{lem:radii}
+With \(\jj\) the first positive zero of \(J_1\),
+\[
+ h<a<\jj,\qquad b<c<b^2/h<T<L<\cellrad,\qquad J_m(L)\ne0
+                         \quad(m=0,1,\ldots).
+\]
+Define
+\begin{align*}
+ R_m(r)&=J_m(r)/J_m(L),\\
+ X_m(r)&=J_m(L)Y_m(r)-Y_m(L)J_m(r),\\
+ A_n(r)&=\begin{cases}
+           X_{n-1}(r),& n\ne2,\\
+           R_1(r)-R_3(r),&n=2 .
+         \end{cases}
+\end{align*}
+Then
+\begin{equation}\label{eq:D}
+ D_n=A_n(a)X_{n+1}(b)-A_n(b)X_{n+1}(a)\ne0
+                         \qquad (n\ge1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First reduce the infinite assertions to finite checks. For \(m\ge13>L\),
+the equation \((rf')'=(m^2/r-r)f\) prevents a nonzero solution from
+vanishing at two positive radii through \(L\). Multiply by \(f\)
+and integrate between the two zeros. The same argument from zero
+applies to \(J_m\), so \(J_m(L)\ne0\). Each \(X_m\) has its only
+zero there at \(L\) and \(X_m'(L)=2/(\pi L)>0\).
+For \(n\ge14\) put \(m=n-1,\ M=n+1\). Then
+\[
+ \big[r(X_m' X_M-X_m X_M')\big]'=(m^2-M^2)X_m X_M/r<0
+                                \quad(0<r<L).
+\]
+The bracket vanishes at \(L\), so \(X_m/X_M\) is strictly increasing
+on \((0,L)\). This proves \eqref{eq:D} in these orders.
+
+The finite calculations are reproduced in Appendix~\ref{app:checks}.
+Here are bounds with digits rounded outwards.
+\[
+\begin{array}{r@{\quad<\ }c@{\ <\quad}l}
+ 6.46962023 & b & 6.46962024\\
+ 9.62983708 & c & 9.62983709\\
+ 12.78092863 & L & 12.78092864
+\end{array}
+\qquad
+\begin{array}{rl}
+ T-b^2/h &>1.69\cdot10^{-5},\\
+ L-T &>2.86\cdot10^{-5},\\
+ \min_{0\le m\le12}|J_m(L)|&>10^{-6},\\
+ \min_{1\le n\le13}|D_n|&>10^{-7}.
+\end{array}
+\]
+At the three narrower brackets in the appendix \(Z\) changes sign.
+These are successive zeros, since \(v=\sqrt r\,Z(r)\) solves
+\(v''+(1-3/(4r^2))v=0\). The Dirichlet interval inequality between
+zeros gives a spacing strictly above \(\pi\), and \(L-a<4\pi\).
+This spacing applies also to \(\sqrt r\,J_1\) starting at zero.
+Since \(a<2\pi\), \(J_1(a)>0\) and \(J_1\) starts positive with
+simple positive roots, we get \(a<\jj\).
+\end{proof}
+
+\subsection{Using two real equations to move a wall}
+
+Inside one cell use complex coordinates \(z=r\e^{\ii\theta}\).
+We allow a singular part
+\[
+   W_C(r,\theta)=
+       \sum_{m\in\Z} C_m\,\frac{H_{|m|}(r)}{H_{|m|}(h)}
+                                  \e^{\ii m\theta},
+   \quad r>h,\qquad \sum_m |C_m|<\infty .
+\]
+The series and every fixed number of derivatives converge uniformly
+on compact subannuli. It is outgoing by Green representation from an
+interior circle of radius bigger than \(h\). Throughout this proof
+we fix the two complex entries
+\[
+          C_1=-\ii J_1(a)H_1(h),\qquad C_{-1}=0 .
+\]
+Write \(C^*\) for the sequence with all its other entries zero.
+The reference field \(u_*=Z(r)\e^{\ii\theta}\) is \(W_{C^*}\)
+plus a regular solution. Let \(\calP_T\) be the Banach space of
+continuous functions on \(\overline B_T\) satisfying
+\((\Delta+1)p=0\) in \(B_T\), with its uniform norm. We work with
+\[
+     u=W_C+p,\qquad p\in\calP_T,
+\]
+close to the reference in these two norms. All parameters are real,
+with complex entries regarded as pairs of real coordinates.
+
+Set \(P_u=\Re(u/z)\), \(Q_u=\Im(u/z)\). At the reference they are
+\(Z(r)/r\) and zero. For \(j=a,b,c\) the equation \(P_u=0\)
+defines a unique nearby real-analytic radial graph \(\Gamma_j\)
+by the simple zero at \(j\). We need \(Q_u=0\) all along the first
+two graphs. We recall how to write this as a well-conditioned system.
+
+For \(j=a,b\) choose \(j<\ell_j<j^2/h\). Use the algebra of Laurent
+series \(f(z)=\sum_l f_l z^l\) with norm
+\[
+        \sum_l |f_l|\max(h^l,\ell_j^l).
+\]
+For continuation treat \(z,\bar z\) as independent and put
+\(\bar z=j^2(1+v)/z,\ r=j\sqrt{1+v}\). Conjugate coefficients and
+reverse angular signs when continuing the conjugate field.
+For small scalar complex \(v\) both quadratures are holomorphic
+in \(v\) with values in this algebra. To see the bound, the negative
+Hankel mode of order \(m\ge1\) without its coefficient becomes
+\[
+       (h/z)^m\,\frac{r^m H_m(r)}{h^m H_m(h)}.
+\]
+The first factor has norm one and the second is uniformly bounded
+at large \(m\), by \(H_m(r)\sim-\ii(m-1)!(2/r)^m/\pi\).
+For the positive sign the first factor becomes \((hz/r^2)^m\)
+of norm at most one. The conjugates obey the same bounds.
+At a fixed radius \(T_0\) strictly between \(b^2/h\) and \(T\)
+avoiding all Bessel zeros, the regular Fourier coefficients
+are bounded by \(\|p\|_\infty\). The corresponding continued modes
+have norms bounded by a constant times
+\[
+      \|p\|_\infty\left[(\ell_j/T_0)^m+
+                                      (|r|^2/(hT_0))^m\right].
+\]
+Use \(J_m(r)\sim(r/2)^m/m!\) and shrink the scalar disk so the
+ratios stay strictly below one. Both large-order estimates are
+uniform in small complex neighborhoods of the fixed radii, by the
+integer-order series in \emph{Construction}. Cauchy's coefficient
+estimate in \(v\) now allows substitution of any \(v(z)\) of small
+algebra norm. This step is why the strict margin \(b^2/h<T\)
+was checked.
+
+The derivative of the continued \(P_u\) in \(v\) at the base is
+multiplication by \(Z'(j)/2\). The implicit function theorem solves
+for \(v_j(z)\) in the algebra. Pointwise uniqueness of the small
+scalar root, uniform on the closed annulus by the same derivative
+bound, gives \(v_j(z)=|z|^2/j^2-1\) on \(\Gamma_j\). Denote by \(F_j\)
+the continued \(Q_u\) with this substitution. Define
+\[
+  \mathcal N_j(u)=(h^{-n}[z^{-n}]F_j)_{n\ge1}\in\ell^1,\qquad
+                    B(u)=\Re[z^0]F_a .
+\]
+These are real analytic in \((C,p)\). If \(\mathcal N_j=0\),
+then \(F_j\) is holomorphic inside the graph and real on it.
+By the maximum principle its imaginary part vanishes inside, making
+\(F_j\) constant. Thus \(\mathcal N_a=\mathcal N_b=0,\ B=0\)
+gives \(u=0\) on \(\Gamma_a\) and \(u=\ii t z\) for a real constant
+\(t\) on \(\Gamma_b\). The imaginary part of Green's identity in
+the gap then gives
+\[
+           t\Re\int_{\Gamma_b}\bar z\,\nd u\dd s=0.
+\]
+The multiplier is \(2\pi b^2Z'(b)\ne0\) at the base. It stays
+nonzero, so both walls have zero pressure. The gap has no other
+zero, by monotone radial crossing in either collar and a positive
+minimum of \(|u_*|\) on the remaining compact annulus.
+
+\section{A forced interior problem in each cell}\label{sec:closed}
+
+Work at \(k=1\) in the given packing of \(q\) cells. Fix an angular
+order \(N\ge4\) to be taken large. In local polar coordinates at
+the center of cell \(i\), put
+\begin{equation}\label{eq:wall}
+   \Sigma_i:\quad r=L+s_i\cos 2\theta+t_i\sin 2\theta+
+                                     \varepsilon\tau\cos N\theta .
+\end{equation}
+The real numbers \(s_i,t_i\) will be solved for, and \(\tau\) will be
+a fixed bounded real number. We always stay close enough to the
+circles that the surfaces are disjoint, strictly inside the cells
+and outside the closed reporting disks of radius \(T\).
+Let \(\nu\) point out of the enclosed regions \(V_i\).
+The filled interior problem with Dirichlet data is nonresonant by
+Lemma~\ref{lem:radii} and remains so under small changes.
+Denote its regular solution operator by \(\mathcal P_i\), tracing in
+the angular parametrization of \(\Sigma_i\).
+
+Let \(G^0\) be the total wave for the prescribed plane scattered by
+all the filled \(V_i\), and \(g_i=\nd G^0|_{\Sigma_i}\) from outside.
+Both maps \(\mathcal P_i\) and \(g_i\) depend smoothly on the
+parameters. For detail, map a thin neighborhood of each fixed circle
+to the new one by a smooth radial interpolation, equal to the identity
+on the reporting disk and outside a slightly larger circle. On a
+fixed large circle impose the outgoing Dirichlet-to-Neumann condition
+on the exterior scattered part. The interior and truncated exterior
+Dirichlet solution operators on these fixed domains are invertible
+at the base by nonresonance and exterior uniqueness, respectively.
+The variational forms are compact perturbations of coercive forms
+as in Section~\ref{sec:strong}. Inverting the small smooth changes
+of the operators on \(H^1\) gives smooth dependence. Boundary estimates
+on the fixed smooth collars give the same assertion in each fixed
+finite smooth norm for smooth data. We denote traces by \(\gamma_i\).
+
+Choose a smooth strictly positive real \(w_i(\theta)\) such that
+at the circular configuration
+\begin{equation}\label{eq:drive}
+ f_i=\frac{1}{2\pi}\int_0^{2\pi}
+          w_i(\theta)g_i^0(\theta)\e^{-\ii\theta}\dd\theta\ne0 .
+\end{equation}
+Here \(g_i^0\) means \(g_i\) evaluated on the base circles. If this
+were impossible, taking small real perturbations of \(w_i=1\)
+would force \(g_i^0\) to vanish identically. Its Dirichlet trace
+is already zero, so continuation of \(G^0\) from zero Cauchy data
+would contradict its plane at infinity. We may take
+\(1/2<w_i<3/2\). No uniform lower bound for \(|f_i|\) is needed.
+
+We first fit the local walls to the following \emph{auxiliary}
+interior field with one free phase \(\alpha_i\) per site,
+\begin{equation}\label{eq:ideal}
+ u_i=W_{C_i}
+       +\mathcal P_i\big(\varepsilon\e^{-\ii\alpha_i}w_i g_i
+                            -\gamma_i W_{C_i}\big).
+\end{equation}
+At \(\varepsilon=s_i=t_i=0,\ C_i=C^*\), this is \(u_*\) by
+the normalization of \(C^*\), the zero at \(L\) and nonresonance.
+The data in \eqref{eq:ideal} are smooth in all variables into the
+norms of the previous section. In particular every fixed spatial
+derivative of \(W_{C_i}\) on a collar of \(\Sigma_i\) is bounded
+by \(C\|C_i\|_1\), since the collar is a positive distance from \(h\).
+
+\subsection{The two missing source modes}
+
+First solve only \(\mathcal N_a(u_i)=\mathcal N_b(u_i)=0\) at
+each site. At \(\varepsilon=0\) the derivative in the source and
+shape variables separates by site. The reference \(Q_{u_*}\) is
+identically zero, hence graph displacement drops out of its first
+variation. For a variation \(\dot u=\sum_m u_m(r)\e^{\ii m\theta}\)
+the \(n\)-th row at \(j=a,b\) is
+\begin{equation}\label{eq:row}
+       \frac{(j/h)^n}{2\ii j}
+          \big(u_{1-n}(j)-\overline{u_{1+n}(j)}\big),\qquad n\ge1 .
+\end{equation}
+Varying \(C_m\), \(m\ne\pm1\), gives the radial factor of order
+\(l=|m|\)
+\[
+      D_l^0(r)=\frac{H_l(r)-H_l(L)R_l(r)}{H_l(h)}
+               =\frac{\ii X_l(r)}{J_l(L)H_l(h)} .
+\]
+For \(n\ne2\) the two rows in
+\((\dot C_{1-n},\overline{\dot C_{1+n}})\) are invertible by
+\eqref{eq:D}. The matrices, omitting \(1/(2\ii)\), tend to the
+two rows \((1/h,-h/j^2)\). Indeed
+\(D_l^0(j)=(h/j)^l(1+O(1/l))\), since the regular reflected part
+is smaller by \(O((j/L)^{2l})\). The inverse is bounded on the
+two \(\ell^1\) sequences.
+
+For \(n=2\) the order \(-1\) source is frozen. Even if freed it
+would give zero at both radii. Instead use the two real shape
+variables in \eqref{eq:wall}. Changing the boundary of the zero-trace
+problem gives the regular solution with trace
+\[
+          -Z'(L)\e^{\ii\theta}
+                   (\dot s\cos2\theta+\dot t\sin2\theta).
+\]
+This follows by differentiating the vanishing trace at the moving
+points. The derivative inside is regular because the singular
+source is fixed. The order \(-1\) coefficient and conjugate order
+\(3\) coefficient of this trace coincide, both equal to
+\(-Z'(L)(\dot s+\ii\dot t)/2\). Thus the new column in \eqref{eq:row}
+is proportional to \(R_1(j)-R_3(j)\). Together with the source of
+order \(3\) it is invertible by the modified \(D_2\) of the lemma.
+All free coordinates have now been used exactly once.
+
+The implicit function theorem therefore gives a smooth solution
+for the free \(C_i,s_i,t_i\) near the base for small
+\(\varepsilon\), with phases as parameters. At \(\varepsilon=0\)
+the solution is the same for all phases.
+
+
+\subsection{The phases and the constant equations}
+
+Substitute the solution just obtained in \(B(u_i)\).
+It vanishes at \(\varepsilon=0\) for every phase vector. Thus
+\(B(u_i)/\varepsilon\) extends smoothly by integrating the
+\(\varepsilon\)-derivative of the numerator along a segment. At \(\varepsilon=0\) its value is
+\begin{equation}\label{eq:phase}
+      \frac{R_1(a)}{a}\Im(\e^{-\ii\alpha_i}f_i).
+\end{equation}
+Indeed the constant of \(Q\) depends to first order only on the
+order \(1\) part of \(u\). The free sources omit that order, the
+two shape corrections have orders \(-1,3\), and the extra
+oscillation in \eqref{eq:wall} gives \(1-N,1+N\). The derivative
+of \(g_i\) from any change of any wall is multiplied by the
+vanishing prefactor \(\varepsilon\). Only the leading boundary
+drive in \eqref{eq:ideal} remains. Its regular extension gives
+\eqref{eq:phase}.
+
+Choose \(\alpha_i^0\) with \(\e^{-\ii\alpha_i^0}f_i=|f_i|\).
+The phase derivative in \eqref{eq:phase} is diagonal and nonsingular
+since \(J_1(a)J_1(L)\ne0\). A second implicit function theorem gives
+the phases for small \(\varepsilon\). For every sufficiently small
+\emph{positive} \(\varepsilon\) the derivative of the full original
+system in the free sources, shapes and phases is invertible.
+In fact its first block is invertible, and its Schur complement is
+\(\varepsilon\) times the invertible derivative of the divided
+equations. This inverse may grow as \(\varepsilon\) decreases.
+
+\subsection{Breaking the extra zero circle}\label{sec:break}
+
+This paragraph is needed only for the exact count. On the graph
+\(\Gamma_c\) consider the real function \(Q_u\) of angle. We want
+it to be nonzero at some angle, so that it cannot vanish on an
+arc. Its first variation at the reference is obtained by evaluation
+at \(c\), again because the base \(Q\) vanishes identically.
+
+After solving the system, this variation in \(\varepsilon\) is
+affine in \(\tau\). The limiting phases do not depend on \(\tau\)
+by \eqref{eq:phase}, and phase changes first enter the drive at
+second order. The direct coefficient of \(\tau\) in the field
+variation is
+\[
+   -\frac{Z'(L)}2\left[
+        R_{N-1}(r)\e^{\ii(1-N)\theta}
+             +R_{N+1}(r)\e^{\ii(1+N)\theta}\right].
+\]
+Its contribution to the order \(N\) sine coefficient of \(Q\) at \(c\)
+has magnitude
+\[
+   \frac{|Z'(L)|}{2c}\,(c/L)^{N-1}
+             \big[1-(c/L)^2+O(1/N)\big].
+\]
+Only the two sources from block \(N\) respond to this part of the
+forcing. At \(a,b\) the normalized right side \eqref{eq:row}
+is \(O((b/h)^N(b/L)^{N-1})\). The uniform inverse bounds the
+source variations by the same quantity. At \(c\), multiplying by
+\(O((h/c)^{N-1})\) for their radial decay, their contribution is
+at most
+\[
+     C (b/c)^{N-1}(b/L)^{N-1}.
+\]
+Here \(C\) is independent of \(N\) as these are derivatives at the
+fixed circular reference. The ratio to the direct term tends to
+zero. Fix a sufficiently large \(N\). At most one real \(\tau\)
+cancels that first sine variation per cell. Take a bounded \(\tau\)
+avoiding the finitely many cancellations. Then choose and fix
+\(\varepsilon>0\) small enough for every cell.
+
+It follows that between the moving outer wall and radius
+\(T\), the only possible further zeros in a cell lie on
+the graph near \(c\). They are isolated there by analyticity in the
+angle. More precisely there is a zero-free collar just outside
+\(\Gamma_b\), and a zero-free neighborhood of the reporting circle.
+These conclusions persist under sufficiently small changes of the
+regular and source parts preserving the wall equations. Use strict
+radial crossing at each of \(a,b,c\), one nonzero value on the graph
+near \(c\), and the positive minimum of the reference modulus on
+the remaining compact intervals. The oscillation at \(c\) can be
+very small. Subsequent errors are chosen only after it has been fixed.
+
+\section{Opening the chambers to one physical plane}\label{sec:strong}
+
+The boundary data in \eqref{eq:ideal} are so far auxiliary.
+We show they arise as a limit of transmission problems. All estimates
+in this and the next section are local in the controls on a fixed
+neighborhood of the solution just obtained. The positive
+\(\varepsilon\), the geometry and the number of cells are fixed.
+
+For a small positive \(\delta\) use the incident field
+\begin{equation}\label{eq:free}
+   I=P+\frac{\delta}{\varepsilon}
+          \sum_{i=1}^q \e^{\ii\alpha_i} W_{C_i}(x-x_i),
+\end{equation}
+where \(x_i\) are the cell centers. This notation is temporary.
+The singular terms are outgoing and will be hidden by the fitted
+walls. Across each \(\Sigma_i\) seek a continuous field \(U\)
+with \(U-I\) regular in every chamber and outgoing at infinity,
+and with the derivative difference
+\begin{equation}\label{eq:delta}
+             \nd U_{\rm out}-\nd U_{\rm in}
+                      =\frac{1}{\delta w_i}\,U .
+\end{equation}
+Both derivatives use the same normal pointing out of the chamber.
+In each open region the field satisfies the Helmholtz equation
+where defined. Inside a chamber the regularity condition means
+that after subtracting \(I\) the remainder extends through the
+source disk as a homogeneous solution.
+
+\begin{lemma}\label{lem:strong}
+Subtract \(W_{C_i}\) from the scaled interior field
+\(\varepsilon\e^{-\ii\alpha_i} U/\delta\) in chamber \(i\).
+As \(\delta\downarrow0\), the regular part converges in \(\calP_T\)
+to the regular part of \eqref{eq:ideal}. The convergence includes
+first derivatives in all controls in their operator norms.
+\end{lemma}
+\begin{proof}
+Write \(\Lambda_{\rm in}\) and \(\Lambda_{\rm out}\) for the regular
+interior and outgoing exterior Dirichlet-to-Neumann operators,
+using \(\nu\) on both sides. The interior map acts separately on
+each cell, the exterior one on all cells together. Put
+\[
+   A_0=\Lambda_{\rm in}-\Lambda_{\rm out},\qquad
+   S_i=W_{C_i}-\mathcal P_i(\gamma_i W_{C_i}),\qquad
+   H_i^0=\e^{\ii\alpha_i}\nd S_i .
+\]
+Thus \(S_i\) has zero outer trace. With
+\(v=(\varepsilon/\delta)U|_{\cup_i\Sigma_i}\), the exterior is
+\(G^0\) plus the outgoing solution of trace \((\delta/\varepsilon)v\).
+The interior is \((\delta/\varepsilon)
+(\e^{\ii\alpha_i} S_i+\mathcal P_i v_i)\). Substitution gives
+\begin{equation}\label{eq:op}
+       (w^{-1}+\delta A_0)v=\varepsilon g-\delta H^0 .
+\end{equation}
+In particular \(v_0=\varepsilon w g\) is the proposed limiting trace.
+
+The factor \(\delta A_0\) cannot simply be discarded in \(L^2\)
+operator norm. We record the estimate that treats all tangential
+frequencies. With all boundary norms on the union of the circles
+after smooth transport, we have
+\begin{equation}\label{eq:garding}
+       \Re\ip{A_0 f}{f}\ \ge\
+       c_0\|f\|_{H^{1/2}}^2-C_0\|f\|_{L^2}^2 .
+\end{equation}
+Indeed truncate the exterior at a fixed circle of radius \(B\)
+containing the chambers. Use Green's identity on the interior and
+exterior solutions of trace \(f\). The left side is the sum of the
+integrals of \(|\nabla u|^2-|u|^2\) on those domains, minus the real
+part of the outgoing boundary form on the truncating circle.
+There the multipliers are \(H_m'(B)/H_m(B)=-m/B+O(1)\)
+as \(m\to\infty\), so the term with its minus sign satisfies
+\[
+    -\Re\langle\Lambda_B v,v\rangle\ge-C\|v\|_{L^2(\partial B_B)}^2
+\]
+for the trace \(v\) at the truncating circle. The interior trace theorem
+controls \(\|f\|_{H^{1/2}}\) by the interior \(H^1\) norms.
+All \(L^2\) errors come from compact maps on \(H^{1/2}\) by the
+bounded Poisson operators into \(H^1\) and compact embedding on
+the bounded domains and the large circle. Bounded solvability there
+follows from the same large-circle symbol, compactness of the lower
+order forms, and uniqueness. For any such compact map \(K\) and
+any \(\eta>0\),
+\[
+       \|Kf\|^2\le\eta\|f\|_{H^{1/2}}^2+C_\eta\|f\|_{L^2}^2 .
+\]
+Otherwise normalize a contradicting sequence in \(H^{1/2}\) and
+pass to a weak subsequence. Its \(L^2\) limit is zero and so is its
+strong image under \(K\). Absorbing the first term proves
+\eqref{eq:garding}. The estimate is uniform in a small neighborhood
+by smooth transport of the forms, including the surface Jacobian.
+
+Consequently \eqref{eq:op} is uniformly coercive for small \(\delta\)
+in the norm
+\[
+       \|f\|_\delta^2=\|f\|_{L^2}^2+\delta\|f\|_{H^{1/2}}^2 .
+\]
+First derivatives of the form are bounded in this same norm.
+In fact the derivatives of \(A_0\) are bounded from \(H^{1/2}\)
+to \(H^{-1/2}\) by the fixed-domain argument, and retain the factor
+\(\delta\). The residual at \(v_0\) and its first derivatives have
+\(L^2\) norm \(O(\delta)\). This uses smooth boundary data,
+including the uniformly smooth hidden fields in the collars.
+Solving for \(v-v_0\) and differentiating that error equation gives
+\(O(\delta)\) in \(\|\cdot\|_\delta\), hence \(O(\sqrt\delta)\)
+in \(H^{1/2}\), also for the derivatives. The Poisson map and
+its derivatives take these errors to \(H^1\) in the chambers.
+The coordinate change is the identity near the reporting disks.
+Interior estimates give convergence in \(\calP_T\), as required.
+\end{proof}
+
+At our fixed positive \(\varepsilon\), Lemma~\ref{lem:strong}
+gives convergence in \(C^1\) of the wall equations on a small ball
+of controls. Recall the elementary stability principle used here.
+If a residual \(F\) has a zero with invertible derivative \(J\),
+take a small closed ball there with
+\(\|1-J^{-1}F'\|<1/4\). For a sufficiently close \(C^1\) residual
+\(\widetilde F\), the map \(x\mapsto x-J^{-1}\widetilde F(x)\)
+has Lipschitz constant below \(1/2\) and moves the center by less
+than half the radius. Its fixed point has invertible residual
+derivative. Thus we can fix a positive \(\delta\) with an actual
+solution for \eqref{eq:delta}, preserving the strict conclusions
+of Section~\ref{sec:break}.
+
+
+\section{Replacing each interface by finitely many disks}\label{sec:disks}
+
+For this section write \(\lambda_i=1/(\delta w_i)>0\).
+It can be large, but it is fixed. Write \(y_i(\theta)\) for the
+parametrization \eqref{eq:wall} translated to the cell center, and put
+\(a_i(\theta)=\lambda_i(\theta)|y_i'(\theta)|\).
+Use an equally spaced mesh on each angular circle with \(n\) points
+and step \(\Delta=2\pi/n\). For a mesh index \(l=(i,j)\) write
+\[
+    y_l=y_i(\theta_j),\qquad \mu_l=\Delta a_i(\theta_j),\qquad
+               r_l=\exp(-2\pi/\mu_l).
+\]
+Place a sound-soft disk of radius \(r_l\) at \(y_l\). There are \(qn\)
+disks. Uniformly on a small neighborhood of the chosen controls,
+\(\mu_l\) is between two positive multiples of \(1/n\),
+\(r_l\le\e^{-\gamma n}\) for some \(\gamma>0\), and distinct centers
+are at distance at least \(C/n\). Thus the disks eventually have
+separated closures in the allowed cells and their total perimeter
+tends to zero.
+
+\begin{lemma}\label{lem:mesh}
+With the incident expression \(I\) of \eqref{eq:free}, replace
+the transmission surfaces by these disks. The outgoing disk
+correction converges on the reporting disks to \(U-I\) for
+\eqref{eq:delta}. The convergence in uniform norm includes first
+derivatives in the controls.
+\end{lemma}
+\begin{proof}
+Use \(\Phi(x)=(\ii/4)H_0(|x|)\), the fundamental solution of
+\(-\Delta-1\). The interface field is
+\begin{equation}\label{eq:single}
+     U(x)=I(x)-\sum_i\int_0^{2\pi}\!
+        \Phi(x-y_i(\theta)) a_i(\theta) u_i(\theta)\dd\theta ,
+\end{equation}
+where in this section \(u_i\) denotes the physical trace on the
+interface. Its equation on the curves is
+\[
+                          (1+\mathcal K)u=I|_\Sigma
+\]
+with \(\mathcal K\) the integral in \eqref{eq:single} evaluated there.
+The sign follows by applying \(-\Delta-1\) in distributions. A
+continuous field with jump \(\lambda u\) of the outward derivative
+has surface source \(-\lambda u\), as is seen by integration by parts.
+
+On the disjoint parameter circles the operator \(\mathcal K\) is
+compact on \(L^\infty\). Truncate the integrable logarithm on a
+thin diagonal strip and use continuity elsewhere. Its kernel has a
+bounded derivative as an operator in each shape parameter. Indeed if
+\(d\) denotes circular distance on the same parameter circle, the
+kernel and its first parameter derivatives are bounded by
+\(C(1+|\log d|)\), with angular derivatives bounded by \(C/d\).
+In a parameter derivative the difference of the two velocities is
+\(O(d)\), canceling the singularity of \(\nabla\Phi\). The same
+bounds with constants hold between different curves by separation.
+These estimates justify differentiation in operator norm by the
+same strip truncation. A null vector gives a homogeneous outgoing
+solution of the interface problem by the potential formula.
+For clarity the single layer of a bounded density is continuous
+and in \(H^1_{\rm loc}\). In tubular coordinates the gradient is
+bounded by \(C(1+|\log t|)\) at distance \(t\) from the curve by
+integrating the \(1/|x-y|\) kernel. Its transmission identity is
+therefore also a weak identity. Uniqueness in
+Lemma~\ref{lem:strong} for zero sources and zero plane gives zero
+trace. Compactness proves invertibility, with a uniform bound after
+shrinking the control neighborhood.
+
+\paragraph{Step functions and the point interactions.}
+Divide the parameter circles into cells of length \(\Delta\) centered
+at the mesh points. On a pair of distinct cells replace the kernel by
+its value at their centers, and on a repeated cell replace it by zero.
+This defines \(\mathcal K_n\) on the same \(L^\infty\) space by
+integrating over cells. For the operator and its first shape
+derivatives,
+\[
+            \|\mathcal K_n-\mathcal K\|
+                         \le C\Delta(1+|\log\Delta|).
+\]
+The neighboring cells cost the right side by integrability of the
+logarithm. A cell at distance comparable to \(j\Delta\), \(j\ge2\),
+costs \(C\Delta^2/(j\Delta)\) by the angular derivative estimate.
+Summing gives the bound. Thus \(1+\mathcal K_n\) has uniformly
+bounded inverses and they converge with their first derivatives.
+On step functions the matrix is
+\begin{equation}\label{eq:points}
+                V_l+\sum_{p\ne l}\Phi(y_l-y_p)\mu_p V_p .
+\end{equation}
+It inherits the same maximum-norm inverse bound, since an equation
+with step right side forces its solution to be a step function.
+Sampled \(I\) and its parameter derivatives converge uniformly in
+this representation. All hidden sources are uniformly smooth here
+with bounds linear in their \(\ell^1\) norms.
+
+\paragraph{The actual disks, including nonconstant modes.}
+Represent their field as \(I\) minus outgoing single layers, using the
+parameter measure \(\dd\phi/(2\pi)\) on each disk boundary
+\(y_l+r_l\e^{\ii\phi}\). Write the density in that measure as
+\[
+                \mu_l V_l+\rho_l(\phi),\qquad \int\rho_l=0 .
+\]
+Use the maximum over \(l\) of the pair norms on
+\(\C\oplus L^2_{\rm av}(S^1)\) for the unknowns and
+\(\C\oplus H^1_{\rm av}(S^1)\) for the traces.
+Here both second spaces denote periodic functions of zero mean.
+Set the layer traces equal to the prescribed \(I\) on the disks.
+
+On a single circle the logarithmic part of the self-interaction is
+\[
+       -\frac{\log r_l}{2\pi}
+          -\frac{1}{2\pi}\log|\e^{\ii\theta}-\e^{\ii\phi}|.
+\]
+The constant acts on \(\mu_l V_l\) to give exactly \(V_l\).
+The second kernel has zero mean and multipliers \(1/(4\pi |m|)\)
+at orders \(m\ne0\), by the Fourier series of
+\(-\log|1-\e^{\ii\theta}|\) obtained by taking radial limits.
+This is an isomorphism between the indicated zero-mean spaces
+with uniformly bounded inverse. The remainder in the local expansion
+\[
+       \Phi(x)=-\frac{\log|x|}{2\pi}+c_*+
+                               O(|x|^2(1+|\log|x||))
+\]
+contributes \(c_*\mu_l V_l=O(1/n)V_l\) on constants, plus an
+exponentially small operator. These claims include the first
+parameter derivatives. Indeed the series for \(J_0,Y_0\) give
+derivative bounds of orders \(j=0,1,2\) for the last term of
+\(C|x|^{2-j}(1+|\log|x||)\), and
+\(|\dot r_l|\le Cnr_l\). In the self term the only argument
+change comes from the radius. It is proportional to \(x\).
+The target angular derivative costs one factor \(r_l\).
+These bounds control the kernel and its first target derivative
+in \(L^2\) on the pair of unit circles, also after a parameter
+derivative.
+
+For two distinct disks freeze both arguments at the centers.
+The kernel then acts only on \(\mu_p V_p\) and gives the off-diagonal
+terms of \eqref{eq:points}. The error, including one target angular
+and one shape derivative, is bounded by a polynomial in \(n\) times
+\(\e^{-\gamma n}\). In fact all fixed-order derivatives of \(\Phi\)
+on these separated pairs cost at most powers of \(n\), while every
+difference from evaluation at the centers or differentiated radius
+supplies an exponentially small factor. Summation over \(qn\)
+preserves convergence to zero. The same reasoning brings the
+incident trace to the sampled right side in the trace norm.
+
+The exact operator is thus a \(C^1\)-small perturbation of the direct
+sum of \eqref{eq:points} and the zero-mean isomorphisms. The inverses
+are uniformly bounded. Differentiating the inverse identity shows
+that the solutions and their first control derivatives differ by
+\(o(1)\) from the step approximation with vanishing zero-mean parts.
+These statements include operator norms for derivatives with respect
+to the \(\ell^1\) inputs. On the reporting disks the evaluation
+kernels are smooth and separated. Freeze their disk arguments
+at the centers before summing. The zero-mean densities then give
+zero and the freezing error is \(O(qn\e^{-\gamma n})\) up to
+polynomial factors. The remaining errors in \(V_l\) are summed
+with \(\mu_l=O(1/n)\), so they too give \(o(1)\). Comparison of
+the step integral with \eqref{eq:single} proves the assertion. Each exact single-layer solution has the
+required zero trace and outgoing correction, and therefore is the
+physical response of these disks to \(I\).
+\end{proof}
+
+On each reporting disk the terms of \(I\) from the other sites
+are regular and are identical in the two models. The rescaling
+\(\varepsilon\e^{-\ii\alpha_i}/\delta\) now has fixed size.
+By Lemma~\ref{lem:mesh} the same stability principle used for
+Lemma~\ref{lem:strong} gives a solution of the wall equations
+at a finite \(n\), again with invertible derivative. The strict
+geometric and zero-set conclusions persist. Fix this \(n\).
+
+\paragraph{Removing the auxiliary sources.}
+Let \(K_i,W_i\) be the interiors of the resulting curves
+\(\Gamma_a,\Gamma_b\) at site \(i\). Both contain the closed source
+disk of radius \(h\), since the walls can be kept as close to the
+reference circles as necessary. They are strictly convex with
+real-analytic boundaries by the radial description and \(C^2\)
+closeness. The unscaled physical field vanishes on both curves and
+on every common disk. In the exterior of any choice all terms other
+than \(P\) are outgoing, all singularities are hidden, and the
+Helmholtz equation holds. Each such exterior is connected, since it
+is the exterior of finitely many disjoint closed disks and Jordan
+regions. Uniqueness of exterior Dirichlet scattering therefore
+identifies this field with the total field of that choice for the
+original unit plane. This proves the lower bound of \(2^q\) choices
+using only ordinary finite solids.
+
+
+\section{Excluding all the other solids}\label{sec:exact}
+
+The finite disk array already gives the required number of choices.
+We now add finitely many more disks in one small reserved region,
+refitting the previous design each time. This will ensure that
+outside the outer walls there is no extra zero curve that separates
+a region from infinity. We supply details since the common disks
+themselves can move during refitting.
+
+\subsection{Where we have to control the zeros}
+
+Choose a closed disk about each core of radius strictly between
+\(a\) and \(\jj\), containing \(\overline K_i\) in its interior
+and contained in \(W_i\). Here and below the earlier perturbations
+can be made sufficiently small for these strict margins.
+Use additional disjoint closed disks of radii below \(\jj\),
+each containing one tiny common disk strictly in its interior
+and missing all closed reporting disks. Call these the protective
+disks of the array. They can be taken to lie strictly inside their
+respective cells. Leave one more such protective disk for new
+centers, with a smaller open ball \(Y\) compactly inside it.
+For example choose it in the small annulus between the reporting
+circle and the row of tiny disks of the first cell. Each separation
+need only be positive. The size of the protective disks and of \(Y\)
+can depend on the finite array.
+
+Let \(D_-=A\cup\bigcup_i K_i\) be the current least choice and
+\(U\) its physical total field. In this section \(A\) includes
+all the common disks in use at the given stage. We already have
+control inside the reporting disks. At large radius \(|U|>1/2\)
+by the plane at infinity and outgoing decay. The latter bound
+persists with a slightly smaller margin for small changes of the
+controls and additions as below, by exterior representation from
+a fixed enclosing circle. Omit also a thin outer collar of each
+reporting circle where \(U\) remains nonzero. It suffices to make
+zeros simple on the remaining compact observation set outside the
+reporting disks and the interiors of the protective disks of the
+array and the reserve. We use open neighborhoods of this compact
+set with positive separation from the old material, the reporting
+disks and \(\overline Y\).
+
+\subsection{A disk variation allowing motion of the old array}
+
+At \(y\in Y\) use a disk of radius \(\exp(-1/t)\) for \(t>0\),
+with no disk at \(t=0\). For a regular input \(p\) on a small
+fixed neighborhood of \(y\) the outgoing correction has derivative
+\begin{equation}\label{eq:probe}
+                -2\pi p(y)\Phi(\cdot-y)
+\end{equation}
+at zero. The expansion is \(C^1\) down to zero in each fixed smooth
+norm on separated compact sets, in operator norm for the regular
+input on the fixed neighborhood. To recall the proof, divide angular
+coefficients on a small reporting circle by the corresponding
+\(J_m\) values there. For radius \(r=\exp(-1/t)\), the outgoing
+multiplier of each regular Bessel mode is \(-J_m(r)/H_m(r)\).
+Its derivative is \(2\ii/(\pi t^2 H_m(r)^2)\) by the Wronskian.
+The zero order tends to \(-\ii\pi/2\), giving \eqref{eq:probe}.
+The other orders sum to \(O(r^2/t^2)\) with fixed spatial
+derivatives at separated receivers. Indeed the small-argument
+lower bounds for \(|H_m(r)|\), \(m\ge1\), are constant multiples
+of \((m-1)!(2/r)^m\). The regular trace divisors cost at most
+\(m!C^m\), the outgoing evaluations at most a polynomial in \(m\)
+times \((m-1)!C^m\). This gives a convergent geometric majorant
+with polynomial factors. One may extend to negative \(t\) by the
+linear term for the implicit function theorem.
+
+Take finitely many distinct centers and disjoint small reporting
+circles around them. At fixed old controls, the incoming regular
+fields there equal \(I\) plus the other new disks' corrections
+and the old array response to \(I\) and all the new corrections.
+The old array acts on incoming traces near its individual disks.
+Its solution operator varies smoothly under the prescribed motions
+by the layer inverse in Lemma~\ref{lem:mesh}, now at a fixed finite
+mesh. At zero parameters the derivative of the incoming residual in
+the new unknowns is the identity, since the new corrections vanish.
+The derivative of the full system is block triangular with the
+invertible wall derivative as the other diagonal block. Consequently
+the wall equations remain solved on a neighborhood of zero in
+the new parameters, with all controls and both fitted walls
+depending continuously differentiably on them.
+
+Let \(G(x,y)\) denote the outgoing Dirichlet Green function for
+\(E_{D_-}\), with singular part \(\Phi(x-y)\). At a fixed observation
+point \(x\) the first variation from one center, including refitting,
+has the form
+\begin{equation}\label{eq:motion}
+ V_y(x)=-2\pi U(y)G(x,y)+\mathcal M_x\big(U(y)\Phi(\cdot-y)\big).
+\end{equation}
+The first term is obtained by holding all old material fixed.
+Indeed the new point source \eqref{eq:probe} has incident value
+\(U(y)\), and response from that fixed material changes \(\Phi\)
+to \(G\). The second term is the ordinary variation from moving
+the original small cores and common disks. Its boundary data on a
+moving wall are \(-v_\nu\nd U\), where \(v_\nu\) is its normal
+velocity. Here \(\mathcal M_x\) is a bounded real-linear map on
+restrictions of the trial point wave to the closed site reporting
+disks and to small neighborhoods of the individual old array
+boundaries. To see this, at zero new parameters the differentiated
+incoming equations put only \eqref{eq:probe} and the old-array
+response to it into the wall residual. Apply the fixed inverse
+of that residual and the graph derivatives. This gives all the
+velocities, including position and radius changes of the tiny
+disks. Dependence of the physical field on them follows by
+differentiating the ordinary exterior problem on fixed domains as
+in Section~\ref{sec:closed}. This also proves \eqref{eq:motion}
+by differentiating first at fixed material and then in its motion.
+In particular we never need to continue a probe load through a
+whole closed ring containing the observation point.
+
+For clarity take closed neighborhoods of the old disks slightly
+smaller than their protective disks, with enough collar to bound
+the traces. Let \(O\) be the complement of these smaller closed
+disks and of the closed reporting disks. It contains \(Y\) and
+the compact observation set. It is connected and remains so on
+deleting any single point. For fixed \(x\in O\) outside \(\overline Y\),
+the second term in \eqref{eq:motion} is real analytic in \(y\)
+throughout \(O\), including at \(y=x\). This follows from positive
+local separation of the load sets and analytic dependence of the
+free kernel there. The regular part of \(G(x,y)\) is analytic in
+\(y\) near \(x\) by the same argument on the true boundaries.
+
+If the values of \(V_y(x)\), \(y\in Y\), did not span \(\C\) over
+the reals, some nonzero real functional \(z\mapsto\Re(c_0z)\)
+would annihilate them. Continue this identity to \(O\setminus\{x\}\).
+The logarithmic coefficient near \(x\) gives
+\[
+                \Re(c_0 U(y))J_0(|x-y|)=0 .
+\]
+Indeed, along each radius the sum of an analytic function and
+\(\log|x-y|\) times an analytic function can vanish only if both
+vanish, by their first nonzero power at the center. This would
+force a fixed real phase of \(U\) to vanish on an open set, hence
+throughout the connected exterior of \(D_-\). Far along the incident
+direction the plane plus decay precludes this. Thus the span is full.
+
+Choose finitely many centers by a finite subcover of the observation
+set. When used together their first variations at zero are the
+individual ones computed above, so the joint map in position and
+disk parameters is a submersion to \(\C\) there. This persists on
+a neighborhood for a small open box of strictly positive parameters.
+Its zero manifold has dimension equal to the number of parameters.
+By Sard's theorem almost every parameter vector is a regular value
+of the projection of this manifold to the box. At such a value the
+two real spatial gradients at any zero are independent. The zeros
+are therefore locally discrete. The box can be arbitrarily small,
+so the earlier open conditions on the reporting disks, on the
+geometric margins and at infinity all persist. We can meet any
+assigned positive budget for the additional perimeter.
+
+\subsection{Why the list is complete}
+
+Use this last finite design. Call the all-outer choice \(D_+\).
+Outside \(\overline{D_+}\) and the protective disks of the common
+array and reserve, the zeros of \(U\) are locally discrete, by the
+preceding argument and Section~\ref{sec:break}. The nonzero set
+there is path connected. Paths around finitely many disjoint closed
+Jordan regions can detour around isolated points on compact subpaths.
+
+Every protective disk used here, including the ones for the cores,
+has second Dirichlet eigenvalue greater than one, since that
+eigenvalue on a disk of radius \(r\) is \(\jj^2/r^2\).
+The formula follows from separation of variables, interlacing of
+\(J_0,J_1=-J_0'\) and monotonicity in angular order of the radial
+Rayleigh quotient. No nonempty open fluid region contained in
+such a disk can have a physical total field vanishing on its whole
+boundary. Its real and imaginary parts would be independent by
+continuation to the traveling plane. They would belong to \(H^1_0\)
+of that region, since each continuous zero-boundary part \(v\)
+is approximated in \(H^1\) by
+\((v-t)_+-(-v-t)_+\) with compact support, as \(t\downarrow0\).
+The weak equation and zero extension into the disk contradict its
+second eigenvalue by the variational principle. This works for
+irregular regions as well.
+
+In particular no further component of the nonzero set of
+\(E_{D_+}\) can be trapped in a protective disk. The nonzero set
+is connected and dense in that whole exterior. For any rival \(B\),
+Rellich and unique continuation give equality in the unbounded
+common exterior with \(D_+\). Its relative boundary in \(E_{D_+}\)
+consists of zeros of \(U\). Thus it contains the entire nonzero
+set, which implies \(\overline B\subset\overline{D_+}\).
+
+Now use the unbounded common exterior of \(B\) and \(D_-\). It
+contains \(E_{D_+}\) and its relative boundary in \(E_{D_-}\)
+again consists of zeros. Each connected zero-free gap
+\(W_i\setminus\overline K_i\) is wholly present or wholly absent.
+If absent, its entire outer wall belongs to \(\overline B\),
+since a ball about any missing point would connect the gap to
+\(E_{D_+}\). Connectedness of \(E_B\) then forces the full filling.
+If present, there is no rival material in the gap.
+
+Let \(D'\) be the choice with exactly those full fillings. We have
+\(\overline B\subset\overline{D'}\). Any component of
+\(D'\setminus\overline B\) would lie inside a protective disk of
+a core, a common disk or the reserve. The field of \(B\) vanishes
+on its boundary by its own boundary condition and agreement from
+the connected \(E_{D'}\). The preceding eigenvalue argument rules
+it out. Taking interiors of closures gives \(B=D'\). This proves
+\eqref{eq:list}.
+
+
+\section{The count in a fixed enclosure}
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:packing}]
+Rescale every length by \(1/k\). The choices above use strictly less
+than the available cell radius \(s/k\), even for a single cell.
+The common disks can stay within any assigned total perimeter
+budget. To obtain the asymptotic lower bound, use the triangular
+lattice of nearest-neighbor separation \(2s\) in the scaled plane.
+Its fundamental area is \(2\sqrt3\,s^2\). Translate the lattice
+and keep centers through radius \(x-s\). Averaging over a fundamental
+region gives a translation with at least
+\(\pi(x-s)^2/(2\sqrt3\,s^2)\) centers for \(x\ge s\).
+This proves the lower estimate.
+
+For the upper estimate we give the localization needed from the
+splitting proof of the finite-list theorem. For a finite nonempty
+family \(S\) of candidates inside \(B_x\) at frequency one, that proof
+gives
+\[
+            3\lceil\log_2 |S|\rceil \ \le\ N^{<}_{B_x}(1),
+\]
+where \(N^{<}_{B_x}(1)\) counts Dirichlet eigenvalues strictly below
+one with multiplicity. Indeed, the binary splitting tree in the
+short finite-list manuscript has a path of length at least
+\(\lceil\log_2|S|\rceil\). The proof of its lemma
+\emph{One chamber per step} gives that many disjoint bounded nonzero
+chambers in a single matching field. In a step where the unbounded
+common exterior grows, the chamber lies in the difference of the
+new and old exteriors. The old exterior already contains the
+complement of \(\overline B_x\). In a step with no growth the
+chamber lies in a whole material component of the leaf. It too
+is inside \(B_x\). For a finite family one may even shrink \(x\)
+slightly first. These observations localize the selected chambers
+without any assumption about unrelated zeros far away.
+
+Each such chamber supplies the two independent real phases at
+eigenvalue one and a ground state below one by simplicity. The
+zero extensions of these three modes per chamber span a space
+of Rayleigh quotient at most one. Projection to eigenvalues
+strictly below one of the disk is injective on this span. Otherwise
+a nonzero vector of the span perpendicular to the lower modes would
+itself be a disk eigenfunction at one, and would vanish on the
+nonempty open material of the witness. This contradicts unique
+continuation. This proves the bound for every finite family and
+hence for all the candidates counted by \(M(x)\).
+
+For completeness, cover \(B_x\) by the squares of a grid of side
+\(l=\sqrt x\) meeting it. Their total area is at most
+\(\pi(x+\sqrt2\,l)^2\). Extending by zero and allowing independent
+\(H^1\) functions on the squares bounds the disk count above by
+the sum of Neumann counts there. A square contributes at most
+\(l^2/(4\pi)+O(l+1)\), by counting nonnegative integer pairs of
+length at most \(l/\pi\) with unit squares. Consequently
+\(N^{<}_{B_x}(1)\le x^2/4+O(x^{3/2})\), giving the upper estimate.
+\end{proof}
+
+\subsection*{Scope of the result}
+
+The proof uses only one plane, and the common material can require
+many components. The bounds do not settle the problem for one
+connected solid, or whether two directions fixed in advance always
+give uniqueness. The radius \(s\) is an upper construction bound.
+We have no claim of optimality of that number, of the two asymptotic
+constants, or of numerical stability of the individual examples.
+
+\clearpage
+\section{An analytic choice of radii and a perimeter estimate}
+\label{sec:generic}
+
+The number \(12.781\) uses the finite calculation. The matching
+growth exponents also have a proof without numerical checks.
+It lets us reduce the total perimeter of the \emph{least} choice
+by enlarging the search disk.
+
+\begin{theorem}\label{thm:small}
+There is an absolute \(C\) such that for every \(0<\eta\le1\),
+\(q\ge1\), \(k>0\) and \(d\in S^1\) one can achieve the entire
+list \eqref{eq:list} with
+\[
+       k\mathcal H^1(\partial D_-)\le q\eta,\qquad
+       kR\le C\sqrt q/\eta .
+\]
+Here \(D_-\) takes every smaller core, and all candidates fit
+in the disk of radius \(R\).
+\end{theorem}
+
+\subsection{Why one may avoid every singular block}
+
+For each \(a>0\) use the same \(Z\) as above. Write \(b=b(a)\)
+for its next zero, and \(L=L(a)\) for its \(p\)-th subsequent zero
+with any fixed integer \(p\ge2\). Define the same ratios and
+determinants as in Lemma~\ref{lem:radii}.
+
+\begin{lemma}\label{lem:generic}
+Except at a locally finite set of \(a>0\), \(J_m(L)\ne0\) for
+every \(m\ge0\) and \(D_n\ne0\) for every \(n\ge1\).
+The assertion concerns the radial equations only. The continuation
+margin \(b^2/h<T<L\) is a separate condition.
+\end{lemma}
+
+\begin{proof}
+Write \(H_m=M_m\e^{\ii\phi_m}\) on the positive axis with
+\(M_m=|H_m|\) and continuous phase. The Wronskian gives
+\(\phi_m'=2/(\pi r M_m^2)>0\). Thus \(b,L\) are real analytic,
+increasing functions of \(a\), specified by increments \(\pi,p\pi\)
+of \(\phi_1\). They tend to infinity with \(a\).
+This excludes identically vanishing denominators. For a fixed
+determinant it suffices to show nonidentity as \(a\to\infty\),
+clearing \(J_1(L)J_3(L)\) for \(D_2\). Only finitely many orders
+can then contribute zeros on a compact interval, by the energy
+and Wronskian proof of Lemma~\ref{lem:radii} with \(13\) replaced
+by any integer larger than \(\sup L\).
+
+Here are the expansions needed to detect very small differences.
+Set \(\mu_m=4m^2\) and \(t=1/r\). With compatible phase choices,
+for fixed \(m\) as \(r\to\infty\),
+\begin{align}
+ M_m(r)&=\sqrt{2/(\pi r)}
+    \left(1+\frac{\mu_m-1}{16}t^2+u_m t^4+O(t^6)\right),
+                                                   \label{eq:M}\\
+ \phi_m(r)&=r-\frac{m\pi}2-\frac{\pi}4+
+      \frac{\mu_m-1}{8}t+
+      \frac{(\mu_m-1)(\mu_m-25)}{384}t^3+
+                              v_m t^5+O(t^6) .\label{eq:ph}
+\end{align}
+The real constants \(u_m,v_m\) will cancel to sufficient order.
+For a derivation, remove the leading oscillation
+\(\exp(\ii(r-m\pi/2-\pi/4))\) from
+\(\sqrt{\pi r/2}\,H_m(r)\). The equation for the latter function
+is \(y''+(1-\kappa/r^2)y=0\) with \(\kappa=(\mu_m-1)/4\).
+Inserting \(\sum_{j=0}^5 c_j t^j\) after removing the oscillation
+gives
+\[
+       c_0=1,\qquad
+       c_{j+1}=\frac{j(j+1)-\kappa}{2\ii(j+1)}c_j .
+\]
+The residual of the oscillating sum in the equation for \(y\)
+is \(O(r^{-7})\). The difference from \(y\) and its derivative tend
+to zero by the leading outgoing asymptotic and the Bessel recurrence.
+Integrating the equation for that difference from infinity against
+\(\sin(s-r)\) bounds its supremum on \([r,\infty)\) by
+\(|\kappa|/r\) times itself plus \(O(r^{-6})\). This proves the
+remainder. Take real and imaginary parts of the logarithm of the
+series to obtain \eqref{eq:M}--\eqref{eq:ph}, exponentiating the
+real part. Alternation of real and imaginary coefficients gives the
+parity of the displayed terms.
+
+For \(r=a,b\) put \(T'=1/L\) and \(k_r=(\phi_1(L)-\phi_1(r))/\pi\).
+Here \(b-a\to\pi,\ L-a\to p\pi\), so \(t-T'\asymp a^{-2}\).
+For \(m\ne1\),
+\[
+ X_m(r)=(-1)^{k_r}M_m(L)\sqrt{2/(\pi r)}
+                 \frac{\mu_m-4}{8}(t-T')F_m(r),
+\]
+where
+\[
+ F_m(r)=1+\frac{\mu_m-1}{16}t^2+
+          \frac{\mu_m-22}{48}(t^2+tT'+T'^2)+O(a^{-4}).
+\]
+Indeed \(X_m=M_m(L)M_m(r)\sin(\phi_m(r)-\phi_m(L))\).
+Subtract the order-one phase before expanding the sine. The cubic
+difference divides by \(t-T'\) exactly, and
+\(t^5-T'^5=O(a^{-6})\). Retaining this term in \eqref{eq:ph}
+ensures an \(O(a^{-4})\) error after division.
+With \(m=n-1,\ l=n+1,\ n\ne2,\ t_x=1/x\), the remaining determinant is
+\begin{align*}
+ F_m(a)F_l(b)-F_m(b)F_l(a)
+   &= (\mu_m-\mu_l)(t_a-t_b)
+                  \left(\frac{t_a+t_b}{12}+\frac{T'}{48}\right)
+                                             +O(a^{-4})\\
+   &\sim \frac{3\pi(\mu_m-\mu_l)}{16a^3}\ne0 .
+\end{align*}
+This covers \(m=0\) as well.
+
+For the modified order put \(g=M_1/M_3\) and
+\(v=(\phi_3-\phi_1)(r)-(\phi_3-\phi_1)(L)\). For large \(a\)
+the order-three factors \(X_3(a),X_3(b)\) are nonzero by the
+preceding expansion. Away from the isolated denominator zeros,
+\[
+  \frac{R_1(r)-R_3(r)}{X_3(r)}
+     =\frac{1}{M_3(L)^2}
+        \left[\frac{g(r)/g(L)-\cos v}{\sin v}+\tan\phi_3(L)\right].
+\]
+This follows by expanding the cosine of \(\phi_3(L)+v-k_r\pi\).
+The tangent cancels on differencing. Equations
+\eqref{eq:M}--\eqref{eq:ph} give
+\[
+   g(r)/g(L)=1-2(t^2-T'^2)+O(a^{-5}),\qquad
+   v=4(t-T')(1+O(a^{-2})).
+\]
+In the first estimate the fourth powers differ by \(O(a^{-5})\).
+Consequently the fraction in brackets is
+\[
+                 -\tfrac12(t+T')+2(t-T')+O(a^{-3}),
+\]
+using \((1-\cos v)/\sin v=\tan(v/2)\).
+Its value at \(a\) minus that at \(b\) is asymptotic to
+\(3\pi/(2a^2)\). This proves nonidentity for the last determinant.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:small}]
+Work at frequency one. As \(a\downarrow0\), \(b(a)\to\jj\) by the
+order-one phase or the small-argument Bessel expansions. For small
+\(a\), the phase tends at zero to \(-\pi/2\) modulo \(2\pi\),
+and its next increment of \(\pi\) tends to the first zero of \(J_1\).
+Choose a small absolute \(c_0>0\) with \(4\pi c_0<1/2\),
+such that \(b(a)\) stays bounded and \(a<\jj\) on
+\(0<a\le2c_0\). Take \(p=\lceil C_0/\eta\rceil\) for a large
+absolute \(C_0\), then choose
+\[
+        c_0\eta<a<2c_0\eta
+\]
+outside the exceptional set of Lemma~\ref{lem:generic}. With
+\(h=a/2\) we have \(b^2/h<L\), since \(L>a+p\pi\) and \(b\)
+is bounded. Also \(L=O(1/\eta)\). Indeed from \(b>\pi\)
+onwards the coefficient \(1-3/(4r^2)\) in the transformed radial
+equation exceeds \(1/4\). Comparison with a sine of frequency
+\(1/2\) puts each subsequent zero within \(2\pi\) of the preceding
+one. Equivalently, integrate the Wronskian with that sine on an
+interval of length \(2\pi\) starting at a zero.
+
+Take \(T<L\) above both \(b^2/h\) and the preceding zero.
+Sections~\ref{sec:closed}--\ref{sec:exact} apply with \(p-2\)
+extra circles between \(b\) and \(T\). Section~\ref{sec:break}
+applies separately to each, with the same sufficiently high order
+\(N\) because the set is finite. A single real \(\tau\) avoids
+the finitely many affine cancellations for all sites and radii.
+All strict margins may depend on these choices.
+
+Put \(q\) cells of radius \(L+1\) in a square grid, hence inside
+a disk of radius \(C\sqrt q/\eta\). The undeformed cores have
+total perimeter \(2\pi a q<q\eta/2\). The deformations can be
+kept arbitrarily small and the perimeter of the common disks
+arbitrarily small. The claimed inequalities follow by scaling.
+\end{proof}
+
+\subsection*{A limitation of this method}
+
+For any disjoint circular reporting disks with their own \(h_i,a_i,b_i,T_i\)
+and \(h_i<a_i<b_i,\ b_i^2/h_i<T_i\), the product of the two bounds
+has the right order within this construction. In scaled units
+\(b_i>\jj\) by strict increase of the order-one phase. The smaller
+physical walls enclose their source disks, so have perimeter at least
+\(2\pi h_i\) by the radial graph formula. If the reporting disks
+fit in \(B_R\), area comparison and convexity of \(t\mapsto t^{-2}\)
+give
+\[
+      R\,\mathcal H^1(\partial D_-)
+         >2\pi\jj^2 \Big(\sum_i h_i^{-2}\Big)^{1/2}\sum_i h_i
+         \ \ge\ 2\pi\jj^2 q^{3/2}.
+\]
+In physical units multiply the left side by \(k^2\).
+
+There is an analytic reason for this restriction. On a reporting
+disk of radius \(T>b\), the regular inputs
+\(J_{n-1}(r)\e^{\ii(1-n)\theta}/J_{n-1}(T)\) have uniform norm one
+for \(n-1>T\), by the radial equation. Their normalized outer row
+in \eqref{eq:row} has magnitude asymptotic to
+\(\frac{T}{2b^2}(b^2/(hT))^n\). When \(T<b^2/h\) the derivative
+on the whole space \(\calP_T\) is therefore unbounded. The fixed
+source block is bounded and the finitely many shape columns do not
+repair this loss at high orders. This explains a constraint of the
+present proof. It supplies no universal perimeter lower bound for
+arbitrary one-wave ambiguities.
+
+\subsection*{The best product constant for disjoint circular cells}
+
+One can quantify the preceding limitation. Consider the constructions
+with one disjoint reporting disk per pair and an enclosure containing
+those reporting disks. In scaled units, as \(q\to\infty\), they obey
+\begin{equation}\label{eq:product}
+ R\,\mathcal H^1(\partial D_-)\ \ge\
+ \left(2\pi\jj^2\sqrt{\frac{2\sqrt3}{\pi}}-o(1)\right)q^{3/2}.
+\end{equation}
+Here the error is uniform in unequal cell sizes. Conversely the
+coefficient can be approached even with the total perimeter tending
+to zero. This is an optimization of the circular construction.
+
+Write \(s_i=T_i\), and let \(x_i\) be the centers. Clip the power
+diagram of the reporting disks to the regular \(K\)-gon circumscribed
+about \(B_R\). This partitions the polygon by assigning a point \(y\)
+to the least of \(|y-x_i|^2-s_i^2\), allowing ties at the edges.
+Each full-dimensional cell is convex and contains its own disk,
+since the interiors of the disks are disjoint. Let \(m_i\) count
+the sides of the cells. Apart from at most \(K\) polygon corners,
+vertices have degree at least three after removing redundant
+vertices. If \(E,V\) count edges and vertices, Euler's identity
+\(E=V+q-1\) and \(2E\ge3V-K\) give
+\(\sum m_i\le6q+2K-6\).
+
+Set \(f(m)=m\tan(\pi/m)\). The area of the \(i\)-th cell is at
+least \(s_i^2 f(m_i)\). Indeed move every supporting line towards
+the center until tangent, only decreasing area. Summing the tangent
+triangles gives \(s_i^2\sum_j\tan(\theta_j/2)\), where the consecutive
+normal gaps \(\theta_j\) are below \(\pi\) and sum to \(2\pi\).
+Apply convexity of the tangent. Also \(f^{1/3}\) is decreasing
+and convex on \(m\ge3\). To see this, put \(y=\pi/m\) and
+\(H(y)=2y/\sin(2y)\). Then
+\[
+   (\log f)'=(1-H(y))/m,\qquad
+   (\log f)''=(H(y)-1+yH'(y))/m^2>0 ,
+\]
+since \(H>1\) is increasing there. Hence by Jensen and H\"older,
+\[
+ q f(6+2K/q)^{1/3}
+ \ \le\ \sum_i f(m_i)^{1/3}
+ \ \le\ (f(K)R^2)^{1/3}
+                  \left(\sum_i 1/s_i\right)^{2/3}.
+\]
+Let \(K\to\infty,\ K/q\to0\). As \(f(6)=2\sqrt3\) and
+\(f(K)\to\pi\), this proves \eqref{eq:product} using
+\(\mathcal H^1(\partial D_-)\ge2\pi\sum h_i>
+2\pi\jj^2\sum 1/s_i\).
+
+For the converse, for each \(q\) take a common \(a=o(1/q)\)
+avoiding the exceptional sets for \emph{all} integers \(p\ge2\).
+Their union is countable. Choose \(h<a\) with \(h/a\to1\) and
+take the first zero \(L\) of \(Z\) strictly beyond \(b^2/h\).
+Then \(L=b^2/h+O(1)\) by the zero spacing bound, hence
+\(a(L+1)\to\jj^2\). Use \(q\) cells of radius \(L+1\) in a
+translated triangular lattice as in Section~7. They fit in a disk
+of radius
+\[
+             (L+1)\left(1+\sqrt{2\sqrt3\,q/\pi}\right).
+\]
+Make the total deformation error in perimeter and the added disk
+perimeters \(o(qa)\). Then the least perimeter is
+\(2\pi qa(1+o(1))\), giving the claimed coefficient.
+For a single cell the corresponding infimum in the vanishing
+perimeter limit is \(2\pi\jj^2\), by the direct bound with \(q=1\)
+and the same choice of \(a,h,L\).
+
+\clearpage
+\appendix
+\section{Reproducible finite radial checks}\label{app:checks}
+
+These checks are for Lemma~\ref{lem:radii}. The subsequent existence
+argument chooses small parameters by strict inequalities. The disk
+counts, radii and final wall graphs of the physical array are not
+numerically certified here.
+
+Use each number below as the left endpoint of a closed interval
+of width \(10^{-34}\), in order \(b,c,L\).
+\begin{align*}
+  &6.4696202347787155003794441916113621\\
+  &9.6298370827906962833046026540634084\\
+  &12.7809286352870508150876509791209493
+\end{align*}
+The check uses integer endpoints in units of \(10^{-90}\), rounding
+outwards after multiplication and division. It is reproduced by
+running from the project root
+\begin{center}
+  \small\texttt{python3 verification/one\_wave/cell\_rational.py --controls}
+\end{center}
+The program uses only the standard Python library. A separate
+calculation in \texttt{cell.py} uses Arb Bessel functions with
+\texttt{python-flint} version 0.9.0.
+
+Here are details for checking the first program. Write
+\[
+     B_m(x)=\tfrac\pi2 Y_m(x)-(\gamma+\log(a/2))J_m(x),\quad
+     t_j=\frac{(-x^2/4)^j}{(j!)^2},\qquad h_j=\sum_{l=1}^j\frac1l ,
+\]
+with \(\gamma\) Euler's constant. By the ordinary series for \(J_0\)
+and the logarithmic series for \(Y_0\),
+\[
+      J_0=\sum_{j\ge0}t_j,\qquad
+      B_0=\log(x/a)J_0-\sum_{j\ge0}h_j t_j .
+\]
+Use \(J_1=-J_0'\), \(B_1=-B_0'\), and the common recurrence
+\(u_{m+1}=2m u_m/x-u_{m-1}\). Thus no Euler constant or
+trigonometric evaluation is needed. On \(3\le x\le13\) each
+term with \(j\ge1\) of either sum or its derivative has magnitude
+at most \(v_j=j^2(169/4)^j/(j!)^2\). The tail from \(j=100\)
+is bounded by \(2v_{100}<10^{-80}\) by the consecutive ratio
+\(169/(4j^2)\). Use also \(w=(x-a)/(x+a)\) and
+\[
+    \log(x/a)=2\sum_{j=0}^{209}w^{2j+1}/(2j+1)+E,\qquad
+            |E|\le4(5/8)^{421}<10^{-80}.
+\]
+The sign tests at the bracket endpoints use
+\(J_1(a)B_1(r)-B_1(a)J_1(r)=(\pi/2)Z(r)\).
+For the remaining tests insert the whole root intervals. Replacing
+\(Y_m\) by \(B_m\) multiplies every \(X_m\) by \(\pi/2\),
+so the computed determinants equal \((\pi/2)^2D_n\), except for
+\((\pi/2)D_2\). The program verifies the absolute thresholds
+\(4\cdot10^{-7}\) and \(2\cdot10^{-7}\), respectively, giving
+the claimed strict bounds with \(\pi<4\).
+
+Both programs passed. The integer program additionally rejects
+\(h=3.27\), which violates \(b^2/h<T\), and rejects the use of
+\(X_1\) in place of the shape column. This last singularity is
+also exact, since \(X_1\) is proportional to \(Z\).
+\end{document}

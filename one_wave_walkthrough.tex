@@ -675,6 +675,63 @@ A \source{one_wave_hard}{separate construction} gives at least
 count every possible hard-wall rival.
 
 \newpage
+\pagehead{How big can the list get?}{packing}
+
+Suppose the search region is a disk of known radius \(R\).
+Count all the candidates in that disk that match a single pattern.
+How large can that number be if we choose the pattern as well?
+Call the maximum \(M(kR)\).
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small,>=Stealth]
+  \foreach \s/\p/\l in {0/0/2,5.15/1/8,10.3/2/128}{
+   \begin{scope}[shift={(\s,0)}]
+    \ifnum\p=0 \def\cells{0/0}\def\rad{.75}\fi
+    \ifnum\p=1 \def\cells{-.73/-.42,.73/-.42,0/.84}\def\rad{1.60}\fi
+    \ifnum\p=2 \def\cells{0/0,1.46/0,-1.46/0,.73/1.264,-.73/1.264,.73/-1.264,-.73/-1.264}\def\rad{2.21}\fi
+    \draw[muted!65] (0,0) circle (\rad);
+    \foreach \xx/\yy in \cells{
+     \begin{scope}[shift={(\xx,\yy)}]
+      \foreach \a in {0,15,...,345}{\fill[ink] (\a:.654) circle (.022);}
+      \fill[aqua] (0,0) circle (.34);
+      \draw[rust,thick] (0,0) circle (.34);
+      \fill[sea] (0,0) circle (.17);
+     \end{scope}
+    }
+    \node[ink] at (0,-2.60) {\textbf{\l} candidates};
+   \end{scope}
+  }
+\end{tikzpicture}
+\end{center}
+\capline{One, three and seven local choices. The tiny common disks
+are exaggerated. Every cell sees the same external plane, even the
+one in the middle.}
+
+\sub{The space needed per choice stays bounded}
+The \source{one_wave_packing}{packing proof} puts one pair of walls
+in each disk of radius \(12.781/k\). An almost closed ring of tiny
+sound-soft disks controls the interaction with its neighbors. Inside,
+we adjust the two walls until the pressure vanishes on both. The proof
+checks that every combination works and excludes further rivals.
+
+\sub{Why the exponent is sharp}
+A grid in the plane has room for order \((kR)^2\) cells. Each cell
+doubles the count. Conversely the splitting argument in the finite-list
+proof gives at least \(\log_2 M\) disjoint chambers for one candidate.
+Those chambers need three independent modes apiece in the disk, and
+the total number of modes grows like its area in scaled coordinates.
+
+\callout{\(\log_2 M(kR)\) grows on the scale of \((kR)^2\).
+Doubling the radius makes room for roughly four times as many independent
+binary choices in a large grid. The constants in the lower and upper
+bounds still differ.}
+
+\capline{The upper estimate counts only competitors inside the specified
+disk. The examples have no additional competitors anywhere. The stated
+cell radius is an existence bound. The explicit finite layouts on the
+numerical pages use a different construction.}
+
+\newpage
 \pagehead{My notes}{notes}
 
 \capline{Open \texttt{one\_wave\_walkthrough.tex} in VS Code and write

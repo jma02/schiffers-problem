@@ -2,7 +2,7 @@
 
 ## A. Verdict
 
-**Complete argument in a research draft, subject to expert review.** Read the [paper](../../one_wave_exceptions.pdf) or [LaTeX](../../one_wave_exceptions.tex). A small example is on page 11 of the [walkthrough](../../one_wave_walkthrough.pdf). This builds on the [one-wave construction and checks](343-one-wave.md). The full PDE and transversality arguments have no end-to-end formal certificate.
+**Complete argument in a research draft, subject to expert review.** Read the [paper](../../one_wave_exceptions.pdf) or [LaTeX](../../one_wave_exceptions.tex). A small example is on page 11 of the [walkthrough](../../one_wave_walkthrough.pdf). This builds on the [one-wave construction and checks](343-one-wave.md). The full PDE and transversality arguments have no end-to-end formal certificate. The [frequency separation](../../OneWaveFrequency.lean) and [finite rounding and opposite-wave identities](../../OneWaveRing.lean) passed Lean 4.24.0 with standard axioms. See the [replay instructions](../../verification/README.md).
 
 ## B. Statement
 

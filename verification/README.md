@@ -26,6 +26,17 @@ Both checks passed on the saved inputs. In the two product balls of radius \(10^
 
 The controls compare the accelerated kernel with direct evaluation near bin boundaries, reject coincident centers, and reject a \(10^{-4}\) perturbation of a suggested monopole coefficient. The analytic tail estimates, relation to the PDE, and fixed point argument are in the paper. The proof gives existence of adjusted disk radii and two central walls at those fixed centers. No uniqueness of those adjustments or exact list length for these layouts follows. The [367-disk experiment](../numerics/README.md) uses separate data.
 
+## Fixed cell of scaled radius 12.781
+
+The [planar packing argument](../one_wave_packing.pdf) uses three zero brackets, a strict margin for analytic continuation, and thirteen low-order determinants. Two independent calculations reproduce the finite checks. The first uses only integer interval operations and rational series remainder estimates. The second uses Arb's special functions. From the project root run
+
+```sh
+python3 -B verification/one_wave/cell_rational.py --controls
+uv run --no-project --python 3.11 --with python-flint==0.9.0 python verification/one_wave/cell.py
+```
+
+The [integer checker](one_wave/cell_rational.py) and [Arb checker](one_wave/cell.py) both pass. The first also rejects a source circle too far inwards and the original singular column at angular order two. The margin \(T-b^2/h\) lies in \([0.000016983392,0.000016983393]\). The analytical parts of the proof choose the opening, number of disks, and size of the final perturbation by existence. This check certifies the reference radial data only. Section 8 of the paper gives the order of growth without a numerical radius.
+
 ## Selected Lean proofs
 
 Replay with Lean 4.24.0 and a built mathlib4 checkout at commit `f897ebcf72cd16f89ab4577d0c826cd14afaafc7` (v4.24.0). The script checks the commit, the compiler version, and the axiom reports of the named declarations. With the correct Lean and Lake on the path, from the repository root run
@@ -47,5 +58,8 @@ With a prebuilt cache one can export its corresponding `LEAN_PATH` first. Otherw
 | [OneWaveLayer](../OneWaveLayer.lean) | Logarithmic trace at the limiting circle, convergence and coupled inversion under the module's assumptions |
 | [OneWaveRow](../OneWaveRow.lean) | Summing the interaction bounds along a row and controlling a fixed point |
 | [OneWaveWedge](../OneWaveWedge.lean) | Interpolation and the real linear algebra behind the auxiliary corner argument |
+| [OneWaveFrequency](../OneWaveFrequency.lean) | Isolation of frequencies in decaying complex and real-part sums, allowing repetitions outside the target frequency |
+| [OneWaveRing](../OneWaveRing.lean) | Exact variance bound for selecting a subset, the finite-ring error estimate and cancellation of opposite-incidence contributions |
+| [OneWaveHard](../OneWaveHard.lean) | Streamline and determinant implications, gauge conversion, modal ratio tests and passage from small-core hypotheses to simultaneous separation |
 
 In particular the PDE, the Bessel identities themselves, all Green kernel estimates, the geometric realization, and exclusion of arbitrary competing solids have not been formalized end to end. See the [mathematical ledger](../scratchpad/unconditional-round/343-one-wave.md) for the dependencies.

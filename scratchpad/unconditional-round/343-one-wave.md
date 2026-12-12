@@ -1,5 +1,7 @@
 # One incident plane wave can leave exactly two choices
 
+**Optimal planar growth exponent.** When counting every candidate fitting a common disk of radius \(R\), the largest possible \(\log_2 L\) has order \((kR)^2\). One can realize exactly \(2^q\) unrestricted choices in any packing of \(q\) disks of radius \(12.781/k\). The shared material has many components. A separate choice of radii gives the perimeter and enclosure tradeoff. [Proof and numerical scope](346-packing.md).
+
 ## A. Verdict
 
 **Proposed counterexample with a complete mathematical argument in research drafts.** The drafts give distinct admissible sound-soft obstacles with identical complex far fields for one prescribed incident plane wave. They also give exact lists of unbounded length across patterns. The Neumann construction gives a separate nonuniqueness result. There has been substantial internal adversarial review and partial formal verification. The full proof has not been formalized or independently reviewed by an outside expert. No priority claim is intended.

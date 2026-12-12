@@ -24,6 +24,7 @@ One common thin solid \(A\) shapes the illumination. On every outer wall \(\part
 |---|---|
 | How could a physical incident plane give two different obstacles? | [Planar construction](one_wave_construction.pdf) · [Source](one_wave_construction.tex) |
 | Why are there no extra sound-soft rivals? | [Exact count](one_wave_exact_count.pdf) · [Higher dimensions](one_wave_dimensions.pdf) |
+| How long can the list get in a common planar disk? | [Area growth and an exact pair inside \(kR<12.781\)](one_wave_packing.pdf) · [LaTeX](one_wave_packing.tex) · [Verification ledger](scratchpad/unconditional-round/346-packing.md) |
 | Can one solid have exactly the exceptional directions we prescribe? | [Prescribing the exceptional plane waves, including a bounded frequency band](one_wave_exceptions.pdf) · [Source](one_wave_exceptions.tex) · [Checks](scratchpad/unconditional-round/345-exceptions.md) |
 | Can all the illuminating disks be identical? | [One ring of identical disks](one_wave_ring.pdf) |
 | Can a sound-hard obstacle have a rival? | [Neumann construction giving at least \(2^q\) choices](one_wave_hard.pdf) |
@@ -31,7 +32,9 @@ One common thin solid \(A\) shapes the illumination. On every outer wall \(\part
 | How many common components and how much space are needed? | [One reflector](one_wave_reflector.pdf) · [Exact list with one reflector, especially §6](one_wave_two_components.pdf) · [Alternative with disks](one_wave_linear_size.pdf) |
 | Are any sizes explicit? | [Computer-assisted planar proof for \(kR=40,52\)](one_wave_certificate.pdf) · [Arithmetic and Lean checks](verification/README.md) · [Illustrative simulation](numerics/README.md) |
 
-The analytic construction stands independently of the computation. The explicit planar layouts give at least two candidates. The simulation uses a third layout and measures agreement to floating-point precision.
+**In a common planar search disk of radius \(R\), the maximum list length grows as \(2^{\Theta((kR)^2)}\).** The [packing construction](one_wave_packing.pdf) realizes every binary choice in a grid of cells. It gives an exact list with no additional rivals outside the enclosure. Its upper estimate counts candidates inside the given disk. The proof of the exponent is independent of numerical checks. Two interval calculations verify reference data for the cell radius \(12.781/k\).
+
+The analytic construction stands independently of the computation. The explicit \(kR=40,52\) layouts give at least two candidates. The simulation uses a third layout and measures agreement to floating-point precision.
 
 ## Finite-list results
 
