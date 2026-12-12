@@ -70,10 +70,10 @@ private theorem norm_radius_conj (j : ℝ) (s : ℂ) : ‖radius j (conj s)‖ =
 
 /-- Construct the continued Wiener equations from the scalar ratios of the
 Fourier expansion and the strict inequalities for the reference radius. -/
-noncomputable def Ratios.continuation {r : Radii} {j L : ℝ} {H : ℕ → ℝ → ℂ}
+noncomputable def Ratios.radialData {r : Radii} {j L : ℝ} {H : ℕ → ℝ → ℂ}
     {u : V → ℂ → ℂ} {v₀ : V} (D : Ratios r j L H u v₀) (hj : 0 < j)
     (hl : r.outer < L) (h₁ : r.inner*r.outer < j^2) (h₂ : j^2 < r.inner*L) :
-    Graph.Continuation r j H u v₀ := by
+    RadialData r j H u v₀ := by
   classical
   apply Classical.choice
   have h0 := Metric.continuousAt_iff.mp (radius_differentiableAt j (s := 0) (by norm_num)).continuousAt
@@ -108,7 +108,7 @@ noncomputable def Ratios.continuation {r : Radii} {j L : ℝ} {H : ℕ → ℝ �
     exact ((hfun (D.hol_out m.natAbs)).smul diffContOnCl_const).add
       ((hfun (D.hol_reg m.natAbs)).smul diffContOnCl_const)
   obtain ⟨Z,d,hd,hZ,hdZ,href⟩ := D.reference
-  refine ⟨(RadialData.continuation (r := r) (j := j) (H := H) (u := u) (v₀ := v₀) {
+  refine ⟨{
     δ := δ
     positive := hδ
     radius := R
@@ -123,7 +123,7 @@ noncomputable def Ratios.continuation {r : Radii} {j L : ℝ} {H : ℕ → ℝ �
     sharp_bound := b.sharp hK hSR
     physical := ?_
     frozen := ?_
-    reference := ?_ })⟩
+    reference := ?_ }⟩
   · intro z hz hs
     have hR := radius_physical hj z
     have hn := hnear _ (mem_closedBall_zero_iff.mpr hs.le)
@@ -159,5 +159,11 @@ noncomputable def Ratios.continuation {r : Radii} {j L : ℝ} {H : ℕ → ℝ �
       change conj (radialMode _ _ _ m (R t) v₀) = radialMode _ _ _ m (R t) v₀
       rw [hr,ht]
       split_ifs <;> simp
+
+noncomputable def Ratios.continuation {r : Radii} {j L : ℝ} {H : ℕ → ℝ → ℂ}
+    {u : V → ℂ → ℂ} {v₀ : V} (D : Ratios r j L H u v₀) (hj : 0 < j)
+    (hl : r.outer < L) (h₁ : r.inner*r.outer < j^2) (h₂ : j^2 < r.inner*L) :
+    Graph.Continuation r j H u v₀ :=
+  (D.radialData hj hl h₁ h₂).continuation
 
 end OneWave.Angular
