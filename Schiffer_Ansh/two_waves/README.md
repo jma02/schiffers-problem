@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Images of eccentric nested circles](two-waves-and-eccentric-circles.md).** In the plane let the walls be $F(\{|w|=1\})$ and $F(\{|w-c|=R\})$, where $c>0$ and $R>1+c$. For every rational map $F$ regular and one-to-one on the closed unit exterior with a simple pole at infinity, every prescribed pair of distinct waves distinguishes the solids, even at opposite directions. More generally the proof needs a meromorphic continuation at just one specified parameter along one path. The simple-pole case uses both waves. [Checks](check_eccentric_circles.py)
+
 * **[Two exterior levels at an arbitrary circular natural boundary](two-levels-at-any-circular-natural-boundary.md).** A single prescribed wave distinguishes any two exterior levels of a planar conformal map that has no continuation across any point of an inner circle, with no growth restriction at that circle. Four inverse paths suffice even if no large sector admits a single inverse. The two solids must be levels of the same map. [Checks](check_four_paths.py)
 
 * **[Two phases confine the whole list](two-phases-confine-the-whole-list.md).** Put $S=\max(1,kR)$, with $R$ the enclosing radius of the reference. Use $Q=S$ for a star-shaped reference in any dimension and $Q=S^2$ for any planar reference. If $p$ prescribed directions have diameter $\delta>0$, every match lies within $C_n Q\min(Q,1/\delta)/k$ of the center, and $p\log_2 L\le C_n Q^n\min(Q,1/\delta)$ for the full list of $L$ matches. This includes opposite directions. The proof also gives bounds from the measured fields for arbitrary shapes in higher dimensions.
