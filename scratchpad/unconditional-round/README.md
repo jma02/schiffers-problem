@@ -1,6 +1,6 @@
 # Ten approaches to uniqueness from one prescribed plane wave
 
-**New draft.** See the [counterexample construction and audit](343-one-wave.md) and [illustrated LaTeX walkthrough](../../one_wave_walkthrough.pdf). The earlier search below tracks the conjecture before that construction.
+**New draft.** See the [counterexample construction and audit](343-one-wave.md) and [illustrated LaTeX walkthrough](../../one_wave_walkthrough.pdf). The [planar packing](346-packing.md), [invariant data](347-axis.md) and [size of the true scatterer](348-native.md) notes give the subsequent counting results. The earlier search below tracks the conjecture before that construction.
 
 Fix a positive wavenumber and a real incident direction. The target is to prove that two compact sound-soft obstacles with the same full complex far field must coincide, in every dimension \(n\ge 2\). The target class in this assessment has one-sided \(C^2\) walls and connected exterior. The solid may have several components. The finite-list reduction also covers \(C^{1,\mathrm{Dini}}\) walls. Extension of any later argument to that regularity requires its own justification.
 

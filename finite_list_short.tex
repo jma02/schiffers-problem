@@ -138,7 +138,7 @@ in the wall class defined below. Any other prescribed incident direction
 separates a possible pair (Appendix~\ref{sec:resonant-enclosure}). At every planar
 size the list also has a bound that can be given before measuring the
 pattern. For \(A=\max(1,kR)\), its base-two logarithm is
-\(O(A^5)\) (Corollary~\ref{cor:far-wall}). The number of
+\(O(A^{14/3})\) (Corollary~\ref{cor:far-wall}). The number of
 connected candidates itself is \(O(A^2)\)
 (Corollary~\ref{cor:connected-traces}).
 
@@ -2131,13 +2131,13 @@ Under the assumptions of Theorem~\ref{thm:all-size-list}, there is a radius
 every bounded chamber, where \(g(A)/A^4\to0\).
 The hidden area and the full list satisfy
 \[
-                 k^2|H_F|\le C A^{38/7},\qquad \log_2 L\le C A^5
+                 k^2|H_F|+\log_2 L\le C A^{14/3}
 \]
 for an absolute constant \(C\).
 \end{corollary}
 The smaller radius alone gives \(k^2|H_F|=o(A^6)\) by the current
-estimate. Isolated zeros farther out have zero area. The logarithmic
-rate uses one further property of the scattered wave.
+estimate. Isolated zeros farther out have zero area. For the stated power we use
+the backward motion of curves of constant stream value.
 
 Here is the reason for the radius improvement. At radii \(r=m^2t\)
 with \(t\) bounded above and away from zero, remove the outgoing phase
@@ -2189,21 +2189,51 @@ Formal outgoing waves can nearly cancel the plane throughout an area of
 that order (\texttt{227-forward-cancellation.md}). A chamber must also
 have a whole boundary at exactly zero pressure.
 
-The improved powers use the current across a line perpendicular to the
-incident wave. Write \(U=e^{ix}V\) in units where \(k=1\). On each
-interval \(I\) cut from a hidden room by that line, the net horizontal
-current is zero. Thus \(\|V\|_{L^2(I)}\le\|V_x\|_{L^2(I)}\).
-Far ahead of the obstacle, \(V\) changes slowly along the incident
-direction. The equation \(2iV_x+V_{xx}=-V_{yy}\) then turns the flux
-identity into an upper bound on the combined lengths of the intervals.
-For the hidden area one follows each distant zero curve to its point of
-greatest radius, where the angular pressure derivative vanishes. This
-bounds its distance from the incident axis
-(\texttt{241-remote-zero-width.md}). For the list it suffices to count the
-regions where one rival can use a different continuation. Their walls
-return to a circle around the true obstacle, so constancy of the stream
-function confines them to a narrower strip. Summing the interval lengths
-in that strip gives the fifth power (\texttt{238-lobe-list.md}).
+The sharper exponent comes from counting how often the current
+flows backwards. In units \(k=1\), write \(U=e^{ix}V\). The
+stream has one constant boundary value on each connected component
+of \(\interior H_F\). Across a vertical section it returns to this
+value. A nearby level attained in the middle must therefore have
+a downward crossing. The current points to the left there, and
+the phase of \(V\) must increase by at least the horizontal distance
+traveled backwards.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
+ \fill[fluidwash] (0,0) ellipse (2.65 and 1.18);
+ \draw[fieldblue,thick] (0,0) ellipse (2.65 and 1.18);
+ \draw[fieldblue,thick] (0,0) ellipse (2 and .74);
+ \draw[red!60!black,very thick,->] (1.414,.523) arc (45:128:2 and .74);
+ \draw[fieldblue,thick,->] (-1.414,-.523) arc (225:300:2 and .74);
+ \draw[dashed] (.48,-1.44)--(.48,1.52);
+ \fill[red!60!black] (.48,.718) circle (.047);
+ \fill[fieldblue] (.48,-.718) circle (.047);
+ \node[fieldblue] at (-2.45,1.23) {\(\Psi=c\)};
+ \node[fieldblue] at (0,0) {\(\Psi=c+\tau\)};
+ \node[red!60!black] at (.4,1.78) {negative crossing};
+ \draw[fieldblue,->] (3.35,-.93)--(7.85,-.93) node[right] {\(x\)};
+ \node[fieldblue] at (5.6,-.5) {incident direction};
+ \node[align=center] at (5.6,.66)
+    {\(\arg U=x+\arg V\)\\[4pt]
+     \(d\arg U>0,\quad dx<0\)\\[3pt]
+     \(\Longrightarrow\ d\arg V>-dx\)};
+\end{tikzpicture}
+\end{center}
+Here \(\Psi\) denotes the stream and \(\Psi=c\) on the outer
+curve. The arrows show the orientation of a nearby level by the
+current. This is a local counting argument and also works when
+the level is an open arc.
+
+The \href{run:one_wave_native.pdf}{companion proof of the area bound}
+approximates the stream and \(V\) by polynomials in parabolic
+coordinates. It counts the phase crossings simultaneously in
+all components, including arbitrarily thin ones. Theorem~2
+there gives \(k^2|H_F|=O(m^{7/3})\) for the angular cutoff \(m\).
+Its Appendix~A verifies \(m=O(A^2)\). This proves the stated
+area bound, and Corollary~\ref{cor:bound} gives the count.
+Appendix~B there also permits a rough true scatterer, even a
+compact screen with the variational Dirichlet condition, when
+counting matching obstacles in the present wall class.
 
 \clearpage
 \section{Counting connected rivals outside the true disk}\label{sec:connected-traces}
@@ -2361,7 +2391,7 @@ a disk of radius \(R\). Put \(A=\max(1,kR)\), and let \(L_s\) count the
 matching obstacles with at most \(s\) material components. Then
 \[
  L_1\le CA^2,\qquad L_2\le CA^6\log(2+A),\qquad
- L_s\le C_s A^{5s-4}\quad(s\ge3).
+ L_s\le C_s A^{(14s-10)/3}\quad(s\ge3).
 \]
 Only the true obstacle needs to fit in the disk, and it may have any
 number of components.
@@ -2370,8 +2400,7 @@ number of components.
 \begin{proof}
 The connected case is Corollary~\ref{cor:connected-traces}. Scale to
 \(k=1\) and set \(m=64\lceil(64A)^2\rceil\). Use the reporting circle
-of radius \(1024(m+1)\) from the fifth-power estimate in
-Corollary~\ref{cor:far-wall}. An exposed wall arc that leaves this
+of radius \(1024(m+1)\) for the count of returning walls. An exposed wall arc that leaves this
 circle and returns to it encloses a lobe with the disk. Its fluid side
 carries the true field. The oriented arc therefore identifies its whole
 material component \(T\) by shared-wall continuation, even if two
@@ -2393,26 +2422,31 @@ Group candidates by the \(q\) components that own their exposed returning
 arcs. Every outer pocket with a different continuation lies in their
 lobes. The individual chamber estimate gives each group the bound
 \[
- d=\min\bigl\{Cm^{5/2},\,d_0+C\textstyle\sum_T |V_T|\bigr\},
+ d=\min\bigl\{Cm^{7/3},\,d_0+C\textstyle\sum_T |V_T|\bigr\},
  \qquad d_0=Cm^2\log(2+m),
 \]
 on the number of bounded chambers of each member, summing over its \(q\)
-owners. Here \(d_0\) counts chambers visiting outer fluid where the fields
+owners. The first term follows from the area in
+Corollary~\ref{cor:far-wall} and the minimum chamber area.
+Here \(d_0\) counts chambers visiting outer fluid where the fields
 agree and allows for the area inside the reporting circle.
 Each nonowner step in the comparison tree opens a distinct chamber
 of the terminal obstacle itself. Each owner step fixes a further component.
 Recording the positions of the at most \(s-q\) owner steps in at most
 \(d+s-q\) steps gives \(O_s((1+d)^{s-q})\) choices per group.
 
-For \(q\ge2\), sum this over \(O_s(m^q)\) groups. For \(q=1\), put
+For \(q\ge2\), summing over \(O_s(m^q)\) groups costs at most
+\(O_s(m^{(7s-8)/3})\). For \(q=1\), put
 \(p=s-1\). Integrating the area distribution bounds the sum of
 \((1+d)^p\) over owners by a constant times
 \[
- m(1+d_0)^p+\int_{C''m^2}^{Cm^{5/2}}
+ m(1+d_0)^p+\int_{C''m^2}^{Cm^{7/3}}
              u^{p-1}\bigl(\log(2+m)+m^3/u\bigr)\,du .
 \]
 The \(m^3/u\) term gives a logarithm when \(p=1\). The sum is
-\(O(m^3\log(2+m))\) for \(s=2\) and \(O_s(m^{(5/2)s-2})\) for \(s\ge3\).
+\(O(m^3\log(2+m))\) for \(s=2\). For \(s\ge3\) the dominant
+term is \(m^3(m^{7/3})^{p-1}=m^{(7s-5)/3}\), since
+\(2p+1<(7s-5)/3\).
 
 For \(q=0\), use the smaller
 circle of radius \(O(A)\) from Appendix~\ref{sec:connected-traces}.
@@ -2421,9 +2455,11 @@ either uses one of \(O(m)\) observed germs, leaving \(O_s((1+d_0)^{s-1})\)
 choices, or can be removed and added to the true obstacle. There are
 at most \(O(m^2\log(2+m))\) such removable components, one per distinct
 bounded native chamber in the deletion argument. Multiplying by
-\(L_{s-1}\) and using induction gives the stated powers.
-The \href{https://github.com/jma02/schiffers-problem/blob/main/scratchpad/unconditional-round/340-two.md}{full proof}
-gives the transverse zero estimate and the sums for all three groups.
+\(L_{s-1}\) gives \(O(m^3\log(2+m))\) at \(s=2\) and
+\(O(m^5\log^2(2+m))\) at \(s=3\). Thereafter induction gives
+\(O_s(m^{(7s-6)/3}\log(2+m))\), within the claimed bound.
+The \href{https://github.com/jma02/schiffers-problem/blob/main/scratchpad/unconditional-round/340-two.md}{earlier argument}
+details the transverse zero estimate and the partition into groups.
 \end{proof}
 
 \clearpage
@@ -2579,10 +2615,10 @@ the Dirichlet spectrum of \(B_\rho\setminus D\), divided by \(k^2\)
 and clipped above at one. The entire list for every prescribed direction
 satisfies
 \[
-     \log_2 L\le C\min\{A^2,A+\log(1/\delta)\}^{5/2}.
+     \log_2 L\le C\min\{A^2,A+\log(1/\delta)\}^{7/3}.
 \]
 Use the \(A^2\) term at an exact eigenvalue. In particular
-\(\delta\ge e^{-A}\) gives \(\log_2 L\le CA^{5/2}\).
+\(\delta\ge e^{-A}\) gives \(\log_2 L\le CA^{7/3}\).
 \end{corollary}
 
 To see the mechanism, measure lengths in units of \(1/k\). A high
@@ -2604,7 +2640,7 @@ term containing \(Y\). On the inner annulus the same Hankel functions
 grow at least as \((j/(CA))^j\). The resulting norm bound therefore
 forces factorial decay of the outgoing coefficients beyond order \(CN\).
 The chamber and far-wall estimates of Corollary~\ref{cor:far-wall}
-give a log-list bound of order \(N^{5/2}\) for this cutoff. The original
+give a log-list bound of order \(N^{7/3}\) for this cutoff. The original
 cutoff of order \(A^2\) is always available.
 The detailed annular estimates appear in
 \href{https://github.com/jma02/schiffers-problem/blob/main/scratchpad/unconditional-round/340-guard-spectrum.md}
@@ -2615,7 +2651,7 @@ take \(K\le k\le2K\) with \(KR\ge1\), and use the same circle of radius
 \(6R\) throughout. Its fluid has at most \(C(KR)^2\) eigenvalues below
 \(8K^2\), by comparison with the enclosing square. Outside intervals
 of half-width \(4K e^{-KR}\) about their square roots, the normalized
-gap is at least \(e^{-KR}\). Thus the \(C(KR)^{5/2}\) bound applies to
+gap is at least \(e^{-KR}\). Thus the \(C(KR)^{7/3}\) bound applies to
 every incident direction there. The centers of the intervals depend
 on the true obstacle.
 

@@ -1,0 +1,1268 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,hypcap=false]{caption}
+\usepackage[colorlinks=true,linkcolor=teal!60!black,urlcolor=teal!60!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pd}{\partial}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\Phiout}{\tfrac{\ii}{4}H_0^{(1)}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\usepackage{booktabs}
+\definecolor{ink}{HTML}{173448}
+\definecolor{sea}{HTML}{007878}
+\definecolor{rust}{HTML}{B84B1F}
+\definecolor{mist}{HTML}{DBF1ED}
+\newcommand{\Hh}{H^{(1)}}
+\newcommand{\Disk}{\mathbb D}
+\newcommand{\dS}{\mathrm d}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\ov}{\overline}
+\newcommand{\fr}{\frac}
+\newcommand{\tht}{\vartheta}
+\newcommand{\DD}{\mathscr D}
+\newcommand{\xx}{\mathsf X}
+\newcommand{\Sign}{\mathrm{sgn}}
+\newcommand{\cc}{\mathfrak c}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries How much can one plane wave hide?\\[4pt]
+A bound from the size of the true obstacle\par}
+\medskip
+{\large The full planar sound-soft list, with no size limit on rivals\par}
+\smallskip
+{\small Research draft for verification}
+\end{center}
+
+\section{The question}
+
+Suppose the true obstacle fits inside a disk. Could a much larger
+obstacle give exactly the same far field? Even if so, how many
+rivals could there be? The distinction between a bound on one
+obstacle and a bound on all of them matters. A count of the
+eigenvalues in the given disk alone does not answer these questions.
+
+Fix \(k>0\) and \(d\in S^1\). Use bounded nonempty open obstacles
+\(D\subset\R^2\) with one-sided \(C^{1,\mathrm{Dini}}\) walls and
+connected exterior \(E_D=\R^2\setminus\ov D\). The material can
+have any finite number of components. The total field \(U\)
+solves \((\Delta+k^2)U=0\) in \(E_D\), with \(U=0\) on
+\(\pd D\), and \(w=U-\exp(\ii k d\cdot x)\) is outgoing. Let
+\(F\) give its full complex far field and let \(L\) count all
+obstacles in this class yielding \(F\) for the same \(k,d\).
+
+Let \(O\) be the unbounded connected component of
+\(\{x\in E_D:U(x)\ne0\}\), and let \(H_F=\R^2\setminus O\).
+We call its area the \emph{hidden area}. The unbounded component
+is the same for every candidate. Indeed two total fields agree
+near infinity by Rellich's lemma. A path of nonzero values from
+there cannot first hit the other wall, by continuation along the
+path and the zero boundary condition. Thus \(H_F\) contains the
+material of every candidate and all its bounded nonzero chambers.
+
+\begin{theorem}\label{th:native}
+If just one candidate fits inside a disk of radius \(R\), then
+for \(A=\max(1,kR)\) and an absolute constant \(C\),
+\[
+             k^2 |H_F| + \log_2 L \ \le\ C A^{14/3}.
+\]
+The estimate allows arbitrary positions, sizes, component counts
+and wall regularity constants for the rivals.
+\end{theorem}
+
+Appendix~\ref{app:rough} also permits a rough true scatterer
+while retaining the stated wall class for the count.
+
+To get the count from area, we use one conclusion of the
+finite-list paper.\footnote{The companion manuscript
+\emph{A finite list of sound-soft obstacles for one prescribed
+plane wave}, in particular the comparison tree in the proof of
+its first theorem.} Any finite family of \(l\) candidates supplies
+one matching field with at least \(\lceil\log_2 l\rceil\) disjoint
+bounded nonzero chambers. A chamber is a component of the fluid
+where the field is nonzero. Its field vanishes on its boundary.
+Each real quadrature has zero Sobolev trace by truncation towards
+zero, so a nontrivial quadrature has Rayleigh quotient \(k^2\).
+The first Dirichlet eigenvalue inequality of Faber and Krahn
+costs at least \(\pi j_{0,1}^2/k^2\) in area per chamber.
+Here \(j_{0,1}\) is the first positive zero of \(J_0\).
+All these chambers lie in \(H_F\). It remains to bound that area.
+
+\subsection*{The key observation}
+
+Scale to \(k=1\), translate the disk to the origin and rotate the
+plane to \(\e^{\ii x}\). Absorb the unimodular translation factor
+into the field. Write
+\[
+      U=\e^{\ii x}V,\qquad
+      J=\Im(\ov U\nabla U),\qquad \nabla\Psi=(-J_y,J_x).
+\]
+Here \(J_x,J_y\) denote vector components. The current \(J\)
+has zero divergence. On any regular line of constant stream
+function \(\Psi\), orient the line with this current. The phase
+of \(U\) increases along it. Thus whenever the line moves to
+the left, the phase of \(V\) has to increase by at least the
+distance lost in \(x\).
+
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=1.0cm,>=Stealth,font=\small]
+ \fill[mist] (0,0) ellipse (2.74 and 1.21);
+ \draw[sea,thick] (0,0) ellipse (2.74 and 1.21);
+ \draw[ink,thick] (0,0) ellipse (2.08 and .77);
+ \draw[rust,very thick,->] (1.57,.507) arc (41:125:2.08 and .77);
+ \draw[ink,thick,->] (-1.47,-.545) arc (225:300:2.08 and .77);
+ \draw[dashed] (.55,-1.42)--(.55,1.5);
+ \fill[rust] (.55,.744) circle (.047);
+ \fill[ink] (.55,-.744) circle (.047);
+ \node[sea] at (-2.52,1.33) {\(\Psi=c\)};
+ \node[ink] at (-.1,-.04) {\(\Psi=c+\tau\)};
+ \node[rust] at (.42,1.75) {backward crossing};
+ \draw[ink,->] (3.3,-.96)--(7.75,-.96) node[right] {\(x\)};
+ \node[ink,align=center] at (5.56,-.55) {incident direction};
+ \node[align=center,ink] at (5.56,.56)
+    {\(\arg U=x+\arg V\)\\[5pt]
+      \(\dS\arg U>0,\qquad\dS x<0\)\\[4pt]
+      \(\Longrightarrow\quad\dS\arg V>-\dS x\)};
+\end{tikzpicture}
+\captionof{figure}{On a vertical interval the stream returns to
+its boundary value. A nearby level that the stream crosses upwards
+must also be crossed downwards. The argument only uses these
+crossings. The levels need not be closed loops.}
+\end{center}
+
+We count the backward crossings by approximating both \(V\)
+and \(\Psi\) on a box by polynomials. The error may have to be
+exponentially small, because the pressure can be extremely weak
+throughout a hidden region. The estimate will count all regions
+in that box at once, even when the boundary stream values differ.
+
+\section{The angular input and the stronger bound}\label{sec:angular}
+
+Use polar coordinates \((r,\theta)\) centered at the known disk
+and the coefficients
+\[
+ w(r,\theta)=\sum_{n\in\Z} b_n \Hh_{|n|}(r)\e^{\ii n\theta},
+ \qquad S=1+\sum_{n\in\Z}|b_n|^2 .
+\]
+The size \(S\) is determined by the measured pattern in this
+normalization. If the physical scattered field has leading term
+\(r^{-1/2}\e^{\ii kr} F(\theta)\), the outgoing Hankel asymptotic
+and Parseval give
+\[
+         S=1+\frac{k}{4}\int_0^{2\pi}|F(\theta)|^2\dd\theta .
+\]
+Changing the center of expansion alters only a phase factor
+in the pattern, so this number is unchanged.
+
+We shall use a positive integer \(m\ge\max(100,A)\)
+for which
+\begin{equation}\label{eq:tail}
+  |b_{\pm(m+j)}|\le \e^{-m}\frac{(m/100)^j m!}{(m+j)!}
+                           \qquad(j\ge1).
+\end{equation}
+The constant 100 is for convenience. Appendix~\ref{app:orders}
+proves that one can always take \(m\le C A^2\), independently of
+the true shape. We may increase \(m\) to a sufficiently large
+absolute minimum in that choice. Conservation of flux across
+a circle gives
+\[
+   S-1=-\Re\sum_n\ov{a_n}b_n,\qquad |a_n|=1,
+\]
+where \(a_n\) multiply \(J_{|n|}\e^{\ii n\theta}\) in the plane.
+In fact the inward and outward cylindrical amplitudes are
+\(a_n/2\) and \(a_n/2+b_n\). Subtract their squared moduli mode
+by mode using the Hankel Wronskian. The summation is legitimate
+by smoothness on the circle and \eqref{eq:tail}.
+Cauchy--Schwarz through order \(m\) gives \(S\le Cm\).
+
+\begin{theorem}\label{th:band}
+For every such \(m\) the scaled hidden area and the full list obey
+\begin{equation}\label{eq:band}
+       |H_F|+\log_2 L\le C\big(m^2+m^{5/3}S^{2/3}\big)
+                            \le C' m^{7/3}.
+\end{equation}
+\end{theorem}
+
+Taking \(m=O(A^2)\) will prove Theorem~\ref{th:native}. The
+dependence on \(m\) also permits a smaller exponent whenever
+a stronger bound on the angular orders is available.
+
+\subsection{Real estimates outside the disk}
+
+Write \(B=\e^{-\ii r}w\). For \(r\ge b=8(m+1)\) and
+\(b\le r\le C_0 m^2\) in the derivative estimates, we will use
+\begin{align}
+ |w|&\le C\sqrt{mS/r},&
+ |\nabla B|&\le C m^2/r^{3/2},\label{eq:sup}\\
+ \int_0^{2\pi}(|w|^2+|\nabla w|^2)\dd\theta&\le CS/r,&
+ \int_0^{2\pi}|\nabla B|^2\dd\theta&\le CS m^2/r^3.
+ \label{eq:mass}
+\end{align}
+Here \(C_0\) can be any fixed large constant. The first bound
+for \(w\) holds for every \(r\ge b\), so we can fix
+\(C_0\) to enclose \(H_F\) in \(r<C_0m^2/10\). Indeed where
+\(|w|<1\) throughout the exterior of a disk, the entire exterior
+of that disk belongs to \(O\). This already handles any bounded
+range \(100\le m\le m_0\), since the area of the guard is at
+most \(C m^4\le C m_0^2m^2\). In what follows \(m\) can be taken
+larger than any required fixed absolute constant.
+
+To see the estimates, for \(0\le l\le m+1\) put
+\[
+ v=\sqrt r\,\Hh_l(r),\qquad p=\sqrt{1-(l^2-1/4)/r^2}.
+\]
+Then \(v''+p^2 v=0\). With \(\sigma'=p\), write
+\[
+ v=p^{-1/2}(A_+\e^{\ii\sigma}+A_-\e^{-\ii\sigma}),\quad
+ v'=\ii p^{1/2}(A_+\e^{\ii\sigma}-A_-\e^{-\ii\sigma}).
+\]
+Differentiation yields \(A_\pm'=p'\e^{\mp2\ii\sigma}A_\mp/(2p)\).
+At infinity \(|A_+|\to\sqrt{2/\pi}\), \(A_-\to0\) by the
+outgoing normalization at fixed order. The integral of
+\(|p'|/p\) from \(r\) to infinity is \(O((l+1)^2/r^2)\).
+Consequently the two amplitudes are bounded, and
+\(|A_-|\le C(l+1)^2/r^2\). Subtracting \(\ii v\) from \(v'\)
+and differentiating the factor \(r^{-1/2}\) gives
+\[
+ |\Hh_l(r)|\le C r^{-1/2},\qquad
+ \abs{(\e^{-\ii r}\Hh_l(r))'}
+   \le C r^{-1/2}\big(r^{-1}+(l+1)^2/r^2\big).
+\]
+For subsequent orders use
+\(\Hh_{l+1}=(2l/r)\Hh_l-\Hh_{l-1}\). A majorant on adjacent
+orders grows by a factor at most \(1+2l/r\), whereas the
+coefficient majorant in \eqref{eq:tail} gains
+\(m/(100(l+1))\). The product decreases geometrically. A radial
+derivative costs at most another factor \(1+l/r\) by the
+adjacent-order identity. Thus on the stated range the tail
+including first derivatives is exponentially small up to powers
+of \(m\). Absolute summation using
+\(\sum_{|n|\le m}|b_n|\le C\sqrt{mS}\), and separately Parseval,
+give \eqref{eq:sup}--\eqref{eq:mass}.
+
+\subsection{Every room has a single boundary value of the stream}
+
+Extend the native current \(J\) by zero on the material. It is a
+continuous divergence-free field on the plane. Continuity uses
+the zero trace and the bounded gradient up to the wall, available
+for the stated Dini regularity. For the divergence identity one
+may test the weak Helmholtz equation with the field times a
+compactly supported real multiplier and take the imaginary part.
+A continuous global stream \(\Psi\) with the indicated first
+derivatives therefore exists.
+
+Call a connected component \(G\) of \(\operatorname{int}H_F\)
+a room. The rooms cover \(H_F\) up to a null set, since the
+remaining points lie on the physical boundary or the zero set
+of the analytic field in the fluid. There are at most countably
+many rooms. We need the two properties
+\begin{equation}\label{eq:room}
+         \Psi|_{\pd G}=c_G,\qquad
+             \int_I J_x(x,y)\dd y=0
+\end{equation}
+for each vertical component interval \(I\) of \(G\).
+In fact the current equal to \(J\) in \(G\) and zero elsewhere
+is also continuous and divergence free. Inside \(G\) sum the
+currents on the bounded nonzero chambers of \(U\). Every such
+chamber meeting \(G\) lies wholly in it, since a nonzero point
+outside \(O\) has a nonzero neighborhood disjoint from \(O\).
+On each chamber test as above using its zero Sobolev trace.
+The disjoint sum converges locally in \(L^1\). The current
+vanishes on \(\pd G\), since these points lie in \(\ov O\setminus O\).
+Its restricted stream is constant on the connected \(O\) and
+hence on \(\pd G\). It differs from \(\Psi\) by a constant
+throughout the connected \(G\). This proves the first assertion,
+and integrating \(\Psi_y\) proves the second. The same argument
+gives a divergence-free current on the union of all rooms, equal
+to zero off that union.
+
+\subsection{The transverse position of the rooms}
+
+Normalize \(\Psi\) by an additive constant so that
+\begin{equation}\label{eq:disp}
+             |\Psi(x,y)-y|\le C_d m\qquad (r\ge b).
+\end{equation}
+Here \(C_d\) is an absolute constant. We include the estimate
+because a bound growing with the distance would lose a power
+in the count. Let \(h=\Psi-y\). Since
+\(\Psi_r=-r^{-1}\Im(\ov U U_\theta)\), Parseval bounds the
+radial derivative of the angular mean of \(h\) by
+\[
+ \frac1r\sum_{n\in\Z}|n|\left(
+   2|J_{|n|}(r)|\,|b_n\Hh_{|n|}(r)|+|b_n\Hh_{|n|}(r)|^2\right)
+ \le C m^2/r^2 .
+\]
+For orders up to \(r/2\) the same amplitude proof above gives
+\(|J_l|\le|\Hh_l|\le C/\sqrt r\). For larger orders use
+\(|J_l|\le1\) and the geometric product estimate, now starting
+at least \(r/4\) steps into the tail. We take the limiting mean
+of \(h\) to be zero.
+
+For oscillation on the circle integrate
+\(h_\theta=r(J\cdot e_r-\cos\theta)\) over an arbitrary arc.
+The quadratic scattered term costs \(O(S)\) by angular
+Cauchy--Schwarz and Parseval. For the mixed terms, through
+\(|n|\le r/2\), the integrals
+\[
+      \int_{\rm arc}\e^{\ii(n\theta\pm r\cos\theta)}
+                       g(\theta)\dd\theta,\qquad g=1,\ \cos\theta ,
+\]
+are \(O(r^{-1/2})\). On subarcs with \(|\cos\theta|\ge1/2\)
+the phase derivative is monotone with slope of magnitude
+at least \(r/2\). Discard its sublevel of size \(\sqrt r\),
+of length \(O(r^{-1/2})\), and integrate by parts elsewhere.
+On the other subarcs the derivative has magnitude at least
+\((\sqrt3/2-1/2)r\), and there are only finitely many monotonicity
+pieces, uniformly in the arc. Each order therefore costs
+\(O(|b_n|)\), including the factor \(r\) and the radial functions
+or their derivatives. The sum is \(O(m)\) and the higher orders
+again have a geometric tail. This proves \eqref{eq:disp}.
+
+For \(|x|\ge b\), \eqref{eq:room} and \eqref{eq:disp} imply
+\begin{equation}\label{eq:strip}
+       |y-c_G|\le C_d m\qquad ((x,y)\in G).
+\end{equation}
+Indeed the two endpoints of every vertical interval satisfy
+this bound. Between them it follows simply by order. On the
+same intervals, \(V\) is zero at both endpoints and
+\begin{equation}\label{eq:flux}
+  \int_I (|V|^2+\Im(\ov V V_x))\dd y=0,\qquad
+                    \|V\|_{L^2(I)}\le\|V_x\|_{L^2(I)}.
+\end{equation}
+
+
+\section{Which part of the plane still needs to be counted?}
+
+\subsection{A forward cone}
+
+Fix a sufficiently small absolute angle, for instance take the
+cone \(x>0,\ |y|<10^{-3}x\). Outside it, there are no room points
+with \(r\ge C_1 m^{4/3}\) for a sufficiently large constant \(C_1\).
+We explain why isolated zeros pose no problem here.
+
+At a nonisolated zero outside the cone, \(|B|=1\) and a local
+phase
+\[
+                     \phi=r-x+\arg B
+\]
+is an odd multiple of \(\pi\). Outside the cone of half that
+opening, \(x/r-1\) is bounded above by a fixed negative constant.
+For \(r\ge C_1m^{4/3}/2\), \eqref{eq:sup} makes the contribution
+of \(B\) to \(\phi_x\) smaller than half this constant in
+magnitude at every such zero. Also \(\phi_y\) is bounded. Thus
+the phase level is a regular analytic graph \(x=x(y)\) of bounded
+slope. The other zero condition \(|B|^2=1\) holds on this whole
+local graph by analyticity and accumulation. Follow it in the
+direction of increasing \(y\). It continues for at least
+\((2C_d+1)m\) in that coordinate, since the slope bound keeps
+it in the enlarged sector and in \(r\ge C_1 m^{4/3}/2\) over
+this length. If necessary increase \(C_1\) to ensure these
+margins. At any supposed earlier endpoint the graph has a limit
+and the same argument extends it. The outer guard cannot be
+crossed by zeros. But \(\Psi\) is constant on this graph,
+contradicting \eqref{eq:disp}. In the open distant region outside
+the cone only locally isolated zeros remain. A path to infinity
+there can avoid those zeros by small detours. This excludes room
+points, also on the cone boundary by openness.
+
+\subsection{The part closer to the obstacle}
+
+Take \(X_0\ge C_2 m^{4/3}\), for a sufficiently large absolute
+\(C_2\). We claim
+\begin{equation}\label{eq:near}
+       |H_F\cap\{x<X_0\}|\le C(m^2+S X_0).
+\end{equation}
+All room points under consideration lie in \(r<2X_0\) by the
+cone estimate. We must avoid estimating the field inside the
+native disk, which may contain thin passages.
+
+Take a smooth radial cutoff \(\chi\), zero up to \(b\), one past
+\(2b\), of derivative \(O(1/b)\). Test the current restricted to
+all rooms against \(\chi(r)\min(x,X_0)\). A further cutoff
+beyond the guard makes this a compactly supported Lipschitz test.
+In the transition annulus both terms from the product rule are
+bounded after integration by
+\[
+ C\int_{b<r<2b}(1+|w|^2+|\nabla w|^2)\dd x\dd y\le C m^2 .
+\]
+It follows that on the union \(D'\) of the room portions with
+\(r>2b,\ x<X_0\) we have \(|\int_{D'} J_x|\le C m^2\).
+By \eqref{eq:mass} the scattered mass and gradient energy there
+are at most \(C S X_0\). Expanding the current of the plane plus
+the scattered wave now gives
+\[
+  |D'|\le C m^2+C\sqrt{|D'| S X_0}+C S X_0 .
+\]
+Absorb the middle term and add the disk of radius \(2b\).
+This proves \eqref{eq:near}. All integrations stop at the guard
+if \(X_0\) is larger.
+
+\subsection{Rooms far from the incident axis}
+
+Work on a strip \(X<x<2X\), where \(X\ge X_0\) and
+\(X\le C_0m^2\). Choose a fixed constant \(D_0>10(C_d+1)\).
+Group rooms by
+\[
+  |c_G|\le D_0m\quad\text{or}\quad
+  Y<|c_G|\le2Y,\qquad Y=2^jD_0m,\quad j=0,1,\ldots .
+\]
+Use \(Y=D_0m\) as a size parameter for the central group also.
+Let \(A(X,Y)\) denote the area of the room portions in the
+strip belonging to the indicated group. The two groups with
+the same size parameter will be counted separately.
+
+For every noncentral group we have
+\begin{equation}\label{eq:far}
+              A(X,Y)\le C S m^2 X/Y^2.
+\end{equation}
+Put \(\kappa=Y/X\). On any of its vertical intervals,
+\(y/r\) has constant sign and magnitude comparable to \(\kappa\)
+by \eqref{eq:strip}, and \(1-x/r\le C\kappa^2\). With
+\(V=1+\e^{\ii(r-x)}B\) the identities
+\[
+ V_y=\e^{\ii(r-x)}B_y+\ii(y/r)(V-1),\qquad
+ V_x=\e^{\ii(r-x)}B_x+\ii(x/r-1)(V-1)
+\]
+give two bounds on a section of length \(\ell\).
+First integrate the \(y\) identity, using zero endpoint values.
+Then apply \eqref{eq:flux} to the \(x\) identity. With all norms
+on that interval, this gives
+\[
+ \kappa\sqrt\ell\le C(\|B_y\|_2+\kappa\|V\|_2),\qquad
+ \|V\|_2\le\|B_x\|_2+C\kappa^2(\|V\|_2+\sqrt\ell).
+\]
+The cone makes \(\kappa\) small enough to absorb the last terms
+after substitution. For example \(\kappa/3\le |y|/r\le
+3\kappa\) and \(1-x/r\le9\kappa^2\) work with the indicated
+width and cone. Hence \(\kappa^2\ell\le C\|\nabla B\|_2^2\).
+Sum disjoint sections and integrate over the strip. The annulus
+\(X<r<3X\) has integral of \(|\nabla B|^2\) bounded by
+\(C S m^2/X\) by \eqref{eq:mass}. This gives \eqref{eq:far}.
+
+It remains to bound the central group and the intermediate
+heights. Our second estimate, valid for \emph{each} group, is
+\begin{equation}\label{eq:poly}
+        A(X,Y)\le C Y\big(\log m +mY/X\big)^2.
+\end{equation}
+We next prove this estimate in detail.
+
+\section{Boxes in which the field can be approximated}
+
+The useful coordinates in the forward cone are
+\begin{equation}\label{eq:parabolic}
+       x=(s^2-t^2)/2,\qquad y=st,\qquad
+       r=(s^2+t^2)/2,\qquad \theta=2\arctan(t/s),\qquad s>0.
+\end{equation}
+In particular the rapidly oscillating factor in the total
+field after removal of the plane is \(\e^{\ii(r-x)}=\e^{\ii t^2}\).
+We keep using \emph{vertical lines in physical space} for the
+flux. The new coordinates serve to approximate the functions
+on a long strip without paying for the full phase change of
+\(r-x\) at fixed \(y\).
+
+\begin{center}
+\begin{tikzpicture}[x=.94cm,y=.94cm,>=Stealth,font=\small]
+ \draw[ink,->] (-.42,0)--(6.15,0) node[right] {\(x\)};
+ \draw[ink,->] (0,-.38)--(0,3.6) node[left] {\(y\)};
+ \draw[ink!55,dashed] (1,0)--(1,3.2) (5.2,0)--(5.2,3.2);
+ \node[below] at (1,0) {\(X\)};
+ \node[below] at (5.2,0) {\(2X\)};
+ \fill[mist] (1,1.5) rectangle (5.2,2.55);
+ \begin{scope}
+  \clip (1,.08) rectangle (5.2,3.17);
+  \foreach \t in {.18,.32,.46,.6,.74,.88,1.02,1.16,1.30,1.44,1.58}{
+   \draw[sea,domain=1:5.2,samples=44,smooth,variable=\u]
+          plot ({\u},{\t*sqrt(2*\u+\t*\t)});
+  }
+ \end{scope}
+ \draw[rust,line width=1pt] (3.31,1.5)--(3.31,2.55);
+ \draw[ink,->] (6.76,.07)--(11.45,.07) node[right] {\(s\)};
+ \draw[ink,->] (6.92,-.1)--(6.92,3.6) node[left] {\(t\)};
+ \fill[mist] (7.46,1.9)--(7.46,2.95)
+  .. controls (8.6,2.42) and (9.7,2.12) .. (10.86,1.96)
+  --(10.86,1.27).. controls (9.2,1.40) and (8.3,1.62)..(7.46,1.9);
+ \foreach \j in {0,...,7}{
+   \draw[sea] (7.27,{.44+.4*\j})--(11.05,{.44+.4*\j});
+ }
+ \draw[sea] (7.27,.44)--(7.27,3.24) (11.05,.44)--(11.05,3.24);
+ \draw[rust,line width=1pt] (9.24,1.49) to[bend right=6] (9.41,2.16);
+ \node[ink,below] at (9.25,-.24) {polynomial boxes};
+\end{tikzpicture}
+\captionof{figure}{A height group (shaded) crosses several
+parabolic boxes. A physical vertical section (red) maps to a
+short curved segment. The boxes used for approximation overlap
+enough to contain such a segment together with both endpoints.}
+\end{center}
+
+Write \(H=C_3(\log m+mY/X)\), with \(C_3\) sufficiently large.
+In a nonempty group \(s\asymp\sqrt X\) and
+\(|t|\le C Y/\sqrt X\). Cover the group by \(O(Y/m)\)
+rectangles in \((s,t)\) with half-widths \(a\sqrt X\) and
+\(D_1 m/\sqrt X\). Here \(a\) is small and \(D_1\) is large,
+both fixed. We can take a finite grid in \(s\) and a grid of
+spacing \(m/\sqrt X\) in \(t\), with overlaps. Every full
+physical section of every room in this group for a fixed \(x\)
+is contained in the interior of at least one rectangle.
+In fact its length is at most \(2C_d m\) by \eqref{eq:strip},
+and along it
+\[
+       s=\sqrt{r+x},\qquad t=y/s,\qquad
+                    |s_y|+|t_y|\le C/\sqrt X .
+\]
+Enlarge rectangles by fixed factors if needed. We can take
+\(m\) large enough for these margins since \(m/X\to0\).
+
+\begin{lemma}\label{lem:complex}
+On each such rectangle \(V,\Psi\) extend holomorphically in
+the two coordinates to a complex bidisk with at least twice
+the real half-widths and have modulus at most \(\e^H\) there.
+Also, on a physical section of that group at \(x\), the functions
+of the complex vertical variable \(u\) given by \(V(x,u)\) and
+\(\Psi(x,u)\) have the same bound for
+\(|u-y_0|\le D_2m\) about any real section point \(y_0\),
+where \(D_2\) can be any sufficiently large fixed constant.
+Constants in \(H\) can depend on these fixed choices.
+\end{lemma}
+
+
+\begin{proof}
+Use a slightly larger bidisk first. Choose \(a\) small enough
+that \(\Re r\ge c X\) there, for a fixed \(c>0\), using
+\eqref{eq:parabolic} and the forward cone. Then
+\[
+         |\Im\theta|\le C Y/X,\qquad
+         |\Im t^2|\le C mY/X .
+\]
+The second inequality uses \(|\Im t|\le C m/\sqrt X\), even
+when the real center has size \(Y/\sqrt X\).
+
+For completeness, the outgoing Hankel function at complex
+radius \(z\) in the right half-plane obeys
+\begin{equation}\label{eq:normalized}
+       |\sqrt z\,\e^{-\ii z}\Hh_l(z)|
+            \le \sqrt{2/\pi}\exp\big(C(l^2+1)/|z|\big).
+\end{equation}
+In fact this normalized function \(f\) solves
+\(f''+2\ii f'=(l^2-1/4)f/z^2\). Integrate back from infinity
+on the ray \(z+v,\ v\ge0\). The fixed-order outgoing asymptotic
+gives a limiting constant of modulus \(\sqrt{2/\pi}\) and
+zero limiting derivative. The inverse kernel
+\((\e^{2\ii v}-1)/(2\ii)\) has modulus at most one.
+The integral of \(|z+v|^{-2}\) on the ray is at most
+\(\pi/(2|z|)\). The integral inequality gives \eqref{eq:normalized}.
+
+In \(V-1\), use \(\e^{\ii t^2}\), the normalized functions
+and the angular exponentials. Orders through \(m+1\) cost
+\(\exp(C(m^2/X+mY/X))\) up to a polynomial in \(m\). Above
+these orders the adjacent-order majorant for the normalized
+functions and \eqref{eq:tail} give the ratio bound
+\[
+        \e^{|\Im\theta|}\left(\frac{m}{100(l+1)}
+                              +\frac{2m}{100|r|}\right)<1/2.
+\]
+Here the argument of \(t/s\) stays in the small disk about zero
+where the arctangent is single valued, and
+\(|\Im\theta|<1\) by the cone and the sizes of the enlargements.
+This proves normal convergence and the required bound for \(V\).
+
+The reflected conjugate \(V^\#(s,t)=\ov{V(\bar s,\bar t)}\)
+has the same bounds. On the real rectangle the stream equations
+in these coordinates are
+\[
+ \Psi_s=t|V|^2-\Im(\ov V V_t),\qquad
+ \Psi_t=s|V|^2+\Im(\ov V V_s).
+\]
+Replace conjugation by reflection and each imaginary part by
+the corresponding holomorphic difference divided by \(2\ii\).
+This gives a closed holomorphic differential form by the identity
+theorem, since it is closed on the real rectangle. Integrate it
+from the center with the actual stream value there. Cauchy estimates
+on a slightly smaller bidisk, its diameter and the coordinate
+factors cost only powers of \(m\). The center value is \(O(Y+m)\)
+by \eqref{eq:disp}. This proves the stream bound.
+
+Finally \(r=\sqrt{x^2+u^2}\), \(s=\sqrt{r+x}\), \(t=u/s\) are
+holomorphic about the real section point for \(|u-y_0|\le D_2m\)
+with the positive real branches at the center. There is room
+to enlarge the initial \(t\) margin by any fixed multiple of
+\(m/\sqrt X\). The change in \(s\) is \(O((Y+m)m/X^{3/2})\)
+and that in \(t\) is \(O(m/\sqrt X)\). The same proof covers
+these vertical disks.
+\end{proof}
+
+\subsection{Even very weak sections reach a usable stream level}
+
+Set \(W_0=(2C_d+2)m\). For each integer \(j\ge0\) consider
+the vertical intervals of room sections with lengths in
+\[
+             (2^{-j-1}W_0,2^{-j}W_0].
+\]
+We claim that on each of these intervals
+\begin{equation}\label{eq:departure}
+          \sup_I |\Psi(x,y)-c_G|>4h_j,\qquad
+          h_j=\exp(-C_4 H(1+j))
+\end{equation}
+with a fixed sufficiently large \(C_4\). To see the importance
+of the factor \(1+j\), we have no lower bound in advance
+on the width of any passage or on the pressure there.
+
+Take a point of \(I\) and move it vertically by
+\((2C_d+3)m\). At the resulting point \(y_*\),
+\(|\Psi(x,y_*)-c_G|\ge m\) by \eqref{eq:disp} and
+\eqref{eq:strip}. Normalize the holomorphic function
+\(\Psi(x,u)-c_G\) by its value at this point and use \(R_*=(4C_d+6)m\)
+as the unit of length about \(y_*\). Then \(I\) lies in the
+unit disk and has rescaled length \(\lambda\ge c\,2^{-j}\).
+Lemma~\ref{lem:complex} gives the bound \(\exp(CH)\) on this
+disk, taking \(D_2\) large enough. The center value is one.
+
+Here is the one-variable estimate. Jensen's formula gives at most
+\(CH\) zeros in the disk of radius three. Divide out the finite
+Blaschke product for a concentric disk of radius between two
+and three with no zeros on its boundary. The zero-free quotient
+still has modulus at most \(\exp(CH)\) there and at least one
+at the center. Harnack's inequality applied to a constant minus
+its log modulus bounds its modulus below by \(\exp(-C'H)\) on
+the unit disk. Each removed factor has modulus at least
+\(|u-u_l|/5\) there, where \(u_l\) is the corresponding zero.
+A monic polynomial of degree \(p\ge1\) has supremum at least
+\((\lambda/(2\e))^p\) on an interval of length \(\lambda\).
+Indeed interpolate the leading coefficient at \(p+1\) equally
+spaced points to get the factor \((p/\lambda)^p 2^p/p!\).
+The estimate also holds at \(p=0\). Applying it to the product
+of the zero factors proves \eqref{eq:departure}.
+
+\section{The backward crossing count}\label{sec:count}
+
+Fix one rectangle, one height group and one width class \(j\).
+All polynomial degrees in this section are total degrees in
+\((s,t)\). Position derivatives with subscripts \(x,y\)
+are \emph{physical} derivatives. The rectangle and its image
+are identified by \eqref{eq:parabolic}. We use only sections
+whose two endpoints and intervening interval lie in its interior.
+
+Set \(h=h_j,\ \rho=h m^{-10}\). By Taylor approximation on
+the enlarged bidisk there are polynomials \(P\) complex and
+\(Q\) real on the real rectangle, of degree at most
+\[
+                       n=\lceil C_5 H(1+j)\rceil ,
+\]
+such that
+\begin{equation}\label{eq:approx}
+   |Q-\Psi|<h/10,\qquad
+   |T-J|+|J_P-J|<\rho/10,\qquad
+   T=(Q_y,-Q_x),\quad
+   J_P=|P|^2 e_x+\Im(\ov P\nabla P).
+\end{equation}
+Here \(e_x=(1,0)\). The Taylor error and its first derivatives
+are bounded by \(C m^C \exp(H-c n)\) on the original rectangle. Coordinate transformations have polynomially bounded
+first derivatives there. Taking \(C_5\) large covers the products
+in \(J_P\) and leaves room for arbitrarily small generic perturbations.
+
+\begin{lemma}\label{lem:projections}
+The integral in \(x\) of the number of these complete intervals
+at \(x\) is at most \(C n^2\). The constant is independent of
+the number of rooms and their values \(c_G\).
+\end{lemma}
+\begin{proof}
+\emph{Selecting nearby levels.}
+For every room use the two levels
+\[
+                           Q=c_G\pm \tau
+\]
+with the same parameter \(h<\tau<2h\). By \eqref{eq:departure}
+and \eqref{eq:approx}, \(Q\) begins and ends within \(h/10\)
+of \(c_G\) but makes an excursion of more than \(3h\) to one
+side. Thus each counted interval has at least one crossing with
+\(Q_y<0\) for almost every \(x\) and a generic \(\tau\).
+More precisely, take \(\tau\) so all the indicated values are
+regular values on the rectangle. This excludes a null set by
+Sard's theorem and countability. On a regular curve the projection
+to \(x\) has critical values of measure zero. Away from these
+values every crossing is transverse.
+
+When counting a level corresponding to \(G\), use only its
+portion inside \(G\). Call a crossing bad if \(|Q_y|\le\rho\).
+Average over \(\tau\). The integral in \(x\) of the bad crossing
+count has average at most
+\[
+   \frac{2}{h}\sum_G
+          \int_{G\cap{\rm box},\ |Q_y|\le\rho}|Q_y|\dd x\dd y
+             \le 2m^{-10}\,|{\rm box}|\le C.
+\]
+This is the one-dimensional area formula on each vertical slice,
+including multiplicity. The rooms are disjoint and the box has
+physical area \(O(m^4)\) or less. Choose a common regular \(\tau\)
+with bad contribution at most twice this bound. This step avoids
+any lower bound on the gradient of a typical level.
+
+\emph{A backward crossing consumes phase.}
+At the remaining crossings with \(Q_y<-\rho\) we have
+\(J_P\cdot T>0\) by \eqref{eq:approx}, so \(P\ne0\).
+Orient the regular level with the unit tangent \(v=T/|T|\).
+At each such point
+\[
+           \partial_v\arg P
+          =\frac{J_P\cdot v}{|P|^2}-v_x > -v_x>0 .
+\]
+Thus the projected length in \(x\), with multiplicity, of these
+portions is bounded by the integral of \(|\dS\arg P|\) on them.
+This comparison involves a derivative on small arcs and requires
+no globally chosen branch of the argument.
+
+\emph{Counting phase crossings for all rooms together.}
+For \(\beta\in[0,\pi)\), consider the real polynomial curve
+\[
+                q_\beta(s,t)=\Im(\e^{-\ii\beta}P(s,t))=0 .
+\]
+At \(P\ne0\) this records all points where \(\arg P=\beta\)
+modulo \(\pi\). We show that for almost every \(\beta\) the
+number of intersections with the selected portions of the
+levels of \(Q\) is \(O(n^2)\), summed over all rooms.
+
+We describe the generic choices to avoid coincidences of
+algebraic components. Make them before selecting \(\tau\).
+Perturb the degree \(n\) homogeneous parts of \(P,Q\) by arbitrarily
+small amounts so that, for almost every \(\beta\), the highest
+form of \(q_\beta\) is square free and has no projective zero
+in common with the highest form of \(Q\), over \(\C\).
+For each fixed \(\beta\) the two homogeneous forms can vary
+independently over real binary forms. The exceptional pairs
+are zero sets of the discriminant or resultant, which are
+nonzero polynomials in the coefficients. Thus Fubini gives
+the assertion. We also arrange by a small complex constant
+added to \(P\) that for almost every \(\beta\) the curve is
+smooth and meets the sides transversely away from vertices.
+For fixed \(\beta\) use Sard's theorem on the rectangle and its
+edges, excluding also the vertex values, then use Fubini.
+
+Split the curve at the sides and at the zeros of
+\[
+              (q_\beta)_s Q_t-(q_\beta)_t Q_s .
+\]
+There are \(O(n^2)\) split points by the plane curve degree
+bound of B\'ezout, using degrees \(n\) and at most \(2n-2\).
+In fact the two polynomials are relatively prime. At any
+projective zero of the highest form of \(q_\beta\), its
+gradient is nonzero and annihilates the radial vector by
+homogeneity. The gradient of the highest form of \(Q\)
+does not annihilate it, by Euler's identity and the choice
+of coefficients. Thus the highest forms of \(q_\beta\) and
+the Jacobian have no common projective zero. A common polynomial
+factor would contradict this at its highest degree. The sides
+give at most \(4n\) intersections. Every closed component has
+a critical point of \(Q\), and smoothness gives only two incident
+half-arcs per split point. This yields \(O(n^2)\) open arcs
+on which \(Q\) is strictly monotone.
+
+Consider one such arc. Any connected visit to a room \(G\)
+with both ends interior to this arc starts and ends on \(\pd G\).
+At both ends \(Q\) is within \(h/10\) of the \emph{same} value
+\(c_G\). By monotonicity the visit cannot meet either of its
+chosen levels. In fact there are at most two crossings on the arc. Orient it
+so that \(Q\) increases. A visit containing \(c_G+\tau\) cannot
+leave its room before the right end, since at an earlier exit
+\(Q\) would have to return to within \(h/10\) of \(c_G\).
+Similarly a visit containing \(c_G-\tau\) must extend to the left
+end. Each sign therefore contributes at most once across all
+rooms. The split points themselves contribute at most their number.
+This proves the claimed intersection bound.
+
+Explicitly, let \(E\) be the union in physical space of the
+selected level portions in their respective rooms with
+\(Q_y<-\rho\). They are disjoint. With \(N_x\) counting
+intersections with a vertical line and \(N_\beta\) with the
+argument \(\beta\) modulo \(\pi\), the two area formulas are
+\[
+ \int N_x\dd x=\int_E\frac{|Q_y|}{|\nabla Q|}\dd\mathcal H^1
+       \le \int_E |\partial_v\arg P|\dd\mathcal H^1
+       =\int_0^\pi N_\beta\dd\beta\le C n^2 .
+\]
+Use physical arclength and local branches of the argument.
+One can first exhaust the selected portions by compact subsets
+where \(P\) stays away from zero, then use monotone convergence.
+Combining this with the bad-crossing estimate proves the lemma.
+\end{proof}
+
+
+\begin{proof}[Proof of \eqref{eq:poly}]
+Multiply the bound of Lemma~\ref{lem:projections} by the upper
+length of an interval in its width class. Summing over the
+classes costs at most
+\[
+        C m H^2\sum_{j\ge0} 2^{-j}(1+j)^2\le C' m H^2
+\]
+per rectangle. Equivalently, one may sum the measurable counts
+of level crossings over all the covering rectangles to majorize
+each slice. This avoids selecting a rectangle measurably for
+each interval. There are \(O(Y/m)\) rectangles in the group,
+so \eqref{eq:poly} follows.
+\end{proof}
+
+\section{Putting the estimates together}
+
+\begin{proof}[Proof of Theorems~\ref{th:band} and~\ref{th:native}]
+Use the scale
+\[
+                  X_0=C_6 m^{5/3} S^{-1/3}.
+\]
+Here \(C_6\) is large enough that \(X_0\ge C_2m^{4/3}\), since
+\(S\le C m\). By \eqref{eq:near} the area before \(X_0\) is
+\(O(m^2+m^{5/3}S^{2/3})\). If this takes us past the guard
+the proof of the area estimate is complete.
+
+For the other strips \(X=2^pX_0\), \(p\ge0,\ X\le C_0 m^2\),
+put \(Y_*=S^{1/5}X^{3/5}\). Enlarge \(C_6\) if needed so that
+\(Y_*\ge D_0 m\). Sum \eqref{eq:poly} through this height
+and \eqref{eq:far} above it. Both are geometric sums. They give
+\begin{align*}
+    |H_F\cap\{X<x<2X\}|
+       &\le C\left(Y_*\log^2m+\frac{m^2Y_*^3}{X^2}
+                              +\frac{S m^2 X}{Y_*^2}\right)\\
+       &\le C' m^2 S^{3/5} X^{-1/5}.
+\end{align*}
+Indeed \(mY_*/X=m S^{1/5}X^{-2/5}\ge c m^{1/5}\) throughout
+this range, which absorbs the logarithm. The sum over strips
+therefore costs at most
+\[
+         C m^2 S^{3/5}X_0^{-1/5}=C' m^{5/3}S^{2/3}.
+\]
+This establishes the area estimate in Theorem~\ref{th:band}.
+The chamber bound in Section~1 gives the count. Use the angular
+estimate in Appendix~\ref{app:orders} and restore the area factor
+\(k^2\) under scaling for Theorem~\ref{th:native}.
+\end{proof}
+
+\subsection*{What is sharp and what is open?}
+
+For obstacles all confined to a known search disk, the planar
+packing paper gives examples with logarithmic count of order
+\(A^2\), and a matching order for the upper bound in that search
+disk. Their \(C^2\) examples also belong to the present wall
+class, so the same lower bound holds here by inclusion. Thus the largest possible full \(\log_2 L\) when just the true
+obstacle fits in the disk is between orders \(A^2\) and
+\(A^{14/3}\). Closing the gap is open in this argument.
+
+The proof here allows disconnected true material, arbitrarily
+many hidden regions and different continuations of a rival field
+behind a common zero wall. It uses only the true field to bound
+the whole hidden area. There is no uniform positive lower bound
+assumed on the field, the width of a passage or the separation
+between rival walls.
+
+The same calculation gives the order \(A^{7/3}\) in any regime
+where \eqref{eq:tail} holds with \(m=O(A)\).
+For example, the project notes on a fixed smooth physical obstacle
+give the uniform-in-direction coefficient estimate
+\(|b_n|\le C_D k (c_D k)^{|n|}/|n|!\) at high frequencies.
+The implied constant in the resulting bound depends on the shape.
+For a proposed true obstacle at one frequency, a separate
+spectral test gives \(m=O(A+\log(1/\delta))\) for a relative
+gap \(\delta\in(0,1]\) between \(k^2\) and the Dirichlet spectrum
+in the fluid between the wall and a concentric circle of radius
+greater than \(5A/k\). Here the gap is the distance divided by
+\(k^2\) and capped at one. In each case take a large fixed
+multiple of the indicated cutoff to meet the constants in
+\eqref{eq:tail}. These two applications use the additional
+coefficient estimates in the notes listed at the end. Neither is
+needed for the uniform result above.
+
+\appendix
+\section{Why a quadratic cutoff always suffices}\label{app:orders}
+
+Here is the sign argument for the angular input. We include it
+to separate the uniformity over the true geometry from the
+subsequent area estimates. All lengths are still in units
+\(k=1\). Put
+\[
+           c=64A,\quad M=\lceil c^2\rceil,\quad N=16M .
+\]
+The letter \(N\) in this appendix is an angular order.
+The obstacle is in the plane. Write \(s_0=(\sum|b_n|^2)^{1/2}\),
+finite for each particular scatterer.
+
+\subsection{Select the high orders by a zero-trace problem}
+
+On \(2A\le r\le c\) define
+\[
+  Z=\e^{\ii x}+\sum_{|n|\le N}b_n\Hh_{|n|}(r)\e^{\ii n\theta}
+       +\sum_{|n|>N} b_n\Hh_{|n|}(c)
+             \frac{J_{|n|}(r)}{J_{|n|}(c)}\e^{\ii n\theta}.
+\]
+At these high orders \(J_{|n|}(c)>0\) by the estimates below.
+For each given obstacle the circle trace is smooth and the
+regular high-mode series converges with derivatives up to the
+circle. Let \(\chi\) be zero through \(2A\) and one past \(3A\),
+using \(10t^3-15t^4+6t^5\) with \(t=(r-2A)/A\) between them.
+Then \(v=U-\chi Z\) is zero on both the wall and the reporting
+circle \(r=c\), and
+\[
+    (-\Delta-1)v=g=(\Delta\chi) Z+2\chi'\pd_r Z,
+             \qquad E=\|g\|_{L^2}.
+\]
+Use ordinary area in this norm. With normalized angular measure
+\(\dd\theta/(2\pi)\), the Fourier coefficients of
+\(q=\pd_r v|_{r=c}\) satisfy by the Wronskian
+\begin{equation}\label{eq:wr}
+ q_n=0\quad(|n|\le N),\qquad
+ b_n=\frac{\pi c}{2\ii}J_{|n|}(c)q_n\quad(|n|>N).
+\end{equation}
+This construction does not divide by a low order Bessel value
+at a possibly resonant radius.
+
+\subsection{Control the sign domains, including small ones}
+
+Use either real part or imaginary part of \(v\), denoted by \(u\),
+with corresponding forcing \(f\). For a sign domain \(D'\)
+the restriction \(u_{D'}\) extended by zero is in \(H^1_0\)
+of the disk fluid. Truncate separately on that component at
+positive levels tending to zero. Testing against the restriction
+gives
+\[
+       \int|\nabla u_{D'}|^2
+       =\int_{D'}u^2+\int_{D'} f u.
+\]
+Call \(D'\) active if \(\|u\|_{L^2(D')}>\|f\|_{L^2(D')}\).
+The disjoint active restrictions span a space of Rayleigh quotient
+at most two. The counting bound from the enclosing Dirichlet
+square of side \(2c\) is at most \((2\sqrt2\,c/\pi)^2<c^2\).
+Thus at most \(M\) domains are active.
+
+For a single sign domain of sign \(\eta\) the distribution
+\[
+       {\bf1}_{D'}(|u|+\eta f)+\Delta |u_{D'}|
+\]
+on the whole plane is a positive measure. Indeed for smooth
+\(\zeta\ge0\) test the equation by
+\(\eta\zeta\min(|u_{D'}|/\epsilon,1)\). The term differentiating
+the truncation is nonnegative, and the other terms have the
+indicated limit. The total mass is at most
+\(\int_{D'}(|u|+|f|)\), by a test equal to one near the closed
+disk. On a reporting arc where the real normal derivative is
+nonzero there is a unique adjacent sign domain, and integration
+by parts gives density \(|\pd_r u|\) in arclength as its
+contribution there. This argument requires no regularity of
+the internal nodal set.
+
+Write the real normal trace in normalized angular measure as
+\(\mu+\nu\), collecting the active arcs in \(\mu\) and the
+others in \(\nu\). Since on inactive components the sum of squared
+\(L^2\) norms of \(u\) is at most \(\|f\|_2^2\), we get
+\[
+     \|\nu\|_{\rm TV}\le
+       \frac{1}{2\pi c}\sum_{D'\ {\rm inactive}}
+                  \int_{D'}(|u|+|f|)\le E/\sqrt\pi .
+\]
+Consequently \(|\widehat\mu(l)|\le E\) for \(|l|\le N\)
+by \eqref{eq:wr} for both signs of the order.
+
+\subsection{Recover the other moments}
+
+Even after skipping inactive arcs the active trace has at most
+\(2M\) cyclic sign changes. To see this, take \(2p\) cyclically
+alternating active marks. Marks belonging to the same sign
+domain form a block. Distinct blocks do not interlace, because
+paths inside disjoint sign domains cannot cross. For \(p\ge2\)
+draw the noncrossing chords joining consecutive marks within
+each block, omitting the closing chord. If there are \(l\)
+blocks, this forest cuts the polygon into \(1+2p-l\) faces.
+Each face has a positive even number of original polygon edges.
+Indeed the sign flips on each original edge and is unchanged
+on every chord, and the forest has no cycle. Hence
+\(2p\ge2(1+2p-l)\), so \(p\le l-1\le M-1\). The case \(p=1\)
+needs no argument.
+
+The normal trace is analytic on the circle, by local analytic
+regularity for zero Dirichlet data there. Alternatively compare
+the individual scattered trace at \(c/2\) and the Wronskian
+in \eqref{eq:wr} at fixed \(c\) as the order tends to infinity.
+The normal coefficients then decay exponentially. If a real
+trace is identically zero its estimate is immediate. Otherwise
+choose a switch point between consecutive opposite active runs,
+allowing an isolated zero or a gap occupied by inactive arcs.
+Let \(P(z)\) be monic with those unit roots and even degree
+\(p_0\le2M\). On the unit circle, up to one unit factor,
+\(z^{-p_0/2}P(z)\) has the sign of \(\mu\), by factoring each
+difference of two unit complex numbers into a phase and a real
+sine. Thus
+\[
+                 \int |P|\dd|\mu|\le2^{p_0} E .
+\]
+For one sign use \(P=1\), and an empty active trace needs no test.
+
+Divide \(z^n=P Q+T\) for \(n>N\), with remainder of degree
+less than \(p_0\). Expanding \(1/P\) at infinity as a product
+of geometric series gives
+\(\|Q\|_{\ell^1}\le\binom{n}{p_0}\le2^n\) and
+\(\|T\|_{\ell^1}\le1+2^{n+p_0}\) for the coefficient sums.
+Indeed for \(p_0>0\) sum the numbers of weak compositions
+of \(0,\ldots,n-p_0\) into \(p_0\) parts. For \(P=1\)
+the quotient is a monomial. Integrate the division identity,
+use the low moments on \(T\), and add back \(\nu\). By reality
+this bounds either sign of the Fourier order. Combining the
+two real traces gives
+\begin{equation}\label{eq:qbound}
+                 |q_{\pm n}|\le 2^{2M+n+4} E\qquad(n>N).
+\end{equation}
+
+
+\subsection{Absorb the unknown forcing from the collar}
+
+For \(0<z\le c\) and \(n\ge N\), put \(d_n(z)=(z/2)^n/n!\).
+The alternating Bessel series gives
+\(\tfrac34 d_n\le J_n\le d_n\), also at order \(n-1\) with
+its own leading term, and
+\(|J'_n|\le2n d_n/z\). Nicholson's integral
+\[
+   |\Hh_n(z)|^2=\frac8{\pi^2}\int_0^\infty
+         K_0(2z\sinh u)\cosh(2nu)\dd u
+\]
+gives radial decrease and \(|\Hh_{n-1}|\le|\Hh_n|\).
+From the adjacent-order Wronskian and
+\(J_{n-1}/J_n\ge3n/(2z)\) it follows that
+\(|\Hh_n J_n|\le2/n\). In particular for
+\(2A\le r\le3A,\ \alpha=r/c\le3/64\),
+\[
+   |\Hh_n(c)J_n(r)|\le3\alpha^n/n,\qquad
+   |\Hh_n(c)J_n'(r)|\le6\alpha^n/r .
+\]
+By \eqref{eq:wr} the regular replacement in \(Z\) has high
+coefficients \((\pi c/(2\ii))q_n\Hh_{|n|}(c)J_{|n|}(r)\).
+The cutoff has \(|\chi'|\le2/A,\ |\Delta\chi|\le7/A^2\).
+One high mode in \(g\) therefore costs at most
+\(66c A^{-2}\alpha^{|n|}|q_n|\) pointwise in the collar.
+Its square root of area is at most \(6A\).
+Summing both signs in \eqref{eq:qbound} gives
+\[
+        \|g_{\rm high}\|_2
+            \le 2^{20}2^{2M}\sum_{n>N}(3/32)^n E\le E/2.
+\]
+Here the entire incident plane belongs to the low part.
+
+For that part put \(T=|\Hh_N(2A)|\le3(N/A)^N/N\), by the
+Bessel bounds and \(N!\le N^N\). All retained Hankel modes
+in the collar have modulus at most \(T\) and their first radial
+derivatives at most \((1+N/(2A))T\) by recurrence. Thus
+\begin{align*}
+ \|g_{\rm low}\|_2
+ &\le6A\left[\frac7{A^2}(1+2\sqrt N Ts_0)
+        +\frac4A\big(1+2\sqrt N(1+N/(2A))Ts_0\big)\right]\\
+ &\le 2^{10}N^2(N/A)^N(1+s_0).
+\end{align*}
+Since \(E\le2\|g_{\rm low}\|_2\), substitution into
+\eqref{eq:qbound} and \eqref{eq:wr} yields
+\[
+   |b_{\pm n}|\le D\,\frac{c^n}{n!}(1+s_0),\qquad
+   D=2^{16} c N^2 2^{2M}(N/A)^N,\qquad n>N.
+\]
+
+Take \(m=4N\). Since \(m!\ge(m/\e)^m\),
+\(N/A=64N/c,\ c/N\le1/1024\) and \(N\ge65536\),
+\[
+           Dc^m/m!\le 2^{16}cN^2[128(c/N)^3]^N
+                       \le 2^{-22N}.
+\]
+The scalar majorant has subsequent ratios \(c/(n+1)\).
+Apply flux conservation with this preliminary tail to get
+\[
+          s_0^2\le\sqrt{2m+1}\,s_0+1+s_0 .
+\]
+Thus \(1+s_0\le\sqrt{2m+1}+3\le2^N\). Combining the preceding
+bounds with \(c\le m/100\) gives \eqref{eq:tail}, including its
+exponential prefactor. We can always enlarge \(m\) by a fixed
+integer factor, since the same factorial estimate then has
+more than enough decay before the new starting order.
+This completes the angular input.
+
+\section{An arbitrary compact true scatterer}\label{app:rough}
+
+Only the assembly of the finite list needs regularity of the
+candidates being counted. In fact suppose the measured field
+comes from \emph{any} compact \(K\) in the given disk with
+connected complement, with the variational Dirichlet condition.
+More precisely, the physical field on \(E=\R^2\setminus K\)
+has a zero extension \(U^0\) such that
+\(\eta U^0\in H^1_0(E)\) by zero extension for every compactly
+supported smooth \(\eta\). It solves the weak Helmholtz equation
+on \(E\) and has the prescribed incident plane and outgoing
+scattered wave. This formulation allows a screen. Use \(O_K\)
+for the unbounded nonzero chamber in \(E\).
+
+\begin{corollary}
+For this true scatterer the area estimates hold for
+\(H_K=\R^2\setminus O_K\). The list estimates hold for the
+number \(L\) of matching one-sided \(C^{1,\mathrm{Dini}}\)
+obstacles, with \(\log_2 L\) replaced by
+\(\log_2\max(1,L)\) to allow an empty list.
+\end{corollary}
+
+\begin{proof}
+We give the modifications because pointwise zero values at
+every point of a rough boundary cannot be assumed.
+
+\emph{Restrictions to open components.}
+If \(u\in H^1_0(\Omega)\) is real and locally smooth in an
+arbitrary open set \(\Omega\), its restriction to one sign
+component, extended by zero, belongs to \(H^1_0(\Omega)\).
+Indeed the restriction is locally Lipschitz in \(\Omega\).
+A segment from inside the component to outside it in a small
+ball in \(\Omega\) meets an interior zero. Its gradient is the
+restricted gradient almost everywhere, so it belongs to
+\(H^1(\Omega)\). It is dominated in absolute value by \(|u|\).
+Use the ideal property of \(H^1_0\). Explicitly, approximate
+\(|u|\) in \(H^1\) by nonnegative compactly supported \(H^1\)
+functions \(g_l\), and clamp the restriction between
+\(-g_l\) and \(g_l\). These functions are approximable by
+compactly supported smooth functions, and converge in \(H^1\)
+by continuity of the lattice operations. The same argument
+applies separately to each quadrature on a component of
+\(\{U\ne0\}\) in \(E\), using a cutoff equal to one on a
+bounded component. The dominating function is then the modulus
+of the localized total field.
+
+In Appendix~\ref{app:orders} the forced field has zero trace
+on the reporting circle and the original variational zero
+condition near \(K\). Localization in these two regions gives
+membership in the Dirichlet space of the disk fluid. The
+restriction argument just given justifies all tests on sign
+domains, including the test defining the positive boundary
+measure. All normal traces are taken on the artificial circle,
+where the equation is smooth up to the circle. The noncrossing
+argument uses only paths in the open sign domains and their
+terminal collars on this circle. Hence the same cutoff
+\(m=O(A^2)\) works.
+
+\emph{Streams.}
+The zero-extended current \(\Im(\ov{U^0}\nabla U^0)\) is in
+\(L^1_{\rm loc}\). It is divergence free by testing with
+\(\eta U^0\). For each room \(G\) the current restricted to
+\(G\) and set to zero elsewhere is also divergence free by the
+bounded-chamber restrictions just proved. This includes
+the sum over all rooms. No boundary values are required
+there for the test giving \eqref{eq:near}. A compactly
+supported Lipschitz multiplier used in that test can be
+mollified with uniformly bounded gradients converging
+almost everywhere.
+
+The currents have distributional stream functions in
+\(W^{1,1}_{\rm loc}(\R^2)\), for example by convolution and
+the Poincar\'e inequality after fixing the mean on a ball.
+On \(E\) the streams have \(C^1\) representatives, since any
+room boundary point in \(E\) is a zero of the analytic field
+and the restricted current is continuous there. The restricted
+stream is constant on \(O_K\) and up to \(\pd G\cap E\).
+The difference of the two streams has weak gradient zero
+throughout the connected open \(G\), even when \(G\) crosses
+\(K\). It is therefore a single constant almost everywhere
+there and pointwise on \(G\cap E\). This gives one boundary
+value \(c_G\) at all the distant boundary points used in the
+proof. We only need room coverage up to a null set outside
+the native disk, where it follows from analyticity. The disk
+itself costs \(O(m^2)\) in area. All remaining estimates
+apply unchanged.
+
+\emph{Counting smooth rivals.}
+For any matching obstacle \(D\) in the stated wall class,
+\(O_K\subset O_D\). Follow a nonzero path from infinity
+in the true fluid. A first contact with \(\pd D\) would
+give zero by the smooth rival's boundary value, as the
+fields agree up to that contact. Thus \(H_D\subset H_K\),
+sufficient for the comparison tree. There is no assertion
+of finiteness over arbitrary compact rivals. For example
+adding an isolated point in the exterior has zero Dirichlet
+capacity in the plane and can change the literal set without
+changing the measurement.
+\end{proof}
+
+\clearpage
+\section*{Reading and verification guide}
+
+The two inputs to the result on the list are independent.
+The comparison tree in the companion manuscript counts how many
+disjoint chambers one field must have if the list is long.
+The area argument in Sections~2--6 of the present paper needs
+just the one measured field. One can verify it without making
+any assumption that a second candidate actually exists.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.20\linewidth}p{.73\linewidth}@{}}
+\toprule
+Where to check & What must be uniform\\
+\midrule
+Appendix~A & The coefficient bound depends on the size of the true
+solid. It must tolerate arbitrarily large pressure inside passages.\\[5pt]
+Section~2 & One room can have many boundary arcs. All of them
+must carry the same stream value wherever it is tested.\\[5pt]
+Section~3 & Each vertical interval has its own zero current.
+Combining them before using that fact would lose information.\\[5pt]
+Section~4 & The vertical stream excursion may be exponentially
+small. The approximation cost must include this possibility.\\[5pt]
+Section~5 & The polynomial count is simultaneous over all rooms.
+A separate degree bound per room would not give the result.\\[5pt]
+Appendix~B & With rough material only the exterior stream is
+used pointwise. The global identity is distributional.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The Lean module \texttt{OneWaveStream.lean} verifies two deductions
+used in Section~5. Given the boundary tolerance, a strictly
+monotone arc can meet at most two selected levels in the
+corresponding rooms. Given the current approximations and the
+phase identity, the phase gain pays for the backward projection.
+The degree count, area formulas, approximation estimates,
+scattering problem and full theorem are outside that formalization.
+
+\subsection*{Guide to the earlier proofs}
+
+The following are local project references. The first four
+supply earlier versions of arguments reproduced here. The last
+two supply the optional coefficient estimates after the main
+proof. All numbered notes are in
+\texttt{scratchpad/unconditional-round/}.
+
+\begin{itemize}
+\item \texttt{191-all-size-planar-list.md} develops the sign
+and moment proof. For the noncrossing partition bound see also
+Hur, Johnson and Martin, \href{https://doi.org/10.19086/da.2102}
+{Discrete Analysis, DOI 10.19086/da.2102}.
+\item \texttt{202-stream-width.md} bounds stream displacement.
+\texttt{241-remote-zero-width.md} localizes distant zero walls.
+\item \texttt{238-transverse-flux.md} gives the separate
+zero-current identity on individual vertical intervals.
+\texttt{238-lobe-list.md} gives the preceding fifth-power count.
+\item \texttt{193-ray-count.md} and
+\texttt{226-modulus-area.md} give the complex radial and
+one-variable sublevel estimates.
+\item \texttt{340-area.md}, final section, derives the cutoff
+linear in frequency for a fixed smooth true shape from an
+exterior resolvent estimate on a distant annulus.
+\item \texttt{340-guard-spectrum.md} derives the cutoff from the
+relative spectral gap on a truncated exterior.
+\end{itemize}
+\end{document}

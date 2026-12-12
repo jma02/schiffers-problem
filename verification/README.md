@@ -61,5 +61,6 @@ With a prebuilt cache one can export its corresponding `LEAN_PATH` first. Otherw
 | [OneWaveFrequency](../OneWaveFrequency.lean) | Isolation of frequencies in decaying complex and real-part sums, allowing repetitions outside the target frequency |
 | [OneWaveRing](../OneWaveRing.lean) | Exact variance bound for selecting a subset, the finite-ring error estimate and cancellation of opposite-incidence contributions |
 | [OneWaveHard](../OneWaveHard.lean) | Streamline and determinant implications, gauge conversion, modal ratio tests and passage from small-core hypotheses to simultaneous separation |
+| [OneWaveStream](../OneWaveStream.lean) | On a strictly monotone arc, at most two selected intersections across all rooms given the boundary error bound. Also the phase gain along a backward crossing under current and derivative assumptions |
 
 In particular the PDE, the Bessel identities themselves, all Green kernel estimates, the geometric realization, and exclusion of arbitrary competing solids have not been formalized end to end. See the [mathematical ledger](../scratchpad/unconditional-round/343-one-wave.md) for the dependencies.

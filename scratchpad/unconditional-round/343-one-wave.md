@@ -1,5 +1,7 @@
 # One incident plane wave can leave exactly two choices
 
+**Only the true scatterer confined.** In the plane, for \(A=\max(1,kR)\), the hidden area times \(k^2\) plus the base-two logarithm of the full list is \(O(A^{14/3})\). No radius bound is assumed on rivals. [Proof and checks](348-native.md).
+
 **Optimal planar growth exponent.** When counting every candidate fitting a common disk of radius \(R\), the largest possible \(\log_2 L\) has order \((kR)^2\). One can realize exactly \(2^q\) unrestricted choices in any packing of \(q\) disks of radius \(12.781/k\). The shared material has many components. A separate choice of radii gives the perimeter and enclosure tradeoff. [Proof and numerical scope](346-packing.md).
 
 **Rotationally symmetric data.** In every dimension \(N\ge3\), the corresponding maximum in a common ball also has logarithm of order \((kR)^2\) when the pattern is invariant under rotations fixing the incident direction. Any rival then inherits the symmetry. The examples give a lower bound for general data in space. [Proof and checks](347-axis.md).
