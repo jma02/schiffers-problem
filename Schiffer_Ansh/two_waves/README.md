@@ -1,0 +1,39 @@
+# Two incident plane waves chosen in advance
+
+Fix $k>0$ and two distinct incident directions $d_1,d_2$ before measuring anything. Suppose two sound-soft obstacles $D_1,D_2$ have connected exteriors. Write
+
+$$
+F(\hat x,d)=u^\infty_{D_1}(\hat x,d)-u^\infty_{D_2}(\hat x,d).
+$$
+
+Does $F(\hat x,d_1)=F(\hat x,d_2)=0$ for **every** observation direction $\hat x$ force $D_1=D_2$? The results here leave that question undecided. The [adaptive argument](../two_wave.tex) uses the first pattern to select a second direction.
+
+## One complete pattern and finitely many samples of the second
+
+In the plane, take **any** $k>0$, **any** pair $d_1\ne d_2$ (including opposite directions), **any** finite set $E\subset S^1$ and **any** $\epsilon>0$. There are two distinct sound-soft obstacles such that
+
+$$
+\begin{aligned}
+F(\hat x,d_1)&=0 &&\text{for every }\hat x\in S^1,\\
+F(\hat x,d_2)&=0 &&\text{for every }\hat x\in E,\\
+0&<\sup_{\hat x\in S^1}|F(\hat x,d_2)|<\epsilon .
+\end{aligned}
+$$
+
+Both have real analytic boundaries and connected exteriors. They consist of the same finite array of small disks and one central component. The two central components are strictly convex, one strictly inside the other. Their difference in area stays bounded away from zero as $\epsilon$ decreases for fixed directions and $E$.
+
+The strict lower bound in the last line matters. For each pair constructed here, at least one observation of the second wave distinguishes the obstacles. Enlarging $E$ or decreasing $\epsilon$ changes the construction. There is no common bound on how far away the auxiliary disks may be. Analyticity would give equality on the entire circle if a **single fixed pair** agreed on an infinite set with an accumulation point.
+
+* [Proof for finite sets of observations](two-prescribed-finite-receivers.md) gives the construction, including simultaneous constraints for finitely many additional waves.
+* [Arrays of small disks](two-prescribed-array.md) proves the approximation and uniform estimates used in that proof.
+
+## Restrictions on an exact counterexample
+
+* [Symmetry and the one-wave examples](two-prescribed-symmetries.md) shows that every distinct second direction distinguishes the members of the small-inner-radius sound-soft examples in every dimension $n\ge 2$. Applying this to all possible competitors for those patterns uses the exhaustive lists in the [one-wave construction](../../counterexample/).
+* [Four independent real solutions and an area bound](two-prescribed-eigenspaces.md) gives a necessary condition for exact agreement. In the plane each connected region of disagreement defined in that note must have area greater than $(3+3\cdot10^{-10})\pi j_{0,1}^2/k^2$, where $j_{0,1}$ is the first positive zero of $J_0$. In particular the bound applies to the area difference for nested obstacles.
+
+## Other approaches
+
+* [Nonsymmetric annuli](two-prescribed-annulus.md) constructs two different walls on which four independent real solutions vanish. The two incident fields are specified locally and have yet to be realized by two prescribed plane waves.
+* [Changing the inner components](two-prescribed-interior-controls.md) explains why a continuous construction for every nearby pair of local fields cannot use only finitely many shape parameters on either side. A construction for a particular pair could still work.
+* [Continuation of a common zero arc](two-prescribed-continuation.md) derives growth estimates for nonparallel directions. A bounded common zero curve remains possible under these estimates.
