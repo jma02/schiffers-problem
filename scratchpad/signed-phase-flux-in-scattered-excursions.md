@@ -7,7 +7,7 @@ $$
  \nabla\theta=J/\rho^2 .
 $$
 
-Here $\theta$ is the circle-valued phase of $U$. Let $C$ be a bounded connected component of $\{U\ne0\}\cap E_D$. Its two real quadratures are independent, $U|_C\in H^1_0(C)$, and $U$ tends continuously to zero on $\partial C$. These are the native nonzero chambers of the [finite-list theorem](../finite_list.tex). Write
+Here $\theta$ is the circle-valued phase of $U$. Let $C$ be a bounded connected component of $\{U\ne0\}\cap E_D$. Its two real quadratures are independent, $U|_C\in H^1_0(C)$, and $U$ tends continuously to zero on $\partial C$. These are the native nonzero chambers of the [finite-list theorem](../finite-list/finite_list.tex). Write
 
 $$
  T_C=\int_C \rho^2|\nabla\theta|^2\,dx,\qquad

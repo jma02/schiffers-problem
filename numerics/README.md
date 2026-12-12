@@ -1,8 +1,12 @@
-# Reproducing the finite-list experiments
+# Numerical experiments for one incident plane wave
+
+[Counterexample](../counterexample/README.md) · [Finite-list theorem](../finite-list/README.md) · [Interval and Lean checks](../verification/README.md)
+
+For the proposed counterexample, start with the [two obstacle layouts](one_wave_setup.pdf) and their [far fields](one_wave_patterns.pdf). For the finite-list theorem, start with the [incident wave and receivers](finite_list_directions.pdf) and the [measurement instructions](#one-incident-wave-and-full-angular-coverage).
 
 ## One-wave construction and controls
 
-The [illustrated walkthrough](../one_wave_walkthrough.pdf) uses three separate planar layouts. The following commands use the 367-disk example in [one_wave_centers.csv](one_wave_centers.csv). Run from the repository root. We used Python 3.11.13, NumPy 2.4.6, SciPy 1.17.1, Matplotlib 3.10.9 and mpmath. The dense solves can take several minutes.
+The [illustrated walkthrough](../counterexample/one_wave_walkthrough.pdf) uses three separate planar layouts. The following commands use the 367-disk example in [one_wave_centers.csv](one_wave_centers.csv). Run from the repository root. We used Python 3.11.13, NumPy 2.4.6, SciPy 1.17.1, Matplotlib 3.10.9 and mpmath. The dense solves can take several minutes.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1
@@ -23,9 +27,9 @@ The peak far-field magnitude was about 31.86. The adjusted differences are at fl
 
 The last command plots the exact center locations for the separate 500- and 1,790-disk calculations. It does not run the proof checker. [Layouts](one_wave_certified.pdf) · [Replay instructions and scope of the computer checks](../verification/README.md)
 
-## Earlier experiments in the short paper
+## Finite-list experiments
 
-Appendix A of the [short paper](../finite_list_short.pdf) gives the planar experiments below. Run the commands from the repository root. The reference environment used Python 3.11, NumPy 2.4.2, SciPy 1.17.0 and Matplotlib 3.10.8.
+Appendix A of the [finite-list paper](../finite_list_short.pdf) gives the planar experiments below. Run the commands from the repository root. The reference environment used Python 3.11, NumPy 2.4.2, SciPy 1.17.0 and Matplotlib 3.10.8.
 
 ## One incident wave and full angular coverage
 

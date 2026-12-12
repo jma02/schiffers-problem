@@ -1,4 +1,4 @@
-"""Verify the rational bounds in the forward-line example of finite_list.tex."""
+"""Verify the rational bounds in the forward-line example of finite-list/finite_list.tex."""
 
 from dataclasses import dataclass
 from fractions import Fraction

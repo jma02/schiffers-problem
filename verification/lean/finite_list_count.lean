@@ -3,7 +3,8 @@ import Lean
 /-!
 # Counting the obstacles in a comparison tree
 
-Check with `lean finite_list_count.lean` (Lean 4.8.0, core library only).
+From the repository root, run `lean verification/lean/finite_list_count.lean`.
+This file uses only Lean core. It was written for 4.8.0 and also checked with 4.24.0.
 
 In the manuscript each leaf labels one member of a finite subfamily. Geometry
 provides the tree and the correspondence between its leaves and that subfamily.
@@ -124,9 +125,9 @@ theorem leafCount_le_pow_height (t : Tree α) : t.leafCount ≤ 2 ^ t.height := 
   | split l r il ir =>
     let h := max l.height r.height
     have hl : l.leafCount ≤ 2 ^ h :=
-      Nat.le_trans il (Nat.pow_le_pow_of_le_right (by decide) (Nat.le_max_left ..))
+      Nat.le_trans il (Nat.pow_le_pow_right (by decide) (Nat.le_max_left ..))
     have hr : r.leafCount ≤ 2 ^ h :=
-      Nat.le_trans ir (Nat.pow_le_pow_of_le_right (by decide) (Nat.le_max_right ..))
+      Nat.le_trans ir (Nat.pow_le_pow_right (by decide) (Nat.le_max_right ..))
     change l.leafCount + r.leafCount ≤ 2 ^ (h + 1)
     rw [Nat.pow_succ, Nat.mul_two]
     exact Nat.add_le_add hl hr
@@ -139,13 +140,13 @@ theorem generalWitness (t : Tree α) (chambers : α → Nat) (below : α → α 
   obtain ⟨d, p⟩ := longestPath t
   obtain ⟨w, hd, ⟨charges⟩⟩ := witness d _ p
   exact ⟨d, w, p, hd, Nat.le_trans (leafCount_le_pow_height t)
-    (Nat.pow_le_pow_of_le_right (by decide) charges.pathBound)⟩
+    (Nat.pow_le_pow_right (by decide) charges.pathBound)⟩
 
 theorem generalBound (t : Tree α) (chambers : α → Nat) (below : α → α → Prop)
     (witness : ∀ d h, Path t d h → ∃ w, below w d ∧ Nonempty (ChamberCharges h (chambers w)))
     (m : Nat) (cost : ∀ w, chambers w ≤ m) : t.leafCount ≤ 2 ^ m := by
   obtain ⟨_, w, _, _, hw⟩ := generalWitness t chambers below witness
-  exact Nat.le_trans hw (Nat.pow_le_pow_of_le_right (by decide) (cost w))
+  exact Nat.le_trans hw (Nat.pow_le_pow_right (by decide) (cost w))
 
 /-- For connected obstacles the wall owners form a singleton. Following the
     fluid child therefore removes one leaf and makes one strict exterior gain.

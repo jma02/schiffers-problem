@@ -2,7 +2,7 @@
 
 ## A. Verdict
 
-**Complete argument in a research draft, awaiting expert review.** See the [packing manuscript](../../one_wave_packing.pdf), [editable LaTeX](../../one_wave_packing.tex) and [walkthrough, page 12](../../one_wave_walkthrough.pdf). The exact numerical cell radius uses two independent interval checks. The growth exponent can also be obtained without them. The nonlinear existence proof and the classification of all rivals have not been formalized.
+**Complete argument in a research draft, awaiting expert review.** See the [packing manuscript](../../finite-list/one_wave_packing.pdf), [editable LaTeX](../../finite-list/one_wave_packing.tex) and [walkthrough, page 12](../../counterexample/one_wave_walkthrough.pdf). The exact numerical cell radius uses two independent interval checks. The growth exponent can also be obtained without them. The nonlinear existence proof and the classification of all rivals have not been formalized.
 
 ## B. Quantifiers
 
@@ -17,7 +17,7 @@ Fix a real unit incident direction and \(k>0\). Use the sound-soft class and the
 
 For any finite packing of \(q\) disks of radius \(12.781/k\), the examples have unrestricted list exactly \(2^q\), all fitting in those cells. A single cell gives exactly two obstacles inside some ball with \(kR<12.781\). All their components are strictly convex analytic domains. All common components together can have arbitrarily small perimeter. With different radii, the least member can have \(kP\le q\eta\) and the whole list fits in \(kR\le C\sqrt q/\eta\), for any \(0<\eta\le1\).
 
-These statements permit the number of material components to grow. The [one-reflector result](../../one_wave_two_components.pdf) has a less efficient enclosure and needs only one common component. The earlier [native size bound](238-lobe-list.md) allows every rival an arbitrary size even in the upper estimate. Its larger exponent is a distinct issue.
+These statements permit the number of material components to grow. The [one-reflector result](../../counterexample/one_wave_two_components.pdf) has a less efficient enclosure and needs only one common component. The earlier [native size bound](238-lobe-list.md) allows every rival an arbitrary size even in the upper estimate. Its larger exponent is a distinct issue.
 
 ## C. Proof in stages
 

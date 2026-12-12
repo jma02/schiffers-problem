@@ -1,6 +1,6 @@
 % !TeX program = pdflatex
 % Proof notebook. Type in the "My notes" section at the end.
-% Build from the repository root so the numerics/ figures resolve.
+% Compile here or from the repository root. Keep the PDF beside this source for local links.
 \documentclass[11pt,letterpaper]{article}
 \usepackage[letterpaper,left=1.02in,right=1.02in,top=.97in,bottom=.94in,
  headheight=24pt,headsep=18pt,footskip=32pt]{geometry}
@@ -39,7 +39,8 @@
 \newcommand{\capline}[1]{{\small\sffamily\color{muted}#1\par}}
 \newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}%
  \colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
-\newcommand{\fig}[2][1]{\par{\centering\includegraphics[width=#1\linewidth]{numerics/one_wave_#2.pdf}\par}}
+\graphicspath{{../numerics/}{numerics/}}
+\newcommand{\fig}[2][1]{\par{\centering\includegraphics[width=#1\linewidth]{one_wave_#2.pdf}\par}}
 \newcommand{\R}{\mathbb R}
 \newcommand{\C}{\mathbb C}
 \newcommand{\ii}{\mathrm i}
@@ -127,7 +128,7 @@ the field is nonzero throughout the open gap. The finite-list bound
 is sharp (page~5). Two pieces of material suffice (page~6).}
 
 \capline{For the existence of a single pair, see the
-\source{one_wave_pair}{six-page analytic proof}.}
+\source{../one_wave_pair}{six-page analytic proof}.}
 
 \newpage
 \pagehead{Two places where the whole wave is zero}{local}
@@ -711,7 +712,7 @@ are exaggerated. Every cell sees the same external plane, even the
 one in the middle.}
 
 \sub{The space needed per choice stays bounded}
-The \source{one_wave_packing}{packing proof} puts one pair of walls
+The \source{../finite-list/one_wave_packing}{packing proof} puts one pair of walls
 in each disk of radius \(12.781/k\). An almost closed ring of tiny
 sound-soft disks controls the interaction with its neighbors. Inside,
 we adjust the two walls until the pressure vanishes on both. The proof
@@ -736,7 +737,7 @@ numerical pages use a different construction.}
 
 \sub{Does this happen in space?}
 Yes. Revolve a grid in a half-plane about the incident axis.
-For \source{one_wave_axis}{rotationally symmetric data}, every
+For \source{../finite-list/one_wave_axis}{rotationally symmetric data}, every
 matching solid inherits that symmetry. In every dimension \(N\ge3\),
 the same quadratic exponent then governs the count. The upper
 bound for general data in space remains a separate question.
@@ -798,7 +799,7 @@ up for the lost distance. The proof counts this phase change across
 many regions at once.
 
 \callout{With \(A=\max(1,kR)\), the
-\source{one_wave_native}{area estimate} gives
+\source{../finite-list/one_wave_native}{area estimate} gives
 \(k^2|H|+\log_2 L\le C A^{14/3}\) for the entire list.
 The examples on the previous page give order \(A^2\) for
 \(\log_2 L\). The gap between the two exponents is open.}

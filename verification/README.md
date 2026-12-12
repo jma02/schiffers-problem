@@ -1,10 +1,25 @@
 # What has been verified
 
-The full scattering proofs are mathematical drafts. Two different checks are available here. Neither turns the complete claim into a theorem in Lean.
+Both scattering arguments are research drafts. The checks here cover specific deductions and numerical inequalities. Full proofs of the scattering results in Lean remain open.
+
+| Manuscript | What you can check |
+|---|---|
+| [Proposed counterexample](../one_wave_pair.tex) | [Selected Lean proofs](#selected-lean-proofs) for steps in the analytic argument and [interval checks](#interval-bounds-for-the-prescribed-layouts) for a separate computer-assisted construction |
+| [Finite-list theorem](../finite_list_short.tex) | [Tree counting in Lean](#finite-list-counting) and [radial estimates](#fixed-cell-of-scaled-radius-12781) for a companion packing argument |
+
+## Finite-list counting
+
+Run this from the repository root with Lean 4.8.0 or 4.24.0. This file uses only the core library.
+
+```sh
+lean verification/lean/finite_list_count.lean
+```
+
+The [counting file](lean/finite_list_count.lean) takes the comparison tree and the assignment of distinct chambers to steps along a path as inputs. It checks the leaf bound, the connected case and the passage from finite subfamilies to the full list. The [geometric construction](../finite_list_short.tex#L457) and the [chamber volume estimate](../finite_list_short.tex#L339) remain analytic inputs.
 
 ## Interval bounds for the prescribed layouts
 
-Read [the computer-assisted proof](../one_wave_certificate.pdf) alongside [the checker](one_wave/verify.py) and [the local estimates](one_wave/local_bounds.py). From the repository root, in an environment with Python 3.11 and `uv`, run
+Read [the computer-assisted proof](../counterexample/one_wave_certificate.pdf) alongside [the checker](one_wave/verify.py) and [the local estimates](one_wave/local_bounds.py). From the repository root, in an environment with Python 3.11 and `uv`, run
 
 ```sh
 cd verification/one_wave
@@ -30,7 +45,7 @@ The controls compare the accelerated kernel with direct evaluation near bin boun
 
 ## Fixed cell of scaled radius 12.781
 
-The [planar packing argument](../one_wave_packing.pdf) uses three zero brackets, a strict margin for analytic continuation, and thirteen low-order determinants. Two independent calculations reproduce the finite checks. The first uses only integer interval operations and rational series remainder estimates. The second uses Arb's special functions. From the project root run
+The [planar packing argument](../finite-list/one_wave_packing.pdf) uses three zero brackets, a strict margin for analytic continuation, and thirteen low-order determinants. Two independent calculations reproduce the finite checks. The first uses only integer interval operations and rational series remainder estimates. The second uses Arb's special functions. From the project root run
 
 ```sh
 python3 -B verification/one_wave/cell_rational.py --controls
@@ -47,23 +62,24 @@ Replay with Lean 4.24.0 and a built mathlib4 checkout at commit `f897ebcf72cd16f
 bash verification/check_lean.sh /absolute/path/to/mathlib4
 ```
 
-With a prebuilt cache one can export its corresponding `LEAN_PATH` first. Otherwise the script asks `lake env` in the supplied checkout for it. Each module is checked in a temporary directory. The replay here used compiler commit `797c613eb9b6d4ec95db23e3e00af9ac6657f24b`. The run covered 14 modules and 62 named declarations. They used only standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`, or a subset).
+With a prebuilt cache one can export its corresponding `LEAN_PATH` first. Otherwise the script asks `lake env` in the supplied checkout for it. Each module is checked in a temporary directory. The replay here used compiler commit `797c613eb9b6d4ec95db23e3e00af9ac6657f24b`. The run covered 15 modules and 71 named declarations, including nine from the finite-list counting file. They used only standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`, or a subset).
 
 | File | Scope of checked deduction |
 |---|---|
-| [OneWaveModes](../OneWaveModes.lean) | Simultaneous selection of the radius for the six-page proof and bounded inversion of the paired Fourier equations, given the stated analytic and asymptotic inputs |
-| [OneWaveNicholson](../OneWaveNicholson.lean) | Integrability and strict comparison from the integral representation and its hypotheses |
-| [OneWaveSubstitution](../OneWaveSubstitution.lean) | Summation and evaluation in the normed algebra, given the radial bounds |
-| [OneWaveProjection](../OneWaveProjection.lean) | Holomorphic filling, maximum principle, constant value and last scalar flux deduction under the stated trace and flux hypotheses |
-| [OneWaveArray](../OneWaveArray.lean) | Bounds for the weighted interaction of a finite sequence of rings |
-| [OneWaveReturn](../OneWaveReturn.lean) | Local solvability with a linear return and existence for one actual member of an approximating family, given strict differentiability, partial surjectivity and the approximation property |
-| [OneWaveAssembly](../OneWaveAssembly.lean) | Closing the feedback equation and counting a list with the specified binary parametrization |
-| [OneWaveLayer](../OneWaveLayer.lean) | Logarithmic trace at the limiting circle, convergence and coupled inversion under the module's assumptions |
-| [OneWaveRow](../OneWaveRow.lean) | Summing the interaction bounds along a row and controlling a fixed point |
-| [OneWaveWedge](../OneWaveWedge.lean) | Interpolation and the real linear algebra behind the auxiliary corner argument |
-| [OneWaveFrequency](../OneWaveFrequency.lean) | Isolation of frequencies in decaying complex and real-part sums, allowing repetitions outside the target frequency |
-| [OneWaveRing](../OneWaveRing.lean) | Exact variance bound for selecting a subset, the finite-ring error estimate and cancellation of opposite-incidence contributions |
-| [OneWaveHard](../OneWaveHard.lean) | Streamline and determinant implications, gauge conversion, modal ratio tests and passage from small-core hypotheses to simultaneous separation |
-| [OneWaveStream](../OneWaveStream.lean) | On a strictly monotone arc, at most two selected intersections across all rooms given the boundary error bound. Also the phase gain along a backward crossing under current and derivative assumptions |
+| [Finite-list counting](lean/finite_list_count.lean) | Counting from the comparison tree, chamber assignments and a uniform bound for finite subfamilies |
+| [OneWaveModes](lean/OneWaveModes.lean) | Simultaneous selection of the radius for the six-page proof and bounded inversion of the paired Fourier equations, given the stated analytic and asymptotic inputs |
+| [OneWaveNicholson](lean/OneWaveNicholson.lean) | Integrability and strict comparison from the integral representation and its hypotheses |
+| [OneWaveSubstitution](lean/OneWaveSubstitution.lean) | Summation and evaluation in the normed algebra, given the radial bounds |
+| [OneWaveProjection](lean/OneWaveProjection.lean) | Holomorphic filling, maximum principle, constant value and last scalar flux deduction under the stated trace and flux hypotheses |
+| [OneWaveArray](lean/OneWaveArray.lean) | Bounds for the weighted interaction of a finite sequence of rings |
+| [OneWaveReturn](lean/OneWaveReturn.lean) | Local solvability with a linear return and existence for one actual member of an approximating family, given strict differentiability, partial surjectivity and the approximation property |
+| [OneWaveAssembly](lean/OneWaveAssembly.lean) | Closing the feedback equation and counting a list with the specified binary parametrization |
+| [OneWaveLayer](lean/OneWaveLayer.lean) | Logarithmic trace at the limiting circle, convergence and coupled inversion under the module's assumptions |
+| [OneWaveRow](lean/OneWaveRow.lean) | Summing the interaction bounds along a row and controlling a fixed point |
+| [OneWaveWedge](lean/OneWaveWedge.lean) | Interpolation and the real linear algebra behind the auxiliary corner argument |
+| [OneWaveFrequency](lean/OneWaveFrequency.lean) | Isolation of frequencies in decaying complex and real-part sums, allowing repetitions outside the target frequency |
+| [OneWaveRing](lean/OneWaveRing.lean) | Exact variance bound for selecting a subset, the finite-ring error estimate and cancellation of opposite-incidence contributions |
+| [OneWaveHard](lean/OneWaveHard.lean) | Streamline and determinant implications, gauge conversion, modal ratio tests and passage from small-core hypotheses to simultaneous separation |
+| [OneWaveStream](lean/OneWaveStream.lean) | On a strictly monotone arc, at most two selected intersections across all rooms given the boundary error bound. Also the phase gain along a backward crossing under current and derivative assumptions |
 
 In particular the PDE, the Bessel identities themselves, all Green kernel estimates, the geometric realization, and exclusion of arbitrary competing solids have not been formalized end to end. See the [mathematical ledger](../scratchpad/unconditional-round/343-one-wave.md) for the dependencies.

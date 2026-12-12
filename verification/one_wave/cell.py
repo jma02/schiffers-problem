@@ -1,4 +1,4 @@
-"""Interval checks for the circular cell of one_wave_packing.tex.
+"""Interval checks for the circular cell of finite-list/one_wave_packing.tex.
 
 The printed approximations are only diagnostics. All comparisons use Arb balls.
 This verifies the finite radial data, independent of the PDE arguments.

@@ -119,7 +119,7 @@ cycle later (Figure~\ref{fig:translation}). Schiffer's question asks whether
 two different sound-soft obstacles can agree in both peak height and phase
 at \emph{every} listening angle, or equivalently give the same complex
 pattern. We prove the list is finite. A separate research draft
-\href{run:one_wave_walkthrough.pdf}{constructs lists with more than
+\href{run:counterexample/one_wave_walkthrough.pdf}{constructs lists with more than
 one member} when several material components are allowed.
 
 For the asymmetric obstacle in Figure~\ref{fig:setup} we can answer the
@@ -649,7 +649,7 @@ field of \(D_4\).}
 \end{figure}
 
 \paragraph{Machine-checked counting argument.}
-The companion \href{https://github.com/jma02/schiffers-problem/blob/main/finite_list_count.lean}{\nolinkurl{finite_list_count.lean}}
+The companion \href{https://github.com/jma02/schiffers-problem/blob/main/verification/lean/finite_list_count.lean}{\nolinkurl{finite_list_count.lean}}
 starts with the tree and the chamber assigned to each step by
 Lemma~\ref{lem:witness}. Given the geometric facts that these chambers
 persist and are distinct after gluing, Lean derives \(h\le b(H)\).
@@ -2063,7 +2063,7 @@ from that menu may depend on the first pattern.
 
 The companion note \texttt{191-all-size-planar-list.md} gives all the
 constants. Its Python script evaluates the bound for a specified native
-radius. The separate \href{run:one_wave_packing.pdf}{packing draft}
+radius. The separate \href{run:finite-list/one_wave_packing.pdf}{packing draft}
 gives examples of exact pairs at larger sizes.
 
 
@@ -2224,7 +2224,7 @@ curve. The arrows show the orientation of a nearby level by the
 current. This is a local counting argument and also works when
 the level is an open arc.
 
-The \href{run:one_wave_native.pdf}{companion proof of the area bound}
+The \href{run:finite-list/one_wave_native.pdf}{companion proof of the area bound}
 approximates the stream and \(V\) by polynomials in parabolic
 coordinates. It counts the phase crossings simultaneously in
 all components, including arbitrarily thin ones. Theorem~2

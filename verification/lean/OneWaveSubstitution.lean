@@ -17,7 +17,7 @@ value. `scalar_to_algebra` proves the Cauchy coefficient bound used in this
 construction, and `substitution_tail` gives an explicit truncation error.
 
 The intended Banach algebra is the weighted Laurent algebra of Lemma 3 in
-`one_wave_construction.tex`. The last two theorems check the geometric factors
+`counterexample/one_wave_construction.tex`. The last two theorems check the geometric factors
 for both angular signs given bounds on the Hankel and Bessel radial ratios.
 The concrete Laurent algebra, the individual special-function estimates, and the
 identification of its angular modes with the two physical quadratures are inputs

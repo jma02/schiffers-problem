@@ -8,7 +8,7 @@ Fix an attainable sound-soft far field for one traveling plane wave at \(k>0\) i
  T=\mathbf1_C U_\infty+\mathbf1_A V,\qquad L=\Delta+k^2.
 \]
 
-The two chambers are connected and disjoint. Their union is dense in \(E\), and the entrance ball joins them there. The first-crossing theorem identifies \(LT=0\) in \(E\) as the exact condition for this pair of fields to realize the datum on \(E\). Its complementary solid then gives a second variational realization alongside the canonical solid with exterior \(\operatorname{int}\overline C\). [First-crossing theorem in the manuscript](../finite_list.tex)
+The two chambers are connected and disjoint. Their union is dense in \(E\), and the entrance ball joins them there. The first-crossing theorem identifies \(LT=0\) in \(E\) as the exact condition for this pair of fields to realize the datum on \(E\). Its complementary solid then gives a second variational realization alongside the canonical solid with exterior \(\operatorname{int}\overline C\). [First-crossing theorem in the manuscript](../finite-list/finite_list.tex)
 
 ## One local comparison per analytic interface
 

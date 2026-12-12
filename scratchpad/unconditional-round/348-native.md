@@ -2,7 +2,7 @@
 
 ## A. Verdict
 
-The [area paper](../../one_wave_native.pdf) and its [editable source](../../one_wave_native.tex) give a proof argument for a smaller uniform exponent. The list deduction also uses the comparison tree in the [finite-list paper](../../finite_list_short.pdf). There is partial formal verification. The analytic proof is a research draft for specialist review. No claim of literature priority is intended.
+The [area paper](../../finite-list/one_wave_native.pdf) and its [editable source](../../finite-list/one_wave_native.tex) give a proof argument for a smaller uniform exponent. The list deduction also uses the comparison tree in the [finite-list paper](../../finite_list_short.pdf). There is partial formal verification. The analytic proof is a research draft for specialist review. No claim of literature priority is intended.
 
 ## B. Statement
 
@@ -38,7 +38,7 @@ The companion paper also applies the improved bound to [the component partition]
 
 Separate derivations checked the stream on multiply bounded regions, the two projections, the analytic enlargement and the angular moment argument. A fresh reconstruction of the crossing count used its hypotheses alone. Further adversarial readings of the draft checked generic perturbations, simultaneous offsets, the coordinate Jacobian, constants for bounded \(m\), the vertical excursion, and the flux test for a rough scatterer. A separate pass checked the component-count recurrence. The proof keeps the small derivative crossings by averaging their contribution.
 
-[OneWaveStream.lean](../../OneWaveStream.lean) verifies the topological implication on an increasing arc and the current and phase inequalities under their stated hypotheses. The [replay script](../../verification/check_lean.sh) succeeded on 13 modules and reported only standard axioms for 57 named declarations, including the five in this module. This does not formalize the estimates, algebraic curve count, scattering theory or full list theorem.
+[OneWaveStream.lean](../../verification/lean/OneWaveStream.lean) verifies the topological implication on an increasing arc and the current and phase inequalities under their stated hypotheses. The [replay script](../../verification/check_lean.sh) succeeded on 13 modules and reported only standard axioms for 57 named declarations, including the five in this module. This does not formalize the estimates, algebraic curve count, scattering theory or full list theorem.
 
 ## E. Rejected routes and controls
 

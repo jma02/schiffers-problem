@@ -34,7 +34,7 @@ one-sided \(C^{1,\mathrm{Dini}}\) candidates has the required Lipschitz frontier
 the hard inner obstacle. The two integrals of \(|q|^2\) then run over
 disjoint exposed portions of the same outer wall, since the frontier of
 the filled union belongs to the union of the two original solids.
-[Matching joins and Lipschitz frontiers](../../finite_list.tex#L3958)
+[Matching joins and Lipschitz frontiers](../../finite-list/finite_list.tex#L3958)
 
 ## The hard endpoint and the analytic scalar overlap
 
@@ -327,7 +327,7 @@ Its coefficients come from the original measured hard pattern. Testing
 this prediction in an experiment would require applying the added material.
 In the exact unmodified one-wave problem the two candidates already agree
 at zero strength.
-[Minimal two-candidate enclosure](../../finite_list.tex#L9386)
+[Minimal two-candidate enclosure](../../finite-list/finite_list.tex#L9386)
 
 ## The attractive contrasts and the finite-list reduction
 

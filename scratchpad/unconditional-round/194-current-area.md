@@ -4,7 +4,7 @@ For a planar native obstacle in a disk of radius \(R\), the area of the compleme
 \[
                    k^2 |H_F|=O\!\left(\max\{1,kR\}^6\right).
 \]
-Consequently the entire single-plane list satisfies \(\log_2 L=O(\max\{1,kR\}^6)\). This improves the eighth power obtained by enclosing \(H_F\) in the disk where the scattered modulus can exceed one. It uses the actual common chamber, whose complement contains every matching obstacle and every bounded nonzero chamber of every candidate. The obstacle class and uniformity are those of the all-size planar bound. [All-size angular estimate](191-all-size-planar-list.md) · [Native chamber and volume list bound](../../finite_list.tex)
+Consequently the entire single-plane list satisfies \(\log_2 L=O(\max\{1,kR\}^6)\). This improves the eighth power obtained by enclosing \(H_F\) in the disk where the scattered modulus can exceed one. It uses the actual common chamber, whose complement contains every matching obstacle and every bounded nonzero chamber of every candidate. The obstacle class and uniformity are those of the all-size planar bound. [All-size angular estimate](191-all-size-planar-list.md) · [Native chamber and volume list bound](../../finite-list/finite_list.tex)
 
 ## A measurable length budget on exterior lines
 

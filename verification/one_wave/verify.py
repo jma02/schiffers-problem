@@ -3,7 +3,7 @@
 Input coordinates are exact integers divided by 2^48. NumPy/SciPy only
 suggest the witnesses c0, B, R. Verification accepts them as exact dyadics
 and recomputes all real and complex inequalities with FLINT (Arb/Acb).
-The analytic estimates and Brouwer argument are in one_wave_certificate.tex.
+The analytic estimates and Brouwer argument are in counterexample/one_wave_certificate.tex.
 """
 
 import argparse

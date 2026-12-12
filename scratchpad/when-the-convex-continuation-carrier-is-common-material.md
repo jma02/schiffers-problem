@@ -30,7 +30,7 @@ Take the components of \(\{U\ne0\}\) in \(E_C\). The unique unbounded one \(A_0\
  \qquad A_0\in S\subseteq G_0,\quad
        S\ \text{induces a connected graph}.\quad}
 \]
-The least generator is \(K_{G_0}\), so it is also the intersection of all compatible solids. The greatest is \(K_{\{A_0\}}\). The list is a singleton exactly when \(A_0\) has no kept bounded neighbor. The adjacency argument for fillings of a given generator and the Sobolev component restriction are recorded in the [single-chamber filling theorem](one-chamber-nested-reduction.md) and the [variational finite-list proof](../finite_list.tex).
+The least generator is \(K_{G_0}\), so it is also the intersection of all compatible solids. The greatest is \(K_{\{A_0\}}\). The list is a singleton exactly when \(A_0\) has no kept bounded neighbor. The adjacency argument for fillings of a given generator and the Sobolev component restriction are recorded in the [single-chamber filling theorem](one-chamber-nested-reduction.md) and the [variational finite-list proof](../finite-list/finite_list.tex).
 
 **Finiteness.** On a kept bounded component the real phases are independent Dirichlet eigenfunctions at \(k^2\). Independence follows by continuation to infinity, where the unit traveling incidence has no vanishing real quadrature. Simplicity of the ground state forces \(k^2\) above it, and any nonzero eigenfunction at this level changes sign. Faber–Krahn on its two sign sets gives volume at least \(2|B_1|(j_{n/2-1,1}/k)^n\). All bounded components lie in one fixed ball, so only finitely many are kept.
 

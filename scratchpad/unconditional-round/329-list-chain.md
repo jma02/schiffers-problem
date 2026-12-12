@@ -25,8 +25,8 @@ at the filled union of all candidates. Each such complement carries the
 common far field in its exterior, with variational Dirichlet boundary data.
 The finite-family frontier theorem gives the Lipschitz regularity.
 [Comparison tree](../../finite_list_short.tex#L422) ·
-[Matching filled unions](../../finite_list.tex#L2640) ·
-[Lipschitz frontiers](../../finite_list.tex#L3958)
+[Matching filled unions](../../finite-list/finite_list.tex#L2640) ·
+[Lipschitz frontiers](../../finite-list/finite_list.tex#L3958)
 
 There is also one strict step for each edge where the exterior stayed the
 same. At such an edge the one-chamber-per-step proof identifies a whole

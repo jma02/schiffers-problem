@@ -1,6 +1,6 @@
 # Flux of one continued wave can force material of every realization
 
-Fix the full complex far field of a single traveling plane wave at \(k>0\) in dimension \(n\ge2\). Use the compact one-sided Lipschitz sound-soft solids \(D\) of [the finite-list paper](../finite_list.tex), with connected exterior \(E_D\). Write \(U_D\) for the physical total field. The current in what follows is the **total** current \(J(U)=\operatorname{Im}(\overline U\nabla U)\), including the incident and interference contributions.
+Fix the full complex far field of a single traveling plane wave at \(k>0\) in dimension \(n\ge2\). Use the compact one-sided Lipschitz sound-soft solids \(D\) of [the finite-list paper](../finite-list/finite_list.tex), with connected exterior \(E_D\). Write \(U_D\) for the physical total field. The current in what follows is the **total** current \(J(U)=\operatorname{Im}(\overline U\nabla U)\), including the incident and interference contributions.
 
 ## One closed surface can reject an inward crossing
 

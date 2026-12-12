@@ -18,7 +18,7 @@ The section is a smooth hypersurface, possibly disconnected. For \(0<\gamma\le 2
  =|\{x\in C:0<(\arg U(x)-\alpha)\bmod 2\pi<\gamma\}|.
  \tag{1}
 \]
-In particular the integral over one full turn equals \(|C|\). The half-turn integral equals the volume of \(\{\operatorname{Im}(e^{-i\alpha}U)>0\}\) in \(C\). Each of the two half-turn volumes is at least \(v_k\) because each contains a nodal domain of a real Dirichlet eigenfunction at \(k^2\). [Dirichlet quadratures and the common hidden region](../finite_list.tex)
+In particular the integral over one full turn equals \(|C|\). The half-turn integral equals the volume of \(\{\operatorname{Im}(e^{-i\alpha}U)>0\}\) in \(C\). Each of the two half-turn volumes is at least \(v_k\) because each contains a nodal domain of a real Dirichlet eigenfunction at \(k^2\). [Dirichlet quadratures and the common hidden region](../finite-list/finite_list.tex)
 
 ## A finite-time rejection from a continued patch
 

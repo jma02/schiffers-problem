@@ -1,6 +1,6 @@
 # Which compact sets carry the exterior continuation?
 
-For an attainable far-field germ, call a compact set $K$ with connected complement a *carrier* if the scattered germ has a single-valued Helmholtz continuation on $E_K=\mathbb R^n\setminus K$. Adding the entire incident plane gives the equivalent definition for the total field. Every physical solid is a carrier. The least convex carrier exists because the complements of two closed balls have connected overlap. For general compact carriers, the intersection can fail to carry the field even for actual scattering of the prescribed plane by one analytic sound-soft obstacle. [Convex carrier argument](../../finite_list.tex) · [Focal cover](../forced-line-hits-bound-the-one-wave-list.md)
+For an attainable far-field germ, call a compact set $K$ with connected complement a *carrier* if the scattered germ has a single-valued Helmholtz continuation on $E_K=\mathbb R^n\setminus K$. Adding the entire incident plane gives the equivalent definition for the total field. Every physical solid is a carrier. The least convex carrier exists because the complements of two closed balls have connected overlap. For general compact carriers, the intersection can fail to carry the field even for actual scattering of the prescribed plane by one analytic sound-soft obstacle. [Convex carrier argument](../../finite-list/finite_list.tex) · [Focal cover](../forced-line-hits-bound-the-one-wave-list.md)
 
 ## Exact classification for a physical ellipse datum
 

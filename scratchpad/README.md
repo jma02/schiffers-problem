@@ -1,6 +1,8 @@
 # Problem 1: do finitely many incident plane waves identify the obstacle?
 
-**Current one-wave result.** The [new handover](unconditional-round/343-one-wave.md) describes a proposed exact sound-soft counterexample with several material components and an exact list attaining the chamber bound. Start with the [walkthrough](../one_wave_walkthrough.pdf). The case of one connected body and the question of several directions fixed in advance remain open here.
+[Project overview](../README.md) · [Counterexample](../counterexample/README.md) · [Finite-list proof](../finite-list/README.md) · [Detailed results index](results-index.md)
+
+**Current one-wave result.** The [proof audit](unconditional-round/343-one-wave.md) describes a proposed exact sound-soft counterexample with several material components and an exact list attaining the chamber bound. Start with the [walkthrough](../counterexample/one_wave_walkthrough.pdf). The case of one connected body and the question of several directions fixed in advance remain open here.
 
 The data are the *complex*
 far field in all observation directions at one fixed \(k\), for each of the

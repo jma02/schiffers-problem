@@ -77,7 +77,7 @@ A value smaller than \(v\) excludes a protruding rival for this candidate. If an
 
 The later [opposed-volume estimate](unconditional-round/317-opposed-volume.md) improves the exponent on the volume ratio from \(24/(n-1)\) to \(12/(n-1)\) for the volume and total pressure mass in the opposed region. The older estimate below additionally controls the squared negative real projection.
 
-Let \(v_k\) denote the volume of the ball of first Dirichlet eigenvalue \(k^2\). Put \(\beta_n=24/(n-1)\), \(H_n=(e/(2\pi n))^{n/2}\), and \(c_n=H_n^{-1}86436^{-4}[(n-1)n^{-n/(n-1)}]^{12}\). The explicit estimate in the [manuscript, section “Volume where the scattered field exceeds the incident amplitude”](../finite_list.tex) gives
+Let \(v_k\) denote the volume of the ball of first Dirichlet eigenvalue \(k^2\). Put \(\beta_n=24/(n-1)\), \(H_n=(e/(2\pi n))^{n/2}\), and \(c_n=H_n^{-1}86436^{-4}[(n-1)n^{-n/(n-1)}]^{12}\). The explicit estimate in the [manuscript, section “Volume where the scattered field exceeds the incident amplitude”](../finite-list/finite_list.tex) gives
 \[
  |\{x\in C:\Re(\bar p U)<0\}|\ \ge\ c_n k^{-n}(v_k/|C|)^{\beta_n}.
 \]
