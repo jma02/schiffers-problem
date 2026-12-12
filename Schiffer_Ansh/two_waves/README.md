@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Countability from the dimension of the pattern changes](countability-from-variation-of-the-far-fields.md).** In every dimension, if all differences of the measured columns for $m$ fixed incidences lie in one complex space of dimension at most $m$, there are at most countably many sound-soft obstacles. Applied to two waves and a fixed region of disagreement, this gives countably many triples of obstacles and direction pairs through real Dirichlet multiplicity nine, including opposite directions and unrestricted common auxiliary components.
+
 * **[Cancellation strictly past twice the prepared order](past-twice-the-prepared-order.md).** Under the same near-circle and growth assumptions as the quadratic result below, exact equality forces every regular input error coefficient through order $(2+\epsilon)M$ to have modulus at most $e^{-\epsilon M}$, for some $\epsilon>0$. This includes the endpoint $2M$. A change of angular variable and a fourth-order calculation exclude a surviving term there. [Interval certificate](check_endpoint.py)
 
 * **[Quadratic restriction on both local inputs](quadratic-obstruction-to-distant-arrays.md).** Near the circles of orders 1 and 20, assume the inputs differ from the circular fields by at most $M^{-(1-o(1))M}$ on a fixed disk and grow at most subexponentially on the disk of radius $8M$. Exact agreement forces the error in every regular coefficient with $|m|/M\to u\in[1,2)$ to be at most $\exp((u\log(u/2)+o(1))M)$. Both signs and both waves are covered, without a prescribed array design. [Interval checks](check_quadratic_band.py)
