@@ -9,9 +9,9 @@ Both scattering arguments are research drafts. Start with the [Lean proof map](l
 
 ## Planar pair
 
-[OneWave.counterexample](lean/OneWaveCounterexample.lean) takes only a positive wave number and a unit direction in the plane. It produces a pattern with a finite list containing two distinct nested obstacles with analytic walls. Their total fields agree throughout the exterior of the larger one. [OneWave.planar_pair](lean/OneWaveCounterexample.lean) specifies the strictly convex central pieces and the common finite collection of disks. The exterior of each obstacle is connected. The theorem permits disconnected material.
+[OneWave.Open.counterexample](lean/OneWaveOpen.lean) states the result for bounded open obstacles and includes the uniform inverse-radius remainder of the far-field expansion. [OneWave.counterexample](lean/OneWaveCounterexample.lean) takes only a positive wave number and a unit direction in the plane. It produces a pattern with a finite list containing two distinct nested obstacles with analytic walls. Their total fields agree throughout the exterior of the larger one. [OneWave.planar_pair](lean/OneWaveCounterexample.lean) specifies the strictly convex central pieces and the common finite collection of disks. The exterior of each obstacle is connected. The theorem permits disconnected material.
 
-The proof constructs all the required fields, including the [central outgoing series](lean/OneWaveAngularEmission.lean) and the [response of one disk](lean/OneWaveIsolated.lean). It uses no interval data. Neither the exact length of this list nor a prescribed number of disks follows from this theorem.
+The [forward uniqueness proof](lean/WaveForwardUniqueness.lean) identifies the field and its observation on the sphere for a fixed obstacle and incident wave. The proof constructs all the required fields, including the [central outgoing series](lean/OneWaveAngularEmission.lean) and the [response of one disk](lean/OneWaveIsolated.lean). It uses no interval data. Neither the exact length of this list nor a prescribed number of disks follows from this theorem.
 
 ## Finite-list proof
 
@@ -64,7 +64,7 @@ Replay with Lean 4.24.0 and a built mathlib4 checkout at commit `f897ebcf72cd16f
 bash verification/check_lean.sh /absolute/path/to/mathlib4
 ```
 
-With a prebuilt cache one can export its corresponding `LEAN_PATH` first. Otherwise the script asks `lake env` in the supplied checkout for it. The compiler used here has commit `797c613eb9b6d4ec95db23e3e00af9ac6657f24b`. The [runner](check_lean.py) rebuilds the entire local import graph in a temporary directory and inspects every safe local declaration with Lean's axiom collector. It rejects a new axiom, an unfinished proof, or a dependency outside `propext`, `Classical.choice`, and `Quot.sound`. A theorem can have hypotheses and still pass this audit. See the [proof map](lean/README.md) for the hypotheses of the top-level theorems. Some auxiliary modules below study variants under additional hypotheses.
+With a prebuilt cache one can export its corresponding `LEAN_PATH` first. Otherwise the script asks `lake env` in the supplied checkout for it. The compiler used here has commit `797c613eb9b6d4ec95db23e3e00af9ac6657f24b`. The [runner](check_lean.py) rebuilds the entire local import graph in a temporary directory and inspects every safe local declaration with Lean's axiom collector. It rejects a new axiom, an unfinished proof, or a dependency outside `propext`, `Classical.choice`, and `Quot.sound`. [Kernel replay](kernel_replay.lean) then rechecks each compiled module in a fresh process against its own imports. The same Lean kernel performs both checks. A theorem can have hypotheses and still pass this audit. See the [proof map](lean/README.md) for the hypotheses of the top-level theorems. Some auxiliary modules below study variants under additional hypotheses.
 
 | File | Scope of checked deduction |
 |---|---|

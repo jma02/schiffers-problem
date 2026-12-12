@@ -1,4 +1,5 @@
 import OneWaveAngularRadiation
+import OneWaveFarExpansion
 import OneWaveRegularLimits
 import OneWaveHankelOutgoing
 
@@ -81,9 +82,14 @@ including continuity of its open-fluid trace on the boundary. -/
 theorem HankelOutgoing.angularField_emitted {H : ℕ → ℂ → ℂ} {κ : ℂ} (h : HankelOutgoing H κ)
     {t : ℝ} (ht : 0 < t) (ht' : t ≤ 1) {δ : ℝ} (hδ : 0 < δ)
     (low : ∀ n : ℕ, δ*(n.factorial:ℝ)/t^(n+1) ≤ ‖H (n+1) t‖)
-    {c : ℤ → ℂ} (hc : Summable c) (y : ℂ) : Emitted (closedBall y t) (angularField H t c y) :=
-  ⟨h.field_continuous ht hc y,fun _ hx => (h.field_equation ht hc y hx).1,
-    fun _ hx => (h.field_equation ht hc y hx).2,h.angularField_radiates ht ht' hδ low hc y⟩
+    {c : ℤ → ℂ} (hc : Summable c) (y : ℂ)
+    (rate : ∃ F : ℂ → ℂ, Schiffer.InverseRadius (fun x : ℂ => Schiffer.Wave.spreading x •
+      (Complex.exp (-((‖x‖:ℝ):ℂ) * Complex.I) * angularField H t c y x) -
+        F (Schiffer.Wave.direction x))) :
+    Emitted (closedBall y t) (angularField H t c y) := by
+  obtain ⟨decay,sommerfeld,_⟩ := h.angularField_radiates ht ht' hδ low hc y
+  exact ⟨h.field_continuous ht hc y,fun _ hx => (h.field_equation ht hc y hx).1,
+    fun _ hx => (h.field_equation ht hc y hx).2,decay,sommerfeld,rate⟩
 
 /-- The explicitly constructed one-variable Hankel waves give a physical
 emission for every summable set of angular coefficients. -/
@@ -91,7 +97,7 @@ theorem angularField_emitted {t : ℝ} (ht : 0 < t) (ht' : t ≤ 1)
     {c : ℤ → ℂ} (hc : Summable c) (y : ℂ) :
     Emitted (closedBall y t) (angularField OneWave.Hankel.H t c y) := by
   obtain ⟨δ,hδ,h⟩ := OneWave.Hankel.lower t ht
-  exact OneWave.Hankel.outgoing.angularField_emitted ht ht' hδ h hc y
+  exact OneWave.Hankel.outgoing.angularField_emitted ht ht' hδ h hc y (angularField_farExpansion ht ht' hc y)
 
 end
 end OneWave.DiskGeometry

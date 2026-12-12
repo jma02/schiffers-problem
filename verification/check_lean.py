@@ -43,6 +43,18 @@ def run_lean(work: Path, env: dict[str, str], name: str) -> None:
         raise RuntimeError(f"Lean failed on {name}")
 
 
+def replay(work: Path, env: dict[str, str], name: str) -> int:
+    # A separate process per module preserves the original import boundaries.
+    # In particular, private declaration names can be shared across files.
+    verifier = Path(__file__).resolve().with_name("kernel_replay.lean")
+    command = ["lean", "-j2", "--run", str(verifier), name]
+    result = subprocess.run(command, env=env, cwd=work, stdout=subprocess.PIPE,
+                            stderr=subprocess.STDOUT, text=True)
+    if result.returncode or not result.stdout.strip().isdigit():
+        raise RuntimeError(f"Kernel replay failed on {name}\n{result.stdout}")
+    return int(result.stdout.strip())
+
+
 def check(source: Path, work: Path) -> None:
     files = {f.stem: f.read_text() for f in sorted(source.glob("*.lean"))}
     if not files or "Audit" in files:
@@ -77,6 +89,10 @@ def check(source: Path, work: Path) -> None:
     names = ", ".join("`" + n for n in files)
     (work / "Audit.lean").write_text(imports + AUDIT.replace("MODULES", names))
     run_lean(work, env, "Audit")
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
+        counts = pool.map(lambda name: replay(work, env, name), files)
+        print(f"Kernel replay passed for {sum(counts)} declarations across {len(files)} modules.")
 
 
 if __name__ == "__main__":

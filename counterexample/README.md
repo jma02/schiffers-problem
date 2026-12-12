@@ -4,7 +4,7 @@
 
 The counterexample starts with **one prescribed plane wave**. For each $k>0$ and $d\in S^1$, the planar construction gives two distinct sound-soft obstacles with the same complex far field in every observation direction. Both have connected exteriors. The material may have several components.
 
-[The Lean theorem](../verification/lean/OneWaveCounterexample.lean) proves existence for every prescribed wave. The [proof map](../verification/lean/README.md#planar-counterexample) follows the construction from the radial fields through the disk response to the two physical solutions. The proof is existential and leaves the number of disks unspecified.
+[The Lean theorem for open obstacles](../verification/lean/OneWaveOpen.lean) proves existence for every prescribed wave. The [proof map](../verification/lean/README.md#planar-counterexample) follows the construction from the radial fields through the disk response to the two physical solutions. The proof is existential and leaves the number of disks unspecified.
 
 ## The step that makes the two obstacles indistinguishable
 

@@ -113,6 +113,18 @@ theorem solves_scale {p : Wave ℂ} {D : Set ℂ} {u : ℂ → ℂ} (hd : p.Solv
       simp_rw [farError_scale]
       simpa only [smul_zero] using (hd.far.pattern.comp hlim).const_smul (Real.sqrt k)⁻¹
 
+/-- Under dilation the coefficient of the remainder is divided by k^(3/2). -/
+theorem expansion_scale {p : Wave ℂ} {u : ℂ → ℂ} (h : p.FarExpansion u)
+    {k : ℝ} (hk : 0<k) : (wave p k hk).FarExpansion (u ∘ dilation k hk) := by
+  obtain ⟨C,hC⟩ := h
+  refine ⟨(Real.sqrt k)⁻¹ * C / k,?_⟩
+  have hlim := (dilation k hk).toHomeomorph.isClosedEmbedding.tendsto_cocompact
+  filter_upwards [hlim.eventually hC] with x hx
+  change ‖p.farError u (dilation k hk x)‖ ≤ C / ‖dilation k hk x‖ at hx
+  rw [norm_scale] at hx
+  rw [farError_scale,norm_smul,Real.norm_of_nonneg (by positivity : 0 ≤ (Real.sqrt k)⁻¹)]
+  exact (mul_le_mul_of_nonneg_left hx (by positivity : 0 ≤ (Real.sqrt k)⁻¹)).trans_eq (by ring)
+
 /-- Material observed after the spatial change x ↦ kx. -/
 def pull (k : ℝ) (D : Set ℂ) := (fun x : ℂ => k • x) ⁻¹' D
 
@@ -199,7 +211,7 @@ structure PairAt (k : ℝ) (d : ℂ) (L : ℝ) (S : Configuration L) (K W : Set 
   innerCandidate : pull k (material S K) ∈ p.candidates
   outerCandidate : pull k (material S W) ∈ p.candidates
   common : ∃ u v : ℂ → ℂ, p.Solves (pull k (material S K)) u ∧ p.Solves (pull k (material S W)) v ∧
-    EqOn u v (pull k (material S W))ᶜ
+    EqOn u v (pull k (material S W))ᶜ ∧ p.FarExpansion u ∧ p.FarExpansion v
   size : 2 ≤ p.candidates.ncard
   finite : p.candidates.Finite
 
@@ -212,7 +224,7 @@ theorem exists_pair_at (base : ∀ θ : ℝ, ∃ L, Pair L θ) (k : ℝ) (hk : 0
     have h : polar 1 θ = -d := by
       apply Complex.ext <;> simp [polar,θ,Complex.cos_arg hn,Complex.sin_arg (-d),norm_neg,hd]
     rw [h,neg_neg]
-  obtain ⟨L,S,K,W,nest,lt,F,u,v,hu,hv,eq⟩ := base θ
+  obtain ⟨L,S,K,W,nest,lt,F,u,v,hu,hv,eq,ru,rv⟩ := base θ
   let p := wave (experiment θ F) k hk
   let e := dilation k hk
   let D := material S K
@@ -233,7 +245,8 @@ theorem exists_pair_at (base : ∀ θ : ℝ, ∃ L, Pair L θ) (k : ℝ) (hk : 0
     exact h (show y ∈ pull k J from hx)
   have hf := p.candidates_finite (by rw [Complex.finrank_real_complex])
   refine ⟨L,S,K,W,p,nest,nested_scale hk nest,by simp [p,wave,experiment],he,hlt,
-    scaled_walls hk sd.2,scaled_walls hk sj.2,hd₁,hd₂,⟨_,_,hs₁,hs₂,fun x hx => eq hx⟩,?_,hf⟩
+    scaled_walls hk sd.2,scaled_walls hk sj.2,hd₁,hd₂,⟨_,_,hs₁,hs₂,(fun x hx => eq hx),
+      expansion_scale ru hk,expansion_scale rv hk⟩,?_,hf⟩
   have sub : ({pull k D,pull k J} : Set (Set ℂ)) ⊆ p.candidates :=
     insert_subset hd₁ (singleton_subset_iff.mpr hd₂)
   simpa only [ncard_pair hlt.ne] using ncard_le_ncard sub hf

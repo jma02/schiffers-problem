@@ -42,9 +42,10 @@ theorem counterexample (k : ℝ) (hk : 0 < k) (d : ℂ) (hd : ‖d‖ = 1) :
       D ⊂ J ∧ D ∈ p.candidates ∧ J ∈ p.candidates ∧
       (∀ x ∈ frontier D, AnalyticWall D x) ∧ (∀ x ∈ frontier J, AnalyticWall J x) ∧
       p.Solves D u ∧ p.Solves J v ∧ EqOn u v Jᶜ ∧
+      p.FarExpansion u ∧ p.FarExpansion v ∧
       p.candidates.Finite ∧ 2 ≤ p.candidates.ncard := by
   obtain ⟨L,S,K,W,p,h⟩ := planar_pair k hk d hd
-  obtain ⟨u,v,hu,hv,eq⟩ := h.common
+  obtain ⟨u,v,hu,hv,eq,eu,ev⟩ := h.common
   have hp : (⟨k,hk,d,hd,p.F⟩ : Wave ℂ) = p := by
     obtain ⟨k',hk',d',hd',F⟩ := p
     obtain rfl : k' = k := h.frequency
@@ -53,6 +54,7 @@ theorem counterexample (k : ℝ) (hk : 0 < k) (d : ℂ) (hd : ‖d‖ = 1) :
   refine ⟨p.F,Scale.pull k (material S K),Scale.pull k (material S W),u,v,?_⟩
   dsimp only
   rw [hp]
-  exact ⟨h.strict,h.innerCandidate,h.outerCandidate,h.innerWall,h.outerWall,hu,hv,eq,h.finite,h.size⟩
+  exact ⟨h.strict,h.innerCandidate,h.outerCandidate,h.innerWall,h.outerWall,hu,hv,eq,
+    eu,ev,h.finite,h.size⟩
 
 end OneWave

@@ -27,7 +27,7 @@ theorem Emitted.congr (hu : Emitted D u) (hd : IsCompact D) (he : EqOn v u (clos
       simp only [laplacian_eq_iteratedFDeriv_stdOrthonormalBasis,((hv x hx).iteratedFDeriv ℝ 2).self_of_nhds]
     rw [h,hu.pde x hx,(hv x hx).self_of_nhds]
   obtain ⟨dec,out,F,far⟩ := hu.far
-  refine ⟨dec.congr' ho.symm,out.congr' ?_,F,far.congr' ?_⟩
+  refine ⟨dec.congr' ho.symm,out.congr' ?_,F,far.congr ?_⟩
   · filter_upwards [hd.compl_mem_cocompact] with x hx
     rw [(hv x hx).fderiv_eq,(hv x hx).self_of_nhds]
   · filter_upwards [ho] with x hx using by rw [hx]

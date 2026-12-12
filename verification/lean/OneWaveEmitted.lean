@@ -1,5 +1,6 @@
 import OneWavePieces
 import WavePlane
+import WaveExpansion
 
 /-!
 # Assembling physical solutions from disk scatterers
@@ -28,20 +29,23 @@ theorem experiment_plane (a : ℝ) (F : ℂ → ℂ) : (experiment a F).plane = 
   simp [Wave.plane,experiment,incidentPhase,polar,mul_comm]
 
 /-- Outgoing radiation with an unspecified complex far field. -/
-def Radiates (w : ℂ → ℂ) : Prop :=
+def Radiation (rate : (ℂ → ℂ) → Prop) (w : ℂ → ℂ) : Prop :=
   Tendsto w (cocompact ℂ) (𝓝 0) ∧
     Tendsto (fun x : ℂ => Wave.spreading x •
       (fderiv ℝ w x (Wave.direction x) - Complex.I * w x)) (cocompact ℂ) (𝓝 0) ∧
-    ∃ F : ℂ → ℂ, Tendsto (fun x : ℂ => Wave.spreading x •
+    ∃ F : ℂ → ℂ, rate (fun x : ℂ => Wave.spreading x •
       (Complex.exp (-((‖x‖:ℝ):ℂ) * Complex.I) * w x) - F (Wave.direction x))
-      (cocompact ℂ) (𝓝 0)
+
+/-- The leading term only. The physical construction below additionally
+controls its uniform inverse-radius remainder. -/
+abbrev Radiates := Radiation (fun e => Tendsto e (cocompact ℂ) (𝓝 0))
 
 /-- A unit-frequency radiating field off the indicated solid. -/
 structure Emitted (D : Set ℂ) (w : ℂ → ℂ) : Prop where
   continuous : ContinuousOn w (closure Dᶜ)
   analytic : AnalyticOnNhd ℝ w Dᶜ
   pde : ∀ x ∉ D, laplacian w x = - w x
-  far : Radiates w
+  far : Radiation InverseRadius w
 
 variable {D J : Set ℂ} {u v : ℂ → ℂ}
 
@@ -67,9 +71,7 @@ theorem Emitted.add (hu : Emitted D u) (hv : Emitted D v) (hc : IsCompact D) :
         ContinuousLinearMap.add_apply,Pi.add_apply,mul_add,← smul_add]
       congr 1
       abel
-    · have h := uf.add vf
-      rw [add_zero] at h
-      apply h.congr'
+    · apply (uf.add vf).congr
       filter_upwards with x
       simp only [Pi.add_apply,mul_add,smul_add]
       abel
@@ -79,7 +81,9 @@ theorem Emitted.zero (D : Set ℂ) : Emitted D 0 := by
   · intro x _
     change laplacian (fun _ : ℂ => (0:ℂ)) x = -0
     simp [laplacian_eq_iteratedFDeriv_stdOrthonormalBasis,iteratedFDeriv_zero_fun]
-  · refine ⟨tendsto_const_nhds,?_,0,?_⟩ <;> simp
+  · refine ⟨tendsto_const_nhds,?_,0,?_⟩
+    · simp
+    · simpa [InverseRadius] using (InverseRadius.zero (E:=ℂ))
 
 theorem Emitted.sum {ι : Type*} {s : Finset ι} {w : ι → ℂ → ℂ}
     (h : ∀ i ∈ s, Emitted D (w i)) (hc : IsCompact D) : Emitted D (∑ i ∈ s, w i) := by
@@ -91,28 +95,31 @@ theorem Emitted.sum {ι : Type*} {s : Finset ι} {w : ι → ℂ → ℂ}
 
 /-- Radiation determines the full pattern for the common incident wave.
 The normalization agrees with the definition used for the one-wave list. -/
-theorem Radiates.total (a : ℝ) (hu : Radiates u) :
-    ∃ F, (experiment a F).AtInfinity (incidentPhase a + u) := by
+theorem Radiation.total (a : ℝ) (hu : Radiation InverseRadius u) :
+    ∃ F, (experiment a F).AtInfinity (incidentPhase a + u) ∧
+      (experiment a F).FarExpansion (incidentPhase a + u) := by
   obtain ⟨hd,ho,F,hf⟩ := hu
   have hs : (experiment a F).scattered (incidentPhase a + u) = u := by
     change (incidentPhase a + u) - (experiment a F).plane = u
     rw [experiment_plane,add_sub_cancel_left]
-  refine ⟨F,?_,?_,?_⟩
+  have he : (experiment a F).FarExpansion (incidentPhase a + u) := by
+    unfold Wave.FarExpansion Wave.farError
+    simp only [hs]
+    simp only [experiment,one_mul]
+    exact hf
+  refine ⟨F,⟨?_,?_,InverseRadius.tendsto he⟩,he⟩
   · rwa [hs]
   · unfold Wave.sommerfeld
     simp only [hs]
     simp only [experiment,Complex.ofReal_one,mul_one]
     exact ho
-  · unfold Wave.farError
-    simp only [hs]
-    simp only [experiment,one_mul]
-    exact hf
 
 /-- The trace condition supplies continuity of the zero extension. -/
 theorem Emitted.solve (a : ℝ) (hu : Emitted D u) (hd : IsCompact D)
     (hz : ∀ x ∈ frontier D, (incidentPhase a + u) x = 0) :
-    ∃ F, (experiment a F).Solves D (Dᶜ.indicator (incidentPhase a + u)) := by
-  obtain ⟨F,hf⟩ := hu.far.total a
+    ∃ F, (experiment a F).Solves D (Dᶜ.indicator (incidentPhase a + u)) ∧
+      (experiment a F).FarExpansion (Dᶜ.indicator (incidentPhase a + u)) := by
+  obtain ⟨F,hf,he⟩ := hu.far.total a
   let p := experiment a F
   let w := incidentPhase a + u
   have ee {x : ℂ} (hx : x ∈ Dᶜ) : Dᶜ.indicator w =ᶠ[𝓝 x] w := by
@@ -121,7 +128,9 @@ theorem Emitted.solve (a : ℝ) (hu : Emitted D u) (hd : IsCompact D)
   have ha (x : ℂ) : AnalyticAt ℝ (incidentPhase a) x := by
     rw [← experiment_plane a F]
     exact p.plane_analytic x
-  refine ⟨F,?_,?_,?_,?_,?_⟩
+  have eq : w =ᶠ[cocompact ℂ] Dᶜ.indicator w :=
+    mem_of_superset hd.compl_mem_cocompact (fun _ hx => (indicator_of_mem hx w).symm)
+  refine ⟨F,⟨?_,?_,?_,?_,hf.congr eq⟩,he.congr eq⟩
   · apply continuous_indicator _ ((continuous_iff_continuousAt.mpr
       fun x => (ha x).continuousAt).continuousOn.add hu.continuous)
     rwa [frontier_compl]
@@ -139,25 +148,24 @@ theorem Emitted.solve (a : ℝ) (hu : Emitted D u) (hd : IsCompact D)
     dsimp only [w]
     rw [((ha x).contDiffAt (n := 2)).laplacian_add (hu.analytic x hx).contDiffAt,
       hp,hu.pde x hx,Pi.add_apply,one_pow,neg_smul,one_smul,neg_add]
-  · apply hf.congr
-    filter_upwards [hd.compl_mem_cocompact] with x hx
-    exact (indicator_of_mem hx w).symm
 
 /-- Equality of the two experiments on the whole larger exterior. -/
 def Matching (a : ℝ) (D J : Set ℂ) : Prop :=
   D ⊂ J ∧ ∃ (F u v : ℂ → ℂ), (experiment a F).Solves D u ∧ (experiment a F).Solves J v ∧
-    EqOn u v Jᶜ
+    EqOn u v Jᶜ ∧ (experiment a F).FarExpansion u ∧ (experiment a F).FarExpansion v
 
 theorem Emitted.matching (a : ℝ) (hu : Emitted D u) (hd : IsCompact D)
     (hj : IsCompact J) (sub : D ⊂ J)
     (hz : ∀ x ∈ frontier D, (incidentPhase a + u) x = 0)
     (hw : ∀ x ∈ frontier J, (incidentPhase a + u) x = 0) : Matching a D J := by
-  obtain ⟨F,hs⟩ := hu.solve a hd hz
+  obtain ⟨F,hs,hr⟩ := hu.solve a hd hz
   let t := Dᶜ.indicator (incidentPhase a + u)
   have ht : ∀ x ∈ frontier J, t x = 0 := by
     intro x hx
     simp only [t,indicator,hw x hx,ite_self]
-  exact ⟨sub,F,t,Jᶜ.indicator t,hs,hs.fill hj sub.1 ht,fun _ hx => (indicator_of_mem hx t).symm⟩
+  have eq : EqOn t (Jᶜ.indicator t) Jᶜ := fun _ hx => (indicator_of_mem hx t).symm
+  exact ⟨sub,F,t,Jᶜ.indicator t,hs,hs.fill hj sub.1 ht,eq,hr,
+    hr.congr (mem_of_superset hj.compl_mem_cocompact fun _ hx => eq hx)⟩
 
 theorem Matching.ambiguity {a : ℝ} (h : Matching a D J) (hd : Solid D) (hj : Solid J)
     (hne : D.Nonempty) : ∃ F, D ∈ (experiment a F).candidates ∧ J ∈ (experiment a F).candidates ∧ D ≠ J := by
@@ -178,11 +186,9 @@ theorem Emitted.smul (c : ℝ) (hu : Emitted D u) (hc : IsCompact D) :
       filter_upwards [hc.compl_mem_cocompact] with x hx
       rw [fderiv_const_smul (hu.analytic x hx).differentiableAt,ContinuousLinearMap.smul_apply,
         Pi.smul_apply,mul_smul_comm,← smul_sub,smul_comm c]
-    · have h := hf.const_smul c
-      rw [smul_zero] at h
-      apply h.congr'
+    · apply (hf.smul c).congr
       filter_upwards with x
-      rw [Pi.smul_apply,Pi.smul_apply,mul_smul_comm,smul_sub,smul_comm c]
+      simp only [Pi.smul_apply,mul_smul_comm,smul_sub,smul_comm c]
 
 /-- Real span closure permits independently chosen linear combinations
 of outgoing single-disk corrections. -/
