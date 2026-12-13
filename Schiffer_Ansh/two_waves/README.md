@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Two distinct exterior limits at an isolated singularity](two-distinct-limits-at-an-isolated-singularity.md).** Two analytic wall arcs suffice for one-wave separation when the continued zeros stay on the specified physical paths and reach distinct exterior points as the other coordinate reaches a pole of any order or an isolated essential singularity. The obstacles need not be nested. [Contour check](check_isolated_endpoint_jump.py)
+
 * **[An inner natural boundary with no growth restriction](inner-boundary-without-growth-bounds.md).** If the planar gap map continues to $\rho<|t|<R$ with $\rho R>1$ and has a natural boundary on the inner circle, even one prescribed wave distinguishes the nested obstacles. Common exterior components and folds of the extended map are allowed. The proof removes the earlier assumption of bounded approaches. [Checks](check_inner_boundary.py)
 
 * **[A 60-degree crossing tested from one wall](one-wall-sixty-degree-crossing.md).** Even if the other wall is asymmetric, a circular arc cannot occur at an exposed crossing of this angle. At a fixed point of nonzero curvature and with a fixed crossing line, at most three wavenumbers pass the test except for one explicit set of curvature derivatives.
