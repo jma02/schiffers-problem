@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[One angular order of the second pattern](one-angular-order-of-the-second-wave.md).** In dimensions at least three, take two prescribed nonparallel directions. If the first pattern has finite angular support about a rotation fixing the first direction and moving the second, every candidate has that symmetry. One second-wave angular order $|m|\ge kR$ then separates all candidates of cylindrical radius at most $R$. With no radius bound, any fixed infinite set of orders suffices.
+
 * **[One prescribed wave in any finite-dimensional space of far fields](one-wave-in-any-finite-dimensional-space.md).** In every dimension, at most countably many obstacles produce a pattern in the prescribed space, even with only one direction fixed. For a fixed region of disagreement this counts all matching triples of obstacles and directions for a single wave. It removes the second-wave hypothesis of the earlier countability theorem below.
 
 * **[When a 60-degree crossing forces two straight walls](flat-sixty-degree-crossing.md).** If one wall is locally straight or both are locally symmetric about their respective normals, two matching waves force both walls to be locally straight. This includes arbitrarily high orders of vanishing curvature. A supporting tangent or one globally analytic marked component then rules out a match.
