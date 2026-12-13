@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Simultaneous singularities with infinite outer area](simultaneous-edges-with-infinite-area.md).** In the planar gap-map result below, the outer integral bound can be replaced by a continuity estimate weaker than every positive Hölder exponent. The inner growth is still unrestricted. An example has natural boundaries on both sides and infinite outer area. [Checks](check_common_scales.py)
+
 * **[Simultaneous singularities with unrestricted inner growth](simultaneous-edges-without-an-inner-bound.md).** For two strictly nested planar walls with any separated common exterior components, let the annular gap map extend to $\rho<|t|<1/\rho$. Continuity and a finite integral of the squared derivative near the outer circle suffice to rule out natural boundaries on either circle, even if the inner map is unbounded along every approach. The result uses one prescribed wave. [Checks](check_simultaneous_scaling.py)
 
 * **[All mixtures without crossing walls](all-mixtures-without-crossing-walls.md).** Under the same condition on component walls as in the next note, the entire list over all relative amplitudes and phases is finite, with no bound on the number of components. In particular only finitely many equal-strength phases give extra matches. [Checks](check_mixture_flux.py)
