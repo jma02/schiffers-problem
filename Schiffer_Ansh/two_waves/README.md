@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Distributed components between two walls](distributed-components-between-two-walls.md).** In the two-wave circular construction, added material confined in the limit to a compact region strictly between the circles and leaving the annulus connected requires that region itself to support four independent functions with Rayleigh quotient at most $k^2$ on their span. This rules out even an unbounded number of components concentrating along nonseparating curves. [Interval check](check_distributed_components.py)
+
 * **[Shrinking components between two zero walls](shrinking-components-between-the-walls.md).** Near the circular two-wave model, any number of additional inner components shrinking to finitely many points strictly between the walls prevents exact matching. The walls and both local inputs may change at unrelated rates. A local version applies near a regular zero arc of any planar field with independent real and imaginary parts. [Small disk check](check_shrinking_components.py)
 
 * **[Two distinct exterior limits at an isolated singularity](two-distinct-limits-at-an-isolated-singularity.md).** Two analytic wall arcs suffice for one-wave separation when the continued zeros stay on the specified physical paths and reach distinct exterior points as the other coordinate reaches a pole of any order or an isolated essential singularity. The obstacles need not be nested. [Contour check](check_isolated_endpoint_jump.py)
