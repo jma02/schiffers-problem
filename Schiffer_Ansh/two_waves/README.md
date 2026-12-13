@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[An outer circle of singularities](outer-natural-boundary-of-the-gap.md).** Let $F$ map $a<|t|<1$ conformally onto the gap between nested planar walls. If $F$ extends to $\rho<|t|<R$ with $\rho R<1$ but has no continuation through any point of $|t|=R$, one prescribed plane wave distinguishes the two obstacles. No growth bound is required, and common exterior obstacles are allowed.
+
 * **[Rational maps of the gap](rational-maps-of-the-gap.md).** One prescribed plane wave distinguishes nested planar walls when a conformal map of the intervening annulus is rational with only simple poles. The map may have poles on both sides of the gap, and the same arbitrary separated exterior obstacles are allowed. The proof also covers higher orders at the ends in the stated cases. [Example and integral checks](check_rational_gap.py)
 
 * **[No smooth accumulation across different mixtures](no-smooth-accumulation-of-mixtures.md).** In every dimension the union of matches over all relative amplitudes and phases is locally finite near any smooth wall in the stated sense. The matching walls can cross the limiting wall and no uniform curvature bound is needed. In particular, on any compact family of smooth obstacles only finitely many phases can give additional matches.
