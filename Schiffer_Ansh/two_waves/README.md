@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[No smooth accumulation across different mixtures](no-smooth-accumulation-of-mixtures.md).** In every dimension the union of matches over all relative amplitudes and phases is locally finite near any smooth wall in the stated sense. The matching walls can cross the limiting wall and no uniform curvature bound is needed. In particular, on any compact family of smooth obstacles only finitely many phases can give additional matches.
+
 * **[Sending the two prescribed waves together](one-equal-amplitude-measurement.md).** Fix the reference obstacle in any dimension. Outside at most countably many relative phases, one equal-strength sum has exactly the same matches as both separate waves, including for opposite directions. Every nonzero mixture has a finite list. Over all weights, only finitely many matches can contain the reference. The phase choice extends to any finite list of incident directions. [Disk check](check_coherent_rank.py)
 
 * **[Counting planar changes along rays](counting-chambers-along-rays.md).** For $p\ge1$ prescribed directions, including arbitrarily close pairs, the number of connected matches is at most $1+C A^2 p^{-1/3}$, where $S=\max(1,kR)$ and $A=S$ for a star-shaped reference about the center or $A=S^2$ in general. The same bound without the one controls the base-two logarithm of the number of distinct unbounded common exteriors, and of the number of matches with connected common fluid. No size bound on matches is needed.
