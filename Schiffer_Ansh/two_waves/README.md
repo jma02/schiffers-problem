@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Shrinking components between two zero walls](shrinking-components-between-the-walls.md).** Near the circular two-wave model, any number of additional inner components shrinking to finitely many points strictly between the walls prevents exact matching. The walls and both local inputs may change at unrelated rates. A local version applies near a regular zero arc of any planar field with independent real and imaginary parts. [Small disk check](check_shrinking_components.py)
+
 * **[Two distinct exterior limits at an isolated singularity](two-distinct-limits-at-an-isolated-singularity.md).** Two analytic wall arcs suffice for one-wave separation when the continued zeros stay on the specified physical paths and reach distinct exterior points as the other coordinate reaches a pole of any order or an isolated essential singularity. The obstacles need not be nested. [Contour check](check_isolated_endpoint_jump.py)
 
 * **[An inner natural boundary with no growth restriction](inner-boundary-without-growth-bounds.md).** If the planar gap map continues to $\rho<|t|<R$ with $\rho R>1$ and has a natural boundary on the inner circle, even one prescribed wave distinguishes the nested obstacles. Common exterior components and folds of the extended map are allowed. The proof removes the earlier assumption of bounded approaches. [Checks](check_inner_boundary.py)
