@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[A 60-degree crossing tested from one wall](one-wall-sixty-degree-crossing.md).** Even if the other wall is asymmetric, a circular arc cannot occur at an exposed crossing of this angle. At a fixed point of nonzero curvature and with a fixed crossing line, at most three wavenumbers pass the test except for one explicit set of curvature derivatives.
+
 * **[Simultaneous boundaries of the gap map](simultaneous-boundaries-of-the-gap.md).** If the map extends to $\rho<|t|<1/\rho$ and is bounded near the inner circle, one matching direction forces continuation through corresponding arcs of both circles. No outer growth condition is needed. This treats the equality case between the inner- and outer-circle arguments. [Moment checks](check_simultaneous_boundaries.py)
 
 * **[An inner circle of singularities for the map of a planar gap](inner-natural-boundary-of-the-gap.md).** If the gap map extends to $\rho<|t|<R$ with $\rho R>1$ and has a natural boundary at the inner circle, a single wave distinguishes the pair under the stated local boundedness condition. The proof allows the map to fold and the common exterior obstacles to have arbitrary shapes.
