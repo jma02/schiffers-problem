@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[One prescribed wave in any finite-dimensional space of far fields](one-wave-in-any-finite-dimensional-space.md).** In every dimension, at most countably many obstacles produce a pattern in the prescribed space, even with only one direction fixed. For a fixed region of disagreement this counts all matching triples of obstacles and directions for a single wave. It removes the second-wave hypothesis of the earlier countability theorem below.
+
 * **[When a 60-degree crossing forces two straight walls](flat-sixty-degree-crossing.md).** If one wall is locally straight or both are locally symmetric about their respective normals, two matching waves force both walls to be locally straight. This includes arbitrarily high orders of vanishing curvature. A supporting tangent or one globally analytic marked component then rules out a match.
 
 * **[An outer circle of singularities](outer-natural-boundary-of-the-gap.md).** Let $F$ map $a<|t|<1$ conformally onto the gap between nested planar walls. If $F$ extends to $\rho<|t|<R$ with $\rho R<1$ but has no continuation through any point of $|t|=R$, one prescribed plane wave distinguishes the two obstacles. No growth bound is required, and common exterior obstacles are allowed.
