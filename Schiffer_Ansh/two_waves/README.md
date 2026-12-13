@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Simultaneous boundaries of the gap map](simultaneous-boundaries-of-the-gap.md).** If the map extends to $\rho<|t|<1/\rho$ and is bounded near the inner circle, one matching direction forces continuation through corresponding arcs of both circles. No outer growth condition is needed. This treats the equality case between the inner- and outer-circle arguments. [Moment checks](check_simultaneous_boundaries.py)
+
 * **[An inner circle of singularities for the map of a planar gap](inner-natural-boundary-of-the-gap.md).** If the gap map extends to $\rho<|t|<R$ with $\rho R>1$ and has a natural boundary at the inner circle, a single wave distinguishes the pair under the stated local boundedness condition. The proof allows the map to fold and the common exterior obstacles to have arbitrary shapes.
 
 * **[Three common disks force a barrier to continuation of the gap map](three-disks-and-continuation-of-the-gap.md).** With three common auxiliary disks, a single plane wave distinguishes the two nested obstacles whenever the annulus map is meromorphic on the punctured plane. This removes the assumption on asymptotic values below and allows further singular sets of zero Sobolev capacity. The argument selects one path by a summable length bound through the successive reflected disks.
