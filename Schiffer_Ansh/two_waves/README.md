@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[When a 60-degree crossing forces two straight walls](flat-sixty-degree-crossing.md).** If one wall is locally straight or both are locally symmetric about their respective normals, two matching waves force both walls to be locally straight. This includes arbitrarily high orders of vanishing curvature. A supporting tangent or one globally analytic marked component then rules out a match.
+
 * **[An outer circle of singularities](outer-natural-boundary-of-the-gap.md).** Let $F$ map $a<|t|<1$ conformally onto the gap between nested planar walls. If $F$ extends to $\rho<|t|<R$ with $\rho R<1$ but has no continuation through any point of $|t|=R$, one prescribed plane wave distinguishes the two obstacles. No growth bound is required, and common exterior obstacles are allowed.
 
 * **[Rational maps of the gap](rational-maps-of-the-gap.md).** One prescribed plane wave distinguishes nested planar walls when a conformal map of the intervening annulus is rational with only simple poles. The map may have poles on both sides of the gap, and the same arbitrary separated exterior obstacles are allowed. The proof also covers higher orders at the ends in the stated cases. [Example and integral checks](check_rational_gap.py)
