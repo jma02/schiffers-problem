@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Even rotations of the first pattern](even-rotations-of-the-first-pattern.md).** For prescribed nonparallel directions in dimensions at least three, sufficiently high finite rotational symmetry of the first pattern implies two-wave uniqueness, including orders that are powers of two. An explicit ball eigenvalue count bounds the number of times one can lose a factor of two in passing from the symmetry of the data to that of the obstacle. [Checks](check_even_rotations.py)
+
 * **[An odd-order rotation of the first measured pattern](odd-rotations-of-the-first-pattern.md).** For any two prescribed nonparallel directions in dimensions at least three, a first pattern invariant under a rotation of odd order $N$ fixing the first direction and moving the second gives uniqueness if $N\ge2kR$. A sharper Bessel bound is proved. The rotation is inherited by every candidate in the enclosure, even with disconnected common fluid. The second wave only needs two angular projections. [Checks](check_odd_rotations.py)
 
 * **[Plane waves and small added material](plane-waves-and-small-added-material.md).** For arbitrary planar obstacles, a persisting zero arc under the specified small-capacity changes and continuation condition forces entire Helmholtz solutions vanishing on that arc. For a closed analytic wall the interior eigenvalue multiplicity bounds the number of disjoint possible locations with connected joint complement.
