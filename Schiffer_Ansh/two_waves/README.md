@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[An inner circle of singularities for the map of a planar gap](inner-natural-boundary-of-the-gap.md).** If the gap map extends to $\rho<|t|<R$ with $\rho R>1$ and has a natural boundary at the inner circle, a single wave distinguishes the pair under the stated local boundedness condition. The proof allows the map to fold and the common exterior obstacles to have arbitrary shapes.
+
 * **[Three common disks force a barrier to continuation of the gap map](three-disks-and-continuation-of-the-gap.md).** With three common auxiliary disks, a single plane wave distinguishes the two nested obstacles whenever the annulus map is meromorphic on the punctured plane. This removes the assumption on asymptotic values below and allows further singular sets of zero Sobolev capacity. The argument selects one path by a summable length bound through the successive reflected disks.
 
 * **[Two common disks and a rational gap, or three disks and a meromorphic gap](common-disks-and-meromorphic-gaps.md).** A single plane wave distinguishes the nested pair for a rational annulus map with poles of arbitrary order if at least two auxiliary components are disks. Three disks suffice for a meromorphic map on the punctured plane with at most countably many finite asymptotic values. There are no restrictions on the other common components beyond the stated admissibility and separation.
