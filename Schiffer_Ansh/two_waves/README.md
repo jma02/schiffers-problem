@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Simultaneous singularities with unrestricted inner growth](simultaneous-edges-without-an-inner-bound.md).** For two strictly nested planar walls with any separated common exterior components, let the annular gap map extend to $\rho<|t|<1/\rho$. Continuity and a finite integral of the squared derivative near the outer circle suffice to rule out natural boundaries on either circle, even if the inner map is unbounded along every approach. The result uses one prescribed wave. [Checks](check_simultaneous_scaling.py)
+
 * **[All mixtures without crossing walls](all-mixtures-without-crossing-walls.md).** Under the same condition on component walls as in the next note, the entire list over all relative amplitudes and phases is finite, with no bound on the number of components. In particular only finitely many equal-strength phases give extra matches. [Checks](check_mixture_flux.py)
 
 * **[Mixtures without crossing walls](mixtures-without-crossing-walls.md).** Any nested chain matching possibly different sums of the two waves has an explicit length bound. If components across competitors are identical, strictly nested or separated, bounded numbers of components give a finite list over all weights. Without that bound, exceptional weights are confined to finitely many circles and lines. [Checks](check_mixture_components.py)
