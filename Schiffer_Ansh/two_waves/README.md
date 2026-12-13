@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Mixtures without crossing walls](mixtures-without-crossing-walls.md).** Any nested chain matching possibly different sums of the two waves has an explicit length bound. If components across competitors are identical, strictly nested or separated, bounded numbers of components give a finite list over all weights. Without that bound, exceptional weights are confined to finitely many circles and lines. [Checks](check_mixture_components.py)
+
 * **[Even rotations of the first pattern](even-rotations-of-the-first-pattern.md).** For prescribed nonparallel directions in dimensions at least three, sufficiently high finite rotational symmetry of the first pattern implies two-wave uniqueness, including orders that are powers of two. An explicit ball eigenvalue count bounds the number of times one can lose a factor of two in passing from the symmetry of the data to that of the obstacle. [Checks](check_even_rotations.py)
 
 * **[An odd-order rotation of the first measured pattern](odd-rotations-of-the-first-pattern.md).** For any two prescribed nonparallel directions in dimensions at least three, a first pattern invariant under a rotation of odd order $N$ fixing the first direction and moving the second gives uniqueness if $N\ge2kR$. A sharper Bessel bound is proved. The rotation is inherited by every candidate in the enclosure, even with disconnected common fluid. The second wave only needs two angular projections. [Checks](check_odd_rotations.py)
