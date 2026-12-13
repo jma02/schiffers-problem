@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[An inner natural boundary with no growth restriction](inner-boundary-without-growth-bounds.md).** If the planar gap map continues to $\rho<|t|<R$ with $\rho R>1$ and has a natural boundary on the inner circle, even one prescribed wave distinguishes the nested obstacles. Common exterior components and folds of the extended map are allowed. The proof removes the earlier assumption of bounded approaches. [Checks](check_inner_boundary.py)
+
 * **[A 60-degree crossing tested from one wall](one-wall-sixty-degree-crossing.md).** Even if the other wall is asymmetric, a circular arc cannot occur at an exposed crossing of this angle. At a fixed point of nonzero curvature and with a fixed crossing line, at most three wavenumbers pass the test except for one explicit set of curvature derivatives.
 
 * **[Simultaneous boundaries of the gap map](simultaneous-boundaries-of-the-gap.md).** If the map extends to $\rho<|t|<1/\rho$ and is bounded near the inner circle, one matching direction forces continuation through corresponding arcs of both circles. No outer growth condition is needed. This treats the equality case between the inner- and outer-circle arguments. [Moment checks](check_simultaneous_boundaries.py)
