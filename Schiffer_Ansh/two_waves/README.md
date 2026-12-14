@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[One disk together with other components having no analytic boundary arc](one-disk-and-rough-components.md).** In the plane a disk accompanied by arbitrarily many such components is determined against every admissible competitor by either prescribed wave alone. The proof continues through the circle, controls the effect of repeated loops in different orders and rules out replacing the disk by smaller components. [Exact algebra checks](check_disk_and_rough.py)
+
 * **[Two waves up to rough walls](two-waves-up-to-rough-walls.md).** For any planar sound-soft obstacle with $C^2$ boundary and two fixed nonparallel incident directions, every continued common zero curve stays bounded in the exterior product, even when a coordinate approaches a nonanalytic wall. The count of possible partners at any fixed clearance is uniform up to the opposite wall. The argument handles all continuations and arbitrary numbers of components. [Checks](check_rough_wall_bounds.py)
 
 * **[Eliminating all component windings](eliminating-all-component-windings.md).** For any analytic planar obstacle, even with many components, the two complex coordinates of a continued zero wall stay bounded in the exterior product. Fixing either leaves only a uniformly bounded number of possible values for the other, counting all continuations together. One prescribed wave suffices. The proof also treats arbitrary smooth obstacles away from the boundary, gives an irrational-power example and removes the connected-wall assumption in the higher-dimensional projection bound. [Checks](check_component_windings.py)
