@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Shrinking disks at singular zeros](shrinking-disks-at-singular-zeros.md).** For one plane-wave total field, a bounded number of disks shrinking to a point of a curved limiting zero arc prevents persistence of that arc, even when every limiting gradient vanishes. The radii and separations may have unrelated rates. A covering condition also includes many clusters with unbounded component count. [Checks](check_singular_cluster.py)
+
 * **[No contact anywhere along a regular zero arc](no-contact-along-a-regular-zero-arc.md).** The previous derivative condition can be dropped entirely on a regular arc. Under local field convergence through the wall, the closest point of approaching sound-soft components must have all limiting gradients zero. This applies to the real and imaginary parts of a single plane-wave total field. [Checks](check_regular_contact.py)
 
 * **[When components approach a zero wall](when-components-approach-a-zero-wall.md).** Near a regular planar zero arc the changing direction of the normal derivatives excludes contact by added obstacles under local field convergence. For the calibrated examples this removes the minimum gap in the bounded-radius result. A nonempty common collection of vanishing capacity in a fixed bounded set cannot give exact agreement even if it approaches the larger wall arbitrarily closely. [Checks](check_wall_gap.py)
