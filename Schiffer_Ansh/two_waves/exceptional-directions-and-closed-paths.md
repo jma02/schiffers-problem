@@ -69,39 +69,57 @@ Here is a consequence that does not presume the reflected coordinate is single-v
 $$
                         \bar w\in\mathbb C\setminus D .            \tag{5}
 $$
-Use ordinary continuation as holomorphic graphs on the turns. Suppose at least one of the following holds.
-
-* The values of $w$ at the beginning of the successive turns stay in a fixed compact subset of $E^*$.
-* All components of $B$ are real analytic.
-* The comparison uses two nonparallel prescribed directions.
-* $A$ is empty, so the true obstacle is connected.
+Use ordinary continuation as holomorphic graphs on the turns.
 
 **Corollary.** If the continuation can be made for arbitrarily many consecutive turns, then
 $$
             \operatorname{wind}(\gamma,y_j)
                   \quad\text{is the same for all }B_j\subset K.   \tag{6}
 $$
-If in addition the $w$ paths on these turns stay in a simply connected subdomain of $E^*$, then each of those physical windings is zero. Thus a loop separating two inner components cannot be followed indefinitely under (5). In particular this applies to two nonparallel prescribed waves without any uniform clearance condition on the reflected path.
+If in addition the $w$ paths on these turns stay in a simply connected subdomain of $E^*$, then each of those physical windings is zero. Thus a loop separating two inner components cannot be followed indefinitely under (5). No clearance hypothesis on the reflected path or nonparallel assumption is necessary.
 
-**Proof.** The repeated graphs are germs on which the continued total fields and their physical conjugates vanish. Let $z_*$ be the base point of $\gamma$. In the first alternative only finitely many such graph germs can occur over $z_*$ in the indicated compact set. Indeed by [Theorem 1 of the elimination argument](eliminating-all-component-windings.md) they lie on one nonzero holomorphic equation in $E\times E^*$. Near any possible accumulation point remove the largest common power of $z-z_*$ in this equation. The remaining equation has a nontrivial restriction to $z=z_*$, so only finitely many roots occur locally on that fiber and only finitely many local branches through each. A graph is never contained in the removed vertical fiber.
+We first give the analytic statement used in the proof. This statement applies to a **single fixed comparison** and needs neither minimality nor infinitely many exceptional directions.
 
-In the second alternative [Theorem 2 of the same argument](eliminating-all-component-windings.md) gives finitely many values over $z_*$ directly. In the third, use [the bound for rough walls, equation (2)](two-waves-up-to-rough-walls.md) with the coordinates interchanged, since $z_*$ is fixed in $E$. In both cases local finiteness again gives finitely many graph germs. Finally if $A$ is empty the values over $z_*$ are bounded by the compact-coordinate estimate of Theorem 2 of the elimination argument. By (5) and strict containment of $K$ in $W$, they stay a positive distance from the conjugated material. This gives the first alternative.
-
-Two occurrences therefore have the same germ. Take the intervening $n\ge1$ turns and append the common access to the first occurrence and its reverse. The intervening $w$ path is a closed curve $\sigma$. By (3),
+**Lemma.** Suppose a match at the $q$ waves admits arbitrarily many turns as above. There are integers $n>0,c$ and a vector $l$ indexed by the components of $B$ such that (4) holds for all $2q$ rows and
 $$
-         n\operatorname{wind}(\gamma,y_j)
-                        +\operatorname{wind}(\sigma,\bar y_j)=0
-                          \qquad(B_j\subset K).                  \tag{7}
+          l_j=n\operatorname{wind}(\gamma,y_j)+c
+                               \quad (B_j\subset K).             \tag{7}
 $$
-The second integer is constant for all these indices since $\sigma$ avoids the connected conjugate of $W$ by (5). It is zero in the simply connected case. This proves the corollary. $\square$
+One can take $c=0$ if the reflected turns lie in a simply connected subdomain of $E^*$.
 
-For instance, a positive simple loop enclosing exactly one of two inner components has physical windings $1,0$. Regardless of the common winding of the reflected loop, (7) would imply $n=0$. In contrast a physical circuit of the original rim with its conjugate has opposite windings, so it supplies no restriction.
+**Proof.** First suppose a graph germ repeats at the same parameter on two different turns. The intervening $n$ turns return to the same germ. Add the access path and its reverse. Formula (4) holds with (2). The reflected part of the intervening turns gives a closed curve which avoids the connected conjugate of $W$, so its winding is one integer $c$ on all the inner components. If this part stays in a simply connected subdomain of $E^*$ the integer is zero.
 
-## 4. Application to limits with arbitrarily many components
+Suppose no such repetition occurs. The reflected path is bounded by [the compact-coordinate estimate](eliminating-all-component-windings.md), since the physical loop is compact in $E$. We claim the reflected path approaches $\partial E^*$ uniformly on late turns. Otherwise take turns tending to infinity with parameters $s_j\to s_*$ in one period and reflected positions converging to $w_*\in E^*$. Write $z_*=\gamma(s_*)$. In a product neighborhood of $(z_*,w_*)$ all the graph germs lie on a nonzero holomorphic equation by [Theorem 1 of the elimination argument](eliminating-all-component-windings.md). Remove the largest common power of $z-z_*$ from the equation. A graph still solves the resulting equation by continuity. Its restriction at $z=z_*$ is nontrivial, so there is a small circle about $w_*$ on which the equation is nonzero for every $z$ sufficiently close to $z_*$. From each $s_j$ move to $s_*$ within that turn. The physical path stays in this neighborhood and the reflected one cannot leave the circle. At $s_*$ only finitely many roots and finitely many graph germs through them are possible, which forces repetition after all.
+
+By (5) and the positive distance of $K$ from the exterior of $D$, this tail must approach a common component in $A$. If there are none, we are finished. Otherwise choose disjoint small collars about their conjugated boundaries. By continuity the tail stays in a single such collar. It has a simply connected enlargement disjoint from the conjugate of $W$, obtained by filling the corresponding Jordan domain and slightly enlarging it.
+
+At a fixed parameter on successive turns pass to a subsequence of reflected values tending to one point on that boundary, in one reference patch. We now use the compact-region result of [Section 1 of the one-wave bound](one-wave-up-to-rough-walls.md). For each wave separately the projected logarithm shifts take only finitely many values locally on the branches here. This conclusion holds with the **physical** coordinate in a compact subset of $E$ even when the **reflected** coordinate tends to its wall. To see precisely the application, the lifted analytic graph stays in the same connected normalized component for that wave, through each local continuation. Thus the projection off the space of jumps vanishing on that component is fixed. Use the same reference logarithms for all waves and omit inactive layers separately. Among the subsequence choose two turns with the same tuple of projected shifts for all the waves.
+
+Subtract the two actual integer shift vectors before projection, retaining all components. Call the difference $l$. For each wave its jump with coefficients $l$ vanishes on the entire connected normalized component by the definition of the projection. Inactive layers for that wave give no jump. Following the original graph back to the rim and taking the two real rows gives (4). For the inner components the shifts are exactly $n$ times the physical windings. Indeed closing the reflected path by a short path inside the reference patch measures the change of the reflected logarithms relative to that patch. This closed curve is in the enlargement of the collar disjoint from the conjugate of $W$. Its winding at every inner point is zero. Hence (7) holds with $c=0$ in the case of no repetition. $\square$
+
+**Proof of the corollary.** Apply the lemma. The argument of Theorem 2 used only (4) from the closed path. Thus $l_j=0$ on all inner components by minimality and the infinity hypothesis. Formula (7) proves (6) and the assertion about zero windings. $\square$
+
+For example, a simple loop enclosing just one of two inner components has windings $1,0$ with positive orientation. Regardless of the common integer $c$, (7) would imply $n=0$. A physical circuit of the original rim with its conjugate instead has cancelling windings.
+
+**Correction to the first version.** A bound counting partners separated from the wall does not by itself give a finite number of reflected values approaching the wall at a fixed physical point. The earlier argument for nonparallel waves used that bound with the clearance on the wrong coordinate. The proof above uses finiteness of the projected shifts in the absence of a repeated germ.
+
+## 4. A multiplicity bound for one fixed pair of obstacles
+
+This consequence of the lemma does not require an infinite set of directions. Among the inner components take the indices $J$ for which $k^2$ is not a Dirichlet eigenvalue. For each loop admitting the repeated continuation (5), form its physical winding vector restricted to $J$, modulo the subspace of constant vectors. Let $r$ be the dimension of the real span of these classes, taking $r=0$ for $J$ empty. Then the real Dirichlet multiplicity of $k^2$ on $W$ satisfies
+$$
+                              d(W)\ge 2q r .                      \tag{8}
+$$
+For instance, repeated continuations around $m$ separate nonresonant inner components, each loop enclosing just its own component, require $d(W)\ge4(m-1)$ for two prescribed waves, including opposite waves.
+
+Indeed choose $r$ loops with independent classes. The vectors $l$ from (7) restricted to $J$ are independent since they are independent even modulo constants. For each of them the $2q$ sums in (4) give real entire solutions with zero trace on $\partial W$. They are independent on $W$. To verify this, take a linear relation there and extend by analyticity to the full plane. As in Theorem 2, independence of layer contributions from disjoint components implies that on each component the corresponding combined outgoing layer vanishes outside that component. For an index in $J$ the layer also vanishes inside by continuity and the Dirichlet assumption. Its distributional source is zero. The resulting real combination of the original total fields has zero normal derivative as well as zero trace on that component, so it vanishes in $E$ by Cauchy uniqueness. Independence of the $2q$ fields forces its coefficients to vanish. Doing this for all indices in $J$ and using the rank $r$ of the restricted vectors proves independence of all $2qr$ sums and hence (8).
+
+This extends the [fixed-component estimate](fixed-components-and-reflection-of-the-wall.md) to loops which need never return as graphs. It loses the common winding when only (5) is assumed. If the reflected turns for each chosen loop lie in a simply connected subdomain of $E^*$ one may instead use the rank before quotienting by constants, since $c=0$.
+
+## 5. Application to limits with arbitrarily many components
 
 Suppose $\mathcal A_W$ is infinite and choose distinct exceptional directions changing $W$. Restore the other components, minimize each comparison by deletion, and pass to a subsequence with inner material $K_j$ converging in Hausdorff distance to $L$. We can discard empty inner material, since the fixed obstacle $A$ can match $D$ for only finitely many directions by independence of distinct incident fields in the gap. The [uniform collar estimate](../scratchpad2/rough-angular-limit-chart.md) keeps $L$ strictly inside $W$ after finitely many directions are discarded.
 
-Take a loop $\gamma$ in $\operatorname{int}W\setminus L$ with different winding numbers at two points of $L$. Suppose its physical access from the rim lies in $W\setminus L$, and its reflected access after the start and all reflected turns stay in the conjugate of the true exterior. In the connected true-obstacle case, or for a sequence of matches at two nonparallel waves minimized for both, the turns cannot continue indefinitely as graphs. The same holds in general if their reflected base values lie in a compact subset of the conjugate of the true exterior.
+Take a loop $\gamma$ in $\operatorname{int}W\setminus L$ with different winding numbers at two points of $L$. Suppose its physical access from the rim lies in $W\setminus L$, and its reflected access after the start and all reflected turns stay in the conjugate of the true exterior. The turns cannot continue indefinitely as graphs, even with only a single prescribed wave for each comparison.
 
 Indeed the physical access and loop are compact and miss $K_j$ for every sufficiently late $j$. Points of $K_j$ near the respective points of $L$ have the two different windings by Hausdorff convergence, and belong to different components by connectedness of each. All reflected accesses and turns are free for each such comparison. Apply the corollary to just one late comparison. For the two-wave version take distinct pairs with one direction varying through infinitely many values and with the same changed component. Deletions preserving both patterns still leave a one-wave match of the varying directions, as required for the collar estimate and the infinity hypothesis.
 
