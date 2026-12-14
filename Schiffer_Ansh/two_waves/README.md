@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[A single wave and every pairing of the reflected ends](one-wave-pairing-of-all-ends.md).** For any finite planar disk array, a zero arc whose projections lie on a compact analytic curve on the doubled exterior must be an original circle. Any other zero arc would have to realize every pairing of ends in exactly equal proportions on all finite unbranched covers. This applies to opposite directions as well. [Checks](check_one_wave_pairing.py).
+
 * **[One wave at the reflected infinities](one-wave-simultaneous-approach.md).** For disk arrays any common zero arc, even with one wave or two opposite waves, leads to matching complex phases to leading order on arbitrarily long reflection paths in every open angular interval on each finite cover. A second moment controls the imaginary part. The remaining shift need not be bounded by that estimate.
 
 * **[Every finite planar disk array](every-finite-disk-array.md).** At every positive frequency any two prescribed nonparallel directions identify any finite union of pairwise disjoint closed disks against arbitrary admissible sound-soft competitors. There are no exceptional choices of centers or radii. The proof uses a compact analytic curve to continue the comparison to the original infinity. [Arithmetic checks](check_every_disk_array.py).
