@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[One wave at the reflected infinities](one-wave-simultaneous-approach.md).** For disk arrays any common zero arc, even with one wave or two opposite waves, leads to matching complex phases to leading order on arbitrarily long reflection paths in every open angular interval on each finite cover. A second moment controls the imaginary part. The remaining shift need not be bounded by that estimate.
+
 * **[Every finite planar disk array](every-finite-disk-array.md).** At every positive frequency any two prescribed nonparallel directions identify any finite union of pairwise disjoint closed disks against arbitrary admissible sound-soft competitors. There are no exceptional choices of centers or radii. The proof uses a compact analytic curve to continue the comparison to the original infinity. [Arithmetic checks](check_every_disk_array.py).
 
 * **[All regular polynomial lemniscates](all-regular-polynomial-lemniscates.md).** For any nonconstant polynomial $P$ with $P'\ne0$ on $|P|=1$, the solid $D=\{z:|P(z)|\le1\}$ is determined against **every** admissible planar competitor by **every** prescribed nonparallel pair at **every** positive frequency. This gives a dense class of analytic obstacles in the $C^2$ boundary metric, with any finite number of components. [Checks](check_polynomial_lemniscates.py)
