@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[One prescribed wave for two disks](one-wave-two-disks.md).** This fills the two-disk case by placing smaller cuts along the chain of reflections. Together with the [one-disk](../scratchpad/soft-disk-angular-fibers.md) and [three-or-more-disk](one-wave-three-or-more-disks.md) proofs, the result covers any finite union of disjoint planar disks against every admissible sound-soft competitor, including with opposite incidence. [Checks](check_two_disk_cuts.py).
+
 * **[One wave for three or more planar disks](one-wave-three-or-more-disks.md).** Any prescribed direction and positive frequency identify any finite union of at least three pairwise disjoint closed disks against arbitrary admissible sound-soft competitors. The proof uses branching of the reflection tree, an equation involving the exponential phase, and a third-order comparison on the same local branch. This includes opposite pairs. The return estimate here requires at least three disks. [Checks](check_one_wave_three_disks.py).
 
 * **[A single wave and every pairing of the reflected ends](one-wave-pairing-of-all-ends.md).** For any finite planar disk array, a zero arc whose projections lie on a compact analytic curve on the doubled exterior must be an original circle. Any other zero arc would have to realize every pairing of ends in exactly equal proportions on all finite unbranched covers. This applies to opposite directions as well. [Checks](check_one_wave_pairing.py).
