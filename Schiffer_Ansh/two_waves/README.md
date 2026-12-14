@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[One wave for three or more planar disks](one-wave-three-or-more-disks.md).** Any prescribed direction and positive frequency identify any finite union of at least three pairwise disjoint closed disks against arbitrary admissible sound-soft competitors. The proof uses branching of the reflection tree, an equation involving the exponential phase, and a third-order comparison on the same local branch. This includes opposite pairs. The return estimate here requires at least three disks. [Checks](check_one_wave_three_disks.py).
+
 * **[A single wave and every pairing of the reflected ends](one-wave-pairing-of-all-ends.md).** For any finite planar disk array, a zero arc whose projections lie on a compact analytic curve on the doubled exterior must be an original circle. Any other zero arc would have to realize every pairing of ends in exactly equal proportions on all finite unbranched covers. This applies to opposite directions as well. [Checks](check_one_wave_pairing.py).
 
 * **[One wave at the reflected infinities](one-wave-simultaneous-approach.md).** For disk arrays any common zero arc, even with one wave or two opposite waves, leads to matching complex phases to leading order on arbitrarily long reflection paths in every open angular interval on each finite cover. A second moment controls the imaginary part. The remaining shift need not be bounded by that estimate.
