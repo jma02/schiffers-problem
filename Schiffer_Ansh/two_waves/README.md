@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Every finite planar disk array](every-finite-disk-array.md).** At every positive frequency any two prescribed nonparallel directions identify any finite union of pairwise disjoint closed disks against arbitrary admissible sound-soft competitors. There are no exceptional choices of centers or radii. The proof uses a compact analytic curve to continue the comparison to the original infinity. [Arithmetic checks](check_every_disk_array.py).
+
 * **[All regular polynomial lemniscates](all-regular-polynomial-lemniscates.md).** For any nonconstant polynomial $P$ with $P'\ne0$ on $|P|=1$, the solid $D=\{z:|P(z)|\le1\}$ is determined against **every** admissible planar competitor by **every** prescribed nonparallel pair at **every** positive frequency. This gives a dense class of analytic obstacles in the $C^2$ boundary metric, with any finite number of components. [Checks](check_polynomial_lemniscates.py)
 
 * **[All regular Cassini levels](cassini-ovals-two-prescribed-waves.md).** For $D=\{z:|z-b_1|\,|z-b_2|\le R^2\}$ with distinct foci and $2R\ne|b_1-b_2|$, any two prescribed nonparallel incident directions determine the true obstacle against arbitrary admissible planar competitors. Both one-component and two-component levels are included. [Exact checks](check_cassini_ovals.py)
