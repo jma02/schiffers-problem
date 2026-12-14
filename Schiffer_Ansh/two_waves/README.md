@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[All regular Cassini levels](cassini-ovals-two-prescribed-waves.md).** For $D=\{z:|z-b_1|\,|z-b_2|\le R^2\}$ with distinct foci and $2R\ne|b_1-b_2|$, any two prescribed nonparallel incident directions determine the true obstacle against arbitrary admissible planar competitors. Both one-component and two-component levels are included. [Exact checks](check_cassini_ovals.py)
+
 * **[Noncircular obstacles with a degree-two rational exterior map](rational-exterior-degree-two.md).** If the exterior is parametrized regularly and injectively by $f(z)=az+b+c/(z-p)$ on the closed unit exterior, with $ac\ne0$ and $0<|p|<1$, any two prescribed nonparallel directions distinguish it from every admissible planar sound-soft competitor. The proof uses both additional poles and derives a contradiction from two logarithmic identities. [Exact checks](check_rational_degree_two.py)
 
 * **[Any prescribed radii, including congruent disks](prescribed-radii-and-separated-disk-arrays.md).** For fixed radii, a dense class of planar center configurations is identified against every admissible rival by every nonparallel pair at every positive frequency. Outside finitely many geometric exclusions, dilating the center configuration sufficiently far guarantees identification for **all** larger dilations. [Direct series checks](check_fixed_radii.py)
