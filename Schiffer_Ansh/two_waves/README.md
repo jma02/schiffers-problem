@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Fixed inner components and reflection of the outer wall](fixed-components-and-reflection-of-the-wall.md).** For every analytic planar Jordan domain there is an inner collar, independent of frequency, in which no smaller obstacle can be wholly confined and give the same one-wave pattern as that domain. With common exterior obstacles the exterior part must already give the pattern. Partial access to the inner components imposes the multiplicity bounds (2)–(3) for two waves. Includes a noncircular example and [checks](check_reflection_winding.py).
+
 * **[Shrinking disks at singular zeros](shrinking-disks-at-singular-zeros.md).** For one plane-wave total field, a bounded number of disks shrinking to a point of a curved limiting zero arc prevents persistence of that arc, even when every limiting gradient vanishes. The radii and separations may have unrelated rates. A covering condition also includes many clusters with unbounded component count. [Checks](check_singular_cluster.py)
 
 * **[No contact anywhere along a regular zero arc](no-contact-along-a-regular-zero-arc.md).** The previous derivative condition can be dropped entirely on a regular arc. Under local field convergence through the wall, the closest point of approaching sound-soft components must have all limiting gradients zero. This applies to the real and imaginary parts of a single plane-wave total field. [Checks](check_regular_contact.py)
