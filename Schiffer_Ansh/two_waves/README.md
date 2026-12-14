@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Weak common obstacles at every fixed exterior radius](weak-obstacles-at-every-exterior-radius.md).** In the calibrated examples a nonempty common collection of vanishing capacity in any fixed compact region outside the outer circle precludes an exact match. This includes the transition at $b^2/a$ and permits arbitrary component counts. A local comparison of the gradients lets the proof continue through contact with the inner wall. [Interval checks](check_exterior_radii.py)
+
 * **[First contact at growing distances](first-contact-at-growing-distances.md).** For the calibrated examples, let the nearest common addition move to radius $r\to\infty$, with the farthest at $r_+\le R/4$. For sufficiently large $D$, a capacity $t$ with $\sqrt{1+\min(r_+,M)}\,t\le e^{-D\min(r,M)}$ cannot give an exact two-wave match. This includes $r=o(M)$ and places no bound on the number of added components. [Checks](check_moving_contact.py)
 
 * **[Perturbations on a growing disk](perturbations-on-a-growing-disk.md).** The first missing angular order of the calibrated examples still prevents two full matches after arbitrary input errors of size $e^{-DM}$ on any fixed positive multiple of the disk of radius $M$, for sufficiently large $D$. This rules out adding common obstacles of sufficiently small exponential capacity anywhere from radius $dM$ to $R/4$, for every fixed $d>0$. [Interval checks](check_growing_disk.py)
