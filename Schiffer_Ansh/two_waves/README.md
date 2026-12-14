@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Any number of disks outside explicit algebraic exceptions](arbitrary-disk-count-algebraic-exceptions.md).** For each finite disk count, a dense class of planar arrays is determined against arbitrary sound-soft competitors by **every** pair of nonparallel directions at **every** positive wavenumber. The conditions are independent of the measurements. Even within the images of any fixed array under inversions and similarities there are identifying arrays arbitrarily close to the original. [Exact algebra checks](check_disk_cycle_exceptions.py)
+
 * **[Two prescribed nonparallel directions distinguish two disks against arbitrary competitors](two-disks-against-arbitrary-competitors.md).** If the true planar obstacle consists of two disjoint disks, the two full patterns determine it against every admissible sound-soft rival. The directions are fixed before the measurements and the radii may agree. No phase or size restriction is needed. The proof forces a comparison near reflected images of infinity and excludes all pairings except an original circle. [Exact algebra checks](check_two_disks_arbitrary.py)
 
 * **[Any number of disks together with components without analytic arcs](disk-arrays-with-nowhere-analytic-components.md).** A single prescribed wave distinguishes a planar obstacle made of any finite number of disks and at least one other component, provided every nondisk component has no real analytic open boundary arc. The competitor is unrestricted within the admissible class. This extends the one-disk result below. [Exact algebra checks](check_many_disks_and_rough.py)
