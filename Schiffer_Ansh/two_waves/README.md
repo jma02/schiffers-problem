@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Only finitely many limiting directions](finitely-many-limiting-directions.md).** Fix any planar sound-soft obstacle and any positive frequency. The directions at which a different obstacle can match one wave have only finitely many accumulation points. The same holds for the ordered pairs at which one competitor matches both waves, even counting diagonal limits. Except for finitely many relative rotations of the directions, only finitely many rotations of a pair can fail. Competitors may have arbitrarily many components.
+
 * **[Partial circular arcs on planar walls](partial-circular-walls.md).** Suppose the only analytic parts of the wall are finitely many arcs of a single circle whose center is inside the material. One prescribed wave suffices, even if the whole disk is not contained in the obstacle. The proof covers several supporting circles under a condition on repeated reflections. [Checks](check_partial_circular_walls.py).
 
 * **[Straight segments and nonanalytic walls](straight-segments-and-nonanalytic-walls.md).** A single prescribed wave identifies a planar sound-soft obstacle if its boundary consists of finitely many disjoint straight segments and a remainder with no analytic open arc. The segments can be inside indentations and need not be parallel. The competitor is arbitrary. [Checks](check_straight_segments.py).
