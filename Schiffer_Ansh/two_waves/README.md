@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[How many components must a complete ring have?](component-count-on-a-complete-ring.md)** For the calibrated distant arrays, allow extra common obstacles of total capacity $t\to0$ at any rate. If each meets the same fixed circle and the two reference radial fields do not vanish together there, matching two prescribed waves requires at least $c/t$ extra components, each of diameter at most $C\exp(-c/t^2)$. A bound in terms of the radial width holds as well. [Checks](check_ring_count.py)
+
 * **[Added obstacles around a complete ring](weak-obstacles-around-a-complete-ring.md).** In the calibrated two-plane-wave examples the sharp lower bound on the second error survives common obstacles at any fixed ring radius $r>L$ if their capacity $t$ and radial width $\delta$ satisfy $t^2+t\delta\le\exp(-M\log M-C_*M)$. No angular gap or bound on the number of components is required. [Interval checks at a singular leading matrix](check_complete_ring.py)
 
 * **[Adding weak obstacles to two calibrated plane waves](adding-weak-obstacles-to-two-calibrated-waves.md).** For the distant arrays attaining the sharp error exponent, add any number of common obstacles approaching the indicated branching curves or incomplete rings at nonvanishing radii. Their total capacity may tend to zero at any rate. Even after moving both central walls, exact agreement of the first full pattern forces the second error to be at least $\exp(-2M\log M-CM)$. Above the stated scale the added capacity itself gives a lower bound. [Interval checks](check_weak_additions.py)
