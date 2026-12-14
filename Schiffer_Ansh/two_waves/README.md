@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Mixtures near a rough limiting set](mixtures-near-a-rough-limit.md).** Competitors matching any mixtures cannot accumulate at a compact set with connected complement under the two distance conditions, connected access for each competitor with the limit, and a volume bound on the fluid left inside. The limit may be a thin screen or have a boundary of positive volume. Common fluid pockets between different competitors are allowed. [Checks](check_rough_mixtures.py)
+
 * **[Finitely many matches over all mixtures, allowing crossing walls](mixtures-with-crossing-walls.md).** Fix any reference obstacle and two prescribed directions in any dimension. Only finitely many convex competitors can match any linear combination of the two incident waves as the relative amplitude and phase vary. The same holds for arbitrary families in which each three competitors have connected common exterior, with no bound on the number of components. This permits isolated matches for both waves. [Checks](check_crossing_mixtures.py)
 
 * **[Which poles can be reached from the fluid?](pole-orbits-of-the-gap-map.md)** A finite exterior pole of the planar gap map rules out a match if it is reachable and dominates the orders paired by reflections in the two rims. When infinity is regular, testing all exterior poles removes the path requirement. The result includes arbitrary orders on separate rays and allows infinitely many inner poles with dense reflections. [Checks](check_pole_orbits.py)
