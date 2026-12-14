@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[First contact with weak obstacles](first-contact-with-weak-obstacles.md).** This removes the ring, count and decay-rate restrictions for exact agreement in the calibrated examples. A nonempty collection of common obstacles of vanishing capacity anywhere in a fixed bounded region sufficiently far outside the central pair prevents an exact two-wave match, even with both central walls free to change near the reference circles. More generally it suffices that the nearest limiting radius exceeds $b^2/a$ and the two reference fields do not vanish together there. [Checks](check_first_contact.py)
+
 * **[How many components must a complete ring have?](component-count-on-a-complete-ring.md)** For the calibrated distant arrays, allow extra common obstacles of total capacity $t\to0$ at any rate. If each meets the same fixed circle and the two reference radial fields do not vanish together there, matching two prescribed waves requires at least $c/t$ extra components, each of diameter at most $C\exp(-c/t^2)$. A bound in terms of the radial width holds as well. [Checks](check_ring_count.py)
 
 * **[Added obstacles around a complete ring](weak-obstacles-around-a-complete-ring.md).** In the calibrated two-plane-wave examples the sharp lower bound on the second error survives common obstacles at any fixed ring radius $r>L$ if their capacity $t$ and radial width $\delta$ satisfy $t^2+t\delta\le\exp(-M\log M-C_*M)$. No angular gap or bound on the number of components is required. [Interval checks at a singular leading matrix](check_complete_ring.py)
