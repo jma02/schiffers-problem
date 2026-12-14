@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Exceptional directions and closed paths](exceptional-directions-and-closed-paths.md).** At fixed $k$ there are only finitely many exceptional directions in the plane if each real analytic component has a nontrivial entire equation in the two coordinates. For general walls, infinitely many directions changing one component force a winding identity for every minimal comparison. For two nonparallel waves it prevents repeated continuation around loops separating inner components while the reflected path stays in the true exterior.
+
 * **[Very slow convergence at the outer circle](simultaneous-edges-by-weighted-paths.md).** For strictly nested planar walls, an integrable bound on the outer derivative in logarithmic depth forces paired continuation if even one wave matches. No inner growth bound is needed. The path estimate works at every sufficiently large scale. The example has a boundary error of order $1/\log\log(1/h)$. [Checks](check_weighted_paths.py).
 
 * **[Short detours at simultaneous singularities](simultaneous-edges-by-short-detours.md).** For strictly nested planar walls the outer edge of the gap map can have modulus of continuity $o(1/\log(1/h))$, with no inner growth bound. Even one matching wave then forces continuation through paired arcs, excluding a natural boundary on either circle. Includes every Dini modulus and an example beyond them. [Checks](check_short_detours.py).
