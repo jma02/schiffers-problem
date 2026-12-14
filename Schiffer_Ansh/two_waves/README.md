@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[No contact anywhere along a regular zero arc](no-contact-along-a-regular-zero-arc.md).** The previous derivative condition can be dropped entirely on a regular arc. Under local field convergence through the wall, the closest point of approaching sound-soft components must have all limiting gradients zero. This applies to the real and imaginary parts of a single plane-wave total field. [Checks](check_regular_contact.py)
+
 * **[When components approach a zero wall](when-components-approach-a-zero-wall.md).** Near a regular planar zero arc the changing direction of the normal derivatives excludes contact by added obstacles under local field convergence. For the calibrated examples this removes the minimum gap in the bounded-radius result. A nonempty common collection of vanishing capacity in a fixed bounded set cannot give exact agreement even if it approaches the larger wall arbitrarily closely. [Checks](check_wall_gap.py)
 
 * **[Weak common obstacles at every fixed exterior radius](weak-obstacles-at-every-exterior-radius.md).** In the calibrated examples a nonempty common collection of vanishing capacity in any fixed compact region outside the outer circle precludes an exact match. This includes the transition at $b^2/a$ and permits arbitrary component counts. A local comparison of the gradients lets the proof continue through contact with the inner wall. [Interval checks](check_exterior_radii.py)
