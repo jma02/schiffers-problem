@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Any number of disks together with components without analytic arcs](disk-arrays-with-nowhere-analytic-components.md).** A single prescribed wave distinguishes a planar obstacle made of any finite number of disks and at least one other component, provided every nondisk component has no real analytic open boundary arc. The competitor is unrestricted within the admissible class. This extends the one-disk result below. [Exact algebra checks](check_many_disks_and_rough.py)
+
 * **[One disk together with other components having no analytic boundary arc](one-disk-and-rough-components.md).** In the plane a disk accompanied by arbitrarily many such components is determined against every admissible competitor by either prescribed wave alone. The proof continues through the circle, controls the effect of repeated loops in different orders and rules out replacing the disk by smaller components. [Exact algebra checks](check_disk_and_rough.py)
 
 * **[Two waves up to rough walls](two-waves-up-to-rough-walls.md).** For any planar sound-soft obstacle with $C^2$ boundary and two fixed nonparallel incident directions, every continued common zero curve stays bounded in the exterior product, even when a coordinate approaches a nonanalytic wall. The count of possible partners at any fixed clearance is uniform up to the opposite wall. The argument handles all continuations and arbitrary numbers of components. [Checks](check_rough_wall_bounds.py)
