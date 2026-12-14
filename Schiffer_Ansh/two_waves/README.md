@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[When components approach a zero wall](when-components-approach-a-zero-wall.md).** Near a regular planar zero arc the changing direction of the normal derivatives excludes contact by added obstacles under local field convergence. For the calibrated examples this removes the minimum gap in the bounded-radius result. A nonempty common collection of vanishing capacity in a fixed bounded set cannot give exact agreement even if it approaches the larger wall arbitrarily closely. [Checks](check_wall_gap.py)
+
 * **[Weak common obstacles at every fixed exterior radius](weak-obstacles-at-every-exterior-radius.md).** In the calibrated examples a nonempty common collection of vanishing capacity in any fixed compact region outside the outer circle precludes an exact match. This includes the transition at $b^2/a$ and permits arbitrary component counts. A local comparison of the gradients lets the proof continue through contact with the inner wall. [Interval checks](check_exterior_radii.py)
 
 * **[First contact at growing distances](first-contact-at-growing-distances.md).** For the calibrated examples, let the nearest common addition move to radius $r\to\infty$, with the farthest at $r_+\le R/4$. For sufficiently large $D$, a capacity $t$ with $\sqrt{1+\min(r_+,M)}\,t\le e^{-D\min(r,M)}$ cannot give an exact two-wave match. This includes $r=o(M)$ and places no bound on the number of added components. [Checks](check_moving_contact.py)
