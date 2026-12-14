@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Two prescribed nonparallel directions distinguish two disks against arbitrary competitors](two-disks-against-arbitrary-competitors.md).** If the true planar obstacle consists of two disjoint disks, the two full patterns determine it against every admissible sound-soft rival. The directions are fixed before the measurements and the radii may agree. No phase or size restriction is needed. The proof forces a comparison near reflected images of infinity and excludes all pairings except an original circle. [Exact algebra checks](check_two_disks_arbitrary.py)
+
 * **[Any number of disks together with components without analytic arcs](disk-arrays-with-nowhere-analytic-components.md).** A single prescribed wave distinguishes a planar obstacle made of any finite number of disks and at least one other component, provided every nondisk component has no real analytic open boundary arc. The competitor is unrestricted within the admissible class. This extends the one-disk result below. [Exact algebra checks](check_many_disks_and_rough.py)
 
 * **[One disk together with other components having no analytic boundary arc](one-disk-and-rough-components.md).** In the plane a disk accompanied by arbitrarily many such components is determined against every admissible competitor by either prescribed wave alone. The proof continues through the circle, controls the effect of repeated loops in different orders and rules out replacing the disk by smaller components. [Exact algebra checks](check_disk_and_rough.py)
