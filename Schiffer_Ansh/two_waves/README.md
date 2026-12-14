@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Which poles can be reached from the fluid?](pole-orbits-of-the-gap-map.md)** A finite exterior pole of the planar gap map rules out a match if it is reachable and dominates the orders paired by reflections in the two rims. When infinity is regular, testing all exterior poles removes the path requirement. The result includes arbitrary orders on separate rays and allows infinitely many inner poles with dense reflections. [Checks](check_pole_orbits.py)
+
 * **[Two poles on a path through the gap](two-poles-on-a-path-through-the-gap.md).** For nested planar walls with a gap map continuing along the stated path, a single prescribed wave suffices when the outward end reaches infinity and both ends have convergent Laurent expansions after finite root substitutions. The orders can be arbitrary. Common obstacles need only avoid the outward path, and the map may fold elsewhere. [Checks](check_two_poles_path.py)
 
 * **[Simultaneous singularities with infinite outer area](simultaneous-edges-with-infinite-area.md).** In the planar gap-map result below, the outer integral bound can be replaced by a continuity estimate weaker than every positive Hölder exponent. The inner growth is still unrestricted. An example has natural boundaries on both sides and infinite outer area. [Checks](check_common_scales.py)
