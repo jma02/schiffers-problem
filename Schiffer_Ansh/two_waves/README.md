@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Finite partner counts at a simple remote zero](finite-partners-at-a-simple-remote-zero.md).** The comparison of vanishing orders in the earlier tangency test can be dropped for counting partners. Over compact sets of fixed coordinates, an unbounded count now requires every remote derivative to vanish at the same limiting wall contact. The proof treats double roots and infinite-order tangency and applies to one or two prescribed waves, including opposite directions. [Checks](check_simple_remote_zero.py).
+
 * **[Tangency at the original wall point](tangency-at-the-wall.md).** For planar sound-soft fields, a comparison of vanishing orders at a physical wall and a second zero forces analytic continuation at a tangency. An unbounded number of partners over a compact free region requires a zero remote derivative or degeneracy of the physical normal derivatives there. Includes a test with four real rows for two prescribed waves, even opposite ones. [Checks](check_wall_tangency.py).
 
 * **[One wave up to arbitrary planar walls](one-wave-up-to-rough-walls.md).** For every planar sound-soft obstacle with $C^2$ boundary, the continued joint zero curves of a single total field and its physical conjugate are bounded over all determinations. The other coordinate can approach a nonanalytic wall. This includes opposite prescribed directions. The proof uses a quadratic phase estimate in a strip and the mixed derivative equation. [Checks](check_one_wave_rough_bounds.py).
