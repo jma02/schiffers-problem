@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Perturbations on a growing disk](perturbations-on-a-growing-disk.md).** The first missing angular order of the calibrated examples still prevents two full matches after arbitrary input errors of size $e^{-DM}$ on any fixed positive multiple of the disk of radius $M$, for sufficiently large $D$. This rules out adding common obstacles of sufficiently small exponential capacity anywhere from radius $dM$ to $R/4$, for every fixed $d>0$. [Interval checks](check_growing_disk.py)
+
 * **[First contact with weak obstacles](first-contact-with-weak-obstacles.md).** This removes the ring, count and decay-rate restrictions for exact agreement in the calibrated examples. A nonempty collection of common obstacles of vanishing capacity anywhere in a fixed bounded region sufficiently far outside the central pair prevents an exact two-wave match, even with both central walls free to change near the reference circles. More generally it suffices that the nearest limiting radius exceeds $b^2/a$ and the two reference fields do not vanish together there. [Checks](check_first_contact.py)
 
 * **[How many components must a complete ring have?](component-count-on-a-complete-ring.md)** For the calibrated distant arrays, allow extra common obstacles of total capacity $t\to0$ at any rate. If each meets the same fixed circle and the two reference radial fields do not vanish together there, matching two prescribed waves requires at least $c/t$ extra components, each of diameter at most $C\exp(-c/t^2)$. A bound in terms of the radial width holds as well. [Checks](check_ring_count.py)
