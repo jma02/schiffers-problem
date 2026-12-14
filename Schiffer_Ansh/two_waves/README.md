@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[A local finite test for the whole second pattern](local-test-for-the-second-pattern.md).** In the nested families below the first $m$ samples can determine both walls and all unknown auxiliary disks. A further $2m+2$ receivers can then test equality of the entire second pattern for every second direction at once. Under the stated simple-zero and independence conditions this holds on a $C^2$ neighborhood among first-pattern matches. The count need not be uniform across neighborhoods. [Checks](check_local_receivers.py)
+
 * **[Finite data for nested matches](finite-data-for-nested-matches.md).** Fix the first plane wave. For planar analytic nested matches with a second accessible zero at each inner point, countably many families suffice. Within each family, finitely many samples of the first pattern and the common disk parameters control both walls in $C^2$. One second illumination chosen in advance distinguishes all these pairs, using an absolutely summable series of plane waves in any open arc. This leaves the requirement of a single second direction. [Checks](check_nested_comparison.py)
 
 * **[Arithmetic at every crossing angle between circular arcs](arithmetic-of-two-circular-arcs.md).** Matching even one plane wave forces both scaled radii $kR_1,kR_2$ and the scaled distance $kL$ between the two circle intersections to be algebraic. At angle $p\pi/q$ in lowest terms, $kL$ also has a strictly positive lower bound depending only on $q$. The argument works for unbounded denominators. [Checks](check_circular_arithmetic.py)
