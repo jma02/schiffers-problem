@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[All regular polynomial lemniscates](all-regular-polynomial-lemniscates.md).** For any nonconstant polynomial $P$ with $P'\ne0$ on $|P|=1$, the solid $D=\{z:|P(z)|\le1\}$ is determined against **every** admissible planar competitor by **every** prescribed nonparallel pair at **every** positive frequency. This gives a dense class of analytic obstacles in the $C^2$ boundary metric, with any finite number of components. [Checks](check_polynomial_lemniscates.py)
+
 * **[All regular Cassini levels](cassini-ovals-two-prescribed-waves.md).** For $D=\{z:|z-b_1|\,|z-b_2|\le R^2\}$ with distinct foci and $2R\ne|b_1-b_2|$, any two prescribed nonparallel incident directions determine the true obstacle against arbitrary admissible planar competitors. Both one-component and two-component levels are included. [Exact checks](check_cassini_ovals.py)
 
 * **[Noncircular obstacles with a degree-two rational exterior map](rational-exterior-degree-two.md).** If the exterior is parametrized regularly and injectively by $f(z)=az+b+c/(z-p)$ on the closed unit exterior, with $ac\ne0$ and $0<|p|<1$, any two prescribed nonparallel directions distinguish it from every admissible planar sound-soft competitor. The proof uses both additional poles and derives a contradiction from two logarithmic identities. [Exact checks](check_rational_degree_two.py)
