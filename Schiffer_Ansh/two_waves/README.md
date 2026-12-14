@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Disk arrays against natural boundaries](disk-arrays-against-natural-boundaries.md).** A single prescribed wave distinguishes any planar disk array from a rival exposing an arc of a Jordan wall whose interior conformal map has a natural boundary on a larger circle. The map may fold or grow without bound beyond the physical wall. Includes explicit examples, even with all derivatives continuous at the larger circle. [Checks](check_disk_natural_boundary.py)
+
 * **[Multiple zeros of the Schwarzian](multiple-zeros-of-the-schwarzian.md).** For disk arrays the neighborhood free of centers holds already for one wave. In the full reflection chart all reached marks must be at least double zeros of the Schwarzian derivative, and at least triple zeros for two nonparallel waves. [Checks](check_schwarzian_orders.py)
 
 * **[Two directions at a disk center](two-directions-at-a-disk-center.md).** For two nonparallel directions, any common noncircular analytic zero wall of a disk array has a neighborhood free of disk centers, depending on the wall alone. At each isolated reflected center reached in a regular chart the Schwarzian derivative must vanish. Includes all common exterior disks, even when reflected images overlap. [Checks](check_disk_reflection_jet.py)
