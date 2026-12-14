@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Straight segments and nonanalytic walls](straight-segments-and-nonanalytic-walls.md).** A single prescribed wave identifies a planar sound-soft obstacle if its boundary consists of finitely many disjoint straight segments and a remainder with no analytic open arc. The segments can be inside indentations and need not be parallel. The competitor is arbitrary. [Checks](check_straight_segments.py).
+
 * **[A three-dimensional volume bound](three-dimensional-volume-from-two-waves.md).** For arbitrary sound-soft obstacles in three dimensions, matching any two distinct prescribed waves forces every nonempty connected region of disagreement to have volume greater than 2.035 times the volume of the ball of radius $\pi/k$. The argument includes opposite directions and makes no regularity assumption on the region of disagreement. [Exact arithmetic](check_three_dimensional_volume.py).
 
 * **[One prescribed wave for two disks](one-wave-two-disks.md).** This fills the two-disk case by placing smaller cuts along the chain of reflections. Together with the [one-disk](../scratchpad/soft-disk-angular-fibers.md) and [three-or-more-disk](one-wave-three-or-more-disks.md) proofs, the result covers any finite union of disjoint planar disks against every admissible sound-soft competitor, including with opposite incidence. [Checks](check_two_disk_cuts.py).
