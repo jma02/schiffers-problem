@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Two waves up to rough walls](two-waves-up-to-rough-walls.md).** For any planar sound-soft obstacle with $C^2$ boundary and two fixed nonparallel incident directions, every continued common zero curve stays bounded in the exterior product, even when a coordinate approaches a nonanalytic wall. The count of possible partners at any fixed clearance is uniform up to the opposite wall. The argument handles all continuations and arbitrary numbers of components. [Checks](check_rough_wall_bounds.py)
+
 * **[Eliminating all component windings](eliminating-all-component-windings.md).** For any analytic planar obstacle, even with many components, the two complex coordinates of a continued zero wall stay bounded in the exterior product. Fixing either leaves only a uniformly bounded number of possible values for the other, counting all continuations together. One prescribed wave suffices. The proof also treats arbitrary smooth obstacles away from the boundary, gives an irrational-power example and removes the connected-wall assumption in the higher-dimensional projection bound. [Checks](check_component_windings.py)
 
 * **[Disk arrays and totally disconnected singularities](disk-arrays-and-totally-disconnected-singularities.md).** One prescribed wave identifies any finite planar disk array against all analytic rivals whose wall reflections extend single-valuedly and meromorphically into their interiors off compact totally disconnected sets. The sets need not be countable or have zero length. Includes a local rigidity result, a Cantor set example and [exact checks of the rescalings](check_disk_rescalings.py).
