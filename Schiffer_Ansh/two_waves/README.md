@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Two directions at a disk center](two-directions-at-a-disk-center.md).** For two nonparallel directions, any common noncircular analytic zero wall of a disk array has a neighborhood free of disk centers, depending on the wall alone. At each isolated reflected center reached in a regular chart the Schwarzian derivative must vanish. Includes all common exterior disks, even when reflected images overlap. [Checks](check_disk_reflection_jet.py)
+
 * **[Fixed inner components and reflection of the outer wall](fixed-components-and-reflection-of-the-wall.md).** For every analytic planar Jordan domain there is an inner collar, independent of frequency, in which no smaller obstacle can be wholly confined and give the same one-wave pattern as that domain. With common exterior obstacles the exterior part must already give the pattern. Partial access to the inner components imposes the multiplicity bounds (2)–(3) for two waves. Includes a noncircular example and [checks](check_reflection_winding.py).
 
 * **[Shrinking disks at singular zeros](shrinking-disks-at-singular-zeros.md).** For one plane-wave total field, a bounded number of disks shrinking to a point of a curved limiting zero arc prevents persistence of that arc, even when every limiting gradient vanishes. The radii and separations may have unrelated rates. A covering condition also includes many clusters with unbounded component count. [Checks](check_singular_cluster.py)
