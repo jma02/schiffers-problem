@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Adding weak obstacles to two calibrated plane waves](adding-weak-obstacles-to-two-calibrated-waves.md).** For the distant arrays attaining the sharp error exponent, add any number of common obstacles approaching the indicated branching curves or incomplete rings at nonvanishing radii. Their total capacity may tend to zero at any rate. Even after moving both central walls, exact agreement of the first full pattern forces the second error to be at least $\exp(-2M\log M-CM)$. Above the stated scale the added capacity itself gives a lower bound. [Interval checks](check_weak_additions.py)
+
 * **[Weak sources on branching curves](weak-sources-on-branching-curves.md).** Near the circular pair of orders 1 and 20, the simultaneous wall equations exclude arbitrary finite source measures on the stated trees of curves. A source segment and its enlarged copy can overlap along a whole branch. This extends the small-capacity interpolation exclusion beyond incomplete rings. [Checks](check_branching_sources.py)
 
 * **[A local finite test for the whole second pattern](local-test-for-the-second-pattern.md).** In the nested families below the first $m$ samples can determine both walls and all unknown auxiliary disks. A further $2m+2$ receivers can then test equality of the entire second pattern for every second direction at once. Under the stated simple-zero and independence conditions this holds on a $C^2$ neighborhood among first-pattern matches. The count need not be uniform across neighborhoods. [Checks](check_local_receivers.py)
