@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Four real equations at a limiting pair](four-real-equations-at-a-limiting-pair.md).** For every possible limit of distinct exceptional pairs, a matrix formed from the true planar fields must have rank at most two. The argument includes opposite directions and directions converging to each other. [Algebra checks](check_limiting_pair_rank.py).
+
 * **[Only finitely many limiting directions](finitely-many-limiting-directions.md).** Fix any planar sound-soft obstacle and any positive frequency. The directions at which a different obstacle can match one wave have only finitely many accumulation points. The same holds for the ordered pairs at which one competitor matches both waves, even counting diagonal limits. Except for finitely many relative rotations of the directions, only finitely many rotations of a pair can fail. Competitors may have arbitrarily many components.
 
 * **[Partial circular arcs on planar walls](partial-circular-walls.md).** Suppose the only analytic parts of the wall are finitely many arcs of a single circle whose center is inside the material. One prescribed wave suffices, even if the whole disk is not contained in the obstacle. The proof covers several supporting circles under a condition on repeated reflections. [Checks](check_partial_circular_walls.py).
