@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Noncircular obstacles with a degree-two rational exterior map](rational-exterior-degree-two.md).** If the exterior is parametrized regularly and injectively by $f(z)=az+b+c/(z-p)$ on the closed unit exterior, with $ac\ne0$ and $0<|p|<1$, any two prescribed nonparallel directions distinguish it from every admissible planar sound-soft competitor. The proof uses both additional poles and derives a contradiction from two logarithmic identities. [Exact checks](check_rational_degree_two.py)
+
 * **[Any prescribed radii, including congruent disks](prescribed-radii-and-separated-disk-arrays.md).** For fixed radii, a dense class of planar center configurations is identified against every admissible rival by every nonparallel pair at every positive frequency. Outside finitely many geometric exclusions, dilating the center configuration sufficiently far guarantees identification for **all** larger dilations. [Direct series checks](check_fixed_radii.py)
 
 * **[Any number of disks outside explicit algebraic exceptions](arbitrary-disk-count-algebraic-exceptions.md).** For each finite disk count, a dense class of planar arrays is determined against arbitrary sound-soft competitors by **every** pair of nonparallel directions at **every** positive wavenumber. The conditions are independent of the measurements. Even within the images of any fixed array under inversions and similarities there are identifying arrays arbitrarily close to the original. [Exact algebra checks](check_disk_cycle_exceptions.py)
