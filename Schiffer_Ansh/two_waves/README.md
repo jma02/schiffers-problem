@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[A polynomial test at every planar crossing angle](polynomial-test-at-any-crossing.md).** At an exposed crossing of angle $p\pi/q$, the order to which the two local reflections compose to a rotation of finite order bounds the number of matching directions, independently of frequency. For $q\le8$, agreement for two waves forces the listed Taylor identities. A sharper test at fixed frequency gives a polynomial in the vanishing order. [Checks](check_crossing_polynomial.py)
+
 * **[Mixtures near a rough limiting set](mixtures-near-a-rough-limit.md).** Competitors matching any mixtures cannot accumulate at a compact set with connected complement under the two distance conditions, connected access for each competitor with the limit, and a volume bound on the fluid left inside. The limit may be a thin screen or have a boundary of positive volume. Common fluid pockets between different competitors are allowed. [Checks](check_rough_mixtures.py)
 
 * **[Finitely many matches over all mixtures, allowing crossing walls](mixtures-with-crossing-walls.md).** Fix any reference obstacle and two prescribed directions in any dimension. Only finitely many convex competitors can match any linear combination of the two incident waves as the relative amplitude and phase vary. The same holds for arbitrary families in which each three competitors have connected common exterior, with no bound on the number of components. This permits isolated matches for both waves. [Checks](check_crossing_mixtures.py)
