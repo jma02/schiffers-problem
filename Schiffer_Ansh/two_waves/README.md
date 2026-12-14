@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Short detours at simultaneous singularities](simultaneous-edges-by-short-detours.md).** For strictly nested planar walls the outer edge of the gap map can have modulus of continuity $o(1/\log(1/h))$, with no inner growth bound. Even one matching wave then forces continuation through paired arcs, excluding a natural boundary on either circle. Includes every Dini modulus and an example beyond them. [Checks](check_short_detours.py).
+
 * **[Four real equations at a limiting pair](four-real-equations-at-a-limiting-pair.md).** For every possible limit of distinct exceptional pairs, a matrix formed from the true planar fields must have rank at most two. The argument includes opposite directions and directions converging to each other. [Algebra checks](check_limiting_pair_rank.py).
 
 * **[Only finitely many limiting directions](finitely-many-limiting-directions.md).** Fix any planar sound-soft obstacle and any positive frequency. The directions at which a different obstacle can match one wave have only finitely many accumulation points. The same holds for the ordered pairs at which one competitor matches both waves, even counting diagonal limits. Except for finitely many relative rotations of the directions, only finitely many rotations of a pair can fail. Competitors may have arbitrarily many components.
