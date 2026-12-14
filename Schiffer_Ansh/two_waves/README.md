@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Finitely many matches over all mixtures, allowing crossing walls](mixtures-with-crossing-walls.md).** Fix any reference obstacle and two prescribed directions in any dimension. Only finitely many convex competitors can match any linear combination of the two incident waves as the relative amplitude and phase vary. The same holds for arbitrary families in which each three competitors have connected common exterior, with no bound on the number of components. This permits isolated matches for both waves. [Checks](check_crossing_mixtures.py)
+
 * **[Which poles can be reached from the fluid?](pole-orbits-of-the-gap-map.md)** A finite exterior pole of the planar gap map rules out a match if it is reachable and dominates the orders paired by reflections in the two rims. When infinity is regular, testing all exterior poles removes the path requirement. The result includes arbitrary orders on separate rays and allows infinitely many inner poles with dense reflections. [Checks](check_pole_orbits.py)
 
 * **[Two poles on a path through the gap](two-poles-on-a-path-through-the-gap.md).** For nested planar walls with a gap map continuing along the stated path, a single prescribed wave suffices when the outward end reaches infinity and both ends have convergent Laurent expansions after finite root substitutions. The orders can be arbitrary. Common obstacles need only avoid the outward path, and the map may fold elsewhere. [Checks](check_two_poles_path.py)
