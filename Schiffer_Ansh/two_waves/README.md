@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Added obstacles around a complete ring](weak-obstacles-around-a-complete-ring.md).** In the calibrated two-plane-wave examples the sharp lower bound on the second error survives common obstacles at any fixed ring radius $r>L$ if their capacity $t$ and radial width $\delta$ satisfy $t^2+t\delta\le\exp(-M\log M-C_*M)$. No angular gap or bound on the number of components is required. [Interval checks at a singular leading matrix](check_complete_ring.py)
+
 * **[Adding weak obstacles to two calibrated plane waves](adding-weak-obstacles-to-two-calibrated-waves.md).** For the distant arrays attaining the sharp error exponent, add any number of common obstacles approaching the indicated branching curves or incomplete rings at nonvanishing radii. Their total capacity may tend to zero at any rate. Even after moving both central walls, exact agreement of the first full pattern forces the second error to be at least $\exp(-2M\log M-CM)$. Above the stated scale the added capacity itself gives a lower bound. [Interval checks](check_weak_additions.py)
 
 * **[Weak sources on branching curves](weak-sources-on-branching-curves.md).** Near the circular pair of orders 1 and 20, the simultaneous wall equations exclude arbitrary finite source measures on the stated trees of curves. A source segment and its enlarged copy can overlap along a whole branch. This extends the small-capacity interpolation exclusion beyond incomplete rings. [Checks](check_branching_sources.py)
