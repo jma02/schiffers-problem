@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Crossing circular arcs](circular-arcs-at-a-crossing.md).** If two planar walls cross on the frontier of the unbounded common exterior and are locally circular, any two prescribed waves distinguish them at every frequency for angles $p\pi/q$ in lowest terms with $2\le q\le10$. A single wave suffices through $q=6$. For $3\le q\le10$ one arc may instead be straight. [Exact arithmetic proof](check_circular_crossing.py)
+
 * **[A polynomial test at every planar crossing angle](polynomial-test-at-any-crossing.md).** At an exposed crossing of angle $p\pi/q$, the order to which the two local reflections compose to a rotation of finite order bounds the number of matching directions, independently of frequency. For $q\le8$, agreement for two waves forces the listed Taylor identities. A sharper test at fixed frequency gives a polynomial in the vanishing order. [Checks](check_crossing_polynomial.py)
 
 * **[Mixtures near a rough limiting set](mixtures-near-a-rough-limit.md).** Competitors matching any mixtures cannot accumulate at a compact set with connected complement under the two distance conditions, connected access for each competitor with the limit, and a volume bound on the fluid left inside. The limit may be a thin screen or have a boundary of positive volume. Common fluid pockets between different competitors are allowed. [Checks](check_rough_mixtures.py)
