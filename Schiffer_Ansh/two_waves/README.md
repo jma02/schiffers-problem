@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Eliminating all component windings](eliminating-all-component-windings.md).** For any analytic planar obstacle, even with many components, the two complex coordinates of a continued zero wall stay bounded in the exterior product. Fixing either leaves only a uniformly bounded number of possible values for the other, counting all continuations together. One prescribed wave suffices. The proof also treats arbitrary smooth obstacles away from the boundary, gives an irrational-power example and removes the connected-wall assumption in the higher-dimensional projection bound. [Checks](check_component_windings.py)
+
 * **[Disk arrays and totally disconnected singularities](disk-arrays-and-totally-disconnected-singularities.md).** One prescribed wave identifies any finite planar disk array against all analytic rivals whose wall reflections extend single-valuedly and meromorphically into their interiors off compact totally disconnected sets. The sets need not be countable or have zero length. Includes a local rigidity result, a Cantor set example and [exact checks of the rescalings](check_disk_rescalings.py).
 
 * **[Disk arrays against natural boundaries](disk-arrays-against-natural-boundaries.md).** A single prescribed wave distinguishes any planar disk array from a rival exposing an arc of a Jordan wall whose interior conformal map has a natural boundary on a larger circle. The map may fold or grow without bound beyond the physical wall. Includes explicit examples, even with all derivatives continuous at the larger circle. [Checks](check_disk_natural_boundary.py)
