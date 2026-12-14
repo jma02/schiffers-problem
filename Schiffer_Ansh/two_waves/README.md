@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Tangency at the original wall point](tangency-at-the-wall.md).** For planar sound-soft fields, a comparison of vanishing orders at a physical wall and a second zero forces analytic continuation at a tangency. An unbounded number of partners over a compact free region requires a zero remote derivative or degeneracy of the physical normal derivatives there. Includes a test with four real rows for two prescribed waves, even opposite ones. [Checks](check_wall_tangency.py).
+
 * **[One wave up to arbitrary planar walls](one-wave-up-to-rough-walls.md).** For every planar sound-soft obstacle with $C^2$ boundary, the continued joint zero curves of a single total field and its physical conjugate are bounded over all determinations. The other coordinate can approach a nonanalytic wall. This includes opposite prescribed directions. The proof uses a quadratic phase estimate in a strip and the mixed derivative equation. [Checks](check_one_wave_rough_bounds.py).
 
 * **[Exceptional directions and closed paths](exceptional-directions-and-closed-paths.md).** At fixed $k$ there are only finitely many exceptional directions in the plane if each real analytic component has a nontrivial entire equation in the two coordinates. For general walls, infinitely many directions changing one component force a winding identity for every minimal comparison. The corrected repeated-loop argument covers a single wave. For a fixed comparison at two prescribed waves, $r$ independent winding vectors modulo constants on nonresonant inner components require at least $4r$ independent Dirichlet eigenfunctions on the outer domain.
