@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Matching orders at a nonanalytic wall point](matching-orders-at-a-wall.md).** For two prescribed planar waves, a common zero graph reaching a nonanalytic wall with the second coordinate free and displacement of integer order $N$ forces the same difference $h-Nm$ and the same leading coefficient ratio for every linear combination of the four real fields. Here $h$ and $m$ are the physical and remote orders. A single mismatch forces analytic continuation at the original point. Includes nonzero graph slope, high tangencies and opposite directions. [Checks](check_matching_orders.py).
+
 * **[Continuation at a specified wall point](continuation-at-a-specified-wall-point.md).** For a fixed pair of prescribed waves, explicit derivative tests force analytic continuation of a common zero curve at its original wall contact when the other coordinate is free. The tests include a singular rank-two system and remote zeros of arbitrary order. At a multiple zero of order $m$ with nonzero derivative in the wall coordinate, the coefficient vectors of degrees $m$ through $2m-1$ must be collinear even for one wave. [Checks](check_specified_wall_continuation.py).
 
 * **[A quadratic test for accumulating pairs](quadratic-test-for-limiting-pairs.md).** At rank two in the planar first derivative test, a further determinant formed from second derivatives must vanish. If the two quadratic forms are independent, all limiting contact tangents lie on one real line. This includes opposite directions and coincident limits and requires no uniform curvature bound on the competitors. [Exact checks](check_quadratic_limiting_pairs.py).
