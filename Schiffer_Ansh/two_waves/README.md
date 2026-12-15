@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Two hidden modes and their coefficients](two-hidden-modes-from-above.md).** When analytic patches are dense on the limiting Lipschitz boundary, at least two hidden eigenvalues must approach $k^2$ strictly from above. In every real phase the coefficient norm in each fixed interval just above $k^2$ diverges. Removing the modes at and below $k^2$ gives a relative $H^1$ approximation by this upper interval. [Checks](check_two_hidden_modes.py).
+
 * **[A hidden eigenvalue must approach from above](hidden-eigenvalues-from-above.md).** If distinct matches over all mixtures approach a Lipschitz outer boundary, the first Dirichlet eigenvalue strictly above $k^2$ in the hidden fluid must converge to $k^2$. This holds with or without the extra pockets cut off from infinity. Even a fixed resonant cavity cannot suffice. [Checks](check_eigenvalues_from_above.py).
 
 * **[Uniform boundary gap for contained obstacles](uniform-gap-for-contained-obstacles.md).** For a fixed Lipschitz obstacle and a fixed finite list of plane waves, every proper contained smooth competitor matching any nonzero mixture misses a ball of uniform positive radius centered on the original boundary. The proof allows corners, large resonant cavities and arbitrarily many components. [Checks](check_uniform_gap.py).
