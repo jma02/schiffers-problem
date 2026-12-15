@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Infinite families of distant disk arrays must nest](nested-arrays-at-arbitrary-multiplicity.md).** For fixed central walls and arbitrary multiplicity, the distant-array finiteness theorem extends to a bound on the number of identical disks shared by any two arrays, with no bound on their separate sizes or counts. Any infinite family must contain a strictly decreasing sequence with infinitely many persistent disks and a compact totally disconnected accumulation set. [Checks](check_nested_arrays.py).
+
 * **[Simultaneous changes of frequency and incident waves](simultaneous-frequency-and-wave-changes.md).** For a fixed pair, the far-field difference controls both frequency drift and distance from the matching inputs, uniformly over sums of a fixed number of plane waves. At two matching directions and multiplicity five the explicit estimate reaches $2n-1$ waves. A real limit of $2n+1$ plane waves cannot have a closed smooth zero wall unless it vanishes identically. [Checks](check_simultaneous_changes.py).
 
 * **[Two hidden modes and their coefficients](two-hidden-modes-from-above.md).** When analytic patches are dense on the limiting Lipschitz boundary, at least two hidden eigenvalues must approach $k^2$ strictly from above. In every real phase the coefficient norm in each fixed interval just above $k^2$ diverges. Removing the modes at and below $k^2$ gives a relative $H^1$ approximation by this upper interval. [Checks](check_two_hidden_modes.py).
