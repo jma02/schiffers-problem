@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[An exact interior test for any two obstacles](exact-interior-test-for-any-two-obstacles.md).** For a fixed pair in any dimension, both measured patterns agree exactly when the two incident fields, corrected for any shared exposed components, belong to one space built from the interior Dirichlet eigenfunctions. With no such components, finite matrices recover every matching direction without an exterior scattering solve. Crossings and enclosed fluid pockets are allowed. [Checks](check_interior_direction_test.py).
+
 * **[Repeated regions and rigid motions between crossings](repeated-regions-and-rigid-motions.md).** For $m$ translated copies with a common path to infinity after alignment, two prescribed waves require at least $4m-2r$ independent real solutions in each copy, where $r$ is the largest number of occurrences of a nonzero directed difference. Three copies forming a triangle need ten. At dimension at most five, all admissible alignments fix one point determined by the two measured patterns. [Checks](check_repeated_regions.py).
 
 * **[Finitely many realizations with a fifth solution](finite-realizations-in-five-dimensions.md).** Fix a region of disagreement, or just two transverse analytic wall germs at a planar crossing, whose real solution space has dimension at most five. Even as both directions vary, there are only finitely many matching triples under a radius or boundary component bound on one obstacle. A finite list of these geometries permits choosing a sufficiently small angle before either measurement. [Checks](check_five_dimensions.py).
