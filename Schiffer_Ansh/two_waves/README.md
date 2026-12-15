@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Six solutions and two nonparallel directions](six-solutions-and-nonparallel-directions.md).** For a fixed region of disagreement or fixed planar crossing germs, finiteness under a radius or component bound now holds through dimension six for nonparallel waves. With pairwise common passages to infinity the threshold is seven, opposite directions are allowed, and neither bound is needed. The proof uses a [common equation for all possible wall patches](common-zero-patches-of-four-real-fields.md). [Checks](check_six_solutions.py).
+
 * **[Opposite waves force two decaying inputs with independent radiation](opposite-waves-and-decaying-inputs.md).** At multiplicity four an opposite match requires exactly two independent matching inputs decaying at infinity, while a nonopposite match permits none. A finite calculation with interior layers gives the same exclusions when there is no shared exposed component. [Checks](check_reversed_inputs.py).
 
 * **[Adding material to a one-wave match](adding-material-to-a-one-wave-match.md).** If one region of disagreement has multiplicity at most five, any common addition producing a two-wave match must preserve the original measurement. Only finitely many additions can work. Extension of the gap solutions gives further restrictions at arbitrary multiplicity. For confocal ellipsoids in every dimension, even one plane wave suffices with arbitrary common exterior material. [Checks](check_adding_material.py).
