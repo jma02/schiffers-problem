@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[A cubic test at a limiting pair](cubic-test-at-a-limiting-pair.md).** If the endpoint quadratics are proportional to a nonsingular form, the next cubic must be divisible by that form, and two ordered derivatives must agree. This uses a rescaled conic and includes matching directions that merge in the limit. [Checks](check_conic_limit.py).
+
 * **[Independent quadratic forms exclude a limiting pair](dependent-quadratics-at-limiting-pairs.md).** At rank two the two endpoint forms must be proportional or one must vanish. A common projective root alone no longer suffices. The proof continues the candidate wall arcs through a loss of rank using a uniform bound on their complex tangents. This includes two matching directions converging to the same direction. [Checks](check_dependent_quadratics.py).
 
 * **[A uniform count of exceptional directions even when the competitor changes](uniform-count-of-exceptional-directions.md).** For a compact $C^2$ family of planar true obstacles and a compact positive frequency interval, there is a uniform bound on the number of incident directions admitting any protruding competitor at each fixed truth and frequency. Within a compact $C^\infty$ comparison family there is even a uniform bound on the total number of matching direction and competitor pairs, including contained competitors. No angular separation is needed.
