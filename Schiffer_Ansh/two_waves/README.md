@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[The leading denominator is at most five](fractional-denominator-at-most-five.md).** At a simple remote zero for two prescribed waves, all leading powers with reduced denominator six or larger are excluded, even at a point of zero curvature with the free point on the tangent. Three distinct orders would force a strictly convex function to agree with an affine function at three points. [Symbolic and rational checks](check_denominator_five.py).
+
 * **[Tangency, zero curvature and an exact derivative](tangent-and-curvature-at-fractional-contacts.md).** For two prescribed waves at a simple remote zero with fractional denominator at least five, the free point must lie on the tangent to the wall, the physical curvature must be zero and the two derivative columns must have ratio $1/(1+k^2 b^2/8)$. There is also a vanishing first moment about the midpoint. [Checks](check_tangent_and_curvature.py).
 
 * **[Physical order one at fractional contacts](physical-order-one-at-fractional-contacts.md).** For two prescribed waves, a simple remote zero and denominator $Q\ge4$ require some nonzero physical normal derivative. For $Q\ge5$ all three higher orders satisfy $h_i=\beta m_i$ and the leading coefficients agree up to the explicit factor in (1). At $Q=4$ one extra case is possible under these tests. [Checks](check_physical_order_one.py).
