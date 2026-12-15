@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Opposite waves force two decaying inputs with independent radiation](opposite-waves-and-decaying-inputs.md).** At multiplicity four an opposite match requires exactly two independent matching inputs decaying at infinity, while a nonopposite match permits none. A finite calculation with interior layers gives the same exclusions when there is no shared exposed component. [Checks](check_reversed_inputs.py).
+
 * **[Adding material to a one-wave match](adding-material-to-a-one-wave-match.md).** If one region of disagreement has multiplicity at most five, any common addition producing a two-wave match must preserve the original measurement. Only finitely many additions can work. Extension of the gap solutions gives further restrictions at arbitrary multiplicity. For confocal ellipsoids in every dimension, even one plane wave suffices with arbitrary common exterior material. [Checks](check_adding_material.py).
 
 * **[How fast two matching directions separate](how-fast-two-matching-directions-separate.md).** In every dimension, if one region of disagreement has Dirichlet multiplicity at most five, two matches are the only matching directions. Moving either produces a linear change in the difference, and the two first variations cannot cancel even with arbitrary complex weights. For general multiplicities there are power bounds and uniform norm comparisons for sums of a fixed number of waves at a fixed obstacle pair. [Checks](check_direction_defects.py).
