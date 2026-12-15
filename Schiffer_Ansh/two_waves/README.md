@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Sharp cost for a small second pattern through exponent four](sharp-tradeoff-for-the-second-pattern.md).** For the circular example with distant disks, keep the first prescribed pattern exactly equal. At every $1\le u\le 2$ the least limiting cost for second error at most $\exp(-(2u-o(1))M\log M)$ is $2+2u$, under the preparation assumptions. Calibrating more negative orders than positive ones attains the lower bound. [Checks](check_asymmetric_orders.py).
+
 * **[Empty angles around the incoming waves](empty-angle-around-an-incoming-wave.md).** For separated weak disks in a distant annulus, exact agreement near the circular example requires a disk within angle $c\log(R/M)/M$ of each incoming ray for all large $R$, with $c<1/4$. This allows growing total strength and $M$ up to a constant times $\sqrt R$. An estimate for arbitrary common sources uses the exact outgoing kernel. [Numerical checks](check_empty_angle.py).
 
 * **[A sharp cost for preparing two waves](sharp-cost-of-preparing-two-waves.md).** For weak, separated disks on a distant annulus and $R^\gamma\le M=o(\sqrt R)$, preparing the two circular inputs costs at least 4 in the normalized sum of squared logarithmic strengths. A triangular lattice attains 4 with the first full pattern exact. Matching both full patterns would cost strictly more than 8. The lower bounds allow arbitrary placements. At cost tending to 4 the best leading exponent for the second error is 2 on the $M\log M$ scale. [Checks](check_preparation_cost.py).
