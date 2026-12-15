@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Empty angles around the incoming waves](empty-angle-around-an-incoming-wave.md).** For separated weak disks in a distant annulus, exact agreement near the circular example requires a disk within angle $c\log(R/M)/M$ of each incoming ray for all large $R$, with $c<1/4$. This allows growing total strength and $M$ up to a constant times $\sqrt R$. An estimate for arbitrary common sources uses the exact outgoing kernel. [Numerical checks](check_empty_angle.py).
+
 * **[A sharp cost for preparing two waves](sharp-cost-of-preparing-two-waves.md).** For weak, separated disks on a distant annulus and $R^\gamma\le M=o(\sqrt R)$, preparing the two circular inputs costs at least 4 in the normalized sum of squared logarithmic strengths. A triangular lattice attains 4 with the first full pattern exact. Matching both full patterns would cost strictly more than 8. The lower bounds allow arbitrary placements. At cost tending to 4 the best leading exponent for the second error is 2 on the $M\log M$ scale. [Checks](check_preparation_cost.py).
 
 * **[Fractional contact and the shape of the wall](fractional-contact-and-the-shape-of-the-wall.md).** At a simple remote zero, rank two now forces analytic continuation at the specified point with no second derivative test. A nonanalytic contact requires rank one and parallel leading columns. A fractional power forces a specific noninteger term in the physical wall and a gap in the physical orders. Includes both opposite and nonopposite prescribed waves. [Checks](check_fractional_wall_shape.py).
