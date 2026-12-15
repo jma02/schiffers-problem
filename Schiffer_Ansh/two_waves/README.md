@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Counting directions across convex arrangements](directions-across-convex-arrangements.md).** In dimension $n\ge3$, fix one region of disagreement of multiplicity $h$ and vary the obstacle with convex components and the unrestricted competitor. Across $n-1$ experiments the number of distinct signed directions is at most $\lfloor h/2\rfloor$. This holds for the entire family for $h\le2n-1$, or $h\le2n+1$ for a single convex piece. It also applies to convex auxiliary pieces outside fixed arbitrary nested walls. Central symmetry excludes nonopposite pairs for $h\le7$ without a size bound. [Checks](check_convex_arrangements.py).
+
 * **[At most one small auxiliary set and a symmetry test](one-possible-small-auxiliary-set.md).** Through gap multiplicity seven, at most one set of common auxiliary obstacles below a specified total surface area can give a two-wave match, even for varying incident pairs. Every common symmetry of the fixed central walls must then preserve the auxiliary set. For centrally symmetric walls two nonopposite waves suffice even at arbitrary auxiliary size if a common path survives reflection. [Checks](check_small_auxiliary.py).
 
 * **[Spacing with arbitrarily many disks](spacing-for-unbounded-disk-counts.md).** For fixed central walls and arbitrary multiplicity, only finitely many distant arrays match when the gap between each pair of disks is at least a fixed constant times the larger radius to a power $\alpha<3-\sqrt5$. The argument compares the old and new centers in both orders. [Checks](check_array_spacing.py).
