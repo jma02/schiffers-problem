@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Two more coefficients at a smooth wall](two-more-coefficients-at-a-smooth-wall.md).** In the remaining integer case at a smooth nonanalytic wall, the normalized ratios of remote to physical derivatives have the same linear coefficient. Their quadratic coefficients must be affine in the physical vanishing orders. The proof eliminates an integrated term before solving for the wall and the remote displacement. [Checks](check_smooth_wall_coefficients.py).
+
 * **[One branch at a smooth wall](one-branch-at-a-smooth-wall.md).** For two prescribed planar waves, a joint curve arriving over a smooth nonanalytic point with the other coordinate free must be the only branch there. Its leading power is a positive integer $N$, and the four pairs of orders obey $h_i-Nm_i=\mathrm{constant}$ with matching leading coefficient ratios. This includes arbitrary multiplicity of the remote zero. The proof uses a third real field to remove an integral error. [Checks](check_smooth_wall_branch.py).
 
 * **[Two branches at a multiple zero over a wall](two-branches-at-a-multiple-wall-contact.md).** In the plane, two distinct joint branches on the same determination over one wall point and one free point force convergent series in $z^{1/n}$, with leading power $1/n$ and holomorphic continuation in the reverse coordinate. The branch count is bounded by the greatest common divisor of the remote orders. A smooth wall is analytic at that contact. Even one wave suffices for this test. [Checks](check_multiple_wall_branches.py).
