@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[A hidden eigenvalue must approach from above](hidden-eigenvalues-from-above.md).** If distinct matches over all mixtures approach a Lipschitz outer boundary, the first Dirichlet eigenvalue strictly above $k^2$ in the hidden fluid must converge to $k^2$. This holds with or without the extra pockets cut off from infinity. Even a fixed resonant cavity cannot suffice. [Checks](check_eigenvalues_from_above.py).
+
 * **[Uniform boundary gap for contained obstacles](uniform-gap-for-contained-obstacles.md).** For a fixed Lipschitz obstacle and a fixed finite list of plane waves, every proper contained smooth competitor matching any nonzero mixture misses a ball of uniform positive radius centered on the original boundary. The proof allows corners, large resonant cavities and arbitrarily many components. [Checks](check_uniform_gap.py).
 
 * **[Finitely many visible boundaries over all mixtures](finite-visible-boundaries-for-all-mixtures.md).** With any fixed reference and two directions in any dimension, varying the complex illumination ratio gives only finitely many unbounded joint exteriors. For connected analytic competitor boundaries protruding beyond the reference, including distinct competitors of equal or larger volume, the obstacles themselves form a finite list. [Checks](check_visible_boundaries.py).
