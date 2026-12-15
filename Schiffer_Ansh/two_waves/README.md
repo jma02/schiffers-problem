@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[The first difference at a smooth wall has odd order](first-difference-at-a-smooth-wall.md).** At a smooth nonanalytic wall with the other coordinate free, either the four normalized derivative ratios have identical Taylor series, or their first different coefficients occur at odd degree $2s+1\ge3$. These coefficients are affine in the physical orders, with a further square identity at degree $3s+1$. In particular their quadratic coefficients agree. [Checks](check_first_wall_difference.py).
+
 * **[Two more coefficients at a smooth wall](two-more-coefficients-at-a-smooth-wall.md).** In the remaining integer case at a smooth nonanalytic wall, the normalized ratios of remote to physical derivatives have the same linear coefficient. Their quadratic coefficients must be affine in the physical vanishing orders. The proof eliminates an integrated term before solving for the wall and the remote displacement. [Checks](check_smooth_wall_coefficients.py).
 
 * **[One branch at a smooth wall](one-branch-at-a-smooth-wall.md).** For two prescribed planar waves, a joint curve arriving over a smooth nonanalytic point with the other coordinate free must be the only branch there. Its leading power is a positive integer $N$, and the four pairs of orders obey $h_i-Nm_i=\mathrm{constant}$ with matching leading coefficient ratios. This includes arbitrary multiplicity of the remote zero. The proof uses a third real field to remove an integral error. [Checks](check_smooth_wall_branch.py).
