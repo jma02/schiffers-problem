@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Paired continuation with two unbounded edges](paired-continuation-with-two-unbounded-edges.md).** In a planar nested comparison, matching one prescribed wave forces continuation through paired arcs if the outer logarithms are uniformly integrable and the inner growth is $o(\log^2(1/h))$ in almost every cone at depth $h$. Both edges may be unbounded on every arc. Two consecutive field moments rule out persistent oscillation. [Checks](check_two_unbounded_edges.py).
+
 * **[Paired continuation using selected scales of the gap map](paired-continuation-by-selecting-scales.md).** For two strictly nested planar Jordan walls with common exterior material, a natural boundary on either of the two reflected circles excludes agreement even for one prescribed wave under condition (1). The outer derivative integral can diverge and the inner growth is unrestricted. The example violates both earlier bounds. [Checks](check_selected_scales.py).
 
 * **[A cubic test at a limiting pair](cubic-test-at-a-limiting-pair.md).** If the endpoint quadratics are proportional to a nonsingular form, the next cubic must be divisible by that form, and two ordered derivatives must agree. This uses a rescaled conic and includes matching directions that merge in the limit. [Checks](check_conic_limit.py).
