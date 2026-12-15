@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[An inner logarithmic condition with no outer bound](paired-continuation-without-an-outer-bound.md).** Matching even one wave in a nested planar gap forces paired continuation if the angular integral of the logarithm of the inner cone maximum is finite. This includes any bounded positive power moment at the inner circle. A square-root estimate prevents concentration at infinity using only one real projection of the incident phase. [Checks](check_no_outer_bound.py).
+
 * **[Paired continuation with two unbounded edges](paired-continuation-with-two-unbounded-edges.md).** In a planar nested comparison, matching one prescribed wave forces continuation through paired arcs if the outer logarithms are uniformly integrable and the inner growth is $o(\log^2(1/h))$ in almost every cone at depth $h$. Both edges may be unbounded on every arc. Two consecutive field moments rule out persistent oscillation. [Checks](check_two_unbounded_edges.py).
 
 * **[Paired continuation using selected scales of the gap map](paired-continuation-by-selecting-scales.md).** For two strictly nested planar Jordan walls with common exterior material, a natural boundary on either of the two reflected circles excludes agreement even for one prescribed wave under condition (1). The outer derivative integral can diverge and the inner growth is unrestricted. The example violates both earlier bounds. [Checks](check_selected_scales.py).
