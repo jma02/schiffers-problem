@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[One real measurement through disk arrays](real-fields-through-disk-arrays.md).** For a fixed nonempty common obstacle in the plane, equality on any open fluid patch identifies the disk list and the incident mixture of at most two waves, including purely imaginary opposite waves. A fixed connected gap with multiplicity at most seven admits at most one matching disk array across all pairs. [Checks](check_finite_trace_continuation.py).
+
 * **[Noncircular gaps with several holes from rational maps](rational-images-of-multiply-connected-gaps.md).** Suppose the gap is a conformal image of a disk with at least two disjoint round holes. If its map is rational with only simple poles, or is a polynomial of arbitrary degree, one plane wave suffices with arbitrary common exterior material. The proof includes poles at accumulation points of the reflected circles. [Checks](check_rational_round_gap.py).
 
 * **[One real field identifies the auxiliary disk array](identifying-disk-arrays-from-a-real-field.md).** For arbitrary common planar material and two disk arrays, equality of the real parts on any open fluid set identifies both the array and the input of at most two waves if a real incident part survives. Thus at a fixed gap through multiplicity seven, one match with nonopposite waves fixes the entire auxiliary array among all matches, with no size, count or spacing bound. Through multiplicity five the pair is fixed too, including opposite waves. [Checks](check_real_field_barrier.py).
