@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Prescribing local solutions at both crossings](prescribing-the-local-orders-at-both-crossings.md).** At every reduced angle $p\pi/q$ with $q\ge11$, two analytic strictly convex closed walls can have exactly four independent local Helmholtz solutions vanishing on both walls at each of their two crossings. Any four distinct positive multiples of $q$ can be the leading orders. This is compatible with global distinguishability by one wave. [Exact checks](check_prescribed_crossings.py).
+
 * **[A simple cavity eigenvalue is insufficient](a-simple-cavity-eigenvalue-is-insufficient.md).** If mixtures have matches approaching a Lipschitz wall with dense analytic patches, the enclosed region needs at least two independent Dirichlet eigenfunctions at $k^2$. This excludes rectangles with irrational squared side ratio at all frequencies. Approach from inside a connected Lipschitz region is impossible at any frequency without the patch assumption. [Checks](check_simple_cavity.py).
 
 * **[A necessary resonance for large hidden cavities](mixtures-and-large-hidden-cavities.md).** If matches for varying mixtures converge to a closed Lipschitz wall in Hausdorff distance, $k^2$ must be a Dirichlet eigenvalue in the enclosed region. The theorem also handles a specified cavity in a larger limiting solid. No joint exterior connectivity or volume bound is needed, even for opposite directions. [Checks](check_hidden_cavity.py).
