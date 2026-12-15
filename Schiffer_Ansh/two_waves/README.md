@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Finitely many equations for all continuations from physical zero arcs](finitely-many-continuations-from-physical-arcs.md).** For one or two prescribed planar waves, a finite choice of determinations in each chart suffices for every continuation of every physical zero arc, even when both coordinates approach rough walls. Over all determinations, only finitely many connected components of the normalized zero curves have diameter above any given positive threshold. The argument distinguishes changes of determination that leave the zero identity unchanged.
+
 * **[All partners over compact exterior sets](finite-partners-over-compact-sets.md).** For every planar sound-soft obstacle with $C^2$ walls, the number of partners on the continued zero curves of one prescribed wave is uniformly finite when the fixed coordinate stays a positive distance from the material. The partners may approach any wall. This includes multiple remote zeros, with both vanishing orders arbitrary, and applies to opposite prescribed waves. [Checks](check_compact_partner_counts.py).
 
 * **[Finite partner counts at a simple remote zero](finite-partners-at-a-simple-remote-zero.md).** The comparison of vanishing orders in the earlier tangency test can be dropped for counting partners. Over compact sets of fixed coordinates, an unbounded count now requires every remote derivative to vanish at the same limiting wall contact. The proof treats double roots and infinite-order tangency and applies to one or two prescribed waves, including opposite directions. [Checks](check_simple_remote_zero.py).
