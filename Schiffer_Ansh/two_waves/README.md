@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Simultaneous changes of frequency and incident waves](simultaneous-frequency-and-wave-changes.md).** For a fixed pair, the far-field difference controls both frequency drift and distance from the matching inputs, uniformly over sums of a fixed number of plane waves. At two matching directions and multiplicity five the explicit estimate reaches $2n-1$ waves. A real limit of $2n+1$ plane waves cannot have a closed smooth zero wall unless it vanishes identically. [Checks](check_simultaneous_changes.py).
+
 * **[Two hidden modes and their coefficients](two-hidden-modes-from-above.md).** When analytic patches are dense on the limiting Lipschitz boundary, at least two hidden eigenvalues must approach $k^2$ strictly from above. In every real phase the coefficient norm in each fixed interval just above $k^2$ diverges. Removing the modes at and below $k^2$ gives a relative $H^1$ approximation by this upper interval. [Checks](check_two_hidden_modes.py).
 
 * **[A hidden eigenvalue must approach from above](hidden-eigenvalues-from-above.md).** If distinct matches over all mixtures approach a Lipschitz outer boundary, the first Dirichlet eigenvalue strictly above $k^2$ in the hidden fluid must converge to $k^2$. This holds with or without the extra pockets cut off from infinity. Even a fixed resonant cavity cannot suffice. [Checks](check_eigenvalues_from_above.py).
