@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Reflected directions at an exposed crossing](reflected-directions-at-an-exposed-crossing.md).** A local reflection and a clear exterior cone force separate counts of even and odd solutions. Two opposite oblique directions require four of each. [Strictly convex examples](prescribing-parities-at-mirror-crossings.md) have exactly three even and one odd solution at both crossings, so every prescribed pair distinguishes them. [Exact checks](check_reflected_directions.py).
+
 * **[Prescribing local solutions at both crossings](prescribing-the-local-orders-at-both-crossings.md).** At every reduced angle $p\pi/q$ with $q\ge11$, two analytic strictly convex closed walls can have exactly four independent local Helmholtz solutions vanishing on both walls at each of their two crossings. Any four distinct positive multiples of $q$ can be the leading orders. This is compatible with global distinguishability by one wave. [Exact checks](check_prescribed_crossings.py).
 
 * **[A simple cavity eigenvalue is insufficient](a-simple-cavity-eigenvalue-is-insufficient.md).** If mixtures have matches approaching a Lipschitz wall with dense analytic patches, the enclosed region needs at least two independent Dirichlet eigenfunctions at $k^2$. This excludes rectangles with irrational squared side ratio at all frequencies. Approach from inside a connected Lipschitz region is impossible at any frequency without the patch assumption. [Checks](check_simple_cavity.py).
