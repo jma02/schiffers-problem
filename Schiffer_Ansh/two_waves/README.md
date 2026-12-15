@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[The derivative ratios cannot agree to every order](excluding-agreement-to-every-order.md).** For two prescribed planar waves at a smooth nonanalytic wall point with the other coordinate free, there must be a finite first difference between the four normalized derivative ratios. Its degree is odd and at least three. The proof removes the possible flat difference between the physical wall and its convergent Taylor series. [Checks](check_excluding_agreement.py).
+
 * **[Convergence when all the derivative ratios agree](convergence-when-all-derivative-ratios-agree.md).** In the case where the normalized ratios have identical Taylor series at a smooth wall, the wall, the arriving graph and the fields have convergent Taylor series. Three independent real rows give a bounded inverse after grouping the Taylor coefficients. This step concerns the series and allows a flat difference. [Checks](check_agreeing_derivatives.py).
 
 * **[The first difference at a smooth wall has odd order](first-difference-at-a-smooth-wall.md).** At a smooth nonanalytic wall with the other coordinate free, either the four normalized derivative ratios have identical Taylor series, or their first different coefficients occur at odd degree $2s+1\ge3$. These coefficients are affine in the physical orders, with a further square identity at degree $3s+1$. In particular their quadratic coefficients agree. [Checks](check_first_wall_difference.py).
