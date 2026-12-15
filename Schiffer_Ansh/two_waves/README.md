@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Physical order one at fractional contacts](physical-order-one-at-fractional-contacts.md).** For two prescribed waves, a simple remote zero and denominator $Q\ge4$ require some nonzero physical normal derivative. For $Q\ge5$ all three higher orders satisfy $h_i=\beta m_i$ and the leading coefficients agree up to the explicit factor in (1). At $Q=4$ one extra case is possible under these tests. [Checks](check_physical_order_one.py).
+
 * **[Three rows at a fractional contact](three-rows-at-a-fractional-contact.md).** For two prescribed waves at a simple remote zero, if the leading graph power has reduced denominator $Q\ge4$, the only possible four distinct orders are 1 followed by three multiples of $Q$. A third row eliminates extra powers before comparing the cubic terms. [Checks](check_three_fractional_rows.py).
 
 * **[Excluding mixed fractional orders at a wall](excluding-mixed-fractional-orders.md).** At a simple remote zero for two prescribed waves, let the leading noninteger power of the graph have reduced denominator $Q\ge4$. The three remote orders above 1 must be either all 0 or all 1 modulo $Q$. For $Q=3$ a mixture forces a single divisible order and the exact coefficient ratio in (4). The proof includes opposite directions. [Symbolic checks](check_mixed_fractional_orders.py).
