@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Three rows at a fractional contact](three-rows-at-a-fractional-contact.md).** For two prescribed waves at a simple remote zero, if the leading graph power has reduced denominator $Q\ge4$, the only possible four distinct orders are 1 followed by three multiples of $Q$. A third row eliminates extra powers before comparing the cubic terms. [Checks](check_three_fractional_rows.py).
+
 * **[Excluding mixed fractional orders at a wall](excluding-mixed-fractional-orders.md).** At a simple remote zero for two prescribed waves, let the leading noninteger power of the graph have reduced denominator $Q\ge4$. The three remote orders above 1 must be either all 0 or all 1 modulo $Q$. For $Q=3$ a mixture forces a single divisible order and the exact coefficient ratio in (4). The proof includes opposite directions. [Symbolic checks](check_mixed_fractional_orders.py).
 
 * **[Prolate functions and the cost of missing sectors](prolate-cost-of-missing-sectors.md).** For two prescribed waves, the sharp cost through exponent four depends only on the missing fraction of each ray in the distant annulus. A gap of angular half-width $A/M$ across the full annulus has limiting cost per ray asymptotic to $e^{lA}/(2A)$ for large $A$ at frequency interval length $l$. For both rays with $A=1$, exact matching requires cost above a threshold of about 65.28. [Numerical checks](check_prolate_cost.py).
