@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[A length test at the inner circle](a-tail-test-at-the-inner-circle.md).** No outer bound is needed if the inner cone maximum $m$ of the positive logarithm satisfies $\liminf_{T\to\infty} T\,|\{m>T\}|=0$. Even divergent circular averages are possible. A match for one prescribed wave forces continuation through paired arcs and thus excludes natural boundaries. [Checks](check_inner_tail.py).
+
 * **[An inner logarithmic condition with no outer bound](paired-continuation-without-an-outer-bound.md).** Matching even one wave in a nested planar gap forces paired continuation if the angular integral of the logarithm of the inner cone maximum is finite. This includes any bounded positive power moment at the inner circle. A square-root estimate prevents concentration at infinity using only one real projection of the incident phase. [Checks](check_no_outer_bound.py).
 
 * **[Paired continuation with two unbounded edges](paired-continuation-with-two-unbounded-edges.md).** In a planar nested comparison, matching one prescribed wave forces continuation through paired arcs if the outer logarithms are uniformly integrable and the inner growth is $o(\log^2(1/h))$ in almost every cone at depth $h$. Both edges may be unbounded on every arc. Two consecutive field moments rule out persistent oscillation. [Checks](check_two_unbounded_edges.py).
