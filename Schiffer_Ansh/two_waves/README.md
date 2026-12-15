@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Spacing with arbitrarily many disks](spacing-for-unbounded-disk-counts.md).** For fixed central walls and arbitrary multiplicity, only finitely many distant arrays match when the gap between each pair of disks is at least a fixed constant times the larger radius to a power $\alpha<3-\sqrt5$. The argument compares the old and new centers in both orders. [Checks](check_array_spacing.py).
+
 * **[Infinite families of distant disk arrays must nest](nested-arrays-at-arbitrary-multiplicity.md).** For fixed central walls and arbitrary multiplicity, the distant-array finiteness theorem extends to a bound on the number of identical disks shared by any two arrays, with no bound on their separate sizes or counts. Any infinite family must contain a strictly decreasing sequence with infinitely many persistent disks and a compact totally disconnected accumulation set. [Checks](check_nested_arrays.py).
 
 * **[Simultaneous changes of frequency and incident waves](simultaneous-frequency-and-wave-changes.md).** For a fixed pair, the far-field difference controls both frequency drift and distance from the matching inputs, uniformly over sums of a fixed number of plane waves. At two matching directions and multiplicity five the explicit estimate reaches $2n-1$ waves. A real limit of $2n+1$ plane waves cannot have a closed smooth zero wall unless it vanishes identically. [Checks](check_simultaneous_changes.py).
