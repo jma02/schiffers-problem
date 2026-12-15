@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[A uniform count of exceptional directions even when the competitor changes](uniform-count-of-exceptional-directions.md).** For a compact $C^2$ family of planar true obstacles and a compact positive frequency interval, there is a uniform bound on the number of incident directions admitting any protruding competitor at each fixed truth and frequency. Within a compact $C^\infty$ comparison family there is even a uniform bound on the total number of matching direction and competitor pairs, including contained competitors. No angular separation is needed.
+
 * **[Uniqueness from the distribution of nonanalytic points](distributed-nonanalytic-points.md).** For two prescribed planar waves a distinct match forces a whole interval of uniform positive length on a smooth true wall with at most isolated nonanalytic points there. For a single wave the interval has at most countably many such points. The length is uniform in compact $C^2$ families and positive compact frequency intervals. This gives one-wave uniqueness even for examples analytic almost everywhere.
 
 * **[One wave with short analytic arcs, even when they are dense](one-wave-with-short-dense-analytic-arcs.md).** Near every fixed admissible planar obstacle in the $C^2$ topology, a smooth true wall with sufficiently small total analytic arclength is determined against every competitor by **any one prescribed wave**. This uses the length of the analytic part itself. The proof shows that even for one wave at most countably many nonanalytic points can be reached by a joint zero curve with the other coordinate free. [Checks](check_one_wave_accumulation.py).
