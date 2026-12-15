@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Isolated contacts and the size of analytic continuation](isolated-contacts-and-analytic-continuation.md).** For two prescribed planar waves, a smooth nonanalytic wall point reached with the other coordinate free must be isolated among nonanalytic points. The continuation radius on both sides has an explicit power lower bound. For a smooth obstacle there are only finitely many such contact pairs across all determinations at any fixed positive clearance of the other coordinate. [Checks](check_isolated_contacts.py).
+
 * **[The derivative ratios cannot agree to every order](excluding-agreement-to-every-order.md).** For two prescribed planar waves at a smooth nonanalytic wall point with the other coordinate free, there must be a finite first difference between the four normalized derivative ratios. Its degree is odd and at least three. The proof removes the possible flat difference between the physical wall and its convergent Taylor series. [Checks](check_excluding_agreement.py).
 
 * **[Convergence when all the derivative ratios agree](convergence-when-all-derivative-ratios-agree.md).** In the case where the normalized ratios have identical Taylor series at a smooth wall, the wall, the arriving graph and the fields have convergent Taylor series. Three independent real rows give a bounded inverse after grouping the Taylor coefficients. This step concerns the series and allows a flat difference. [Checks](check_agreeing_derivatives.py).
