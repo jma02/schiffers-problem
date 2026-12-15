@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[At most one small auxiliary set and a symmetry test](one-possible-small-auxiliary-set.md).** Through gap multiplicity seven, at most one set of common auxiliary obstacles below a specified total surface area can give a two-wave match, even for varying incident pairs. Every common symmetry of the fixed central walls must then preserve the auxiliary set. For centrally symmetric walls two nonopposite waves suffice even at arbitrary auxiliary size if a common path survives reflection. [Checks](check_small_auxiliary.py).
+
 * **[Spacing with arbitrarily many disks](spacing-for-unbounded-disk-counts.md).** For fixed central walls and arbitrary multiplicity, only finitely many distant arrays match when the gap between each pair of disks is at least a fixed constant times the larger radius to a power $\alpha<3-\sqrt5$. The argument compares the old and new centers in both orders. [Checks](check_array_spacing.py).
 
 * **[Infinite families of distant disk arrays must nest](nested-arrays-at-arbitrary-multiplicity.md).** For fixed central walls and arbitrary multiplicity, the distant-array finiteness theorem extends to a bound on the number of identical disks shared by any two arrays, with no bound on their separate sizes or counts. Any infinite family must contain a strictly decreasing sequence with infinitely many persistent disks and a compact totally disconnected accumulation set. [Checks](check_nested_arrays.py).
