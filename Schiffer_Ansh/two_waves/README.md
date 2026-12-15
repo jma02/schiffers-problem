@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Repeated regions and rigid motions between crossings](repeated-regions-and-rigid-motions.md).** For $m$ translated copies with a common path to infinity after alignment, two prescribed waves require at least $4m-2r$ independent real solutions in each copy, where $r$ is the largest number of occurrences of a nonzero directed difference. Three copies forming a triangle need ten. At dimension at most five, all admissible alignments fix one point determined by the two measured patterns. [Checks](check_repeated_regions.py).
+
 * **[Finitely many realizations with a fifth solution](finite-realizations-in-five-dimensions.md).** Fix a region of disagreement, or just two transverse analytic wall germs at a planar crossing, whose real solution space has dimension at most five. Even as both directions vary, there are only finitely many matching triples under a radius or boundary component bound on one obstacle. A finite list of these geometries permits choosing a sufficiently small angle before either measurement. [Checks](check_five_dimensions.py).
 
 * **[Reflected directions at an exposed crossing](reflected-directions-at-an-exposed-crossing.md).** A local reflection and a clear exterior cone force separate counts of even and odd solutions. Two opposite oblique directions require four of each. [Strictly convex examples](prescribing-parities-at-mirror-crossings.md) have exactly three even and one odd solution at both crossings, so every prescribed pair distinguishes them. [Exact checks](check_reflected_directions.py).
