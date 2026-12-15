@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[A quadratic test for accumulating pairs](quadratic-test-for-limiting-pairs.md).** At rank two in the planar first derivative test, a further determinant formed from second derivatives must vanish. If the two quadratic forms are independent, all limiting contact tangents lie on one real line. This includes opposite directions and coincident limits and requires no uniform curvature bound on the competitors. [Exact checks](check_quadratic_limiting_pairs.py).
+
 * **[Finitely many equations for all continuations from physical zero arcs](finitely-many-continuations-from-physical-arcs.md).** For one or two prescribed planar waves, a finite choice of determinations in each chart suffices for every continuation of every physical zero arc, even when both coordinates approach rough walls. Over all determinations, only finitely many connected components of the normalized zero curves have diameter above any given positive threshold. The argument distinguishes changes of determination that leave the zero identity unchanged.
 
 * **[All partners over compact exterior sets](finite-partners-over-compact-sets.md).** For every planar sound-soft obstacle with $C^2$ walls, the number of partners on the continued zero curves of one prescribed wave is uniformly finite when the fixed coordinate stays a positive distance from the material. The partners may approach any wall. This includes multiple remote zeros, with both vanishing orders arbitrary, and applies to opposite prescribed waves. [Checks](check_compact_partner_counts.py).
