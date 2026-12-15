@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Paired continuation using selected scales of the gap map](paired-continuation-by-selecting-scales.md).** For two strictly nested planar Jordan walls with common exterior material, a natural boundary on either of the two reflected circles excludes agreement even for one prescribed wave under condition (1). The outer derivative integral can diverge and the inner growth is unrestricted. The example violates both earlier bounds. [Checks](check_selected_scales.py).
+
 * **[A cubic test at a limiting pair](cubic-test-at-a-limiting-pair.md).** If the endpoint quadratics are proportional to a nonsingular form, the next cubic must be divisible by that form, and two ordered derivatives must agree. This uses a rescaled conic and includes matching directions that merge in the limit. [Checks](check_conic_limit.py).
 
 * **[Independent quadratic forms exclude a limiting pair](dependent-quadratics-at-limiting-pairs.md).** At rank two the two endpoint forms must be proportional or one must vanish. A common projective root alone no longer suffices. The proof continues the candidate wall arcs through a loss of rank using a uniform bound on their complex tangents. This includes two matching directions converging to the same direction. [Checks](check_dependent_quadratics.py).
