@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Two branches at a multiple zero over a wall](two-branches-at-a-multiple-wall-contact.md).** In the plane, two distinct joint branches on the same determination over one wall point and one free point force convergent series in $z^{1/n}$, with leading power $1/n$ and holomorphic continuation in the reverse coordinate. The branch count is bounded by the greatest common divisor of the remote orders. A smooth wall is analytic at that contact. Even one wave suffices for this test. [Checks](check_multiple_wall_branches.py).
+
 * **[Geometry at denominator four](geometry-at-denominator-four.md).** In the two-wave comparison, nonzero wall curvature or a free point off the tangent now restricts the leading fractional denominator at a simple remote zero to two or three. The proof eliminates the extra two orders at denominator four and shows the derivative columns are real multiples. [Checks](check_geometry_four.py).
 
 * **[The leading denominator is at most four](fractional-denominator-at-most-four.md).** For two prescribed waves at a simple remote zero, denominator five is impossible. Two coefficients compensate for the missing comparison at the fifth power. The contradiction uses an [integer polynomial certificate](check_denominator_four.py) covering all orders simultaneously.
