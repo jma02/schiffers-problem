@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Adding material to a one-wave match](adding-material-to-a-one-wave-match.md).** If one region of disagreement has multiplicity at most five, any common addition producing a two-wave match must preserve the original measurement. Only finitely many additions can work. Extension of the gap solutions gives further restrictions at arbitrary multiplicity. For confocal ellipsoids in every dimension, even one plane wave suffices with arbitrary common exterior material. [Checks](check_adding_material.py).
+
 * **[How fast two matching directions separate](how-fast-two-matching-directions-separate.md).** In every dimension, if one region of disagreement has Dirichlet multiplicity at most five, two matches are the only matching directions. Moving either produces a linear change in the difference, and the two first variations cannot cancel even with arbitrary complex weights. For general multiplicities there are power bounds and uniform norm comparisons for sums of a fixed number of waves at a fixed obstacle pair. [Checks](check_direction_defects.py).
 
 * **[An exact interior test for any two obstacles](exact-interior-test-for-any-two-obstacles.md).** For a fixed pair in any dimension, both measured patterns agree exactly when the two incident fields, corrected for any shared exposed components, belong to one space built from the interior Dirichlet eigenfunctions. With no such components, finite matrices recover every matching direction without an exterior scattering solve. Crossings and enclosed fluid pockets are allowed. [Checks](check_interior_direction_test.py).
