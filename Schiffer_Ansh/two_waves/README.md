@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[The leading denominator is at most four](fractional-denominator-at-most-four.md).** For two prescribed waves at a simple remote zero, denominator five is impossible. Two coefficients compensate for the missing comparison at the fifth power. The contradiction uses an [integer polynomial certificate](check_denominator_four.py) covering all orders simultaneously.
+
 * **[The leading denominator is at most five](fractional-denominator-at-most-five.md).** At a simple remote zero for two prescribed waves, all leading powers with reduced denominator six or larger are excluded, even at a point of zero curvature with the free point on the tangent. Three distinct orders would force a strictly convex function to agree with an affine function at three points. [Symbolic and rational checks](check_denominator_five.py).
 
 * **[Tangency, zero curvature and an exact derivative](tangent-and-curvature-at-fractional-contacts.md).** For two prescribed waves at a simple remote zero with fractional denominator at least five, the free point must lie on the tangent to the wall, the physical curvature must be zero and the two derivative columns must have ratio $1/(1+k^2 b^2/8)$. There is also a vanishing first moment about the midpoint. [Checks](check_tangent_and_curvature.py).
