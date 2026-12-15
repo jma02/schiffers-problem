@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Uniform boundary gap for contained obstacles](uniform-gap-for-contained-obstacles.md).** For a fixed Lipschitz obstacle and a fixed finite list of plane waves, every proper contained smooth competitor matching any nonzero mixture misses a ball of uniform positive radius centered on the original boundary. The proof allows corners, large resonant cavities and arbitrarily many components. [Checks](check_uniform_gap.py).
+
 * **[Finitely many visible boundaries over all mixtures](finite-visible-boundaries-for-all-mixtures.md).** With any fixed reference and two directions in any dimension, varying the complex illumination ratio gives only finitely many unbounded joint exteriors. For connected analytic competitor boundaries protruding beyond the reference, including distinct competitors of equal or larger volume, the obstacles themselves form a finite list. [Checks](check_visible_boundaries.py).
 
 * **[Six solutions, including opposite directions](six-solutions-including-opposite-waves.md).** The fixed-region and fixed-crossing finiteness theorems now cover every distinct pair up to dimension six, under either a radius or boundary component bound. The proof uses the far field of the difference between one wave and the conjugate of the other. A compact path and sphere suffice for the component-count argument. [Checks](check_opposite_patches.py).
