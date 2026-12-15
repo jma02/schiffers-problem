@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Prolate functions and the cost of missing sectors](prolate-cost-of-missing-sectors.md).** For two prescribed waves, the sharp cost through exponent four depends only on the missing fraction of each ray in the distant annulus. A gap of angular half-width $A/M$ across the full annulus has limiting cost per ray asymptotic to $e^{lA}/(2A)$ for large $A$ at frequency interval length $l$. For both rays with $A=1$, exact matching requires cost above a threshold of about 65.28. [Numerical checks](check_prolate_cost.py).
+
 * **[Lower bounds on the second pattern through cost eight](lower-bounds-beyond-exponent-four.md).** For the prepared circular example with exact first pattern, the optimal exponent at cost 6 is exactly 4. Through limiting cost $6\le C\le8$, the second pattern has norm at least $\exp(-(2C-8+o(1))M\log M)$. The proof permits a nonzero outgoing error in the quadratic and fourth-order comparisons. [Checks](check_pattern_cutoffs.py).
 
 * **[Sharp cost for a small second pattern through exponent four](sharp-tradeoff-for-the-second-pattern.md).** For the circular example with distant disks, keep the first prescribed pattern exactly equal. At every $1\le u\le 2$ the least limiting cost for second error at most $\exp(-(2u-o(1))M\log M)$ is $2+2u$, under the preparation assumptions. Calibrating more negative orders than positive ones attains the lower bound. [Checks](check_asymmetric_orders.py).
