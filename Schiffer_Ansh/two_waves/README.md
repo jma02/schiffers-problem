@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Noncircular gaps with several holes from rational maps](rational-images-of-multiply-connected-gaps.md).** Suppose the gap is a conformal image of a disk with at least two disjoint round holes. If its map is rational with only simple poles, or is a polynomial of arbitrary degree, one plane wave suffices with arbitrary common exterior material. The proof includes poles at accumulation points of the reflected circles. [Checks](check_rational_round_gap.py).
+
 * **[One real field identifies the auxiliary disk array](identifying-disk-arrays-from-a-real-field.md).** For arbitrary common planar material and two disk arrays, equality of the real parts on any open fluid set identifies both the array and the input of at most two waves if a real incident part survives. Thus at a fixed gap through multiplicity seven, one match with nonopposite waves fixes the entire auxiliary array among all matches, with no size, count or spacing bound. Through multiplicity five the pair is fixed too, including opposite waves. [Checks](check_real_field_barrier.py).
 
 * **[One wave identifies every change of disk components](a-round-gap-with-any-number-of-holes.md).** In the plane let $K$ be arbitrary common material and $A,B$ finite disk arrays, disjoint within each list and separated from $K$. If $K\cup A$ and $K\cup B$ agree for any one nonzero finite sum of plane waves, then $A=B$. The proof excludes a disk with any number of round holes as a whole zero region, including when the reflected circles accumulate at infinity. [Checks](check_round_gap.py).
