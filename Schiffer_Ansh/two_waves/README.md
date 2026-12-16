@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[No polynomial identities with arbitrary plane-wave coefficients in the plane](all-plane-wave-coefficients-in-the-plane.md).** For any pair in the plane and every opposite pair in even dimensions, the four real fields are algebraically independent over all finite sums of plane waves with unrestricted frequencies. When the gap has multiplicity four, any relation of this kind rules out a match. Includes the planar proof that the two scattered fields cannot have identical modulus on an open set. [Checks](check_all_plane_coefficients.py).
+
 * **[Polynomial tests using only the region between the walls](polynomials-of-the-four-real-fields.md).** For any two prescribed directions in any dimension, the four real total fields obey no polynomial identity of any degree on any open set, even for opposite waves. When the gap has multiplicity four, one polynomial identity in its eigenfunctions with finite sums of plane waves as coefficients gives an explicit finite list of possible pairs. The list is empty if the coefficient frequencies have diameter less than the wavenumber. [Checks](check_field_polynomials.py).
 
 * **[Two prescribed waves at a square-root branch](two-waves-at-a-square-root-branch.md).** Allows the first noninteger power arbitrarily far out in either wall equation. On a single suitable arc, any $m$ distinct directions give $2m$ independent patterns counting reflected conjugates. At two arcs with a common continuation and square-root powers there is room for at most three. Includes a strictly nested example. [Checks](check_square_root_branch.py).
