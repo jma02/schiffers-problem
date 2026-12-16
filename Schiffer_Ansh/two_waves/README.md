@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Current balance on every slice](current-balance-on-every-slice.md).** For any prescribed pair, even opposite waves, a strictly positive flux in a chamber forces a negative one on the same hyperplane. In the plane, almost every point has two companions on a fixed line with the same stream value, one in the common exterior. Signed counts and six simultaneous flux tests bound the total volume available to a protruding competitor. [Checks](check_current_slices.py).
+
 * **[Fifteen independent determinants and repeated stream values](fifteen-current-determinants.md).** Every prescribed pair gives fifteen independent determinants on the exterior, including at opposite incidence. In each planar region of disagreement every nonzero linear combination must change sign. For nonparallel waves almost every point of the region has the same two current stream values as another point inside it and a third point in the unbounded common exterior. This yields a compact one-sided enclosure. [Checks and square example](check_current_determinants.py).
 
 * **[Outgoing flux and first derivative relations](flux-test-for-linear-derivative-relations.md).** In the plane for nonparallel directions, the four fields and their eight first derivatives span either 12 or 10 real dimensions. At dimension 10 the chamber relations determine two candidate exponents subject to a strict flux inequality and a weighted area identity for nested walls. [Checks](check_affine_flux.py).
