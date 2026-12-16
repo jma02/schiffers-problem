@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[No point masses at the exterior poles](no-atoms-at-the-exterior-poles.md).** Every off-rim common zero arc would force nonzero singular continuous measures for all lifts of $t=0$ and $u=\infty$. An atom would force exact return after two turns, even for a competitor with no prescribed continuation. [Checks](check_exterior_pole_atoms.py).
+
 * **[Two growing coordinates must have equal masses](two-growing-coordinates-unequal-rates.md).** A shared atom at $t=0,u=r_j$ must have identical masses, even with unbounded winding. The proof estimates the angular integral on shrinking disks and returns to a fixed point. [Checks](check_unequal_rates.py).
 
 * **[Atomic approaches to extra poles](atomic-approaches-to-extra-poles.md).** For a common zero curve as in the paired cusp theorem, a point mass at a reflected end requires at least twice that mass at an extra pole of the opposite physical coordinate. All additional ends where the opposite physical coordinate remains finite are excluded for such atoms. [Checks](check_atomic_approaches.py).
