@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[A fixed pair of lifted ends for one direction](one-wave-paired-lifts.md).** Each ordinary exterior height measure must overlap a measure at a fixed opposite lift. The proof bounds the total contributions from countably many lifts by controlling both angles when the two reflected sizes are comparable. This also applies to opposite incident directions. [Checks](check_paired_strip.py).
+
 * **[One-wave inner projections and separation at the same ordinary end](one-wave-inner-projections.md).** For one direction, both projections of a proposed off-rim curve are inner. Their height measures at any two lifts over zero are mutually singular, as are the two at infinity. The proof controls the missing incident angles and selects two phases simultaneously. [Checks](check_phase_strip.py).
 
 * **[One wave at the original reflected end](one-wave-original-reflected-end.md).** A common zero curve reaching $t,u\to0$ with sublinear compact path lengths and at least one real incident exponent of full size lies on the rim. A sectorial decomposition and a product of the equations replace the assumption of a convergent fractional-power expansion. [Checks](check_sectorial_lags.py).
