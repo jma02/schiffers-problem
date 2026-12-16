@@ -4,16 +4,11 @@ Fix a bounded nonempty planar sound-soft obstacle $D$ with $C^2$ wall and connec
 
 Suppose distinct such pairs accumulate. Use the [finite-limit theorem](finitely-many-limiting-directions.md) and the [first derivative test](four-real-equations-at-a-limiting-pair.md). They supply a sequence, a fixed changed component and a strip of paths with a positive length set of good finite stops. Write $M$ for the four by four real matrix at a stop. It has rank at most two. At rank two put $L=\ker M$ and let $\mathcal B$ be the pair of symmetric forms on $L$ defined in (3) below.
 
-**Theorem.** Except on a set of path labels of length zero, at every good finite stop of rank two satisfying the vertical condition below there is a nonzero $v\in L$ with
+**Theorem.** Except on a set of path labels of length zero, at every good finite stop of rank two there is a nonzero $v\in L$ with
 $$
                          \mathcal B(v,u)=0\qquad (u\in L).          \tag{1}
 $$
-The vertical condition uses $\mu_b,H_b$ in (2)–(3). It holds whenever $\Re\mu_b,\Im\mu_b$ are independent. If they span a line, it suffices that for a unit complex number $\eta$ satisfying $\Re(\mu_b\eta)=0$ we have
-$$
-       \Re(H_b\eta^2)\notin\operatorname{span}_{\mathbb R}
-                                   \{\Re\mu_b,\Im\mu_b\} .
-$$
-These are the two cases of the condition. In particular it requires $\mu_b\ne0$. Thus the two quadratic forms at such a stop are multiples of **one real square**, with zero multiples allowed. Indeed both symmetric forms factor through the one-dimensional real quotient by the line spanned by $v$. This applies to opposite limiting directions and to directions coalescing in the limit. There is no condition on how early intermediate paths may stop.
+Thus the two quadratic forms at such a stop are multiples of **one real square**, with zero multiples allowed. Indeed both symmetric forms factor through the one-dimensional real quotient by the line spanned by $v$. This applies to opposite limiting directions and to directions coalescing in the limit. There is no condition on how early intermediate paths may stop.
 
 Previously this conclusion required [control on the stopping times](separation-of-terminal-paths.md), or else the path comparison only forced large drops between nearby paths. The proof here works around a single end in the physical plane. If (1) fails, two signs of a real field can be reached on very short extensions in an arbitrarily small physical neighborhood. We use area and energy estimates to prove this. Too many such ends would contradict the planar order of the paths. All length assertions refer to auxiliary path parameters. The incident directions in the assertion are deterministic.
 
@@ -44,7 +39,7 @@ $$
 $$
 where $\pi$ is the real quotient by the image of $M$ at the original stop. At that stop $R=0$ and $\operatorname{rank}M\le2$. In what follows a subscript $b$ denotes that stop.
 
-We argue locally assuming rank two, the vertical condition and failure of (1). Allow arcs in physical $z$ starting at a late point on the arriving path. On them we continue in the **inverse** direction $w=W(z)$. A zero of $W'$ is allowed. We make no global assertion of single-valuedness for $W$.
+We argue locally assuming rank two and failure of (1). Allow arcs in physical $z$ starting at a late point on the arriving path. On them we continue in the **inverse** direction $w=W(z)$. A zero of $W'$ is allowed. We make no global assertion of single-valuedness for $W$.
 
 ## 2. Two coordinates supplied by the fields
 
@@ -116,13 +111,40 @@ For the first assertion, take limits of the physical zero identities for both co
 
 If the limiting tangent has a nonzero $z$ projection choose that real coordinate as the independent one. The uniform disk in $z$ then contains the remaining tail from a late contact and gives the forbidden parametrization. Otherwise the limiting tangent is vertical. Use a real coordinate of $w$ for the uniform ordinary differential equation. As in the first derivative test, the lifted arcs at the contacts give holomorphic graphs $z=Z_j(w)$ on disks of fixed size converging on smaller disks to the graph from the limiting ODE. The convergence follows from continuous dependence in the same complex neighborhoods, with a uniform inverse for the $w$ coordinate. If the limiting graph is nonconstant, choose a small circle about $w_e$ on which its $z$ value stays a positive distance from $z_e$. For late contacts the remaining $z$ tail stays inside half this distance of $z_e$, so the $w$ tail cannot exit the circle by the graph identity. Now the fixed late graph supplies the forbidden finite parametrization, since the cluster set consists of a single root.
 
-It remains to exclude a limiting ODE arc of constant $z$. On it $R=0$ and (2) holds, by analytic convergence of the arcs and their equations. In particular for a unit tangent $\eta$ in the $w$ plane at its mark,
+It remains to exclude a limiting ODE arc of constant $z=z_e$. On it $R=0$ and (2) holds by analytic convergence of the arcs and their equations. We use this **whole arc**, since its tangent alone may give no contradiction. Suppose such arcs occur for arbitrarily small $\delta$ and arbitrarily small $s$ after $\delta$ is fixed. Pass to a sequence with $\delta\to0$ and $s\to0$. Write $t=|z_e-z_b|$ and take a subsequence with $(z_e-z_b)/t\to \xi$, $|\xi|=1$. The bounds in (9) give $s/J_0\le t\le J_0 s$. In the frozen flow coordinates the initial history $Q_e$ at $w_b$ of the limiting vertical arc satisfies
 $$
-          \Re(\mu_e\eta)=0,\qquad
-          \Re(H_e\eta^2)\in\operatorname{span}_{\mathbb R}
-                                  \{\Re\mu_e,\Im\mu_e\}.           \tag{11}
+                         Q_e=P_b+o(t).
 $$
-Indeed the first equation holds along the arc with its own tangent. Differentiating it gives the second since $d\mu=(H+p(z_0-z)\mu)\,dw$. These conditions are impossible in a sufficiently small neighborhood of the original state. If such states converged to it, $\mu_b\ne0$ implies that the real spans in (11) are lines converging to the corresponding line at $b$. Take a limit of the unit tangents. Then $(0,\eta)\in L$ and the limit satisfies the membership in the line of $\mu_b$ itself in (11), contrary to our vertical condition. This proves (10).
+In fact the proof of (8) bounds the difference by $o(\rho)+C\delta(\rho+l_z)$, uniformly along the lifted tail. All estimates here are local at the original stop with $J_0,A_0$ fixed.
+
+Use the independent complex variable $v=w-w_b$ and the real column of harmonic functions
+$$
+        F_e(v)=\Re\{\Phi(z_e,w_b+v,Q_e)(z_e,\bar z_e)\}.
+$$
+Denote by $F_b$ the function with $z_e,Q_e$ replaced by $z_b,P_b$. These functions are defined on a fixed disk, regardless of the size of the arcs. The vertical identity says $F_e=0$ on a nontrivial real analytic arc through $v_e=w_e-w_b\to0$. At zero the following estimates hold, with $D$ denoting the real derivative in $v$:
+$$
+ \begin{aligned}
+   F_e(0)&=\Re(C_b(z_e-z_b))+o(t),\\
+   DF_e(0)\eta&=\Re(\mu_b\eta)+o(t)|\eta|,\\
+   D^2F_b(0)[\eta,\eta']&=
+      \Re\{(H_b+p(z_0-z_b)\mu_b)\eta\eta'\}.
+ \end{aligned}                                                     \tag{11}
+$$
+Indeed the flow at $v=0$ is $Q_e$. Its first derivative evaluated at $(z_e,\bar z_e)$ is $A'(w_b)-(Q_e)_y(z_0,w_b)$ since $J(0,\bar z_e-w_b)=1$. In particular the second line has **no first-order change from movement in $z$**. Differentiate (4) for the third line. The functions converge to $F_b$ in every fixed derivative norm on smaller disks. There are three possible real ranks for $\eta\mapsto\Re(\mu_b\eta)$.
+
+* If the rank is two, a fixed pair of rows gives a local diffeomorphism near the mark, impossible for a zero arc.
+* Suppose the rank is one. Let $\eta$ be a unit real null direction and $\eta'$ a perpendicular unit direction in the $v$ plane. Select one row nonzero on $\eta'$. Its zero curve is $v=x\eta+\phi_e(x)\eta'$ with real analytic $\phi_e$ on a fixed interval about zero, by the implicit function theorem with parameters. It contains the arriving arc near $v_e$. Hence **all** rows vanish on the curve throughout that interval by the identity theorem. We have $\phi_e(0)=O(t)$ and $\phi_e'(0)=O(t)$ by (11). Pass to a limit $\phi_e(0)/t\to \lambda$. The zero identity at $x=0$ gives $(\xi,\lambda\eta')\in L$. Differentiate it once at zero, apply $\pi$, divide by $t$ and use (11) to obtain
+$$
+          \mathcal B((0,\eta),(\xi,\lambda\eta'))=0 .
+$$
+  Here $\pi$ kills the leading first derivative and the term proportional to $\mu_b$ in the second derivative. The second derivative of the limiting zero identity gives $\mathcal B((0,\eta),(0,\eta))=0$. The two arguments $(0,\eta)$ and $(\xi,\lambda\eta')$ span $L$ since $\xi\ne0$. This proves (1), contrary to the assumption at $b$.
+* If the rank is zero, $L$ is the whole vertical plane and $\xi\mapsto\Re(C_b\xi)$ is injective. Failure of (1) gives a real row $\ell$ killing the image of $M_b$ with $\ell H_b\ne0$. Thus $\ell F_e$ is the real part of a holomorphic function $f_e$ with $f'_e(0)=o(t)$ and $f''_e(0)\to\ell H_b\ne0$. Its nearby critical point $v_c$ satisfies $v_c=o(t)$. In a fixed disk, after shrinking, use the holomorphic coordinate
+$$
+       \zeta=(v-v_c)\sqrt{\frac{f_e(v)-f_e(v_c)}{(v-v_c)^2}} .
+$$
+  The analytic square root exists on a uniform disk and the inverse coordinates are uniformly Lipschitz on a fixed smaller image disk by convergence and the nonzero limiting derivative. We have $\Re f_e(v_c)=o(t)$ by the first line of (11). The scalar zero curve becomes $\Re\zeta^2=-\Re f_e(v_c)$. The branch containing the small arc of joint zeros reaches a point with $|\zeta|\le\sqrt{|\Re f_e(v_c)|}$ inside the coordinate disk. Indeed the branches of $X^2-Y^2=c$ run inward to $(\pm\sqrt c,0)$ or $(0,\pm\sqrt{-c})$ for nonzero $c$, and the two lines for $c=0$ reach the origin. The real analytic zero identities of the other rows persist on this branch, including the point in question. Consequently $F_e(v)=0$ at some $v=o(\sqrt t)$. By (11) and the uniform second derivative bound, $\Re(C_b\xi)=0$, a contradiction.
+
+This excludes the constant-coordinate alternative and proves (10) with the stated choices of small parameters. More explicitly, a failure of (10) for arbitrarily small $\delta$ and arbitrarily small $s$ at each such $\delta$ would supply exactly the sequence just ruled out.
 
 We now exclude (10). If $D_e=|z_e-z_b|+|w_e-w_b|$, (8) gives
 $$
@@ -238,6 +260,6 @@ With enough consecutive positive-negative pairs, two pairs therefore have the sa
 
 **What worked.** Freezing the first coordinate controls the histories using physical path length even with rapid winding in the second coordinate. A bounded-energy estimate in the physical plane forces both signs to be reachable unless the angular family extends through the endpoint. Starting the final tracks on a small interior disk avoids needing any control of earlier values on the way from the rim.
 
-**Where this stops.** The vertical condition excludes a limiting analytic trajectory with constant physical coordinate. The argument does not exclude every such trajectory, rank below two, or the possible common null vector in (1). These are necessary conditions for an accumulating sequence of pairs. A single pair of different obstacles matching two prescribed incidences would not by itself give such a sequence.
+**Where this stops.** The argument leaves rank below two and the possible common null vector in (1). These are necessary conditions for an accumulating sequence of pairs. A single pair of different obstacles matching two prescribed incidences would not by itself give such a sequence.
 
-[Finite checks](check_terminal_degeneracy.py) verify the frozen-coordinate change, the three-sided barrier, the area inequality at the differential level and the real linear algebra in (1).
+[Finite checks](check_terminal_degeneracy.py) verify the frozen-coordinate change, the three-sided barrier, the area inequality at the differential level, the real linear algebra in (1), and the two calculations for vertical arcs in (11).

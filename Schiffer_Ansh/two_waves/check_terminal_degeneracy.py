@@ -62,8 +62,8 @@ def jacobian():
 
 
 def forms():
-    # In dimension two, a null vector for each matrix forces a
-    # multiple of the same square. Check also the vertical exception.
+    # In dimension two, one null vector shared by both matrices forces a
+    # multiple of the same square. Test the vertical direction.
     for p, q in ((1, 0), (0, 1), (3, -2)):
         for c in (-4, 0, 5):
             a, b, d = c*q*q, -c*p*q, c*p*p
@@ -74,7 +74,43 @@ def forms():
     # For mu real, the vertical null tangent is imaginary. An imaginary
     # H has zero diagonal test here but may have a nonzero mixed term.
     assert (1j*(1j)**2).real == 0 and (1j*1j*1).real != 0
-    print("common null vector and exceptional vertical case checked")
+    print("common null vector and vertical mixed term checked")
+
+
+def vertical_arcs():
+    # Rank one. In coordinates v=y+ix take F_1=Re(v-lambda*t).
+    # With the projected row Re(i*v^2) the pure x derivative of
+    # order two is zero. The mixed term forces lambda=0 on a zero arc.
+    for lam in (-3, 0, 2):
+        for n in (2, 4, 6, 8):
+            t = 10.0**(-n)
+            value = lambda x: (1j*(lam*t+1j*x)**2).real
+            assert value(0) == 0
+            assert abs((value(t)-value(-t))/(2*t*t)+2*lam) < 1e-13
+            assert (value(t) == 0) == (lam == 0)
+    # Rank zero. A quadratic critical point in an explicit nonlinear
+    # coordinate, with critical value o(t) of each possible sign.
+    # f(v)=(u+u^2/4)^2-c where u=v-v_c, zeta=u+u^2/4.
+    for sign in (-1, 0, 1):
+        for branch in (-1, 1):
+            previous = 2.0
+            for n in (2, 4, 6, 8):
+                t = 10.0**(-n)
+                vc = (1+1j)*t*t
+                c = sign*t**1.5
+                for j in range(11):
+                    h = j/100
+                    a = branch*math.sqrt(abs(c)+h*h)
+                    zeta = a+1j*h if c >= 0 else h+1j*a
+                    u = 2*zeta/(1+cmath.sqrt(1+zeta))
+                    v = vc+u
+                    assert abs(((u+u*u/4)**2).real-c) < 1e-15
+                    if j == 0:
+                        ratio = abs(v)/math.sqrt(t)
+                        assert ratio < previous
+                        previous = ratio
+                        assert abs(t+(v*v).real) > t/2
+    print("vertical arcs at ranks one and zero checked")
 
 
 if __name__ == "__main__":
@@ -82,3 +118,4 @@ if __name__ == "__main__":
     rectangle()
     jacobian()
     forms()
+    vertical_arcs()
