@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Least squares for the largest obstacle](least-squares-for-the-largest-obstacle.md).** A polynomial fit using the sum of the squared moduli of the two total fields recovers exactly the volume cut off by common zeros. Matching of two given candidates is equivalent to equality of the limiting sets up to measure zero. Under a joint gradient condition a finite passing test is equivalent to being the largest matching obstacle. If each material component is small enough it proves full uniqueness. [Checks](check_least_squares_volume.py).
+
 * **[Current balance on every slice](current-balance-on-every-slice.md).** For any prescribed pair, even opposite waves, a strictly positive flux in a chamber forces a negative one on the same hyperplane. In the plane, almost every point has two companions on a fixed line with the same stream value, one in the common exterior. Signed counts and six simultaneous flux tests bound the total volume available to a protruding competitor. [Checks](check_current_slices.py).
 
 * **[Fifteen independent determinants and repeated stream values](fifteen-current-determinants.md).** Every prescribed pair gives fifteen independent determinants on the exterior, including at opposite incidence. In each planar region of disagreement every nonzero linear combination must change sign. For nonparallel waves almost every point of the region has the same two current stream values as another point inside it and a third point in the unbounded common exterior. This yields a compact one-sided enclosure. [Checks and square example](check_current_determinants.py).
