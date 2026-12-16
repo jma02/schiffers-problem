@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Two prescribed waves with no minimum angle](two-prescribed-waves-with-no-minimum-angle.md).** At the crossing of orders 1 and 179 every sufficiently close distinct pair works throughout a fixed neighborhood with arbitrary surrounding material at the wall. The same holds for one wave and its incident-angle derivative. For any analytic limiting outer wall a match forces a four-dimensional gap space with a uniform sign-change bound, even as the directions merge. [Certificate](check_no_minimum_angle.py).
+
 * **[Canceling the low mode with two prescribed waves](canceling-the-low-mode-with-two-prescribed-waves.md).** At an annulus with angular orders 1 and 179, opposite and sufficiently nearly opposite waves distinguish the configurations even with arbitrary material in a thin band at the outer wall. Canceling the two real low modes leaves a derivative with at least 358 sign changes. Every available outer combination in the selected three-dimensional space has at most 342 zeros. [Interval certificate](check_canceling_low_mode.py)
 
 * **[Arbitrary surrounding material at an annulus of multiplicity four](arbitrary-material-at-a-four-dimensional-annulus.md).** Near radii 169.7813 and 189.6662, one wave suffices even with arbitrarily many surrounding pieces of arbitrary shape in a thin band at the outer wall. A sign comparison for general moving walls survives arbitrarily small transmission. At this annulus the inner derivative must change sign at least 340 times while the disk derivative has 316 zeros. [Interval certificate](check_signs_at_annular_crossing.py)
