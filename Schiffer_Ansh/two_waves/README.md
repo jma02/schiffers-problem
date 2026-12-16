@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Finitely many reflection lines at limiting pairs](finite-reflection-lines-at-limiting-pairs.md).** On compact strip patches only finitely many pairs of physical and free-coordinate lines can contain the limiting marks from the straight segment theorem. The free mark must lie in a bounded component of the common exterior of the true reflected solid and its mirror in the line. [Checks](check_reflection_lines.py).
+
 * **[A straight common zero segment at limiting pairs](straight-zero-segment-at-limiting-pairs.md).** At almost every good finite stop the four frozen harmonic functions vanish together on a straight segment through the free mark. Its conjugate direction annihilates the first-coordinate derivative as well. The segment is in an auxiliary coordinate. [Checks](check_straight_zero_segment.py).
 
 * **[No interval of continuous stopping times](no-continuous-stopping-interval.md).** For an accumulating family of pairs in the plane, the strip of continued paths cannot have any open interval of continuous finite stopping times. Reflection of a ratio of two field derivatives recovers the graph across such an interval. [Checks](check_continuous_stopping.py).
