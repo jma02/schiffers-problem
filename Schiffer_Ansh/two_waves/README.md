@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Switching the inverse branch of a rational gap map](switching-the-inverse-branch.md).** With two accessible inverse values and the stated branch conditions, the physical plane term transfers to every pole. Unequal orders at zero and infinity then exclude even one matching wave. The example admits no periodic path over the exterior. [Exact checks](check_inverse_branch_switch.py).
+
 * **[Opposite waves and distinct products](opposite-waves-and-isolated-products.md).** If a rational planar gap map has a reachable pole at infinity and the same pole order at zero, any two distinct incident directions distinguish the walls, including opposite directions. Odd order suffices for a single wave. At a reachable finite pole a related sign test uses distinct products of coefficients. [Checks](check_isolated_products.py).
 
 * **[Directions from separated poles and equal orders at the two ends](directions-from-separated-poles.md).** In a planar gap the test for possible incident directions now allows nonconsecutive pole pairs. When a rational map has a reachable pole at infinity of the same order as the pole at zero, two nonopposite directions always distinguish the obstacles, with arbitrary poles elsewhere. [Checks](check_separated_pole_directions.py).
