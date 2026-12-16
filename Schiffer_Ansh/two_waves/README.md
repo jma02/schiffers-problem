@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Finitely many failing pairs for every fixed planar obstacle](finite-pairs-for-arbitrary-planar-obstacles.md).** With $D,k$ fixed, even for disconnected material and unrestricted competitors, only finitely many ordered pairs of distinct directions admit a competitor matching both full patterns. Thus every two distinct sufficiently close directions work, with a separation bound depending on $D,k$. The possibility of isolated failing pairs remains. [Checks](check_arbitrary_planar_pairs.py).
+
 * **[Energy at a zero boundary with only one vanishing field](energy-at-a-free-zero-edge.md).** A length cutoff involving a stream integral gives a small-energy estimate even with periods. Two directions of forbidden contact-to-contact segments suffice for the relative area bound. [Checks](check_free_zero_energy.py).
 
 * **[Finitely many failing pairs for a fixed connected planar obstacle](finite-pairs-for-connected-obstacles.md).** For fixed $D,k$, every two distinct directions sufficiently close together identify $D$ against arbitrary competitors. The separation bound is uniform over the first direction and can depend on $D,k$. The result also holds if every analytic component of $D$ meets the boundary of its convex hull taken over all components. [Checks](check_exposed_pairs.py).
