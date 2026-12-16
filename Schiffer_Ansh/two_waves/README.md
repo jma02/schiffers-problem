@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+- [Boundary vanishing orders in the four-field count](boundary-orders-in-the-four-field-count.md). The winding depends on two gaps between the four orders. In a simply connected analytic region of disagreement there must be simultaneous singular zeros of two independent combinations, or a combination with at least five nodal domains. The first conclusion always holds if some normal derivative is nonzero at each boundary point. [Checks](check_boundary_orders.py).
+
 - [Simultaneous singular points near opposite incidence](singular-points-near-opposite-directions.md). For every fixed planar obstacle, as the two directions approach opposition the two limiting far fields predict where distant rank losses occur. In the indicated annulus their count grows as the inverse fourth power of the mean direction length, balanced by equally many positive indices to leading order. [Checks](check_near_opposite_points.py).
 
 - [Winding of the determinant of four fields](winding-of-the-four-field-determinant.md). An index formula for regions of disagreement using both prescribed waves, including opposites. In a simply connected region with the stated boundary rank, two independent real combinations must have simultaneous singular zeros. The count includes holes and zeros of any order of the boundary Wronskian. [Checks](check_four_field_winding.py).
