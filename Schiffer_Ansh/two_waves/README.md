@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Two waves near the circular crossing with a local capacity condition](vanishing-local-capacity-near-the-crossing.md).** Nonparallel waves distinguish the two configurations eventually, even for directions tending to coincidence and without circular preparation of either field. The common material in a fixed ball may have large total capacity, arbitrary shapes and no minimum separation. Opposite incidences are covered under a nondegeneracy condition in the gap or at infinity. [Checks](check_local_capacity.py).
+
 * **[Local field growth forced by an exact match](local-field-growth-at-the-nearest-component.md).** When the central walls tend to the order 1 and 20 circles and the nearest common material tends to a finite radius above the outer circle, a match forces the fields normalized in the gap to become unbounded in a neighborhood of the path to that material. For nonparallel incidence in a fixed ball this happens in every disk about the nearest limiting point. No bound on capacity or component geometry is needed. [Checks](check_local_gradient_stop.py).
 
 * **[Finitely many exceptional incident directions for each fixed planar obstacle](finitely-many-exceptional-incident-directions.md).** Fix a planar sound-soft $D,k$. Only finitely many single incident directions can admit any competitor, with no bound on the competitor size or number of components. The finite list for one pattern then leaves only finitely many competitors even as the incidence varies. Two prescribed directions might still have a common competitor. [Checks](check_exceptional_incidence.py).
