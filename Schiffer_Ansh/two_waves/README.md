@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Testing just one side of a reachable pole](one-side-of-a-reachable-pole.md).** For the stated inverse degree, one wave distinguishes the walls when a neighbor is the last pole on one side, regardless of its order or the orders on the other side. A finite removal procedure can shorten the test. [Exact checks](check_one_side_pole.py).
+
 * **[One wave from the ends of reflection chains](poles-at-the-ends-of-reflection-chains.md).** A finite parameter test now gives one-wave uniqueness under the inverse-branch hypotheses for all pole orders, including maps regular at both ends. A second criterion uses an accessible end mark without hypotheses on critical values. The example includes repeated products of coefficients. [Exact checks](check_ends_of_chains.py).
 
 * **[Switching the inverse branch of a rational gap map](switching-the-inverse-branch.md).** With two accessible inverse values and the stated branch conditions, the physical plane term transfers to every pole. Unequal orders at zero and infinity then exclude even one matching wave. The example admits no periodic path over the exterior. [Exact checks](check_inverse_branch_switch.py).
