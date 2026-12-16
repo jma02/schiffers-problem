@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Two growing coordinates must have equal masses](two-growing-coordinates-unequal-rates.md).** A shared atom at $t=0,u=r_j$ must have identical masses, even with unbounded winding. The proof estimates the angular integral on shrinking disks and returns to a fixed point. [Checks](check_unequal_rates.py).
+
 * **[Atomic approaches to extra poles](atomic-approaches-to-extra-poles.md).** For a common zero curve as in the paired cusp theorem, a point mass at a reflected end requires at least twice that mass at an extra pole of the opposite physical coordinate. All additional ends where the opposite physical coordinate remains finite are excluded for such atoms. [Checks](check_atomic_approaches.py).
 
 * **[Paired singularities on a common zero curve](paired-cusps-of-a-common-zero-curve.md).** For a rational exterior with simple poles away from zero and two nonparallel waves, any distinct smooth rival would give a curve whose two projections are inner functions. The Poisson measures of specified singular points must overlap on particular lifts, with a factor of two at reflected ends. This requires no finite branching of the competitor. [Checks](check_paired_cusps.py).
