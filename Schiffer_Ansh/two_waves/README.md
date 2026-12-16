@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Infinite fibers on the normalized curve](infinite-fibers-on-the-normalized-curve.md).** Outside a set of logarithmic capacity zero, fixing either lifted coordinate leaves infinitely many distinct values of the other, even after removing all repeat visits by the universal cover. No inverse branch can exist on a disk tangent at an exterior cusp. [Checks](check_normalized_fibers.py).
+
 * **[No point masses at the exterior poles](no-atoms-at-the-exterior-poles.md).** Every off-rim common zero arc would force nonzero singular continuous measures for all lifts of $t=0$ and $u=\infty$. An atom would force exact return after two turns, even for a competitor with no prescribed continuation. [Checks](check_exterior_pole_atoms.py).
 
 * **[Two growing coordinates must have equal masses](two-growing-coordinates-unequal-rates.md).** A shared atom at $t=0,u=r_j$ must have identical masses, even with unbounded winding. The proof estimates the angular integral on shrinking disks and returns to a fixed point. [Checks](check_unequal_rates.py).
