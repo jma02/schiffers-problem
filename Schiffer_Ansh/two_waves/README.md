@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Stability at crossings](stability-at-crossings.md).** Fixed nonopposite waves exclude matches near any planar crossing with fewer than four independent local solutions. Only uniform closeness of the two fluid patch boundaries is required, even for rapidly varying tangents. For opposite waves a passage of fixed clearance in one exterior or a lower bound from the measured patterns suffices. [Checks](check_crossing_stability.py).
+
 * **[Crossings at prime denominators](prime-angle-crossings.md).** For a line and circle or two circles meeting at angle $p\pi/q$ in lowest terms with $7\le q\le43$ prime, at most two independent real local solutions vanish on both arcs. This rules out two-wave matches at such exposed crossings. The first test uses a single matrix in characteristic $q$. [Verifier](check_prime_crossing.py).
 
 * **[Circular crossings through denominator 20](circular-crossings-by-reduction.md).** Two distinct prescribed waves distinguish any planar obstacles with a transverse crossing of circular arcs on the unbounded common exterior at angle $p\pi/q$ in lowest terms for $2\le q\le20$. The exact calculation for $11\le q\le20$ compares four integer orders under several reductions of the angle, including reductions at infinity. [Verifier](check_crossing_reduction.py).
