@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[A nearest row of disks obstructs exact agreement](discrete-ring-obstruction.md).** Near the circular crossing, suppose the nearest common components are $N$ small disks with separated centers on one fixed circle, positive weights of order at most $1/N$ with total bounded below, and bounded fields on a free annulus beyond them. Both complete patterns can agree only if the local input error is at least $\exp(-C\sqrt{N\log N})$. This rules out completing the four-row construction by changing the two central walls, even with zero added perturbation. [Checks](check_discrete_ring.py).
+
 * **[Exact agreement in a common nonnegative potential](positive-annular-control.md).** For any two distinct prescribed planar directions, two concentric sound-soft disks give identical full patterns in a single continuous, compactly supported potential outside them. The potential can be arbitrarily small in sup norm. This is an inhomogeneous medium, with four independent real fields in the gap. [Checks](check_annular_control.py).
 
 * **[Separation of paths for a limiting pair](separation-of-terminal-paths.md).** In the plane, compare stops of nearby paths for a hypothetical accumulating sequence of failing pairs. Two rank tests force quantitative separation, with exponents $2/3$ and $2/5$. In particular a locally Lipschitz stopping time forces both quadratic forms at almost every rank-two stop to be multiples of one real square. There is also a restriction on the derivative at a single stop. [Checks](check_terminal_paths.py).
