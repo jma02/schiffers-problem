@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Lower bounds on a hidden wall](lower-bounds-on-a-hidden-wall.md).** Any closed common zero wall in the fluid forces more than $2\pi$ of variation in the normalized four normal derivatives. For a strictly convex wall enclosing only fluid a second normalization gives more than $3\pi$, and the ratio of the two squared derivative magnitudes is constant or crosses its weighted mean at least four times. An exterior comparison charges lost pairs of sign changes to the area outside the wall. [Checks](check_hidden_wall_bounds.py).
+
 * **[Prescribed intermediate angles at the crossing of orders 1 and 179](prescribed-intermediate-angles-at-the-crossing.md).** Two waves distinguish the two configurations near this four-dimensional annulus for angles in neighborhoods of 30°, 45°, 60°, 90°, 120°, 135° and 150°. Common material can be distributed arbitrarily in the thin band at the outer wall. [Certificate](check_prescribed_intermediate_angles.py).
 
 * **[Variation along all common zero arcs in the fluid](variation-along-all-common-zero-arcs.md).** For arbitrary planar obstacles inside a disk the combined length of the directions of the normal derivative vectors along all common zero arcs there is at most $C\max(1,kR)^2$. Uniform in the angles, number and positive weights of the prescribed waves. For two waves this controls transitions in their derivative ratio, including for opposite incidences. A second bound uses the measured field on an enclosing circle. [Checks](check_common_zero_variation.py).
