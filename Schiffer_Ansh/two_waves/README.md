@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Arbitrary circular limits for two prescribed waves](arbitrary-circular-limits-at-opposite-incidence.md).** For either a short passage or a row of disks, any two distinct directions suffice when at most one angular order vanishes on all three circles. The two central radii are arbitrary. [Checks](check_hankel_shift_independence.py).
+
 * **[Any two prescribed directions at every layer radius](opposite-incidences-at-all-layer-radii.md).** Includes opposites for arbitrary layers with a suitable passage and for equal disk rows with arbitrarily small gaps, at the four-dimensional circular crossing. Local reciprocity couples real fields with different transmission scales. [Checks](check_standing_layer.py).
 
 * **[Local reciprocity through a shrinking layer](reciprocal-transfer-on-a-sector.md).** Auxiliary sector tests compare the scaled receiving traces of two real solutions arriving from opposite sides, even when one trace is only a measure. [Checks](check_sector_transfer.py).
