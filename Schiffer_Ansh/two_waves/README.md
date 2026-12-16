@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Two bounded rows suffice at any pair of directions](two-bounded-rows-near-the-crossing.md).** Near the separated order 1 and 20 circles, a local energy bound relative to the gap for one measured complex wave forces the surrounding material to approach the whole circle of radius $b^2/a$. All but finitely many first ray hits in any Hausdorff limit have that radius. A uniformly analytic inner arc excludes a match. The bound follows from the local capacity condition for every pair, including exact opposites, even when both measurements tend to zero. [Checks](check_two_bounded_rows.py).
+
 * **[Three real fields near the circular limit](three-real-fields-near-the-crossing.md).** The forced circle and inner arc results apply even to opposite or nearly opposite directions if just one measured pattern stays bounded away from zero. A loop integral replaces a rank condition, and elimination in the radius and angle bounds the exceptional projections. [Checks](check_three_rows.py).
 
 * **[A single short arc of the inner wall suffices](continuation-across-one-inner-arc.md).** In the same separated planar geometry near the order 1 and 20 circles, the two waves distinguish the obstacles eventually if the inner radial graph is uniformly analytic on even one fixed arc. It also suffices for one nonzero real field from the measured pair to continue through the arc with a bounded count of sign changes on a small crossing circle. Directions may coalesce under (1). Fixed opposites need the stated exterior condition. [Checks](check_inner_arc.py).
