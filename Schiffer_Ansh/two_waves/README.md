@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+**[One wave from one auxiliary harmonic function in any dimension](one-wave-from-a-nearly-radial-harmonic-function.md).** Set a harmonic function to zero on the obstacle and one on a surrounding sphere. If it is close enough in $L^2$ to a positive constant inside a smaller sphere and its radial harmonic extension outside, any one incident direction identifies the obstacle against every competitor. This includes many small particles distributed over a sphere of arbitrary radius, with any fixed finite total energy, and connected examples in dimensions at least three. [Checks](check_spherical_layer.py).
+
 * [One wave and polynomial density along a segment](one-wave-at-a-segment-with-polynomial-density.md). The result for arrays with varying particle sizes now holds for every single prescribed direction, including along the segment. One new estimate rotates the possible directions of complex zeros. Another excludes a zero ellipse when reflection gives no information.
 
 * [Nonparallel incidences at a segment with a polynomial density](two-waves-at-a-segment-with-polynomial-density.md). Any prescribed nonparallel pair identifies sufficiently fine arrays of sound-soft pieces with a nonnegative polynomial times the arcsine distribution of the normalized cell energies. Only the true obstacle is restricted. The result allows arbitrary fixed polynomial degree, different particle sizes and arbitrary total cell energy.
