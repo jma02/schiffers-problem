@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Equal speeds at a simple pole](equal-speeds-at-a-simple-pole.md).** For two continued wall arcs meeting at a common physical exterior point, a simple pole in the other coordinate excludes agreement at any prescribed pair when at least one horizontal derivative is nonzero. Even one match requires the derivative ratio to be positive real and different from one. The new equal-speed case includes arbitrary rotations. [Checks](check_equal_speeds.py).
+
 * **[Two merging zeros cannot escape more slowly than a simple pole](subcritical-escape-of-two-zero-curves.md).** When the larger horizontal displacement times the vertical coordinate tends to zero, the vertical coordinate has a finite limit under the stated path hypotheses. This excludes logarithms, their powers and suitably lower order poles even for a single physical wave, regardless of relative winding in the exterior access of Section 5. [Checks](check_subcritical_escape.py).
 
 * **[Two continued zeros with the same endpoint and different windings](same-endpoint-on-different-sheets.md).** Every component wound about differently by the two horizontal paths is removable for both waves. For a connected obstacle any nonzero winding excludes even one matching wave. Covers poles, isolated essential singularities and a logarithmic example at every frequency. [Checks](check_same_endpoint.py).
