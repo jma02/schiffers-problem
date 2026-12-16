@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Radial intervals with arbitrarily small gaps](radial-intervals-with-arbitrarily-small-gaps.md).** At orders 1 and 20 any two distinct fixed directions, including opposites, suffice in a shrinking layer if each occupied ray meets one interval containing its point on a common polar graph of uniformly bounded slope, and the layer thickness times the logarithm of the component count tends to zero. No lower bounds on individual widths, aspect ratios or gaps. [Checks](check_radial_interval_growth.py).
+
 * **[Surrounding pieces at arbitrarily many scales](pieces-at-arbitrarily-many-scales.md).** At orders 1 and 20 any two distinct directions suffice in a shrinking layer of components with disjoint angular projections if each projected width dominates the component's own maximum distance to the circle raised to a fixed power below two. A sum of the worst ratios at each scale also works, with no limit on the number of pieces per scale. [Checks](check_variable_angular_scales.py).
 
 * **[A finite number of pieces of arbitrary shape in a thin layer](a-finite-number-of-pieces-in-a-thin-layer.md).** Near the annulus of orders 1 and 20, two fixed nonopposite directions suffice when finitely many surrounding components have distinct limiting angles, no interference within their angular projections and widths tending to zero more slowly than the squared layer thickness. The required number is independent of how close the limiting angles are. For opposite directions a fixed sufficiently fine angular mesh suffices. [Checks](check_thin_layer_sectors.py).
