@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Fixed lifts when two poles coincide](fixed-lifts-with-shared-poles.md).** For a simple pole at zero of residue smaller in modulus than the leading coefficient, one wave forces a fixed pair of continued ends. At the original pair their limiting physical ratio is the diagonal ratio. [Checks](check_sharing_lifts.py).
+
 * **[Two nonparallel waves with a simple pole at zero](simple-pole-at-zero.md).** For a regular univalent rational exterior map $f(w)=aw+O(1)$, allow a simple pole at zero with residue of modulus less than $|a|$ and arbitrary other interior poles. Two nonparallel directions fixed in advance determine the solid against unrestricted admissible competitors. [Checks](check_simple_origin.py).
 
 * **[Small traces across a curve with two simple poles](equal-pole-small-traces.md).** For a rational exterior with a simple pole at zero, the continued ordinary exterior trace is the incident exponential plus a term bounded by $\exp(C\sqrt R)$ on every fixed determination at radius $R$. A change of variables in the Laplace integral equation gives the bound. [Checks](check_reversal_kernel.py).
