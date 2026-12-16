@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Successive accumulations on a general planar $C^2$ wall](successive-accumulations-on-c2-walls.md).** Write $\Sigma$ for the nonanalytic points. A distinct match for one direction requires an arc of uniform positive length missing $\Sigma'''$, the third successive set of accumulation points. The earlier smooth-wall conclusion thus holds with two continuous derivatives. An example has only countably many nonanalytic points, yet the stronger criterion proves uniqueness. [Checks](check_successive_accumulations.py).
+
 * **[A necessary arc with only countably many nonanalytic points](countable-nonanalytic-points.md).** In the plane a distinct match for one prescribed wave forces a wall arc of uniform positive length with at most countably many nonanalytic points. The true obstacles need only form a compact $C^2$ family, and the frequencies range over a compact positive interval. This gives uniqueness examples with analytic arcs of full total length and no local Hölder exponent for the second derivative at any exceptional point. [Checks](check_countable_wall.py).
 
 * **[A necessary arc of almost everywhere analyticity for arbitrary planar $C^2$ walls](twice-continuously-differentiable-walls.md).** A distinct match to one prescribed wave forces an arc of uniformly positive length whose nonanalytic points have length zero. The length depends on the compact family of true walls and the positive frequency band. Thus short total analytic length suffices even if the analytic arcs are dense, with no extra smoothness and no size restriction on the competitor. [Checks](check_twice_differentiable.py).
