@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Projection of two plane waves on a Dirichlet eigenspace](two-plane-waves-projected-on-a-dirichlet-eigenspace.md).** A strict, size-dependent half bound holds for the two-by-two matrix of inner products with its off-diagonal entries weighted by $|a+b|/2$. It bounds the scattered fields from below in every region of disagreement, uniformly even for nearly parallel incidences. Two rectangle examples test the dependence on size and angle. [Checks](check_two_plane_projection.py).
+
 * **[A two-pattern test on the observation sphere](two-patterns-on-the-observation-sphere.md).** In three dimensions, two prescribed distinct waves matching between different obstacles would require $F_a,zF_a,F_b,zF_b$ to be linearly independent on every open observation patch, with $z$ the stereographic coordinate, also with its conjugate. The interior energy identity holds in every dimension. [Checks](check_sphere_energy.py).
 
 * **[Two matching far fields cannot have a fractional linear ratio](fractional-linear-ratios-of-two-patterns.md).** For arbitrary planar obstacles and any two distinct prescribed directions, a match requires the four functions $F_a,zF_a,F_b,zF_b$ to be complex linearly independent on every open observation arc, with $z=\theta_1+i\theta_2$. In every bounded region of disagreement the four real fields and their first derivatives give twelve independent functions. Through order $m\ge1$ the mixed span has dimension at least $4m+8$. [Symbolic checks](check_two_pattern_ratios.py).
