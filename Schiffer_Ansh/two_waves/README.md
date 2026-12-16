@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[A uniform gap at the seventh disk eigenvalue](a-uniform-gap-at-the-seventh-disk-eigenvalue.md).** Any two prescribed directions suffice in the plane if both obstacles lie in a disk with $kR\le j_{3,1}+\eta$, for some absolute $\eta>0$ and $j_{3,1}=6.38016189\ldots$. It suffices to enclose one connected region of disagreement. On arbitrary open subsets whose seventh eigenvalue approaches the disk's seventh, the fifth must stay uniformly below it. Six radial cuts show why the sixth need not. [Exact checks](check_seventh_disk_level.py).
+
 * **[Projection of two plane waves on a Dirichlet eigenspace](two-plane-waves-projected-on-a-dirichlet-eigenspace.md).** A strict, size-dependent half bound holds for the two-by-two matrix of inner products with its off-diagonal entries weighted by $|a+b|/2$. It bounds the scattered fields from below in every region of disagreement, uniformly even for nearly parallel incidences. Two rectangle examples test the dependence on size and angle. [Checks](check_two_plane_projection.py).
 
 * **[A two-pattern test on the observation sphere](two-patterns-on-the-observation-sphere.md).** In three dimensions, two prescribed distinct waves matching between different obstacles would require $F_a,zF_a,F_b,zF_b$ to be linearly independent on every open observation patch, with $z$ the stereographic coordinate, also with its conjugate. The interior energy identity holds in every dimension. [Checks](check_sphere_energy.py).
