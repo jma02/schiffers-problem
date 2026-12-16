@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Two tangent zero curves at infinity](tangent-zero-curves-at-infinity.md).** For two short wall arcs the equal-slope case is now excluded for every single incident wave when the other coordinate grows up to the bound in (3). The proof requires no growth estimate on the field. Includes strictly nested analytic walls with logarithmic or essential singularities of the continued coordinates. [Checks](check_tangent_zero_curves.py).
+
 * **[Finiteness for a fixed gap without a size or component bound](entire-gap-solutions-and-unrestricted-arrays.md).** Let $h$ count the gap eigenfunctions and $t$ those extending to all of space. For $h-t<3$ no pair works. At $h-t=3$ all possible obstacles lie in a common ball. There are finitely many obstacles and pairs when $h\le7$ or when no nonzero extension decays at infinity. This covers every gap with $h=4$ admitting an entire eigenfunction. [Checks](check_entire_gap.py).
 
 * **[Repeated copies require additional interior eigenfunctions](interior-resonance-for-repeated-copies.md).** With the stated separation and access, $m$ translated changes require gap multiplicity at least $4m$ unless the larger solid and every smaller component share at least $4(m-r)$ independent interior solutions, where $r$ is the largest repetition count of a nonzero displacement. Applies to any two prescribed directions, including opposites. [Checks](check_repeated_copies.py).
