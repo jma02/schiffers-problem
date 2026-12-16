@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[One-wave inner projections and separation at the same ordinary end](one-wave-inner-projections.md).** For one direction, both projections of a proposed off-rim curve are inner. Their height measures at any two lifts over zero are mutually singular, as are the two at infinity. The proof controls the missing incident angles and selects two phases simultaneously. [Checks](check_phase_strip.py).
+
 * **[One wave at the original reflected end](one-wave-original-reflected-end.md).** A common zero curve reaching $t,u\to0$ with sublinear compact path lengths and at least one real incident exponent of full size lies on the rim. A sectorial decomposition and a product of the equations replace the assumption of a convergent fractional-power expansion. [Checks](check_sectorial_lags.py).
 
 * **[Any number of nonzero simple poles](any-number-of-nonzero-simple-poles.md).** Two prescribed nonparallel directions suffice in the plane at every $k>0$ when one obstacle has a regular univalent rational exterior map with any number of distinct nonzero simple interior poles. The competitor is arbitrary in the admissible sound-soft class. A path in one logarithmic coordinate allows the other coordinate to change branches along the path. [Checks](check_turn_path.py).
