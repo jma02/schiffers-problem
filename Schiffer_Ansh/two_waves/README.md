@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Counting crossings across all reference components](arbitrary-component-crossing-bound.md).** For one fixed wave and $D\subset B_R$ the sum of the angle denominators over distinct exposed crossings with all matches having connected joint exterior is $O(\max(1,kR)^4)$, regardless of the number of components. With arbitrary joint exteriors the same bound holds for denominators at least four, and a stronger weighted count holds. [Checks](check_component_crossings.py).
+
 * **[Stability at crossings](stability-at-crossings.md).** Fixed nonopposite waves exclude matches near any planar crossing with fewer than four independent local solutions. Only uniform closeness of the two fluid patch boundaries is required, even for rapidly varying tangents. For opposite waves a passage of fixed clearance in one exterior or a lower bound from the measured patterns suffices. [Checks](check_crossing_stability.py).
 
 * **[Crossings at prime denominators](prime-angle-crossings.md).** For a line and circle or two circles meeting at angle $p\pi/q$ in lowest terms with $7\le q\le43$ prime, at most two independent real local solutions vanish on both arcs. This rules out two-wave matches at such exposed crossings. The first test uses a single matrix in characteristic $q$. [Verifier](check_prime_crossing.py).
