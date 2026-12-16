@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Rational exteriors and algebraic arcs](rational-exteriors-and-algebraic-arcs.md).** If the true planar exterior has a rational map with only simple poles and finite value at zero, any two prescribed nonparallel directions at any positive frequency distinguish it from every different semialgebraic competitor. In fact every algebraic arc of a matching wall must lie on the true boundary. [Checks](check_rational_arc_ends.py).
+
 * **[One real measurement through disk arrays](real-fields-through-disk-arrays.md).** For a fixed nonempty common obstacle in the plane, equality on any open fluid patch identifies the disk list and the incident mixture of at most two waves, including purely imaginary opposite waves. A fixed connected gap with multiplicity at most seven admits at most one matching disk array across all pairs. [Checks](check_finite_trace_continuation.py).
 
 * **[Noncircular gaps with several holes from rational maps](rational-images-of-multiply-connected-gaps.md).** Suppose the gap is a conformal image of a disk with at least two disjoint round holes. If its map is rational with only simple poles, or is a polynomial of arbitrary degree, one plane wave suffices with arbitrary common exterior material. The proof includes poles at accumulation points of the reflected circles. [Checks](check_rational_round_gap.py).
