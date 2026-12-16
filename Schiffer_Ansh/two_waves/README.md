@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Finiteness over mixtures at arbitrary cavity volume](mixtures-at-arbitrary-cavity-volume.md).** In the plane, matches for varying complex ratios cannot accumulate at a continuous-graph limit, or more generally where the exterior has the specified Jordan arcs. No bound on hidden fluid or its eigenvalues is needed. [Checks](check_accessible_limit.py).
+
 * **[Constant complex levels approaching a Jordan arc](current-on-a-rough-arc.md).** A local stream function comparison forces an analytic subarc and loss of rank for the quotient. The initial arc need not have finite length. [Checks](check_current_levels.py).
 
 * **[A surrounding layer with a different center](eccentric-thin-layers.md).** Any single prescribed direction suffices for arbitrary limiting central radii when the layer has a fixed nonzero offset and a suitable passage or a row of disks. No count of angular modes is required. [Checks](check_eccentric_layers.py).
