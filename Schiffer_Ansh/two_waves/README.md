@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[A quantitative distance bound even as the directions merge](quantitative-forward-tip.md).** In the plane one prescribed pattern bounds the scaled radius of every competitor by $C A^2/\log(2+A)$, with $A=\max(1,kR)^2$ in general and $A=\max(1,kR)$ for a star-shaped reference. The proof estimates the full Helmholtz correction on transverse slices. [Exact checks](check_forward_tip.py).
+
 * **[Counting crossings across all reference components](arbitrary-component-crossing-bound.md).** For one fixed wave and $D\subset B_R$ the sum of the angle denominators over distinct exposed crossings with all matches having connected joint exterior is $O(\max(1,kR)^4)$, regardless of the number of components. With arbitrary joint exteriors the same bound holds for denominators at least four, and a stronger weighted count holds. [Checks](check_component_crossings.py).
 
 * **[Stability at crossings](stability-at-crossings.md).** Fixed nonopposite waves exclude matches near any planar crossing with fewer than four independent local solutions. Only uniform closeness of the two fluid patch boundaries is required, even for rapidly varying tangents. For opposite waves a passage of fixed clearance in one exterior or a lower bound from the measured patterns suffices. [Checks](check_crossing_stability.py).
