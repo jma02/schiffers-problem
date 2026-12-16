@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Two prescribed waves at a simple pole with arbitrary complex relative slope](two-waves-at-arbitrary-simple-pole-slopes.md).** Two distinct zero arcs reaching the same point on the same determination at a simple pole exclude a match, including opposite incidences. No location assumption on the limiting point is needed. For a nonpositive or nonreal relative slope even one wave suffices. Includes nested analytic walls with a nonreal slope of modulus one. [Checks](check_arbitrary_pole_slopes.py).
+
 * **[Two tangent zero curves at infinity](tangent-zero-curves-at-infinity.md).** For two short wall arcs the equal-slope case is now excluded for every single incident wave when the other coordinate grows up to the bound in (3). The proof requires no growth estimate on the field. Includes strictly nested analytic walls with logarithmic or essential singularities of the continued coordinates. [Checks](check_tangent_zero_curves.py).
 
 * **[Finiteness for a fixed gap without a size or component bound](entire-gap-solutions-and-unrestricted-arrays.md).** Let $h$ count the gap eigenfunctions and $t$ those extending to all of space. For $h-t<3$ no pair works. At $h-t=3$ all possible obstacles lie in a common ball. There are finitely many obstacles and pairs when $h\le7$ or when no nonzero extension decays at infinity. This covers every gap with $h=4$ admitting an entire eigenfunction. [Checks](check_entire_gap.py).
