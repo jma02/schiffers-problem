@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+- **[Simultaneous singular points for all boundary orders](all-boundary-orders-force-simultaneous-singular-points.md).** Every simply connected planar region of disagreement with piecewise analytic sides and analytic field extensions, including corners, must contain a point where two independent real combinations of the prescribed fields vanish together with their gradients. No restriction on the four boundary orders. The winding formula also treats holes. [Checks](check_common_boundary_orders.py).
+
 - [Boundary vanishing orders in the four-field count](boundary-orders-in-the-four-field-count.md). The winding depends on two gaps between the four orders. In a simply connected analytic region of disagreement there must be simultaneous singular zeros of two independent combinations, or a combination with at least five nodal domains. The first conclusion always holds if some normal derivative is nonzero at each boundary point. [Checks](check_boundary_orders.py).
 
 - [Simultaneous singular points near opposite incidence](singular-points-near-opposite-directions.md). For every fixed planar obstacle, as the two directions approach opposition the two limiting far fields predict where distant rank losses occur. In the indicated annulus their count grows as the inverse fourth power of the mean direction length, balanced by equally many positive indices to leading order. [Checks](check_near_opposite_points.py).
