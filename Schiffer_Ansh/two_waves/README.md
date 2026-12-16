@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[A thin layer of arbitrary common material with one opening](a-thin-layer-with-one-opening.md).** Near the circular crossing at a nonresonant layer radius, one-wave equality requires exponentially small fields in the gap. One straight passage of clearance much larger than the squared layer thickness rules this out, with no surviving boundary patch required. [Checks](check_thin_layer.py).
+
 * **[Surrounding obstacles near the four-dimensional circular example](exposed-walls-near-the-crossing.md).** A surviving boundary patch accessible from the gap excludes matching for two nonopposite waves. An exterior patch includes opposites. A single wave suffices for an off-center arc or a surviving connection to infinity. [Checks](check_exposed_modes.py).
 
 * **[Uniform doubling in every planar fluid disk](planar-doubling-along-fluid-paths.md).** For bounded obstacles and any fixed finite list of incidences, complex combinations have uniformly bounded vanishing order even inside nearly closed chambers. Includes a moving Lipschitz wall limit and a version for real combinations. [Checks](check_fluid_paths.py).
