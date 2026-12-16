@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Every ordinary pole requires a finite physical coordinate](every-ordinary-pole-requires-a-finite-coordinate.md).** The paired measure at $t=0$ can only use $u=1/p_j$ and must be dominated there with factor $1/2$. A fixed circle confines the logarithmic ratio and removes the equal-density case at two growing coordinates, with arbitrary branching. [Checks](check_trapped_ratio.py).
+
 * **[Different poles of the two angular integrals](different-poles-of-the-two-angular-integrals.md).** At $t=0,u=\bar p_j$ two signed fields exclude even a sequence of common zeros with fixed turn and converging logarithmic ratio on the growing ray. Finite Laplace integrals around one incident pole give incompatible residues. [Checks](check_angular_residues.py).
 
 * **[Equal densities at two growing coordinates](equal-densities-at-two-growing-coordinates.md).** At paired poles $t=0,u=\bar p_j$, the height densities agree wherever both are positive. A moving logarithmic potential rules out all unequal rates, including ratios at least five and infinitely many branches. [Checks](check_moving_saddle.py).
