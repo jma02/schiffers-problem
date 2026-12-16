@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Repeated copies require additional interior eigenfunctions](interior-resonance-for-repeated-copies.md).** With the stated separation and access, $m$ translated changes require gap multiplicity at least $4m$ unless the larger solid and every smaller component share at least $4(m-r)$ independent interior solutions, where $r$ is the largest repetition count of a nonzero displacement. Applies to any two prescribed directions, including opposites. [Checks](check_repeated_copies.py).
+
 * **[What two patterns and their reflected conjugates tell us](four-measured-patterns-and-entire-fields.md).** Their span has dimension three or four. At dimension three the data give an entire real field vanishing on all candidate walls. At gap multiplicity four the dimension determines all entire gap eigenfunctions. One algebraic wall patch anywhere forces dimension four. More generally for $m$ distinct waves such a patch forces independence of all $2m$ patterns and reflected conjugates, even for opposite waves. [Checks](check_entire_fields.py).
 
 * **[At most one cancellation on independent lines](cancellation-on-independent-lines.md).** On any collection of linearly independent directions and their reverses, at most one independent combination of the plane waves can be canceled by analytic densities on an obstacle. The combination must be real up to one phase. For two nonparallel matches the rank bound for $A^*A-AA^*$ rises to **six**, or **eight** if a common corrected standing wave is impossible. [Checks](check_independent_lines.py).
