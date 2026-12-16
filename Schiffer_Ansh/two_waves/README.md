@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Two continued zeros with the same endpoint and different windings](same-endpoint-on-different-sheets.md).** Every component wound about differently by the two horizontal paths is removable for both waves. For a connected obstacle any nonzero winding excludes even one matching wave. Covers poles, isolated essential singularities and a logarithmic example at every frequency. [Checks](check_same_endpoint.py).
+
 * **[High angular orders and arbitrary material in an enclosing annulus](high-angular-orders-and-arbitrary-surrounding-material.md).** Two prescribed waves, even opposite, distinguish configurations near a gap of orders 330 and 351. With fixed clearance, the common material may occupy the region up to $b^2/a$ and slightly beyond. The gap forces 660 sign changes but the disk trace derivative has exactly 632 zeros in one real projection. A separate contact argument also treats the orders 1 and 20 below $b^2/a$ with no condition on the far fields. [Interval checks](check_high_angular_orders.py).
 
 * **[Least squares for the largest obstacle](least-squares-for-the-largest-obstacle.md).** A polynomial fit using the sum of the squared moduli of the two total fields recovers exactly the volume cut off by common zeros. Matching of two given candidates is equivalent to equality of the limiting sets up to measure zero. Under a joint gradient condition a finite passing test is equivalent to being the largest matching obstacle. If each material component is small enough it proves full uniqueness. [Checks](check_least_squares_volume.py).
