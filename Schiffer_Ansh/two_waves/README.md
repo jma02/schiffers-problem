@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Linear families through arbitrary obstacles](linear-families-through-arbitrary-obstacles.md).** In a $C^2$ boundary chart take any finite-dimensional Lipschitz family of starting obstacles. There is a dense linear space of perturbations such that **every nonzero perturbation** in it identifies each resulting obstacle against every admissible sound-soft competitor, at all $k>0$ and for every nonzero finite sum of plane waves. This includes punctured lines through a prescribed starting shape. The unperturbed point is excluded. [Checks](check_linear_families.py).
+
 * **[Signs from the gap to the exterior disk](signs-from-the-gap-to-the-disk.md).** A match through a shrinking layer would require a real two-plane of disk field derivatives with at least 40 zeros for every nonzero combination. [Sampling](sample_disk_signs.py) did not yield a contradiction at the critical radius.
 
 * **[Symmetry only on the surrounding material](symmetry-only-on-the-surrounding-material.md).** In every dimension, a reflection or inversion exchanging two waves requires both even and odd modes in the limiting gap under either of two geometric tests. The actual central obstacles can be asymmetric. This excludes opposite-wave matches near the four-dimensional crossing of orders 2 and 20 with inversion-symmetric material in an arbitrarily perforated thin layer at $b^2/a$. [Interval checks](check_surrounding_symmetry.py).
