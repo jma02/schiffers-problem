@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Four-dimensional arrays of balls and circular tubes](four-dimensional-axial-arrays.md).** One wave in any direction identifies a finite separated array of balls centered on a common axis and tubes about round two-spheres centered on and perpendicular to that axis. The competitor is arbitrary. The axial case uses a planar incident field with a linear factor. [Checks](check_axial_array_shifts.py).
+
 * **[A quadratic bound for planar crossings and critical zeros](quadratic-crossing-count.md).** For a reference obstacle in $B_R$, the sum of the costs of exposed crossings in the earlier graph count is at most $C\max(1,kR)^2$. Each real phase has the same bound on the number of interior critical zeros counted with weight equal to the order minus one. [Checks](check_quadratic_crossing_count.py).
 
 * **[A quadratic number of prescribed directions suffices in the plane](quadratic-prescribed-directions.md).** For arbitrary $D\subset B_R$ and any different competitor, at most $C\max(1,kR)^2$ incident directions can give identical patterns. This removes the logarithm in the previous bound. There is no separation requirement. [Checks](check_translated_jets.py).
