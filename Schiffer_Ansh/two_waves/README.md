@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[The two exterior measures are mutually singular](separating-the-two-exterior-measures.md).** The ordinary exterior ends cannot pair with each other, even through continuous singular mass and infinitely many branches. Each now requires an additional pole of the opposite parameter. [Checks](check_exterior_measure_separation.py).
+
 * **[Infinite fibers in every exterior sector](infinite-fibers-in-every-exterior-sector.md).** On each connected piece above an arbitrarily narrow inward sector, the lifted second coordinate takes infinitely many distinct values over every first coordinate outside a set of logarithmic capacity zero. Infinitely many branch points are allowed. [Checks](check_sector_clusters.py).
 
 * **[No inverse over an exterior sector](no-inverse-over-an-exterior-sector.md).** Even a single branch over an arbitrarily narrow inward sector at either exterior cusp is impossible. The opposite logarithm may grow faster than linearly. [Checks](check_exterior_sectors.py).
