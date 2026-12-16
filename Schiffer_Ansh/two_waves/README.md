@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[One nearest disk with all other centers at arbitrary radii](nearest-disk-at-variable-radii.md).** For a bounded planar array of separated common disks with the local mass bound (1), even one disk of weight at least $c/N$ within $C/N$ of the innermost radius rules out exact two-wave agreement under exponentially accurate preparation near the circular crossing. No gap between rows or uniform bound on the incident fields at the disks is assumed. [Checks](check_variable_radii.py).
+
 * **[A nearest row of disks obstructs exact agreement](discrete-ring-obstruction.md).** Near the circular crossing, suppose the nearest common components are $N$ small disks with separated centers on one fixed circle, positive weights of order at most $1/N$ with total bounded below, and bounded fields on a free annulus beyond them. Both complete patterns can agree only if the local input error is at least $\exp(-C\sqrt{N\log N})$. This rules out completing the four-row construction by changing the two central walls, even with zero added perturbation. [Checks](check_discrete_ring.py).
 
 * **[Exact agreement in a common nonnegative potential](positive-annular-control.md).** For any two distinct prescribed planar directions, two concentric sound-soft disks give identical full patterns in a single continuous, compactly supported potential outside them. The potential can be arbitrarily small in sup norm. This is an inhomogeneous medium, with four independent real fields in the gap. [Checks](check_annular_control.py).
