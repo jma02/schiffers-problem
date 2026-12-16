@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Infinite fibers over every exterior horodisk](infinite-fibers-over-every-exterior-horodisk.md).** The infinite-fiber obstruction holds separately on every connected piece above a small disk tangent at an exterior cusp. The argument handles infinitely many branch points and arbitrary permutations among finitely many sheets. [Checks](check_horodisk_fibers.py).
+
 * **[Infinite fibers on the normalized curve](infinite-fibers-on-the-normalized-curve.md).** Outside a set of logarithmic capacity zero, fixing either lifted coordinate leaves infinitely many distinct values of the other, even after removing all repeat visits by the universal cover. No inverse branch can exist on a disk tangent at an exterior cusp. [Checks](check_normalized_fibers.py).
 
 * **[No point masses at the exterior poles](no-atoms-at-the-exterior-poles.md).** Every off-rim common zero arc would force nonzero singular continuous measures for all lifts of $t=0$ and $u=\infty$. An atom would force exact return after two turns, even for a competitor with no prescribed continuation. [Checks](check_exterior_pole_atoms.py).
