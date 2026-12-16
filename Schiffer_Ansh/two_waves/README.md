@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[What two patterns and their reflected conjugates tell us](four-measured-patterns-and-entire-fields.md).** Their span has dimension three or four. At dimension three the data give an entire real field vanishing on all candidate walls. At gap multiplicity four the dimension determines all entire gap eigenfunctions. One algebraic wall patch anywhere forces dimension four. More generally for $m$ distinct waves such a patch forces independence of all $2m$ patterns and reflected conjugates, even for opposite waves. [Checks](check_entire_fields.py).
+
 * **[At most one cancellation on independent lines](cancellation-on-independent-lines.md).** On any collection of linearly independent directions and their reverses, at most one independent combination of the plane waves can be canceled by analytic densities on an obstacle. The combination must be real up to one phase. For two nonparallel matches the rank bound for $A^*A-AA^*$ rises to **six**, or **eight** if a common corrected standing wave is impossible. [Checks](check_independent_lines.py).
 
 * **[A rank obstruction for fixed pairs in every dimension](operator-rank-for-prescribed-matches.md).** For the difference $A$ of the two far-field operators, a single match rules out normality. Two nonparallel matches force $A^*A-AA^*$ to have at least two eigenvalues of each sign, counting multiplicities. The same holds for opposite waves unless a corrected standing wave vanishes on both walls. Includes a finite interior test and a dimension bound for successive illuminations. [Checks](check_matching_rank.py).
