@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[At most one cancellation on independent lines](cancellation-on-independent-lines.md).** On any collection of linearly independent directions and their reverses, at most one independent combination of the plane waves can be canceled by analytic densities on an obstacle. The combination must be real up to one phase. For two nonparallel matches the rank bound for $A^*A-AA^*$ rises to **six**, or **eight** if a common corrected standing wave is impossible. [Checks](check_independent_lines.py).
+
 * **[A rank obstruction for fixed pairs in every dimension](operator-rank-for-prescribed-matches.md).** For the difference $A$ of the two far-field operators, a single match rules out normality. Two nonparallel matches force $A^*A-AA^*$ to have at least two eigenvalues of each sign, counting multiplicities. The same holds for opposite waves unless a corrected standing wave vanishes on both walls. Includes a finite interior test and a dimension bound for successive illuminations. [Checks](check_matching_rank.py).
 
 * **[Plane waves plus regular densities in any dimension](plane-waves-plus-regular-densities.md).** For any nonempty sound-soft obstacle, no integrable angular density cancels a plane-wave pattern, even at an interior eigenvalue. No analytic density cancels any nonzero combination of two nonparallel plane-wave columns. All positive iterates of the far-field operator on those two point sources are linearly independent. Equal weights on opposite directions permit cancellation. [Checks](check_plane_plus_density.py).
