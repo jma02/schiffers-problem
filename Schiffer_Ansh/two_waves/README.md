@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Two merging zeros cannot escape more slowly than a simple pole](subcritical-escape-of-two-zero-curves.md).** When the larger horizontal displacement times the vertical coordinate tends to zero, the vertical coordinate has a finite limit under the stated path hypotheses. This excludes logarithms, their powers and suitably lower order poles even for a single physical wave, regardless of relative winding in the exterior access of Section 5. [Checks](check_subcritical_escape.py).
+
 * **[Two continued zeros with the same endpoint and different windings](same-endpoint-on-different-sheets.md).** Every component wound about differently by the two horizontal paths is removable for both waves. For a connected obstacle any nonzero winding excludes even one matching wave. Covers poles, isolated essential singularities and a logarithmic example at every frequency. [Checks](check_same_endpoint.py).
 
 * **[High angular orders and arbitrary material in an enclosing annulus](high-angular-orders-and-arbitrary-surrounding-material.md).** Two prescribed waves, even opposite, distinguish configurations near a gap of orders 330 and 351. With fixed clearance, the common material may occupy the region up to $b^2/a$ and slightly beyond. The gap forces 660 sign changes but the disk trace derivative has exactly 632 zeros in one real projection. A separate contact argument also treats the orders 1 and 20 below $b^2/a$ with no condition on the far fields. [Interval checks](check_high_angular_orders.py).
