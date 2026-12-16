@@ -9,7 +9,7 @@ Let $\mathcal K$ be a compact family of nonempty bounded planar sound-soft obsta
 
 Here identification means that equality of the full complex sound-soft far fields at the specified $k$ and direction or directions implies equality of the obstacles, for any admissible bounded $C^2$ sound-soft competitor with connected exterior. There are no restrictions on the competitor's size or number of components. Neither true nor competing material is required to be connected. Around every fixed admissible obstacle the conclusions hold with some neighborhood and a common positive threshold. Otherwise a counterexample sequence converging in $C^2$ with lengths tending to zero, together with its limit, would contradict the compact-family statement.
 
-The [previous short-boundary proof](two-prescribed-waves-and-short-analytic-boundary.md) required a determinant bound on the directions. Here we obtain uniform $L^p$ estimates, $1<p<2$, on the two continued Green functions using only one wave. A second wave in part 2 is used for a qualitative statement on contacts at smooth nonanalytic wall points.
+This is an alternative proof of the [earlier theorem for arbitrary directions](arbitrary-directions-and-short-analytic-boundary.md). The [one-wave result for smooth walls](one-wave-with-short-dense-analytic-arcs.md) also removes the second direction in part 2. We use the framework of the [previous short-boundary proof](two-prescribed-waves-and-short-analytic-boundary.md) and obtain uniform $L^p$ estimates, $1<p<2$, on the two continued Green functions using only one wave. These yield the power bound in (6). A second wave in part 2 of this proof is used only for a qualitative statement on contacts at smooth nonanalytic wall points.
 
 ## 1. Three restrictions on the angles
 

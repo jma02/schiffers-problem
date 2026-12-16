@@ -33,7 +33,7 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
-* **[Short analytic boundary with no angle separation](one-wave-short-analytic-boundary.md).** On compact families of planar $C^2$ true obstacles and compact positive frequency bands, one prescribed wave suffices if the closure of the analytic part is short enough. For smooth walls and any two distinct directions, only the analytic part itself needs to be short, even if dense. Competitors are unrestricted in the admissible sound-soft class. [Checks](check_larger_height.py).
+* **[Uniform integral estimates and an alternative short-boundary proof](one-wave-short-analytic-boundary.md).** One prescribed wave gives uniform $L^p$ bounds for the two continued Green functions for $1<p<2$. Estimate (6) controls the normal derivative in terms of the length of the relevant wall set. See the [earlier theorem](arbitrary-directions-and-short-analytic-boundary.md) and the [stronger one-wave result for smooth walls](one-wave-with-short-dense-analytic-arcs.md). [Checks](check_larger_height.py).
 
 * **[Every two distinct directions for planar rational exteriors with nonzero simple poles](opposite-waves-for-rational-exteriors.md).** The opposite-direction case now joins the [nonparallel case](any-number-of-nonzero-simple-poles.md). Both waves are fixed in advance at any $k>0$. The competing sound-soft obstacle is arbitrary in the admissible class. Two consecutive choices of square root force an incident-free difference of the measured fields to vanish. [Checks](check_consecutive_saddles.py).
 
