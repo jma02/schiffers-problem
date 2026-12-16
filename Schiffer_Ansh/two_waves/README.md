@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Derivative tests for a single prescribed pair](derivatives-of-the-four-real-total-fields.md).** The eight first derivatives of the four real fields are independent in the plane. For opposite directions in every dimension, all derivatives at each fixed order are independent. For any pair in every dimension all orders together are independent along $(a-b)^\perp$. This gives tests using the eigenspace in any one region of disagreement, including with common auxiliary obstacles. [Checks](check_derivative_ranks.py).
+
 * **[Only finitely many exceptional pairs in the plane](finitely-many-prescribed-pairs-in-the-plane.md).** Fix a bounded planar $C^2$ sound-soft obstacle $D$ with connected exterior and $k>0$. Only finitely many ordered pairs of distinct directions admit a common different competitor, even allowing the competitor to change. In particular all sufficiently close distinct pairs identify $D$, with one threshold depending on $D,k$. The argument does not exclude an isolated bad pair. [Checks](check_planar_pair_finiteness.py).
 
 * **[Closed spaces of perturbations and independent patterns across obstacles](closed-perturbation-spaces-and-independent-patterns.md).** Through any admissible starting shape, a closed infinite-dimensional space of $C^2$ changes supported in one arbitrarily small patch per component gives uniqueness for **every nonzero change**, all frequencies and every nonzero finite plane-wave sum. The space has a smooth basis. Patterns across different changed obstacles are jointly independent even modulo all outgoing fields from the original solid. [Checks](check_closed_perturbations.py).
