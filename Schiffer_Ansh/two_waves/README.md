@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Different poles of the two angular integrals](different-poles-of-the-two-angular-integrals.md).** At $t=0,u=\bar p_j$ two signed fields exclude even a sequence of common zeros with fixed turn and converging logarithmic ratio on the growing ray. Finite Laplace integrals around one incident pole give incompatible residues. [Checks](check_angular_residues.py).
+
 * **[Equal densities at two growing coordinates](equal-densities-at-two-growing-coordinates.md).** At paired poles $t=0,u=\bar p_j$, the height densities agree wherever both are positive. A moving logarithmic potential rules out all unequal rates, including ratios at least five and infinitely many branches. [Checks](check_moving_saddle.py).
 
 * **[A gap in the paired growth rates](gap-in-paired-growth-rates.md).** At simultaneous poles $t=0,u=\bar p_j$ with positive shared mass, the ratio of additional to ordinary height densities must be one or at least five. This includes continuous singular mass and needs no inverse branch. [Checks](check_paired_rates.py).
