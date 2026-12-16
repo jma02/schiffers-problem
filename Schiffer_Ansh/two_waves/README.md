@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[A necessary arc of almost everywhere analyticity for arbitrary planar $C^2$ walls](twice-continuously-differentiable-walls.md).** A distinct match to one prescribed wave forces an arc of uniformly positive length whose nonanalytic points have length zero. The length depends on the compact family of true walls and the positive frequency band. Thus short total analytic length suffices even if the analytic arcs are dense, with no extra smoothness and no size restriction on the competitor. [Checks](check_twice_differentiable.py).
+
 * **[One wave for walls with Hölder continuous second derivatives](holder-walls-and-two-derivatives.md).** For a compact family of planar $C^2$ true walls and a positive compact frequency band, any distinct match forces an arc of uniform positive length. On this arc almost every point admitting a $C^{2,\alpha}$ neighborhood must be analytic. Hence if the true wall has this regularity off a null set, short total analytic length suffices for uniqueness, even with dense analytic arcs. No uniform Hölder bound is required. [Checks](check_holder_walls.py).
 
 * **[Uniform integral estimates and an alternative short-boundary proof](one-wave-short-analytic-boundary.md).** One prescribed wave gives uniform $L^p$ bounds for the two continued Green functions for $1<p<2$. Estimate (6) controls the normal derivative in terms of the length of the relevant wall set. See the [earlier theorem](arbitrary-directions-and-short-analytic-boundary.md) and the [stronger one-wave result for smooth walls](one-wave-with-short-dense-analytic-arcs.md). [Checks](check_larger_height.py).
