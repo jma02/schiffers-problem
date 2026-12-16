@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[The phase distribution of two scattered waves](phase-distribution-of-two-scattered-waves.md).** Equal exterior moduli force the phase ratio to cover the circle on every nonzero far-field component, with explicit measure identities and nonzero winding. The incident phase ratio must cover the circle on the walls. If even one value is missing, in every even dimension the four real fields are algebraically independent over arbitrary finite plane-wave coefficients. [Checks](check_phase_distribution.py)
+
 * **[Only one obstacle has to fit in a ball with $ka\le 11/4$ in three dimensions](one-sided-two-waves-in-three-dimensions.md).** Any two distinct prescribed waves identify it against all admissible sound-soft competitors. At a farthest point, curvature restricts the possible directions to a small cap. On the cap a bound on two tangential derivatives excludes every pair. [Interval verification](check_one_sided_three_dimensions.py).
 
 * **[Only one obstacle has to fit in a disk with $ka\le 9/4$](one-sided-two-wave-radius.md).** In the plane any two distinct prescribed incident waves, including opposite or arbitrarily close directions, identify that obstacle against **all** admissible sound-soft competitors. There is no size or location restriction on the competitor. The proof uses the sign of the second derivative at a farthest point and a difference of the incident waves. [Interval verification](check_one_sided_two_wave_radius.py).
