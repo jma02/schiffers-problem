@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Opposite waves at a simple pole at zero](opposites-at-zero.md).** With the same residue bound as the nonparallel theorem, every pair of distinct directions fixed in advance now suffices. Comparing the two expansions through the second derivative of the diagonal correction eliminates a constant displacement. [Checks](check_periodic_shift.py).
+
 * **[Fixed lifts when two poles coincide](fixed-lifts-with-shared-poles.md).** For a simple pole at zero of residue smaller in modulus than the leading coefficient, one wave forces a fixed pair of continued ends. At the original pair their limiting physical ratio is the diagonal ratio. [Checks](check_sharing_lifts.py).
 
 * **[Two nonparallel waves with a simple pole at zero](simple-pole-at-zero.md).** For a regular univalent rational exterior map $f(w)=aw+O(1)$, allow a simple pole at zero with residue of modulus less than $|a|$ and arbitrary other interior poles. Two nonparallel directions fixed in advance determine the solid against unrestricted admissible competitors. [Checks](check_simple_origin.py).
