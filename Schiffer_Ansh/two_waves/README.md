@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Rational exteriors against natural boundaries](rational-exteriors-against-natural-boundaries.md).** For the same rational exterior class with simple poles away from zero, one plane wave excludes competitors with an interior conformal map blocked along an open arc of a natural boundary. Locally, continuation of one parameter coordinate across a Jordan edge forces the other to extend on a dense open subset. [Checks](check_rational_natural_boundaries.py).
+
 * **[Rational exteriors and totally disconnected singularities](rational-exteriors-and-disconnected-singularities.md).** One wave identifies a planar obstacle with a rational exterior map having simple poles away from zero against any competitor whose interior maps continue meromorphically off compact totally disconnected sets. Essential singularities and arbitrary accumulations are allowed. [Checks](check_disconnected_singularities.py).
 
 * **[One wave for rational exteriors against algebraic arcs](one-wave-rational-exteriors-and-algebraic-arcs.md).** In the next result a single incident direction suffices, so opposite pairs are covered too. The proof uses the same measured field and its conjugate to force a constant shift to vanish. A sharper contour estimate handles zero leading incident growth. [Checks](check_one_wave_rational_arcs.py).
