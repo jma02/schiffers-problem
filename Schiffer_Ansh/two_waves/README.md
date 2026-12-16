@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Directions from separated poles and equal orders at the two ends](directions-from-separated-poles.md).** In a planar gap the test for possible incident directions now allows nonconsecutive pole pairs. When a rational map has a reachable pole at infinity of the same order as the pole at zero, two nonopposite directions always distinguish the obstacles, with arbitrary poles elsewhere. [Checks](check_separated_pole_directions.py).
+
 * **[Two reflected pairs sharing a pole](two-reflected-pairs-at-one-pole.md).** For a planar gap with three consecutive poles of the same order and the stated bounds elsewhere, any two prescribed nonopposite directions distinguish the walls. Agreement for one wave forces both reflected leading coefficients to equal the same explicit number. A related test gives a finite list of possible directions for longer chains. [Checks](check_two_reflected_pairs.py).
 
 * **[One exceptional reflected pair of poles](one-exceptional-reflected-pair.md).** For a nested planar pair whose rational gap map is finite at infinity, the only two nonzero finite poles can be reflections of one another and have arbitrary orders, subject to the stated location condition. Either prescribed wave distinguishes the obstacles. The proof also gives a test with further poles and arbitrary common exterior components. [Exact checks](check_exceptional_reflected_pair.py).
