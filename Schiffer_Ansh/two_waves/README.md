@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Two waves on planar $C^2$ walls with accumulating nonanalytic points](two-waves-and-accumulation-on-c2-walls.md).** For any distinct pair fixed in advance, a different match requires an arc of uniform positive length missing $\Sigma''$, where $\Sigma$ is the set of nonanalytic points. This sharpens the one-wave criterion using $\Sigma'''$. A third real field cancels two derivatives at each selected point. The last section gives examples where the two criteria differ. [Checks](check_two_wave_accumulation.py).
+
 * **[Successive accumulations on a general planar $C^2$ wall](successive-accumulations-on-c2-walls.md).** Write $\Sigma$ for the nonanalytic points. A distinct match for one direction requires an arc of uniform positive length missing $\Sigma'''$, the third successive set of accumulation points. The earlier smooth-wall conclusion thus holds with two continuous derivatives. An example has only countably many nonanalytic points, yet the stronger criterion proves uniqueness. [Checks](check_successive_accumulations.py).
 
 * **[A necessary arc with only countably many nonanalytic points](countable-nonanalytic-points.md).** In the plane a distinct match for one prescribed wave forces a wall arc of uniform positive length with at most countably many nonanalytic points. The true obstacles need only form a compact $C^2$ family, and the frequencies range over a compact positive interval. This gives uniqueness examples with analytic arcs of full total length and no local Hölder exponent for the second derivative at any exceptional point. [Checks](check_countable_wall.py).
