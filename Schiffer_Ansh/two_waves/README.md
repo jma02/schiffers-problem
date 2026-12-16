@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[A common null vector at limiting pairs](terminal-null-vector.md).** For a fixed planar obstacle, if distinct failing pairs of angles accumulate, the two quadratic forms at almost every rank-two stop satisfying the derivative condition must be multiples of one real square. The condition holds, in particular, when the two real columns of the second-coordinate derivative are independent. The proof requires no bound on drops between neighboring path lengths or on the number of components. [Checks](check_terminal_degeneracy.py).
+
 * **[Resolving much smaller disks at variable radii](smallest-resolved-disk.md).** Under the separation and local mass bounds (1), even an inverse-power weight such as $1/N^3$ at the nearest radius prevents exact two-wave agreement when the two circular inputs are approximated to $e^{-cN^q}$ with $4/5<q\le1$. For $q=1$ this extends to weights $e^{-C N^h}$ within $C N^{h-1}$ of the nearest radius for every $0<h<1/6$. [Checks](check_resolved_disk.py).
 
 * **[One nearest disk with all other centers at arbitrary radii](nearest-disk-at-variable-radii.md).** For a bounded planar array of separated common disks with the local mass bound (1), even one disk of weight at least $c/N$ within $C/N$ of the innermost radius rules out exact two-wave agreement under exponentially accurate preparation near the circular crossing. No gap between rows or uniform bound on the incident fields at the disks is assumed. [Checks](check_variable_radii.py).
