@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Any two prescribed directions at every layer radius](opposite-incidences-at-all-layer-radii.md).** Includes opposites for arbitrary layers with a suitable passage and for equal disk rows with arbitrarily small gaps, at the four-dimensional circular crossing. Local reciprocity couples real fields with different transmission scales. [Checks](check_standing_layer.py).
+
 * **[Local reciprocity through a shrinking layer](reciprocal-transfer-on-a-sector.md).** Auxiliary sector tests compare the scaled receiving traces of two real solutions arriving from opposite sides, even when one trace is only a measure. [Checks](check_sector_transfer.py).
 
 * **[A Fourier obstruction for opposite waves](opposite-wave-fourier-obstruction.md).** Two reciprocal trace identities are incompatible even modulo distributions supported at finitely many angles. The Hankel ratio has a nonrational asymptotic expansion. [Checks](check_opposite_fourier.py).
