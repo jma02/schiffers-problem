@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Variation along all common zero arcs in the fluid](variation-along-all-common-zero-arcs.md).** For arbitrary planar obstacles inside a disk the combined length of the directions of the normal derivative vectors along all common zero arcs there is at most $C\max(1,kR)^2$. Uniform in the angles, number and positive weights of the prescribed waves. For two waves this controls transitions in their derivative ratio, including for opposite incidences. A second bound uses the measured field on an enclosing circle. [Checks](check_common_zero_variation.py).
+
 * **[Two prescribed waves with no minimum angle](two-prescribed-waves-with-no-minimum-angle.md).** At the crossing of orders 1 and 179 every sufficiently close distinct pair works throughout a fixed neighborhood with arbitrary surrounding material at the wall. The same holds for one wave and its incident-angle derivative. For any analytic limiting outer wall a match forces a four-dimensional gap space with a uniform sign-change bound, even as the directions merge. [Certificate](check_no_minimum_angle.py).
 
 * **[Canceling the low mode with two prescribed waves](canceling-the-low-mode-with-two-prescribed-waves.md).** At an annulus with angular orders 1 and 179, opposite and sufficiently nearly opposite waves distinguish the configurations even with arbitrary material in a thin band at the outer wall. Canceling the two real low modes leaves a derivative with at least 358 sign changes. Every available outer combination in the selected three-dimensional space has at most 342 zeros. [Interval certificate](check_canceling_low_mode.py)
