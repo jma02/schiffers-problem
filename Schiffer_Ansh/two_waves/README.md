@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Three bounded real fields at the critical radius](three-rows-at-the-transition.md).** Near the order 1 and 20 annulus, for directions bounded away from opposites, two singular values of the fields normalized in the gap must diverge in every disk crossing the forced circle, under fixed clearance. Under the local capacity condition, even without clearance, both far fields must tend to zero and the directions must approach opposites. [Checks](check_transition_projection.py).
+
 * **[Seven local variations of the gap](seven-local-variations-of-the-gap.md).** In any dimension choose six shape changes on any smooth boundary patch. For a compact positive frequency interval, only finitely many nearby combinations can support any two-wave match, even with the rest of the obstacles unrestricted. Near multiplicity $h$ the bound is $(h-3)^7$ for the six parameters and frequency jointly, uniform under small fixed deformations elsewhere. Seven shape changes work at fixed frequency. [Checks](check_seven_variations.py).
 
 * **[No polynomial identities with arbitrary plane-wave coefficients in the plane](all-plane-wave-coefficients-in-the-plane.md).** For any pair in the plane and every opposite pair in even dimensions, the four real fields are algebraically independent over all finite sums of plane waves with unrestricted frequencies. When the gap has multiplicity four, any relation of this kind rules out a match. Includes the planar proof that the two scattered fields cannot have identical modulus on an open set. [Checks](check_all_plane_coefficients.py).
