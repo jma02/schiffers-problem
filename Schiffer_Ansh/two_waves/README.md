@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* [Arbitrary prescribed directions and up to three low modes](two-arbitrary-directions-and-low-annular-modes.md). For any fixed pair of distinct directions and sufficiently large scaled outer radius $b$, the annular comparison allows up to three real modes below $0.90b$ with arbitrary common material in a thin outer collar. This covers infinitely many four-dimensional examples with orders $2j,3j$. The lower bound in the shadow on every fixed arc works for all real combinations of the two disk fields.
+
 * [Two waves at a right or obtuse angle](two-waves-at-right-or-obtuse-angles.md). For all sufficiently large outer radii $b$ in scaled coordinates, any pair with $d_1\cdot d_2\le0$ distinguishes configurations near an annulus with all resonant orders at least $0.99b$, even with arbitrary common material in the shrinking outer collar. The proof includes infinitely many annuli of multiplicity four. For opposite waves any fixed fraction above $2/\pi$ suffices.
 
 * [Complete winding count for four fields](interior-orders-and-the-complete-winding-count.md). The four vanishing orders determine every interior contribution, including in the presence of curves of singular points. In a simply connected analytic region of disagreement with fields extending through the boundary and no common interior zero, at least two distinct points have orders $(0,1,b,b)$ with $b\ge2$.
