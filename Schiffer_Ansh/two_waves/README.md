@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+- **[Arrays at all particle sizes from one incident wave](one-wave-for-arrays-at-all-particle-sizes.md).** At sufficiently many cosine-spaced centers along any fixed segment, any congruent collections of pieces fitting the indicated cells are determined against arbitrary competitors. Allows independent rotations, arbitrarily small sizes, and the intermediate limit with nonzero trace. The more general criterion uses the energy of the normalized flux on the cell boundaries. [Checks](check_all_particle_sizes.py).
+
 - [One-sided continuation in elliptic coordinates](one-sided-continuation-in-elliptic-coordinates.md). Under the stated continuation and growth assumptions, any real analytic zero arc of a single plane wave plus its scattered field lies on a confocal level. Only one level is possible. The field need not vanish on the segment. [Checks](check_one_sided_continuation.py).
 
 - [Disconnected material near a segment by logarithmic capacity](one-wave-near-a-segment-by-capacity.md). Any single direction suffices when the capacity is close to that of the limiting segment, even with exceptional pieces away from it of small capacity. Includes arbitrarily many components with vanishing total projected length. [Checks](check_segment_capacity.py).
