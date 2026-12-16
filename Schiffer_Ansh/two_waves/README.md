@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Two prescribed waves for rational exteriors of degree three](rational-exterior-degree-three.md).** Any two nonparallel directions identify a regular planar exterior $az+b+c_1/(z-p_1)+c_2/(z-p_2)$ with distinct nonzero interior poles, against every admissible sound-soft competitor at every $k>0$. The proof includes $p_2=-p_1$ and gives pointwise height bounds for any number of simple nonzero poles. [Checks](check_rational_degree_three.py).
+
 * **[Every ordinary pole requires a finite physical coordinate](every-ordinary-pole-requires-a-finite-coordinate.md).** The paired measure at $t=0$ can only use $u=1/p_j$ and must be dominated there with factor $1/2$. A fixed circle confines the logarithmic ratio and removes the equal-density case at two growing coordinates, with arbitrary branching. [Checks](check_trapped_ratio.py).
 
 * **[Different poles of the two angular integrals](different-poles-of-the-two-angular-integrals.md).** At $t=0,u=\bar p_j$ two signed fields exclude even a sequence of common zeros with fixed turn and converging logarithmic ratio on the growing ray. Finite Laplace integrals around one incident pole give incompatible residues. [Checks](check_angular_residues.py).
