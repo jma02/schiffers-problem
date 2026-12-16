@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[A quadratic number of prescribed directions suffices in the plane](quadratic-prescribed-directions.md).** For arbitrary $D\subset B_R$ and any different competitor, at most $C\max(1,kR)^2$ incident directions can give identical patterns. This removes the logarithm in the previous bound. There is no separation requirement. [Checks](check_translated_jets.py).
+
 * **[One prescribed pattern bounds the entire competitor radius](linear-one-wave-enclosure.md).** In scaled coordinates every competitor lies in $B_{C_n A}$, with $A=\max(1,kR)$ for a star-shaped reference in any dimension and $A=\max(1,kR)^2$ for an arbitrary planar reference. For any $p\ge1$ prescribed directions the full list satisfies $p\log_2 L\le C_n A^n$, independently of angular separation and of the connectivity of joint exteriors. [Checks](check_enclosure_steps.py).
 
 * **[A quantitative distance bound even as the directions merge](quantitative-forward-tip.md).** In the plane one prescribed pattern bounds the scaled radius of every competitor by $C A^2/\log(2+A)$, with $A=\max(1,kR)^2$ in general and $A=\max(1,kR)$ for a star-shaped reference. The proof estimates the full Helmholtz correction on transverse slices. [Exact checks](check_forward_tip.py).
