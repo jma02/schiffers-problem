@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[All derivatives at a limiting pair](all-derivatives-at-limiting-pairs.md).** If the two real columns of the second-coordinate derivative are independent at good stops, almost every such stop satisfies the zero identities in every order of the two lifted derivatives. In particular both quadratic forms vanish. The argument also treats a closed set of contacts whose projection has dense gaps. [Checks](check_lifted_derivatives.py).
+
 * **[A common null vector at limiting pairs](terminal-null-vector.md).** For a fixed planar obstacle, if distinct failing pairs of angles accumulate, the two quadratic forms at almost every rank-two stop must be multiples of one real square. The proof requires no bound on drops between neighboring path lengths or on the number of components. [Checks](check_terminal_degeneracy.py).
 
 * **[Resolving much smaller disks at variable radii](smallest-resolved-disk.md).** Under the separation and local mass bounds (1), even an inverse-power weight such as $1/N^3$ at the nearest radius prevents exact two-wave agreement when the two circular inputs are approximated to $e^{-cN^q}$ with $4/5<q\le1$. For $q=1$ this extends to weights $e^{-C N^h}$ within $C N^{h-1}$ of the nearest radius for every $0<h<1/6$. [Checks](check_resolved_disk.py).
