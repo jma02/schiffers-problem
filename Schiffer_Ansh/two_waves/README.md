@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[A uniqueness test from the two measured patterns alone](small-scattering-of-a-combination-determines-the-obstacle.md).** In the plane fix bounds on the radius and number of components of the reference obstacle. If a normalized combination of the average and the divided difference of the two far fields is sufficiently small, no competitor of any size or component count can match them. Uniform even at opposite or merging directions. The threshold is qualitative. [Checks](check_small_scattering_combination.py).
+
 * **[Uniqueness near parallel planes in every dimension](uniqueness-near-parallel-planes.md).** For any fixed enclosing radius and frequency, two prescribed waves distinguish a true obstacle sufficiently close to the parallel planes on which a combination of the waves vanishes, even with additional material of small capacity. There is no restriction on the competitor or minimum angle. A single specified coherent combination also works when the planes are known. [Checks](check_parallel_planes.py).
 
 * **[Lower bounds on a hidden wall](lower-bounds-on-a-hidden-wall.md).** Any closed common zero wall in the fluid forces more than $2\pi$ of variation in the normalized four normal derivatives. For a strictly convex wall enclosing only fluid a second normalization gives more than $3\pi$, and the ratio of the two squared derivative magnitudes is constant or crosses its weighted mean at least four times. An exterior comparison charges lost pairs of sign changes to the area outside the wall. [Checks](check_hidden_wall_bounds.py).
