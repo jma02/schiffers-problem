@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[One wave from the ends of reflection chains](poles-at-the-ends-of-reflection-chains.md).** A finite parameter test now gives one-wave uniqueness under the inverse-branch hypotheses for all pole orders, including maps regular at both ends. A second criterion uses an accessible end mark without hypotheses on critical values. The example includes repeated products of coefficients. [Exact checks](check_ends_of_chains.py).
+
 * **[Switching the inverse branch of a rational gap map](switching-the-inverse-branch.md).** With two accessible inverse values and the stated branch conditions, the physical plane term transfers to every pole. Unequal orders at zero and infinity then exclude even one matching wave. The example admits no periodic path over the exterior. [Exact checks](check_inverse_branch_switch.py).
 
 * **[Opposite waves and distinct products](opposite-waves-and-isolated-products.md).** If a rational planar gap map has a reachable pole at infinity and the same pole order at zero, any two distinct incident directions distinguish the walls, including opposite directions. Odd order suffices for a single wave. At a reachable finite pole a related sign test uses distinct products of coefficients. [Checks](check_isolated_products.py).
