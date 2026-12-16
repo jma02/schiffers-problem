@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[No fixed separation from the outer wall is needed under the capacity condition](common-material-up-to-the-outer-wall.md).** Near the order 1 and 20 circles, two prescribed nonparallel waves distinguish the obstacles even if the surrounding components approach the outer wall arbitrarily fast. For every pair, including opposites, agreement forces the surrounding material to approach the whole circle of radius $b^2/a$ and excludes a uniform analytic inner arc. A local lemma treats an arbitrary regular point of a moving zero arc. [Checks](check_outer_contact.py).
+
 * **[Two bounded rows suffice at any pair of directions](two-bounded-rows-near-the-crossing.md).** Near the separated order 1 and 20 circles, a local energy bound relative to the gap for one measured complex wave forces the surrounding material to approach the whole circle of radius $b^2/a$. All but finitely many first ray hits in any Hausdorff limit have that radius. A uniformly analytic inner arc excludes a match. The bound follows from the local capacity condition for every pair, including exact opposites, even when both measurements tend to zero. [Checks](check_two_bounded_rows.py).
 
 * **[Three real fields near the circular limit](three-real-fields-near-the-crossing.md).** The forced circle and inner arc results apply even to opposite or nearly opposite directions if just one measured pattern stays bounded away from zero. A loop integral replaces a rank condition, and elimination in the radius and angle bounds the exceptional projections. [Checks](check_three_rows.py).
