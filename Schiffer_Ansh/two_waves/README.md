@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+- [One-sided continuation in elliptic coordinates](one-sided-continuation-in-elliptic-coordinates.md). Under the stated continuation and growth assumptions, any real analytic zero arc of a single plane wave plus its scattered field lies on a confocal level. Only one level is possible. The field need not vanish on the segment. [Checks](check_one_sided_continuation.py).
+
 - [Disconnected material near a segment by logarithmic capacity](one-wave-near-a-segment-by-capacity.md). Any single direction suffices when the capacity is close to that of the limiting segment, even with exceptional pieces away from it of small capacity. Includes arbitrarily many components with vanishing total projected length. [Checks](check_segment_capacity.py).
 
 * **[One plane wave near any segment](one-wave-near-any-segment.md).** At each fixed enclosing radius, every connected planar obstacle in a sufficiently thin strip of arbitrary orientation is determined by any single plane wave against every admissible competitor. In particular the two-wave result includes opposite and arbitrarily close directions without an angle-dependent thickness. [Checks](check_one_wave_near_any_segment.py).
