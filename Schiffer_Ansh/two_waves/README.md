@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+- [Winding of the determinant of four fields](winding-of-the-four-field-determinant.md). An index formula for regions of disagreement using both prescribed waves, including opposites. In a simply connected region with the stated boundary rank, two independent real combinations must have simultaneous singular zeros. The count includes holes and zeros of any order of the boundary Wronskian. [Checks](check_four_field_winding.py).
+
 - **[Arrays at all particle sizes from one incident wave](one-wave-for-arrays-at-all-particle-sizes.md).** At sufficiently many cosine-spaced centers along any fixed segment, any congruent collections of pieces fitting the indicated cells are determined against arbitrary competitors. Allows independent rotations, arbitrarily small sizes, and the intermediate limit with nonzero trace. The more general criterion uses the energy of the normalized flux on the cell boundaries. [Checks](check_all_particle_sizes.py).
 
 - [One-sided continuation in elliptic coordinates](one-sided-continuation-in-elliptic-coordinates.md). Under the stated continuation and growth assumptions, any real analytic zero arc of a single plane wave plus its scattered field lies on a confocal level. Only one level is possible. The field need not vanish on the segment. [Checks](check_one_sided_continuation.py).
