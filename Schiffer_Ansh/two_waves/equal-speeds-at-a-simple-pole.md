@@ -12,7 +12,7 @@ Here $q_i,q_o$ are functions of the continued parameter, and $h$ is holomorphic 
 
 **Corollary.** The exclusion for two waves holds for every simple pole at the stated common endpoint, even if both derivatives are zero. Indeed in that case both horizontal displacements are $O(v^2)$, so [the slower growth theorem](subcritical-escape-of-two-zero-curves.md), Section 5 with pole order one, rules out even a single matching wave.
 
-The new case is equal absolute values of the two derivatives, in particular when their ratio is an irrational rotation. In the [earlier simple pole proof](two-local-arcs-and-two-waves.md), a compactness argument used evaluation strictly inside a unit disk. Evaluation at another point on its boundary does not give the same compactness. We prove a local result explaining why there can be only finitely many independent solutions, with one explicit possible exception. The real wall equations exclude that exception for equal speeds.
+The [arbitrary slope proof](two-waves-at-arbitrary-simple-pole-slopes.md) already treats equal speeds, including irrational rotations, when both zeros are on the same determination. Here we give an alternative proof of the local assertion using the return operator on a closed space of Taylor coefficients. Section 4 uses the [winding argument](same-endpoint-on-different-sheets.md) to cover distinct horizontal paths to the same exterior point without assuming equality of the determinations in advance.
 
 ## 1. A local alternative for the two zero curves
 
