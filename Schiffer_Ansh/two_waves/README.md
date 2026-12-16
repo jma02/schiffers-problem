@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* [Nonparallel incidences at a segment with a polynomial density](two-waves-at-a-segment-with-polynomial-density.md). Any prescribed nonparallel pair identifies sufficiently fine arrays of sound-soft pieces with a nonnegative polynomial times the arcsine distribution of the normalized cell energies. Only the true obstacle is restricted. The result allows arbitrary fixed polynomial degree, different particle sizes and arbitrary total cell energy.
+
 * [Arbitrary prescribed directions and up to three low modes](two-arbitrary-directions-and-low-annular-modes.md). For any fixed pair of distinct directions and sufficiently large scaled outer radius $b$, the annular comparison allows up to three real modes below $0.90b$ with arbitrary common material in a thin outer collar. This covers infinitely many four-dimensional examples with orders $2j,3j$. The lower bound in the shadow on every fixed arc works for all real combinations of the two disk fields.
 
 * [Two waves at a right or obtuse angle](two-waves-at-right-or-obtuse-angles.md). For all sufficiently large outer radii $b$ in scaled coordinates, any pair with $d_1\cdot d_2\le0$ distinguishes configurations near an annulus with all resonant orders at least $0.99b$, even with arbitrary common material in the shrinking outer collar. The proof includes infinitely many annuli of multiplicity four. For opposite waves any fixed fraction above $2/\pi$ suffices.
