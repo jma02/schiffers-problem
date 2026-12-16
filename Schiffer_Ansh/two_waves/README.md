@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Two reflected pairs sharing a pole](two-reflected-pairs-at-one-pole.md).** For a planar gap with three consecutive poles of the same order and the stated bounds elsewhere, any two prescribed nonopposite directions distinguish the walls. Agreement for one wave forces both reflected leading coefficients to equal the same explicit number. A related test gives a finite list of possible directions for longer chains. [Checks](check_two_reflected_pairs.py).
+
 * **[One exceptional reflected pair of poles](one-exceptional-reflected-pair.md).** For a nested planar pair whose rational gap map is finite at infinity, the only two nonzero finite poles can be reflections of one another and have arbitrary orders, subject to the stated location condition. Either prescribed wave distinguishes the obstacles. The proof also gives a test with further poles and arbitrary common exterior components. [Exact checks](check_exceptional_reflected_pair.py).
 
 * **[Two waves on planar $C^2$ walls with accumulating nonanalytic points](two-waves-and-accumulation-on-c2-walls.md).** For any distinct pair fixed in advance, a different match requires an arc of uniform positive length missing $\Sigma''$, where $\Sigma$ is the set of nonanalytic points. This sharpens the one-wave criterion using $\Sigma'''$. A third real field cancels two derivatives at each selected point. The last section gives examples where the two criteria differ. [Checks](check_two_wave_accumulation.py).
