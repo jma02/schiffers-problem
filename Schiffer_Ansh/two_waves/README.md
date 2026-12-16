@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[One prescribed wave for a surrounding layer following a smooth nonanalytic curve](a-layer-following-a-smooth-nonanalytic-curve.md).** At arbitrary limiting central radii, even a single match requires exponential loss through a shrinking layer if its limiting curve has a nowhere-analytic patch. One clear passage or two-sided sections on just that patch exclude a match. An analytic quotient of two normal derivatives forces local analyticity of a smooth planar wall. [Checks](check_nonanalytic_layer.py)
+
 * **[Arbitrarily many radial intervals in a shrinking layer](arbitrarily-many-radial-intervals.md).** Near the circular crossing of orders 1 and 20, any two fixed distinct directions distinguish the obstacles if the surrounding pieces meet each occupied ray in an interval extending to both sides of a common Lipschitz graph as in (1). No component count, minimum width or gap size is required. The two lengths can have ratios tending to zero. [Checks](check_arbitrarily_many_radial_intervals.py)
 
 * **[The phase distribution of two scattered waves](phase-distribution-of-two-scattered-waves.md).** Equal exterior moduli force the phase ratio to cover the circle on every nonzero far-field component, with explicit measure identities and nonzero winding. The incident phase ratio must cover the circle on the walls. If even one value is missing, in every even dimension the four real fields are algebraically independent over arbitrary finite plane-wave coefficients. [Checks](check_phase_distribution.py)
