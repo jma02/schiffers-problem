@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Growth for every real combination of two measured waves](growth-for-every-combination-of-two-measured-waves.md).** In the plane the smallest singular value of the normalized pair controls growth in every fluid disk, even at opposite incidence. The same estimate bounds singular zeros and the variation on all hidden arcs after arbitrary invertible real changes of coordinates. No bound on component count is required. [Checks](check_two_wave_growth.py).
+
 * **[A uniqueness test from the two measured patterns alone](small-scattering-of-a-combination-determines-the-obstacle.md).** In the plane fix bounds on the radius and number of components of the reference obstacle. If a normalized combination of the average and the divided difference of the two far fields is sufficiently small, no competitor of any size or component count can match them. Uniform even at opposite or merging directions. The threshold is qualitative. [Checks](check_small_scattering_combination.py).
 
 * **[Uniqueness near parallel planes in every dimension](uniqueness-near-parallel-planes.md).** For any fixed enclosing radius and frequency, two prescribed waves distinguish a true obstacle sufficiently close to the parallel planes on which a combination of the waves vanishes, even with additional material of small capacity. There is no restriction on the competitor or minimum angle. A single specified coherent combination also works when the planes are known. [Checks](check_parallel_planes.py).
