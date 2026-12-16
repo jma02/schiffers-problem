@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Dependent derivative columns at limiting pairs](dependent-derivatives-at-limiting-pairs.md).** If pairs of matching directions accumulate for one fixed planar obstacle, the real and imaginary columns of the free-coordinate derivative must be dependent at almost every good finite stop. The proof uses all orders of the contact conditions and a flux estimate valid without any length bound on the limiting wall. [Checks](check_dependent_derivatives.py).
+
 * **[All derivatives at a limiting pair](all-derivatives-at-limiting-pairs.md).** If the two real columns of the second-coordinate derivative are independent at good stops, almost every such stop satisfies the zero identities in every order of the two lifted derivatives. In particular both quadratic forms vanish. The argument also treats a closed set of contacts whose projection has dense gaps. [Checks](check_lifted_derivatives.py).
 
 * **[A common null vector at limiting pairs](terminal-null-vector.md).** For a fixed planar obstacle, if distinct failing pairs of angles accumulate, the two quadratic forms at almost every rank-two stop must be multiples of one real square. The proof requires no bound on drops between neighboring path lengths or on the number of components. [Checks](check_terminal_degeneracy.py).
