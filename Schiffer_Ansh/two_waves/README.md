@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Two waves through a layer around an arbitrary wall](two-waves-through-a-layer-around-an-arbitrary-wall.md).** The inner solid can vary without a limit or a component bound. Around a fixed outer wall, for a sufficiently close surrounding curve with a nowhere-analytic patch, matches have a subsequence where either every unit combination of the two waves is detected in an inner disk or all decay exponentially. A clear passage or two-sided sections on one patch exclude exponential decay. For small normal graphs the first alternative forces the added material to have vanishing capacity. [Checks](check_layer_alternatives.py)
+
 * **[One prescribed wave for a surrounding layer following a smooth nonanalytic curve](a-layer-following-a-smooth-nonanalytic-curve.md).** At arbitrary limiting central radii, even a single match requires exponential loss through a shrinking layer if its limiting curve has a nowhere-analytic patch. One clear passage or two-sided sections on just that patch exclude a match. An analytic quotient of two normal derivatives forces local analyticity of a smooth planar wall. [Checks](check_nonanalytic_layer.py)
 
 * **[Arbitrarily many radial intervals in a shrinking layer](arbitrarily-many-radial-intervals.md).** Near the circular crossing of orders 1 and 20, any two fixed distinct directions distinguish the obstacles if the surrounding pieces meet each occupied ray in an interval extending to both sides of a common Lipschitz graph as in (1). No component count, minimum width or gap size is required. The two lengths can have ratios tending to zero. [Checks](check_arbitrarily_many_radial_intervals.py)
