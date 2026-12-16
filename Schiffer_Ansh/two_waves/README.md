@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Isolated parts of a limiting solid](isolated-clusters-in-the-limit.md).** In every dimension a sequence of distinct matches over mixtures cannot have a totally disconnected filled limit. Near an accessible point where one field stays nonzero, the limiting component must extend out of the ball where its rotated real part is positive. In the plane the local accessible fluid components are simply connected. [Checks](check_cluster_energy.py).
+
 * **[Finiteness over mixtures at arbitrary cavity volume](mixtures-at-arbitrary-cavity-volume.md).** In the plane, matches for varying complex ratios cannot accumulate at a continuous-graph limit, or more generally where the exterior has the specified Jordan arcs. No bound on hidden fluid or its eigenvalues is needed. [Checks](check_accessible_limit.py).
 
 * **[Constant complex levels approaching a Jordan arc](current-on-a-rough-arc.md).** A local stream function comparison forces an analytic subarc and loss of rank for the quotient. The initial arc need not have finite length. [Checks](check_current_levels.py).
