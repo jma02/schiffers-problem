@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Paired singularities on a common zero curve](paired-cusps-of-a-common-zero-curve.md).** For a rational exterior with simple poles away from zero and two nonparallel waves, any distinct smooth rival would give a curve whose two projections are inner functions. The Poisson measures of specified singular points must overlap on particular lifts, with a factor of two at reflected ends. This requires no finite branching of the competitor. [Checks](check_paired_cusps.py).
+
 * **[Finite branching for rational exteriors](finite-branching-for-rational-exteriors.md).** One wave suffices against competitors whose interior maps satisfy polynomial equations with meromorphic coefficients off compact totally disconnected sets. This allows infinitely many branch points. The finite collection of branches on a parameter annulus also cannot have a natural boundary along an open outer arc. [Checks](check_finite_branching.py).
 
 * **[Rational exteriors against natural boundaries](rational-exteriors-against-natural-boundaries.md).** For the same rational exterior class with simple poles away from zero, one plane wave excludes competitors with an interior conformal map blocked along an open arc of a natural boundary. Locally, continuation of one parameter coordinate across a Jordan edge forces the other to extend on a dense open subset. [Checks](check_rational_natural_boundaries.py).
