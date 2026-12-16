@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+- [Simultaneous singular points near opposite incidence](singular-points-near-opposite-directions.md). For every fixed planar obstacle, as the two directions approach opposition the two limiting far fields predict where distant rank losses occur. In the indicated annulus their count grows as the inverse fourth power of the mean direction length, balanced by equally many positive indices to leading order. [Checks](check_near_opposite_points.py).
+
 - [Winding of the determinant of four fields](winding-of-the-four-field-determinant.md). An index formula for regions of disagreement using both prescribed waves, including opposites. In a simply connected region with the stated boundary rank, two independent real combinations must have simultaneous singular zeros. The count includes holes and zeros of any order of the boundary Wronskian. [Checks](check_four_field_winding.py).
 
 - **[Arrays at all particle sizes from one incident wave](one-wave-for-arrays-at-all-particle-sizes.md).** At sufficiently many cosine-spaced centers along any fixed segment, any congruent collections of pieces fitting the indicated cells are determined against arbitrary competitors. Allows independent rotations, arbitrarily small sizes, and the intermediate limit with nonzero trace. The more general criterion uses the energy of the normalized flux on the cell boundaries. [Checks](check_all_particle_sizes.py).
