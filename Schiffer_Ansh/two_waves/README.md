@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Rational exteriors and totally disconnected singularities](rational-exteriors-and-disconnected-singularities.md).** One wave identifies a planar obstacle with a rational exterior map having simple poles away from zero against any competitor whose interior maps continue meromorphically off compact totally disconnected sets. Essential singularities and arbitrary accumulations are allowed. [Checks](check_disconnected_singularities.py).
+
 * **[One wave for rational exteriors against algebraic arcs](one-wave-rational-exteriors-and-algebraic-arcs.md).** In the next result a single incident direction suffices, so opposite pairs are covered too. The proof uses the same measured field and its conjugate to force a constant shift to vanish. A sharper contour estimate handles zero leading incident growth. [Checks](check_one_wave_rational_arcs.py).
 
 * **[Rational exteriors and algebraic arcs](rational-exteriors-and-algebraic-arcs.md).** If the true planar exterior has a rational map with only simple poles and finite value at zero, any two prescribed nonparallel directions at any positive frequency distinguish it from every different semialgebraic competitor. In fact every algebraic arc of a matching wall must lie on the true boundary. [Checks](check_rational_arc_ends.py).
