@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Alternating signs through a surrounding layer](sign-changes-through-a-surrounding-layer.md).** At the order 1 and 20 crossing under the local capacity condition, no sequence of matches for any two directions fits in radius 36, even for opposite waves. Positive capacity must remain beyond each radius below 36.04160. A standing wave would force 42 alternating signs where the inner modes allow only 40. A separate lower bound for the far field in a thin band needs no capacity condition. [Checks](check_layer_signs.py).
+
 * **[Three bounded real fields at the critical radius](three-rows-at-the-transition.md).** Near the order 1 and 20 annulus, for directions bounded away from opposites, two singular values of the fields normalized in the gap must diverge in every disk crossing the forced circle, under fixed clearance. Under the local capacity condition, even without clearance, both far fields must tend to zero and the directions must approach opposites. [Checks](check_transition_projection.py).
 
 * **[Seven local variations of the gap](seven-local-variations-of-the-gap.md).** In any dimension choose six shape changes on any smooth boundary patch. For a compact positive frequency interval, only finitely many nearby combinations can support any two-wave match, even with the rest of the obstacles unrestricted. Near multiplicity $h$ the bound is $(h-3)^7$ for the six parameters and frequency jointly, uniform under small fixed deformations elsewhere. Seven shape changes work at fixed frequency. [Checks](check_seven_variations.py).
