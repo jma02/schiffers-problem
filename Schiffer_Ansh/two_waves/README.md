@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Finitely many exceptional incident directions for each fixed planar obstacle](finitely-many-exceptional-incident-directions.md).** Fix a planar sound-soft $D,k$. Only finitely many single incident directions can admit any competitor, with no bound on the competitor size or number of components. The finite list for one pattern then leaves only finitely many competitors even as the incidence varies. Two prescribed directions might still have a common competitor. [Checks](check_exceptional_incidence.py).
+
 * **[Finitely many failing pairs for every fixed planar obstacle](finite-pairs-for-arbitrary-planar-obstacles.md).** With $D,k$ fixed, even for disconnected material and unrestricted competitors, only finitely many ordered pairs of distinct directions admit a competitor matching both full patterns. Thus every two distinct sufficiently close directions work, with a separation bound depending on $D,k$. The possibility of isolated failing pairs remains. [Checks](check_arbitrary_planar_pairs.py).
 
 * **[Energy at a zero boundary with only one vanishing field](energy-at-a-free-zero-edge.md).** A length cutoff involving a stream integral gives a small-energy estimate even with periods. Two directions of forbidden contact-to-contact segments suffice for the relative area bound. [Checks](check_free_zero_energy.py).
