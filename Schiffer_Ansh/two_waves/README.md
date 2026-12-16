@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[One wave for rational exteriors against algebraic arcs](one-wave-rational-exteriors-and-algebraic-arcs.md).** In the next result a single incident direction suffices, so opposite pairs are covered too. The proof uses the same measured field and its conjugate to force a constant shift to vanish. A sharper contour estimate handles zero leading incident growth. [Checks](check_one_wave_rational_arcs.py).
+
 * **[Rational exteriors and algebraic arcs](rational-exteriors-and-algebraic-arcs.md).** If the true planar exterior has a rational map with only simple poles and finite value at zero, any two prescribed nonparallel directions at any positive frequency distinguish it from every different semialgebraic competitor. In fact every algebraic arc of a matching wall must lie on the true boundary. [Checks](check_rational_arc_ends.py).
 
 * **[One real measurement through disk arrays](real-fields-through-disk-arrays.md).** For a fixed nonempty common obstacle in the plane, equality on any open fluid patch identifies the disk list and the incident mixture of at most two waves, including purely imaginary opposite waves. A fixed connected gap with multiplicity at most seven admits at most one matching disk array across all pairs. [Checks](check_finite_trace_continuation.py).
