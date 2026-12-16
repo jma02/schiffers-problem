@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[One prescribed pattern bounds the entire competitor radius](linear-one-wave-enclosure.md).** In scaled coordinates every competitor lies in $B_{C_n A}$, with $A=\max(1,kR)$ for a star-shaped reference in any dimension and $A=\max(1,kR)^2$ for an arbitrary planar reference. For any $p\ge1$ prescribed directions the full list satisfies $p\log_2 L\le C_n A^n$, independently of angular separation and of the connectivity of joint exteriors. [Checks](check_enclosure_steps.py).
+
 * **[A quantitative distance bound even as the directions merge](quantitative-forward-tip.md).** In the plane one prescribed pattern bounds the scaled radius of every competitor by $C A^2/\log(2+A)$, with $A=\max(1,kR)^2$ in general and $A=\max(1,kR)$ for a star-shaped reference. The proof estimates the full Helmholtz correction on transverse slices. [Exact checks](check_forward_tip.py).
 
 * **[Counting crossings across all reference components](arbitrary-component-crossing-bound.md).** For one fixed wave and $D\subset B_R$ the sum of the angle denominators over distinct exposed crossings with all matches having connected joint exterior is $O(\max(1,kR)^4)$, regardless of the number of components. With arbitrary joint exteriors the same bound holds for denominators at least four, and a stronger weighted count holds. [Checks](check_component_crossings.py).
