@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Polynomial tests using only the region between the walls](polynomials-of-the-four-real-fields.md).** For any two prescribed directions in any dimension, the four real total fields obey no polynomial identity of any degree on any open set, even for opposite waves. When the gap has multiplicity four, one polynomial identity in its eigenfunctions with finite sums of plane waves as coefficients gives an explicit finite list of possible pairs. The list is empty if the coefficient frequencies have diameter less than the wavenumber. [Checks](check_field_polynomials.py).
+
 * **[Two prescribed waves at a square-root branch](two-waves-at-a-square-root-branch.md).** Allows the first noninteger power arbitrarily far out in either wall equation. On a single suitable arc, any $m$ distinct directions give $2m$ independent patterns counting reflected conjugates. At two arcs with a common continuation and square-root powers there is room for at most three. Includes a strictly nested example. [Checks](check_square_root_branch.py).
 
 * **[Two prescribed waves at a simple pole with arbitrary complex relative slope](two-waves-at-arbitrary-simple-pole-slopes.md).** Two distinct zero arcs reaching the same point on the same determination at a simple pole exclude a match, including opposite incidences. No location assumption on the limiting point is needed. For a nonpositive or nonreal relative slope even one wave suffices. Includes nested analytic walls with a nonreal slope of modulus one. [Checks](check_arbitrary_pole_slopes.py).
