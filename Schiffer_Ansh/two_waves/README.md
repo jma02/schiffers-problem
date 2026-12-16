@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+**[Two prescribed nonparallel waves under small angular variation](two-waves-under-small-angular-variation.md).** In dimensions $n\ge3$, solve one Laplace problem with values zero on the solid and one on a surrounding sphere. Small $L^2$ distance from its own spherical average suffices, provided the function has a fixed positive integral on an inner ball of first Dirichlet eigenvalue above $k^2$. The obstacle can extend arbitrarily far beyond this ball. The radial profile, number of layers and particle geometry need not be prescribed. Competitors are unrestricted. [Checks](check_angular_variation.py).
+
 **[One wave from one auxiliary harmonic function in any dimension](one-wave-from-a-nearly-radial-harmonic-function.md).** Set a harmonic function to zero on the obstacle and one on a surrounding sphere. If it is close enough in $L^2$ to a positive constant inside a smaller sphere and its radial harmonic extension outside, any one incident direction identifies the obstacle against every competitor. This includes many small particles distributed over a sphere of arbitrary radius, with any fixed finite total energy, and connected examples in dimensions at least three. [Checks](check_spherical_layer.py).
 
 * [One wave and polynomial density along a segment](one-wave-at-a-segment-with-polynomial-density.md). The result for arrays with varying particle sizes now holds for every single prescribed direction, including along the segment. One new estimate rotates the possible directions of complex zeros. Another excludes a zero ellipse when reflection gives no information.
