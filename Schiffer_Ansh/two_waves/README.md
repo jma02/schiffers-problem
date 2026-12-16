@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[One wave for walls with Hölder continuous second derivatives](holder-walls-and-two-derivatives.md).** For a compact family of planar $C^2$ true walls and a positive compact frequency band, any distinct match forces an arc of uniform positive length. On this arc almost every point admitting a $C^{2,\alpha}$ neighborhood must be analytic. Hence if the true wall has this regularity off a null set, short total analytic length suffices for uniqueness, even with dense analytic arcs. No uniform Hölder bound is required. [Checks](check_holder_walls.py).
+
 * **[Uniform integral estimates and an alternative short-boundary proof](one-wave-short-analytic-boundary.md).** One prescribed wave gives uniform $L^p$ bounds for the two continued Green functions for $1<p<2$. Estimate (6) controls the normal derivative in terms of the length of the relevant wall set. See the [earlier theorem](arbitrary-directions-and-short-analytic-boundary.md) and the [stronger one-wave result for smooth walls](one-wave-with-short-dense-analytic-arcs.md). [Checks](check_larger_height.py).
 
 * **[Every two distinct directions for planar rational exteriors with nonzero simple poles](opposite-waves-for-rational-exteriors.md).** The opposite-direction case now joins the [nonparallel case](any-number-of-nonzero-simple-poles.md). Both waves are fixed in advance at any $k>0$. The competing sound-soft obstacle is arbitrary in the admissible class. Two consecutive choices of square root force an incident-free difference of the measured fields to vanish. [Checks](check_consecutive_saddles.py).
