@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Approximate linearity at all required scales](affine-comparison-on-every-scale.md).** A Dirichlet comparison selects a common center even with infinitely many branches. For one direction, or opposite directions, each ordinary exterior lift at $t=0$ must now pair with a lift at $u=\bar p_j$. Both the finite-coordinate and ordinary-exterior alternatives are excluded. [Checks](check_elliptic_maximum.py).
+
 * **[A fixed pair of lifted ends for one direction](one-wave-paired-lifts.md).** Each ordinary exterior height measure must overlap a measure at a fixed opposite lift. The proof bounds the total contributions from countably many lifts by controlling both angles when the two reflected sizes are comparable. This also applies to opposite incident directions. [Checks](check_paired_strip.py).
 
 * **[One-wave inner projections and separation at the same ordinary end](one-wave-inner-projections.md).** For one direction, both projections of a proposed off-rim curve are inner. Their height measures at any two lifts over zero are mutually singular, as are the two at infinity. The proof controls the missing incident angles and selects two phases simultaneously. [Checks](check_phase_strip.py).
