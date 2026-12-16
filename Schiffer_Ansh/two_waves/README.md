@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Any number of nonzero simple poles](any-number-of-nonzero-simple-poles.md).** Two prescribed nonparallel directions suffice in the plane at every $k>0$ when one obstacle has a regular univalent rational exterior map with any number of distinct nonzero simple interior poles. The competitor is arbitrary in the admissible sound-soft class. A path in one logarithmic coordinate allows the other coordinate to change branches along the path. [Checks](check_turn_path.py).
+
 * **[Two prescribed waves for rational exteriors of degree three](rational-exterior-degree-three.md).** Any two nonparallel directions identify a regular planar exterior $az+b+c_1/(z-p_1)+c_2/(z-p_2)$ with distinct nonzero interior poles, against every admissible sound-soft competitor at every $k>0$. The proof includes $p_2=-p_1$ and gives pointwise height bounds for any number of simple nonzero poles. [Checks](check_rational_degree_three.py).
 
 * **[Every ordinary pole requires a finite physical coordinate](every-ordinary-pole-requires-a-finite-coordinate.md).** The paired measure at $t=0$ can only use $u=1/p_j$ and must be dominated there with factor $1/2$. A fixed circle confines the logarithmic ratio and removes the equal-density case at two growing coordinates, with arbitrary branching. [Checks](check_trapped_ratio.py).
