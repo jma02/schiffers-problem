@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Arbitrary surrounding obstacles of bounded count near a four-mode annulus](bounded-component-count-near-a-four-mode-annulus.md).** Near the orders 1 and 20 annulus, two distinct prescribed waves suffice with any fixed enclosing ball and component bound on the smaller configuration. There is no minimum clearance from the larger wall, no uniform curvature assumption, and no lower bound on the angle between the waves. Includes a boundary limit and sign argument for normalized planar fields. [Checks](check_circle_domain_limits.py).
+
 * **[Shrinking layers of disks of arbitrary relative sizes](shrinking-layers-with-unequal-disks.md).** At the four-dimensional annulus of orders 1 and 20, two prescribed waves distinguish the central obstacles at every fixed layer radius. The auxiliary disks can have arbitrary positive gaps and centers offset from the circle by up to half their own radii. For nonopposite waves the row condition is needed only on one open arc. [Checks](check_unequal_disk_layer.py).
 
 * **[Eccentric circles under algebraic exterior maps](eccentric-circles-for-algebraic-exterior-maps.md).** One prescribed wave distinguishes the two images if either bounded domain is convex, or if $R^2\ge(1+c)^2+0.005063c$ for the original radii $1,R$ and center separation $c$. The proof also gives a test using two derivatives of the map and allows any finite branching at the specified endpoint. [Checks](check_eccentric_coefficients.py).
