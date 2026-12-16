@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[A quadratic bound for planar crossings and critical zeros](quadratic-crossing-count.md).** For a reference obstacle in $B_R$, the sum of the costs of exposed crossings in the earlier graph count is at most $C\max(1,kR)^2$. Each real phase has the same bound on the number of interior critical zeros counted with weight equal to the order minus one. [Checks](check_quadratic_crossing_count.py).
+
 * **[A quadratic number of prescribed directions suffices in the plane](quadratic-prescribed-directions.md).** For arbitrary $D\subset B_R$ and any different competitor, at most $C\max(1,kR)^2$ incident directions can give identical patterns. This removes the logarithm in the previous bound. There is no separation requirement. [Checks](check_translated_jets.py).
 
 * **[One prescribed pattern bounds the entire competitor radius](linear-one-wave-enclosure.md).** In scaled coordinates every competitor lies in $B_{C_n A}$, with $A=\max(1,kR)$ for a star-shaped reference in any dimension and $A=\max(1,kR)^2$ for an arbitrary planar reference. For any $p\ge1$ prescribed directions the full list satisfies $p\log_2 L\le C_n A^n$, independently of angular separation and of the connectivity of joint exteriors. [Checks](check_enclosure_steps.py).
