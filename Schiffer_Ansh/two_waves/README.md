@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Every two distinct directions for planar rational exteriors with nonzero simple poles](opposite-waves-for-rational-exteriors.md).** The opposite-direction case now joins the [nonparallel case](any-number-of-nonzero-simple-poles.md). Both waves are fixed in advance at any $k>0$. The competing sound-soft obstacle is arbitrary in the admissible class. Two consecutive choices of square root force an incident-free difference of the measured fields to vanish. [Checks](check_consecutive_saddles.py).
+
 * **[Approximate linearity at all required scales](affine-comparison-on-every-scale.md).** A Dirichlet comparison selects a common center even with infinitely many branches. For one direction, or opposite directions, each ordinary exterior lift at $t=0$ must now pair with a lift at $u=\bar p_j$. Both the finite-coordinate and ordinary-exterior alternatives are excluded. [Checks](check_elliptic_maximum.py).
 
 * **[A fixed pair of lifted ends for one direction](one-wave-paired-lifts.md).** Each ordinary exterior height measure must overlap a measure at a fixed opposite lift. The proof bounds the total contributions from countably many lifts by controlling both angles when the two reflected sizes are comparable. This also applies to opposite incident directions. [Checks](check_paired_strip.py).
