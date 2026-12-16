@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* [One wave and polynomial density along a segment](one-wave-at-a-segment-with-polynomial-density.md). The result for arrays with varying particle sizes now holds for every single prescribed direction, including along the segment. One new estimate rotates the possible directions of complex zeros. Another excludes a zero ellipse when reflection gives no information.
+
 * [Nonparallel incidences at a segment with a polynomial density](two-waves-at-a-segment-with-polynomial-density.md). Any prescribed nonparallel pair identifies sufficiently fine arrays of sound-soft pieces with a nonnegative polynomial times the arcsine distribution of the normalized cell energies. Only the true obstacle is restricted. The result allows arbitrary fixed polynomial degree, different particle sizes and arbitrary total cell energy.
 
 * [Arbitrary prescribed directions and up to three low modes](two-arbitrary-directions-and-low-annular-modes.md). For any fixed pair of distinct directions and sufficiently large scaled outer radius $b$, the annular comparison allows up to three real modes below $0.90b$ with arbitrary common material in a thin outer collar. This covers infinitely many four-dimensional examples with orders $2j,3j$. The lower bound in the shadow on every fixed arc works for all real combinations of the two disk fields.
