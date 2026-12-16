@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Resolving much smaller disks at variable radii](smallest-resolved-disk.md).** Under the separation and local mass bounds (1), even an inverse-power weight such as $1/N^3$ at the nearest radius prevents exact two-wave agreement when the two circular inputs are approximated to $e^{-cN^q}$ with $4/5<q\le1$. For $q=1$ this extends to weights $e^{-C N^h}$ within $C N^{h-1}$ of the nearest radius for every $0<h<1/6$. [Checks](check_resolved_disk.py).
+
 * **[One nearest disk with all other centers at arbitrary radii](nearest-disk-at-variable-radii.md).** For a bounded planar array of separated common disks with the local mass bound (1), even one disk of weight at least $c/N$ within $C/N$ of the innermost radius rules out exact two-wave agreement under exponentially accurate preparation near the circular crossing. No gap between rows or uniform bound on the incident fields at the disks is assumed. [Checks](check_variable_radii.py).
 
 * **[A nearest row of disks obstructs exact agreement](discrete-ring-obstruction.md).** Near the circular crossing, suppose the nearest common components are $N$ small disks with separated centers on one fixed circle, positive weights of order at most $1/N$ with total bounded below, and bounded fields on a free annulus beyond them. Both complete patterns can agree only if the local input error is at least $\exp(-C\sqrt{N\log N})$. This rules out completing the four-row construction by changing the two central walls, even with zero added perturbation. [Checks](check_discrete_ring.py).
