@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Finitely many failing pairs for a fixed connected planar obstacle](finite-pairs-for-connected-obstacles.md).** For fixed $D,k$, every two distinct directions sufficiently close together identify $D$ against arbitrary competitors. The separation bound is uniform over the first direction and can depend on $D,k$. The result also holds if every analytic component of $D$ meets the boundary of its convex hull taken over all components. [Checks](check_exposed_pairs.py).
+
 * **[Finitely many reflection lines at limiting pairs](finite-reflection-lines-at-limiting-pairs.md).** On compact strip patches only finitely many pairs of physical and free-coordinate lines can contain the limiting marks from the straight segment theorem. The free mark must lie in a bounded component of the common exterior of the true reflected solid and its mirror in the line. [Checks](check_reflection_lines.py).
 
 * **[A straight common zero segment at limiting pairs](straight-zero-segment-at-limiting-pairs.md).** At almost every good finite stop the four frozen harmonic functions vanish together on a straight segment through the free mark. Its conjugate direction annihilates the first-coordinate derivative as well. The segment is in an auxiliary coordinate. [Checks](check_straight_zero_segment.py).
