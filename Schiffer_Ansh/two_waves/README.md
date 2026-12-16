@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Two nonparallel waves near any segment](two-nonparallel-waves-near-any-segment.md).** At any fixed enclosing radius a connected planar obstacle in a sufficiently thin strip of any orientation is determined against every competitor. The thickness is uniform when the absolute determinant of the two directions is bounded below. The two limiting segment fields have no common zero arc off the segment. [Checks](check_two_waves_near_any_segment.py).
+
 * **[Growth for every real combination of two measured waves](growth-for-every-combination-of-two-measured-waves.md).** In the plane the smallest singular value of the normalized pair controls growth in every fluid disk, even at opposite incidence. The same estimate bounds singular zeros and the variation on all hidden arcs after arbitrary invertible real changes of coordinates. No bound on component count is required. [Checks](check_two_wave_growth.py).
 
 * **[A uniqueness test from the two measured patterns alone](small-scattering-of-a-combination-determines-the-obstacle.md).** In the plane fix bounds on the radius and number of components of the reference obstacle. If a normalized combination of the average and the divided difference of the two far fields is sufficiently small, no competitor of any size or component count can match them. Uniform even at opposite or merging directions. The threshold is qualitative. [Checks](check_small_scattering_combination.py).
