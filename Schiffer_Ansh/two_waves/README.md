@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Eccentric circles under algebraic exterior maps](eccentric-circles-for-algebraic-exterior-maps.md).** One prescribed wave distinguishes the two images if either bounded domain is convex, or if $R^2\ge(1+c)^2+0.005063c$ for the original radii $1,R$ and center separation $c$. The proof also gives a test using two derivatives of the map and allows any finite branching at the specified endpoint. [Checks](check_eccentric_coefficients.py).
+
 * **[Equal speeds at a simple pole](equal-speeds-at-a-simple-pole.md).** For two continued wall arcs meeting at a common physical exterior point, a simple pole in the other coordinate excludes agreement at any prescribed pair when at least one horizontal derivative is nonzero. Even one match requires the derivative ratio to be positive real and different from one. The new equal-speed case includes arbitrary rotations. [Checks](check_equal_speeds.py).
 
 * **[Two merging zeros cannot escape more slowly than a simple pole](subcritical-escape-of-two-zero-curves.md).** When the larger horizontal displacement times the vertical coordinate tends to zero, the vertical coordinate has a finite limit under the stated path hypotheses. This excludes logarithms, their powers and suitably lower order poles even for a single physical wave, regardless of relative winding in the exterior access of Section 5. [Checks](check_subcritical_escape.py).
