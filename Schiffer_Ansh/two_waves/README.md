@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Closed spaces of perturbations and independent patterns across obstacles](closed-perturbation-spaces-and-independent-patterns.md).** Through any admissible starting shape, a closed infinite-dimensional space of $C^2$ changes supported in one arbitrarily small patch per component gives uniqueness for **every nonzero change**, all frequencies and every nonzero finite plane-wave sum. The space has a smooth basis. Patterns across different changed obstacles are jointly independent even modulo all outgoing fields from the original solid. [Checks](check_closed_perturbations.py).
+
 * **[Linear families through arbitrary obstacles](linear-families-through-arbitrary-obstacles.md).** In a $C^2$ boundary chart take any finite-dimensional Lipschitz family of starting obstacles. There is a dense linear space of perturbations such that **every nonzero perturbation** in it identifies each resulting obstacle against every admissible sound-soft competitor, at all $k>0$ and for every nonzero finite sum of plane waves. This includes punctured lines through a prescribed starting shape. The unperturbed point is excluded. [Checks](check_linear_families.py).
 
 * **[Signs from the gap to the exterior disk](signs-from-the-gap-to-the-disk.md).** A match through a shrinking layer would require a real two-plane of disk field derivatives with at least 40 zeros for every nonzero combination. [Sampling](sample_disk_signs.py) did not yield a contradiction at the critical radius.
