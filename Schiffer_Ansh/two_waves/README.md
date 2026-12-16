@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[One plane wave near any segment](one-wave-near-any-segment.md).** At each fixed enclosing radius, every connected planar obstacle in a sufficiently thin strip of arbitrary orientation is determined by any single plane wave against every admissible competitor. In particular the two-wave result includes opposite and arbitrarily close directions without an angle-dependent thickness. [Checks](check_one_wave_near_any_segment.py).
+
 * **[Two nonparallel waves near any segment](two-nonparallel-waves-near-any-segment.md).** At any fixed enclosing radius a connected planar obstacle in a sufficiently thin strip of any orientation is determined against every competitor. The thickness is uniform when the absolute determinant of the two directions is bounded below. The two limiting segment fields have no common zero arc off the segment. [Checks](check_two_waves_near_any_segment.py).
 
 * **[Growth for every real combination of two measured waves](growth-for-every-combination-of-two-measured-waves.md).** In the plane the smallest singular value of the normalized pair controls growth in every fluid disk, even at opposite incidence. The same estimate bounds singular zeros and the variation on all hidden arcs after arbitrary invertible real changes of coordinates. No bound on component count is required. [Checks](check_two_wave_growth.py).
