@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[A finite number of pieces of arbitrary shape in a thin layer](a-finite-number-of-pieces-in-a-thin-layer.md).** Near the annulus of orders 1 and 20, two fixed nonopposite directions suffice when finitely many surrounding components have distinct limiting angles, no interference within their angular projections and widths tending to zero more slowly than the squared layer thickness. The required number is independent of how close the limiting angles are. For opposite directions a fixed sufficiently fine angular mesh suffices. [Checks](check_thin_layer_sectors.py).
+
 * **[Arbitrary surrounding obstacles of bounded count near a four-mode annulus](bounded-component-count-near-a-four-mode-annulus.md).** Near the orders 1 and 20 annulus, two distinct prescribed waves suffice with any fixed enclosing ball and component bound on the smaller configuration. There is no minimum clearance from the larger wall, no uniform curvature assumption, and no lower bound on the angle between the waves. Includes a boundary limit and sign argument for normalized planar fields. [Checks](check_circle_domain_limits.py).
 
 * **[Shrinking layers of disks of arbitrary relative sizes](shrinking-layers-with-unequal-disks.md).** At the four-dimensional annulus of orders 1 and 20, two prescribed waves distinguish the central obstacles at every fixed layer radius. The auxiliary disks can have arbitrary positive gaps and centers offset from the circle by up to half their own radii. For nonopposite waves the row condition is needed only on one open arc. [Checks](check_unequal_disk_layer.py).
