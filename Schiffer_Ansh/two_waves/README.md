@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Exact agreement in a common nonnegative potential](positive-annular-control.md).** For any two distinct prescribed planar directions, two concentric sound-soft disks give identical full patterns in a single continuous, compactly supported potential outside them. The potential can be arbitrarily small in sup norm. This is an inhomogeneous medium, with four independent real fields in the gap. [Checks](check_annular_control.py).
+
 * **[Separation of paths for a limiting pair](separation-of-terminal-paths.md).** In the plane, compare stops of nearby paths for a hypothetical accumulating sequence of failing pairs. Two rank tests force quantitative separation, with exponents $2/3$ and $2/5$. In particular a locally Lipschitz stopping time forces both quadratic forms at almost every rank-two stop to be multiples of one real square. There is also a restriction on the derivative at a single stop. [Checks](check_terminal_paths.py).
 
 * **[Finiteness on a complex line of far fields](affine-line-compactness.md).** In a compact family of smooth planar obstacles, only finitely many have their full pattern for one prescribed direction on a fixed complex affine line. This includes an affine line of ordered pairs for two prescribed waves. The obstacles need not be nested and their boundaries need not be analytic. [Checks](check_affine_line.py).
