@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Uniform doubling in every planar fluid disk](planar-doubling-along-fluid-paths.md).** For bounded obstacles and any fixed finite list of incidences, complex combinations have uniformly bounded vanishing order even inside nearly closed chambers. Includes a moving Lipschitz wall limit and a version for real combinations. [Checks](check_fluid_paths.py).
+
 * **[The four modes have exactly two common circles](no-third-circle.md).** At the order 1 and 20 crossing, three independent real modes already forbid any additional concentric zero arc. An [integer certificate](check_no_third_circle.py) and a determinant bound cover all radii.
 
 * **[Testing just one side of a reachable pole](one-side-of-a-reachable-pole.md).** For the stated inverse degree, one wave distinguishes the walls when a neighbor is the last pole on one side, regardless of its order or the orders on the other side. A finite removal procedure can shorten the test. [Exact checks](check_one_side_pole.py).
