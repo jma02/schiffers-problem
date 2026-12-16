@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[High angular orders and arbitrary material in an enclosing annulus](high-angular-orders-and-arbitrary-surrounding-material.md).** Two prescribed waves, even opposite, distinguish configurations near a gap of orders 330 and 351. With fixed clearance, the common material may occupy the region up to $b^2/a$ and slightly beyond. The gap forces 660 sign changes but the disk trace derivative has exactly 632 zeros in one real projection. A separate contact argument also treats the orders 1 and 20 below $b^2/a$ with no condition on the far fields. [Interval checks](check_high_angular_orders.py).
+
 * **[Least squares for the largest obstacle](least-squares-for-the-largest-obstacle.md).** A polynomial fit using the sum of the squared moduli of the two total fields recovers exactly the volume cut off by common zeros. Matching of two given candidates is equivalent to equality of the limiting sets up to measure zero. Under a joint gradient condition a finite passing test is equivalent to being the largest matching obstacle. If each material component is small enough it proves full uniqueness. [Checks](check_least_squares_volume.py).
 
 * **[Current balance on every slice](current-balance-on-every-slice.md).** For any prescribed pair, even opposite waves, a strictly positive flux in a chamber forces a negative one on the same hyperplane. In the plane, almost every point has two companions on a fixed line with the same stream value, one in the common exterior. Signed counts and six simultaneous flux tests bound the total volume available to a protruding competitor. [Checks](check_current_slices.py).
