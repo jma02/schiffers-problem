@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Short analytic boundary with no angle separation](one-wave-short-analytic-boundary.md).** On compact families of planar $C^2$ true obstacles and compact positive frequency bands, one prescribed wave suffices if the closure of the analytic part is short enough. For smooth walls and any two distinct directions, only the analytic part itself needs to be short, even if dense. Competitors are unrestricted in the admissible sound-soft class. [Checks](check_larger_height.py).
+
 * **[Every two distinct directions for planar rational exteriors with nonzero simple poles](opposite-waves-for-rational-exteriors.md).** The opposite-direction case now joins the [nonparallel case](any-number-of-nonzero-simple-poles.md). Both waves are fixed in advance at any $k>0$. The competing sound-soft obstacle is arbitrary in the admissible class. Two consecutive choices of square root force an incident-free difference of the measured fields to vanish. [Checks](check_consecutive_saddles.py).
 
 * **[Approximate linearity at all required scales](affine-comparison-on-every-scale.md).** A Dirichlet comparison selects a common center even with infinitely many branches. For one direction, or opposite directions, each ordinary exterior lift at $t=0$ must now pair with a lift at $u=\bar p_j$. Both the finite-coordinate and ordinary-exterior alternatives are excluded. [Checks](check_elliptic_maximum.py).
