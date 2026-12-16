@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Symmetry only on the surrounding material](symmetry-only-on-the-surrounding-material.md).** In every dimension, a reflection or inversion exchanging two waves requires both even and odd modes in the limiting gap under either of two geometric tests. The actual central obstacles can be asymmetric. This excludes opposite-wave matches near the four-dimensional crossing of orders 2 and 20 with inversion-symmetric material in an arbitrarily perforated thin layer at $b^2/a$. [Interval checks](check_surrounding_symmetry.py).
+
 * **[Alternating signs through a surrounding layer](sign-changes-through-a-surrounding-layer.md).** At the order 1 and 20 crossing under the local capacity condition, no sequence of matches for any two directions fits in radius 36, even for opposite waves. Positive capacity must remain beyond each radius below 36.04160. A standing wave would force 42 alternating signs where the inner modes allow only 40. A separate lower bound for the far field in a thin band needs no capacity condition. [Checks](check_layer_signs.py).
 
 * **[Three bounded real fields at the critical radius](three-rows-at-the-transition.md).** Near the order 1 and 20 annulus, for directions bounded away from opposites, two singular values of the fields normalized in the gap must diverge in every disk crossing the forced circle, under fixed clearance. Under the local capacity condition, even without clearance, both far fields must tend to zero and the directions must approach opposites. [Checks](check_transition_projection.py).
