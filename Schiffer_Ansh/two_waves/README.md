@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[No interval of continuous stopping times](no-continuous-stopping-interval.md).** For an accumulating family of pairs in the plane, the strip of continued paths cannot have any open interval of continuous finite stopping times. Reflection of a ratio of two field derivatives recovers the graph across such an interval. [Checks](check_continuous_stopping.py).
+
 * **[A common harmonic zero arc at limiting pairs](common-harmonic-arc-at-limiting-pairs.md).** At almost every good finite stop for accumulating pairs, four explicit harmonic functions of the free coordinate must vanish together along a real analytic arc. This covers vanishing first derivatives, opposite directions and coalescing directions. [Checks](check_common_harmonic_arc.py).
 
 * **[Dependent derivative columns at limiting pairs](dependent-derivatives-at-limiting-pairs.md).** If pairs of matching directions accumulate for one fixed planar obstacle, the real and imaginary columns of the free-coordinate derivative must be dependent at almost every good finite stop. The proof uses all orders of the contact conditions and a flux estimate valid without any length bound on the limiting wall. [Checks](check_dependent_derivatives.py).
