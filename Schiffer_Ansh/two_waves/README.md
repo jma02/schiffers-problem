@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Arbitrary surrounding material at an annulus of multiplicity four](arbitrary-material-at-a-four-dimensional-annulus.md).** Near radii 169.7813 and 189.6662, one wave suffices even with arbitrarily many surrounding pieces of arbitrary shape in a thin band at the outer wall. A sign comparison for general moving walls survives arbitrarily small transmission. At this annulus the inner derivative must change sign at least 340 times while the disk derivative has 316 zeros. [Interval certificate](check_signs_at_annular_crossing.py)
+
 * **[When the layer collapses onto the changed wall](when-the-layer-collapses-onto-the-wall.md).** For arbitrary planar walls a single nonnegative factor must relate the four limiting normal derivatives, unless the inner signal is exponentially small. Local section geometry covers even that case. For concentric central limits at **any** radii one prescribed wave suffices with a clear passage or the section condition. [Checks](check_layer_on_wall.py)
 
 * **[Two waves through a layer around an arbitrary wall](two-waves-through-a-layer-around-an-arbitrary-wall.md).** The inner solid can vary without a limit or a component bound. Around a fixed outer wall, for a sufficiently close surrounding curve with a nowhere-analytic patch, matches have a subsequence where either every unit combination of the two waves is detected in an inner disk or all decay exponentially. A clear passage or two-sided sections on one patch exclude exponential decay. For small normal graphs the first alternative forces the added material to have vanishing capacity. [Checks](check_layer_alternatives.py)
