@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Infinite fibers in every exterior sector](infinite-fibers-in-every-exterior-sector.md).** On each connected piece above an arbitrarily narrow inward sector, the lifted second coordinate takes infinitely many distinct values over every first coordinate outside a set of logarithmic capacity zero. Infinitely many branch points are allowed. [Checks](check_sector_clusters.py).
+
 * **[No inverse over an exterior sector](no-inverse-over-an-exterior-sector.md).** Even a single branch over an arbitrarily narrow inward sector at either exterior cusp is impossible. The opposite logarithm may grow faster than linearly. [Checks](check_exterior_sectors.py).
 
 * **[Infinite fibers over every exterior horodisk](infinite-fibers-over-every-exterior-horodisk.md).** The infinite-fiber obstruction holds separately on every connected piece above a small disk tangent at an exterior cusp. The argument handles infinitely many branch points and arbitrary permutations among finitely many sheets. [Checks](check_horodisk_fibers.py).
