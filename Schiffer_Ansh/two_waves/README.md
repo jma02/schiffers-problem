@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Outgoing flux and first derivative relations](flux-test-for-linear-derivative-relations.md).** In the plane for nonparallel directions, the four fields and their eight first derivatives span either 12 or 10 real dimensions. At dimension 10 the chamber relations determine two candidate exponents subject to a strict flux inequality and a weighted area identity for nested walls. [Checks](check_affine_flux.py).
+
 * **[Derivative tests for a single prescribed pair](derivatives-of-the-four-real-total-fields.md).** The eight first derivatives of the four real fields are independent in the plane. For opposite directions in every dimension, all derivatives at each fixed order are independent. For any pair in every dimension all orders together are independent along $(a-b)^\perp$. This gives tests using the eigenspace in any one region of disagreement, including with common auxiliary obstacles. [Checks](check_derivative_ranks.py).
 
 * **[Only finitely many exceptional pairs in the plane](finitely-many-prescribed-pairs-in-the-plane.md).** Fix a bounded planar $C^2$ sound-soft obstacle $D$ with connected exterior and $k>0$. Only finitely many ordered pairs of distinct directions admit a common different competitor, even allowing the competitor to change. In particular all sufficiently close distinct pairs identify $D$, with one threshold depending on $D,k$. The argument does not exclude an isolated bad pair. [Checks](check_planar_pair_finiteness.py).
