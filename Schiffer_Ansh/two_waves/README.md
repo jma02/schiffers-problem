@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Arbitrarily many radial intervals in a shrinking layer](arbitrarily-many-radial-intervals.md).** Near the circular crossing of orders 1 and 20, any two fixed distinct directions distinguish the obstacles if the surrounding pieces meet each occupied ray in an interval extending to both sides of a common Lipschitz graph as in (1). No component count, minimum width or gap size is required. The two lengths can have ratios tending to zero. [Checks](check_arbitrarily_many_radial_intervals.py)
+
 * **[The phase distribution of two scattered waves](phase-distribution-of-two-scattered-waves.md).** Equal exterior moduli force the phase ratio to cover the circle on every nonzero far-field component, with explicit measure identities and nonzero winding. The incident phase ratio must cover the circle on the walls. If even one value is missing, in every even dimension the four real fields are algebraically independent over arbitrary finite plane-wave coefficients. [Checks](check_phase_distribution.py)
 
 * **[Only one obstacle has to fit in a ball with $ka\le 11/4$ in three dimensions](one-sided-two-waves-in-three-dimensions.md).** Any two distinct prescribed waves identify it against all admissible sound-soft competitors. At a farthest point, curvature restricts the possible directions to a small cap. On the cap a bound on two tangential derivatives excludes every pair. [Interval verification](check_one_sided_three_dimensions.py).
