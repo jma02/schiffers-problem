@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[One exceptional reflected pair of poles](one-exceptional-reflected-pair.md).** For a nested planar pair whose rational gap map is finite at infinity, the only two nonzero finite poles can be reflections of one another and have arbitrary orders, subject to the stated location condition. Either prescribed wave distinguishes the obstacles. The proof also gives a test with further poles and arbitrary common exterior components. [Exact checks](check_exceptional_reflected_pair.py).
+
 * **[Two waves on planar $C^2$ walls with accumulating nonanalytic points](two-waves-and-accumulation-on-c2-walls.md).** For any distinct pair fixed in advance, a different match requires an arc of uniform positive length missing $\Sigma''$, where $\Sigma$ is the set of nonanalytic points. This sharpens the one-wave criterion using $\Sigma'''$. A third real field cancels two derivatives at each selected point. The last section gives examples where the two criteria differ. [Checks](check_two_wave_accumulation.py).
 
 * **[Successive accumulations on a general planar $C^2$ wall](successive-accumulations-on-c2-walls.md).** Write $\Sigma$ for the nonanalytic points. A distinct match for one direction requires an arc of uniform positive length missing $\Sigma'''$, the third successive set of accumulation points. The earlier smooth-wall conclusion thus holds with two continuous derivatives. An example has only countably many nonanalytic points, yet the stronger criterion proves uniqueness. [Checks](check_successive_accumulations.py).
