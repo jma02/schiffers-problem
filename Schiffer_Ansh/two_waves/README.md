@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Only one obstacle has to fit in a ball with $ka\le 11/4$ in three dimensions](one-sided-two-waves-in-three-dimensions.md).** Any two distinct prescribed waves identify it against all admissible sound-soft competitors. At a farthest point, curvature restricts the possible directions to a small cap. On the cap a bound on two tangential derivatives excludes every pair. [Interval verification](check_one_sided_three_dimensions.py).
+
 * **[Only one obstacle has to fit in a disk with $ka\le 9/4$](one-sided-two-wave-radius.md).** In the plane any two distinct prescribed incident waves, including opposite or arbitrarily close directions, identify that obstacle against **all** admissible sound-soft competitors. There is no size or location restriction on the competitor. The proof uses the sign of the second derivative at a farthest point and a difference of the incident waves. [Interval verification](check_one_sided_two_wave_radius.py).
 
 * **[A uniform gap at the seventh disk eigenvalue](a-uniform-gap-at-the-seventh-disk-eigenvalue.md).** Any two prescribed directions suffice in the plane if both obstacles lie in a disk with $kR\le j_{3,1}+\eta$, for some absolute $\eta>0$ and $j_{3,1}=6.38016189\ldots$. It suffices to enclose one connected region of disagreement. On arbitrary open subsets whose seventh eigenvalue approaches the disk's seventh, the fifth must stay uniformly below it. Six radial cuts show why the sixth need not. [Exact checks](check_seventh_disk_level.py).
