@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* [Complete winding count for four fields](interior-orders-and-the-complete-winding-count.md). The four vanishing orders determine every interior contribution, including in the presence of curves of singular points. In a simply connected analytic region of disagreement with fields extending through the boundary and no common interior zero, at least two distinct points have orders $(0,1,b,b)$ with $b\ge2$.
+
 - **[Simultaneous singular points for all boundary orders](all-boundary-orders-force-simultaneous-singular-points.md).** Every simply connected planar region of disagreement with piecewise analytic sides and analytic field extensions, including corners, must contain a point where two independent real combinations of the prescribed fields vanish together with their gradients. No restriction on the four boundary orders. The winding formula also treats holes. [Checks](check_common_boundary_orders.py).
 
 - [Boundary vanishing orders in the four-field count](boundary-orders-in-the-four-field-count.md). The winding depends on two gaps between the four orders. In a simply connected analytic region of disagreement there must be simultaneous singular zeros of two independent combinations, or a combination with at least five nodal domains. The first conclusion always holds if some normal derivative is nonzero at each boundary point. [Checks](check_boundary_orders.py).
