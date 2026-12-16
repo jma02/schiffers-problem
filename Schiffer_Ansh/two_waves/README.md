@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[A gap in the paired growth rates](gap-in-paired-growth-rates.md).** At simultaneous poles $t=0,u=\bar p_j$ with positive shared mass, the ratio of additional to ordinary height densities must be one or at least five. This includes continuous singular mass and needs no inverse branch. [Checks](check_paired_rates.py).
+
 * **[The two exterior measures are mutually singular](separating-the-two-exterior-measures.md).** The ordinary exterior ends cannot pair with each other, even through continuous singular mass and infinitely many branches. Each now requires an additional pole of the opposite parameter. [Checks](check_exterior_measure_separation.py).
 
 * **[Infinite fibers in every exterior sector](infinite-fibers-in-every-exterior-sector.md).** On each connected piece above an arbitrarily narrow inward sector, the lifted second coordinate takes infinitely many distinct values over every first coordinate outside a set of logarithmic capacity zero. Infinitely many branch points are allowed. [Checks](check_sector_clusters.py).
