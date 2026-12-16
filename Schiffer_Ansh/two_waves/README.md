@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Two prescribed waves at a square-root branch](two-waves-at-a-square-root-branch.md).** Allows the first noninteger power arbitrarily far out in either wall equation. On a single suitable arc, any $m$ distinct directions give $2m$ independent patterns counting reflected conjugates. At two arcs with a common continuation and square-root powers there is room for at most three. Includes a strictly nested example. [Checks](check_square_root_branch.py).
+
 * **[Two prescribed waves at a simple pole with arbitrary complex relative slope](two-waves-at-arbitrary-simple-pole-slopes.md).** Two distinct zero arcs reaching the same point on the same determination at a simple pole exclude a match, including opposite incidences. No location assumption on the limiting point is needed. For a nonpositive or nonreal relative slope even one wave suffices. Includes nested analytic walls with a nonreal slope of modulus one. [Checks](check_arbitrary_pole_slopes.py).
 
 * **[Two tangent zero curves at infinity](tangent-zero-curves-at-infinity.md).** For two short wall arcs the equal-slope case is now excluded for every single incident wave when the other coordinate grows up to the bound in (3). The proof requires no growth estimate on the field. Includes strictly nested analytic walls with logarithmic or essential singularities of the continued coordinates. [Checks](check_tangent_zero_curves.py).
