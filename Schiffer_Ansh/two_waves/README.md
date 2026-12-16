@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Two matching far fields cannot have a fractional linear ratio](fractional-linear-ratios-of-two-patterns.md).** For arbitrary planar obstacles and any two distinct prescribed directions, a match requires the four functions $F_a,zF_a,F_b,zF_b$ to be complex linearly independent on every open observation arc, with $z=\theta_1+i\theta_2$. In every bounded region of disagreement the four real fields and their first derivatives give twelve independent functions. Through order $m\ge1$ the mixed span has dimension at least $4m+8$. [Symbolic checks](check_two_pattern_ratios.py).
+
 * **[Radial intervals with arbitrarily small gaps](radial-intervals-with-arbitrarily-small-gaps.md).** At orders 1 and 20 any two distinct fixed directions, including opposites, suffice in a shrinking layer if each occupied ray meets one interval containing its point on a common polar graph of uniformly bounded slope, and the layer thickness times the logarithm of the component count tends to zero. No lower bounds on individual widths, aspect ratios or gaps. [Checks](check_radial_interval_growth.py).
 
 * **[Surrounding pieces at arbitrarily many scales](pieces-at-arbitrarily-many-scales.md).** At orders 1 and 20 any two distinct directions suffice in a shrinking layer of components with disjoint angular projections if each projected width dominates the component's own maximum distance to the circle raised to a fixed power below two. A sum of the worst ratios at each scale also works, with no limit on the number of pieces per scale. [Checks](check_variable_angular_scales.py).
