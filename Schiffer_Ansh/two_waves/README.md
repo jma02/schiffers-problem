@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Local field growth forced by an exact match](local-field-growth-at-the-nearest-component.md).** When the central walls tend to the order 1 and 20 circles and the nearest common material tends to a finite radius above the outer circle, a match forces the fields normalized in the gap to become unbounded in a neighborhood of the path to that material. For nonparallel incidence in a fixed ball this happens in every disk about the nearest limiting point. No bound on capacity or component geometry is needed. [Checks](check_local_gradient_stop.py).
+
 * **[Finitely many exceptional incident directions for each fixed planar obstacle](finitely-many-exceptional-incident-directions.md).** Fix a planar sound-soft $D,k$. Only finitely many single incident directions can admit any competitor, with no bound on the competitor size or number of components. The finite list for one pattern then leaves only finitely many competitors even as the incidence varies. Two prescribed directions might still have a common competitor. [Checks](check_exceptional_incidence.py).
 
 * **[Finitely many failing pairs for every fixed planar obstacle](finite-pairs-for-arbitrary-planar-obstacles.md).** With $D,k$ fixed, even for disconnected material and unrestricted competitors, only finitely many ordered pairs of distinct directions admit a competitor matching both full patterns. Thus every two distinct sufficiently close directions work, with a separation bound depending on $D,k$. The possibility of isolated failing pairs remains. [Checks](check_arbitrary_planar_pairs.py).
