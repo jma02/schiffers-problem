@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Two prescribed waves for rational exterior maps with multiple poles](rational-exteriors-with-multiple-poles.md).** In the plane, any two distinct incident directions identify a solid whose regular univalent rational exterior map has all finite poles away from zero. Multiplicities are unrestricted, opposite directions are allowed and the competitor needs no rational parametrization. [Checks](check_multiple_pole_charts.py).
+
 * **[A finite second coordinate at a pole of arbitrary order](repeated-poles-at-finite-coordinates.md).** For one wave and a rational exterior map with nonzero poles, no fixed lift of the ordinary exterior end can share singular measure with an additional pole where the other physical coordinate stays finite. The proof varies the starting point of a closed contour and recovers a derivative by residues. [Checks](check_repeated_poles.py).
 
 * **[Four-dimensional arrays of balls and circular tubes](four-dimensional-axial-arrays.md).** One wave in any direction identifies a finite separated array of balls centered on a common axis and tubes about round two-spheres centered on and perpendicular to that axis. The competitor is arbitrary. The axial case uses a planar incident field with a linear factor. [Checks](check_axial_array_shifts.py).
