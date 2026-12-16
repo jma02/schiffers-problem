@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Two nonopposite waves remove the exceptional layer radii](all-radii-for-two-waves.md).** Every radius works near the four-dimensional crossing for a thin layer with a suitable passage or a row of equal disks. For arbitrary concentric limiting walls the sufficient count depends only on the modes vanishing on all three circles. [Checks](check_all_radii.py).
+
 * **[A row of equal disks with arbitrarily small gaps](equal-disks-in-a-thin-layer.md).** For a common row at a nonresonant radius near the circular construction, one-wave matching fails even for arbitrarily narrow gaps. Only the tips of a dense set of disks on an angular interval need to remain clear. [Checks](check_disk_row.py).
 
 * **[A thin layer of arbitrary common material with one opening](a-thin-layer-with-one-opening.md).** Near the circular crossing at a nonresonant layer radius, one-wave equality requires exponentially small fields in the gap. One straight passage of clearance much larger than the squared layer thickness rules this out, with no surviving boundary patch required. [Checks](check_thin_layer.py).
