@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Separation of paths for a limiting pair](separation-of-terminal-paths.md).** In the plane, compare stops of nearby paths for a hypothetical accumulating sequence of failing pairs. Two rank tests force quantitative separation, with exponents $2/3$ and $2/5$. In particular a locally Lipschitz stopping time forces both quadratic forms at almost every rank-two stop to be multiples of one real square. There is also a restriction on the derivative at a single stop. [Checks](check_terminal_paths.py).
+
 * **[Finiteness on a complex line of far fields](affine-line-compactness.md).** In a compact family of smooth planar obstacles, only finitely many have their full pattern for one prescribed direction on a fixed complex affine line. This includes an affine line of ordered pairs for two prescribed waves. The obstacles need not be nested and their boundaries need not be analytic. [Checks](check_affine_line.py).
 
 * **[Opposite directions with a large residue at zero](opposites-with-large-residue.md).** When the residue at zero exceeds the leading coefficient in modulus, two opposite directions suffice for every incident line except one specified by the map. [Checks](check_opposite_residue.py).
