@@ -33,6 +33,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Finiteness on a complex line of far fields](affine-line-compactness.md).** In a compact family of smooth planar obstacles, only finitely many have their full pattern for one prescribed direction on a fixed complex affine line. This includes an affine line of ordered pairs for two prescribed waves. The obstacles need not be nested and their boundaries need not be analytic. [Checks](check_affine_line.py).
+
 * **[Opposite directions with a large residue at zero](opposites-with-large-residue.md).** When the residue at zero exceeds the leading coefficient in modulus, two opposite directions suffice for every incident line except one specified by the map. [Checks](check_opposite_residue.py).
 
 * **[Equal moduli and three directions in advance](equal-residue-at-zero.md).** For any regular univalent rational exterior map with at most a simple pole at zero, three prescribed pairwise nonparallel directions suffice. Two nonparallel directions suffice under the stated angular conditions in the remaining equal-modulus case. [Checks](check_equal_residue.py).
