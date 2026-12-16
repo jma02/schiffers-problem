@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Three real fields near the circular limit](three-real-fields-near-the-crossing.md).** The forced circle and inner arc results apply even to opposite or nearly opposite directions if just one measured pattern stays bounded away from zero. A loop integral replaces a rank condition, and elimination in the radius and angle bounds the exceptional projections. [Checks](check_three_rows.py).
+
 * **[A single short arc of the inner wall suffices](continuation-across-one-inner-arc.md).** In the same separated planar geometry near the order 1 and 20 circles, the two waves distinguish the obstacles eventually if the inner radial graph is uniformly analytic on even one fixed arc. It also suffices for one nonzero real field from the measured pair to continue through the arc with a bounded count of sign changes on a small crossing circle. Directions may coalesce under (1). Fixed opposites need the stated exterior condition. [Checks](check_inner_arc.py).
 
 * **[A whole circle forced in the limit](a-forced-circle-at-the-crossing.md).** Suppose the central walls tend to the order 1 and 20 circles of radii $a,b$, with the common material outside $b+\delta$ and in a fixed ball. Agreement for two fixed nonparallel waves forces the common material to come arbitrarily close to every point of the circle of radius $b^2/a$. In each Hausdorff limit only finitely many first ray hits can differ from this radius by any given positive tolerance. Opposite directions are included under the stated exterior condition. [Checks](check_forced_circle.py).
