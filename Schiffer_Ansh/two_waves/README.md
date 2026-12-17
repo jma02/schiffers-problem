@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Moving a common wall and both incident directions](moving-a-common-wall-and-both-incidences.md).** With at most seven real Dirichlet eigenfunctions on one region of disagreement, no nonzero speed on a shared exposed wall preserves a match to first order, even with both directions free. In each regular finite-dimensional family the mismatch controls the wall displacement linearly. Only one angular parameter can require a quadratic estimate. [Checks](check_common_wall_derivative.py).
+
 * **[Two patterns in a finite-dimensional space](countably-many-obstacles-with-two-patterns-in-a-finite-space.md).** At most countably many obstacles can give pairs in a prescribed finite-dimensional affine space, even with both patterns uncertain. One further suitably chosen complex measurement separates the list. With a fixed region between the walls, the arrays and both directions giving exact matches are at most countable at every eigenvalue multiplicity. [Checks](check_countable_two_patterns.py).
 
 * **[Common walls in a finite space of outgoing fields](common-walls-in-a-finite-space-of-outgoing-fields.md).** Fix any two distinct plane waves and any finite-dimensional space of outgoing corrections in an exterior region. Every common zero hypersurface for every choice of the two corrections lies in a single proper real analytic zero set. The proof works in all dimensions, including opposite incidences, with no coefficient bound. [Integral and algebra checks](check_formal_wall.py).
