@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[No early contact on any ray](no-early-contact-on-any-ray.md).** Near the circular crossing of orders 1 and 20, fixed clearance and a fixed enclosing disk force all common material to stay outside radius $b^2/a-o(1)$ in a two-wave match, even for opposite waves with vanishing patterns. Circular approaches remove the exceptional rays. [Checks](check_transverse_contacts.py).
+
 * **[Sharp component count for vanishing traces](sharp-count-for-a-vanishing-trace.md).** Let $T$ be the squared trace norm on the critical circle of radius $p$, $N$ the number of common components and $P$ their total perimeter. If $P,T\to0$, then $\liminf NT/\log(1/P)\ge p$, with a local version for every arc. Equal disks attain the trace constant but do not give matched far fields. [Checks](check_trace_cost.py).
 
 * **[Vanishing traces on the critical circle](vanishing-traces-on-the-critical-circle.md).** Near the order 1 and 20 crossing with fixed clearance, nonopposite matches would force every test of bounded energy vanishing on the common material to have vanishing limiting trace on the entire circle $p=b^2/a$, for any fixed enclosing radius. This also holds at opposition with a nonzero limiting pattern. Through radius $p+\pi$ even exactly opposite waves require the auxiliary harmonic function to tend to zero on the whole inner disk. [Checks](check_critical_traces.py).
