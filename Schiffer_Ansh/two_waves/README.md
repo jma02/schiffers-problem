@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Support planes and affine relations](support-planes-and-affine-relations.md).** In dimensions at least three a directional derivative relating the patterns of a single obstacle must be real up to scale and have a nonzero component along the difference of the incident directions. A test for two different derivatives uses supporting planes even on nonconvex obstacles. [Checks](check_support_planes.py).
+
 In all dimensions and at any positive frequency, [two matching far fields can have at most one independent affine relation](at-most-one-affine-relation-between-two-patterns.md) in the observation coordinates. At opposite incidence there can be none in dimensions five and higher or under the stated pattern symmetry. The proof uses the energy in one direction perpendicular to the difference of incidences. [Checks](check_affine_relations.py).
 
 At arbitrary frequency in all dimensions, [opposite directions identify the obstacle under a directional relation](a-directional-factor-between-two-patterns.md) between two combinations of the measured patterns. There is no shape or size hypothesis. For other angles the same argument gives restrictions on both incident coefficients and a weighted far-field intensity test. [Checks](check_directional_factor.py).
