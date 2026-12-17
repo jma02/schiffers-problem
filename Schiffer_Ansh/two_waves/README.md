@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* [Passing through one intermediate pole](passing-through-one-intermediate-pole.md) reduces a fixed walk of reflections to a one-turn estimate when the terminal trace is small on two angular windows. The only extra coefficient test for windows two turns apart is (3) there.
+
 **[A turn around an intermediate pole](detecting-a-turn-around-an-intermediate-pole.md).** A sum of changes from distinct nonzero limiting kernel parameters cannot have subexponential growth on the square-root scale in an open angle window unless the individual changes vanish. Two turns leave a possible half-integral part. [Checks](check_intermediate_turn.py).
 
 **[Prescribing one reflected coincidence](prescribing-one-reflected-coincidence.md).** For the four parameter disks one can prescribe equal first coefficients and centers on a three-step list while preserving uniqueness for all pairs throughout any prescribed finite frequency band. The construction uses interpolation in the reflected tiles. [Checks](check_one_coincidence.py).
