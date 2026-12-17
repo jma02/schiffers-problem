@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[One wave against every convex competitor in all dimensions](one-wave-against-convex-rivals-in-every-dimension.md).** Fix a smooth strictly convex sound-soft host of positive principal curvatures and one incident direction. For all sufficiently high frequencies, no different convex $C^2$ competitor matches its full complex pattern. The rival may depend on frequency with no uniform size, location or curvature bounds. [Checks](check_support_hyperplane.py).
+
 * **[Energy and wall variation for nonconvex buried rivals](energy-and-roughness-of-a-buried-front.md).** For the remaining high frequency opposite-wave case a fixed-width front graph of sufficiently small slope forces the product of local field size and one plus its total absolute curvature to grow faster than $k^{1/3}(\log k)^{2/3}$. A star-shaped competitor is excluded even with just one uniformly $C^{1,2/3}$ front patch at an incident end. [Checks](check_buried_front.py).
 
 * **[One prescribed wave against all convex planar competitors at high frequency](one-wave-against-all-convex-planar-rivals.md).** A fixed smooth strictly convex host of positive curvature is unique against every convex $C^2$ sound-soft competitor for all sufficiently large $k$. The rival needs no uniform curvature, location or size bound. A filtered trace on a supporting line can be computed from the measured far field, even for a line through the host. [Checks](check_support_line.py).
