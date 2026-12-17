@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+**[Every Taylor order at an isolated nonanalytic contact](every-order-at-an-isolated-nonanalytic-contact.md).** For two prescribed waves in the plane the four normalized derivative ratios must satisfy one formal integration rule. With the two graphs and physical derivatives given, the first two ratios leave at most two choices for the entire list. The third selects the sign and the fourth is forced. A determinant of all four fields has a prescribed nonzero leading coefficient. [Checks](check_every_wall_order.py).
+
 **[Hausdorff neighborhoods and instability of volume](hausdorff-limits-and-unstable-volume-on-open-classes.md).** For any finite upper frequency, open dense one-wave identification also holds for Hausdorff distance alone without a component bound. Within the open class for Hausdorff distance plus volume difference, the inverse volume is nowhere continuous. Even with connected solids, the full scattering patterns can converge for every illumination on every compact frequency interval as the material volume tends to zero. [Checks](check_band_density.py).
 
 **[Open dense one-wave identification on any bounded frequency band](open-dense-one-wave-identification-on-any-bounded-band.md).** In every dimension, for any $B>0$ there is an open dense class identified by each single prescribed wave at every $0<k\le B$. Use Hausdorff distance of the filled solids plus the volume of their symmetric difference. Connected solids can stay connected. In the plane with a bounded number of components Hausdorff distance alone suffices. Competitors are unrestricted. [Checks](check_open_dense_band.py).
