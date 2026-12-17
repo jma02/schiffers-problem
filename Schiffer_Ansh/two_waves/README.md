@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* [Coincident neighbor values](coincident-neighbor-values-at-a-pole.md) removes the separation of neighbor values except for simultaneous exceptional coefficients at a shared value. Keeping the pole projection and ordinary derivative hypotheses, this gives all pairs for two disks and all nonparallel pairs for three disks.
+
 * [Eliminating the intermediate pole resonances](eliminating-the-intermediate-pole-resonances.md) proves the rational image theorem for **all** frequencies and all pairs of distinct prescribed directions, including opposites, under just its geometric hypotheses. The last integral gives the contradiction even at a critical point.
 
 * [The next coefficient at an intermediate pole](curvature-test-at-an-intermediate-pole.md) reduces the possible frequencies for all pairs together to a finite set when the neighbor derivatives are nonzero. For algebraic disk and rational map data under the geometric and derivative hypotheses the set is empty, including for opposite waves.
