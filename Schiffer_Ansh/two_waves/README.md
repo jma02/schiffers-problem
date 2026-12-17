@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+**[The formal displacement stops at second order](the-formal-displacement-stops-at-second-order.md).** The common first variation forced by a smooth nonanalytic contact cannot extend through the quadratic terms of the two zero equations with the same fixed-axis data. In the last case the second and third derivative coordinates require $3/7=7/15$. This obstructs a formal family. A single physical contact has yet to be shown to generate such a family. [Checks](check_second_wall_displacement.py).
+
 **[Every Taylor order at an isolated nonanalytic contact](every-order-at-an-isolated-nonanalytic-contact.md).** For two prescribed waves in the plane the four normalized derivative ratios must satisfy one formal integration rule. With the two graphs and physical derivatives given, the first two ratios leave at most two choices for the entire list. The third selects the sign and the fourth is forced. A determinant of all four fields has a prescribed nonzero leading coefficient. [Checks](check_every_wall_order.py).
 
 **[Hausdorff neighborhoods and instability of volume](hausdorff-limits-and-unstable-volume-on-open-classes.md).** For any finite upper frequency, open dense one-wave identification also holds for Hausdorff distance alone without a component bound. Within the open class for Hausdorff distance plus volume difference, the inverse volume is nowhere continuous. Even with connected solids, the full scattering patterns can converge for every illumination on every compact frequency interval as the material volume tends to zero. [Checks](check_band_density.py).
