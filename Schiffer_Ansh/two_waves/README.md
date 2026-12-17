@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Crossing the critical circle between clusters](passing-the-critical-circle-between-clusters.md).** Near the order 1 and 20 annulus, even exactly opposite waves with both patterns tending to zero suffice under the local capacity condition and a stronger spreading estimate near just one arc. This includes area grids of exponentially small disks with nonvanishing capacity. No lower bound on the separation from the outer wall is needed. [Checks](check_critical_circle_paths.py).
+
 * [Adding disk images to a rational obstacle](adding-disk-images-to-a-rational-obstacle.md) gives a geometric version for any finite number of components. For a regular univalent rational exterior with distinct nonzero simple poles, add the images of disjoint closed disks in the unit exterior avoiding the reflected poles. Any two distinct directions suffice at every frequency.
 
 * [A square summability test for one prescribed wave](a-square-summability-test-for-one-wave.md) allows depth growth $\exp(A(l))$ with nondecreasing $A$ and $\sum A(l)^2/l^2<\infty$, plus a small inverse power of distance to a sparse portion of the limit set. No Hölder condition is used.
