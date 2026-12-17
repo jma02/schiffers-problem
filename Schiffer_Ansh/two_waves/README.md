@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* [Varying all residues by one factor](varying-all-residues-by-one-factor.md) keeps the parameter disks, simple pole locations and residue ratios fixed. Outside a countable set of real parameters the resulting shapes work simultaneously for every frequency and every pair of directions. On a bounded frequency band the exceptions are locally finite away from first derivative zeros.
+
 * [Rational images of multiply connected exteriors](rational-images-of-several-disks.md) give two-wave uniqueness against arbitrary planar competitors under explicit geometric conditions, apart from a locally finite set of frequencies. A possible ambiguity must also satisfy the exact angle and distance test (5). With two disks every nonparallel pair works at every frequency under those conditions.
 
 * [Passing through one intermediate pole](passing-through-one-intermediate-pole.md) reduces a fixed walk of reflections to a one-turn estimate when the terminal trace is small on two angular windows. The only extra coefficient test for windows two turns apart is (3) there.
