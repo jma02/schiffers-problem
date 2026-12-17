@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Sharp component count for vanishing traces](sharp-count-for-a-vanishing-trace.md).** Let $T$ be the squared trace norm on the critical circle of radius $p$, $N$ the number of common components and $P$ their total perimeter. If $P,T\to0$, then $\liminf NT/\log(1/P)\ge p$, with a local version for every arc. Equal disks attain the trace constant but do not give matched far fields. [Checks](check_trace_cost.py).
+
 * **[Vanishing traces on the critical circle](vanishing-traces-on-the-critical-circle.md).** Near the order 1 and 20 crossing with fixed clearance, nonopposite matches would force every test of bounded energy vanishing on the common material to have vanishing limiting trace on the entire circle $p=b^2/a$, for any fixed enclosing radius. This also holds at opposition with a nonzero limiting pattern. Through radius $p+\pi$ even exactly opposite waves require the auxiliary harmonic function to tend to zero on the whole inner disk. [Checks](check_critical_traces.py).
 
 * **[Doubling on disks containing sound-soft material](doubling-through-perforated-disks.md).** For arbitrary planar obstacles in a fixed ball, set a harmonic function to zero on the material and one on an enclosing circle. Where this function stays above a positive constant, every unit combination of the prescribed plane-wave total fields has uniform local upper and lower bounds on a fixed disk and a doubling estimate at all smaller scales. There is no clearance assumption. [Checks](check_perforated_doubling.py).
