@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* [Every finite Laurent exterior](two-prescribed-waves-for-every-finite-laurent-exterior.md) is determined against arbitrary admissible planar sound-soft competitors by any two distinct prescribed directions at any $k>0$, including opposite directions. A bound for the difference of two logarithms forces a second circular level, excluded by the Fourier commutator.
+
 * [A density bound at a higher order center](a-density-bound-for-a-higher-order-center.md) handles a rational exterior with a pole of order $m\ge2$ at zero. On common singular mass the direct physical height is at most $1/m$ of the other height in the sense of measure densities. This is conditional on the indicated pair of lifts.
 
 * [Coincident neighbor values](coincident-neighbor-values-at-a-pole.md) removes the separation of neighbor values except for simultaneous exceptional coefficients at a shared value. Keeping the pole projection and ordinary derivative hypotheses, this gives all pairs for two disks and all nonparallel pairs for three disks.
