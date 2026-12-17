@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[How many pieces does a shrinking layer need?](how-many-pieces-in-a-shrinking-layer.md)** At the order 1 and 20 crossing, even a one-wave match with common material confined to a layer of half-width $\epsilon$ away from radial zeros requires at least $q\epsilon^{-3}\log(1/(\epsilon P))$ pieces if their total perimeter $P$ tends to zero. The local estimate tests unequal disk covers on individual arcs. [Checks](check_shrinking_layer_count.py).
+
 * **[A plane-wave maximum through a perforated annulus](a-plane-wave-maximum-through-a-perforated-annulus.md).** A real plane wave cannot have its outer value and derivative reproduced with vanishing inner data across a layer of width $2.4/k$ at inner radius at least $34/k$. Near the order 1 and 20 crossing this forces the critical trace condition even at exact opposition for enclosing radius $(b^2/a+2.4)/k$ in scaled notation. [Rational check](check_grazing_maximum.py).
 
 * **[No early contact on any ray](no-early-contact-on-any-ray.md).** Near the circular crossing of orders 1 and 20, fixed clearance and a fixed enclosing disk force all common material to stay outside radius $b^2/a-o(1)$ in a two-wave match, even for opposite waves with vanishing patterns. Circular approaches remove the exceptional rays. [Checks](check_transverse_contacts.py).
