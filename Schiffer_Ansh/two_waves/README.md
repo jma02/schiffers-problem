@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+**[A turn around an intermediate pole](detecting-a-turn-around-an-intermediate-pole.md).** A sum of changes from distinct nonzero limiting kernel parameters cannot have subexponential growth on the square-root scale in an open angle window unless the individual changes vanish. Two turns leave a possible half-integral part. [Checks](check_intermediate_turn.py).
+
 **[Prescribing one reflected coincidence](prescribing-one-reflected-coincidence.md).** For the four parameter disks one can prescribe equal first coefficients and centers on a three-step list while preserving uniqueness for all pairs throughout any prescribed finite frequency band. The construction uses interpolation in the reflected tiles. [Checks](check_one_coincidence.py).
 
 **[Candidate directions for derivative coincidences](candidate-angles-for-reflected-end-coincidences.md).** When first derivatives in the deformed-array theorem agree, the next coefficients force an explicit displacement and phase test. Unless a retained odd list has equal first coefficients, zero displacement and coincident centers, both directions of a possible matching pair lie in a finite calculable set at fixed frequency. [Checks](check_candidate_angles.py).
