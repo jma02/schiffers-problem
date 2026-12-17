@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* [Rational images of multiply connected exteriors](rational-images-of-several-disks.md) give two-wave uniqueness against arbitrary planar competitors under explicit geometric conditions, apart from a locally finite set of frequencies. A possible ambiguity must also satisfy the exact angle and distance test (5). With two disks every nonparallel pair works at every frequency under those conditions.
+
 * [Passing through one intermediate pole](passing-through-one-intermediate-pole.md) reduces a fixed walk of reflections to a one-turn estimate when the terminal trace is small on two angular windows. The only extra coefficient test for windows two turns apart is (3) there.
 
 **[A turn around an intermediate pole](detecting-a-turn-around-an-intermediate-pole.md).** A sum of changes from distinct nonzero limiting kernel parameters cannot have subexponential growth on the square-root scale in an open angle window unless the individual changes vanish. Two turns leave a possible half-integral part. [Checks](check_intermediate_turn.py).
