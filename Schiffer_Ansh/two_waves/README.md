@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+**[Every pair of prescribed directions for every finite planar disk array](any-two-directions-for-every-planar-disk-array.md).** At any $k>0$, any two distinct directions, **including opposites**, determine a finite union of pairwise disjoint disks against every admissible sound-soft competitor. Selecting a single direct end and estimating the other projection over the opposite infinity forces a fixed pair of continuations. [Checks](check_fixed_array_end.py).
+
 **[One direct and one reflected end for opposite waves](one-direct-and-one-reflected-end-for-opposite-waves.md).** On a disk array, a common graph $T=S+C+o(1)$ on just one sector with one direct and one reflected end is exactly an original circle. A holomorphic approximation across a whole annulus permits comparison of the two signs without assuming the graph extends through infinity. [Checks](check_direct_reflected.py).
 
 **[Continuing a zero graph through a half-turn](carrying-a-zero-graph-through-a-half-turn.md).** A nonzero solution of the mixed equation with logarithmic growth of order below one lets an exponentially accurate approximation to a common zero graph be used on the opposite ray. The graph need not extend meromorphically through infinity. [Checks](check_half_turn.py).
