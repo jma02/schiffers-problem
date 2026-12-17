@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+**[One wave for every finite Laurent exterior](one-wave-for-every-finite-laurent-exterior.md).** Every single prescribed direction identifies a planar sound-soft Jordan obstacle with a regular univalent finite Laurent exterior map, at any frequency. The same holds for the corresponding bodies of revolution in four dimensions, including a single axial incidence. Competitors are unrestricted. [Checks](check_laurent_single.py).
+
 **[Both projections are inner at a pole of any order](inner-projections-at-a-higher-order-pole.md).** For a planar exterior with a meromorphic Schwarz function, one prescribed wave forces both lifted projections of a putative extra zero curve to be inner. This includes higher order growth at infinity together with arbitrary other poles. A finite Laplace integral detects the incident term after changes of path. [Checks](check_high_pole_projection.py).
 
 **[One wave and a meromorphic Schwarz function](one-wave-and-a-meromorphic-schwarz-function.md).** Suppose a single meromorphic function on the planar exterior equals $\bar z$ on every boundary curve and is $\sigma z+O(1)$ at infinity. Any two distinct prescribed waves suffice, with arbitrary finite pole orders. If $|\sigma|<1$, **any single wave** suffices. This includes all regular rational exterior maps finite at zero. [Checks](check_meromorphic_schwarz.py).
