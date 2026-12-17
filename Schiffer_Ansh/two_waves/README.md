@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* [Opposite waves at two reflected ends](opposite-waves-at-two-reflected-ends.md) compares both signs on the same branch without assuming a compact projected curve. It extends the limit-set and deep-pole theorems to opposite directions when the first coefficients on the two halves are disjoint.
+
 * [Deep poles over many points](deep-poles-at-many-projected-points.md) allows arbitrarily many fixed projected points and arbitrary fixed bounds on pole number and order for at least three parameter disks. Once all the finite poles are sufficiently deep, every nonparallel pair identifies the obstacle at every frequency. No separation of pole projections or adjacent vertices is required.
 
 * [Several poles over the same point](several-poles-over-the-same-point.md) permits arbitrarily many simple poles at two auxiliary projections for any number of disks, under nonadjacency and an unused path condition. All nonparallel pairs work at all frequencies. A loop that avoids the poles also gives a one-wave obstruction on compact curves with no bound on pole orders or counts.
