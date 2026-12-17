@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Two supporting circles with infinitely many free reflected points](two-supporting-circles-and-infinite-reflection-orbits.md).** For two disjoint closed disks supporting all analytic arcs as in the next result, it suffices that the two fixed points of the composition of the inversions avoid the wall. This version uses any two nonparallel prescribed waves. Both fixed points and infinitely many images of infinity may be in the fluid. [Checks](check_two_circle_levels.py).
+
 * **[Partial arcs of several disjoint circles](partial-arcs-of-several-disjoint-circles.md).** Two distinct prescribed waves suffice when the only analytic pieces of a planar wall are finitely many disjoint arcs or full components on circles bounding disjoint closed disks, and all accumulation points of the reflected images of infinity are inside the solid. Arbitrarily many individual images may be in the fluid or on the wall. [Checks](check_partial_orbit.py).
 
 * **[Circular arcs with no center restriction](singular-reflection-at-the-unjoined-wall.md).** One wave at any frequency identifies a planar obstacle whose only analytic pieces are finitely many disjoint arcs or whole components of a single circle, even with its center on the wall. The meromorphic reflection theorem below also allows singularities on a set of wall length zero under (10), with no derivative bound. [Checks](check_singular_reflection.py).
