@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+**[A cut from a repeated pole to infinity](a-cut-from-a-repeated-pole-to-infinity.md).** For a rational exterior, the proposed ordinary and finite-side lifts cannot share height measure at any pole order when the specified exterior access avoids a cut to infinity and $B(0)\ne B(s_j)$. A transform of the entire trace detects its change after a circuit around the finite endpoint. [Checks](check_repeated_pole_cut.py).
+
 **[One double pole and arbitrarily many simple poles](two-waves-and-one-double-exterior-map-pole.md).** Every pair of distinct prescribed directions identifies a planar obstacle whose rational exterior map has one double pole and otherwise simple finite poles, all off zero. The competitor is arbitrary. More generally a distinct match would require $\sum_j(m_j-1)\ge2$ for the finite pole orders. Includes opposite directions. [Checks](check_double_exterior_pole.py).
 
 **[A repeated pole loses one power on the finite side](cost-of-a-repeated-pole-on-the-finite-side.md).** At a rational exterior pole of order $m$ off zero, the ratio of the ordinary height to the partner height on the finite side is at most $(m-1)/2$. A short angular interval covers an entire circle in the other coordinate. This uses one prescribed wave. [Checks](check_repeated_pole_cost.py).
