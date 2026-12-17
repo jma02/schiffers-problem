@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Volume and eigenvalue certificates from the two measured patterns](divergence-tests-from-the-two-patterns.md).** Test the divergence of a trial vector multiplied by $|U_1|^2+|U_2|^2$ outside a known continuation set. The optimal volume test measures the region left behind by paths from infinity. A second test uses a finite sine matrix on a box and a rigorous error bound. Applies also at opposition and requires exact data. [Checks](check_divergence_tests.py).
+
 * **[A Fourier volume bound for two prescribed waves in three dimensions](fourier-volume-bound-for-two-waves.md).** For any two directions, including opposites, every connected region of disagreement has volume greater than $2.043$ times that of a ball of radius $\pi/k$. Uses simultaneous Fourier projection onto four equal-eigenvalue fields and their directional derivatives. [Rational checks](check_fourier_volume.py).
 
 * **[A uniform finite count for arbitrary directions](a-uniform-count-for-arbitrary-incident-directions.md).** For each $n\ge2$ and $kR$ there is a finite $N$ such that **any $N$ distinct incident directions** identify every sound-soft obstacle in a ball of radius $R$ against **all** admissible competitors. No separation, great-circle condition, pattern bound or enclosure of the competitor is required. Uses a directional derivative identity on the region of disagreement. The count is qualitative and does not show $N=2$. [Checks](check_arbitrary_direction_count.py).
