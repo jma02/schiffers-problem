@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* [At most one rational wall can collapse](at-most-one-rational-wall-can-collapse.md) gives a uniform positive area bound for all but one component in normalized bounded-degree families whose poles stay away from the walls. A collapsing component must contain half of the limiting rational degree in poles.
+
 * [The area identity at critical centers](the-area-identity-at-critical-centers.md) removes the last center derivative condition for rational maps with poles on the reflection limit set of three or more disks. Every pair of distinct prescribed directions now works at every frequency, including opposite waves.
 
 * [Reflected lists at an ordinary infinity](reflected-lists-at-an-ordinary-infinity.md) proves the all-pairs result for rational exterior maps with poles on the reflection limit set if just one disk center is regular for the map. The argument gives positive weight to every initial string and bounds long prescribed blocks independently of their position in the list.
