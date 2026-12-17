@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+In three dimensions, [a quadratic sign obstruction](quadratic-sign-obstruction-in-three-dimensions.md) forces exponential amplification for **at least one real combination** in every strictly nested two-wave match with connected gap near the fifth ball eigenvalue. With $p$ gap levels uniformly below the threshold it forces $p$ large singular values, including all four when $p=4$. The result uses [four rigorous interval tests](check_quadratic_sign_ball.py) and covers opposite and coalescing directions.
+
 * **[Independent large fields near the fifth ball eigenvalue](independent-large-fields-near-the-ball-threshold.md).** For strict nesting with a connected gap, in $n\ge4$ any two-wave match near the threshold forces at least three singular values of the four real fields to grow exponentially. In particular both physical plane waves must amplify. In three dimensions a corresponding lower bound depends on how many lower gap eigenvalues stay separated. Includes opposition and coalescing directions. [Checks](check_large_fields_ball.py).
 
 * **[Star-shaped pieces and interior concentration at the fifth ball level](interior-concentration-at-the-fifth-ball-level.md).** For $n\ge3$ a fixed bound on the number of star-shaped pieces of each obstacle suffices for a positive surplus above the fifth ball threshold. For nested obstacles only the smaller one needs this bound. Without shape assumptions, a limiting obstruction in dimension three must have one, two or four levels staying below the threshold. [Checks](check_interior_concentration.py).
