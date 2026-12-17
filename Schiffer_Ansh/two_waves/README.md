@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Arbitrary clustering with bounded total covering cost](bounded-energy-cutoffs-for-surrounding-obstacles.md).** Near the order 1 and 20 annulus, two prescribed nonparallel waves suffice if the common material in a fixed ball can be covered by disks with radii tending uniformly to zero and $\sum_j1/\log(1/r_j)$ bounded. No separation from the outer wall or local distribution bound is needed. At opposite incidence a matching sequence would require both patterns to vanish in the limit. A propagation proof for general planar regions uses only bounded Dirichlet energy of cutoffs tending to zero in $L^2$. [Checks](check_bounded_cutoffs.py).
+
 **[One wave for every finite Laurent exterior](one-wave-for-every-finite-laurent-exterior.md).** Every single prescribed direction identifies a planar sound-soft Jordan obstacle with a regular univalent finite Laurent exterior map, at any frequency. The same holds for the corresponding bodies of revolution in four dimensions, including a single axial incidence. Competitors are unrestricted. [Checks](check_laurent_single.py).
 
 **[Both projections are inner at a pole of any order](inner-projections-at-a-higher-order-pole.md).** For a planar exterior with a meromorphic Schwarz function, one prescribed wave forces both lifted projections of a putative extra zero curve to be inner. This includes higher order growth at infinity together with arbitrary other poles. A finite Laplace integral detects the incident term after changes of path. [Checks](check_high_pole_projection.py).
