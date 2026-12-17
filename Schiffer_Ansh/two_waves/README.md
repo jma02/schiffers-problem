@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[One prescribed wave against all convex planar competitors at high frequency](one-wave-against-all-convex-planar-rivals.md).** A fixed smooth strictly convex host of positive curvature is unique against every convex $C^2$ sound-soft competitor for all sufficiently large $k$. The rival needs no uniform curvature, location or size bound. A filtered trace on a supporting line can be computed from the measured far field, even for a line through the host. [Checks](check_support_line.py).
+
 * **[Two prescribed waves identify every smooth positively curved planar host with a nonanalytic point at high frequency](two-waves-for-smooth-nonanalytic-convex-hosts.md).** For any fixed opposite pair, the nonanalytic point can be anywhere, even at tangency. The competitor may be disconnected with no uniform geometric bounds. For an everywhere analytic host the strict inclusion alternative below remains. [Checks](check_smooth_host.py).
 
 * **[Opposite waves force strict inclusion](opposite-waves-force-strict-inclusion.md).** For a fixed real analytic strictly convex planar host of positive curvature and any prescribed opposite directions, at every sufficiently high frequency any different matching sound-soft obstacle lies entirely inside the host, at distance at least $c k^{-2/3}$ from its boundary. This excludes all exterior components without any bound on the rival's geometry. In particular an area lower bound by the host's area gives uniqueness. [Checks](check_strict_inclusion.py).
