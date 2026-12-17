@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Inward continuation over a larger collar](inward-continuation-at-the-two-thirds-scale.md).** For a fixed real analytic planar host of strictly positive curvature, a strictly buried rival must clear every compact illuminated arc by more than any fixed multiple of $(\log k/k)^{2/3}$ at high frequency. Use both illuminated sets for two waves. This improves the earlier logarithmic depth under a global analyticity assumption. [Checks](check_inward_collar.py).
+
 * **[Long gaps of slowly varying width](long-gaps-with-slowly-varying-width.md).** Two prescribed waves exclude a sufficiently straight, slowly varying planar gap of arbitrary length, with width bounded away from zero and uniformly below one wavelength around a closed curve or two wavelengths for a strip with ends. This includes large nearly concentric annuli with arbitrary common exterior obstacles. The proof bounds eigenvalue multiplicity in every dimension. [Checks](check_long_gaps.py).
 
 * **[Thin regions with many pieces in each parallel section](thin-regions-from-parallel-sections.md).** In every dimension, bounding each connected piece of almost every section forces a quantitative minimum volume for disagreement. For example, if all straight intervals in one direction in a planar region have length at most $1.1\pi/k$, its area must exceed $5.9$ times that of a first-eigenvalue disk. The underlying eigenvalue inequality has the sharp leading constant in the thin limit. [Checks](check_thin_sections.py).
