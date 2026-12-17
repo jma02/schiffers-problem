@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+At the order 1 and 20 crossing, [rotating the fields through a common layer](rotating-the-fields-through-a-common-layer.md) excludes every single-wave match near $p=b^2/a$ when the layer has rotation order 12, 14, 16 or at least 18. Two waves work at additional orders, including opposite incidence for every odd order from 7 onward. Neither central wall needs any symmetry. [Interval checks](check_rotation_averages.py).
+
 [Resonances at other frequencies](resonances-at-the-interior-frequencies.md) are forced even without nesting. Near the fifth ball level in $n\ge4$, on each side not containing the other, the poles approaching the positive axis must reproduce the entire ball Dirichlet spectrum with multiplicities. In three dimensions a strictly nested smaller obstacle needs **at least four** poles approaching the threshold. [Model checks](check_sphere_decoupling.py).
 
 A near-threshold strictly nested two-wave match [forces scattering resonances of the smaller obstacle alone](resonances-for-the-smaller-obstacle.md) exponentially close to the real frequency. At least four are required in dimensions $n\ge4$, counted with multiplicity, and at least one in dimension three. The proof gives a uniform pole count for approximate eigenfunctions of changing obstacles. [Checks](check_resonance_count.py) include repeated poles.
