@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+**[One double pole and arbitrarily many simple poles](two-waves-and-one-double-exterior-map-pole.md).** Every pair of distinct prescribed directions identifies a planar obstacle whose rational exterior map has one double pole and otherwise simple finite poles, all off zero. The competitor is arbitrary. More generally a distinct match would require $\sum_j(m_j-1)\ge2$ for the finite pole orders. Includes opposite directions. [Checks](check_double_exterior_pole.py).
+
 **[A repeated pole loses one power on the finite side](cost-of-a-repeated-pole-on-the-finite-side.md).** At a rational exterior pole of order $m$ off zero, the ratio of the ordinary height to the partner height on the finite side is at most $(m-1)/2$. A short angular interval covers an entire circle in the other coordinate. This uses one prescribed wave. [Checks](check_repeated_pole_cost.py).
 
 **[Two boundary coordinates and entire solutions](two-boundary-coordinates-and-entire-solutions.md).** In the plane, joint curves pair nonanalytic wall points only with nonanalytic wall points, even if isolated. On continuations from physical arcs the number of partners is uniformly bounded and the total area finite unless some nonanalytic point has a convergent wall Taylor series whose arc lies on four independent entire Helmholtz zero sets. [Checks](check_entire_boundary_data.py).
