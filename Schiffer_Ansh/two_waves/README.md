@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+A near-threshold strictly nested two-wave match [forces scattering resonances of the smaller obstacle alone](resonances-for-the-smaller-obstacle.md) exponentially close to the real frequency. At least four are required in dimensions $n\ge4$, counted with multiplicity, and at least one in dimension three. The proof gives a uniform pole count for approximate eigenfunctions of changing obstacles. [Checks](check_resonance_count.py) include repeated poles.
+
 In dimensions $n\ge4$, [all four independent real fields must be exponentially large](four-large-fields-in-every-higher-dimension.md) in a strictly nested match near the fifth ball level. This holds for every phase of each original unit wave. A sign test using the squared projection onto the incident plane works even for arbitrary finite superpositions from that plane. The [interval calculation](check_linear_pressure_moments.py) covers $4\le n\le199$ and a direct inequality covers all larger dimensions.
 
 In three dimensions, [a quadratic sign obstruction](quadratic-sign-obstruction-in-three-dimensions.md) forces exponential amplification for **at least one real combination** in every strictly nested two-wave match with connected gap near the fifth ball eigenvalue. With $p$ gap levels uniformly below the threshold it forces $p$ large singular values, including all four when $p=4$. The result uses [four rigorous interval tests](check_quadratic_sign_ball.py) and covers opposite and coalescing directions.
