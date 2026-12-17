@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[No closed component in a fixed scaled region at tangency](closed-components-at-a-tangency.md).** For a smooth positively curved planar host, the exact demodulated exterior field converges with all derivatives at tangential scale $k^{-1/3}$ and normal scale $k^{-2/3}$ on compact sets above the limiting parabola. Its analytic limit excludes closed Dirichlet components there for a single prescribed wave. [Checks](check_tangency_limit.py).
+
 * **[No closed walls in a paraxial limit](no-closed-walls-in-a-paraxial-limit.md).** In a compact region where the exact demodulated waves converge smoothly to a paraxial field with a nonzero transverse derivative of some order at each point, no closed Dirichlet wall bounding a domain can persist, even with the domain shrinking to one wavelength. Includes a polynomial classification at that scale. [Checks](check_paraxial_walls.py).
 
 * **[Two-sided clearance through grazing](two-sided-clearance-through-grazing.md).** At high frequency for a fixed analytic positively curved planar host, two prescribed opposite waves exclude every rival crossing the wall. Each rival either contains the host as a component or stays at least $c k^{-2/3}$ from its entire boundary. Any extra components in the first case obey the same distance bound. [Checks](check_grazing_collar.py).
