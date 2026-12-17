@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Opposite directions with infinitely many free reflected points](opposite-waves-and-infinite-reflection-orbits.md).** The two-circle result below holds for every pair of distinct prescribed directions. A superharmonic function controls the number of crossings even where the signed incident exponents have very small real parts. [Checks](check_crossing_barrier.py).
+
 * **[Two supporting circles with infinitely many free reflected points](two-supporting-circles-and-infinite-reflection-orbits.md).** For two disjoint closed disks supporting all analytic arcs as in the next result, it suffices that the two fixed points of the composition of the inversions avoid the wall. This version uses any two nonparallel prescribed waves. Both fixed points and infinitely many images of infinity may be in the fluid. [Checks](check_two_circle_levels.py).
 
 * **[Partial arcs of several disjoint circles](partial-arcs-of-several-disjoint-circles.md).** Two distinct prescribed waves suffice when the only analytic pieces of a planar wall are finitely many disjoint arcs or full components on circles bounding disjoint closed disks, and all accumulation points of the reflected images of infinity are inside the solid. Arbitrarily many individual images may be in the fluid or on the wall. [Checks](check_partial_orbit.py).
