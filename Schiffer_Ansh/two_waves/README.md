@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Translations and symmetries of the space of differences](translating-the-range-of-pattern-differences.md).** A single match forces all Euclidean symmetries of this space to fix a common point. With two matches at multiplicity four, adding one translated space removes every constraint except the two backscatter zeros for all nonzero translations apart from at most one pair $\{t,-t\}$. [Checks](check_translation_ranges.py).
+
 * **[Exact range conditions at multiplicity four](exact-range-conditions-at-four-modes.md).** In any dimension, two matches and one four-dimensional disagreement eigenspace give precisely four linear constraints in the uniform closure of all additional pattern differences. In $L^2$ the closure is the full space for nonopposite directions and has codimension two at opposition. The nested frequency derivative separates the uniform and averaged tests. [Checks](check_four_range_conditions.py).
 
 * **[Field bounds on sets of positive area](field-bounds-on-positive-area-sets.md).** Outside a fixed core, cover the rest of a planar obstacle by disks of small total radii. For $M=\sum_i 1/\log(e^2+1/r_i)$, the total field of any normalized sum of a fixed number of waves has $L^2$ norm at least $\exp(-C\sqrt{1+M})$ on every set of prescribed positive area in a fixed compact part of the core exterior. This gives a two-wave Gram matrix bound on each disagreement component for a small cover of the true obstacle alone. [Checks](check_sparse_grid.py).
