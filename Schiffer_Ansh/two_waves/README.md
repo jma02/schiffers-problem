@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+**[Widely separated waves near one axis, including in three dimensions](axial-incidence-and-all-relative-orientations.md).** Under the test below one direction close to the axis and one bounded away from it suffice. For first waves on an arbitrary narrow band of latitudes, rotate each first azimuth to a reference. Then all possible failing second directions together lie in a bounded number of arbitrarily small caps for sufficiently accurate axial approximation. The bound is independent of cap radius. [Checks](check_relative_orientations.py).
+
 **[Two waves with just one approximate axis of rotation](two-waves-and-one-axis-of-the-harmonic-function.md).** The auxiliary harmonic function may vary freely along the axis and in distance from it. Assume it is close in $L^2$ to a function of those two variables bounded below by a positive constant. In $n\ge3$ two prescribed nearby azimuths at one nonaxial latitude suffice. In $n\ge4$ any pair with independent transverse projections suffices with an angle-dependent tolerance. There is no symmetry hypothesis on the solid or its rivals. [Checks](check_axis_comparison.py).
 
 **[Two close directions chosen before either measurement, including in the plane](two-close-directions-without-reading-the-first-pattern.md).** Under the harmonic test below, there is a uniform positive angle such that every pair of different directions closer than this angle identifies the obstacle. In $n\ge3$ only a neighborhood of opposite directions needs to be excluded. No lower bound on separation is needed for these exact data. [Checks](check_repeated_angular_zeros.py).
