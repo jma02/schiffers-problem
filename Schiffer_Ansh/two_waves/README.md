@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Star-shaped pieces and interior concentration at the fifth ball level](interior-concentration-at-the-fifth-ball-level.md).** For $n\ge3$ a fixed bound on the number of star-shaped pieces of each obstacle suffices for a positive surplus above the fifth ball threshold. For nested obstacles only the smaller one needs this bound. Without shape assumptions, a limiting obstruction in dimension three must have one, two or four levels staying below the threshold. [Checks](check_interior_concentration.py).
+
 * **[One opening at the fifth ball eigenvalue](one-opening-at-the-fifth-ball-eigenvalue.md).** In $n\ge3$, suppose two obstacles lie in a common ball and **either** misses one fixed-size neighborhood of a point on its sphere. Every prescribed pair, including opposites, gives uniqueness up to a uniform positive surplus above $\sqrt{\lambda_5(B_1)}$ in $kR$ ($5.763459\ldots$ in three dimensions). Even bounded cutoff energy in a shrinking-volume part of one patch suffices in the limiting argument. [Checks](check_fifth_ball_opening.py).
 
 * **[Volume and eigenvalue certificates from the two measured patterns](divergence-tests-from-the-two-patterns.md).** Test the divergence of a trial vector multiplied by $|U_1|^2+|U_2|^2$ outside a known continuation set. The optimal volume test measures the region left behind by paths from infinity. A second test uses a finite sine matrix on a box and a rigorous error bound. Applies also at opposition and requires exact data. [Checks](check_divergence_tests.py).
