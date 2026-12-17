@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[A Fourier volume bound for two prescribed waves in three dimensions](fourier-volume-bound-for-two-waves.md).** For any two directions, including opposites, every connected region of disagreement has volume greater than $2.043$ times that of a ball of radius $\pi/k$. Uses simultaneous Fourier projection onto four equal-eigenvalue fields and their directional derivatives. [Rational checks](check_fourier_volume.py).
+
 * **[A uniform finite count for arbitrary directions](a-uniform-count-for-arbitrary-incident-directions.md).** For each $n\ge2$ and $kR$ there is a finite $N$ such that **any $N$ distinct incident directions** identify every sound-soft obstacle in a ball of radius $R$ against **all** admissible competitors. No separation, great-circle condition, pattern bound or enclosure of the competitor is required. Uses a directional derivative identity on the region of disagreement. The count is qualitative and does not show $N=2$. [Checks](check_arbitrary_direction_count.py).
 
 * **[A uniform number of directions on any great circle](a-uniform-number-of-directions-on-any-great-circle.md).** In every dimension $n\ge3$, given any ball containing just the true obstacle and any fixed $k$, some finite $N$ works for **any $N$ distinct directions on one great circle**, even within an arbitrarily short arc. No bound on the competitor or smallness of the patterns is assumed. The number is qualitative. Two directions already force a uniform enclosure when $\lambda_3(K)>k^2$. [Checks](check_great_circle_count.py).
