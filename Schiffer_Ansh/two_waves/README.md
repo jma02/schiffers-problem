@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Two types of entire fields cannot share a curved wall](incompatible-entire-fields-on-a-curved-wall.md).** In every dimension a nonzero Herglotz wave with analytic density and a finite plane-wave sum with nonzero atomic part plus an analytic density cannot both vanish on a nonplanar hypersurface patch or on the boundary of a bounded open set. This removes the multiplicity cap in the fixed-gap theorem with three dimensions left after entire extensions. [Checks](check_incompatible_fields.py).
+
 * **[Unequally spaced clusters with different capacities](unequal-spacing-and-capacities-at-the-critical-circle.md).** At the critical circle, bounded variation of the scaled angular spacings, radial slopes and capacities suffices under the local capacity hypothesis. A weaker integral condition in the proof allows exceptional gaps. This includes opposite waves and requires no rotational or reflection symmetry. [Checks](check_uneven_crossing.py).
 
 * **[Crossing a periodic layer at the critical radius](crossing-a-periodic-layer-at-the-critical-radius.md).** A repeated layer at the order 1 and 20 transition cannot finish a two-wave counterexample under the local capacity hypothesis, even with other material on either side and exact opposite incidence. The layer may have arbitrary radial structure within a shrinking band. A sign calculation replaces smallness of the gradient change. [Checks](check_periodic_crossing.py).
