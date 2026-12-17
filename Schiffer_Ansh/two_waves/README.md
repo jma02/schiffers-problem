@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* [Reflected lists at an ordinary infinity](reflected-lists-at-an-ordinary-infinity.md) proves the all-pairs result for rational exterior maps with poles on the reflection limit set if just one disk center is regular for the map. The argument gives positive weight to every initial string and bounds long prescribed blocks independently of their position in the list.
+
 * [A positive fraction of bounded shifts](a-positive-fraction-of-bounded-shifts.md) shows that even for a single wave, an ambiguity in the sparse limit-set class requires the translations on a noncompact zero curve to escape every fixed disk in harmonic measure. The proof stops at selected seams and counts two orders of contact together.
 
 * [Opposite waves at two reflected ends](opposite-waves-at-two-reflected-ends.md) compares both signs on the same branch without assuming a compact projected curve. It extends the limit-set and deep-pole theorems to opposite directions when the first coefficients on the two halves are disjoint.
