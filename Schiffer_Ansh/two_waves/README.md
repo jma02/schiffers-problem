@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* [A sine test at an intermediate pole](sine-test-at-an-intermediate-pole.md) sharpens the frequency test for rational images. Each required coefficient must be positive real with $k\sqrt{c_B}\in\pi\mathbb N$. This also holds for opposite waves. In the two-disk example all pairs now work at every frequency. In the one-parameter variation the exceptions are now locally finite away from first-step zeros even for the simultaneous all-frequency assertion.
+
 * [Varying all residues by one factor](varying-all-residues-by-one-factor.md) keeps the parameter disks, simple pole locations and residue ratios fixed. Outside a countable set of real parameters the resulting shapes work simultaneously for every frequency and every pair of directions. On a bounded frequency band the exceptions are locally finite away from first derivative zeros.
 
 * [Rational images of multiply connected exteriors](rational-images-of-several-disks.md) give two-wave uniqueness against arbitrary planar competitors under explicit geometric conditions, apart from a locally finite set of frequencies. A possible ambiguity must also satisfy the exact angle and distance test (5). With two disks every nonparallel pair works at every frequency under those conditions.
