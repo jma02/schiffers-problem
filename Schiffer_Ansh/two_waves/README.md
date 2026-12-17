@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[A plane-wave maximum through a perforated annulus](a-plane-wave-maximum-through-a-perforated-annulus.md).** A real plane wave cannot have its outer value and derivative reproduced with vanishing inner data across a layer of width $2.4/k$ at inner radius at least $34/k$. Near the order 1 and 20 crossing this forces the critical trace condition even at exact opposition for enclosing radius $(b^2/a+2.4)/k$ in scaled notation. [Rational check](check_grazing_maximum.py).
+
 * **[No early contact on any ray](no-early-contact-on-any-ray.md).** Near the circular crossing of orders 1 and 20, fixed clearance and a fixed enclosing disk force all common material to stay outside radius $b^2/a-o(1)$ in a two-wave match, even for opposite waves with vanishing patterns. Circular approaches remove the exceptional rays. [Checks](check_transverse_contacts.py).
 
 * **[Sharp component count for vanishing traces](sharp-count-for-a-vanishing-trace.md).** Let $T$ be the squared trace norm on the critical circle of radius $p$, $N$ the number of common components and $P$ their total perimeter. If $P,T\to0$, then $\liminf NT/\log(1/P)\ge p$, with a local version for every arc. Equal disks attain the trace constant but do not give matched far fields. [Checks](check_trace_cost.py).
