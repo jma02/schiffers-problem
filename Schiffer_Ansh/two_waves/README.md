@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* [One prescribed plane wave without a center condition](one-wave-without-a-center-condition.md) covers holomorphic maps off the full reflection limit set with a modulus of continuity decaying faster than every inverse logarithmic power. This includes all Hölder exponents, every frequency and arbitrary critical points at the disk centers. Only the true obstacle is restricted.
+
 * [Separating the exponential on long lists](separating-the-exponential-on-long-lists.md) turns a polynomial in the phase difference on a zero curve into exact equality of two primitives on finite covers. It uses one wave, including critical disk centers, and gives a way to change one reflection path while the other stays near infinity.
 
 * [Thin subsets of the reflection limit set](singularities-on-thin-subsets-of-the-limit-set.md) gives all frequencies and all prescribed pairs, including opposites, for exterior maps analytic away from a sufficiently thin compact subset of the limit set with the stated growth bound. The singular set may be uncountable and need not consist of poles.
