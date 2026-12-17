@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* [A square summability test for one prescribed wave](a-square-summability-test-for-one-wave.md) allows depth growth $\exp(A(l))$ with nondecreasing $A$ and $\sum A(l)^2/l^2<\infty$, plus a small inverse power of distance to a sparse portion of the limit set. No Hölder condition is used.
+
 * [Two parameter disks and a period relation](two-parameter-disks-and-a-period-relation.md) handles all prescribed distinct directions, including opposites, at every frequency for rational images of two disks with simple separated poles. No derivative or neighbor value test is needed.
 
 * [All distinct directions for rational arrays](all-directions-for-rational-arrays-with-separated-poles.md) includes opposite incidence at every frequency for three or more parameter disks with simple separated poles and distinct neighbor values. It removes the ordinary derivative hypotheses. With coincidences a match needs two exceptional neighbors at one value different from the exit.
