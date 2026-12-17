@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+**[One wave near several collinear segments](one-wave-near-several-collinear-segments.md).** In the plane, fix any enclosing radius and any bound on the number of components. A sufficiently thin strip about any line then gives uniqueness from **every single incident direction**, with unrestricted competitor. A capacity version permits unbounded component count. The proof treats several slits, including incidence perpendicular to them. [Checks](check_several_segments.py).
+
 * **[Linear angular factors at rank three](linear-angular-factors-at-rank-three.md).** For any one planar obstacle at rank three the four functions obtained by multiplying each measured pattern by each observation coordinate are independent. This rules out a ratio fractional linear in the square of the circular observation coordinate. Opposite incidences satisfy this even at rank four. [Checks](check_linear_angular_factors.py).
 
 * **[At most one frequency for rank three](at-most-one-frequency-for-rank-three.md).** For each fixed obstacle in any dimension there is at most one positive wavenumber at which any pair of incident directions has rank three. If this occurs, at every other wavenumber all finite lists of columns and their reflected conjugates are independent. Even a curved patch of the zero set of a mixed field determines the wavenumber. [Checks](check_one_frequency.py).
