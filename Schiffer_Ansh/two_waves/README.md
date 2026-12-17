@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+**[One direct and one reflected end for opposite waves](one-direct-and-one-reflected-end-for-opposite-waves.md).** On a disk array, a common graph $T=S+C+o(1)$ on just one sector with one direct and one reflected end is exactly an original circle. A holomorphic approximation across a whole annulus permits comparison of the two signs without assuming the graph extends through infinity. [Checks](check_direct_reflected.py).
+
 **[Continuing a zero graph through a half-turn](carrying-a-zero-graph-through-a-half-turn.md).** A nonzero solution of the mixed equation with logarithmic growth of order below one lets an exponentially accurate approximation to a common zero graph be used on the opposite ray. The graph need not extend meromorphically through infinity. [Checks](check_half_turn.py).
 
 **[Density for all pairs with prescribed boundary derivatives](density-with-fixed-exterior-and-prescribed-derivatives.md).** Every bounded planar admissible solid can be approximated in $C^2$ by analytic solids determined simultaneously for every $k>0$ and every pair of distinct waves, including opposites. Finitely many boundary positions and derivatives can be kept. For analytic originals one can preserve the exterior conformal type and approximate on a fixed collar. [Checks](check_simple_pole_approximation.py).
