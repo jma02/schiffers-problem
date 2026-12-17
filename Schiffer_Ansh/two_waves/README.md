@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+**[Noncircular images of disk arrays](two-waves-for-noncircular-images-of-disk-arrays.md).** The result for every pair extends to single-valued holomorphic changes of the circle coordinates off the reflection limit set, under a Hölder bound and derivative comparisons. Includes an explicit family of four noncircular components and an [exact certificate](check_deformed_arrays.py) for the deformation.
+
 **[Every pair of prescribed directions for every finite planar disk array](any-two-directions-for-every-planar-disk-array.md).** At any $k>0$, any two distinct directions, **including opposites**, determine a finite union of pairwise disjoint disks against every admissible sound-soft competitor. Selecting a single direct end and estimating the other projection over the opposite infinity forces a fixed pair of continuations. [Checks](check_fixed_array_end.py).
 
 **[One direct and one reflected end for opposite waves](one-direct-and-one-reflected-end-for-opposite-waves.md).** On a disk array, a common graph $T=S+C+o(1)$ on just one sector with one direct and one reflected end is exactly an original circle. A holomorphic approximation across a whole annulus permits comparison of the two signs without assuming the graph extends through infinity. [Checks](check_direct_reflected.py).
