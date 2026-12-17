@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+**[Two boundary coordinates and entire solutions](two-boundary-coordinates-and-entire-solutions.md).** In the plane, joint curves pair nonanalytic wall points only with nonanalytic wall points, even if isolated. On continuations from physical arcs the number of partners is uniformly bounded and the total area finite unless some nonanalytic point has a convergent wall Taylor series whose arc lies on four independent entire Helmholtz zero sets. [Checks](check_entire_boundary_data.py).
+
 **[One uninterrupted analytic arc of uniform length is necessary](one-unbroken-analytic-arc-for-two-prescribed-waves.md).** For smooth planar true obstacles in a compact $C^2$ family, a distinct match to two prescribed waves at $0<k\le B$ forces a real analytic arc of length at least $\ell>0$ depending only on the family and $B$. Finitely many well-spaced smooth nonanalytic points suffice for uniqueness, even if all other points are analytic. The proof gives no numerical $\ell$. [Examples](check_isolated_boundary_points.py).
 
 **[A smooth wall must be analytic at a joint arrival with the other coordinate free](analyticity-at-a-contact-with-one-free-coordinate.md).** For two prescribed planar waves, even opposite ones, a joint complex zero curve cannot reach a smooth nonanalytic boundary point on a fixed determination while its other coordinate stays in the open conjugate fluid. The proof applies the quadratic obstruction to actual continuations along arcs and glues them using one ray. Contacts with both coordinates on walls and general $C^2$ points remain outside the theorem. [Checks](check_contact_continuation.py).
