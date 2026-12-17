@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+**[Density for all pairs with prescribed boundary derivatives](density-with-fixed-exterior-and-prescribed-derivatives.md).** Every bounded planar admissible solid can be approximated in $C^2$ by analytic solids determined simultaneously for every $k>0$ and every pair of distinct waves, including opposites. Finitely many boundary positions and derivatives can be kept. For analytic originals one can preserve the exterior conformal type and approximate on a fixed collar. [Checks](check_simple_pole_approximation.py).
+
 **[Several components and simple poles on the double](two-prescribed-waves-on-the-double-of-the-exterior.md).** Every two distinct prescribed waves, including opposites, determine a planar obstacle if the exterior coordinate extends meromorphically to the doubled exterior with only simple poles. The competitor is unrestricted within the admissible class. [Checks](check_double_jets.py).
 
 **[All rational exterior maps with at most a simple pole at zero](two-waves-for-all-rational-exteriors-with-simple-center.md).** Every two distinct incident directions fixed in advance, including opposites, determine such a planar obstacle against every admissible competitor. A contact estimate on selected approaches and Jensen's formula settle the remaining line in the equal-modulus case. [Checks](check_contact_means.py).
