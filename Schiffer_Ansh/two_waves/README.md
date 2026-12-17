@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* [Two nonparallel waves without a derivative test](two-nonparallel-waves-without-a-derivative-test.md) removes the ordinary derivative and neighbor separation hypotheses for rational images of disk arrays with separated simple pole projections. Any two nonparallel prescribed directions suffice at every frequency for two parameter disks. For any finite number of disks a match requires a finite angle test and a locally finite frequency test simultaneously.
+
 * [A larger growth class on the reflected tiles](a-larger-growth-class-on-the-reflected-tiles.md) allows $|f|\le C\exp(C l^\beta)$ at reflection depth $l$ for every $\beta<1/2$, including unbounded continuations. One prescribed direction suffices in the plane and in the symmetric four-dimensional application.
 
 * [A single wave with polynomial growth on reflected tiles](a-single-wave-with-polynomial-growth-on-reflected-tiles.md) removes the Hölder and derivative assumptions for curved planar disk arrays. Every single prescribed wave works for the full polynomial growth class. The key step forces equality of two pulled-back differentials before any compactness assumption on the projected zero curve.
