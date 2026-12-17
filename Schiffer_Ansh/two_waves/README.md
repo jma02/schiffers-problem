@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+**[One wave and a meromorphic Schwarz function](one-wave-and-a-meromorphic-schwarz-function.md).** Suppose a single meromorphic function on the planar exterior equals $\bar z$ on every boundary curve and is $\sigma z+O(1)$ at infinity. Any two distinct prescribed waves suffice, with arbitrary finite pole orders. If $|\sigma|<1$, **any single wave** suffices. This includes all regular rational exterior maps finite at zero. [Checks](check_meromorphic_schwarz.py).
+
 **[One wave near several collinear segments](one-wave-near-several-collinear-segments.md).** In the plane, fix any enclosing radius and any bound on the number of components. A sufficiently thin strip about any line then gives uniqueness from **every single incident direction**, with unrestricted competitor. A capacity version permits unbounded component count. The proof treats several slits, including incidence perpendicular to them. [Checks](check_several_segments.py).
 
 * **[Linear angular factors at rank three](linear-angular-factors-at-rank-three.md).** For any one planar obstacle at rank three the four functions obtained by multiplying each measured pattern by each observation coordinate are independent. This rules out a ratio fractional linear in the square of the circular observation coordinate. Opposite incidences satisfy this even at rank four. [Checks](check_linear_angular_factors.py).
