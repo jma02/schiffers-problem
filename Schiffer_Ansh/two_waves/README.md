@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+**[Two poles with the same angular projection](two-poles-with-the-same-angular-projection.md).** Two angular integrals cannot vanish to exponential accuracy at a common sequence if their first singularities are simple poles projecting to the same point with different derivatives. This covers a collision on the two inverse branches of the cosine. [Checks](check_same_projection.py).
+
 **[Rational exterior maps with no pole at zero](returning-to-infinity-for-rational-exteriors.md).** Two prescribed distinct waves identify a planar obstacle with such a map against an arbitrary admissible competitor, including for opposite waves. Returning to infinity removes all restrictions on coincident finite values. [Checks](check_return_to_infinity.py).
 
 **[Rational exterior maps of arbitrary pole orders](arbitrary-pole-orders-in-a-rational-exterior-map.md).** Any two prescribed distinct waves, including opposites, identify a planar true obstacle with rational exterior map $f$ if its finite poles $p_j$ are nonzero and $f(0)\ne f(1/\bar p_j)$ for each. Orders and number of poles are unrestricted. A contour calculation forces a winding constraint on all possible lifted partners. [Checks](check_winding_selection.py).
