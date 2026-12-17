@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* [Eliminating the intermediate pole resonances](eliminating-the-intermediate-pole-resonances.md) proves the rational image theorem for **all** frequencies and all pairs of distinct prescribed directions, including opposites, under just its geometric hypotheses. The last integral gives the contradiction even at a critical point.
+
 * [The next coefficient at an intermediate pole](curvature-test-at-an-intermediate-pole.md) reduces the possible frequencies for all pairs together to a finite set when the neighbor derivatives are nonzero. For algebraic disk and rational map data under the geometric and derivative hypotheses the set is empty, including for opposite waves.
 
 * [A sine test at an intermediate pole](sine-test-at-an-intermediate-pole.md) sharpens the frequency test for rational images. Each required coefficient must be positive real with $k\sqrt{c_B}\in\pi\mathbb N$. This also holds for opposite waves. In the two-disk example all pairs now work at every frequency. In the one-parameter variation the exceptions are now locally finite away from first-step zeros even for the simultaneous all-frequency assertion.
