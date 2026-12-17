@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+**[Prescribing one reflected coincidence](prescribing-one-reflected-coincidence.md).** For the four parameter disks one can prescribe equal first coefficients and centers on a three-step list while preserving uniqueness for all pairs throughout any prescribed finite frequency band. The construction uses interpolation in the reflected tiles. [Checks](check_one_coincidence.py).
+
 **[Candidate directions for derivative coincidences](candidate-angles-for-reflected-end-coincidences.md).** When first derivatives in the deformed-array theorem agree, the next coefficients force an explicit displacement and phase test. Unless a retained odd list has equal first coefficients, zero displacement and coincident centers, both directions of a possible matching pair lie in a finite calculable set at fixed frequency. [Checks](check_candidate_angles.py).
 
 **[Noncircular images of disk arrays](two-waves-for-noncircular-images-of-disk-arrays.md).** The result for every pair extends to single-valued holomorphic changes of the circle coordinates off the reflection limit set, under a Hölder bound and derivative comparisons. Includes an explicit family of four noncircular components and an [exact certificate](check_deformed_arrays.py) for the deformation.
