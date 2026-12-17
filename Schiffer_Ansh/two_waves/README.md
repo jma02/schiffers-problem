@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Common walls in a finite space of outgoing fields](common-walls-in-a-finite-space-of-outgoing-fields.md).** Fix any two distinct plane waves and any finite-dimensional space of outgoing corrections in an exterior region. Every common zero hypersurface for every choice of the two corrections lies in a single proper real analytic zero set. The proof works in all dimensions, including opposite incidences, with no coefficient bound. [Integral and algebra checks](check_formal_wall.py).
+
 * **[Translations and symmetries of the space of differences](translating-the-range-of-pattern-differences.md).** A single match forces all Euclidean symmetries of this space to fix a common point. With two matches at multiplicity four, adding one translated space removes every constraint except the two backscatter zeros for all nonzero translations apart from at most one pair $\{t,-t\}$. [Checks](check_translation_ranges.py).
 
 * **[Exact range conditions at multiplicity four](exact-range-conditions-at-four-modes.md).** In any dimension, two matches and one four-dimensional disagreement eigenspace give precisely four linear constraints in the uniform closure of all additional pattern differences. In $L^2$ the closure is the full space for nonopposite directions and has codimension two at opposition. The nested frequency derivative separates the uniform and averaged tests. [Checks](check_four_range_conditions.py).
