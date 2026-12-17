@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[One wave at every frequency near an ellipsoid in all dimensions](one-wave-in-a-smooth-neighborhood-of-every-ellipsoid.md).** Each solid ellipsoid has a smooth neighborhood of hosts identified by every prescribed plane wave against all convex $C^2$ rivals. One neighborhood works for all $k>0$ and directions. The proof also gives a uniform high-frequency result for hosts smoothly approaching any positively curved strictly convex body. [Checks](check_moving_host.py).
+
 * **[One wave against every convex competitor in all dimensions](one-wave-against-convex-rivals-in-every-dimension.md).** Fix a smooth strictly convex sound-soft host of positive principal curvatures and one incident direction. For all sufficiently high frequencies, no different convex $C^2$ competitor matches its full complex pattern. The rival may depend on frequency with no uniform size, location or curvature bounds. [Checks](check_support_hyperplane.py).
 
 * **[Energy and wall variation for nonconvex buried rivals](energy-and-roughness-of-a-buried-front.md).** For the remaining high frequency opposite-wave case a fixed-width front graph of sufficiently small slope forces the product of local field size and one plus its total absolute curvature to grow faster than $k^{1/3}(\log k)^{2/3}$. A star-shaped competitor is excluded even with just one uniformly $C^{1,2/3}$ front patch at an incident end. [Checks](check_buried_front.py).
