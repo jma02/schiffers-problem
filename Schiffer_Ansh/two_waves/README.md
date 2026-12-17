@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* [A larger growth class on the reflected tiles](a-larger-growth-class-on-the-reflected-tiles.md) allows $|f|\le C\exp(C l^\beta)$ at reflection depth $l$ for every $\beta<1/2$, including unbounded continuations. One prescribed direction suffices in the plane and in the symmetric four-dimensional application.
+
 * [A single wave with polynomial growth on reflected tiles](a-single-wave-with-polynomial-growth-on-reflected-tiles.md) removes the Hölder and derivative assumptions for curved planar disk arrays. Every single prescribed wave works for the full polynomial growth class. The key step forces equality of two pulled-back differentials before any compactness assumption on the projected zero curve.
 
 * [One wave for curved images of disk arrays](one-wave-for-curved-images-of-disk-arrays.md) proves planar uniqueness for **each single prescribed direction** when the exterior map extends Hölder continuously across the limit set, is holomorphic off it, and is regular at the disk centers. There are no derivative comparisons on deeper reflected tiles. The proof also classifies every compact correspondence for the polynomial growth class.
