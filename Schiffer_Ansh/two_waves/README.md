@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+**[All nonparallel pairs for rational exterior maps with at most a simple pole at zero](two-nonparallel-waves-for-every-simple-center.md).** This removes the angular exceptions when the residue and leading coefficient have equal magnitude. The competitor is unrestricted within the admissible class. [Checks](check_all_simple_center_lines.py).
+
 **[Two poles with the same angular projection](two-poles-with-the-same-angular-projection.md).** Two angular integrals cannot vanish to exponential accuracy at a common sequence if their first singularities are simple poles projecting to the same point with different derivatives. This covers a collision on the two inverse branches of the cosine. [Checks](check_same_projection.py).
 
 **[Rational exterior maps with no pole at zero](returning-to-infinity-for-rational-exteriors.md).** Two prescribed distinct waves identify a planar obstacle with such a map against an arbitrary admissible competitor, including for opposite waves. Returning to infinity removes all restrictions on coincident finite values. [Checks](check_return_to_infinity.py).
