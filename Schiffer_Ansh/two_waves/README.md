@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+**[Several components and simple poles on the double](two-prescribed-waves-on-the-double-of-the-exterior.md).** Every two distinct prescribed waves, including opposites, determine a planar obstacle if the exterior coordinate extends meromorphically to the doubled exterior with only simple poles. The competitor is unrestricted within the admissible class. [Checks](check_double_jets.py).
+
 **[All rational exterior maps with at most a simple pole at zero](two-waves-for-all-rational-exteriors-with-simple-center.md).** Every two distinct incident directions fixed in advance, including opposites, determine such a planar obstacle against every admissible competitor. A contact estimate on selected approaches and Jensen's formula settle the remaining line in the equal-modulus case. [Checks](check_contact_means.py).
 
 **[A returning analytic graph on the exceptional line](a-returning-analytic-graph-on-the-exceptional-line.md).** At the remaining opposite pair a distinct match would force a holomorphic relation $u=\phi(t)$ at zero tangent to the identity, different from it, with the zero identities continuing around every turn. This upgrades the expansions to a convergent graph. [Checks](check_returning_graph.py).
