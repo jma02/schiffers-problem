@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+**[Candidate directions for derivative coincidences](candidate-angles-for-reflected-end-coincidences.md).** When first derivatives in the deformed-array theorem agree, the next coefficients force an explicit displacement and phase test. Unless a retained odd list has equal first coefficients, zero displacement and coincident centers, both directions of a possible matching pair lie in a finite calculable set at fixed frequency. [Checks](check_candidate_angles.py).
+
 **[Noncircular images of disk arrays](two-waves-for-noncircular-images-of-disk-arrays.md).** The result for every pair extends to single-valued holomorphic changes of the circle coordinates off the reflection limit set, under a Hölder bound and derivative comparisons. Includes an explicit family of four noncircular components and an [exact certificate](check_deformed_arrays.py) for the deformation.
 
 **[Every pair of prescribed directions for every finite planar disk array](any-two-directions-for-every-planar-disk-array.md).** At any $k>0$, any two distinct directions, **including opposites**, determine a finite union of pairwise disjoint disks against every admissible sound-soft competitor. Selecting a single direct end and estimating the other projection over the opposite infinity forces a fixed pair of continuations. [Checks](check_fixed_array_end.py).
