@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+**[Opposite waves for equal pole moduli](opposite-waves-for-equal-pole-moduli.md).** For a planar rational exterior with simple poles at zero and infinity and $|a|=|b_1|$, the two opposite waves identify the true obstacle unless $\sqrt{a/\bar b_1}\,\bar d$ is real. The proof uses a second integral for the field with canceled incident terms. [Checks](check_equal_opposites.py).
+
 **[The second integral when the angular amplitude vanishes](the-second-integral-when-the-angular-amplitude-vanishes.md).** A nonzero field with two small traces has a comparison integral on every fixed determination. If the usual amplitude vanishes, the two edges of the contour give a nonzero amplitude with the other exponential and a branch value at $-2$. [Checks](check_other_saddle.py).
 
 **[All nonparallel pairs for rational exterior maps with at most a simple pole at zero](two-nonparallel-waves-for-every-simple-center.md).** This removes the angular exceptions when the residue and leading coefficient have equal magnitude. The competitor is unrestricted within the admissible class. [Checks](check_all_simple_center_lines.py).
