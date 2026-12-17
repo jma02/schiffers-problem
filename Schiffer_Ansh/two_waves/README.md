@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* [Two parameter disks and a period relation](two-parameter-disks-and-a-period-relation.md) handles all prescribed distinct directions, including opposites, at every frequency for rational images of two disks with simple separated poles. No derivative or neighbor value test is needed.
+
 * [All distinct directions for rational arrays](all-directions-for-rational-arrays-with-separated-poles.md) includes opposite incidence at every frequency for three or more parameter disks with simple separated poles and distinct neighbor values. It removes the ordinary derivative hypotheses. With coincidences a match needs two exceptional neighbors at one value different from the exit.
 
 * [Opposite waves near a compact second projection](opposite-waves-when-one-projection-stays-compact.md) controls a large reflected ordinary coordinate even on the line where both incident exponentials have modulus one. Under a first or second coefficient test it also gives a fixed pair of lifts with common singular part.
