@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* [Thin subsets of the reflection limit set](singularities-on-thin-subsets-of-the-limit-set.md) gives all frequencies and all prescribed pairs, including opposites, for exterior maps analytic away from a sufficiently thin compact subset of the limit set with the stated growth bound. The singular set may be uncountable and need not consist of poles.
+
 * [Two prescribed waves for deep poles](two-prescribed-waves-for-deep-poles.md) covers opposite directions as well as nonparallel ones for all sufficiently deep poles on a fixed punctured double of at least three disks. The allowed normalized frequency grows exponentially with the minimum pole depth. The constants do not require separation of pole vertices, lower area bounds or nonzero derivatives at the disk centers.
 
 * [At most one rational wall can collapse](at-most-one-rational-wall-can-collapse.md) gives a uniform positive area bound for all but one component in normalized bounded-degree families whose poles stay away from the walls. A collapsing component must contain half of the limiting rational degree in poles.
