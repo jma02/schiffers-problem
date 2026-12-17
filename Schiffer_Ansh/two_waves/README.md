@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* [Opposite waves near a compact second projection](opposite-waves-when-one-projection-stays-compact.md) controls a large reflected ordinary coordinate even on the line where both incident exponentials have modulus one. Under a first or second coefficient test it also gives a fixed pair of lifts with common singular part.
+
 * [Two repeated values are necessary](two-repeated-values-are-necessary.md) proves uniqueness for all nonparallel pairs at every frequency for rational images of up to four disks with simple separated poles, allowing arbitrary coincidences of neighbor values. For more disks an ambiguity requires two different values at one pole, each with at least two exceptional neighbors.
 
 * [Varying the end of a reflection list](varying-the-end-of-a-reflection-list.md) removes both derivative and arithmetic restrictions for nonparallel waves at every frequency for rational images of disk exteriors with simple separated poles and distinct neighbor limits. A cubic identity cannot hold on a family of lists with positive limiting weight.
