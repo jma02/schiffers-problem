@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[A meromorphic reflection on only part of the wall](a-meromorphic-reflection-on-only-part-of-the-wall.md).** In the plane let the only analytic pieces be finitely many disjoint arcs or full components sharing one meromorphic Schwarz function $S$ regular on the wall, with $S(z)=\sigma z+O(1)$ at infinity. Every prescribed pair suffices. If $|\sigma|<1$ one wave suffices, including arcs of a circle with its center in the fluid or of an ellipse with its focal segment inside the material. [Checks](check_partial_reflection.py).
+
 * **[One wave at every frequency near an ellipsoid in all dimensions](one-wave-in-a-smooth-neighborhood-of-every-ellipsoid.md).** Each solid ellipsoid has a smooth neighborhood of hosts identified by every prescribed plane wave against all convex $C^2$ rivals. One neighborhood works for all $k>0$ and directions. The proof also gives a uniform high-frequency result for hosts smoothly approaching any positively curved strictly convex body. [Checks](check_moving_host.py).
 
 * **[One wave against every convex competitor in all dimensions](one-wave-against-convex-rivals-in-every-dimension.md).** Fix a smooth strictly convex sound-soft host of positive principal curvatures and one incident direction. For all sufficiently high frequencies, no different convex $C^2$ competitor matches its full complex pattern. The rival may depend on frequency with no uniform size, location or curvature bounds. [Checks](check_support_hyperplane.py).
