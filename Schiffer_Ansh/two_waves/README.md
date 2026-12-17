@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+**[A repeated pole loses one power on the finite side](cost-of-a-repeated-pole-on-the-finite-side.md).** At a rational exterior pole of order $m$ off zero, the ratio of the ordinary height to the partner height on the finite side is at most $(m-1)/2$. A short angular interval covers an entire circle in the other coordinate. This uses one prescribed wave. [Checks](check_repeated_pole_cost.py).
+
 **[Two boundary coordinates and entire solutions](two-boundary-coordinates-and-entire-solutions.md).** In the plane, joint curves pair nonanalytic wall points only with nonanalytic wall points, even if isolated. On continuations from physical arcs the number of partners is uniformly bounded and the total area finite unless some nonanalytic point has a convergent wall Taylor series whose arc lies on four independent entire Helmholtz zero sets. [Checks](check_entire_boundary_data.py).
 
 **[One uninterrupted analytic arc of uniform length is necessary](one-unbroken-analytic-arc-for-two-prescribed-waves.md).** For smooth planar true obstacles in a compact $C^2$ family, a distinct match to two prescribed waves at $0<k\le B$ forces a real analytic arc of length at least $\ell>0$ depending only on the family and $B$. Finitely many well-spaced smooth nonanalytic points suffice for uniqueness, even if all other points are analytic. The proof gives no numerical $\ell$. [Examples](check_isolated_boundary_points.py).
