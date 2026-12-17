@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Vanishing traces on the critical circle](vanishing-traces-on-the-critical-circle.md).** Near the order 1 and 20 crossing with fixed clearance, nonopposite matches would force every test of bounded energy vanishing on the common material to have vanishing limiting trace on the entire circle $p=b^2/a$, for any fixed enclosing radius. This also holds at opposition with a nonzero limiting pattern. Through radius $p+\pi$ even exactly opposite waves require the auxiliary harmonic function to tend to zero on the whole inner disk. [Checks](check_critical_traces.py).
+
 * **[Doubling on disks containing sound-soft material](doubling-through-perforated-disks.md).** For arbitrary planar obstacles in a fixed ball, set a harmonic function to zero on the material and one on an enclosing circle. Where this function stays above a positive constant, every unit combination of the prescribed plane-wave total fields has uniform local upper and lower bounds on a fixed disk and a doubling estimate at all smaller scales. There is no clearance assumption. [Checks](check_perforated_doubling.py).
 
 * **[Extra eigenfunctions from derivative relations](extra-eigenfunctions-from-a-derivative-relation.md).** For every prescribed pair in dimension $n$, the real Dirichlet eigenspace on each region of disagreement has at least $4n$ independent first derivatives. If the four physical fields have dependent first derivatives, the eigenspace has dimension at least six and at least $6n-2$ independent first derivatives. For $m$ directions without opposites the general lower bound is $2mn$. [Checks](check_extra_eigenfunctions.py).
