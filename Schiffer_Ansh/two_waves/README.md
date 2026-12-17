@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+**[Rational exterior maps of arbitrary pole orders](arbitrary-pole-orders-in-a-rational-exterior-map.md).** Any two prescribed distinct waves, including opposites, identify a planar true obstacle with rational exterior map $f$ if its finite poles $p_j$ are nonzero and $f(0)\ne f(1/\bar p_j)$ for each. Orders and number of poles are unrestricted. A contour calculation forces a winding constraint on all possible lifted partners. [Checks](check_winding_selection.py).
+
 **[A cut from a repeated pole to infinity](a-cut-from-a-repeated-pole-to-infinity.md).** For a rational exterior, the proposed ordinary and finite-side lifts cannot share height measure at any pole order when the specified exterior access avoids a cut to infinity and $B(0)\ne B(s_j)$. A transform of the entire trace detects its change after a circuit around the finite endpoint. [Checks](check_repeated_pole_cut.py).
 
 **[One double pole and arbitrarily many simple poles](two-waves-and-one-double-exterior-map-pole.md).** Every pair of distinct prescribed directions identifies a planar obstacle whose rational exterior map has one double pole and otherwise simple finite poles, all off zero. The competitor is arbitrary. More generally a distinct match would require $\sum_j(m_j-1)\ge2$ for the finite pole orders. Includes opposite directions. [Checks](check_double_exterior_pole.py).
