@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+[Resonances at other frequencies](resonances-at-the-interior-frequencies.md) are forced even without nesting. Near the fifth ball level in $n\ge4$, on each side not containing the other, the poles approaching the positive axis must reproduce the entire ball Dirichlet spectrum with multiplicities. In three dimensions a strictly nested smaller obstacle needs **at least four** poles approaching the threshold. [Model checks](check_sphere_decoupling.py).
+
 A near-threshold strictly nested two-wave match [forces scattering resonances of the smaller obstacle alone](resonances-for-the-smaller-obstacle.md) exponentially close to the real frequency. At least four are required in dimensions $n\ge4$, counted with multiplicity, and at least one in dimension three. The proof gives a uniform pole count for approximate eigenfunctions of changing obstacles. [Checks](check_resonance_count.py) include repeated poles.
 
 In dimensions $n\ge4$, [all four independent real fields must be exponentially large](four-large-fields-in-every-higher-dimension.md) in a strictly nested match near the fifth ball level. This holds for every phase of each original unit wave. A sign test using the squared projection onto the incident plane works even for arbitrary finite superpositions from that plane. The [interval calculation](check_linear_pressure_moments.py) covers $4\le n\le199$ and a direct inequality covers all larger dimensions.
