@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Extra eigenfunctions from derivative relations](extra-eigenfunctions-from-a-derivative-relation.md).** For every prescribed pair in dimension $n$, the real Dirichlet eigenspace on each region of disagreement has at least $4n$ independent first derivatives. If the four physical fields have dependent first derivatives, the eigenspace has dimension at least six and at least $6n-2$ independent first derivatives. For $m$ directions without opposites the general lower bound is $2mn$. [Checks](check_extra_eigenfunctions.py).
+
 * **[Support planes and affine relations](support-planes-and-affine-relations.md).** In dimensions at least three a directional derivative relating the patterns of a single obstacle must be real up to scale and have a nonzero component along the difference of the incident directions. A test for two different derivatives uses supporting planes even on nonconvex obstacles. [Checks](check_support_planes.py).
 
 In all dimensions and at any positive frequency, [two matching far fields can have at most one independent affine relation](at-most-one-affine-relation-between-two-patterns.md) in the observation coordinates. At opposite incidence there can be none in dimensions five and higher or under the stated pattern symmetry. The proof uses the energy in one direction perpendicular to the difference of incidences. [Checks](check_affine_relations.py).
