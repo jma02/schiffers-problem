@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* [A positive fraction of bounded shifts](a-positive-fraction-of-bounded-shifts.md) shows that even for a single wave, an ambiguity in the sparse limit-set class requires the translations on a noncompact zero curve to escape every fixed disk in harmonic measure. The proof stops at selected seams and counts two orders of contact together.
+
 * [Opposite waves at two reflected ends](opposite-waves-at-two-reflected-ends.md) compares both signs on the same branch without assuming a compact projected curve. It extends the limit-set and deep-pole theorems to opposite directions when the first coefficients on the two halves are disjoint.
 
 * [Deep poles over many points](deep-poles-at-many-projected-points.md) allows arbitrarily many fixed projected points and arbitrary fixed bounds on pole number and order for at least three parameter disks. Once all the finite poles are sufficiently deep, every nonparallel pair identifies the obstacle at every frequency. No separation of pole projections or adjacent vertices is required.
