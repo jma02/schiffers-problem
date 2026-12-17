@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+**[Both projections are inner at a pole of any order](inner-projections-at-a-higher-order-pole.md).** For a planar exterior with a meromorphic Schwarz function, one prescribed wave forces both lifted projections of a putative extra zero curve to be inner. This includes higher order growth at infinity together with arbitrary other poles. A finite Laplace integral detects the incident term after changes of path. [Checks](check_high_pole_projection.py).
+
 **[One wave and a meromorphic Schwarz function](one-wave-and-a-meromorphic-schwarz-function.md).** Suppose a single meromorphic function on the planar exterior equals $\bar z$ on every boundary curve and is $\sigma z+O(1)$ at infinity. Any two distinct prescribed waves suffice, with arbitrary finite pole orders. If $|\sigma|<1$, **any single wave** suffices. This includes all regular rational exterior maps finite at zero. [Checks](check_meromorphic_schwarz.py).
 
 **[One wave near several collinear segments](one-wave-near-several-collinear-segments.md).** In the plane, fix any enclosing radius and any bound on the number of components. A sufficiently thin strip about any line then gives uniqueness from **every single incident direction**, with unrestricted competitor. A capacity version permits unbounded component count. The proof treats several slits, including incidence perpendicular to them. [Checks](check_several_segments.py).
