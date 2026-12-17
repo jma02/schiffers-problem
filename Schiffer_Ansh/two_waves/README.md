@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Doubling on disks containing sound-soft material](doubling-through-perforated-disks.md).** For arbitrary planar obstacles in a fixed ball, set a harmonic function to zero on the material and one on an enclosing circle. Where this function stays above a positive constant, every unit combination of the prescribed plane-wave total fields has uniform local upper and lower bounds on a fixed disk and a doubling estimate at all smaller scales. There is no clearance assumption. [Checks](check_perforated_doubling.py).
+
 * **[Extra eigenfunctions from derivative relations](extra-eigenfunctions-from-a-derivative-relation.md).** For every prescribed pair in dimension $n$, the real Dirichlet eigenspace on each region of disagreement has at least $4n$ independent first derivatives. If the four physical fields have dependent first derivatives, the eigenspace has dimension at least six and at least $6n-2$ independent first derivatives. For $m$ directions without opposites the general lower bound is $2mn$. [Checks](check_extra_eigenfunctions.py).
 
 * **[Support planes and affine relations](support-planes-and-affine-relations.md).** In dimensions at least three a directional derivative relating the patterns of a single obstacle must be real up to scale and have a nonzero component along the difference of the incident directions. A test for two different derivatives uses supporting planes even on nonconvex obstacles. [Checks](check_support_planes.py).
