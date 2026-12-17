@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* [Varying the end of a reflection list](varying-the-end-of-a-reflection-list.md) removes both derivative and arithmetic restrictions for nonparallel waves at every frequency for rational images of disk exteriors with simple separated poles and distinct neighbor limits. A cubic identity cannot hold on a family of lists with positive limiting weight.
+
 * [Ordinary infinity paired with a pole](fourth-order-comparison-at-two-different-ends.md) proves all-frequency uniqueness for nonparallel directions under the simple pole and distinct limit hypotheses for algebraic maps and disks if either all center derivatives or all neighbor derivatives are nonzero. It also gives a finite frequency test for arbitrary coefficients when the two first derivatives avoid a specified ratio.
 
 * [One prescribed wave with unbounded reflected values](one-wave-with-unbounded-reflected-values.md) allows slow power growth near a thin subset of the reflection limit set. The map need only be locally Hölder away from it, with controlled deterioration. An example uses a series of Cauchy integrals concentrating at a single point.
