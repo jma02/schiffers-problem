@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* [Comparing the two projections on the double](comparing-the-two-projections-on-the-double.md) removes derivative comparisons for planar nonparallel waves and gives **one-wave** uniqueness for four-dimensional bodies obtained by revolving symmetric curved disk arrays. The exterior map may grow polynomially with reflection depth. The proof uses a differential with prescribed principal parts at the two infinities.
+
 * [Four-dimensional bodies with a finite Laurent meridian](four-dimensional-bodies-with-a-laurent-meridian.md) are determined by any two distinct prescribed directions, including the two axial waves, against arbitrary sound-soft competitors at every frequency. The proof separates the zero on the axis from wall zeros and treats the double pole produced by axial incidence.
 
 * [Every finite Laurent exterior](two-prescribed-waves-for-every-finite-laurent-exterior.md) is determined against arbitrary admissible planar sound-soft competitors by any two distinct prescribed directions at any $k>0$, including opposite directions. A bound for the difference of two logarithms forces a second circular level, excluded by the Fourier commutator.
