@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+[A band of fixed positive width](a-fixed-band-of-rotationally-invariant-material.md) suffices at the order 1 and 20 crossing for sufficiently high rotation order of the common material alone. With fixed clearance from the central walls, any two directions exclude all such arrangements out to radius $34.6>b^2/a$. A general radial energy test uses both signs of the original wave. [Interval checks](check_fixed_band_rotation.py).
+
 At the order 1 and 20 crossing, [rotating the fields through a common layer](rotating-the-fields-through-a-common-layer.md) excludes every single-wave match near $p=b^2/a$ when the layer has rotation order 12, 14, 16 or at least 18. Two waves work at additional orders, including opposite incidence for every odd order from 7 onward. Neither central wall needs any symmetry. [Interval checks](check_rotation_averages.py).
 
 [Resonances at other frequencies](resonances-at-the-interior-frequencies.md) are forced even without nesting. Near the fifth ball level in $n\ge4$, on each side not containing the other, the poles approaching the positive axis must reproduce the entire ball Dirichlet spectrum with multiplicities. In three dimensions a strictly nested smaller obstacle needs **at least four** poles approaching the threshold. [Model checks](check_sphere_decoupling.py).
