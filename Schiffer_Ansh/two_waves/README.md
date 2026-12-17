@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+**[A returning analytic graph on the exceptional line](a-returning-analytic-graph-on-the-exceptional-line.md).** At the remaining opposite pair a distinct match would force a holomorphic relation $u=\phi(t)$ at zero tangent to the identity, different from it, with the zero identities continuing around every turn. This upgrades the expansions to a convergent graph. [Checks](check_returning_graph.py).
+
 **[Necessary graph on the exceptional line](a-necessary-graph-on-the-exceptional-line.md).** In the remaining equal-modulus opposite case a match would force simple holomorphic zero graphs on arbitrarily many successive determinations, with their leading displacement fixed by the changed traces. [Checks](check_exceptional_line.py).
 
 **[Opposite waves past the second branch point](opposite-waves-past-the-second-branch-point.md).** This settles the last incident line when the modulus of the residue at zero exceeds that of the leading coefficient. For a rational exterior with at most a simple pole at zero, only one opposite pair in the equal-modulus case remains. [Checks](check_past_two.py).
