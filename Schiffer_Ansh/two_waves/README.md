@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Two patterns in a finite-dimensional space](countably-many-obstacles-with-two-patterns-in-a-finite-space.md).** At most countably many obstacles can give pairs in a prescribed finite-dimensional affine space, even with both patterns uncertain. One further suitably chosen complex measurement separates the list. With a fixed region between the walls, the arrays and both directions giving exact matches are at most countable at every eigenvalue multiplicity. [Checks](check_countable_two_patterns.py).
+
 * **[Common walls in a finite space of outgoing fields](common-walls-in-a-finite-space-of-outgoing-fields.md).** Fix any two distinct plane waves and any finite-dimensional space of outgoing corrections in an exterior region. Every common zero hypersurface for every choice of the two corrections lies in a single proper real analytic zero set. The proof works in all dimensions, including opposite incidences, with no coefficient bound. [Integral and algebra checks](check_formal_wall.py).
 
 * **[Translations and symmetries of the space of differences](translating-the-range-of-pattern-differences.md).** A single match forces all Euclidean symmetries of this space to fix a common point. With two matches at multiplicity four, adding one translated space removes every constraint except the two backscatter zeros for all nonzero translations apart from at most one pair $\{t,-t\}$. [Checks](check_translation_ranges.py).
