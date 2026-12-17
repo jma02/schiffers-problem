@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[A uniform finite count for arbitrary directions](a-uniform-count-for-arbitrary-incident-directions.md).** For each $n\ge2$ and $kR$ there is a finite $N$ such that **any $N$ distinct incident directions** identify every sound-soft obstacle in a ball of radius $R$ against **all** admissible competitors. No separation, great-circle condition, pattern bound or enclosure of the competitor is required. Uses a directional derivative identity on the region of disagreement. The count is qualitative and does not show $N=2$. [Checks](check_arbitrary_direction_count.py).
+
 * **[A uniform number of directions on any great circle](a-uniform-number-of-directions-on-any-great-circle.md).** In every dimension $n\ge3$, given any ball containing just the true obstacle and any fixed $k$, some finite $N$ works for **any $N$ distinct directions on one great circle**, even within an arbitrarily short arc. No bound on the competitor or smallness of the patterns is assumed. The number is qualitative. Two directions already force a uniform enclosure when $\lambda_3(K)>k^2$. [Checks](check_great_circle_count.py).
 
 * **[One more eigenvalue from the positive and negative parts](one-more-eigenvalue-from-the-two-signs.md).** In $n\ge3$ for a fixed nonopposite pair, sufficiently small patterns suffice when only the true obstacle lies in a convex $K$ with $\lambda_5(K)>k^2$. In a three-dimensional ball this gives $kR<5.76345\ldots$. At $\lambda_2(K)>k^2$ one small normalized complex combination suffices uniformly over all distinct directions, including opposites. [Checks](check_two_signs.py).
