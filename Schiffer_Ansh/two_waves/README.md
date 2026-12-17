@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* [Adding disk images to a rational obstacle](adding-disk-images-to-a-rational-obstacle.md) gives a geometric version for any finite number of components. For a regular univalent rational exterior with distinct nonzero simple poles, add the images of disjoint closed disks in the unit exterior avoiding the reflected poles. Any two distinct directions suffice at every frequency.
+
 * [A square summability test for one prescribed wave](a-square-summability-test-for-one-wave.md) allows depth growth $\exp(A(l))$ with nondecreasing $A$ and $\sum A(l)^2/l^2<\infty$, plus a small inverse power of distance to a sparse portion of the limit set. No Hölder condition is used.
 
 * [Two parameter disks and a period relation](two-parameter-disks-and-a-period-relation.md) handles all prescribed distinct directions, including opposites, at every frequency for rational images of two disks with simple separated poles. No derivative or neighbor value test is needed.
