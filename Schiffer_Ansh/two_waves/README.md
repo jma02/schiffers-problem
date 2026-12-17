@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Energy and wall variation for nonconvex buried rivals](energy-and-roughness-of-a-buried-front.md).** For the remaining high frequency opposite-wave case a fixed-width front graph of sufficiently small slope forces the product of local field size and one plus its total absolute curvature to grow faster than $k^{1/3}(\log k)^{2/3}$. A star-shaped competitor is excluded even with just one uniformly $C^{1,2/3}$ front patch at an incident end. [Checks](check_buried_front.py).
+
 * **[One prescribed wave against all convex planar competitors at high frequency](one-wave-against-all-convex-planar-rivals.md).** A fixed smooth strictly convex host of positive curvature is unique against every convex $C^2$ sound-soft competitor for all sufficiently large $k$. The rival needs no uniform curvature, location or size bound. A filtered trace on a supporting line can be computed from the measured far field, even for a line through the host. [Checks](check_support_line.py).
 
 * **[Two prescribed waves identify every smooth positively curved planar host with a nonanalytic point at high frequency](two-waves-for-smooth-nonanalytic-convex-hosts.md).** For any fixed opposite pair, the nonanalytic point can be anywhere, even at tangency. The competitor may be disconnected with no uniform geometric bounds. For an everywhere analytic host the strict inclusion alternative below remains. [Checks](check_smooth_host.py).
