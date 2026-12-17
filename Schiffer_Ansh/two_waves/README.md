@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[Unequally spaced clusters with different capacities](unequal-spacing-and-capacities-at-the-critical-circle.md).** At the critical circle, bounded variation of the scaled angular spacings, radial slopes and capacities suffices under the local capacity hypothesis. A weaker integral condition in the proof allows exceptional gaps. This includes opposite waves and requires no rotational or reflection symmetry. [Checks](check_uneven_crossing.py).
+
 * **[Crossing a periodic layer at the critical radius](crossing-a-periodic-layer-at-the-critical-radius.md).** A repeated layer at the order 1 and 20 transition cannot finish a two-wave counterexample under the local capacity hypothesis, even with other material on either side and exact opposite incidence. The layer may have arbitrary radial structure within a shrinking band. A sign calculation replaces smallness of the gradient change. [Checks](check_periodic_crossing.py).
 
 * **[Crossing the critical circle between clusters](passing-the-critical-circle-between-clusters.md).** Near the order 1 and 20 annulus, even exactly opposite waves with both patterns tending to zero suffice under the local capacity condition and a stronger spreading estimate near just one arc. This includes area grids of exponentially small disks with nonvanishing capacity. No lower bound on the separation from the outer wall is needed. [Checks](check_critical_circle_paths.py).
