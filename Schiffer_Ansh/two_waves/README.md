@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[At most one frequency for rank three](at-most-one-frequency-for-rank-three.md).** For each fixed obstacle in any dimension there is at most one positive wavenumber at which any pair of incident directions has rank three. If this occurs, at every other wavenumber all finite lists of columns and their reflected conjugates are independent. Even a curved patch of the zero set of a mixed field determines the wavenumber. [Checks](check_one_frequency.py).
+
 * **[One mixed field for all directions](one-mixed-field-for-all-directions.md).** In every dimension, if a wall supports a zero trace made from a nonzero finite plane sum and a nonzero analytic angular density, every zero trace of this form comes from the same field up to scale. No independence condition on the directions is needed. For any fixed obstacle the pairs giving rank three are either absent, a single pair, or exactly the pairs containing one distinguished direction. [Checks](check_one_mixed_field.py).
 
 * **[Two types of entire fields cannot share a curved wall](incompatible-entire-fields-on-a-curved-wall.md).** In every dimension a nonzero Herglotz wave with analytic density and a finite plane-wave sum with nonzero atomic part plus an analytic density cannot both vanish on a nonplanar hypersurface patch or on the boundary of a bounded open set. This removes the multiplicity cap in the fixed-gap theorem with three dimensions left after entire extensions. [Checks](check_incompatible_fields.py).
