@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* [A single wave with polynomial growth on reflected tiles](a-single-wave-with-polynomial-growth-on-reflected-tiles.md) removes the Hölder and derivative assumptions for curved planar disk arrays. Every single prescribed wave works for the full polynomial growth class. The key step forces equality of two pulled-back differentials before any compactness assumption on the projected zero curve.
+
 * [One wave for curved images of disk arrays](one-wave-for-curved-images-of-disk-arrays.md) proves planar uniqueness for **each single prescribed direction** when the exterior map extends Hölder continuously across the limit set, is holomorphic off it, and is regular at the disk centers. There are no derivative comparisons on deeper reflected tiles. The proof also classifies every compact correspondence for the polynomial growth class.
 
 * [Comparing the two projections on the double](comparing-the-two-projections-on-the-double.md) removes derivative comparisons for planar nonparallel waves and gives **one-wave** uniqueness for four-dimensional bodies obtained by revolving symmetric curved disk arrays. The exterior map may grow polynomially with reflection depth. The proof uses a differential with prescribed principal parts at the two infinities.
