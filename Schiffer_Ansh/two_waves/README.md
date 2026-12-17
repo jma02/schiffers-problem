@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+**[The cubic obstruction with both axes varying](two-varying-axes-at-a-nonanalytic-contact.md).** At the stated planar contact with nonreal $\ell$, the forced first variation cannot extend through degree three even with independent changes from the reflected axis starting at degree two. The final polynomial has no root on the unit circle. This rules out a formal family, and would require a separate implication from an actual wall. [Exact checks](check_two_varying_axes.py).
+
 **[The formal displacement stops at second order](the-formal-displacement-stops-at-second-order.md).** The common first variation forced by a smooth nonanalytic contact cannot extend through the quadratic terms of the two zero equations with the same fixed-axis data. In the last case the second and third derivative coordinates require $3/7=7/15$. This obstructs a formal family. A single physical contact has yet to be shown to generate such a family. [Checks](check_second_wall_displacement.py).
 
 **[Every Taylor order at an isolated nonanalytic contact](every-order-at-an-isolated-nonanalytic-contact.md).** For two prescribed waves in the plane the four normalized derivative ratios must satisfy one formal integration rule. With the two graphs and physical derivatives given, the first two ratios leave at most two choices for the entire list. The third selects the sign and the fourth is forced. A determinant of all four fields has a prescribed nonzero leading coefficient. [Checks](check_every_wall_order.py).
