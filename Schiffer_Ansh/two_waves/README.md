@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* [Several poles over the same point](several-poles-over-the-same-point.md) permits arbitrarily many simple poles at two auxiliary projections for any number of disks, under nonadjacency and an unused path condition. All nonparallel pairs work at all frequencies. A loop that avoids the poles also gives a one-wave obstruction on compact curves with no bound on pole orders or counts.
+
 * [Poles on the reflection limit set](poles-on-the-reflection-limit-set.md) allows poles of arbitrary orders at arbitrarily many limit points for exterior maps of three or more disks. Any two prescribed nonparallel directions work at every frequency. The proof controls every segment of the access paths and includes a class of nonrational continuations as well as the previous separated poles in open tiles under their stated tests.
 
 * [One finite pole at every frequency](one-finite-pole-at-all-frequencies.md) proves uniqueness for any two nonparallel prescribed directions on rational images of any number of disks when there is one finite simple pole with separated projection. More generally at most one conjugate pair of poles may pass the earlier angle and frequency tests. The proof also excludes every compact projected common zero curve off the walls for arbitrarily many such poles.
