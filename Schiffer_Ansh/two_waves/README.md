@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* [A density bound at a higher order center](a-density-bound-for-a-higher-order-center.md) handles a rational exterior with a pole of order $m\ge2$ at zero. On common singular mass the direct physical height is at most $1/m$ of the other height in the sense of measure densities. This is conditional on the indicated pair of lifts.
+
 * [Coincident neighbor values](coincident-neighbor-values-at-a-pole.md) removes the separation of neighbor values except for simultaneous exceptional coefficients at a shared value. Keeping the pole projection and ordinary derivative hypotheses, this gives all pairs for two disks and all nonparallel pairs for three disks.
 
 * [Eliminating the intermediate pole resonances](eliminating-the-intermediate-pole-resonances.md) proves the rational image theorem for **all** frequencies and all pairs of distinct prescribed directions, including opposites, under just its geometric hypotheses. The last integral gives the contradiction even at a critical point.
