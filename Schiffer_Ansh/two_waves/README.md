@@ -37,6 +37,8 @@ The strict lower bound in the last line matters. For each pair constructed here,
 
 ## Restrictions on an exact counterexample
 
+* **[A uniform number of directions on any great circle](a-uniform-number-of-directions-on-any-great-circle.md).** In every dimension $n\ge3$, given any ball containing just the true obstacle and any fixed $k$, some finite $N$ works for **any $N$ distinct directions on one great circle**, even within an arbitrarily short arc. No bound on the competitor or smallness of the patterns is assumed. The number is qualitative. Two directions already force a uniform enclosure when $\lambda_3(K)>k^2$. [Checks](check_great_circle_count.py).
+
 * **[One more eigenvalue from the positive and negative parts](one-more-eigenvalue-from-the-two-signs.md).** In $n\ge3$ for a fixed nonopposite pair, sufficiently small patterns suffice when only the true obstacle lies in a convex $K$ with $\lambda_5(K)>k^2$. In a three-dimensional ball this gives $kR<5.76345\ldots$. At $\lambda_2(K)>k^2$ one small normalized complex combination suffices uniformly over all distinct directions, including opposites. [Checks](check_two_signs.py).
 
 * **[Confinement from one small combination of the two patterns](confining-competitors-from-a-small-combination.md).** In the plane, with no component bound, a sufficiently small measured combination in the average and divided difference basis confines **all** matches to an arbitrarily small enlargement of a known convex enclosure of the true obstacle. This gives uniqueness up to $kR=j_{3,1}=6.38016\ldots$ with only the true obstacle in the disk. Includes a quantitative criterion using exterior fields in any dimension. [Checks](check_transverse_confinement.py).
