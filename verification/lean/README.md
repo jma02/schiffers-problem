@@ -39,6 +39,18 @@ The underlying theorem is [`Schiffer.Wave.one_wave_graph`](FinitePaper.lean). It
 
 An inclusion-minimal candidate has no strictly smaller candidate contained in it. The proof does not require a smallest member of the whole list.
 
+### Counting by material components
+
+[FiniteComponentCodes.lean](FiniteComponentCodes.lean) proves `Wave.classical_component_list`. One minimal match $H$ supplies a common $h=b(H)$ for all cutoffs $s$. At most $B(h,s)=\sum_{j=0}^s\binom hj$ candidates have at most $s$ material components. `Wave.classical_component_subfamilies` also treats any chosen nonempty subfamily. The witness is minimal in the whole list and lies below some member of that subfamily.
+
+[FiniteComponentCover.lean](FiniteComponentCover.lean) proves `Wave.classical_component_cover` and `Wave.classical_covered_counts`. A cover consists of $g$ pieces such that every candidate under consideration has one of those pieces as an entire material component. This saves $\binom{\max(0,h+1-g)}s$ from the previous bound. The proof tracks components that can still differ after a replacement, since a replacement can create several pieces shared by an entire branch.
+
+[FiniteComponentOpen.lean](FiniteComponentOpen.lean) proves `Wave.open_component_list`, `Wave.open_component_cover` and `Wave.open_covered_counts` for bounded open $C^2$ obstacles. It checks that taking closures preserves whole components. The minimal witness belongs to the open list itself.
+
+[FiniteFrequencyWindows.lean](FiniteFrequencyWindows.lean) proves `Frequency.interval_selection` for finite positive measures and `Frequency.simultaneous_centers` for spectral weights satisfying the stated inequalities. This verifies the selection argument in the [frequency note](../../finite-list/one_wave_frequency.tex). Its residual and spectral mass estimates and the [planar enclosure](../../finite-list/one_wave_enclosure.tex) are paper proofs.
+
+### Geometric and analytic steps
+
 The [wall chart](FiniteDiniGraph.lean) uses the paper's integral condition $\int_0^1\omega(t)\,dt/t < \infty$. Passing to a summable sequence of dyadic bounds gives the [defining function formulation](Scattering.lean). The [reverse conversion](FiniteDiniImplicit.lean) proves that those defining functions have graph charts with an integral Dini modulus. `Wave.graphCandidates_eq` identifies the two families exactly. The [general theorem](FiniteTheorem.lean) works with the defining functions. The [local restriction proof](FiniteLocal.lean) keeps both witnesses in the specified class. In particular, `Wave.finite_list_C2` proves the same bounds if the list is restricted to C² walls.
 
 | Step | Checked content |
@@ -102,9 +114,13 @@ To inspect the statements directly, a Lean buffer in this project can contain
 
 ```lean
 import ProblemOne
+import FiniteComponentOpen
+import FiniteFrequencyWindows
 
 #check Schiffer.problem_one
 #check Schiffer.Wave.classical_list
+#check Schiffer.Wave.open_covered_counts
+#check Schiffer.Frequency.simultaneous_centers
 #check OneWave.Open.extra_wall
 #check Schiffer.Incidence.planar
 #print axioms Schiffer.problem_one

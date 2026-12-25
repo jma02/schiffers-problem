@@ -18,6 +18,8 @@ The [extra-wall theorem](verification/lean/ProblemOne.lean) connects the proofs.
 
 Once the first pattern is known, all but finitely many second directions distinguish its entire list. The exceptional directions can depend on that pattern. The general problem for **two directions fixed in advance** remains open here.
 
+The [component count](finite-list/component_cover.tex) refines the list bound for candidates with few material components. Its [open-obstacle version](verification/lean/FiniteComponentOpen.lean) is checked in Lean. The [planar enclosure](finite-list/one_wave_enclosure.tex), [frequency estimates](finite-list/one_wave_frequency.tex), and [one real reading](finite-list/one_real_reading.tex) are companion proof drafts. The [research ledger](scratchpad/unconditional-round/349-component-covers.md) separates the checked statements from the analytic arguments.
+
 ## Machine-checked statements
 
 The [combined theorem](verification/lean/SchifferResults.lean) gives a direct answer for the plane. For every prescribed $k>0$ and unit $d$, the far-field map is **finite-to-one and fails to be injective**. The observation is a function on the unit circle. The map is defined on obstacles admitting the specified classical scattering solution. Lean constructs both solutions in the ambiguous pair and proves forward uniqueness. A general existence theorem for every possible obstacle is outside this formalization.

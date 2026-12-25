@@ -1,0 +1,287 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{H^{(1)}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries A fixed set of frequencies controls large candidate lists}\\[4pt]
+{\large One choice of centers for all incident directions and all thresholds}
+\end{center}
+
+Let $D\subset B_R(o)$ be a fixed nonempty planar sound-soft solid,
+the closure of its interior, with one-sided $C^{1,\mathrm{Dini}}$
+walls and connected exterior. Fix a band $K\le k\le2K$ with $B=KR\ge1$.
+At wavenumber $k$, prescribe any $p\ge1$ distinct incident directions.
+Let $L_p$ count all solids of the same class whose complex far fields
+agree with those of $D$ for all receivers at every prescribed incidence.
+There is no size or component restriction on the rivals.
+
+\begin{theorem}\label{th:main}
+There are absolute constants $C,C_0,C_1$ and a finite set
+$\Lambda\subset[K/2,3K]$, depending only on $D,o,R,K$, with
+$|\Lambda|\le144 B^2$. For every integer $N\ge C_0 B$ put
+\[
+                         \eps_N=(CB/N)^N .
+\]
+The same $\Lambda$ works for all $N$. If
+$\dist(k,\Lambda)>64K\eps_N$, then simultaneously for all choices of
+the incident directions,
+\begin{equation}\label{eq:band}
+ \boxed{\quad
+    k\sup_{x\in H}|x-o|\le C_1 N\ \text{for every match }H,
+    \qquad p\log_2 L_p\le C_1 N^2 .
+       \quad}
+\end{equation}
+The centers can be selected from the square roots of the Dirichlet
+eigenvalues of one specified bounded domain.
+\end{theorem}
+
+\textbf{Two scales.}
+For any fixed $\gamma>0$ take $N=\lceil C_\gamma B\rceil$ with
+$C_\gamma$ large enough. Outside intervals of half-width
+$64K\e^{-\gamma B}$ about these centers, every matching obstacle
+fits in a disk of radius $O_\gamma(R)$ and
+$p\log_2 L_p=O_\gamma(B^2)$. The total exceptional length is at most
+$18432\,K B^2\e^{-\gamma B}$.
+
+At the other extreme, for any fixed $a>0$, a list with
+$p\log_2 L_p\ge aB^4$ requires, as $B\to\infty$,
+\[
+             \dist(k,\Lambda)\le K\exp(-c_a B^2\log B)
+\]
+for some $c_a>0$. Take $N$ a sufficiently small fixed multiple of
+$B^2$, rounded down, so that (1) would contradict the lower bound.
+Proximity to a center alone says nothing about the existence of a rival.
+
+\textbf{What is measured.}
+All statements concern one frequency at a time. The auxiliary spectrum
+is a property of a proposed reference obstacle. No additional
+frequencies are measured, and the selection of centers requires
+knowledge of the reference geometry.
+
+\newpage
+\section*{1. A failed angular cutoff forces concentration}
+
+Scale by $x\mapsto k(x-o)$ and remove the constant incident phase.
+Write $A=kR\in[B,2B]$. For any one of the directions $d$ write
+\[
+ U=\e^{\ii d\cdot x}+w,\qquad
+ w=\sum_{j\in\mathbb Z} b_j\HH_{|j|}(r)\e^{\ii j\theta}
+                      \qquad(r>A).
+\]
+A cutoff $N\ge100$ passes if, for $l>N$ and both signs,
+\begin{equation}\label{eq:coeff}
+     |b_{\pm l}|\le \e^{-N}(N/100)^{l-N}N!/l! .
+\end{equation}
+The angular theorem of \emph{How much can one plane wave hide?}
+gives a passing cutoff $64\lceil(64A)^2\rceil$, and
+$\sum_j|b_j|^2\le CA^2$ by flux. Let $m(k,d)$ be the least passing
+cutoff. We use failure at $N$ only if $m(k,d)>N$.
+
+\begin{lemma}\label{lem:trial}
+Suppose \eqref{eq:coeff} fails and $N\ge C_0 B$ with $C_0$
+sufficiently large. There exists a function $v$ of unit $L^2$ norm
+in the operator domain of the Dirichlet Laplacian on the scaled
+fluid inside any circle of radius greater than $2N$, satisfying
+\[
+  \norm{(-\Delta-1)v}_2\le (CB/N)^N,\qquad
+  \norm{v}_{L^2(r>2A)}\le\e^{-cN}.
+\]
+The same compactly supported function works for all these circles.
+\end{lemma}
+
+\begin{proof}
+Write $v_l=2^l(l-1)!$ for $l\ge1$. On the positive axis the Hankel
+estimates in the planar enclosure note give
+\[
+ \frac{v_l r^{-l}}{\pi(1+r/(2l))}\le|\HH_l(r)|
+        \le\e^{Cr} v_l r^{-l}\qquad(r\ge1).
+\]
+For the upper bound absorb the constant term using
+$r^l/v_l=l(r/2)^l/l!\le(r/2)\e^{r/2}$. Order zero is bounded.
+The derivative for $l\ge1$ costs at most $1+l/r$ by recurrence
+and monotonicity in the order.
+
+Let $I=\{5A/4<r<3A/2\}$ and $Z=\norm{w}_{L^2(I)}$.
+For a violating order $l>N$, angular orthogonality and the lower
+bound, weakened by using $2A$ in the radial power, yield
+\[
+ Z\ge c A\,\e^{-N}\frac{N!}{A^N}
+                 \frac{(N/(100A))^{l-N}}{l}
+   \ge c\frac A N\left(\frac{N}{\e^2 A}\right)^N .
+\]
+Indeed $N/(100A)\ge2$ and $2^{l-N}\ge l/N$. No cancellation with
+other orders can reduce this norm.
+
+\newpage
+\textbf{The cutoff shell.}
+Take a smooth radial function $\chi=\chi_0(r/N)$ with fixed profile
+between zero and one, equal to one through $r=N$ and zero from $2N$
+onward. Put $Y=\norm{\chi U}_2$ and $v=\chi U/Y$.
+The plane has norm $O(A)$ on $I$, so $Y\ge Z/2$ after increasing
+$C_0$. The weak Dirichlet condition gives $\chi U\in H^1_0$ on every
+stated domain. Its distributional Laplacian in the fluid is in $L^2$
+by the product rule, giving operator-domain membership. There is
+no extension of a Dirichlet eigenfunction across the artificial wall.
+
+Here are details keeping the power $N$ in the residual. For $l=|j|>N/2$
+the stronger inner estimate and Parseval give
+\begin{equation}\label{eq:inner}
+ \left(\sum_{|j|>N/2}|b_j|^2 v_{|j|}^2(3A/2)^{-2|j|}\right)^{1/2}
+                              \le CZ/A .
+\end{equation}
+For $N\le r\le2N$, the modes $l\le N$, including their radial
+derivatives, cost at most $\e^{CN}$ in angular $L^2$. Indeed
+$v_l r^{-l}\le(2l/r)^l$ for $l\ge1$ and the coefficient norm is
+$O(A)$. For $l>N$ put $q=3A/(2r)\le1/2$. Then
+$(1+l/r)q^{l-N}\le3$. From \eqref{eq:inner} the high modes and
+their radial derivatives cost at most
+$\e^{CN}(3A/(2N))^N Z/A$ in angular $L^2$.
+
+Only $-(\Delta\chi)U-2\chi'\partial_r U$ remains in
+$(-\Delta-1)(\chi U)$. Integrate on the shell, use the derivative
+bounds $C/N$ and $C/N^2$, and divide by $Y$. The low modes and plane
+give at most $\e^{CN}/Z$, and the high modes at most
+$\e^{CN}(3A/(2N))^N$. The lower estimate for $Z$ absorbs all
+polynomial factors into the absolute base, giving $(CB/N)^N$.
+
+\textbf{Localization near the reference.}
+On $2A\le r\le2N$ split instead at $l=N/2$. The low angular norm,
+with the plane, is bounded by $\e^{CN}(N/A)^{N/2}$, which after
+integration and division by $Y$ costs at most $\e^{-cN}$.
+For $l>N/2$ use \eqref{eq:inner}. Up to a fixed polynomial in $N$,
+the normalized norm is at most the maximum of
+\[
+     \exp\!\left(Cr+\tfrac N2\log\frac{3A}{2r}\right)
+                        \quad(2A\le r\le2N).
+\]
+The exponent is convex in $r$. At the endpoints it takes the values
+$2CA-(N/2)\log(4/3)$ and $2CN-(N/2)\log(4N/(3A))$.
+Both are at most $-c'N$ for large absolute $C_0$.
+This proves the second assertion, with a smaller positive $c$.
+\end{proof}
+
+\newpage
+\section*{2. One auxiliary spectrum for the entire band}
+
+Return to physical units. Take
+\[
+        N_*=64\lceil(128B)^2\rceil,\qquad
+        \Omega=B_{3N_*/K}(o)\setminus D,\qquad
+        T=-\Delta_\Omega^{\rm Dir}.
+\]
+The angular theorem gives $m(k,d)\le N_*$ for the whole band.
+Whenever $m(k,d)>N\ge C_0B$ we therefore have $N<N_*$.
+The compact cutoff in Lemma~\ref{lem:trial} is supported within
+radius $2N/k<3N_*/K$. Rescaling it with its norm preserved gives
+a unit vector $v\in\operatorname{dom}T$ with
+\[
+  \norm{(T-k^2)v}_2\le k^2\eps_N,\qquad
+                  \norm{v}_{L^2(|x-o|>2R)}\le1/16 .
+\]
+Fix the constants once so that $\eps_N\le1/128$ and the leakage
+bound holds for every $N\ge C_0B$.
+
+\textbf{Assigning weights.}
+The Dirichlet spectrum is discrete by zero extension to a bounded
+square and compact embedding. Extend its orthonormal eigenfunctions
+$u_j$ by zero to the plane. Let $X$ multiply by the indicator of
+$B_{2R}(o)$ and let $P$ be the orthogonal projection in Fourier
+variables onto $|\xi|\le6K$. For each distinct energy $\lambda$ in
+$[K^2/4,9K^2]$ assign
+\[
+         w_\lambda=\sum_{\lambda_j=\lambda}\norm{XPu_j}_2^2 .
+\]
+This is independent of the basis in a multiple eigenspace. The total
+mass is bounded independently of the size of the auxiliary disk.
+Bessel's inequality at each spatial point, followed by integration,
+gives
+\[
+         \sum_\lambda w_\lambda\le
+         \frac{|B_{2R}|\,|B_{6K}|}{(2\pi)^2}=36 B^2.
+\]
+Indeed with the unitary Fourier transform, evaluation after $P$ pairs
+$\widehat u_j$ with a function of constant modulus $1/(2\pi)$ on
+the frequency disk and zero elsewhere.
+
+\textbf{Every failed cutoff uses mass.}
+Take the closed energy interval
+$J=[k^2-64K^2\eps_N,k^2+64K^2\eps_N]$, inside the specified band of
+energies. Let $u=\mathbf1_J(T)v$ without renormalizing. The spectral
+theorem gives $\norm{u-v}_2\le1/16$ and
+$\norm{\nabla u}_2\le\sqrt{9/2}\,K$ by the Dirichlet form. Hence
+\[
+       \norm{XPu}_2\ge 1-\tfrac1{16}-\tfrac1{16}
+                    -\frac{\sqrt{9/2}}{6}>\tfrac12 .
+\]
+The subtractions account for spatial leakage, spectral projection
+and the high Fourier tail by Plancherel. Since $\norm{u}_2\le1$,
+expansion in the eigenbasis and Cauchy--Schwarz show
+$\sum_{\lambda\in J}w_\lambda>1/4$.
+
+\newpage
+\section*{3. Choosing all the centers before looking at a wave}
+
+Read the distinct energies in increasing order. Add their weights
+until the running sum first reaches $1/4$. Mark that energy, reset
+the sum to zero and continue. Each mark spends at least $1/4$ of
+the total mass, so there are at most $144B^2$ marks. Any interval
+of mass at least $1/4$ contains a mark. Indeed an interval missing
+the marks lies entirely between consecutive marks, before the first,
+or after the last, and those unmarked energies have mass $<1/4$.
+
+Take $\Lambda$ to be the square roots of the marked energies. This
+construction uses just the auxiliary spectrum, its eigenspaces, the
+reference center and radius, and the band. At every failure $m(k,d)>N$
+one of the marked energies $\lambda$ lies in $J$, whence
+\[
+            |k-\sqrt{\lambda}|
+             =\frac{|k^2-\lambda|}{k+\sqrt{\lambda}}
+             \le 64K\eps_N .
+\]
+Outside those intervals $m(k,d)\le N$ simultaneously for all $d$.
+The enclosure and comparison-depth estimates of \emph{How far can
+a matching obstacle extend?} now give (1). This proves
+Theorem~\ref{th:main}.
+
+\textbf{A pointwise form.}
+For $\Delta=\dist(k,\Lambda)>0$ set $Y_*=\log^+(64K/\Delta)$,
+taking $Y_*=0$ for an empty set. Then uniformly in $d$,
+\[
+ m(k,d)\le C'\min\left\{B^2,\,
+                   B+\frac{Y_*}{\log(2+Y_*/B)}\right\}.
+\]
+Indeed at $N=m(k,d)-1\ge C_0 B$ one has
+$Y_*\ge N\log(N/(CB))$. Use monotonicity of $x/\log(2+x)$
+and take $C_0$ large. The universal $O(B^2)$ cutoff also applies
+at the marked frequencies.
+
+\textbf{Which lists are affected?}
+Outside the exceptional intervals of the first scale on page 1, the
+same comparison depth bounds the number of matches with at most $s$
+components by $\sum_{i=0}^s\binom{\lfloor C_\gamma B^2/p\rfloor}{i}$.
+A list of two can satisfy every bound above. The estimates exclude
+an exceptionally large list away from these frequencies.
+
+\textbf{Verification boundary.}
+The earlier spectrum argument cut off at a fixed multiple of $R$.
+Here the larger cutoff radius accounts for the power $(CB/N)^N$.
+Localization keeps the number of selected frequencies proportional to
+$B^2$ despite the size of the auxiliary domain. The Lean theorem
+\texttt{Schiffer.Frequency.simultaneous\_centers} checks the selection
+and distance implication given the mass bounds. The angular estimates,
+trial functions and spectral mass calculation are paper arguments.
+\end{document}

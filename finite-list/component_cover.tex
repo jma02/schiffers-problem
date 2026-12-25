@@ -1,0 +1,238 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\F}{\mathcal F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\newcommand{\R}{\mathbb R}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries Counting candidates by their material components}\\[4pt]
+{\large A refinement of the one-wave finite-list theorem}
+\end{center}
+
+Fix $n\ge2$, $k>0$ and one incident plane wave $e^{ikx\cdot d}$, $|d|=1$.
+Let $\F$ be the list of obstacles giving a prescribed full complex
+far-field pattern. An obstacle $D$ is a nonempty compact solid equal
+to the closure of its interior, with connected exterior $E_D$ and
+one-sided $C^{1,\mathrm{Dini}}$ walls. The total field $U_D$ solves
+$(\Delta+k^2)U_D=0$ in $E_D$, vanishes on the wall, and differs from
+the incident wave by an outgoing field.
+
+Two counts matter. Write $c(D)$ for the number of connected components
+of the material $D$, and $b(D)$ for the number of bounded connected
+components of $\{x\in E_D:U_D(x)\ne0\}$. We call the latter chambers.
+The finite-list theorem gives finiteness of $\F$ and of every $b(D)$.
+
+Take any nonempty subfamily $\A\subseteq\F$. Put
+\[
+ L_s=\#\{D\in\A:c(D)\le s\},\qquad B(h,s)=\sum_{j=0}^s\binom hj .
+\]
+A \emph{component cover} of a family is a finite collection $\G$ such
+that each member of the family has at least one element of $\G$ as a
+\emph{whole} material component. Containment of a smaller set does
+not suffice.
+
+\begin{theorem}\label{th:count}
+There is an inclusion-minimal $H$ in the full list $\F$, contained in
+some member of $\A$, such that $h=b(H)$ works for every $s\ge1$.
+We have $L_s\le B(h,s)$. If $g\ge1$ components cover even just the
+members counted by $L_s$, then
+\[
+ \boxed{\qquad L_s\le B(h,s)-\binom{(h+1-g)_+}{s} .\qquad} \tag{1}
+\]
+Here $x_+=\max(x,0)$ and $\binom nj=0$ for $j>n$. Independently, some
+$K\in\A$ supplies a cover of all of $\A$ of size at most $1+b(K)$.
+\end{theorem}
+
+\textbf{Reading the formula.}
+For $s=1$ the bound is $\min(g,h+1)$. If every candidate shares
+one component, $g=1$ and (1) gives $B(h,s-1)$. For two components the
+correction is already visible at $h=5$.
+\[
+\begin{array}{lrrrr}
+\toprule
+\text{Number of available cover components }g&1&2&3&6\\
+\midrule
+\text{At most one material component}&1&2&3&6\\
+\text{At most two material components}&6&10&13&16\\
+\text{At most three material components}&16&22&25&26\\
+\bottomrule
+\end{array}
+\]
+These are upper bounds. The number of chambers of a minimal candidate
+can be large even when few different components suffice for a cover.
+
+\newpage
+\section*{Why counting material components works}
+
+Here are the geometric steps used from the finite-list proof. For a
+finite family $S$, let $O(S)$ be the unbounded connected component of
+$\bigcap_{D\in S} E_D$. The fields agree there by Rellich's lemma and
+unique continuation. At every point of $\partial O(S)$ at least one
+member has a wall, so the common trace there is zero.
+
+\textbf{Split at a visible wall.}
+If $S$ has two or more members, find a patch of $\partial O(S)$
+that some members own as a wall and the others leave in their fluid.
+Indeed if every member contained the entire frontier, connectedness
+would give $O(S)=E_D$ for each $D$. Near a frontier point missed by
+one member, remove the relative boundaries of the finitely many closed
+wall sets on the frontier. At a remaining point the graph chart gives
+the required patch. The same-side contact lemma extends agreement of
+the owners along the entire wall. They share a whole material component
+$P$ there. Connected exterior and one-sided walls ensure that the
+bounded side of that connected wall, with its boundary, is precisely $P$.
+
+\textbf{Follow either child.}
+Retaining only the fluid members strictly enlarges $O(S)$. Retaining
+only the owners might leave it unchanged. In that event an exterior
+collar of $P$ lies in the old $O(S)$, since the collar is connected,
+avoids the remaining solids and meets the patch. Choose one discarded
+fluid member $J$. In every owner $D$ make the same replacement
+\[
+                   D\longmapsto (D\setminus P)\cup(J\cap P).
+\]
+As in the replacement lemma, the fields glue through the collar. The
+new solids are admissible matches. One recovers each old owner by
+adjoining $P$, so no two owners merge. The patch point is now free.
+Both children thus give a strictly larger common exterior, and every
+new member is contained in its parent.
+
+\textbf{Pay for a path with one field.}
+Choose a terminal solid and then any minimal match $H$ contained in
+it. Along this path the successive common exteriors lie in $E_H$.
+On each of them $U_H$ agrees with the common field by continuation
+from infinity and has zero trace on its frontier. At a strict increase
+from $O$ to $O'$ there is an open ball in $O'\setminus\overline O$.
+Indeed a newly accessible old frontier point has material on one side.
+Choose a nonzero point of $U_H$ in this ball. Its chamber is contained
+in $O'$ and misses $O$, since it cannot cross either frontier. It is
+bounded because $O$ contains the far exterior.
+
+Different steps give different chambers. Hence the path has length
+at most $b(H)$. To use one number for every subfamily and cutoff,
+take $h$ to be the maximum of $b(H)$ over minimal matches contained in
+some member of $\A$. This maximum is attained by finiteness. Minimality
+here is for inclusion in the full list. No single candidate has to be
+contained in all the others.
+
+\newpage
+\section*{Which components can still distinguish the candidates?}
+
+In a current family $S$, call a component $C$ of $D\in S$ \emph{active}
+if some point of $C$ lies outside some member of $S$. At the start,
+a solid counted by $L_s$ has at most $s$ active components.
+
+On taking the fluid child there are no new active components.
+On taking the owner child, $P$ was active since the fluid child missed
+the patch point. It is now common to all owners or has been replaced
+in every owner in exactly the same way. Even if the replacement splits
+into many pieces, none of those pieces is active. Every active
+component that remains is an old component disjoint from $P$.
+The number available has therefore fallen by at least one.
+
+Write one for an owner decision and zero for a fluid decision. No
+terminal word is a prefix of another. Pad each to length $h$ by zeros.
+The resulting words are distinct and have at most $s$ ones, proving
+$L_s\le B(h,s)$. This proof also works when the initial bound $s$
+applies only to active components.
+
+\begin{proof}[Proof of the correction in (1)]
+Reserve in each initial candidate one of its components belonging to
+$\G$. Until a cover component is selected, count the reserved component
+as well as all active ones, counting it just once if it is active.
+Even an inactive reserved component is retained. At a split outside
+$\G$ the reserved component survives in its entirety. This is why
+the same argument applies after a replacement.
+
+Set $f(h,s,g)=B(h,s)-\binom{(h+1-g)_+}{s}$.
+The bound is one at depth zero for $s,g\ge1$, and $f(h,0,g)=0$
+since a reserved component is required. A singleton always satisfies
+the bound for $s,g\ge1$. Induct on the remaining depth.
+
+If $P\in\G$, the owners have at most $s-1$ active components left.
+The fluid members cannot have $P$, so at most $g-1$ cover components
+are available to them. This split requires $g\ge2$. Pascal's identity
+gives a bound of
+\[
+              B(h-1,s-1)+f(h-1,s,g-1)=f(h,s,g).
+\]
+If $P\notin\G$, both children still need a reserved component.
+The owners lose one place and the fluid members lose none. When
+$h\ge g$, Pascal's identity gives
+\[
+              f(h-1,s-1,g)+f(h-1,s,g)=f(h,s,g).
+\]
+When $h<g$ the unrestricted $B(h,s)$ already gives (1).
+\end{proof}
+
+\textbf{Producing a cover.}
+Split all of $\A$ and always take the fluid child. Record the shared
+component of the owners discarded at each split. At the last member
+$K$ record any one of its components. There were no replacements on
+this path, so $K\in\A$, and each discarded member has its recorded
+component. The path argument works with $K$ itself in place of a
+smaller minimal match. There are at most $b(K)$ steps, as required.
+
+\newpage
+\section*{What the bound measures}
+
+For $g\ge1$ and $s\ge1$ a convenient consequence is
+\[
+  f(h,s,g)\le g\,B(h,s-1).
+\]
+Indeed one may group candidates by a chosen component in the cover.
+In each group that component is inactive, leaving at most $s-1$
+active components. Alternatively telescope the two top binomial
+coefficients in $f$ by Pascal's identity.
+
+\textbf{The subtraction is sharp for binary membership tests.}
+Take $h$ different component labels that can be tested, and designate
+$a=\min(h,g-1)$ of them as cover labels. Keep one further cover label
+in reserve. For each subset $X$ of at most $s$ tested labels do the
+following.
+\begin{itemize}
+\item If $X$ contains a cover label, keep $X$.
+\item If $X$ contains no cover label and $|X|<s$, add the reserve label.
+\item If $X$ contains no cover label and $|X|=s$, discard $X$.
+\end{itemize}
+The resulting sets are nonempty, have at most $s$ labels and are covered
+by at most $g$ labels. Querying membership of the $h$ testable labels
+distinguishes all of them. Exactly $\binom{h-a}{s}$ subsets were lost.
+This realizes (1) in the abstract model. It makes no assertion that
+these sets can occur as obstacles with the same scattering pattern.
+
+\textbf{A use in the plane.}
+Suppose the only size information is that one reference obstacle fits
+in a disk of radius $R$. Set $A=\max(1,kR)$. In the companion note on
+planar enclosures, the first pattern gives $h=O(A^4)$ and there is a
+component cover of size $g=O(A^2)$. Together these give
+\[
+                 L_s=O_s(A^{4s-2}) .
+\]
+The important saving is that \emph{one} component can be selected from
+a much smaller collection. This estimate counts all matching candidates
+with at most $s$ components, including those outside the reference disk.
+
+\textbf{Verification and dependencies.}
+The geometric inputs are the exposed-patch, shared-wall and replacement
+arguments of the one-wave finite-list manuscript. The Lean development
+derives them for classical exterior solutions with the uniform
+far-field expansion. The statements
+\texttt{classical\_component\_list},
+\texttt{classical\_component\_cover} and
+\texttt{classical\_covered\_counts} in the namespace
+\texttt{Schiffer.Wave} give the simultaneous bound, the existence of a
+cover, and the correction (1). The corresponding results for bounded
+open $C^2$ obstacles are \texttt{open\_component\_list},
+\texttt{open\_component\_cover} and \texttt{open\_covered\_counts}.
+The minimal witness in this case belongs to the open class itself.
+The planar estimates in the preceding paragraph are paper arguments.
+\end{document}

@@ -1,0 +1,616 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\theequation}{\Alph{equation}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\HH}{H^{(1)}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\dd}{\,d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\av}{\frac{1}{2\pi}\int_0^{2\pi}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries How far can a matching obstacle extend?}\\[4pt]
+{\large A planar enclosure and a short list of whole components}
+\end{center}
+
+Fix $k>0$ and $p\ge1$ distinct incident directions in the plane. At
+each direction $d$ the incident field is $\e^{\ii k d\cdot x}$ and we
+know the entire complex far field. Obstacles are nonempty compact
+sound-soft solids equal to the closure of their interiors, with
+connected exterior and one-sided $C^{1,\mathrm{Dini}}$ walls.
+The material may be disconnected. A match gives the specified data
+for every one of the $p$ waves. Write $L_p$ for the number of matches,
+$L_{p,s}$ for the number with at most $s$ material components, and
+\[
+             B(h,s)=\sum_{j=0}^s\binom hj .
+\]
+The data are attainable. The letter $C$ denotes an absolute constant
+that can increase from line to line.
+
+\begin{theorem}\label{th:main}
+Suppose just one match lies in the disk of center $o$ and radius $R$.
+Put $A=\max(1,kR)$. Every match lies in the disk of center $o$ and
+radius $CA^2/k$. There is a collection of at most $CA^2$ whole
+material components such that every match has at least one of them
+as a component. For all $s\ge1$,
+\[
+ \boxed{\quad p\log_2 L_p\le CA^4,\qquad
+      L_{p,s}\le CA^2 B\big(\lfloor CA^4/p\rfloor,s-1\big).\quad} \tag{1}
+\]
+No minimum angular separation is needed. The reference match can
+have arbitrarily many components.
+\end{theorem}
+
+For one wave, the connected count stays quadratic. The first changes
+occur at two and three components.
+\[
+\begin{array}{lcc}
+\toprule
+ &\text{Earlier finite-list estimate}&\text{Here}\\
+\midrule
+L_{1,2}& O(A^6\log(2+A))&O(A^6)\\
+L_{1,3}& O(A^{32/3})&O(A^{10})\\
+L_{1,s},\ s\ge3& O_s(A^{(14s-10)/3})&O_s(A^{4s-2})\\
+\log_2 L_1 & O(A^{14/3}) & O(A^4)\\
+\bottomrule
+\end{array}
+\]
+The argument combines Ansh Desai's enclosure by parabolic coordinates
+with the angular estimates in the one-wave manuscripts. A single
+inward ray followed by a circle gives the collection of components.
+It is this collection that saves one full factor of the large
+comparison depth. The argument gives no general uniqueness assertion
+for two prescribed directions.
+
+\newpage
+\section*{1. Two integers from one pattern}
+
+Work in coordinates $y=k(x-o)$ and divide the field by
+$\e^{\ii k d\cdot o}$ for the first direction $d$. Use $x$ henceforth
+for the scaled point. Write $U=\e^{\ii d\cdot x}+w$ outside a large
+disk. In polar coordinates,
+\[
+             w(r,\theta)=\sum_{j\in\mathbb Z} b_j
+                         \HH_{|j|}(r)\e^{\ii j\theta}.
+\]
+These are measured coefficients. Use the convention
+$u^s(r\omega)=r^{-1/2}\e^{\ii kr}F(\omega)+O(r^{-3/2})$ in the
+original coordinates. With $\omega=(\cos\theta,\sin\theta)$, the
+outgoing Hankel asymptotic gives
+\[
+ b_j=\sqrt{\frac{\pi k}{2}}\,\e^{\ii(\pi |j|/2+\pi/4)}
+       \av \e^{\ii k(\omega-d)\cdot o}F(\omega)\e^{-\ii j\theta}\dd\theta .
+\]
+
+Let $m$ be the first integer at least 100 such that
+\begin{equation}\label{eq:tail}
+ |b_{\pm(m+j)}|\le \e^{-m}\frac{(m/100)^j m!}{(m+j)!}
+                     \qquad(j\ge1).
+\end{equation}
+Set $v_l=2^l(l-1)!$ for $l\ge1$ and
+\[
+ Q_N(r)=\max\left(1,\max_{1\le |j|\le N}|b_j|v_{|j|}r^{-|j|}\right).
+\]
+Let $M$ be the first integer $N\ge m$ with
+\begin{equation}\label{eq:power}
+ \sum_{|j|>N}|b_j|v_{|j|}(\sqrt N)^{-|j|}\le Q_N(\sqrt N).
+\end{equation}
+These definitions use the exact infinite pattern. They supply no
+stopping certificate from a finite set of noisy Fourier modes.
+
+\textbf{What the integers control.}
+We will show $m\le M\le CA^2$. The disk of radius $Cm$ contains
+every matching solid and every bounded chamber of its first field.
+Here a chamber is a connected component of the nonzero set of the
+total field in the fluid. Outside that disk the field may have
+isolated zeros. Thus if $H_F$ is the complement of the unbounded
+nonzero chamber, we obtain an \emph{area} estimate in original units,
+\[
+               k^2 |H_F|\le C m^2 .
+\]
+The second integer supplies a cover by $g\le CM$ whole components.
+With $h=\lfloor C m^2/p\rfloor$ we obtain the more precise form
+\[
+           L_p\le 2^h,\qquad
+           L_{p,s}\le B(h,s)-\binom{(h+1-g)_+}{s}
+                         \le g B(h,s-1).                         \tag{2}
+\]
+The second inequality of (2) uses a component cover. The two integers
+are defined by any one of the prescribed patterns.
+
+\newpage
+\section*{2. A source built from the far field}
+
+We first use \eqref{eq:tail} alone. The angular estimate in Appendix A
+of the one-wave size manuscript gives the admissible choice
+$m_0=64\lceil(64A)^2\rceil$. Hence $m\le m_0$. We retain the smaller
+$m$ below. Nothing requires the reference solid to lie in the disk of
+radius $m$ at this point.
+
+Flux conservation on a large \emph{physical} circle gives
+\[
+ \sum_j |b_j|^2=-\Re\sum_j\overline{a_j}\,b_j,\qquad |a_j|=1 ,
+\]
+where $a_j$ are the plane-wave coefficients in the regular $J_{|j|}$
+basis. Indeed the incoming and outgoing amplitudes of each mode are
+$a_j/2$ and $a_j/2+b_j$, and there is no flux through the soft wall.
+The tail in \eqref{eq:tail} has bounded absolute sum. Cauchy--Schwarz
+through order $m$ therefore gives
+$\sum |b_j|^2\le Cm$ and $\sum |b_j|\le Cm$.
+
+\textbf{Continuing the series.}
+For $r\ge8(m+1)$ and $1\le l\le m+1$ put $v=\sqrt r\,\HH_l(r)$,
+$\lambda=l^2-1/4$. The Bessel equation gives
+\[
+     \big(|v'|^2+(1-\lambda/r^2)|v|^2\big)'
+                          =2\lambda |v|^2/r^3 .
+\]
+The expression in parentheses tends to $4/\pi$ at infinity for
+each fixed $l$, so $|\HH_l(r)|\le C/\sqrt r$ with an absolute constant.
+Order zero follows by its fixed-order asymptotic and continuity.
+At higher orders the recurrence
+$\HH_{l+1}=(2l/r)\HH_l-\HH_{l-1}$ grows an adjacent maximum by at
+most $1+2l/r$. Its product with the successive coefficient majorant
+ratio $m/(100(l+1))$ is below $1/2$. Thus the series converges locally
+uniformly for $r>8(m+1)$, solves Helmholtz there by distributional
+convergence, and agrees with the given germ near infinity. Parseval gives
+\[
+                  \int_0^{2\pi}|w(r,\theta)|^2\dd\theta\le Cm/r .
+\]
+
+\textbf{Cutting off the continued field.}
+Take a radial cutoff $\chi$ increasing from zero to one between radii
+$16(m+1)$ and $24(m+1)$, with derivatives of orders one and two bounded
+by $C/m$ and $C/m^2$. On that annulus
+$\int(|w|^2+|\nabla w|^2)\le Cm^2$. For the gradient estimate test
+Helmholtz against a squared cutoff times $\bar w$ on a slightly larger
+annulus and absorb the cross term. With $\chi w$ set to zero inside,
+\[
+ f=-(\Delta+1)(\chi w),\qquad
+ \operatorname{supp} f\subset B_{C_0m},\qquad \|f\|_1\le C_0m .
+\]
+The last estimate follows by Cauchy--Schwarz on the annulus.
+Uniqueness for an entire outgoing wave gives
+$\chi w=(\ii/4)\HH_0(|\cdot|)*f$. Only the continued series was
+cut off, even when the physical obstacle might cross this annulus.
+
+\newpage
+\section*{3. A distant zero cannot lie on a wall}
+
+We give the parabolic continuation argument in the plane. Suppose a
+real zero $x_*$ of $U$ is a limit of other real zeros and $T=|x_*|$
+is larger than $C_*m$, where $C_*$ is a sufficiently large absolute
+constant. Choose a transverse unit vector $e$ with $e\cdot x_*\ge0$.
+For complex variables $\xi,\eta$ put
+\[
+  x=\tfrac12(\xi^2-\eta^2)d+\xi\eta e,\qquad
+  r=\tfrac12(\xi^2+\eta^2),\qquad r-d\cdot x=\eta^2 .
+\]
+Use the bilinear dot product, so $x\cdot x=r^2$. At the real point take
+\[
+ \xi_0=\sqrt{T+d\cdot x_*},\quad \eta_0=\sqrt{T-d\cdot x_*},\quad
+ B_0=\eta_0^2,\quad P_*=\sqrt T .
+\]
+The Jacobian determinant in the chosen frame is $2T$ there, including
+on either axis. Nearby real zeros therefore lift to nearby real zeros.
+
+For each real $a\ge\xi_0$ use $P=\max(P_*,a)$ and the closed set
+\begin{equation}\label{eq:box}
+          |\xi-a|\le P/8,\qquad |\eta^2-B_0|\le T/4 .
+\end{equation}
+Uniformly on this set,
+\[
+     \Re r\ge cP^2,\quad |r|+|x|\le CP^2,\quad
+                         |x/r-d|\le CP_*/P .
+\]
+Indeed $a^2+B_0\ge P^2$, the changes in the two squares are at most
+$17P^2/64$ and $P^2/4$, and $x-rd=-\eta^2d+\xi\eta e$.
+
+For $y$ in the support of $f$ take the same square root near one on
+all these sets. The complex distance is
+\[
+ r_y=r(1-2x\cdot y/r^2+|y|^2/r^2)^{1/2}
+     = r-(x/r)\cdot y+O(m^2/P^2).
+\]
+It stays in a fixed sector about the positive real axis with modulus
+comparable to $P^2$. Since $d\cdot y$ is real,
+$|\Im(r_y-r)|\le C mP_*/P$.
+The outgoing kernel bound $|\HH_0(z)|\le C|z|^{-1/2}\e^{-\Im z}$
+on this sector at large modulus and the source estimate give
+\[
+ W=\e^{-\ii r}w(x),\qquad W^\#(\xi,\eta)=\overline{W(\bar\xi,\bar\eta)},
+ \qquad |W|,|W^\#|\le C(m/P)\e^{CmP_*/P}.
+\]
+The kernel integral gives holomorphic functions on neighborhoods of
+the sets, consistent on overlaps. Our point is a nonisolated common
+zero of
+\[
+          \e^{-\ii\eta^2}+W=0,\qquad \e^{\ii\eta^2}+W^\#=0 .
+\]
+At every common zero in \eqref{eq:box} the larger incident modulus is
+$\exp(|\Im\eta^2|)$. Consequently $|\Im\eta^2|\le E=C_1mP_*/P$.
+
+\newpage
+\section*{4. Moving forward on the common zeros}
+
+Start at a nonisolated common zero $(\xi_*,\eta_*)$ with
+$a=\Re\xi_*\ge\xi_0$, $|\Im\xi_*|\le P/32$ and
+$|\eta_*^2-B_0|\le T/8$. Another nonisolated common zero in
+\eqref{eq:box} satisfies
+\begin{equation}\label{eq:step}
+ \Re\xi'\ge a+3P/32,\qquad |\Im\xi'|\le P/32,\qquad
+                  |(\eta')^2-\eta_*^2|\le100E .
+\end{equation}
+
+Put $z=8(\xi-a)/P$, $\rho=999/1000$, $b_*=\Re(\eta_*^2)$ and use
+\[
+ h(z)=\Re\frac{1+\rho z}{1-\rho z}-\frac14,\qquad
+ Q=\Re\big((\eta^2-b_*)^2\big)+E^2-4E^2h(z).
+\]
+On $|z|\le1$ we have $h<2000$. On $|z|\le1/4$ we have
+$h\ge3/5-1/4$, so $Q<0$ at the starting point. On $|z|=1$ the
+real part before subtraction is $(1-\rho^2)/|1-\rho z|^2$, hence
+$h\le0$ unless $|z-1|<1/4$.
+
+On common zeros $Q\ge(\Re(\eta^2)-b_*)^2-4E^2h(z)$. Thus $Q<0$
+requires $h>0$ and $|\eta^2-\eta_*^2|<100E$. This excludes a negative
+point on $|\eta^2-B_0|=T/4$ once $100E<T/8$.
+
+\textbf{Why there is a negative boundary point.}
+Restrict to the compact set of nonisolated common zeros in the box,
+with nonisolation taken in the open ambient neighborhood. If $Q$ were
+nonnegative on the boundary, then for small $\epsilon>0$ the function
+$Q-\epsilon(|\xi|^2+|\eta|^2)$ would attain a minimum in the interior.
+A nonconstant holomorphic disk of common zeros passes through that
+point. On a small parameter circle the mean of $Q$ equals its central
+value, whereas the mean squared norm strictly increases. This contradicts
+minimality.
+
+To obtain the disk, prepare a nonzero equation by Weierstrass in a
+generic second coordinate. Remove repeated factors over the meromorphic
+germs of the first coordinate. On a small punctured disk the roots
+continue up to permutation. A finite power substitution makes them
+single valued, and boundedness removes their punctures. An accumulating
+sequence of common zeros lies along one of these finitely many branches
+after passage to a subsequence. The other equation vanishes along that
+branch by the identity theorem. If both germs vanish identically take
+a line. Every point of the disk is nonisolated.
+
+The negative boundary point therefore exits at $|z|=1$, $|z-1|<1/4$,
+giving \eqref{eq:step}. Starting at $(\xi_0,\eta_0)$ there are at most
+eleven steps before $a\ge P_*$, then $a$ grows by a factor at least
+$35/32$. Thus $\sum P_*/P\le11+35/3<23$. The total drift of $\eta^2$
+is at most $2300 C_1 m<T/8$ for large $C_*$. This justifies every
+step by induction. As $P\to\infty$ both outgoing terms tend to zero,
+although one must have modulus at least one. This is the contradiction.
+
+\newpage
+\section*{5. From a disk to a bound on comparison depth}
+
+If a candidate extended past $C_*m$, take a wall point of maximum
+radius. The outward ray meets the region where its field equals the
+continued field of Section 2. In a small chart the connected fluid
+side meets this ray and lies in the domain of continuation. Equality
+and the zero boundary condition give a whole arc of real zeros there,
+contrary to Sections 3--4. Thus every candidate lies in the disk.
+Outside a slightly larger disk its total field equals $U$. Every zero
+there is isolated, and a compact path in that open exterior can detour
+around the finitely many zeros it encounters. Thus every nonzero point
+there connects to infinity through nonzero points. This proves the
+chamber and area assertions, since the isolated points have area zero.
+
+\textbf{Comparison inside any disk of radius $t$.}
+Consider a finite subfamily of matches inside this disk, still in
+units $k=1$. Split at exposed patches as in the component-cover note,
+retaining the actual candidates in each child. We claim that on every
+path of length $l$ there are $l$ pairwise disjoint nonempty open
+regions in the disk, each carrying $p$ independent Dirichlet
+eigenfunctions at eigenvalue one. Let $K$ be the terminal candidate.
+\begin{itemize}
+\item When the common exterior grows from $O$ to $O'$, take a component
+of $O'\setminus\overline O$. It is nonempty for a strict increase
+because $O$ is regular open. The $p$ fields of $K$ vanish on both
+frontiers by agreement on the respective exteriors. These regions
+are disjoint and in $E_K$.
+\item Otherwise the owners retain a whole material component $P$ of
+$K$. Its connected outer collar is in the unchanged common exterior.
+Choose a discarded member $J$ free at the patch and take a component
+of $E_J\cap\operatorname{int}P$ beside it. The fields of $J$ vanish
+on its own wall and on $\partial P\cap E_J$ by equality in the collar.
+These regions lie in distinct components of $K$, since a component
+common to a child cannot furnish a later split.
+\end{itemize}
+On any such region a real or imaginary part $v$ belongs to $H^1_0$
+by approximating it with $(v-\epsilon)_+-(-v-\epsilon)_+$, which has
+compact support there. Independence over $\C$ follows by unique
+continuation to the whole connected exterior of the member in use.
+A vanishing combination would force the incident sum to decay along
+a ray with distinct projected frequencies. The mean square along
+that ray tends to the sum of squared coefficients.
+
+Extend by zero to the square $(-2t,2t)^2$. The resulting $pl$-dimensional
+space has Rayleigh quotient one. The square's eigenvalues are
+$\pi^2(a^2+b^2)/(16t^2)$ for positive integers $a,b$. Consequently
+$pl\le Ct^2$. With $t=C_*m$ this gives $L_p\le2^h$ as in (2).
+The argument works for opposite directions and for arbitrarily small
+positive angular separations.
+
+\newpage
+\section*{6. Bringing a circle closer to the center}
+
+We justify \eqref{eq:power} and the size bound on $M$. At radius $m$,
+\eqref{eq:tail} bounds the weighted sum above order $m^2$ by
+$2(100/\e)^m\sum_{l>m^2}50^{-l}/l<1$. Thus $M\le m^2$.
+
+For the sharper $M\le CA^2$ we need information \emph{relative} to
+the low modes. We record the input from Appendix A of
+\emph{How much can one plane wave hide?} Set
+$c=64A$, $a=\lceil c^2\rceil$, $N=16a$. In that appendix the conormal
+estimate, Wronskian and absorption of high modes give, for $l>N$,
+\begin{equation}\label{eq:relative}
+ |b_{\pm l}|\le C c\,2^{2a} E\, c^l/l!,\qquad
+ E\le 2\|(\Delta\chi)Z+2\chi'\partial_r Z\|_2 .
+\end{equation}
+Here $Z$ is the plane plus the scattered sum through order $N$, and
+$\chi$ goes from zero to one on $2A\le r\le3A$ with derivatives bounded
+by $C/A,C/A^2$. Only the low part of the forcing occurs on the right.
+Indeed the appendix gives $|q_{\pm l}|\le 2^{2a+l+4}E$ and
+$|b_{\pm l}|=(\pi c/2)|J_l(c)q_{\pm l}|$. Use
+$|J_l(c)|\le(c/2)^l/l!$. We use the sign-domain estimate of that
+appendix as an input, without a uniform bound on any obstacle's charts.
+
+For $|\arg z|\le\pi/4$ and $r=|z|\ge1$ one has
+\begin{equation}\label{eq:han}
+ |\HH_l(z)|\le \e^{Cr}(1+v_l r^{-l})\quad(l\ge1),\qquad
+ |\HH_l(r)|\ge\frac{v_l r^{-l}}{\pi(1+r/(2l))}.
+\end{equation}
+The first two orders start the recurrence at cost $\e^{Cr}$.
+Through order $\lceil4r\rceil+1$ adjacent recurrence factors are
+bounded. At higher orders divide by $v_l r^{-l}$. The maximum of
+two consecutive normalized values grows by a factor at most
+$1+r^2/(4l(l-1))$, with total product $\le\e^{Cr}$. At the transition
+$v_l r^{-l}\ge\e^{-Cr}$ by the factorial bound. This proves the upper
+estimate, with just $v_l r^{-l}$ in parentheses for the higher orders.
+For the lower estimate use
+$|J_{l-1}\HH_l-J_l\HH_{l-1}|=2/(\pi r)$,
+$|\HH_{l-1}(r)|\le|\HH_l(r)|$ by Nicholson's formula, and the same
+$J_l$ bound.
+
+Take $K=L^2N$ with a large fixed integer $L$, and $R_*=\sqrt K$.
+The low modes on the collar in \eqref{eq:relative} give
+\[
+                  E\le N^C\e^{CA}(R_*/(2A))^N Q_N(R_*).
+\]
+Indeed apply \eqref{eq:han} termwise and use $\sum|b_j|\le Cm_0$.
+Radial derivatives cost at most $1+N/(2A)$ by recurrence and order
+monotonicity, with order zero treated by $(\HH_0)'=-\HH_1$.
+
+\newpage
+\section*{7. Counting the zeros on the circle}
+
+Multiply \eqref{eq:relative} by $v_l R_*^{-l}$ and sum above $K$.
+The factor $(R_*/(2A))^N(2c/R_*)^l$ equals
+$64^N(2c/R_*)^{l-N}$ and $2c/R_*\le1/(2L)$. The ratio of the
+resulting sum to $Q_N(R_*)$ is at most
+\[
+       C c\,2^{2a} N^C\e^{CA}64^N
+                       \sum_{l>K}(2L)^{-(l-N)}/l \le 1
+\]
+for an absolute $L$ large enough. Since $K\ge m_0$ and $Q_K\ge Q_N$,
+this proves $M\le K\le CA^2$.
+
+\textbf{An envelope for the continued field.}
+For $r\ge\sqrt M$, the tail in \eqref{eq:power} at radius $r$ is
+bounded by $(\sqrt M/r)^{M+1}Q_M(\sqrt M)\le Q_M(r)$, because the
+maximizing power has order at most $M$. In particular,
+\[
+ \sum_{j\ne0}|b_j|v_{|j|}r^{-|j|}\le(2M+1)Q_M(r),\qquad
+                  F_*(x)=\log Q_M(\e^x).
+\]
+The recurrence estimates now continue the series to all $r>\sqrt M$.
+On compact subintervals one has room to decrease $r$ a little in the
+tail, giving normal convergence also for nearby complex radii and angles.
+This continuation agrees with the physical germ at infinity. We will
+use it even where a candidate has material.
+The function $F_*$ is the maximum of finitely many affine functions
+with slopes between $-M$ and zero.
+
+\textbf{A circle with a nonzero starting value.}
+In each interval $[t,t+2\pi]$, $t\ge16\sqrt M\ge160$, choose $r$ so that
+\[
+       \left|\av U(r,\theta)\dd\theta\right|
+       = |J_0(r)+b_0\HH_0(r)|\ge c_0/\sqrt r .
+\]
+Indeed $J_0/\HH_0=(1+\overline{\HH_0}/\HH_0)/2$ on the positive
+axis. The fixed-order asymptotic gives two values a fixed distance
+apart on each sufficiently late interval. The Wronskian gives
+nonconstancy on each remaining interval, and compactness gives a
+uniform distance there.
+
+Take $t=16\sqrt M$ and call the chosen radius $b$. If $Q_M(b)$ is
+larger than $C(1+b)$, its maximizing Fourier mode gives
+$\sup_\theta |U(b,\theta)|\ge Q_M(b)/(C'(1+b))$ by
+\eqref{eq:han}, since the plane contributes at most one to that
+coefficient. Otherwise use the mean. In both cases the logarithm
+of the real supremum is at least $F_*(\log b)-C\log(2+b)$.
+On $|\Im\theta|\le1/8$ the logarithmic upper bound is
+$F_*(\log b)+CM$, by the envelope at $b\e^{-1/8}$ and the slope
+bound. Jensen's formula on a fixed rectangle centered at a real
+maximum, containing a full period in its interior, counts at most
+$CM$ real zeros with multiplicity.
+
+\newpage
+\section*{8. One radial segment costs only $O(M)$ zeros}
+
+Take the dyadic shells $[T,2T]$ from $T=b$ to the first endpoint
+past $\max(C_*m,2b)$. On each choose a radius
+$r_*\in[3T/2,3T/2+2\pi]$ by the mean test. Set $x_*=\log r_*$
+and let $-\nu$ be the slope of a maximizing line for $F_*$ at $x_*$.
+Write $V_T$ for the total slope increase on
+$I_T=[\log(T/4),\log(4T)]$, including endpoint jumps. Then
+\[
+       0\le F_*(x)+\nu(x-x_*)-F_*(x_*)\le V_T |x-x_*|
+                    \quad(x\in I_T).
+\]
+In particular $\nu\le C(F_*(x_*)+V_T)$ by evaluating at $\log(4T)$.
+Write $D_T=T+V_T+\log(2+M)$.
+
+\textbf{Average logarithmic size.}
+We claim
+\[
+           \av \log|U(r_*,\theta)|\dd\theta
+                    \ge F_*(x_*)-C D_T .                        \tag{3}
+\]
+Reflect the angle if necessary so the maximizing signed order is
+$+\nu$. On $0\le u=-\Im\zeta\le1/8$ use
+$G(\zeta)=\e^{-\ii\nu\zeta}U(r_*,\zeta)$. Orders through
+$\lceil4r_*\rceil+1$ and the plane cost $CM\e^{CT}$.
+For larger orders use the sharper bound after \eqref{eq:han} and
+the envelope at $r_*\e^{-u}$, gaining the factor $\e^{-\nu u}$.
+Thus $\log|G|\le D=F_*(x_*)+CD_T$ on the strip.
+
+On its middle line the supremum of $\log |G|$ is at least
+$F_*(x_*)-CD_T$. For $F_*(x_*)>C_1T$ use the constant coefficient of
+$G$. Its modulus is at least $\e^{F_*(x_*)}/(C(1+r_*))-1$ by
+\eqref{eq:han}. Otherwise use the coefficient at $-\nu$, of modulus
+at least $c_0\e^{-\nu/16}/\sqrt{r_*}$ by the mean test. The bound
+on $\nu$ gives the assertion.
+
+The nonnegative superharmonic function $D-\log|G|$ dominates the
+harmonic extension of its boundary values on the periodic strip.
+Use truncations from above and then monotone convergence at zeros.
+Harmonic measure from its middle circle has density bounded below
+by an absolute positive constant on the real circle, by the positive
+continuous Poisson kernel of the fixed annulus. Evaluation at the
+middle-line point above gives (3).
+
+\textbf{Counting along one ray.}
+On the rectangle $|\Re(z-r_*)|\le0.65T$, $|\Im z|\le T/16$,
+the logarithm of the supremum of $(z/r_*)^\nu U(z,\theta)$ at a fixed
+real angle is at most $F_*(x_*)+CD_T$. Indeed \eqref{eq:han} first
+gives $CM\exp(CT+F_*(\log|z|))$ for the untilted trace, including
+the plane since $F_*\ge0$. Use the slope estimate to absorb the
+power, which preserves the zeros. Jensen's formula bounds
+their total order on $[T,2T]$ by
+$C(F_*(x_*)+CD_T-\log|U(r_*,\theta)|)$.
+Indeed after scaling and conformally mapping the centered rectangle
+to the unit disk, this segment lies in a fixed compact subdisk.
+
+\newpage
+\section*{9. Finding one whole component of each candidate}
+
+By (3) the mean of the last majorant is at most $CD_T$.
+The intervals $I_T$ overlap at most five times, so $\sum V_T\le5M$.
+Also $\sum T=O(m+b)$ and the number of shells is $O(\log(2+M))$.
+Thus $\sum D_T=O(M)$. Choose one angle after summing the majorants.
+The resulting segment and the entire circle of radius $b$ have at
+most $CM$ trace zeros counted with multiplicity.
+
+Start at the outer end of this segment, beyond all candidates. Walk
+inward to the circle and go once around it. This order ensures common
+access from infinity even when the fluid shared by a pair has bounded
+pockets.
+
+\textbf{A candidate met by the walk.}
+At its first hit $x$ we are on a wall. The preceding path lies in the
+candidate's fluid and in the domain of the continued field, with access
+from infinity. In a small graph box the connected fluid side meets the
+path. The fields agree there, so the continued field vanishes along the
+local wall, even if the walk only touches it.
+
+If the continued field vanishes to order $q$ at $x$, a real quadrature
+of order $q$ has a nonzero homogeneous harmonic leading term.
+Its nodal set there consists of $q$ analytic lines with distinct
+tangents. Indeed divide its polar expansion by the $q$th power of
+the radius and use the implicit function theorem at each of the
+$2q$ simple angular roots. A $C^1$ wall chooses opposite rays and a
+fluid side. There are at most $2q$ choices. The trace multiplicity
+along the walk is at least $q$.
+
+Candidates making the same choice at the same first hit own a common
+wall patch, accessible from their joint exterior via the preceding
+path. The shared-wall lemma fixes a whole material component for
+that choice. This part of the cover has at most $CM$ entries.
+
+\textbf{A candidate missed by the walk.}
+A full collar of the circle now lies in the fluid and is reached by
+the segment. Glue the candidate's first field inside the circle to
+the continued field outside it. The fields agree on the collar.
+This removes every exterior component at once. What remains is a union
+of whole components with connected exterior. Indeed the old exterior
+was connected, and each removed component joins it across its wall.
+
+The remaining solid is nonempty. Otherwise the scattered wave would
+be entire and outgoing, hence zero. The original first pattern would
+be zero and the incident wave alone would have to vanish on a nonempty
+wall. Each remaining solid is therefore a genuine one-wave candidate
+inside the disk of radius $b$. It need not fit any other prescribed
+pattern.
+
+\newpage
+\section*{10. Completing the count}
+
+Apply the comparison tree to the distinct remaining solids inside the
+circle. Always take the child with fluid at the chosen patch, recording
+the common whole component of the discarded owners. At the last solid
+record any component. When there is no remaining solid this part is
+empty. Section 5 with $p=1$ bounds the number of records by
+$1+Cb^2\le CM$. Each recorded component is a whole component also in
+every original candidate that gave that solid. Together with the first
+hits this gives the asserted component cover.
+
+Group the original $p$-wave candidates by a chosen entry of the cover.
+Build a separate comparison tree inside each group, keeping the
+actual candidates at each split. Each tree has depth at most
+$h=\lfloor Cm^2/p\rfloor$ by Section 5. A decision to retain a wall
+fixes a new whole component of the terminal candidate. Its group's
+chosen component is shared from the start and cannot furnish a split.
+At most $s-1$ further components can be fixed.
+Padding the decision words with fluid choices gives at most
+$B(h,s-1)$ possibilities per group. This proves (1).
+
+For the more precise subtraction in (2), the counting argument in
+\emph{Counting candidates by their material components} works with
+any common upper bound on path length. A split on a cover component
+removes it from the fluid child's available cover. A split elsewhere
+still requires both children to have a cover component. The two
+Pascal recurrences give the stated bound. This concludes the proof.
+
+\textbf{What can be read from the data.}
+The two tests on the Fourier coefficients depend on the chosen center.
+For multiple patterns one may use the smallest $m$ and the smallest
+$M$ separately, since one controls depth and the other supplies a
+cover. For these two conclusions even the centers may differ.
+We have proved $m\le M\le\min(m^2,CA^2)$ for each single pattern
+at a center about which the reference fits. The radii in physical
+coordinates are the scaled radii divided by $k$.
+
+\textbf{Inputs and scope.}
+The proof uses the exposed-patch and shared-wall lemmas of the
+finite-list paper and the angular sign-domain estimates of Appendix A
+of \emph{How much can one plane wave hide?} The argument of
+Sections 3--4 is adapted from Ansh Desai's
+\emph{A radius bound from one prescribed incident wave}.
+Section 5 uses the disjoint-region comparison for several waves.
+Sections 7--8 adapt Jonathan Ma's slope-variation argument in
+\emph{A quadratic bound for all connected candidates}. The circle
+may pass through unknown material because the continued series is
+used until the first hit.
+
+The Lean component-cover theorems check the single-wave counting
+argument given a cover, including existence of a cover from a path.
+The quantitative Fourier estimates, complex continuation, planar
+construction of the smaller cover and multiple-wave depth estimate
+are paper arguments. No claim of optimality for the exponent in
+(1) is made.
+\end{document}

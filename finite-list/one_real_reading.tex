@@ -1,0 +1,208 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\FF}{F_D}
+\newcommand{\sphereunit}{S^{n-1}}
+\newcommand{\listF}{\mathcal L(P)}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries One real reading after the first far field}\\[4pt]
+{\large A sequence of settings fixed before either experiment}
+\end{center}
+
+Fix $n\ge2$ and $k>0$. Each obstacle $D$ is nonempty, bounded, open
+and sound-soft, with $C^2$ boundary and connected exterior. The material
+may be disconnected. Write $\FF(\omega,d)$ for the complex far field
+of the scattered wave for incidence $e^{ik x\cdot d}$. Measure the full
+pattern $P=\FF(\cdot,d_0)$ for one prescribed $d_0\in\sphereunit$.
+Write $\listF$ for the finite set of obstacles giving $P$.
+
+\textbf{The experiment in the plane.}
+Choose a starting receiver angle $\beta_0$ and a phase $\phi_0$.
+If $d_0$ has angle $\alpha_0$, prepare the following settings, in radians,
+before seeing $P$.
+\[
+ \boxed{\quad t_j=2^{-j},\qquad
+ \alpha_j=\alpha_0+t_j,\qquad
+ \beta_j=\beta_0+t_j^2,\qquad \phi_j=\phi_0+t_j^3.\quad}
+\]
+For the second wave at angle $\alpha_j$, read just
+$\Re(e^{-i\phi_j}\FF(\beta_j,\alpha_j))$, using angles for directions.
+After the first measurement one may choose the first index at which
+the candidates predict distinct real numbers. Only that index is used
+in the second experiment. This rule assumes access to the exact candidate
+list and its predictions.
+
+\textbf{Settings in any dimension.}
+Choose a unit $v\perp d_0$, and let $d(t)=d_0\cos t+v\sin t$.
+Fix an orthonormal frame starting at the desired receiver $\omega_0$.
+Let $R(a_2,\ldots,a_n)$ rotate $\omega_0$ successively through the angles
+$a_i$ in coordinate planes $(1,i)$, in increasing order.
+This periodic analytic map covers the sphere, as one sees by eliminating
+coordinates in reverse order. Set
+\[
+ \omega(t)=R(t^2,\ldots,t^n),\qquad \phi(t)=\phi_0+t^{n+1}.
+\]
+Consider either of the following real observables, chosen in advance.
+\begin{align*}
+ Q_D(t)&=\Re\!\left(e^{-i\phi(t)}\FF(\omega(t),d(t))\right),\\
+ I_D(t)&=\left|P(\omega(t))+e^{i\phi(t)}\FF(\omega(t),d(t))\right|^2 .
+\end{align*}
+The first uses a phase reference. The second measures scattered
+intensity with the original plane and the new plane sent together
+coherently at equal strength. It changes the illumination.
+
+\begin{theorem}\label{th:select}
+For every attainable $P$, either observable separately distinguishes
+all of $\listF$ for every sufficiently small $t>0$. In fact only finitely
+many settings $t$ in any compact interval can fail. Thus any prescribed
+sequence $t_j>0$ tending to zero works at every sufficiently late index.
+\end{theorem}
+
+With the second direction held fixed at $d_*$ instead, the same rule
+recovers the \emph{entire second pattern} from one real reading and $P$.
+It identifies precisely the classes in $\listF$ having identical
+second patterns. Two obstacles in the same class remain indistinguishable.
+Moving the receiver matters. At the fixed receiver $-d_0$, reciprocity
+gives $F_D(-d_0,d)=P(-d)$ for every candidate.
+
+\newpage
+\section*{Why the settings work}
+
+\begin{lemma}
+For any integer $b\ge1$ the curve $(t,t^2,\ldots,t^b)$, taken modulo
+$2\pi$ in each coordinate, is dense in the $b$-torus.
+\end{lemma}
+\begin{proof}
+Fix target angles $a_1,\ldots,a_b$. Start at $T=a_1+2\pi m$ with
+$m$ a large positive integer. For $r=2,\ldots,b$ in order, increase
+the current $t$ by the least amount making $t^r=a_r$ modulo $2\pi$.
+This increase is at most $2\pi/(rT^{r-1})$ by the mean value theorem.
+Throughout, $t=T+O(T^{-1})$. Each earlier power $t^q$, $q<r$, changes
+by $O(T^{q-r})$. All errors tend to zero as $m\to\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:select}]
+Use the finite-list theorem and the fixed-pair direction lemma.
+For two distinct candidates $D,H$, write
+$B(\omega,d)=F_D(\omega,d)-F_H(\omega,d)$. Only finitely many incident
+directions have $B(\cdot,d)=0$. The spectral argument restricts the
+total fields for those directions to a fixed bounded region of
+disagreement. They give independent Dirichlet eigenfunctions there
+at $k^2$. Independence follows by continuation to infinity and averaging
+along a ray on which the incident frequencies are distinct.
+
+The far field is jointly real analytic in both directions. For example,
+the incident traces are analytic as boundary data, the exterior
+Dirichlet solution operator is fixed and bounded on a bounded exterior
+collar, and the far-field integral on an enclosing sphere has analytic
+observation kernel. Thus a scalar difference vanishing at infinitely
+many settings in a compact interval vanishes for all real $t$.
+Density and continuity then give equality for every combination of
+incident angle on the chosen great circle, receiver and phase.
+Large $t$ is used only in this argument.
+
+For $Q$ the phases $0,\pi/2$ give $B=0$. For $I$ the first Fourier
+coefficient in phase gives $\overline{P(\omega)}B(\omega,d)=0$.
+The first pattern is nonzero on some open patch. Otherwise Rellich
+and continuation would leave the incident wave alone, which cannot
+vanish on a nonempty wall. Analyticity in $\omega$ now gives $B=0$
+everywhere. Either conclusion contradicts the fixed-pair lemma.
+Take the finite union over pairs. For fixed $d_*$ use the same proof
+only on pairs with $B(\cdot,d_*)\ne0$, dropping the first torus coordinate.
+\end{proof}
+
+\textbf{Precision for the changing incident direction $d(t)$.}
+For a nonsingleton list and either observable, let $\Delta(t)$ be the
+smallest absolute difference of two distinct candidates' predictions.
+There are $c,C>0$ and an integer $q\ge1$ depending on the list and
+the chosen settings such that
+\[
+                     c\,t^q\le\Delta(t)\le C\,t^q
+                     \qquad(0<t\ \text{sufficiently small}).
+\]
+Indeed all the differences vanish at $0$. Take the largest of their
+finite orders there and use the leading Taylor term of each.
+With $P$ exact, errors below $\Delta(t)/2$ permit nearest-value recovery.
+The small turns lose precision as $t$ decreases.
+At fixed $d_*$ take the minimum over distinct second-pattern classes,
+when there are at least two. The same argument allows $q=0$ if those
+classes are already separated at $t=0$.
+
+\newpage
+\section*{What changes if the menu must be finite?}
+
+The implications on this page use additional planar research drafts.
+They are separate from the proof on the preceding pages.
+
+\textbf{A finite menu with several possible waves.}
+Assume the construction in \emph{One complete pattern and arbitrary
+finite linear measurements of other patterns}. Fix any finite collection
+of extra incident directions and any finite collection of bounded linear
+functionals of their patterns. The construction gives two distinct
+planar obstacles with the same $P$ and identical values for the entire
+collection. Hence even a rule selecting among those settings after seeing
+$P$ fails on this pair. The same holds for any processing of the matched
+values, including the displayed intensities when the corresponding complex
+point samples are included. Take $0<t_j<1$ to keep the additional
+incidences distinct from $d_0$.
+
+Consequently no uniform finite prefix of the sequence suffices over
+unrestricted planar candidates, even though every fixed list has only
+finitely many failing indices. This inference concerns preset linear
+readings and their processing. It gives no lower bound for arbitrary
+nonlinear functionals of an entire pattern.
+
+\textbf{One fixed second direction in a fixed ball.}
+Assume instead the construction in \emph{Exponentially small
+second-pattern error with linearly many disks in one ball}. Fix
+$d_*\ne d_0$. It gives $R,a,c,C>0$ before any finite menu is specified.
+For each finite menu of bounded linear readings of the second pattern
+and every sufficiently large $N$, two obstacles $D,H\subset B_R$
+with at most $CN$ common disks satisfy
+\[
+  F_D(\cdot,d_0)=F_H(\cdot,d_0),\qquad
+  0<\|F_D(\cdot,d_*)-F_H(\cdot,d_*)\|_\infty\le e^{-cN},
+  \qquad \big||D|-|H|\big|\ge a .
+\]
+They agree on the whole menu. Thus a finite menu cannot always recover
+even the second pattern in this ball, while the fixed-direction version
+of Theorem~\ref{th:select} does so with one adaptively chosen index from
+the infinite sequence. The threshold in $N$ can depend on the menu.
+
+There is a direct noise consequence. Take the empty menu. For every
+$\epsilon>0$ choose $N$ with $e^{-cN}\le2\epsilon$. Even given the exact
+first pattern and the \emph{whole} second pattern with uniform error
+at most $\epsilon$, any estimator of area has worst-case absolute
+error at least $a/2$ on this class. Supply the midpoint of the two
+second patterns. It is compatible with both experiments and their
+areas differ by at least $a$. This permits growing component counts.
+
+\textbf{One setting for every first direction of a fixed obstacle.}
+Assume the draft \emph{Finitely many exceptional incident directions
+for each fixed planar obstacle}. Fix the obstacle and $k$, and specify
+the receiver and phase conventions for each $d_0$ in advance. Only
+finitely many $d_0$ have a nonsingleton list. The union of their finite
+exceptional sets on $[0,1]$ is finite. Every sufficiently small positive
+$t$ therefore works simultaneously for all $d_0$ of this obstacle.
+The cutoff can depend on the unknown obstacle.
+
+\smallskip
+\textbf{Relation to earlier arguments.}
+The finite-list manuscript chooses a receiver from the first list.
+The earlier note \emph{One extra scalar resolves a countable catalogue
+from one prescribed plane wave} allows a generic phase and receiver.
+The scanning-foci note uses a dense analytic track for translated
+Gaussian receivers.
+The additional point here is a single preassigned sequence converging
+to any starting settings, with only finitely many bad indices per list.
+\end{document}

@@ -19,6 +19,8 @@ The [forward uniqueness proof](lean/WaveForwardUniqueness.lean) identifies the f
 
 The [original tree-counting file](lean/finite_list_count.lean) is still independently runnable with just the Lean core library. Use `lean verification/lean/finite_list_count.lean` from the repository root.
 
+The [component refinement](lean/README.md#counting-by-material-components) includes the binomial bound and its correction for a small collection of shared components. Lean proves both in the original open $C^2$ class and the closed $C^{1,\mathrm{Dini}}$ class. The [frequency selection](lean/FiniteFrequencyWindows.lean) is conditional on spectral mass inequalities. The planar analytic bounds are documented separately in the [research ledger](../scratchpad/unconditional-round/349-component-covers.md).
+
 ## Interval bounds for the prescribed layouts
 
 Read [the computer-assisted proof](../counterexample/one_wave_certificate.pdf) alongside [the checker](one_wave/verify.py) and [the local estimates](one_wave/local_bounds.py). From the repository root, in an environment with Python 3.11 and `uv`, run

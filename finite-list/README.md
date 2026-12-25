@@ -20,6 +20,16 @@ Inclusion-minimal means no candidate is a proper subset of $H$. Other candidates
 
 **Example.** Three candidates require two disjoint bounded chambers in the field of **one** candidate. Pairwise comparisons alone could count overlapping regions in different fields. The point of the proof is to make the chambers coexist.
 
+## If candidates have few components
+
+Let $L_s$ count candidates with at most $s$ material components. A single inclusion-minimal match $H$ works for every cutoff $s$. Write $h=b(H)$. Then $L_s\le \sum_{i=0}^s\binom hi$. Suppose a collection of $g$ components covers this sublist, meaning each counted candidate has at least one of them as a **whole** component. The stronger bound is
+
+$$
+L_s\le \sum_{i=0}^s\binom hi-\binom{\max(0,h+1-g)}s.
+$$
+
+At $h=5$ there can be at most 16 candidates with one or two components. If two pieces cover them, the bound drops to 10. If one piece occurs in every candidate, it drops to 6. The [four-page proof](component_cover.tex) explains both the subtraction and the choice of cover. The [closed-solid theorem](../verification/lean/FiniteComponentCover.lean) and the [bounded open $C^2$ theorem](../verification/lean/FiniteComponentOpen.lean) are checked in Lean.
+
 ## Why the list must end
 
 1. **Find a common region.** All candidates share the [nonzero chamber accessible from infinity](../finite_list_short.tex#L303). Its compact complement $H_F$ contains every candidate and every bounded chamber. Here $H_F$ is a region determined by the data, whereas $H$ above is an actual candidate.
@@ -36,7 +46,10 @@ The [proposed counterexample](../counterexample/README.md) illustrates the first
 |---|---|
 | Only the measured pattern | [Volume and spectral bounds](../finite_list_short.tex#L225) |
 | Every counted planar candidate lies in the same disk of radius $R$ | [Planar packing](one_wave_packing.tex) gives growth $2^{\Theta((kR)^2)}$ for the maximum count. |
-| Only the true planar obstacle lies in that disk | [All planar rivals](one_wave_native.tex) bounds $\log_2 L$ by $C\max(1,kR)^{14/3}$, including rivals outside the disk. |
+| Only one planar match lies in a disk of radius $R$ | With $A=\max(1,kR)$ the [enclosure argument](one_wave_enclosure.tex) gives $\log_2 L\le CA^4$ and $L_s=O_s(A^{4s-2})$. It uses the [angular estimates](one_wave_native.tex) of the earlier $14/3$ bound. |
+| A fixed reference throughout $K\le k\le2K$, $KR\ge1$ | The [frequency argument](one_wave_frequency.tex) gives a quadratic bound on $\log_2 L$ away from narrow intervals about $O((KR)^2)$ auxiliary spectral frequencies. |
 | A common ball and rotationally invariant data in $n\geq 3$ | [Symmetric data](one_wave_axis.tex) gives a quadratic exponent without assuming symmetry of the candidates. |
 
-[Project overview](../README.md) · [Receiver experiments](../numerics/README.md#one-incident-wave-and-full-angular-coverage) · [Verification](../verification/README.md) · [Full results index](../scratchpad/results-index.md#finite-list-results)
+The [single-reading experiment](one_real_reading.tex) fixes a countable sequence of settings in advance. Given the exact first list, choose one setting at which the real predictions are distinct. Every sufficiently late index works for the given list. Its threshold need not be known, and the predicted gaps can shrink as the index increases.
+
+[Project overview](../README.md) · [Receiver experiments](../numerics/README.md#one-incident-wave-and-full-angular-coverage) · [Verification](../verification/README.md) · [Research ledger](../scratchpad/unconditional-round/349-component-covers.md) · [Full results index](../scratchpad/results-index.md#finite-list-results)

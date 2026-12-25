@@ -2,7 +2,7 @@
 
 **For the shortest test of nonuniqueness, read the [six-page planar proof](../../one_wave_pair.pdf) or [its LaTeX source](../../one_wave_pair.tex).** This proves existence of two different obstacles. The separate exact-count argument rules out further rivals for selected examples.
 
-**Only the true scatterer confined.** In the plane, for \(A=\max(1,kR)\), the hidden area times \(k^2\) plus the base-two logarithm of the full list is \(O(A^{14/3})\). No radius bound is assumed on rivals. [Proof and checks](348-native.md).
+**Only the true scatterer confined.** In the plane, for \(A=\max(1,kR)\), the hidden area times \(k^2\) plus the base-two logarithm of the full list is \(O(A^4)\). No radius bound is assumed on rivals. The [component and frequency ledger](349-component-covers.md) explains the improvement over the [earlier \(14/3\) estimate](348-native.md).
 
 **Optimal planar growth exponent.** When counting every candidate fitting a common disk of radius \(R\), the largest possible \(\log_2 L\) has order \((kR)^2\). One can realize exactly \(2^q\) unrestricted choices in any packing of \(q\) disks of radius \(12.781/k\). The shared material has many components. A separate choice of radii gives the perimeter and enclosure tradeoff. [Proof and numerical scope](346-packing.md).
 

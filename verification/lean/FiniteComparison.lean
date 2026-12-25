@@ -88,28 +88,39 @@ theorem Split.piece (s : Split r S q) (hr : Regular r)
 /-- The owner branch has the original number of owners. Either removing
 the other branch alone opens more fluid, or all owners can be modified at
 one common component, exposing the splitting point itself. -/
-theorem Split.owner_step (s : Split r S q) (hr : Regular r) :
-    ∃ T, Step r S T ∧ T.card = (owners S q).card := by
+theorem Split.owner_replacement (s : Split r S q) (hr : Regular r) (hd : D ∈ owners S q) :
+    ∃ J, Step r S ((owners S q).image (replace (connectedComponentIn D q) J)) ∧
+      ((owners S q).image (replace (connectedComponentIn D q) J)).card = (owners S q).card := by
   have sv := s.valid
   have ow : owners S q ⊆ S := Finset.filter_subset _ _
   have hov : ∀ D ∈ owners S q, D ∈ r.fiber := fun D hd => sv D (ow hd)
-  have incl := sea_anti r.anchor ow
-  by_cases same : sea r.anchor S = sea r.anchor (owners S q)
-  case neg =>
-    refine ⟨owners S q,⟨hov, fun D hd => ⟨D,ow hd,Subset.rfl⟩,?_⟩,rfl⟩
-    by_contra hn
-    have ha := Data.far_sea sv r.remote
-    exact same (Subset.antisymm incl (no_cross sea_conn
-      (sea_open _ (Data.closed_family sv)) ⟨_,incl ha,ha⟩
-      (fun x hx hx' => hn ⟨x,hx,hx'⟩)))
-  obtain ⟨D,hd⟩ := s.wall
-  obtain ⟨J,hj⟩ := s.gap
   let B := connectedComponentIn D q
   have allB : ∀ K ∈ owners S q, connectedComponentIn K q = B :=
     fun _ hk => s.piece hr hk hd
   have subB (K : Set X) (hk : K ∈ owners S q) : B ⊆ K := by
     rw [← allB K hk]
     exact connectedComponentIn_subset K q
+  have incl := sea_anti r.anchor ow
+  by_cases same : sea r.anchor S = sea r.anchor (owners S q)
+  case neg =>
+    -- Retaining the owners already opens fluid. Installing B itself
+    -- leaves every owner untouched.
+    have ident : ∀ K ∈ owners S q, replace B B K = id K := by
+      intro K hk
+      refine Subset.antisymm (replace_sub (subB K hk)) ?_
+      intro x hx
+      by_cases hb : x ∈ B
+      · exact Or.inr ⟨hb,hb⟩
+      · exact Or.inl ⟨hx,hb⟩
+    refine ⟨B,?_⟩
+    rw [Finset.image_congr ident, Finset.image_id]
+    refine ⟨⟨hov, fun D hd => ⟨D,ow hd,Subset.rfl⟩,?_⟩,rfl⟩
+    by_contra hn
+    have ha := Data.far_sea sv r.remote
+    exact same (Subset.antisymm incl (no_cross sea_conn
+      (sea_open _ (Data.closed_family sv)) ⟨_,incl ha,ha⟩
+      (fun x hx hx' => hn ⟨x,hx,hx'⟩)))
+  obtain ⟨J,hj⟩ := s.gap
   have hcl := frontier_subset_closure s.front
   have collar := outside_collar (fun K hk => hr.shape K (hov K hk)) hd
     (wall_of_owner (ow hd) (Data.field_spec (hov D hd)).closed hcl (mem_owners.mp hd).2)
@@ -129,7 +140,7 @@ theorem Split.owner_step (s : Split r S q) (hr : Regular r) :
       (allB K hk) (collar.trans (interior_mono (union_subset_union_right _ tail)))
   have inj : Set.InjOn (replace B J) ↑(owners S q) :=
     fun _ hx _ hy he => replace_inj (subB _ hx) (subB _ hy) he
-  refine ⟨(owners S q).image (replace B J), ?_,Finset.card_image_of_injOn inj⟩
+  refine ⟨J,?_,Finset.card_image_of_injOn inj⟩
   apply step_at _ _ s.front
   · intro T ht
     obtain ⟨K,hk,rfl⟩ := Finset.mem_image.mp ht
@@ -140,6 +151,12 @@ theorem Split.owner_step (s : Split r S q) (hr : Regular r) :
   · intro T ht
     obtain ⟨K,hk,rfl⟩ := Finset.mem_image.mp ht
     exact ⟨K,ow hk,replace_sub (subB K hk)⟩
+
+theorem Split.owner_step (s : Split r S q) (hr : Regular r) :
+    ∃ T, Step r S T ∧ T.card = (owners S q).card := by
+  obtain ⟨D,hd⟩ := s.wall
+  obtain ⟨J,ht,he⟩ := s.owner_replacement hr hd
+  exact ⟨_,ht,he⟩
 
 /-- Follow a larger branch. The size can drop by at most a factor of two. -/
 theorem binary_step (hr : Regular r) (hs : ∀ D ∈ S, D ∈ r.fiber) (hn : 1 < S.card) :
