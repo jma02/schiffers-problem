@@ -51,4 +51,25 @@ A small obstacle inside a much larger disk can leave order $A^2$ disjoint low-en
 
 ## H. Direction
 
-Determine whether one can charge only sign domains which contribute at the reporting circle, using more than their Rayleigh quotient. A route based purely on the distance to the inner spectrum has to handle exact resonance.
+The following refinement charges only sign domains contributing at the reporting circle. The next question is whether the lengths or locations of the contributing arcs can improve the worst case. The proof supplies no lower bound on arc length.
+
+## Addendum on the Robin test at the measured energy
+
+The [Robin cutoff](../../finite-list/robin_cutoff.tex) gives a second all-frequency estimate in the same setting. On the scaled fluid $S$ put
+
+$$
+ Q_\beta(w)=\int_S(|\nabla w|^2-|w|^2)+\beta\int_{\partial B_A}|w|^2.
+$$
+
+Take real $H^1(B_A)$ tests vanishing almost everywhere in the solid. Let $\mathcal R^\partial_\beta(1)$ count the largest collection of continuous nonnegative tests with disjoint positivity sets, strictly negative $Q_\beta$, and positive trace on an open rim arc for each test. Require each interior positivity set to be connected with first Dirichlet eigenvalue strictly above one. For absolute $b,h_0>0$ the cutoff is at most
+
+$$
+ C\min\left(A^2,\inf_{0<h\le h_0}\frac Ah
+ \big(1+\mathcal R^\partial_{b/h}(1)\big)\right).
+$$
+
+One may replace this packing by the mixed eigenvalue count strictly below one, with Dirichlet wall and positive Robin parameter $b/h$ at the outer circle. Disjoint tests have zero cross terms both in the volume and on the rim. In particular, a bounded count at $b/h_0$ yields a linear cutoff.
+
+Localize the positive comparison to the thin layer. A sign domain with large outer normal trace relative to its forcing must spend energy in the shell. Subtracting that energy leaves negative Robin form in the original fluid, even at the measured energy. Restrict to one component with negative form. If it had zero rim trace, testing the homogeneous equation there would give zero energy shift. Its positive solution gives the ground-state identity. Equality at Dirichlet ground energy one would force a Dirichlet ground state proportional to the solution, which has positive rim trace. Thus each charged component meets the extra packing conditions.
+
+An independent review checked localization of the trace, disjoint extensions, the strict ground energy and the thin-tube limit. An array of order $A$ round rooms at Dirichlet energy $1+1/A$ connected by thin tubes to a collar of width $1/A$ has a linear Robin estimate while the optimized Dirichlet packing estimate above is of quadratic order. Conversely a concentric annulus of width $\pi-1/A$ has zero Dirichlet packing at one but a quadratic optimized Robin expression. These are comparisons of the upper-bound expressions. Neither supplies a scattering lower bound. The Robin argument is a paper proof.

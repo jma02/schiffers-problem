@@ -51,6 +51,8 @@ An inclusion-minimal candidate has no strictly smaller candidate contained in it
 
 [FiniteReferenceCover.lean](FiniteReferenceCover.lean) proves `Wave.classical_reference_cover_on` and `Wave.open_reference_cover_on`. Given any chosen match $M$ in a subfamily, at most $b(M)$ whole components cover all members extending outside $M$. The labels come from that same subfamily and each has a point outside $M$.
 
+[FiniteLocalCover.lean](FiniteLocalCover.lean) proves `Wave.classical_local_reference_cover_on` and `Wave.open_local_reference_cover_on`. If all members of that subfamily lie inside a match $W$, its reference cover can be chosen with $g+b(W)\le b(M)$ labels and reserved chambers together. The declaration `Wave.classical_local_reference_cover_fields` permits choices of the fields fixed in advance.
+
 [FiniteUpperInsert.lean](FiniteUpperInsert.lean) and [FiniteUpperCount.lean](FiniteUpperCount.lean) count the members containing a fixed match $M$. The declarations `Wave.classical_upper_counts` and `Wave.open_upper_counts` give a simultaneous bound $(a+1)B(b,s-1)$ at every cutoff $s\ge1$, with $a+b\le b(M)$. The theorems `classical_upper_two` and `open_upper_two` give $\lfloor(b(M)+2)^2/4\rfloor$. These are physical statements in the same solution classes.
 
 ### Counting after the geometric reduction
@@ -60,7 +62,13 @@ The new bounds in [the paper on crossing walls](../../finite-list/component_prof
 - [Two pieces](FiniteTwoComponents.lean) proves a joint inequality for connected and two-piece counts. [Three pieces](FiniteThreeComponents.lean) gives a separate direct cubic estimate.
 - [A crossing](FiniteCountFree.lean), [a product of separated regions](FiniteCountProduct.lean) and [the comparison profiles](FiniteCountProfile.lean) treat all cutoffs at once. [Strict savings](FiniteCountStrict.lean) and [the general bounds](FiniteCountBounds.lean) give `FiniteList.ProfileBound.all_counts`.
 - [Cubic maximum](FiniteCountCubic.lean) and [pointwise maximum](FiniteProfileOptimum.lean) prove that `FiniteList.profileMax` is attained by some numerical profile at each cutoff, with exact formulas at cutoffs one, two and three. Attainment by physical obstacles is a separate question.
-- [Spectral packing](FiniteSpectralPacking.lean) checks finite interval selection given a bound on disjoint windows. The [fluid comparison](../../finite-list/fluid_spectrum.tex), [thin layer](../../finite-list/fluid_cutoff.tex) and [Fourier block estimates](../../finite-list/fourier_blocks.tex) are paper arguments.
+- [Spectral packing](FiniteSpectralPacking.lean) checks finite interval selection given a bound on disjoint windows. The [fluid comparison](../../finite-list/fluid_spectrum.tex), [thin layer](../../finite-list/fluid_cutoff.tex), [Robin estimate](../../finite-list/robin_cutoff.tex) and [Fourier block estimates](../../finite-list/fourier_blocks.tex) are paper arguments.
+
+The [square bound for two components](../../finite-list/two_component_square.tex) uses the namespace `Schiffer.DegreeGraph`.
+
+- [Graph encoding](FiniteDegreeGraph.lean) proves `edge_count_bound` for a triangle-free family of pairs admitting covers that avoid a distinguished edge. [Residual covers](FiniteDegreeCover.lean) and [degree drop](FiniteDegreeDrop.lean) prove `dense_degree_drop` when $T\ge8$ and $4Y>T^2$.
+- [Weighted induction](FiniteQuarter.lean) proves `Count.quarter` and `Count.optimized`. [Graph comparison](FiniteQuarterGraph.lean) proves `Count.graphCrossing`, using the graph conditions to derive the degree input at a crossing. The reduction from physical obstacles to these graphs, covers and geometric alternatives remains on paper.
+- Two weaker comparisons work with a degree bound held fixed through the descent. [Fixed degree](FiniteDegreeCounts.lean) gives a deficit from the crossing bound and [weighted profile](FiniteDegreeProfile.lean) gives `graph_profile_bound`. The square estimate uses the local graphs at each step.
 
 ### Geometric and analytic steps
 

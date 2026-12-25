@@ -60,4 +60,4 @@ All counts are upper bounds. Producing a numerical sequence that attains the max
 
 ## H. Next question
 
-The numerical bound treats the owner groups independently. A single component may occur in many different comparisons, and two components that meet cannot appear together in a candidate. Can these restrictions lower the two-piece coefficient below $1/3$?
+The numerical bound treats the owner groups independently. Tracking repeated whole components in a graph [lowers the two-piece coefficient to $1/4$](352-two-component-square.md). The formulas above describe the maximum of the earlier numerical comparison.

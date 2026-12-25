@@ -18,9 +18,9 @@ The [extra-wall theorem](verification/lean/ProblemOne.lean) connects the proofs.
 
 Once the first pattern is known, all but finitely many second directions distinguish its entire list. The exceptional directions can depend on that pattern. The general problem for **two directions fixed in advance** remains open here.
 
-For lists with few material components, start with the [two-component argument](finite-list/two_component_count.tex). Its first section gives a [Lean-checked bound](verification/lean/FiniteUpperCount.lean) for candidates containing any one specified match. The [general count](finite-list/component_profiles.tex) uses crossings of walls to improve the binomial estimate at every cutoff from two to one below the chamber budget. The [verification record](scratchpad/unconditional-round/350-component-profiles.md) separates the paper geometry from the checked counting results.
+**How many matches have at most two material components?** Let $h$ be the largest bounded chamber count among inclusion-minimal matches in the whole list. The [square bound](finite-list/two_component_square.tex) gives at most $\lfloor(h+2)^2/4\rfloor$ such matches. At $h=20$ this reduces the binomial estimate from 211 to 121. Several incomparable minimal matches are allowed. See the [other component cutoffs](finite-list/README.md#if-candidates-have-few-components) and the [verification record](scratchpad/unconditional-round/352-two-component-square.md).
 
-For planar experiments, see the [enclosure](finite-list/one_wave_enclosure.tex), [bound from the fluid inside one circle](finite-list/fluid_cutoff.tex), [exceptional frequencies](finite-list/fluid_spectrum.tex), and [one extra real reading](finite-list/one_real_reading.tex).
+For planar experiments, see the [enclosure](finite-list/one_wave_enclosure.tex), [bound from the fluid inside one circle](finite-list/fluid_cutoff.tex), [Robin test at the measured energy](finite-list/robin_cutoff.tex), [exceptional frequencies](finite-list/fluid_spectrum.tex), and [one extra real reading](finite-list/one_real_reading.tex).
 
 ## Machine-checked statements
 

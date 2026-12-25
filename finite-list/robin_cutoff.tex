@@ -1,0 +1,296 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Pck}{\mathcal P}
+\newcommand{\Rck}{\mathcal R}
+\newcommand{\Rrim}{\mathcal R^{\partial}}
+\newcommand{\dd}{\,\mathrm d}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries An angular cutoff from the Robin spectrum}\\[4pt]
+{\large Counting at the measured energy inside the reference circle}
+\end{center}
+
+Scale planar lengths by the wave number and center coordinates on the
+reference disk. Let $A\ge1$ and let $D\Subset B_A$ be a nonempty compact
+sound-soft solid equal to the closure of its interior, with connected
+exterior and one-sided $C^{1,\mathrm{Dini}}$ walls. The fluid is
+$S=B_A\setminus D$. On the form domain
+$X=\{w\in H^1(B_A):w=0\text{ a.e. on }D\}$ put
+\[
+ Q_\beta(w)=\int_S (|\nabla w|^2-|w|^2)\dd x
+                  +\beta\int_{\partial B_A}|w|^2\dd s .
+\]
+Let $n_\beta(1)$ count the eigenvalues strictly below one, with
+multiplicity, of the Laplacian with Dirichlet condition on the obstacle
+and $\partial_\nu w+\beta w=0$ on the outer circle. Its energy form
+shifted by one is $Q_\beta$. Let $\Rck_\beta(1)$ be the largest number
+of nonnegative members $w_i$ of $X$ with $w_iw_j=0$ a.e. for $i\ne j$
+and $Q_\beta(w_i)<0$. Then $\Rck_\beta(1)\le n_\beta(1)$ by min--max.
+Indeed $\nabla w_i=0$ almost everywhere on $\{w_i=0\}$, so the
+gradient cross terms vanish. The traces have disjoint positivity
+sets up to null sets, since taking the trace
+commutes with the minimum of two real $H^1$ functions.
+
+Define $\Rrim_\beta(1)$ by the same packing, with three additional
+conditions on each witness $w$. It is continuous on $\overline{B_A}$
+and positive on an open arc of $\partial B_A$. Its positivity set
+$W=\{x\in S:w(x)>0\}$ is connected. Its first Dirichlet eigenvalue
+$\lambda_1^D(W)$ is strictly above one, using $H^1_0(W)$ on all of
+its boundary, including the arc on $\partial B_A$. Thus
+$\Rrim_\beta(1)\le\Rck_\beta(1)\le n_\beta(1)$.
+
+For a unit plane wave write $b_n$ for its scattered coefficients in
+the basis $H^{(1)}_{|n|}(r)e^{in\theta}$ outside $B_A$. Let $m$ be
+the least integer $m\ge100$ such that, for all $j\ge1$,
+\[
+       |b_{\pm(m+j)}|\le e^{-m}(m/100)^j\frac{m!}{(m+j)!}.
+\]
+\begin{theorem}
+There are absolute constants $C,h_0,b>0$ such that
+\[
+ m\le C\min\!\left\{A^2,\,
+          \inf_{0<h\le h_0}\frac A h
+                   \big(1+\Rrim_{b/h}(1)\big)\right\}.
+\]
+The bound holds also with $\Rck_{b/h}(1)$ or $n_{b/h}(1)$.
+In particular a bounded mixed eigenvalue count at the fixed positive
+Robin parameter $b/h_0$ gives a linear cutoff. The estimate is uniform
+in the incident direction and in the clearance of $D$ from the circle.
+\end{theorem}
+
+\textbf{The trace of a single sign domain.}
+Choose $h_0\le1/16$, put $c=A+h$, and let $T=\{A<r<c\}$.
+Use the modified field $v$ from Section~1 of \cite{fluid} with circle
+$c$ and integer $N\ge C A/h$. Thus $v$ vanishes on $\partial D$ and
+$\partial B_c$, and $(-\Delta-1)v=g$ with $g$ supported in $T$, away
+from both its edges. Write $u,f$ for the real parts of $v,g$, or for
+their imaginary parts. On a sign domain $V$ of $u$ let $a=|u|$ on $V$,
+extended by zero to $B_c$. Set
+\[
+   L_V=\norm{\nabla a}_{L^2(T)},\qquad F_V=\norm{f}_{L^2(V)} .
+\]
+Denote by $Q_V^{\rm tr}$ the $L^2(\partial B_c,\dd s)$ norm of
+$\partial_r u$ restricted to its nonzero arcs adjacent to $V$.
+The absolute value and truncation argument of \cite[Sec.~3]{fluid}
+gives $a\in H^1_0(B_c)$ and the whole-disk distributional inequality
+$(-\Delta+1)a\le2a+\mathbf1_V|f|$.
+
+We claim, uniformly in $V$, that
+\begin{equation}\label{eq:tr}
+       Q_V^{\rm tr}\le C(h^{-1/2}L_V+\sqrt h\, F_V).
+\end{equation}
+Radial integration from $c$, using $c/A\le2$, gives
+\begin{equation}\label{eq:shell}
+      \norm{a}_{L^2(T)}\le Ch L_V,\qquad
+      \norm{a}_{L^2(\partial B_A)}^2\le Ch L_V^2 .
+\end{equation}
+Multiply the distributional inequality by a nonnegative smooth radial
+cutoff $\chi$ supported in $r>A+h/4$ and equal to one for $r>A+3h/4$.
+Its first and second derivatives cost $C/h$ and $C/h^2$. The product
+$\chi a$ is bounded above by the zero-Dirichlet solution $z$ of
+$(-\Delta+1)z=G$ on $B_c$, where
+\[
+     G=2\chi a+\chi\mathbf1_V|f|+|\Delta\chi|a
+                                     +2|\nabla\chi|\,|\nabla a|.
+\]
+This follows by weak comparison. All of $G$ lies in $T$ and
+\eqref{eq:shell} gives $\norm G_2\le F_V+C h^{-1} L_V$.
+The disk estimate in \cite[Sec.~2]{fluid} bounds $\norm{z(c-t)}_{L^2(c\,\dd\theta)}$
+by $Ct\sqrt h\,\norm G_2$ for $0<t<h/4$. At each nonzero point of
+$\partial_r u$ there is a unique adjacent sign domain since $u$ is
+smooth up to the circle and vanishes there. On the arcs adjacent to
+$V$, $a(c-t)/t$ tends pointwise to $|\partial_r u(c)|$. Fatou's
+lemma along radii on which the comparison holds proves \eqref{eq:tr}.
+No assumption on the shape of the internal nodal set is needed.
+
+\textbf{Charging the observed trace.}
+Call $V$ active when $Q_V^{\rm tr}>K\sqrt h\,F_V$ for an absolute
+constant $K$. By \eqref{eq:tr}, increasing $K$ gives
+$L_V>k_0 h F_V$ for any prescribed absolute $k_0$. Testing the
+equation with the signed restriction to $V$ yields
+\[
+  \int_{B_c}(|\nabla a|^2-a^2)\dd x
+          =\int_V f u\dd x\le Ch F_V L_V ,
+\]
+since $f$ is supported in $T$. After subtracting the shell energy,
+\eqref{eq:shell} gives
+\[
+ Q_{b/h}(a|_{B_A})
+       \le -(1-Ch^2-Cb)L_V^2+Ch F_V L_V <0
+\]
+for every active domain. Here first choose $h_0,b$ small, then $k_0$
+large. The restrictions belong to $X$ and are nonnegative and disjoint.
+
+\textbf{Selecting a component at the original circle.}
+On each connected component $W$ of $V\cap S$ take $w=a\mathbf1_W$
+in $B_A$. This is a continuous member of $X$, with
+$\nabla w=\mathbf1_W\nabla a$ almost everywhere. Indeed $a$ vanishes
+on the relative boundary of $W$ in $B_A$. One may first restrict
+$(a-\delta)_+$ to $W$, then let $\delta$ decrease to zero in $H^1$.
+At a point of $\partial B_A$ where $a>0$, a small interior half
+neighborhood lies in a single $W$ by continuity. Thus the components
+have disjoint positive traces, and at every other rim point all their
+traces vanish. Summing the volume and boundary terms separately gives
+$Q_{b/h}(a|_{B_A})=\sum_W Q_{b/h}(w)$. Choose one component with
+strictly negative form.
+
+If this $w$ had zero outer trace, it would be a Dirichlet test
+function on $S$. Testing the homogeneous equation there against
+$w$, with the sign of $u$ on $W$, would give $Q_0(w)=0$.
+Hence $w$ is positive on an open rim arc. Put $s=\pm u>0$ on $W$.
+Since $-\Delta s=s$, integration by parts gives the exact identity
+\begin{equation}\label{eq:ground}
+   \int_W (|\nabla\phi|^2-|\phi|^2)\dd x
+      =\int_W s^2|\nabla(\phi/s)|^2\dd x,
+      \qquad \phi\in C_c^\infty(W).
+\end{equation}
+It follows that $\lambda_1^D(W)\ge1$. If equality held, a nonzero
+Dirichlet minimizer would exist by compactness on the bounded set $W$.
+Approximate it in $H^1_0(W)$ in \eqref{eq:ground}. On every compact
+subset of $W$, $s$ is bounded below, so the minimizer divided by $s$
+has zero gradient. Connectedness makes the minimizer a constant
+multiple of $s$. Its zero extension to $B_A$ has zero outer trace,
+whereas $s$ is positive on the rim arc. This proves
+$\lambda_1^D(W)>1$.
+
+One such component from each active domain gives disjoint witnesses
+for $\Rrim_{b/h}(1)$. For the inactive arcs, disjointness on the
+circle and in the fluid gives
+\[
+       \sum_{V\ {\rm inactive}}(Q_V^{\rm tr})^2
+             \le K^2h\sum_V F_V^2\le K^2h\norm g_2^2 .
+\]
+
+\textbf{From the trace to the cutoff.}
+Write $P=2\Rrim_{b/h}(1)$ and use
+$N=\lceil C_1(A/h)(1+P)\rceil$ with $C_1$ sufficiently large.
+Splitting the normal trace into active and inactive arcs leaves at
+most $P$ cyclic sign changes on the active part. In fact alternating
+marks on those arcs define a noncrossing partition by adjacent sign
+domain. The chord argument of \cite[Sec.~4]{fluid} bounds the number
+of marks by twice the number of active domains, including when
+inactive arcs separate two visits to the same domain. The trace is
+analytic near the circle. An identically vanishing quadrature trace
+contributes zero.
+
+In normalized angular measure the inactive part has norm at most
+$C\sqrt{h/A}\,\norm g_2$. The first $2N+1$ Fourier coefficients of
+the full normal trace vanish by the Wronskian computation in
+\cite[Sec.~1]{fluid}. The block estimate \cite{blocks}, applied to
+each quadrature, now bounds the $\ell^2$ norm of the complex trace
+coefficients in $jN<|n|\le(j+1)N$ by
+$C(C(j+1))^P\sqrt{h/A}\,\norm g_2$ for $j\ge1$.
+The high-mode forcing estimate of \cite[Sec.~5]{fluid} consequently
+has squared norm bounded by
+\[
+ C\norm g_2^2\sum_{j\ge1}(C(j+1))^{2P}e^{-2\kappa jNh/A}
+                         \le \tfrac14\norm g_2^2 .
+\]
+The low modes and the resulting factorial tail are precisely those
+of \cite[Sec.~6]{fluid}, which gives a passing cutoff at $dN$ for an
+absolute integer $d$. The quadratic alternative is the universal
+angular estimate used in \cite[Sec.~1]{fluid}.
+
+\textbf{Near-critical rooms and small clearance.}
+For arbitrarily large $A$, put $\lfloor c_1 A\rfloor$ disjoint round
+rooms along a diameter of $B_{A/2}$ at fixed spacing.
+Choose the radius to give each room first Dirichlet eigenvalue
+$1+1/A$. Include an outer fluid collar of
+width $1/A$. Join the rooms to one another and to the collar by thin
+tubes along the diameter, and fill the remaining region with solid.
+At each fixed $A$ the tube width can be chosen so small that the
+mixed first eigenvalue of the fluid is greater than one even with
+Neumann condition on the outer circle.
+
+To see this, let the width tend to zero, keeping the disks and collar.
+Round the junctions smoothly inside neighborhoods shrinking to the
+junctions. The fluid contains the original open disks and collar and
+its excess over them is confined to shrinking neighborhoods of the
+line segments and junctions. The constructed solid has smooth
+one-sided walls and connected exterior. If mixed first eigenvalues
+were at most one along a sequence, the normalized functions extended
+by zero over the solid would be bounded in $H^1(B_A)$. A subsequence
+converges strongly in $L^2$ to a unit function supported, up to null
+sets, on the disks and collar. Its restrictions to the disks have
+zero Dirichlet trace, and its restriction to the collar has zero
+trace on the inner edge. Radial integration from that edge gives a
+first eigenvalue of at least $c_2 A^2$ for the collar with Neumann
+condition at the outer edge. The separated pieces thus all have
+bottom strictly above one for large $A$, contradicting weak lower
+semicontinuity of energy.
+
+The theorem gives $m\le CA$ by taking $h=h_0$. For comparison, in
+the Dirichlet packing expression of \cite{fluid}, $A/\eta\ge A^2$
+if $\eta\le1/A$. If $1/A<\eta\le1$, all the round rooms count in
+$\Pck(1+\eta)$, so $(A/\eta)(1+\Pck(1+\eta))\ge c A^2$.
+The two upper-bound expressions therefore have different orders on
+this family. The construction supplies no lower bound on its physical
+scattering cutoff.
+
+The unrestricted packing $\Rck_\beta(1)$ also counts tests supported
+in deep rooms with Dirichlet energy below one. The witnesses for
+$\Rrim_\beta(1)$ must each reach an open rim arc. There is no lower
+bound on the length of that arc in the proof.
+
+\textbf{Why a Dirichlet test at one does not follow.}
+Identity \eqref{eq:ground} gives a nonnegative cost for every
+Dirichlet test supported in a single charged component. A family
+of annuli shows that the two geometric counts can differ even after
+optimization in $h$.
+
+Take $S=\{r_0<r<A\}$ with width $L=\pi-A^{-1}$ and $r_0=A-L$.
+In a radial trial $w=v/\sqrt r$ with $v(r_0)=0$, the radial energy
+plus the outer Robin term, per unit angle, equals
+\[
+  \int_{r_0}^A\left(|v'|^2-\frac{|v|^2}{4r^2}\right)\dd r
+            +\left(\beta-\frac1{2A}\right)|v(A)|^2 .
+\]
+The mass per unit angle is $\int_{r_0}^A|v|^2\dd r$. With Dirichlet
+conditions at both edges, applying the interval Poincar\'e inequality
+on each radius and retaining the nonnegative angular energy gives
+\[
+      \lambda_1^D(S)\ge(\pi/L)^2-1/(4r_0^2)>1
+\]
+for large $A$. Thus the Dirichlet packing $\Pck(1)$ is zero.
+
+For $\beta=b/h$, choose $v(r)=\sin(k(r-r_0))$, where
+$kL+\arctan(kh/b)=\pi$. This is the positive first eigenfunction
+of the interval with Dirichlet inner and Robin outer condition, of
+eigenvalue $k^2$. The radial formula bounds the annular quotient
+above by $k^2$. Uniformly for $0<h\le h_0$ and large $A$,
+$1/2\le k\le2$ and $\arctan(kh/b)\ge c_3 h$. Thus
+$k^2\le1-c_4 h$ whenever $h\ge K/A$, for fixed positive constants
+$c_4,K$.
+
+Partition the annulus into $J=\lfloor 2\pi r_0\sqrt h/M\rfloor$
+equal sectors of angle $\omega=2\pi/J$, with $M$ a large fixed
+constant. On each sector multiply the radial trial by a positive
+sine vanishing on its two sides, and extend by zero. The added
+angular energy divided by the mass is at most
+$(\pi/(r_0\omega))^2\le\pi^2 h/M^2<c_4 h$. Every sector therefore
+provides a negative Robin test with connected positivity set and a
+positive rim arc. Its Dirichlet ground energy is above one by
+inclusion in $S$. For $K/A\le h\le h_0$, this proves
+$\Rrim_{b/h}(1)\ge J\ge c_5 A\sqrt h$ at large $A$. For smaller
+$h$ already $A/h>A^2/K$. In particular,
+\[
+    \inf_{0<h\le h_0}\frac A h(1+\Rrim_{b/h}(1))\ge c_6 A^2,
+    \qquad A(1+\Pck(1))=A .
+\]
+This separation concerns the variational bounds. It gives no lower
+bound on the scattering cutoff of the concentric obstacle.
+
+\begin{thebibliography}{2}
+\bibitem{fluid} \emph{How much fluid fits inside the reference circle?}
+Companion note, Sections 1--6.
+\bibitem{blocks} \emph{Extrapolating a block of Fourier moments}.
+Companion note, Theorem 1.
+\end{thebibliography}
+\end{document}

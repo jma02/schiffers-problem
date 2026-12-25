@@ -1,0 +1,597 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,tikz}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathcal F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\I}{\operatorname{int}}
+\newcommand{\R}{\mathbb R}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A square bound for two-component obstacles}\\[5pt]
+{\large Counting matches of one incident plane wave}
+\end{center}
+
+Fix $n\ge2$, $k>0$, $d\in S^{n-1}$ and the full complex far-field
+pattern of a sound-soft obstacle for $e^{ikx\cdot d}$. Write $\F$
+for the nonempty list of all matches. Use compact solids equal to
+the closure of their interiors, with connected exterior and one-sided
+$C^{1,\mathrm{Dini}}$ walls. Alternatively use closures of bounded
+open $C^2$ obstacles with connected exterior throughout.
+
+A \emph{chamber} of $M$ is a bounded connected component of
+$\{x\notin M:U_M(x)\ne0\}$, with $U_M$ the total field.
+Let $b(M)$ count these chambers and set
+\[
+ h=\max\{b(M):M\text{ is inclusion-minimal in }\F\}.
+\]
+Minimal means no smaller match lies inside $M$. Different minima
+may be incomparable. All of them enter the maximum, including those
+with more than two pieces. The one-wave finite-list theorem gives
+finiteness of $\F$ and of the chamber counts.
+
+\begin{theorem}\label{th:main}
+Let $L_1$ count connected matches, and let $L_2$ count all matches
+with one or two material components. Then
+\[
+    \boxed{\displaystyle L_2\le
+                  \left\lfloor\frac{(h+2)^2}{4}\right\rfloor .}
+\]
+More precisely, $L_1\le h+1$ and for every integer $w\ge0$,
+\begin{equation}\label{eq:weighted}
+            4(L_2+w L_1)\le(h+w+2)^2 .
+\end{equation}
+Thus if $2L_1\ge h+2$, taking $w=2L_1-h-2$ gives
+$L_2\le L_1(h+2-L_1)$.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Chamber budget $h$&2&5&10&20&50&100\\
+\midrule
+Binary comparison &4&16&56&211&1,276&5,051\\
+Counting crossings &4&12&39&142&852&3,369\\
+Theorem~\ref{th:main}&4&12&36&121&676&2,601\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The same square bound was previously available for candidates
+containing a fixed smaller match, using its own chamber count
+\cite[Sec.~1]{two}. Here we need no least match. The component
+cutoff limits the candidates being counted. There is no assumption
+on the number of pieces of the measured obstacle.
+
+\newpage
+\section*{1. Why count a connected obstacle more than once?}
+
+Suppose a comparison leaves a region in which we can choose any of
+several connected fillings. Farther out there are $w$ possible pieces
+that can each be added to any one such filling. Each connected choice
+now accounts for $w+1$ candidates, counting the choice by itself.
+A two-piece filling has no room for any of those additions.
+
+We will use this arithmetic even when there are no physical outside
+pieces. For a sublist with $x$ connected members and $y$ members in
+total, each having at most two pieces, make a simple graph.
+\begin{itemize}
+\item Each whole material component is one vertex, wherever it occurs.
+A two-piece candidate $P\cup Q$ is the edge $PQ$.
+\item Introduce $w+1$ auxiliary vertices $\delta_0,\ldots,\delta_w$.
+For a connected candidate $P$ draw $P\delta_j$ for every $j$.
+\end{itemize}
+The graph has exactly $Y=y+wx$ edges. It is rebuilt for each
+sublist and each integer $w\ge0$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.7cm,y=.93cm,
+  piece/.style={circle,draw=teal!70!black,fill=teal!9,minimum size=7mm},
+  auxv/.style={rectangle,rounded corners=1pt,draw=orange!80!black,
+              fill=orange!12,minimum size=6.5mm}]
+\node[piece] (A) at (0,1) {$A$};
+\node[piece] (B) at (0,-1) {$B$};
+\node[piece] (C) at (-1.15,1) {$C$};
+\node[piece] (D) at (-1.15,-1) {$D$};
+\foreach \i/\y in {0/1.2,1/0,2/-1.2}{
+ \node[auxv] (p\i) at (1.5,\y) {$\delta_\i$};
+ \draw[orange!75!black] (A)--(p\i) (B)--(p\i);}
+\draw[teal!75!black,thick] (A)--(C) (B)--(D);
+\node[anchor=west,align=left,font=\small] at (2.1,0)
+  {Four candidates\\$A,\ B,\ A\cup C,\ B\cup D$\\[3pt]
+   $w=2,\quad x=2,\quad y=4$\\[3pt]
+   Eight edges};
+\end{tikzpicture}
+
+\small A counting example. No scattering realization is assumed.
+\end{center}
+
+\textbf{Two restrictions work together.}
+At a crossing of $t$ walls there are $t$ groups of candidates that
+own one of the walls. Each group is incident to a single vertex.
+The remaining candidates have to pay for $2t-1$ chambers.
+To use that saving we must also control the sizes of the groups.
+
+The graph supplies that control. After picking any edge, we can
+hit all the other edges with a small set of vertices avoiding its
+two endpoints. If the graph were to violate the square bound, this
+property and the absence of triangles would force a smaller maximum
+degree. This is precisely when we need a better estimate for the
+owner groups. Section~6 combines the two inequalities.
+
+\newpage
+\section*{2. A local chamber budget}
+
+For a nonempty finite family let its \emph{filled union} $R$ be
+the complement of the unbounded component of the common exterior.
+This includes any fluid pockets cut off from infinity. The fields
+agree on the unbounded component by Rellich's lemma and continuation.
+For any match $M\subseteq R$, its field agrees there as well, and
+\[
+                 U_M=0\qquad\text{on }\partial R\setminus M.
+\]
+Indeed each frontier point has a wall owner. We only use the value
+of $U_M$ where it is defined or has its own zero trace.
+
+An integer $H$ is a budget for $R$ if \emph{every} globally minimal
+match inside $R$ has at most $H$ chambers in $\I R$. This includes
+minima below matches absent from the current family.
+The initial value $h$ is always sufficient. We recall three facts
+from the comparison argument in \cite{cover,two}.
+
+\textbf{Strict decrease.}
+If $R'$ is a strictly smaller filled union inside $R$, then
+$\I R\setminus R'$ contains a ball. For any match inside $R'$ its
+total field is nonzero somewhere in that ball by unique continuation.
+The chamber through that point cannot cross either zero frontier.
+Each step of a decreasing chain thus charges a distinct chamber for
+every minimum below the final enclosure. The witness can be chosen
+at the end.
+
+\textbf{A cover outside a reference.}
+Fix a match $M$ in a finite family inside $R$. A whole component
+label is a \emph{hit} on a candidate if it is one of the candidate's
+components. While some member extends outside $M$, there is an
+exposed frontier point outside $M$. Otherwise the common exterior
+is open and closed in the connected exterior of $M$. At a relatively
+open patch there, the owners share one whole component by the
+shared-wall lemma. Record it, discard its owners, and continue with
+$M$ still present. This is always a strict decrease. All recorded
+pieces extend outside $M$ and hit all rivals that extend outside
+$M$. The charged chambers of $M$ lie inside $R$.
+
+\textbf{Separated fillings.}
+Inside a matching solid $D$ the choices in different components $P$
+of $D$ can be combined independently. Near each $P$ use the field
+of a match inside $D$ realizing the choice there, and elsewhere
+use $U_D$. The neighborhoods can be disjoint. The fields agree on
+the overlaps outside $D$. A fluid point inside one neighborhood
+can follow the realizing exterior up to its first exit and then
+reach infinity in the exterior of $D$. The empty combination is
+impossible. It would give an entire incident-plus-outgoing field,
+forcing the incident plane wave to vanish on a nonempty matched wall.
+
+\newpage
+\section*{3. A cover avoiding a chosen candidate}
+
+\begin{lemma}\label{lem:avoid}
+Let the sublist of Section~1 be contained in a filled union $R$
+with budget $H$. Its graph is triangle-free. Given any edge, at
+most $H+w$ vertices suffice to hit every other edge while avoiding
+both endpoints of the chosen edge.
+\end{lemma}
+
+\begin{proof}
+A triangle of material vertices would give three pairwise disjoint
+solids and all three pair unions as matches. Their joint exterior
+is connected. One can detour around each separated solid along
+a connected exterior collar of its boundary. The common field on
+that exterior vanishes on every wall, so the full union is a match.
+Each piece can be omitted, and Section~2 then gives the impossible
+empty filling. A triangle through an auxiliary vertex would give
+a pair and both singleton matches, with the same contradiction.
+
+Let $D$ be the match of the chosen edge. Choose a global minimum
+$M\subseteq D$. Apply the exterior cover procedure of Section~2 at
+$D$. Its labels avoid all components of $D$. Its cost is at most
+the number of chambers of $M$ in $\I R\setminus D$ since each
+strict decrease retains $D$.
+
+\textbf{Inside a component $P$ of $D$.}
+Take all local fillings in $P$ arising from matches contained in $D$,
+even with many components. Keep $M$ fixed outside $P$ and realize
+each filling using the product in Section~2. Every resulting match
+other than $M$ extends outside $M$ by minimality. Apply the exterior
+cover procedure to this family at $M$. Its labels are in $P$, since
+off $P$ the choices coincide. Every charged chamber lies inside $P$.
+Indeed the largest member fills $P$ and equals $M$ elsewhere, so
+all newly revealed fluid is in $P$.
+
+If proper fillings exist, the full filling must be hit by $P$ itself.
+Remove this label. If $M\cap P$ is nonempty, use one of its components
+instead to hit that particular filling. We have now hit every proper
+nonempty filling without using $P$. If the empty filling is possible,
+minimality forces $M\cap P=\varnothing$, saving a label. A component
+with no proper filling needs no label.
+
+The interior and exterior charges are disjoint and total at most $H$.
+For a two-piece $D$, only literal one-piece subunions may still
+need a hit. If any occurs, one piece admits the empty filling.
+Spend its saving and the $w$ extra places on all $w+1$ auxiliary
+vertices. For a singleton $D$ use the $w$ auxiliary vertices other
+than its chosen endpoint. Discard any labels absent from the graph.
+\end{proof}
+
+\newpage
+\section*{4. If the graph has too many edges}
+
+The next two pages are pure graph theory. Write $N(v)$ for the
+neighbors of a vertex $v$. A vertex cover meets every edge.
+
+\begin{lemma}\label{lem:drop}
+Suppose a finite simple triangle-free graph has $Y$ edges and maximum
+degree $\Delta$. For each edge $xy$ suppose there is a vertex cover
+of size at most $T$ containing $N(x)\cup N(y)$. If $T\ge8$, then
+\[
+               4Y>T^2\quad\Longrightarrow\quad
+                               4(\Delta+1)\le3T .
+\]
+\end{lemma}
+
+Here $T=H+w+2$ will work. Indeed add both endpoints to the cover
+from Lemma~\ref{lem:avoid}. Every other neighbor of either endpoint
+was already required to hit the edge to that neighbor.
+
+\begin{proof}
+Assume $4Y>T^2$. Choose a vertex $x$ of maximum degree and put
+$U=N(x)$. This is an independent set of size $\Delta>0$.
+Write $S$ for the graph induced by all remaining vertices other than
+$x$, and $k_0=T-\Delta-1$. Each $y\in U$ supplies a cover at $xy$
+containing $U\cup\{x\}$. Removing these vertices leaves a cover
+$C_y$ of $S$ of size at most $k_0$ that contains
+$B_y=N(y)\cap S$. We identify $S$ with its vertex set when convenient.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.80cm,font=\small]
+\tikzset{pt/.style={circle,draw,fill=white,inner sep=1.7pt}}
+\draw[rounded corners,fill=teal!5,draw=teal!65!black] (1.4,-1.65) rectangle (2.6,1.65);
+\draw[rounded corners,fill=blue!4,draw=blue!45!black] (4,-1.65) rectangle (8,1.65);
+\draw[rounded corners,fill=orange!18,draw=orange!80!black] (4.3,-1.32) rectangle (5.7,1.32);
+\node at (2,1.97) {$U$};
+\node at (6,1.97) {$S$};
+\node[below] at (5,-1.6) {$C_y$};
+\foreach \a in {-1,0,1}{\draw (0,0)--(2,\a);\node[pt] at (2,\a) {};}
+\draw[very thick,teal!70!black] (2,0)--(5,.8) (2,0)--(5,0);
+\foreach \a/\b in {1/1,0/1,0/-1,-1/-1}{\draw (5,.8*\a)--(7,.85*\b);}
+\foreach \a in {-1,0,1}{\node[pt] at (5,.8*\a) {};}
+\foreach \b in {-1,1}{\node[pt] at (7,.85*\b) {};}
+\node[pt,label=left:$x$] at (0,0) {};
+\node[pt,label=below right:$y$] at (2,0) {};
+\end{tikzpicture}
+
+\small Every neighbor of $y$ in $S$ must lie in the indicated cover.
+\end{center}
+
+Let $K=\bigcap_{y\in U} C_y$, of size $r$. Every vertex outside $K$
+in $S$ is omitted by some $C_y$, so all its neighbors in $S\setminus K$
+lie in $C_y\setminus K$. The remaining graph thus has maximum degree
+and cover size at most $k_0-r$. Count first edges touching $K$,
+then edges touching $U$ and avoiding $K$, then those left in $S$.
+This gives
+\begin{equation}\label{eq:rough}
+ Y\le \Delta r+\Delta(k_0+1-r)+(k_0-r)^2
+     =\Delta(k_0+1)+(k_0-r)^2 .
+\end{equation}
+
+\newpage
+\textbf{The last $k_0$ edges.}
+For $k_0\ge2$ we claim the improvement
+\begin{equation}\label{eq:graph}
+        Y\le\Delta(k_0+1)+k_0(k_0-1).
+\end{equation}
+This follows from \eqref{eq:rough} for $r>0$. Take $r=0$, so every
+vertex of $S$ has degree at most $k_0$ within $S$. Write $e$ for
+the edge count of $S$ and put
+\[
+       \delta=\sum_{y\in U}(k_0-|B_y|),\qquad
+       Y=\Delta(k_0+1)+e-\delta .
+\]
+Only $e>k_0(k_0-1)$ needs consideration. Each cover $C_y$ then
+has exactly $k_0$ vertices, and at least one has degree $k_0$ in
+$S$. Otherwise the sum of degrees in that cover is too small.
+
+Choose such a vertex $a$. Some cover omits $a$, so it consists
+exactly of the $k_0$ neighbors of $a$ in $S$. It contains another
+vertex $b$ of degree $k_0$ there. Now $ab$ is an edge. For each
+$y\in U$ such that $B_y$ misses both $a$ and $b$, the cover $C_y$
+must use one of its $k_0-|B_y|$ extra places on this edge.
+Let $p$ be the number of such $y$. Triangle-freeness keeps the
+two neighborhoods disjoint. The cover assumption for $ab$ gives
+\[
+               2k_0+\Delta-p\le T,\qquad
+                         \delta\ge p\ge k_0-1 .
+\]
+
+If \eqref{eq:graph} failed, the bounds $e\le k_0^2$ and
+$\delta\ge k_0-1$ would force $e=k_0^2$, $\delta=k_0-1$.
+In this case every vertex in every $C_y$ has degree $k_0$ in $S$.
+The two neighborhoods of $a,b$ inside $S$ are disjoint covers of
+size $k_0$ each. Every edge must run between them, so all $k_0^2$
+pairs occur. Choose two disjoint edges there. Each misses the sets
+$B_y$ at least $k_0-1$ times. Each miss needs its own extra place,
+even for the same $y$, giving $\delta\ge2(k_0-1)$. This contradiction
+proves \eqref{eq:graph}.
+
+Finally, if $k_0=0,1$ then \eqref{eq:rough} gives $4Y\le T^2$
+for $T\ge8$. For $k_0\ge2$, a violation of the claimed degree bound
+means $\Delta\ge3k_0$ by integrality. But
+\[
+ T^2-4\big[\Delta(k_0+1)+k_0(k_0-1)\big]
+  =(\Delta-k_0-1)^2-4k_0(k_0-1)\ge1 .
+\]
+This contradicts $4Y>T^2$ and proves Lemma~\ref{lem:drop}.
+\end{proof}
+
+\newpage
+\section*{5. A crossing exposes several chambers at once}
+
+Consider any nonempty family of matches with at most two pieces.
+Use its own filled union $R$, with budget $H$. Write $x,y$ for the
+connected count and total count. We prove simultaneously
+\begin{equation}\label{eq:ind}
+             x\le H+1,\qquad
+             4(y+wx)\le(H+w+2)^2\quad(w=0,1,\ldots)
+\end{equation}
+by induction on $H$. The bounds hold also for the empty family.
+On restricting to a smaller filled union the budget can only decrease.
+
+Here we summarize the crossing costs from \cite[Secs.~2--4]{two}.
+The joint-frontier and equal-normal theorems of \cite{extended}
+give a local chart with fluid above the maximum of the owner
+graphs. At a point $p$ where $t\ge2$ different components meet
+this frontier, the slopes are distinct. Each member containing $p$
+owns just one of these components. Call the members missing $p$
+the free group and set $\epsilon=1$ if it is nonempty, zero otherwise.
+
+\textbf{An owner group.}
+To retain a specified owner, repeatedly discard a different extreme
+slope. A direction of strict linear advantage exposes that wall alone
+near $p$. Each discard strictly enlarges the common exterior.
+After $t-1$ steps take the owner side once more if the free group
+is present. If this last step stalls, the comparison lemma replaces
+the common piece $P$ in every retained member by $P\cap J$ using
+one discarded member $J$. The replacement is injective and makes
+the enlargement strict. The inserted pieces are common to the branch.
+At most one component in each member can still vary. The binary
+bound with one active component gives at most $H-t+2-\epsilon$
+original members in this group. At most one is connected.
+
+\textbf{The free group.}
+Its filled union $R'$ misses a small ball about $p$. This ball misses
+all the free members and meets the original unbounded exterior.
+For any global minimum $M\subseteq R'$, take the filled union of
+$M$ with one representative of each owner group, separately. In a
+smaller box each pair union is exactly its owner's material side.
+The fluid half of the owner's chart misses $M$, is connected and
+meets the original unbounded exterior.
+
+Each of the $t$ pair memberships is constant on a nonzero chamber
+of $M$. A section through the common vertical and a generic horizontal
+direction has $t$ distinct tangent lines. Their $2t$ sectors give
+different strict sign patterns which persist on open sets for the
+actual graphs. A nonzero point exists in each such set. Every pattern
+except the all-fluid one gives a distinct chamber of $M$ in
+$\I R\setminus R'$, by the two zero frontiers. Hence $R'$ has
+budget $H-2t+1$.
+
+\newpage
+\section*{6. Combining the crossing with the graph}
+
+A useful terminal case of \eqref{eq:ind} is
+\[
+        x\le t\le H+1,\qquad y\le t(H+2-t).
+\]
+Indeed put $T=H+w+2$ and $Y=y+wx$. Then $Y\le t(T-t)\le T^2/4$.
+This covers a crossing without a free group by Section~5.
+
+Now suppose the free group is present. It has counts $a,b$ and
+budget $n=H-2t+1$. The induction hypothesis gives
+\[
+          a\le n+1,\qquad 4B\le N^2,\qquad
+          B=b+wa,\quad N=n+w+2=T-2t+1.
+\]
+In particular $x\le a+t\le H+1$. The ordinary owner count gives
+\begin{equation}\label{eq:chambers}
+              Y\le B+t(T-t-1).
+\end{equation}
+Independently, in the graph of this very sublist at weight $w$,
+every edge outside the free group is incident to one of the $t$
+owner vertices. This includes every copy of a connected owner.
+Use the original walls for this count, before any replacement.
+Thus with $\Delta$ the current maximum degree,
+\begin{equation}\label{eq:degree}
+                         Y\le B+t\Delta .
+\end{equation}
+
+\textbf{If $T\le4t$}, \eqref{eq:chambers} gives
+\[
+  4Y\le (T-2t+1)^2+4t(T-t-1)=T^2+2T-8t+1\le T^2+1.
+\]
+\textbf{If $T>4t$}, assume $4Y>T^2$. In particular $T\ge8$.
+Lemmas~\ref{lem:avoid} and \ref{lem:drop} give $4\Delta\le3T-4$.
+Using \eqref{eq:degree} yields
+\[
+ \begin{aligned}
+   4Y&\le (T-2t+1)^2+t(3T-4)\\
+     &= T^2+(t-2)(4t-T)+1\le T^2+1 .
+ \end{aligned}
+\]
+Since a square is zero or one modulo four, $4Y\le T^2+1$ implies
+$4Y\le T^2$ in both cases. This proves the crossing step.
+
+The local budget matters here. Each free group is compared using
+its own graph and the smaller $n$. Keeping the initial graph and
+its initial degree cap throughout would lose this estimate.
+
+\newpage
+\section*{7. Restoring independent choices}
+
+If no frontier point has two distinct component owners, the
+filled union consists of separated whole components of the members
+\cite[Sec.~3]{two}. Indeed the component owner is locally constant
+on the frontier. Each connected frontier component is open and
+closed on its owner's wall and bounds the same solid. Thus $R$ is
+a match. Call its components carriers. We may count all matches in
+$R$ under the cutoff, increasing both counts. The product of
+Section~2 applies. A carrier is required if it admits no empty filling.
+At least one is required.
+
+Three or more required carriers leave no counted candidate. For
+two required carriers the choices form a complete $u$ by $v$ grid
+of connected fillings, with $u,v\ge1$. A distinguishing exposed
+patch fixes one whole connected choice in one carrier. Discard its
+row or column, retaining a complete smaller grid. Continuing to
+one cell charges $u+v-2$ chambers. Thus $u+v\le H+2$, and the
+terminal case of Section~6 applies with $t=u$ and $x=0$.
+
+\textbf{One required carrier $P$.}
+Let $t$ count all nonempty connected options in all other carriers.
+Each can be added separately to any match inside $P$. For every
+minimum $M\subseteq P$, compare $M$ and those $t$ single additions
+to it. Every exposed distinguishing patch removes exactly one
+addition while keeping $M$. The $t$ charges lie outside $P$.
+Indeed all points in $P\setminus M$ can already reach the common
+exterior along paths in the exterior of $M$ up to a first exit from
+a small isolating neighborhood of $P$. Thus $H-t$ is available
+inside $P$.
+
+The full $P$ is itself a connected match. Proper fillings miss
+$\partial P$ by the equal-normal and shared-wall lemmas at nested
+contact. If any proper fillings fit the cutoff, their filled union
+has budget $n=H-t-1$. Write $a,b$ for their counts. Then
+\[
+          x\le a+1,\qquad y\le b+1+t(a+1).
+\]
+Set $j=w+t$. We have $x\le H+1$ and $Y\le b+ja+j+1$.
+For $j\le n$, induction at weight $j$ gives
+$4Y\le(n+j+2)^2+4(j+1)\le(n+j+3)^2=T^2$.
+For $j>n$, use induction at weight $n$ and $a\le n+1$ to get
+$b+ja\le(n+1)(j+1)$. Now $Y\le(n+2)(j+1)\le T^2/4$.
+
+Without proper fillings under the cutoff, $x\le1$ and $y\le1+t$,
+a terminal case. This completes the induction, including $H=0$.
+Taking the entire sublist with one or two pieces proves
+Theorem~\ref{th:main}.
+
+\newpage
+\section*{8. Local use and limitations}
+
+\textbf{A fixed outside assembly.}
+The same bound applies inside a variable region with fixed material
+$Q$ separated from it. Count only the variable pieces. We specify
+the hypotheses because a connected choice inside one region need
+not be a match by itself in the original problem.
+
+Suppose the joint enclosure is $Q\cup R$, with the filled union
+taken separately in the variable region. Suppose every match inside
+the enclosure contains $Q$, and $Q$ alone is forbidden.
+The budget counts only chambers in $\I R$ for every global minimum
+inside $Q\cup R$. Then \eqref{eq:ind} holds for the variable fillings.
+
+Indeed all comparisons retain the fixed components. Outside each
+isolating neighborhood the common exterior connects to infinity,
+so changes of the filled union and all chamber charges occur in
+the variable region. In Lemma~\ref{lem:avoid} a triangle would now
+give the forbidden $Q$ by taking all the indicated variable
+fillings empty. For a chosen edge use a minimum under the corresponding
+assembly, which retains $Q$. The exterior procedure never selects a
+fixed component because it keeps that assembly.
+The same local product and cover argument works in each variable
+component. At a crossing no fixed component owns a variable wall.
+In Section~7 the one required carrier is compared with all other
+variable choices empty. The fixed assembly remains unchanged.
+This proves the local statement. When restricting to one carrier
+of a separated product, fixing minimal fillings in the others
+ensures that every smaller match retains them.
+
+\textbf{Two controls.}
+A complete bipartite graph with parts $u,v$ has $uv$ edges and
+admits covers as in Lemma~\ref{lem:drop} with $T=u+v$. A balanced
+grid reaches the square bound as a numerical comparison. This
+gives no physical realization for general $u,v$.
+
+Replace each vertex of a five-cycle by $r$ independent vertices
+and join consecutive groups completely. The two neighborhoods at
+each edge cover all edges with $T=4r$ vertices, yet $Y=5r^2>T^2/4$.
+Thus the graph restrictions without the crossing argument would
+be insufficient. Doubling just one vertex of a five-cycle gives
+$T=5$, $Y=7$, $\Delta=3$ and violates the conclusion of
+Lemma~\ref{lem:drop}. The small comparisons in Section~6 were
+handled directly for this reason.
+
+\textbf{When $L_1$ is large.}
+The weighted form of Theorem~\ref{th:main} gives
+$L_2-L_1\le L_1(h+1-L_1)$ if $2L_1\ge h+2$.
+In particular, if there are $h+1$ connected matches, there is no
+match with exactly two pieces. Candidates with more pieces are
+outside the scope of this conclusion.
+
+\newpage
+\section*{9. Verification record}
+
+\textbf{What is formalized.}
+The Lean development uses the following division of the argument.
+The basic one-wave theorem, component cover and reference cover
+are theorems about classical exterior solutions with uniform
+far-field expansion. They apply to the closed regular solids and
+to the original open $C^2$ obstacles. The localized subtraction
+of the exterior chamber count of a matching upper obstacle has
+also been checked for these solutions.
+
+The additional graph and counting theorems below are in the
+namespace \texttt{Schiffer.DegreeGraph}.
+\begin{itemize}\raggedright
+\item \texttt{critical\_edges} and \texttt{row\_deficits} give
+the two-edge argument on page 6. The theorem
+\texttt{dense\_degree\_drop} proves Lemma~\ref{lem:drop}.
+\item \texttt{Count.graphCrossing} derives the crossing condition
+from the weighted graphs, their covers and the set of owner
+vertices. The graph may change with the weight.
+\item \texttt{Count.quarter} proves \eqref{eq:ind} by induction
+from the terminal, crossing and separated alternatives.
+\texttt{Count.optimized} gives the large-connected-count improvement.
+\end{itemize}
+
+\textbf{What is proved on paper.}
+The construction of the graph from physical matches, the proof
+of Lemma~\ref{lem:avoid}, and the geometric derivation of these
+alternatives use the arguments in Sections 2, 3, 5 and 7. This
+includes localization at a fixed outside assembly. The numerical
+theorems in Lean assume the corresponding input data. A full
+formalization of the square bound for classical scattering fields
+would have to supply those data.
+
+\textbf{Independent finite tests.}
+The companion integer checks enumerate the 583 triangle-free graphs
+through eight vertices up to isomorphism, including the empty graph.
+They also evaluate the weighted recurrence through chamber budget 150.
+Weights above the current budget are bounded by the connected-count
+estimate as in Section~7. The finite tests exercise the arithmetic
+and the exceptional examples. They do not test the PDE realization
+of any of the graphs.
+
+\begin{thebibliography}{3}
+\bibitem{two} \emph{How many matches have one or two pieces?}
+The preceding comparison and the count above a fixed match.
+\bibitem{cover} \emph{Counting candidates by their material components}.
+The whole-component code and the exterior reference cover.
+\bibitem{extended} Extended one-wave finite-list manuscript,
+\emph{Geometry of the common exterior of a finite list}
+and the shared-wall and replacement lemmas.
+\end{thebibliography}
+\end{document}

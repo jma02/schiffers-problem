@@ -30,18 +30,32 @@ $$
 
 At $h=5$ the binary comparison gives 16 candidates with one or two components. If two pieces cover them, the bound drops to 10. If one piece occurs in every candidate, it drops to 6. The [proof](component_cover.tex) also shows that for any chosen match $M$, at most $b(M)$ whole components cover every rival that extends outside $M$. The [closed-solid theorem](../verification/lean/FiniteComponentCover.lean), [bounded open $C^2$ theorem](../verification/lean/FiniteComponentOpen.lean) and [reference cover](../verification/lean/FiniteReferenceCover.lean) are checked in Lean.
 
-### What crossing walls save
+### A square bound for one or two components
 
-Take $h$ to be the largest chamber count of an inclusion-minimal match in the full list. [Two-component count](two_component_count.tex) explains why two crossing walls can cost a third candidate three chambers. [All component cutoffs](component_profiles.tex) uses the same idea to bound every $L_s$ with a single sequence of comparisons.
+Now take $h$ to be the **largest** chamber count of an inclusion-minimal match in the full list. The [square bound](two_component_square.tex) gives
+
+$$
+ L_2\le\left\lfloor\frac{(h+2)^2}{4}\right\rfloor,\qquad
+ 4(L_2+wL_1)\le(h+w+2)^2\quad(w=0,1,\ldots).
+$$
+
+The second inequality lets us use the connected count as well. For example, if $h=20$ and $L_1=18$, the first inequality gives 121 and the second with $w=14$ gives 72. If $L_1=h+1$, no candidate has exactly two components. Larger candidates can still occur.
+
+The proof represents each two-piece match by an edge between its pieces. At a crossing, one component can account for a whole group of matches. Bounding the degrees in this graph controls how big those groups can be. The [proof record](../scratchpad/unconditional-round/352-two-component-square.md) explains the role of each geometric condition and which steps Lean checks.
+
+### What crossing walls save at other cutoffs
+
+The [first crossing argument](two_component_count.tex) explains why two crossing walls can cost a third candidate three chambers. [All component cutoffs](component_profiles.tex) uses the same idea to bound every $L_s$ with a single sequence of comparisons.
 
 | Budget $h=20$ | One piece | Up to two | Up to three | Up to four |
 |---|---:|---:|---:|---:|
 | Binary bound | 21 | 211 | 1,351 | 6,196 |
 | Crossing bound | 21 | 142 | 902 | 4,116 |
+| Crossing and degree bounds | 21 | 121 | — | — |
 
 These are upper bounds. The [integer calculator](../verification/check_profiles.py) evaluates the comparison and [Lean](../verification/lean/FiniteProfileOptimum.lean) proves its exact maximum at the first three cutoffs. The geometric reduction of the whole list is a paper proof.
 
-**When all counted candidates contain a fixed match $M$**, at most $\lfloor(b(M)+2)^2/4\rfloor$ of them have one or two components. This gives 121 at $b(M)=20$. It applies to the whole list whenever there is a least match. [Lean checks this theorem for the physical fields](../verification/lean/FiniteUpperCount.lean).
+For the sublist of candidates containing a specified match $M$, we can use $b(M)$ itself in place of $h$ in the unweighted square bound. [Lean checks this sublist theorem for the physical fields](../verification/lean/FiniteUpperCount.lean). Applying the full square bound requires no least match.
 
 ## Why the list must end
 
@@ -61,6 +75,7 @@ The [proposed counterexample](../counterexample/README.md) illustrates the first
 | Every counted planar candidate lies in the same disk of radius $R$ | [Planar packing](one_wave_packing.tex) gives growth $2^{\Theta((kR)^2)}$ for the maximum count. |
 | Only one planar match lies in a disk of radius $R$ | With $A=\max(1,kR)$ the [enclosure argument](one_wave_enclosure.tex) gives $\log_2 L\le CA^4$ and $L_s=O_s(A^{4s-2})$. It uses the [angular estimates](one_wave_native.tex) of the earlier $14/3$ bound. |
 | The fluid left in the reference disk has scaled area $V=k^2|B_R\setminus D|$, $kR\ge1$ | The [thin-layer argument](fluid_cutoff.tex) gives $\log_2 L\le C(kR)^2(1+V)^2$ at all frequencies using a [Fourier block estimate](fourier_blocks.tex). It can also use a count of disjoint low-energy regions. |
+| The fluid has bounded mixed eigenvalue count below the measured energy with a fixed scaled Robin parameter on the rim | The [Robin test](robin_cutoff.tex) gives a linear angular cutoff and hence $\log_2 L=O((kR)^2)$ for $kR\ge1$. It suffices to bound a packing of regions touching the rim. |
 | A fixed reference throughout $K\le k\le2K$, $KR\ge1$ | The [frequency argument](one_wave_frequency.tex) gives a quadratic bound on $\log_2 L$ outside narrow windows. The [fluid spectrum](fluid_spectrum.tex) bounds their number. The centers belong to a larger auxiliary domain. |
 | A common ball and rotationally invariant data in $n\geq 3$ | [Symmetric data](one_wave_axis.tex) gives a quadratic exponent without assuming symmetry of the candidates. |
 

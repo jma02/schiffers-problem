@@ -279,10 +279,17 @@ For example, if $b(M)=1$, every candidate extending outside $M$
 has the same entire protruding component. This conclusion allows
 additional pieces on either side of the reference wall.
 
-The Lean results \texttt{Wave.classical\_reference\_cover\_on}
-and \texttt{Wave.open\_reference\_cover\_on} in the namespace
-\texttt{Schiffer} prove the $b(M)$ bound in both classes.
-The subtraction of $b(W)$ is a paper argument. The reference-mark
-theorem in the extended manuscript also gives a construction using
-a spanning tree of the chambers.
+Lean checks both bounds in the namespace \texttt{Schiffer.Wave}.
+\begin{center}\small
+\begin{tabular}{ll}
+Cover cost & Theorems for closed and open obstacles\\
+\hline
+$g\le b(M)$ & \texttt{classical\_reference\_cover\_on}\\
+ & \texttt{open\_reference\_cover\_on}\\
+$g+b(W)\le b(M)$ & \texttt{classical\_local\_reference\_cover\_on}\\
+ & \texttt{open\_local\_reference\_cover\_on}
+\end{tabular}
+\end{center}
+The reference-mark theorem in the extended manuscript gives a
+construction using a spanning tree of the chambers.
 \end{document}

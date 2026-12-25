@@ -23,7 +23,9 @@ The [component refinement](lean/README.md#counting-by-material-components) inclu
 
 The [upper-family count](lean/FiniteUpperCount.lean) and [reference cover](lean/FiniteReferenceCover.lean) also apply directly to the specified classical solutions. For the [crossing estimates](../finite-list/component_profiles.tex), Lean verifies the integer arguments from the geometric alternatives. See the [precise boundary](../scratchpad/unconditional-round/350-component-profiles.md). The [spectral packing selection](lean/FiniteSpectralPacking.lean) assumes a finite bound for disjoint windows. The [planar ledger](../scratchpad/unconditional-round/351-fluid-bounds.md) describes the unformalized analytic work.
 
-To evaluate the numerical upper bound at $h=20$ and cutoff three, run `python3 verification/check_profiles.py --count 20 3`. The result is 902. Run `make check-profiles` to compare the recurrences and stopping rule through budget 400.
+The [local reference cover](lean/FiniteLocalCover.lean) subtracts the chamber count of an enclosing match in the classical statement. For the [two-component square bound](../finite-list/two_component_square.tex), Lean proves the [degree estimate](lean/FiniteDegreeDrop.lean) and [weighted induction](lean/FiniteQuarter.lean). Construction of the graphs and induction alternatives from scattering data remains on paper. See the [square bound ledger](../scratchpad/unconditional-round/352-two-component-square.md).
+
+To evaluate the crossing comparison at $h=20$ and cutoff three, run `python3 verification/check_profiles.py --count 20 3`. The result is 902. Run `make check-profiles` to compare the recurrences and stopping rule through budget 400, [enumerate triangle-free graphs](check_degree_graph.py) through eight vertices and test the weighted bound through budget 150.
 
 ## Interval bounds for the prescribed layouts
 
