@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\newtheorem{theorem}{Theorem}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\,d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries Extrapolating a block of Fourier moments}\\[4pt]
+{\large A bound in terms of the number of cyclic sign changes}
+\end{center}
+
+On $\T=\mathbb R/(2\pi\mathbb Z)$ use normalized measure
+$d\sigma=d\theta/(2\pi)$. For a finite measure $q$ write
+$\widehat q(j)=\int\e^{-\ii j\theta}\dd q(\theta)$.
+Say a real signed measure $\mu$ has at most $p$ cyclic sign changes
+if one can mark an even number $t\le p$ of switches around the
+circle so that its sign is constant on each intervening open arc,
+alternating at successive switches. The sign of an atom at a switch
+is unrestricted. Switches may coincide. For $t=0$ the measure
+has one sign on the entire circle.
+
+\begin{theorem}
+Let $q=\mu+\nu\,d\sigma$, where $\mu$ has at most $p$ cyclic sign
+changes and $\nu$ is real and in $L^2(d\sigma)$. Suppose
+$\widehat q(j)=0$ for $|j|\le N$, where $N\ge8(p+1)$ is an integer.
+There is an absolute constant $C$ such that, for every integer $m>N$,
+\[
+ \left(\sum_{j=m}^{m+\lfloor N/16\rfloor}|\widehat q(j)|^2\right)^{1/2}
+       \le C^{p+1}\left(\frac mN\right)^p\norm{\nu}_2 .
+\]
+The same inequality holds on the reflected block of negative indices.
+\end{theorem}
+
+The proof uses two polynomials with a factor for each switch.
+The first divides the high monomial into a low-frequency remainder
+and a multiple of a polynomial that vanishes at the switches.
+The second has the sign of $\mu$ and controls that multiple in
+absolute value. Neither step needs a lower bound on the distance
+between switches.
+
+\textbf{A bounded polynomial for one switch.}
+For integers $d\ge1$ let
+\[
+ K_d(x)=\frac1d\left|\sum_{k=0}^{d-1}\e^{\ii kx}\right|^2,
+ \qquad H_s(x)=\sin(x/2)\sum_{d=1,2,4,\ldots\,;\ d\le s}K_d(x).
+\]
+Here $s$ is a positive integer and the sum runs over powers of two.
+$H_s$ is antiperiodic under $x\mapsto x+2\pi$. Its sign away from
+$2\pi\mathbb Z$ is the sign of $\sin(x/2)$. For absolute constants,
+\[
+ |H_s(x)|\asymp \min(1,s\,\operatorname{dist}(x,2\pi\mathbb Z)),
+ \qquad |\e^{\ii sx}-1|\le C|H_s(x)|.
+ \tag{1}
+\]
+Indeed, put $\delta=\operatorname{dist}(x,2\pi\mathbb Z)\le\pi$.
+For $\delta>0$, the geometric sum gives
+$K_d(x)\le C\min(d,1/(d\delta^2))$. Summing the two geometric
+series on either side of $d=1/\delta$ bounds the sum by
+$C\min(s,1/\delta)$. If $\delta\le1$, use the largest dyadic
+$d\le\min(s,1/\delta)$. Then $d\delta\le1$ and $K_d(x)\ge c d$.
+For $\delta\ge1$ use $K_1=1$. Finally
+$|\sin(x/2)|\asymp\delta$ and both sides of (1) vanish at $\delta=0$.
+
+\newpage
+\textbf{Controlling the whole block.}
+Let $W=\lfloor N/16\rfloor$. By duality and reality of $q$, it suffices
+to bound $|\int z^m G\dd q|$ for $z=\e^{\ii\theta}$ and any polynomial
+$G(z)=\sum_{j=0}^W g_j z^j$ with $\norm{G}_2=1$.
+There is a nonnegative trigonometric polynomial $G_+\ge|G|$ of
+degree at most $2W+1$ and $\norm{G_+}_2\le3$. Indeed for $r=W+1$,
+$2K_{2r}-K_r$ has Fourier coefficient one on $|j|\le W$, hence
+reproduces $G$ by convolution. Taking absolute values gives the
+majorant $G_+=|G|*(2K_{2r}+K_r)$, of the claimed norm since each
+$K_d$ has integral one. All convolutions use $d\sigma$.
+
+Choose switches $\theta_1,\dots,\theta_t$ as above, lift them
+to real angles, and put $s=\lfloor N/(2(t+1))\rfloor\ge1$. Form
+\[
+ P(y)=\prod_{a=1}^t (y-\e^{\ii s\theta_a}),\qquad
+ B(\theta)=\pm\prod_{a=1}^t H_s(\theta-\theta_a).
+\]
+The even number of antiperiodic factors makes $B$ periodic.
+Its degree is at most $ts$, as each factor has half-integer
+frequencies of absolute value less than $s$. Choose the global sign
+so that $B\dd\mu=|B|\dd|\mu|$.
+Equation (1) gives $|P(z^s)|\le C^t |B|$ and
+$\norm B_\infty\le C^t$. These inequalities include atoms at
+switches and remain valid when roots of $P$ coincide.
+For $t=0$ use $P=1$ and $B=\pm1$. Since $ts+2W+1\le N$,
+the zero moments of $q$ give
+\[
+ \int |P(z^s)G|\dd|\mu|
+   \le C^t\int BG_+\dd\mu
+   =-C^t\int BG_+\nu\dd\sigma
+   \le 3 C^{2t}\norm\nu_2 .                                    \tag{2}
+\]
+
+Write $m=sL+u$ with $0\le u<s$. For $t>0$ divide
+$y^L=P(y)Q(y)+T(y)$ with $\deg T<t$. The sum of the absolute
+coefficients of $Q$ is at most $\binom Lt$. Indeed $Q$ is the
+polynomial part of $y^L/P(y)$ at infinity. The coefficient at
+degree $L-t-h$ has absolute value at most $\binom{h+t-1}{t-1}$,
+by multiplying $t$ geometric series with unit roots. Sum over
+$0\le h\le L-t$. Here $L\ge t$ since $m>N$. Also
+$s\ge N/(4(t+1))$, so
+\[
+ \norm{Q}_{L^\infty(\T)}\le\binom Lt
+       \le (\e L/t)^t\le (8\e m/N)^t .
+\]
+For $t=0$ use $Q=y^L$ and $T=0$. The test $z^uT(z^s)G$ has only
+modes from $0$ through $ts+W\le N$ and integrates to zero against $q$.
+The remaining term is $z^u Q(z^s)P(z^s)G$. Its integral against
+$\mu$ is bounded by (2) times $\norm Q_\infty$. Its integral
+against $\nu\,d\sigma$ is bounded by
+$2^t\norm Q_\infty\norm G_2\norm\nu_2$ since $|P(z^s)|\le2^t$.
+Together these give the theorem, using $t\le p$ and $m>N$.
+
+The quotient estimate uses only the number of roots and their unit
+modulus. In particular nearly coincident switches never produce
+division by a small difference between roots.
+
+\newpage
+\textbf{Exponential dependence near the first missing moment.}
+Take $m=N+1$ and let $R_p$ be the supremum of the ratio between the
+block norm in the theorem and $\norm\nu_2$ over all such examples
+with $N\ge8(p+1)$ and $\nu\ne0$. Already along even $p$ one has
+\[
+ \liminf_{\substack{p\to\infty\\p\ \mathrm{even}}} R_p^{1/p}
+     \ \ge\ \exp\big(\operatorname{arcosh}(17/16)\big)
+     =\frac{17+\sqrt{33}}{16}.
+ \tag{3}
+\]
+Thus the growth for a block of this width is exponential in $p$.
+Equation (3) gives a lower bound for the exponential base.
+
+To prove it, let $p=2a\ge2$ and let $T_p$ be the Chebyshev polynomial
+defined by $T_p(\cos\phi)=\cos(p\phi)$. Write
+$T_p(x)=S_a(x^2)$, with $S_a$ a real polynomial of degree $a$.
+For fixed $N$ and sufficiently small $\varepsilon>0$ consider
+the signed atomic measure whose Fourier coefficients are
+\[
+ \widehat\mu_\varepsilon(j)=
+ S_a\!\left(\frac{2-2\cos(\varepsilon j)}{\varepsilon^2N^2}\right).
+ \tag{4}
+\]
+The right side is a real even Laurent polynomial in
+$\e^{\ii\varepsilon j}$ of degree $a$. It therefore gives real
+weights on the $p+1$ consecutive sites
+$-a\varepsilon,\ldots,a\varepsilon$. The top power
+$(2-z-z^{-1})^a=(-1)^a z^{-a}(z-1)^{2a}$ has nonzero alternating
+coefficients. For fixed $N,p$ it dominates every coefficient in
+(4) as $\varepsilon\downarrow0$. Hence the signs alternate on those
+sites and the two ends have the same sign. Exactly $p$ cyclic
+switches suffice, and they can all lie in an arbitrarily short arc.
+
+Choose the real trigonometric polynomial $\nu_\varepsilon$ with
+coefficients $-\widehat\mu_\varepsilon(j)$ for $|j|\le N$ and zero
+otherwise. Then $q_\varepsilon=\mu_\varepsilon+
+\nu_\varepsilon\,d\sigma$ satisfies the moment conditions.
+At every fixed integer $j$, (4) tends to $T_p(j/N)$.
+On the low band the limit has magnitude at most one, so the
+limiting norm of $\nu_\varepsilon$ is at most $\sqrt{2N+1}$.
+On the high block the limiting coefficients are $T_p(j/N)$.
+
+Fix any $1<x_0<17/16$. For sufficiently large $N$, a fraction
+of at least $c(x_0)>0$ of $N$ integer indices in the high block
+have $j/N\ge x_0$. At each such index,
+$T_p(j/N)=\cosh(p\operatorname{arcosh}(j/N))\ge
+\frac12\exp(p\operatorname{arcosh}(x_0))$.
+First let $\varepsilon\downarrow0$ at fixed $p,N$, take $p$th
+roots of the ratio, then let even $p$ tend to infinity with
+$N\ge8(p+1)$. Sending $x_0$ up to $17/16$ gives (3).
+For a fixed even $p$, moving the block farther out instead grows
+the limiting ratio at least as a positive $p$-dependent constant
+times $(m/N)^p$, by the leading term of $T_p$. This also verifies
+the power of $m/N$ in the theorem.
+\end{document}

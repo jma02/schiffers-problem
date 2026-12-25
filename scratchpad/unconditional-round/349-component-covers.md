@@ -65,3 +65,5 @@ Only one reference is bounded in the quartic upper estimate. Closing the gap to 
 ## H. Next tests
 
 Try to charge several chambers at a crossing where a third candidate has no material. For the frequency theorem, test whether concentration can be transferred to the actual fluid inside the reference disk, uniformly even when gaps between components shrink. Both questions involve information discarded by the first counting proof.
+
+The [crossing and profile argument](350-component-profiles.md) and [two reference-fluid estimates](351-fluid-bounds.md) address these questions. The latter distinguishes the spectral counting domain from the placement of the exceptional centers.

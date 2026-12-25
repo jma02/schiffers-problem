@@ -18,7 +18,9 @@ The [extra-wall theorem](verification/lean/ProblemOne.lean) connects the proofs.
 
 Once the first pattern is known, all but finitely many second directions distinguish its entire list. The exceptional directions can depend on that pattern. The general problem for **two directions fixed in advance** remains open here.
 
-The [component count](finite-list/component_cover.tex) refines the list bound for candidates with few material components. Its [open-obstacle version](verification/lean/FiniteComponentOpen.lean) is checked in Lean. The [planar enclosure](finite-list/one_wave_enclosure.tex), [frequency estimates](finite-list/one_wave_frequency.tex), and [one real reading](finite-list/one_real_reading.tex) are companion proof drafts. The [research ledger](scratchpad/unconditional-round/349-component-covers.md) separates the checked statements from the analytic arguments.
+For lists with few material components, start with the [two-component argument](finite-list/two_component_count.tex). Its first section gives a [Lean-checked bound](verification/lean/FiniteUpperCount.lean) for candidates containing any one specified match. The [general count](finite-list/component_profiles.tex) uses crossings of walls to improve the binomial estimate at every cutoff from two to one below the chamber budget. The [verification record](scratchpad/unconditional-round/350-component-profiles.md) separates the paper geometry from the checked counting results.
+
+For planar experiments, see the [enclosure](finite-list/one_wave_enclosure.tex), [bound from the fluid inside one circle](finite-list/fluid_cutoff.tex), [exceptional frequencies](finite-list/fluid_spectrum.tex), and [one extra real reading](finite-list/one_real_reading.tex).
 
 ## Machine-checked statements
 

@@ -1,6 +1,6 @@
 # The two main manuscripts stay beside this file. Companion links in the
 # PDFs are relative, so each finished PDF belongs beside its TeX source.
-.PHONY: all counterexample finite-list walkthroughs supplements check-links check-lean
+.PHONY: all counterexample finite-list walkthroughs supplements check-links check-lean check-profiles
 
 all: counterexample finite-list
 counterexample: one_wave_pair.pdf
@@ -13,6 +13,9 @@ check-links:
 
 check-lean:
 	bash verification/check_lean.sh
+
+check-profiles:
+	python3 verification/check_profiles.py 400
 
 finite_list_short.pdf: $(wildcard numerics/finite_list_*.pdf)
 counterexample/one_wave_walkthrough.pdf: $(wildcard numerics/one_wave_*.pdf)

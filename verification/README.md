@@ -21,6 +21,10 @@ The [original tree-counting file](lean/finite_list_count.lean) is still independ
 
 The [component refinement](lean/README.md#counting-by-material-components) includes the binomial bound and its correction for a small collection of shared components. Lean proves both in the original open $C^2$ class and the closed $C^{1,\mathrm{Dini}}$ class. The [frequency selection](lean/FiniteFrequencyWindows.lean) is conditional on spectral mass inequalities. The planar analytic bounds are documented separately in the [research ledger](../scratchpad/unconditional-round/349-component-covers.md).
 
+The [upper-family count](lean/FiniteUpperCount.lean) and [reference cover](lean/FiniteReferenceCover.lean) also apply directly to the specified classical solutions. For the [crossing estimates](../finite-list/component_profiles.tex), Lean verifies the integer arguments from the geometric alternatives. See the [precise boundary](../scratchpad/unconditional-round/350-component-profiles.md). The [spectral packing selection](lean/FiniteSpectralPacking.lean) assumes a finite bound for disjoint windows. The [planar ledger](../scratchpad/unconditional-round/351-fluid-bounds.md) describes the unformalized analytic work.
+
+To evaluate the numerical upper bound at $h=20$ and cutoff three, run `python3 verification/check_profiles.py --count 20 3`. The result is 902. Run `make check-profiles` to compare the recurrences and stopping rule through budget 400.
+
 ## Interval bounds for the prescribed layouts
 
 Read [the computer-assisted proof](../counterexample/one_wave_certificate.pdf) alongside [the checker](one_wave/verify.py) and [the local estimates](one_wave/local_bounds.py). From the repository root, in an environment with Python 3.11 and `uv`, run

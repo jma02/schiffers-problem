@@ -1,0 +1,542 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathcal F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Int}{\operatorname{int}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries One comparison for every component cutoff}\\[4pt]
+{\large What the geometry of crossing walls saves in a finite list}
+\end{center}
+
+Fix $n\ge2$, $k>0$ and an incident plane wave $e^{ikx\cdot d}$,
+$|d|=1$. Let $\F$ be the nonempty list of sound-soft obstacles
+with a given full complex far field. Take nonempty compact solids
+equal to the closure of their interiors, with connected exterior
+and one-sided $C^{1,\mathrm{Dini}}$ walls. One may instead work
+throughout with closures of bounded open $C^2$ obstacles having
+connected exterior.
+
+A \emph{chamber} of $M$ is a bounded connected component of the
+nonzero set of the total field in its exterior. Put
+\[
+\begin{aligned}
+ h&=\max\{\#\text{ chambers of }M:M\text{ is inclusion-minimal in }\F\},\\
+ L_s&=\#\{D\in\F:D\text{ has at most }s\text{ material components}\},
+ &B(h,s)&=\sum_{i=0}^s\binom hi .
+\end{aligned}
+\]
+Inclusion-minimal means that no smaller matching solid lies inside
+$M$. The maximum runs over all such matches, even those with more
+than $s$ pieces. Finiteness follows from the one-wave theorem.
+
+\begin{theorem}\label{th:count}
+We have $L_1\le h+1$. For every $s\ge2$,
+\begin{equation}\label{eq:main}
+ \boxed{\quad 3L_s\le 3B(h,s)-\binom{h+1}s+4\binom h{s-2} .\quad}
+\end{equation}
+For $h\ge3$ we also have
+$L_s\le B(h,s)-\binom{h-3}{s-2}$.
+Thus the binary bound $B(h,s)$ improves strictly for every
+$2\le s<h$. For fixed $s\ge2$ the new leading term is
+$2h^s/(3s!)$. A sharper integer bound $F_s(h)$ is given below.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+$h=20$ & $s=1$ & $s=2$ & $s=3$ & $s=4$ & $s=5$\\
+\midrule
+Binary bound $B(h,s)$ &21&211&1,351&6,196&21,700\\
+Integer bound $F_s(h)$ &21&142&902&4,116&14,360\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The distinction between the budget and the list size matters.
+These numbers constrain the list once the chamber budget is known.
+They do not exhibit obstacles realizing any of the large counts.
+For the complete list with no component cutoff, the bound remains
+$2^h$.
+
+\newpage
+\section*{1. The integer bound}
+
+Set $B(h,-1)=0$. For $s\ge1$, put $b(j)=B(j,s-1)$. Imagine that
+there are $h$ chambers left to spend. The following two choices
+describe every upper bound we will need.
+\begin{itemize}
+\item \textbf{Stop with $t$ alternatives}, $1\le t\le h+1$.
+Each alternative fixes a component, leaving $h-t+1$ binary choices.
+The score is $t b(h-t+1)$.
+\item \textbf{Continue past $t$ walls}, $t\ge2$ and $2t-1\le h$.
+The alternatives owning a wall contribute at most $t b(h-t)$.
+Those missing the crossing can be compared with $h-2t+1$ chambers
+left.
+\end{itemize}
+A sequence of continuations ends with one stop. Call its cumulative
+counts, as the cutoff $s$ varies, a \emph{profile}. Set its value
+at zero to zero. The largest score at a given cutoff is
+\begin{equation}\label{eq:rec}
+ F_s(h)=\max\left\{
+ \begin{array}{ll}
+ t b(h-t+1)&(1\le t\le h+1),\\
+ t b(h-t)+F_s(h-2t+1)&(2\le t,\ 2t-1\le h).
+ \end{array}\right.
+\end{equation}
+Ignore an empty second row. This is a finite computation starting at
+$F_s(0)=1$.
+
+\begin{theorem}\label{th:profile}
+One profile of budget $h$ bounds $L_s$ simultaneously at every
+cutoff. Consequently $L_s\le F_s(h)$.
+\end{theorem}
+
+The maximum in \eqref{eq:rec} may choose different profiles for
+different $s$. In particular, equality in the numerical recurrence
+is weaker than constructing a family of obstacles attaining it.
+
+\textbf{Example.}
+For $s=3$ and $h=20$, an optimal sequence continues past two
+owners four times. The remaining budgets are $17,14,11,8$. It stops
+with three alternatives. Its score is
+\[
+ 2\big[b(18)+b(15)+b(12)+b(9)\big]+3 b(6)
+        =2(172+121+79+46)+3\cdot22=902.
+\]
+For $s=2$ the recurrence gives
+$\lfloor(h^2+h+7)/3\rfloor$ for $h\ge2$.
+The two-piece companion paper proves that formula directly and
+also gives a stronger result for a sublist above a fixed smaller match.
+
+\newpage
+\section*{2. Keeping a budget inside one region}
+
+For a finite subfamily its \emph{filled union} $R$ is the complement
+of the unbounded component of its common exterior. A matching
+$M\subseteq R$ has zero total field on $\partial R\setminus M$.
+Indeed its field agrees with the common one on the unbounded exterior
+and every frontier point has an owner. A proper decrease from $R$
+to another filled union $R'$ reveals at least one chamber inside
+$\Int R\setminus R'$ for \emph{every} matching $M\subseteq R'$.
+Choose a nonzero point in this open difference. Its nonzero
+component cannot cross either zero frontier.
+
+\textbf{The induction statement.}
+Allow a fixed assembly $Q$ separated from the variable region $P$.
+Compare a nonempty family of matches $Q\cup J$ with $J\subseteq P$,
+counting only the pieces of $J$. Assume that
+\begin{enumerate}
+\item every match inside $Q\cup P$ contains $Q$, and
+\item $Q$ alone is not a match.
+\end{enumerate}
+Thus even in a subfamily every variable filling uses a piece.
+The budget bounds the number of chambers in $\Int P$ for
+\emph{every} globally minimal match inside $Q\cup P$.
+We claim one profile with this budget bounds all the variable
+counts. At the root take $Q=\varnothing$, $P=R$ and budget $h$.
+
+The regions are obtained by working inside separated solids
+with connected common exterior. Filled unions are computed separately
+there. Indeed a path leaving one isolating neighborhood reaches
+the common outside before it can meet any other carrier. Conversely
+any path to infinity must first leave that neighborhood. Thus
+the filled union of the current family is $Q$ together with the
+filled union of its variable parts. A strict decrease, even one
+made by replacement, charges chambers entirely in the variable
+region. The assumptions persist on shrinking that region.
+
+\textbf{Separated regions.}
+When $R$ consists of separated whole components of the original
+members, call them carriers. One can combine all choices occurring
+in different carriers independently. Take a field realizing each
+choice near that carrier and the common field elsewhere. They agree
+on the exterior overlap by continuation. Exterior paths leave the
+carrier's isolating neighborhood in the realizing field's connected
+exterior and then continue in the exterior of $R$.
+If every variable carrier admitted an empty choice, the product
+would give the forbidden match $Q$. At the root the empty choice
+would give an entire incident-plus-outgoing solution, forcing
+the incident plane wave to vanish on a nonempty matched wall.
+
+Local minima in the different carriers can therefore be combined into
+a global minimum. Any smaller match would shrink at least one local
+choice. The field near each carrier depends only on its own filling,
+by the same gluing argument and forward uniqueness. The frontier is
+zero wherever it is free of material. Thus the separate maxima for
+the interior chamber counts are attained together, and their sum is
+at most the available budget.
+
+For a required carrier freeze minimal fillings in every other
+carrier and add them to $Q$. Any match in this smaller enclosure
+must keep the frozen fillings by their minimality. An empty choice
+in the required carrier is still impossible. This recovers both
+assumptions for the next comparison.
+
+\newpage
+\section*{3. Crossing and separation give the two operations}
+
+\textbf{At a crossing.}
+The joint-frontier theorem in the extended finite-list paper gives
+a chart in which the common exterior is above the maximum of the wall
+graphs. At a point with $t\ge2$ different component owners, the $t$
+outward normals are distinct and in a common open hemisphere.
+A member owns at most one of those components. There can also be
+a free group missing the point. Write $e=1$ if it exists and $e=0$
+otherwise.
+
+To reach any specified owner group discard other extreme slopes
+successively by taking the fluid side at a private exposed patch.
+If necessary take the last owner decision against the free group.
+This uses $t-1+e$ strict enlargements. A stalled last decision is
+opened by the same replacement in every owner. One original component
+has been fixed. All pieces inserted by replacement are common to the
+branch, so at most $s-1$ active components remain for each original
+member under cutoff $s$. The binary count thus gives
+\[
+               t B(h-t+1-e,s-1)
+\]
+for the union of the owner groups. Here and below $h$ denotes the
+budget at the current comparison.
+
+For the free group, any minimal witness under its filled union misses
+a ball about the crossing. In that ball the filled union of this
+witness with a representative of each owner has just that owner's
+material side. The corresponding $t$ membership indicators are
+constant on each nonzero component of the witness field. In a
+section through the common vertical and a generic horizontal
+direction, the $t$ distinct slopes give $2t$ strict sign patterns.
+All except the all-fluid pattern
+charge distinct bounded chambers in the open difference.
+The free branch has budget at most $h-2t+1$.
+This proves both crossing rules of \eqref{eq:rec}. Only the ordinary
+binary estimate is applied on the owner side, where no further
+variable component need be present.
+
+\textbf{In the absence of a crossing.}
+Every frontier point then belongs to one whole owner component
+locally. Finiteness and connectedness propagate this choice around
+each frontier component. Thus the filled union is a separated union
+of whole carriers, as on the preceding page.
+
+Choose one required carrier with budget $H$. The rest have total
+budget $r\le h-H$. For their choices with at most $j$ pieces, the
+ordinary active-component code gives at most $B(r,j)$ possibilities,
+including the empty choice if permitted. Indeed all genuine changes,
+and all replacements in that comparison, are confined to those
+carriers. Each strict enlargement charges a distinct chamber there.
+We now explain why these cumulative counts suffice.
+
+\newpage
+\section*{4. Two operations that preserve a profile bound}
+
+Let $c_s$ be the counts in the required carrier alone, so $c_0=0$.
+Adding one optional component changes the counts to
+\[
+            (Tc)_0=0,\qquad (Tc)_s=c_s+c_{s-1}\quad(s\ge1).
+\]
+By Pascal's identity, applying $T$ to a profile gives a profile
+of budget one larger. Keep the same numbers of owners at the same
+crossings and increase the terminal binary budget by one. Each
+earlier owner group then also has one additional binary choice.
+
+\textbf{Replacing all the other carriers by $r$ optional choices.}
+For each $i\ge1$ there are $c_i-c_{i-1}$ fillings in the required
+carrier having exactly $i$ pieces. At cutoff $s$ they can be
+paired with at most $B(r,s-i)$ choices in the rest. Thus
+\[
+ L_s\le\sum_{i=1}^s(c_i-c_{i-1})B(r,s-i)
+       =\sum_{j=0}^{s-1}\binom rj c_{s-j}=(T^rc)_s .
+\]
+The middle equality sums first over the number of additional pieces.
+The other carriers may themselves require material. We only used
+their cumulative upper bound. Since $T$ preserves inequalities, we
+may first bound $c$ by one profile and then apply $T^r$ to it.
+Extra unused budget is harmless by the same rule.
+
+\textbf{Removing the whole carrier.}
+The full required carrier is one connected choice, and every proper
+filling has positive clearance from its frontier by nested contact.
+If proper fillings exist, their filled union has budget at most
+$H-1$. Given a profile for them, add one to the terminal number of
+alternatives, keeping the terminal binary budget fixed. This increases
+the total budget by one and the count by at least one at every
+positive cutoff. Contributions from earlier owner groups can only
+increase. The result covers the whole carrier as well. If there
+are no proper fillings, one terminal choice suffices.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{th:profile}]
+Induct on the chamber budget. At a crossing use Section~3 and recurse
+only on the free group, whose budget is smaller. With no crossing,
+first remove the full required carrier and recurse on its proper
+fillings, if any. Their budget is strictly smaller even when $r=0$.
+Restore this one choice and then add the $r$ optional choices.
+The argument also treats budget zero, at which there can be neither
+a crossing nor a proper filling. All steps use the same profile
+for every cutoff.
+\end{proof}
+
+\newpage
+\section*{5. Two explicit savings}
+
+Write $V_s(h)$ for the right side of \eqref{eq:main} divided by three.
+The useful forms, for $s\ge2$, are
+\[
+ 3V_s(h)=2B(h,s)+B(h,s-2)+4\binom h{s-2},\qquad
+ 3V_2(h)=h^2+h+7.
+\]
+For $s\ge3$, $V_s(h+1)=V_s(h)+V_{s-1}(h)$.
+
+\textbf{Stopping.}
+Put $r=h-t+1$. At $s=2$ the desired inequality follows from
+\[
+ 4\big[h^2+h+7-3t(r+1)\big]=(2r-t-1)^2+3(t-3)^2 .
+\]
+For every $s\ge3$ and $r=0$ the count $t=h+1$ is bounded by
+both $B(h,s)$ and $B(h,s-2)$. Use induction on $r$, increasing
+the number of optional components one at a time. Pascal's identity
+for $V_s$ proves the claim at every $s\ge3$, using the direct
+calculation at $s=2$.
+
+\textbf{Continuing.}
+Let $n'=h-2t+1$ be the remaining budget.
+The successive differences of $B(\cdot,s-1)$ are nondecreasing,
+again by Pascal's identity. Pair equally spaced terms about
+the middle of the following sum to obtain
+\[
+ 2\big[B(h,s)-B(n',s)\big]
+    =2\sum_{i=n'}^{h-1} B(i,s-1)
+    \ge 2(2t-1)B(h-t,s-1)\ge3t B(h-t,s-1).
+\]
+The other two terms of $3V_s$ are nondecreasing. Thus the increase
+in $V_s$ pays for all the owners. This proves \eqref{eq:main}.
+
+\textbf{A saving even when $s$ is close to $h$.}
+For $m\ge0$ and $t\ge2$, two final Pascal expansions give
+\[
+ B(m+t,s)\ge B(m,s)+tB(m,s-1)+B(m+t-2,s-2).
+\]
+For a continuation set $m=h-t$. By induction on $h$ the free
+profile is bounded by $B(n',s)\le B(m,s)$. This pays for the
+owners, the free branch, and at least
+$\binom{h-3}{s-2}$ more. For a stop with $t\ge3$ use $m=r$ and
+$t-1$ in place of $t$, with $B(r,s)\ge B(r,s-1)$.
+For $t=1,2$ the savings are respectively $\binom hs$ and
+$\binom{h-1}s$. Both dominate $\binom{h-3}{s-2}$ by adjoining
+two fixed positions. This completes Theorem~\ref{th:count}.
+
+\newpage
+\section*{6. A shorter exact computation}
+
+For $s\ge2$ put $a=s-1$ and continue to write $b(n)=B(n,a)$.
+In \eqref{eq:rec} it suffices to keep three terms.
+\begin{equation}\label{eq:reduce}
+ F_s(h)=\max\{\,2b(h-1),\ 3b(h-2),\ 2b(h-2)+F_s(h-3)\,\}.
+\end{equation}
+Use only terms with nonnegative arguments and set $F_s(0)=1$.
+Here is a proof of the reduction. Denote a stop by $T_t$ and a
+continuation by $C_t$. Put $y=1+z$ and replace $b(n)$ by $y^n$
+in every score. The original score is the sum of the coefficients
+of $z^0,\ldots,z^a$. A polynomial difference with nonnegative
+coefficients can therefore only improve it. Increasing an initial
+budget multiplies the polynomial for an unchanged sequence by a
+power of $y$.
+
+At positive budget $T_2$ dominates $T_1$ by Pascal's identity.
+If $t=h+1\ge4$, $T_h$ gives $2h\ge h+1$ since $a\ge1$.
+For $4\le t\le h$, replace $T_t$ by $C_2T_{t-2}$. After removing
+$y^{h-t}$ the gain is $2y^{t-2}+t-2-ty$, whose constant coefficient
+vanishes and whose linear coefficient is $t-4$. All higher
+coefficients are nonnegative.
+
+Replace $C_t$, $t\ge4$, by $C_2C_{t-2}$. This leaves one extra
+unit of budget for the tail. After removing $y^{h-t-1}$ the direct
+gain is $2y^{t-1}+t-2-ty$, again nonnegative coefficient by
+coefficient. Iterate. Any terminal indices above three can be
+reduced first.
+
+Move the last $C_3$ past every later $C_2$ and then remove it at
+the terminal. The table lists the new score minus the old score,
+after dropping the common power of $y$.
+\[
+\begin{array}{ll}
+\toprule
+\text{Replacement}&\text{Remaining polynomial}\\
+\midrule
+ C_3 C_2\longrightarrow C_2 C_3&2y^5-3y^4+3y-2\\
+ C_3 T_2\longrightarrow C_2 T_3&2y^4-3y^3+3y-2\\
+ C_3 T_3\longrightarrow C_2 C_2 T_2&2y^5-3y^4+2y^2-1\\
+ C_3 T_1\ (h=5)\longrightarrow C_2 T_2&2y^3-3y^2+2y-1\\
+\bottomrule
+\end{array}
+\]
+Expanding $y=1+z$ gives only nonnegative coefficients in each row.
+The last row handles $T_1$ at remaining budget zero. Repeating
+leaves only the choices in \eqref{eq:reduce}. This reduction is
+for a fixed $s\ge2$. For $s=1$, $T_{h+1}$ gives $h+1$.
+
+\newpage
+\section*{7. Where to stop}
+
+At remaining budget $H\ge2$ write
+$T(H)=\max\{2b(H-1),3b(H-2)\}$, with $T(0)=1$, $T(1)=2$.
+For $H=3,4$ one can stop immediately by direct comparison.
+For $H\ge5$ use the rule
+\[
+ \boxed{\quad \text{Continue precisely while }
+                       T(H-3)> b(H-2).\quad}
+\]
+At each continuation add $2b(H-2)$ and decrease $H$ by three.
+At the end add $T(H)$.
+
+To verify it, put $r_j=b(j-1)/b(j)$ for $j\ge1$. These ratios
+are nondecreasing. Indeed
+\[
+ \frac1{r_{j+1}}=1+\frac{B(j,a-1)}{B(j,a)}.
+\]
+For $j\ge a$ divide $B(j,a)$ by $\binom ja$. Every ratio of a
+lower binomial coefficient to this top one is nonincreasing in $j$
+by the factorial formula. For $j<a$ the fraction on the right is one.
+
+If $2b(H-1)\ge3b(H-2)$ then $r_{H-1}\le2/3$, and the same stop
+wins at $H-3$. The ratio of one continuation followed by a stop to
+stopping immediately is
+$r_{H-1}(1+r_{H-2}r_{H-3})\le26/27$. Also
+$T(H-3)/b(H-2)\le8/9$. Otherwise the better immediate score is
+$3b(H-2)$ and one continuation improves it exactly under the
+displayed test. Since
+\[
+ \frac{T(H-3)}{b(H-2)}
+     =r_{H-2}r_{H-3}\max(2,3r_{H-4})
+\]
+is nondecreasing, a failed test cannot succeed at a smaller
+remaining budget. The score for $k$ continuations and a stop is
+$\sum_{i<k}2b(h-3i-2)+T(h-3k)$. Its next increment is positive
+exactly when the test succeeds at $H=h-3k$. Thus the first
+failure gives a global maximum, allowing a stop on ties.
+
+\textbf{The three-component cutoff.}
+For $s=3$, $b(j)=1+j(j+1)/2$. Substitution gives a strict
+continuation for $H\ge9$ and a tie at $H=8$.
+The values at $h=0,\ldots,8$ are
+$1,2,4,8,14,22,33,48,66$. For $h\ge9$ the increment over $h-3$
+is $h^2-3h+4$. It follows that for $h\ge5$,
+\[
+ F_3(h)=\frac{h^3+3h+c_{h\bmod3}}9,\qquad
+                  (c_0,c_1,c_2)=(63,68,58).
+\]
+The same expression is an upper bound for the four smaller positive
+budgets and for zero.
+
+\newpage
+\section*{8. How large is the improvement?}
+
+For fixed $s\ge2$ the stopping test succeeds for all sufficiently
+large $H$, since $r_j\to1$. Thus eventually
+$F_s(h)-F_s(h-3)=2B(h-2,s-1)$. Summing on any residue class
+modulo three gives
+\[
+                 F_s(h)=\frac{2h^s}{3s!}+O_s(h^{s-1}).
+\]
+In fact the ratio $F_s(h)/B(h,s)$ tends to $2/3$ whenever
+$2\le s=o(h)$. To see this, interpret a negative cutoff as zero
+and use
+\[
+ B(H,s)-B(H-3,s)=3B(H-2,s-1)+B(H-3,s-3).
+\]
+Continuing down to $H<3$ gives a lower bound on the maximum.
+The sum of the final error terms over these steps is at most
+$B(h,s-2)$ by Pascal telescoping. Conversely any stop contributes
+at most $3B(h,s-1)$. Both errors are negligible since
+$B(h,s-1)/B(h,s)\le s/(h-s+1)$ for $s\le h$, by termwise
+comparison.
+
+Suppose instead $s/h\to\alpha>0$ and put
+$p=1-\min(\alpha,1/2)$. The reduced maximum satisfies
+\[
+ \lim_{h\to\infty}\frac{F_s(h)}{B(h,s)}
+   =\max\left\{2(1-p),\quad 3p(1-p),\quad
+                                \frac{2p}{1+p+p^2}\right\}.
+\]
+Indeed $b(h-1)/b(h)$ is the probability that a specified position
+is absent from a uniformly chosen subset of size at most $s-1$.
+The relative size concentrates at $\min(\alpha,1/2)$.
+For $\alpha<1/2$ this follows by comparing consecutive binomial
+coefficients below the cutoff. For $\alpha\ge1/2$, terms outside
+any fixed neighborhood of the middle are exponentially smaller
+than a largest allowed term, by the same comparison over a fixed
+positive fraction of the indices. Hence for fixed $d$,
+$b(h-d)/b(h)\to p^d$. At cutoff $s$ the inclusion probability
+$b(h-1)/B(h,s)$ tends to $1-p$. Dividing by $b(h-1)/b(h)$ gives
+$b(h)/B(h,s)\to (1-p)/p$.
+
+For a prefix of $k$ continuations the limiting score divided by
+$b(h)$ is
+\[
+ (1-p^{3k})\,\frac{2p^2}{1-p^3}
+                 +p^{3k}\max(2p,3p^2).
+\]
+The tails are uniform because $b(h-d)/b(h)\le r_h^d$ and $p<1$.
+Taking the maximum therefore gives the larger of the two endpoints.
+All limits in this section concern the numerical upper bound.
+They give no lower bound on the size of a physical list.
+
+\newpage
+\section*{9. What is checked}
+
+The analytic and geometric assumptions are those of the two-piece
+paper. In particular the equal-normal result and the common
+epigraph theorem enter the crossing argument. A comparison may
+create several components in a single replacement. Its new components
+are all common to the entire branch. Charging the number of resulting
+pieces instead of the number still active would invalidate the owner
+estimate.
+
+\textbf{Lean.}
+The ordinary component code for physical candidates and the bound
+above a fixed matching solid have end-to-end proofs for the specified
+classical fields. The additional results in this paper have a
+different verification boundary. The reduction of actual obstacles to
+the local alternatives in Sections 2--4 is a paper proof. The Lean
+development checks the discrete implications of those alternatives.
+The following declarations are in \texttt{Schiffer.FiniteList}.
+\begin{itemize}\raggedright
+\item \texttt{slot\_product\_bound} proves the replacement of complementary
+carrier choices by optional binary choices from cumulative counts alone.
+\item \texttt{ProfileBound.terminal}, \texttt{ProfileBound.crossing},
+\texttt{ProfileBound.smooth} and \texttt{ProfileBound.product}
+give the four ways of constructing a single dominating profile.
+\item \texttt{ProfileBound.all\_counts} gives both inequalities
+of Theorem~\ref{th:count} at every cutoff $s=j+2$.
+\item \texttt{ProfileBound.le\_profileMax} and
+\texttt{profileMax\_attained} identify the maximum in
+\eqref{eq:rec}. The theorems \texttt{profileMax\_one},
+\texttt{profileMax\_two} and \texttt{profileMax\_three} evaluate it
+at the first three cutoffs, including the small budgets.
+\end{itemize}
+
+\textbf{Integer checks.}
+With argument 400 the Python calculation compares \eqref{eq:rec},
+\eqref{eq:reduce} and the stopping rule for $0\le h\le400$ and
+$2\le s\le402$. It tests both explicit savings where applicable,
+the exact two- and three-component formulas and saturation at
+$2^h$ for $s\ge h$. It checks the unreduced recurrence at $s=1$
+separately against $h+1$.
+
+\textbf{What could still improve.}
+For $s=2$ the abstract worst case repeatedly has exactly two
+owners and a free group. Each such comparison charges three
+chambers to the latter while letting each owner group use its own
+remaining binary budget. A stronger bound would follow from
+additional constraints on simultaneous realization of these
+choices by one far field. The present comparison counts the groups
+separately.
+\end{document}

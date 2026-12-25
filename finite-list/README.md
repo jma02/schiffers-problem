@@ -28,7 +28,20 @@ $$
 L_s\le \sum_{i=0}^s\binom hi-\binom{\max(0,h+1-g)}s.
 $$
 
-At $h=5$ there can be at most 16 candidates with one or two components. If two pieces cover them, the bound drops to 10. If one piece occurs in every candidate, it drops to 6. The [four-page proof](component_cover.tex) explains both the subtraction and the choice of cover. The [closed-solid theorem](../verification/lean/FiniteComponentCover.lean) and the [bounded open $C^2$ theorem](../verification/lean/FiniteComponentOpen.lean) are checked in Lean.
+At $h=5$ the binary comparison gives 16 candidates with one or two components. If two pieces cover them, the bound drops to 10. If one piece occurs in every candidate, it drops to 6. The [proof](component_cover.tex) also shows that for any chosen match $M$, at most $b(M)$ whole components cover every rival that extends outside $M$. The [closed-solid theorem](../verification/lean/FiniteComponentCover.lean), [bounded open $C^2$ theorem](../verification/lean/FiniteComponentOpen.lean) and [reference cover](../verification/lean/FiniteReferenceCover.lean) are checked in Lean.
+
+### What crossing walls save
+
+Take $h$ to be the largest chamber count of an inclusion-minimal match in the full list. [Two-component count](two_component_count.tex) explains why two crossing walls can cost a third candidate three chambers. [All component cutoffs](component_profiles.tex) uses the same idea to bound every $L_s$ with a single sequence of comparisons.
+
+| Budget $h=20$ | One piece | Up to two | Up to three | Up to four |
+|---|---:|---:|---:|---:|
+| Binary bound | 21 | 211 | 1,351 | 6,196 |
+| Crossing bound | 21 | 142 | 902 | 4,116 |
+
+These are upper bounds. The [integer calculator](../verification/check_profiles.py) evaluates the comparison and [Lean](../verification/lean/FiniteProfileOptimum.lean) proves its exact maximum at the first three cutoffs. The geometric reduction of the whole list is a paper proof.
+
+**When all counted candidates contain a fixed match $M$**, at most $\lfloor(b(M)+2)^2/4\rfloor$ of them have one or two components. This gives 121 at $b(M)=20$. It applies to the whole list whenever there is a least match. [Lean checks this theorem for the physical fields](../verification/lean/FiniteUpperCount.lean).
 
 ## Why the list must end
 
@@ -47,9 +60,10 @@ The [proposed counterexample](../counterexample/README.md) illustrates the first
 | Only the measured pattern | [Volume and spectral bounds](../finite_list_short.tex#L225) |
 | Every counted planar candidate lies in the same disk of radius $R$ | [Planar packing](one_wave_packing.tex) gives growth $2^{\Theta((kR)^2)}$ for the maximum count. |
 | Only one planar match lies in a disk of radius $R$ | With $A=\max(1,kR)$ the [enclosure argument](one_wave_enclosure.tex) gives $\log_2 L\le CA^4$ and $L_s=O_s(A^{4s-2})$. It uses the [angular estimates](one_wave_native.tex) of the earlier $14/3$ bound. |
-| A fixed reference throughout $K\le k\le2K$, $KR\ge1$ | The [frequency argument](one_wave_frequency.tex) gives a quadratic bound on $\log_2 L$ away from narrow intervals about $O((KR)^2)$ auxiliary spectral frequencies. |
+| The fluid left in the reference disk has scaled area $V=k^2|B_R\setminus D|$, $kR\ge1$ | The [thin-layer argument](fluid_cutoff.tex) gives $\log_2 L\le C(kR)^2(1+V)^2$ at all frequencies using a [Fourier block estimate](fourier_blocks.tex). It can also use a count of disjoint low-energy regions. |
+| A fixed reference throughout $K\le k\le2K$, $KR\ge1$ | The [frequency argument](one_wave_frequency.tex) gives a quadratic bound on $\log_2 L$ outside narrow windows. The [fluid spectrum](fluid_spectrum.tex) bounds their number. The centers belong to a larger auxiliary domain. |
 | A common ball and rotationally invariant data in $n\geq 3$ | [Symmetric data](one_wave_axis.tex) gives a quadratic exponent without assuming symmetry of the candidates. |
 
 The [single-reading experiment](one_real_reading.tex) fixes a countable sequence of settings in advance. Given the exact first list, choose one setting at which the real predictions are distinct. Every sufficiently late index works for the given list. Its threshold need not be known, and the predicted gaps can shrink as the index increases.
 
-[Project overview](../README.md) · [Receiver experiments](../numerics/README.md#one-incident-wave-and-full-angular-coverage) · [Verification](../verification/README.md) · [Research ledger](../scratchpad/unconditional-round/349-component-covers.md) · [Full results index](../scratchpad/results-index.md#finite-list-results)
+[Project overview](../README.md) · [Receiver experiments](../numerics/README.md#one-incident-wave-and-full-angular-coverage) · [Verification](../verification/README.md) · [Counting ledger](../scratchpad/unconditional-round/350-component-profiles.md) · [Planar ledger](../scratchpad/unconditional-round/351-fluid-bounds.md) · [Full results index](../scratchpad/results-index.md#finite-list-results)

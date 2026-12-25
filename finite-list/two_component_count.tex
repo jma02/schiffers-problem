@@ -1,0 +1,427 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{tikz}
+\usepackage{amsmath,amsthm,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathcal F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\R}{\mathbb R}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Int}{\operatorname{int}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries How many matches have one or two pieces?}\\[4pt]
+{\large Counting chambers where walls meet}
+\end{center}
+
+Fix $k>0$, $d\in S^{n-1}$, $n\ge2$, and a full complex far field for
+the incident plane wave $e^{ikx\cdot d}$. Let $\F$ be the nonempty
+list of matching sound-soft obstacles. Use compact solids equal to
+the closure of their interiors, with connected exterior and one-sided
+$C^{1,\mathrm{Dini}}$ walls. One may instead use closures of bounded
+open $C^2$ obstacles with connected exterior throughout.
+
+Write $U_D$ for the total field outside $D$. A \emph{chamber} of $D$
+is a bounded connected component of $\{x\notin D:U_D(x)\ne0\}$.
+Let $b(D)$ count these chambers and $c(D)$ count connected components
+of the material. The one-wave finite-list theorem makes both the
+list and the chamber counts finite. Set
+\[
+ h=\max\{b(M): M\text{ is inclusion-minimal in }\F\},\qquad
+ L_s=\#\{D\in\F:c(D)\le s\}.
+\]
+A minimal member has no strictly smaller match inside it. There can
+be several such members. The maximum uses the full list even when a
+minimal member has many pieces.
+
+\begin{theorem}\label{th:main}
+For the whole list,
+\[
+ \boxed{\quad L_2\le\min\left\{1+\frac{h(h+1)}2,\,
+                   \left\lfloor\frac{h^2+h+7}{3}\right\rfloor\right\}.\quad}
+\]
+For any fixed $M\in\F$, among just those candidates containing $M$,
+the count with at most two pieces is at most
+$\lfloor (b(M)+2)^2/4\rfloor$. If the list has a least member, this
+second estimate applies to the whole list.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Chamber budget & 1 & 2 & 3 & 5 & 10 & 20\\
+\midrule
+Binary comparison alone & 2 & 4 & 7 & 16 & 56 & 211\\
+Whole list, using crossings & 2 & 4 & 6 & 12 & 39 & 142\\
+Candidates containing one match & 2 & 4 & 6 & 12 & 36 & 121\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row uses $b(M)$ as its budget. These are upper bounds.
+At budget one the inequalities still allow a list of two.
+
+\textbf{Where the improvement comes from.}
+At an exposed crossing of two walls, candidates missing the crossing
+must leave room for \emph{three} different chambers. Two ordinary
+yes-or-no tests would only charge two. To keep this saving when
+separate components can be chosen independently, we count the
+connected candidates at the same time.
+
+\newpage
+\section*{1. When a common smaller match is known}
+
+This part has a short direct proof. Fix a member $M$ of the list and
+write $\U(M)=\{D\in\F:M\subseteq D\}$. Make a catalogue of every
+whole component $P$ of any $D\in\U(M)$ that has at least one point
+outside $M$. Call these the new components.
+
+\textbf{Test each new component by itself.}
+The solid $M\cup P$ is a match. Indeed $M\subseteq M\cup P\subseteq D$.
+Every component of $M$ that meets $P$ is contained in it. All others
+are separated from it. The material therefore has the required walls.
+Its exterior is connected. To see this, a point outside $M\cup P$
+but in another component of $D$ can follow a path in the exterior of
+$M$ until leaving a small isolating neighborhood of that component.
+At this exit it has reached the exterior of $D$ without meeting $P$.
+
+The fields $U_M$ and $U_D$ agree throughout the connected exterior of
+$D$. On $\partial P$ outside $M$, approach from this exterior to
+see that $U_M$ is zero. On the rest of $\partial(M\cup P)$ the
+Dirichlet condition for $M$ suffices. Restricting $U_M$ to the new
+exterior proves the assertion.
+
+\textbf{There are at most $b(M)$ new components.}
+Compare $M$ and all the individual tests $M\cup P$. They are distinct,
+since the component at a point of $(M\cup P)\setminus M$ recovers
+$P$. At a visible wall patch distinguishing some tests from others,
+$M$ is always on the fluid side. Every owner has the same entire
+component through the patch, by the shared-wall lemma. Thus exactly
+one test owns it. Remove that test and continue to $M$.
+Each removal enlarges the common exterior and reveals a different
+chamber of $M$, as recalled on the next page.
+
+\textbf{Encode each candidate.}
+Choose $x\in M$. Suppose $a$ new components contain $x$ and $b$ miss
+it. In any member of $\U(M)$ the component at $x$ is either its old
+component in $M$ or one of the $a$ new ones. All remaining new
+components come from the other $b$. Adjoining the recorded components
+to $M$ recovers the member, even if it inherited many other pieces.
+For every $s\ge1$ this proves
+\[
+ \#\{D\in\U(M):c(D)\le s\}\le(a+1)\sum_{j=0}^{s-1}\binom bj,
+ \qquad a+b\le b(M).
+\]
+At $s=2$ use $4(a+1)(b+1)\le(a+b+2)^2$. This part works even if
+$M$ itself has more than two components. When there is no least
+member we need the rest of the argument.
+
+\newpage
+\section*{2. The budget inside an enclosure}
+
+For a nonempty sublist $S$ let $O_S$ be the unbounded component of
+the common exterior. Its complement $R$ is the \emph{filled union}
+of the members of $S$. It includes any bounded fluid pockets cut off
+from infinity. The fields agree on $O_S$. At every point of
+$\partial R$ at least one member has a wall, so the common field has
+zero trace there. If $M\in\F$ is contained in $R$, its field agrees
+with this common field in $O_S$ by continuation from infinity.
+In particular $U_M=0$ on $\partial R\setminus M$. We use this
+statement only on the side where $U_M$ is defined.
+
+An integer $n_0$ is an available budget for $R$ if, for \emph{every}
+globally minimal $M\in\F$ contained in $R$, at most $n_0$ of its
+chambers are inside $\Int R$. At the start we can take $n_0=h$.
+This definition allows us to enlarge a sublist to all matches in
+$R$, or pass to a smaller match that was absent from the sublist.
+
+\textbf{Paying for a strict enlargement.}
+If a comparison changes $R$ to a smaller filled union $R'$, its new
+exterior contains a ball in $\Int R\setminus R'$. For any matching
+$M\subseteq R'$ choose a nonzero point of $U_M$ in that ball.
+Its chamber cannot cross either frontier, so it stays in that open
+difference. The same argument works for every such $M$ and for
+successive disjoint differences. In particular $n_0-1$ is available
+for $R'$. One need not identify the final $M$ beforehand.
+
+\textbf{The binary comparison used below.}
+We use the proof in \emph{Counting candidates by their material
+components}. A visible distinguishing patch splits the family into
+owners of one whole component $P$ and members leaving the patch
+in the fluid. Following the fluid members always enlarges the common
+exterior. If following the owners would leave it unchanged, replace
+$P$ in every owner by $P\cap J$ for one discarded fluid member $J$.
+The replacement lemma gives different matches contained in their
+respective parents and makes the enlargement strict.
+
+Count a component as active when some point in it is absent from
+another current member. An owner decision spends one active component.
+The inserted pieces are identical throughout the new branch. With at
+most $s$ active components per member and available budget $n_0$,
+binary comparison therefore gives at most
+$\sum_{j=0}^s\binom{n_0}j$ members. We will use the case $s=1$
+after fixing a whole component and the case $s=2$ for small budgets.
+In particular this proves the first term of Theorem~\ref{th:main}.
+
+\newpage
+\section*{3. A crossing with several owners}
+
+Start a comparison with any finite nonempty subfamily whose members
+have at most two components. Write $n_0$ for its available budget,
+$x$ for its connected count and $y$ for its size. We will prove by
+induction that some integer $m$ satisfies
+\begin{equation}\label{eq:invariant}
+  x\le m\le n_0+1,\qquad 4y\le 9+(4n_0+2)m-3m^2 .
+\end{equation}
+
+We use the joint-frontier theorem of the extended finite-list paper.
+At a frontier point all the exterior normals lie in an open hemisphere.
+In a common vertical direction the exterior is locally the region
+above the maximum of the wall graphs. Equal oriented normals at a
+contact there force the same entire component. These facts apply
+also at a zero of the normal derivative.
+
+\textbf{Finding the crossing.}
+Either every component of $R$ is a whole component of one of the
+original members, or there is a frontier point $p$ with at least two
+different component owners. Indeed if every point has just one
+component owner, finiteness makes that choice locally constant.
+Each connected frontier component is then an open and closed subset
+of its owner's wall. It is the whole wall and bounds the same filled
+component. Here we use the one-sided Lipschitz charts of $R$ and its
+connected exterior, which exclude a second boundary around a cavity.
+
+At a point of the second kind let $t\ge2$ be the number of distinct
+whole components through $p$. Put every member owning one of them
+into the corresponding group. A member lies in at most one such
+group. Those missing $p$ form the free group. Let $e=1$ if it is
+nonempty and $e=0$ otherwise.
+
+\textbf{An upper bound for each owner group.}
+To reach a prescribed owner, discard other groups one at a time.
+While at least two slopes remain, choose an unwanted extreme vertex
+of their convex hull. A horizontal direction of strict linear
+advantage gives that group a private exposed patch arbitrarily near
+$p$. Discard it by following the fluid branch. After $t-1$ such
+steps only the chosen owner group and possibly the free group remain.
+In the latter case take one last owner step, using the common
+replacement if necessary.
+
+Thus each owner group has used $t-1+e$ chambers. It has at most
+one active component per member left. Each group therefore has
+size at most $n_0-t+2-e$, and at most one of its original members
+is connected. The order of discards can depend on the group being
+bounded. Only the cardinalities of disjoint groups are added.
+
+\textbf{No free group.}
+Take $m=t$. Then $x\le t\le n_0+1$ and $y\le t(n_0+2-t)$.
+The slack in \eqref{eq:invariant} is at least $(t-3)^2$.
+\newpage
+\section*{4. What a candidate missing the crossing must reveal}
+
+Suppose that the free group is nonempty, and write $R'$ for its
+filled union. Every member of this group misses $p$. A small ball
+about $p$ misses them all and meets $O_S$. The entire ball is thus
+outside $R'$. Fix any globally minimal match $M\subseteq R'$.
+
+Choose one representative $D_i$ of each owning group. Let $J_i$
+be the filled union of $M$ and $D_i$. Near $p$, membership in $J_i$
+is exactly membership in $D_i$. Indeed the exterior half of the local
+chart of $D_i$ misses $M$, is connected and meets $O_S$. It therefore
+belongs to the unbounded common exterior of this pair.
+
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=.93cm,font=\small]
+\fill[teal!15] (-3,1.65)--(0,0)--(-3,-1.65)--cycle;
+\fill[orange!22] (3,1.65)--(0,0)--(3,-1.65)--cycle;
+\fill[blue!14] (-3,-1.65)--(0,0)--(3,-1.65)--cycle;
+\draw[teal!70!black,thick] (-3,1.65)--(3,-1.65);
+\draw[orange!80!black,thick] (3,1.65)--(-3,-1.65);
+\draw[gray!70] (-3,-1.65) rectangle (3,1.65);
+\fill (0,0) circle (1.5pt);
+\node[above=2pt] at (0,0) {$p$};
+\node[align=center] at (0,1.12) {$00$\\common exterior};
+\node[align=center] at (-2.1,0) {$10$\\first only};
+\node[align=center] at (2.1,0) {$01$\\second only};
+\node[align=center] at (0,-1.05) {$11$\\both};
+\end{tikzpicture}
+
+\begin{minipage}{.88\linewidth}\small
+A tangent section for two owners. The digits record membership in
+$J_1,J_2$. For a match missing this neighborhood, all three shaded
+sectors are fluid. The digits force three distinct bounded chambers.
+\end{minipage}
+\end{center}
+
+Membership in each $J_i$ is constant on a connected component of
+$\{U_M\ne0\}$ in the exterior of $M$. Crossing the frontier would
+require a zero. The $t$ distinct tangent planes give at least $2t$
+different strict sign patterns. Use the plane spanned by the common
+vertical and a generic horizontal direction. The slopes are distinct,
+and a small circle visits every sector of the $t$ tangent lines.
+Each strict pattern persists on an open set for the actual graphs.
+The field $U_M$ is nonzero somewhere in each such set by unique
+continuation. Every pattern except the all-fluid one gives a different
+chamber contained in $\Int R\setminus R'$. Neither frontier can be
+crossed. This charges $2t-1$ chambers for every such $M$.
+
+Apply induction to the free group with budget $n'=n_0-2t+1$ and
+counts $x',y'$, obtaining $m'$. Then
+\[
+ x\le x'+t,\qquad y\le y'+t(n_0-t+1).
+\]
+Take $m=m'+t$. We have $x\le m\le n_0+1$. Substituting into
+\eqref{eq:invariant}, the slack left by the inductive inequality is
+at least $(t-2)(t+2m')\ge0$.
+
+\newpage
+\section*{5. What happens when whole components are separated}
+
+It remains to treat the case where the filled union $R$ consists of
+whole components from the given list. It is itself an admissible
+match, using the common field on $O_S$. Call its finitely many
+separated components \emph{carriers}. We can count all matches inside
+$R$ to bound the original sublist.
+
+\textbf{Choices in different carriers are independent.}
+For each carrier $P$ record all sets $D\cap P$ that occur for matches
+$D\subseteq R$. Each is a union of whole pieces of $D$. Choose one
+option in each carrier. To construct the field, use the common field
+outside $R$, and near each carrier use the field of a member realizing
+the chosen option. They agree on the overlap outside $R$, and the
+carrier neighborhoods can be chosen disjoint. The new exterior is
+connected. For a fluid point in a carrier, follow a path in the
+realizing exterior to the first exit from its isolating neighborhood,
+and then continue through $O_S$. This proves the assertion.
+
+Call a carrier required if its options exclude the empty set.
+At least one is required. Otherwise we could take all options empty,
+giving a global incident-plus-outgoing solution. The scattered part
+would vanish by entire outgoing uniqueness. A nonempty matched wall
+would then have to be a zero of the incident plane, which is impossible.
+
+If three carriers are required there are no members with at most two
+components. With two required carriers, let $u,v$ count their connected
+options. All $uv$ combinations are possible, and nothing else fits the
+cutoff. We claim
+\[
+                    (u-1)+(v-1)\le n_0 .
+\]
+Indeed compare the grid of all combinations. A distinguishing exposed
+patch fixes one connected option in one carrier. It singles out a whole
+row or column because the other carrier is separated and the product
+is complete. Discard that row or column by the fluid branch. The
+remaining grid stays complete. Continue to a singleton. Exactly
+$u-1+v-1$ strict enlargements have been paid for. Here $u,v\ge1$
+since each can use its full carrier. Take $m=u$. Then $x=0$ and
+$y\le u(n_0+2-u)$, so the square calculation on page 4 applies.
+
+\textbf{One required carrier $P$.}
+Let $t$ count all the connected nonempty options in all the other
+carriers. A match with one or two components consists either of a
+filling of $P$ alone, or of a connected filling of $P$ paired with
+one of these $t$ options. We first show that $P$ has available
+budget $q=n_0-t$.
+
+\newpage
+\section*{6. Finishing the count}
+
+Fix any globally minimal match $M\subseteq P$. Compare $M$ and the
+$t$ matches obtained by adjoining one optional component to it.
+The product argument supplies them all. Each distinguishing patch
+eliminates just one of the latter, as in Section~1. The $t$ chambers
+of $M$ revealed this way lie inside $\Int R$ and outside $P$.
+Indeed even before the first elimination, every point in $P\setminus M$
+can reach the common exterior by following the exterior of $M$ to
+the first exit from a neighborhood of $P$ disjoint from all the other
+carriers. Thus $q$ is available in $P$. In particular $t\le n_0$.
+
+The full carrier $P$ alone is a connected match. Every proper matching
+subset of $P$ misses its entire boundary. At a nested contact the
+oriented tangent planes agree and the common exterior is the exterior
+of $P$. The equal-normal and shared-wall lemmas force the entire
+component $P$, contradicting proper inclusion. Consequently if there
+are proper fillings with at most two pieces, their filled union
+has budget $q-1$ by one strict enlargement.
+
+For $q=0,1,2$ there are at most $q+1$ fillings of $P$ under the
+cutoff. At $q=0$ only $P$ occurs. At $q=1,2$ the binary bound gives
+at most $1,2$ proper choices, respectively. We have
+$x\le q+1$, $y\le(q+1)(1+t)$, and take $m=q+1$ in
+\eqref{eq:invariant}. The slack is at least $(q-2)^2$.
+
+For $q\ge3$, apply induction to the proper fillings with counts
+$x',y'$ and budget $q-1$, obtaining $m'\le q$. For an empty sublist
+take all three numbers zero. Then
+\[
+ x\le1+x',\qquad y\le1+y'+t(1+x').
+\]
+Take $m=1+m'$. Since $x'\le m'$, the slack in \eqref{eq:invariant}
+is at least $4q-5-2m'\ge0$. This finishes the induction.
+
+At the root take the sublist of all candidates with at most two
+pieces, using $h$ as the available budget. The empty case is
+immediate. Completing the square gives
+\[
+ 12L_2\le4(h^2+h+7)-\big(3m-(2h+1)\big)^2 .
+\]
+This proves Theorem~\ref{th:main}. It also explains the role of the
+connected count. When $3L_1\ge2h+1$, put $L_1$ in place of $m$
+in the last square to get a possibly stronger bound.
+\newpage
+\section*{7. Sharpness of the recurrence and verification}
+
+The leading coefficient $1/3$ cannot be reduced by optimizing just
+these numerical inequalities. For $h=2,3,4$, the terminal cases with
+$t=2,3,3$ allow $4,6,9$ candidates. A crossing with two owners and
+a free group allows $2(h-1)$ additional candidates at the cost of
+three chambers. The rounded quadratic
+\[
+               Q(h)=\left\lfloor (h^2+h+7)/3\right\rfloor
+\]
+satisfies $Q(h)-Q(h-3)=2(h-1)$. The three initial cases therefore
+give equality in the abstract recurrence for every $h\ge2$.
+This construction is a sequence of counts. Realizing all the
+required walls with a single scattered field would be another
+problem.
+
+\textbf{Which facts are formalized?}
+The Lean declarations below use the classical exterior solutions
+with uniform far-field expansion from the finite-list development.
+They do not require a forward existence theorem for all obstacles.
+\begin{itemize}\raggedright
+\item \texttt{Schiffer.Wave.classical\_upper\_insert} checks that an
+individual component test in Section~1 is a match.
+\item \texttt{classical\_upper\_counts} and \texttt{classical\_upper\_two}
+in the same namespace prove the catalogue estimate and its quadratic
+consequence. The versions \texttt{open\_upper\_counts} and
+\texttt{open\_upper\_two} cover the bounded open $C^2$ class.
+\item \texttt{Schiffer.TwoComponents.Counts.certificate} proves
+\eqref{eq:invariant} from the three numerical cases.
+\texttt{Counts.bound} and \texttt{Counts.many\_connected} give its
+consequences. The theorem \texttt{recurrence\_attained} verifies
+the equality construction above.
+\end{itemize}
+
+The geometric reduction to those three cases in Sections~3--6 is
+a paper argument. Its inputs from the extended finite-list manuscript
+are the joint-hemisphere and equal-normal theorems in
+\emph{Geometry of the common exterior of a finite list}, and
+the replacement argument. The section on simultaneous tangent
+costs there counts sign patterns for families of minima. Here the
+free-group proof is written out because the owners need not be
+minimal. The third candidate can miss the crossing and still
+intersect each owner farther away.
+
+In the open $C^2$ class take closures for the geometric arguments.
+Separated whole components remain separated on taking interiors,
+and a local wall chart has a connected material side. Each
+recombination uses the original walls in a neighborhood of each
+boundary point. Thus taking interiors returns to the same class
+without changing the count of pieces or the minimality convention.
+\end{document}

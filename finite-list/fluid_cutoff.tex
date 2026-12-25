@@ -1,0 +1,391 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Hh}{H^{(1)}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Pck}{\mathcal P}
+\newcommand{\ind}{\mathbf 1}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries How much fluid fits inside the reference circle?}\\[4pt]
+{\large An angular cutoff valid at every frequency in the plane}
+\end{center}
+
+Fix a sound-soft obstacle and a disk containing it strictly. Translate
+the center to the origin and multiply lengths by the wave number $k$.
+The disk now has radius $A=kR$. Enlarge it to $A=1$ if necessary.
+Write $D\Subset B_A$ for the scaled nonempty compact solid, equal to
+the closure of its interior, with connected exterior and one-sided
+$C^{1,\mathrm{Dini}}$ walls. No minimum clearance is imposed.
+
+The \emph{reference fluid} is $S=B_A\setminus D$. For $\lambda>0$
+let $\Pck(\lambda)$ be the largest number of disjoint open subsets
+of $S$ each having first Dirichlet eigenvalue strictly below $\lambda$.
+By testing on their first eigenfunctions and by the planar
+Faber--Krahn inequality,
+\[
+ \Pck(\lambda)\le\#\{j:\lambda_j(S)<\lambda\},\qquad
+ \Pck(\lambda)\le \lambda |S|/(\pi j_{0,1}^2),
+\]
+where $j_{0,1}$ is the first positive zero of $J_0$.
+
+Remove the constant incident phase. For $r>A$ the total field is
+\[
+ U(y)=\e^{\ii y\cdot d}
+        +\sum_{n\in\mathbb Z} b_n\Hh_{|n|}(r)\e^{\ii n\theta}.
+\]
+Let $m$ be the least integer $m\ge100$ for which
+\begin{equation}\label{eq:test}
+ |b_{\pm(m+j)}|\le\e^{-m}(m/100)^j\frac{m!}{(m+j)!}
+                                  \qquad\text{for all }j\ge1 .
+\end{equation}
+
+\begin{theorem}\label{th:main}
+With an absolute constant $C$, uniformly over incident directions,
+\begin{equation}\label{eq:main}
+ \boxed{\displaystyle
+ m\le C\min\left\{A^2,\,
+    \inf_{0<\eta\le1}\frac A\eta\big(1+\Pck(1+\eta)\big)\right\}.}
+\end{equation}
+In particular $m\le CA(1+|S|)$, even at a Dirichlet resonance.
+\end{theorem}
+
+Call the right side of \eqref{eq:main} $M$. By the enclosure
+argument \cite{enclosure}, every matching solid has scaled radius
+at most $CM$. For $p$ distinct incident directions and $L_p$ matches
+of their full complex far fields, $p\log_2 L_p\le CM^2$.
+Only the reference obstacle has been put in the given disk.
+
+\newpage
+\section*{1. A circle just outside the obstacle}
+
+The quadratic alternative and $\sum_n|b_n|^2\le CA^2$ are the
+uniform estimates of \cite[Appendix~A]{native}. Fix $0<\eta\le1$
+and set
+\[
+ h=c_0\eta,\qquad c=A+h,\qquad P=2\Pck(1+\eta),\qquad
+ N=\left\lceil C_1(A/h)(1+P)\right\rceil .
+\]
+We choose $0<c_0\le1/16$ small and $C_1$ large, both absolute.
+Constants denoted by $C$ may increase below. The goal is a passing
+cutoff at a fixed multiple of $N$.
+
+\begin{center}
+\begin{tikzpicture}[x=7.3cm,y=1cm,font=\small]
+\fill[blue!8] (-.42,0) rectangle (0,.80);
+\fill[teal!10] (0,0) rectangle (1,.80);
+\fill[orange!38] (.25,0) rectangle (.5,.80);
+\draw[->,thick] (-.48,0)--(1.13,0) node[below] {$r$};
+\foreach \x/\lab in {0/A,.25/{A+h/4},.5/{A+h/2},1/c}{
+\draw (\x,-.05)--(\x,.87);
+\node[below] at (\x,-.05) {$\lab$};}
+\node at (-.21,.41) {fluid};
+\node at (.125,.41) {$\chi=0$};
+\node at (.375,.41) {forcing};
+\node at (.75,.41) {$\chi=1$};
+\draw[blue!65!black,very thick] (1,0)--(1,.88) node[above] {$v=0$};
+\end{tikzpicture}
+
+A radial section of the added layer, with its thickness exaggerated.
+\end{center}
+
+Let $\chi$ rise smoothly from zero to one on the indicated interval,
+with derivatives bounded by $C/h$ and $C/h^2$. On $A<r\le c$ set
+\[
+ Z=\e^{\ii y\cdot d}
+ +\sum_{|n|\le N} b_n\Hh_{|n|}(r)\e^{\ii n\theta}
+ +\sum_{|n|>N} b_n\Hh_{|n|}(c)
+           \frac{J_{|n|}(r)}{J_{|n|}(c)}\e^{\ii n\theta}.
+\]
+Only the high orders are replaced by regular modes. Their denominators
+are positive by Section~5. For each fixed geometry the scattered field
+is analytic across the circle, so its Fourier coefficients there
+decay exponentially. The ratio and derivative bounds in Section~5
+give convergence with derivatives up to $r=c$.
+
+Extend $\chi Z$ by zero inward. Then $v=U-\chi Z$ belongs to
+$H^1_0(B_c\setminus D)$ and satisfies
+\[
+ (-\Delta-1)v=g=(\Delta\chi)Z+2\chi'\partial_r Z,\qquad
+ E=\norm{g}_{L^2(B_c\setminus D)}.
+\]
+The norm uses area. With $d\sigma=d\theta/(2\pi)$ let
+$q_n=\int q(\theta)\e^{-\ii n\theta}\dd\sigma$ for $q=\partial_r v(c,\cdot)$.
+The Bessel Wronskian gives
+\begin{equation}\label{eq:wr}
+ q_n=0\quad (|n|\le N),\qquad
+ b_n=\frac{\pi c}{2\ii}J_{|n|}(c)q_n\quad (|n|>N).
+\end{equation}
+We must estimate $q$ in terms of $E$, then remove the dependence
+of $E$ on the unknown high modes.
+
+\newpage
+\section*{2. What the forcing can do in a thin layer}
+
+The following estimate on the \emph{full} disk will be applied to
+zero extensions of sign domains. Write
+$\norm{z(r)}_{\partial}^2=c\int_0^{2\pi}|z(r,\theta)|^2\dd\theta$.
+The weight stays equal to $c$ throughout the layer.
+
+\begin{lemma}\label{lem:disk}
+Let $(-\Delta+1)z=F+G$ in $B_c$, with zero Dirichlet condition,
+$F,G\in L^2(B_c)$ and $G$ supported where $c-r\le h$.
+For $0\le t\le2h$,
+\[
+ \norm{\partial_r z(c-t)}_\partial
+      \le C(\norm F_2+\sqrt h\,\norm G_2),\qquad
+ \norm{z(c-t)}_\partial
+      \le Ct(\norm F_2+\sqrt h\,\norm G_2).
+\]
+\end{lemma}
+\begin{proof}
+For smooth boundary data $\varphi$, let $w$ solve
+$(-\Delta+1)w=0$ with trace $\varphi$. The squared modulus has
+$\Delta |w|^2\ge2|w|^2$ and hence is bounded above by the
+homogeneous solution with data $|\varphi|^2$. The circular mean of
+that solution is the mean of $|\varphi|^2$ times $I_0(r)/I_0(c)$,
+where $I_j$ are modified Bessel functions. Indeed the radial mean
+solves the regular radial equation. The ratio is at most one and
+$\int_0^c r I_0(r)\dd r=cI_1(c)\le cI_0(c)$ by the power series
+and the angular integral for $I_j$. Thus
+\[
+ \norm w_{L^2(B_c)}\le\norm\varphi_\partial,\qquad
+ \norm w_{L^2(c-h<r<c)}\le\sqrt h\,\norm\varphi_\partial.
+\]
+Green's identity and duality give the first estimate at $t=0$.
+
+On a disk,
+\[
+ \int_{B_c}\big((\Delta z)^2-|D^2z|^2\big)
+ =\frac1c\int_{\partial B_c}|\partial_\nu z|^2\dd s
+\]
+for real $z$ with zero trace. Integrate the divergence of
+$(\Delta z)\nabla z-D^2z\,\nabla z$ and use
+$D^2z[\tau,\tau]=\partial_\nu z/c$ on the circle for a unit tangent
+$\tau$. Smooth approximation gives the identity for $H^2$ solutions.
+Apply it separately to real and imaginary parts.
+Since $\norm{\Delta z}_2\le\norm{F+G}_2$ by the Dirichlet equation,
+$\norm{D^2 z}_2\le\norm{F+G}_2$. Integrating the radial second
+derivative in $L^2(c\,d\theta)$ over length $t$ costs at most
+$C\sqrt{t}\norm{F+G}_2$, since $c-t\ge c/2$. A further integration
+using the zero trace proves the second estimate.
+\end{proof}
+
+The factor $\sqrt h$ on the forcing is needed twice. It controls
+the size of the sign domains that reach the circle and the angular
+norm of the normal derivative on the remaining arcs.
+
+\newpage
+\section*{3. How many sign domains can be large?}
+
+Let $u$ be either the real or the imaginary part of $v$, and $f$
+the corresponding part of $g$. A sign domain $V$ is a connected
+component of $\{u>0\}$ or $\{u<0\}$ in the fluid. Write $u_V$ for
+the restriction extended by zero and $f_V=\ind_V f$. The function
+$u_V$ belongs to $H^1_0(V)$ before extension. Indeed, the signed
+truncations $\pm(|u|-\delta)_+$ on $V$ give compactly supported
+$H^1$ functions converging in $H^1$ by continuity and the chain rule.
+
+On the entire disk in the weak sense,
+\begin{equation}\label{eq:kato}
+ (-\Delta+1)|u_V|\le 2|u_V|+|f_V|.
+\end{equation}
+For a smooth nonnegative test $\phi$, test the equation in the
+fluid with $\pm\phi\min(|u_V|/\delta,1)$, using the sign of $u$
+on $V$. The term differentiating the truncation is nonnegative.
+Let $\delta\downarrow0$. This proves \eqref{eq:kato} without any
+assumption on the internal zero set.
+
+Call $V$ active if
+\[
+                   \norm{u_V}_2>\sqrt h\,\norm{f_V}_2 .
+\]
+For an active domain, divide both functions by $\norm{u_V}_2$
+and denote the normalized functions by $a$ and $b$. Use
+Lemma~\ref{lem:disk} with $F=2|a|$ and $G=|b|$.
+Weak comparison in \eqref{eq:kato} gives $|a|\le z$.
+Since $\sqrt h\,\norm b_2\le1$,
+\[
+          \int_{c-2h<r<c}|a|^2\le C\int_0^{2h}t^2\dd t\le Ch^3.
+\]
+We can therefore cut $a$ back into the original fluid $S$ at a
+small energy cost. Choose $\xi$ zero for $c-r\le5h/4$, one for
+$c-r\ge2h$, with $0\le\xi\le1$ and $|\nabla\xi|\le C/h$.
+Then $\xi a\in H^1_0(V\cap S)$ by approximation, with squared
+norm at least $1-Ch^3$. Testing with $\xi^2a$ on $V$ gives
+\[
+            \int|\nabla(\xi a)|^2
+                 =\norm{\xi a}_2^2+\int |\nabla\xi|^2|a|^2,
+\]
+since $b$ vanishes on the support of $\xi$. The Rayleigh quotient
+is at most $1+Ch<1+\eta$ by the choice of $c_0$.
+For this real part or imaginary part the sets $V\cap S$ are
+pairwise disjoint. Thus there are at most $\Pck(1+\eta)$ active
+domains. The count uses the fluid \emph{inside the original disk},
+although the forcing is outside it.
+
+\newpage
+\section*{4. The angular cost of the other domains}
+
+Sum $|u_V|$ over all inactive domains to get $a_*$. The sum
+converges in $H^1_0(B_c)$ by disjointness of the functions and
+their weak gradients. Moreover
+$\norm{a_*}_2\le\sqrt h\,\norm f_2\le\sqrt h\,E$.
+By \eqref{eq:kato} and weak comparison, $a_*\le z$ for the disk
+solution with $F=2a_*$ and $G=|f|$. Consequently
+\begin{equation}\label{eq:inactive}
+       \norm{a_*(c-t)}_\partial\le Ct\sqrt h\, E
+                                \qquad(0<t\le2h).
+\end{equation}
+
+Set $q^u=\partial_r u(c,\cdot)$. Near every point where it is
+nonzero there is a unique adjacent sign domain. Keep $q^u$ on
+the arcs adjacent to inactive domains, setting it to zero elsewhere,
+and call the result $\nu$. At each such arc $a_*(c-t)/t$ tends to
+$|q^u|$ from inside the disk. Apply Fatou's lemma in
+\eqref{eq:inactive} along radii where the comparison holds almost
+everywhere. In normalized angular measure this gives
+\[
+             \norm{\nu}_{L^2(d\sigma)}\le C\sqrt{h/A}\,E .
+\]
+
+The other part $\mu=q^u-\nu$ has at most $P$ cyclic sign changes.
+Here are the details. The normal trace is analytic since $v$ solves
+the homogeneous equation with zero data near the analytic circle.
+Ignore the case of identically zero trace. Each nonzero arc borders
+one sign domain, and its sign is opposite the interior sign.
+Among the active arcs choose $2a$ cyclically alternating marks.
+Partition them into $\ell$ blocks by adjacent domain. Two blocks
+cannot interlace. Otherwise disjoint paths through the respective
+domains would connect alternating points of the disk boundary.
+For $a\ge2$ join consecutive marks of each block by straight
+chords, omitting the closing chord. These make a noncrossing forest.
+The polygon is split into $1+2a-\ell$ faces. Each has at least one
+original side, since the chords are a forest. It has an even number
+of original sides, since the signs change precisely along those sides.
+Thus $2a\ge2(1+2a-\ell)$ and $a\le\ell-1$. For $a=1$ the two signs
+already require two domains. This proves the claim by Section~3.
+
+Both real traces have zero Fourier coefficients through $N$ by
+\eqref{eq:wr}, which includes both signs of the order.
+Apply the block estimate of \cite{blocks} to $\mu+\nu$ for each
+trace. The order range $jN<|n|\le(j+1)N$ is covered by a bounded
+number of blocks of length $\lfloor N/16\rfloor+1$ on each side.
+Since $N\ge8(P+1)$, recombination gives
+\begin{equation}\label{eq:blocks}
+ \left(\sum_{jN<|n|\le(j+1)N}|q_n|^2\right)^{1/2}
+      \le C\big(C(j+1)\big)^P\sqrt{h/A}\, E,\qquad j\ge1 .
+\end{equation}
+
+\newpage
+\section*{5. Absorbing the high orders}
+
+For an integer $l\ge2c$ and $0<r\le c$, put $y=rJ_l'(r)/J_l(r)$.
+The Bessel equation gives
+\[
+ ry'=l^2-r^2-y^2,\qquad \sqrt{l^2-r^2}\le y\le l.
+\]
+Indeed $y=l-r^2/(2(l+1))+O_l(r^4)$ near zero. At the lower barrier
+$y'=0$ while the barrier decreases, and at the upper barrier $y'<0$.
+The bounds prevent a first zero of $J_l$ there. By integration,
+\[
+ \frac{(r/2)^l}{l!}\e^{-r^2/(2l)}
+ \le J_l(r)\le\frac{(r/2)^l}{l!},\qquad
+ \frac{J_l(r)}{J_l(c)}\le \exp\big(-\tfrac{\sqrt3}{2}l(c-r)/c\big).
+\]
+Here $l-\sqrt{l^2-r^2}\le r^2/l$.
+Nicholson's integral, recalled in \cite[Appendix~A]{native},
+gives $|\Hh_{l-1}(r)|\le|\Hh_l(r)|$ and radial decrease.
+The adjacent-order Wronskian with
+$r J_{l-1}/J_l=l+y$ therefore gives
+\[
+        |\Hh_l(r) J_l(r)|\le \frac{2}{\pi(l+y-r)}\le C/l.
+\]
+
+Write $g=g_{\rm low}+g_{\rm high}$ according to the two scattered
+sums in $Z$, putting the incident wave into the low part.
+For $l=|n|>N$ the replacement coefficient at radius $r$ equals
+$(\pi c/(2\ii))q_n\Hh_l(c)J_l(r)$ by \eqref{eq:wr}.
+On the support of the derivatives of $\chi$ this is bounded by
+$C(c/l)|q_n|\exp(-\kappa l h/A)$ for an absolute $\kappa>0$.
+Its radial derivative costs a factor at most $l/r$.
+As $c/(lh)\le C$, the corresponding coefficient in $g$ costs
+at most $Ch^{-1}|q_n|\exp(-\kappa l h/A)$.
+The shell has area at most $CAh$. By Parseval and \eqref{eq:blocks},
+\[
+ \begin{aligned}
+ \norm{g_{\rm high}}_2^2
+   &\le C(A/h)\sum_{|n|>N}\e^{-2\kappa |n|h/A}|q_n|^2\\
+   &\le CE^2\sum_{j\ge1}\big(C(j+1)\big)^{2P}
+                                     \e^{-2\kappa j N h/A}
+    \le E^2/4 .
+ \end{aligned}
+\]
+For the last inequality use $Nh/A\ge C_1(1+P)$ and
+$\log(C(j+1))\le C'j$, then choose $C_1$ large.
+The angular and area factors have cancelled. Estimating each
+Fourier coefficient separately would have lost the length of
+the block here.
+
+\newpage
+\section*{6. Passing the test}
+
+It remains to bound the low part. In the transition shell, orders
+through $N$ of the Hankel function are bounded by $|\Hh_N(A)|$.
+By the recurrence, including $(\Hh_0)'=-\Hh_1$, the derivatives are
+bounded by $(1+N/A)|\Hh_N(A)|$. The estimates of Section~5 give
+\[
+ |\Hh_N(A)|\le \frac{C}{N}\left(\frac{2}{A}\right)^N
+                       N!\e^{A^2/(2N)} .
+\]
+Recall $\sum|b_n|^2\le CA^2$. The incident wave and its radial
+derivative have modulus at most one. Using angular Parseval, the
+derivative bounds for $\chi$, and Section~5, we get
+\[
+ E\le2\norm{g_{\rm low}}_2\le \e^{CA}(CN/A)^N.
+\]
+All polynomial factors in $A,h^{-1},N$ are absorbed by increasing
+$C$, since $N\ge A/h$ and $A\ge1$. Equations \eqref{eq:wr}
+and \eqref{eq:blocks} now give, for every $n>N$,
+\[
+ |b_{\pm n}|\le
+       \e^{CA}(CN/A)^N(Cn/N)^P\frac{c^n}{n!}=:D_n .
+\]
+Take $m'=dN$ for a large absolute integer $d$. Put $x=N/A\ge1$.
+Since $P\le N$, $c\le2A$ and $m'!\ge(m'/\e)^{m'}$,
+\[
+     D_{m'}^{1/N}\le \e^C (Cx)(Cd)
+                        \left(\frac{2\e}{dx}\right)^d
+                   \le \e^{-d}.
+\]
+Also $D_{n+1}/D_n\le c\e^{P/m'}/(n+1)\le m'/(100(n+1))$
+for $n\ge m'$ by increasing $d$ once. This proves
+\eqref{eq:test} at $m'$ and completes Theorem~\ref{th:main}.
+
+\textbf{Scope.}
+If the first eigenvalue of $S$ is at least $1+\eta$ for fixed
+$\eta>0$, the new estimate is linear in $A$. A large reference
+disk with a small obstacle can have order $A^2$ disjoint low-energy
+regions. In that case the original quadratic cutoff is stronger.
+The loss $\eta^{-1}$ comes from cutting the active domains back to
+$S$. The argument gives no bound with $\eta=0$.
+
+\begin{thebibliography}{3}
+\bibitem{native} \emph{How much can one plane wave hide?}
+Appendix~A, uniform angular and flux estimates.
+\bibitem{enclosure} \emph{How far can a matching obstacle extend?}
+Sections 1 and 5, enclosure and common-direction comparisons.
+\bibitem{blocks} \emph{Extrapolating a block of Fourier moments},
+Theorem~1, companion note.
+\end{thebibliography}
+\end{document}

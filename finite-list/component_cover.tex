@@ -235,4 +235,54 @@ open $C^2$ obstacles are \texttt{open\_component\_list},
 \texttt{open\_component\_cover} and \texttt{open\_covered\_counts}.
 The minimal witness in this case belongs to the open class itself.
 The planar estimates in the preceding paragraph are paper arguments.
+
+\newpage
+\section*{If one candidate has already been chosen}
+
+There is a second way to choose a cover. It is useful when we care
+only about matches that extend beyond a particular solid. The
+reference can be any member of the list.
+
+\begin{theorem}\label{th:reference}
+Fix $M\in\A$. At most $b(M)$ whole components cover
+\[
+                  \{D\in\A:D\not\subseteq M\}.
+\]
+Each component in this cover occurs in a member of $\A$ and has a
+point outside $M$. If a matching solid $W$ contains all members of
+$\A$, the number needed is at most $b(M)-b(W)$.
+\end{theorem}
+
+\begin{proof}
+Keep $M$ at every step. As long as some member of the current family
+$S$ extends outside $M$, the frontier of $O(S)$ has a point outside
+$M$. Otherwise $O(S)$ is both open and closed in the connected
+exterior $E_M$, hence equals $E_M$. This would force every member of
+$S$ to lie in $M$.
+
+Take a visible wall patch as on page 2, this time inside the open
+set $E_M$. The patch is owned by one or more members and missed by
+$M$. Record the owners' shared whole component and keep the fluid
+child. Every removed member has just been covered, and $M$ survives.
+The process stops with all survivors inside $M$. There is no need
+to record a component of the last survivor.
+
+Each step charges a different bounded chamber of $M$. If $W$ is
+available, $E_W$ lies in every common exterior along the path.
+The fields of $M$ and $W$ agree throughout $E_W$. Every nonzero
+component there remains a nonzero component for $M$, since it cannot
+cross the zero frontier of $W$. Hence the $b(W)$ bounded chambers
+there are unavailable to the path.
+\end{proof}
+
+For example, if $b(M)=1$, every candidate extending outside $M$
+has the same entire protruding component. This conclusion allows
+additional pieces on either side of the reference wall.
+
+The Lean results \texttt{Wave.classical\_reference\_cover\_on}
+and \texttt{Wave.open\_reference\_cover\_on} in the namespace
+\texttt{Schiffer} prove the $b(M)$ bound in both classes.
+The subtraction of $b(W)$ is a paper argument. The reference-mark
+theorem in the extended manuscript also gives a construction using
+a spanning tree of the chambers.
 \end{document}

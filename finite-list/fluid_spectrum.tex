@@ -1,0 +1,390 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathrm D}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\grad}{\nabla}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries The fluid spectrum counts exceptional frequencies}\\[4pt]
+{\large A Dirichlet comparison at the reference circle}
+\end{center}
+
+Let $D\Subset B_R(o)$ be a nonempty compact planar sound-soft solid,
+equal to the closure of its interior, with connected exterior and
+one-sided $C^{1,\mathrm{Dini}}$ walls. Fix $K>0$ and $B=KR\ge1$.
+Write
+\[
+       F=B_R(o)\setminus D,\qquad S=-\Delta^{\D}_F .
+\]
+For $K\le k\le2K$ and incident direction $d$, use coordinates
+$y=k(x-o)$ and remove the constant incident phase. The scattered field
+outside $|y|=kR$ has outgoing coefficients $b_j$ in the basis
+$H^{(1)}_{|j|}(|y|)\e^{\mathrm i j\theta}$. An integer $N\ge100$ passes if
+\begin{equation}\label{eq:cut}
+ |b_{\pm l}|\le \e^{-N}(N/100)^{l-N} N!/l!
+                  \qquad(l>N).
+\end{equation}
+Let $L_p$ be the number of obstacles of the same class giving the same
+full complex far fields as $D$ for the $p\ge1$ prescribed distinct
+incident directions. The rivals have unrestricted size and component count.
+
+\begin{theorem}\label{th:transfer}
+There are absolute $C,C_*,L$ with the following properties.
+If \eqref{eq:cut} fails for a direction at $N\ge C_* B$, then
+\begin{equation}\label{eq:single}
+                \dist(k^2,\spec S)\le L K^2 B/N .
+\end{equation}
+Fix $0<\rho<1/2$ and a threshold $N_0\ge C_0B$, where
+$C_0\ge C_*$ and $C_0\ge 2L/\rho$. There is a finite set
+$\Lambda\subset[K/2,3K]$ determined by the reference geometry, band
+and threshold. It works at every integer $N\ge N_0$ and for every set
+of incident directions. With $\eps_N=(CB/N)^N$, the condition
+$\dist(k,\Lambda)>64K\eps_N$ implies
+\begin{equation}\label{eq:list}
+ k\sup_{x\in H}|x-o|\le C N\quad\text{for every match }H,
+             \qquad p\log_2 L_p\le C N^2 .
+\end{equation}
+One can assign to each $s\in\Lambda$ a different eigenvalue index $j(s)$
+of $S$, counting multiplicity, such that
+\begin{equation}\label{eq:match}
+ |s^2-\lambda_{j(s)}(S)|\le L K^2 B/N_0,\qquad
+ \lambda_{j(s)}(S)\in[(1-\rho)K^2,(4+\rho)K^2].
+\end{equation}
+In particular $|\Lambda|$ is at most the spectral rank in this band.
+\end{theorem}
+
+Taking $N_0=C_0B$ fixes one set for the entire range of thresholds.
+Its centers are square roots of eigenvalues of a larger auxiliary
+fluid domain. Formula \eqref{eq:match} compares the two spectra at
+algebraic accuracy. The exponentially narrow intervals in
+\eqref{eq:list} are centered at the auxiliary frequencies.
+
+\begin{corollary}\label{cor:count}
+For every $\eta>0$, taking $C_0$ sufficiently large depending on
+$\eta,\rho$ gives
+\[
+    |\Lambda|\le \min\!\left\{(1+\eta)B^2,\,
+                        (2+\eta)\frac{K^2 |F|}{\pi}\right\}.
+\]
+\end{corollary}
+
+\section{Two concentration estimates for the same window}
+
+Use the change of scale $x\mapsto K(x-o)$, with its unitary action on
+$L^2$. Until the last section $K=1$, $o=0$, the reference circle has
+radius $B$, and $k\in[1,2]$. Set
+\[
+ N_*=64\lceil(128B)^2\rceil,\qquad
+ G=B_{3N_*}(0)\setminus D,\qquad T=-\Delta^{\D}_G .
+\]
+The universal angular estimate gives a passing cutoff at
+$64\lceil(64kB)^2\rceil\le N_*$
+\cite[Sec.~2]{enclosure}. Passing persists as the cutoff increases,
+since for each surviving $l$ the right side of \eqref{eq:cut} increases
+by a factor at least $100/\e$ at the next step. It suffices to treat
+$N<N_*$. Both $T$ and $S$ have compact resolvent by zero extension to a
+bounded square. Let $P_{\le h}$ project in the angular variable onto
+orders $|j|\le h$.
+
+\begin{lemma}\label{lem:trial}
+If a cutoff $N\ge C_*B$ fails at $k$, let
+$J(k,N)=[k^2-64\eps_N,k^2+64\eps_N]$. There is a unit vector
+$u\in\ind_{J(k,N)}(T)L^2(G)$ such that
+\begin{equation}\label{eq:qual}
+ \norm{u}_{r>2B}+
+ \norm{P_{\le N/2}u}_{B<r<2B}\le \e^{-cN}
+\end{equation}
+for an absolute $c>0$. The spatial norms use area measure.
+\end{lemma}
+
+\begin{proof}
+The trial-function lemma of \cite[Sec.~1, Lemma~2]{frequency} gives a
+unit $v\in\dom T$ with
+$\norm{(T-k^2)v}\le4(C'B/N)^N$ and $\norm{v}_{r>2B}\le\e^{-c'N}$.
+Its low-mode estimate extends down to the reference circle as follows.
+In the proof's wave coordinates $t=kr$ put $A=kB$ and write the trial
+as the cut-off total field divided by $Y$. On $A<t<2A$ the cutoff
+is one and the proof gives
+$Y\ge c(A/N)(N/(\e^2 A))^N$.
+There $|H_l^{(1)}(t)|\le\e^{C t}2^l(l-1)!t^{-l}$ for $l\ge1$, and
+order zero is bounded. Thus orders $1\le l\le N/2$ cost at most
+$\e^{CA}(N/A)^{N/2}$ each in the Hankel multiplier. The flux estimate
+$\sum_j|b_j|^2\le CA^2$, angular orthogonality, and the unit modulus
+of the plane wave give a low-mode area norm before normalization at
+most $C A(1+A)\e^{CA}(N/A)^{N/2}$. Division by $Y$ bounds it by
+$\e^{-c'N}$ for large enough $C_*$. The unitary change of scale
+preserves the norm on the corresponding annulus.
+
+Enlarge the absolute base $C$ in $\eps_N$. The spectral theorem gives
+$\norm{(1-\ind_J(T))v}\le 4(C'/C)^N/64$.
+Normalizing $\ind_J(T)v$ changes $v$ by at most twice this error.
+Decreasing $c$ and increasing $C_*$ proves \eqref{eq:qual}. We take
+$64\eps_N\le\e^{-cN}$ throughout.
+\end{proof}
+
+Call $(k,N)$ qualifying if $1\le k\le2$, $N_0\le N<N_*$ is an
+integer, and a unit vector in its spectral window satisfies
+\eqref{eq:qual}. This definition uses only $T$, the circles and
+angular projections. For $E=\spec T\cap[1/4,9]$ group the pairs by
+their finite sets $I=J(k,N)\cap E$. Every qualifying set is nonempty
+and consecutive in the order of $E$. All the windows lie in $[1/4,9]$.
+
+Choose a remaining set with the earliest last energy, mark that last
+energy, and discard all sets containing it. Break ties in the finite
+family using the ordering of the endpoints. Every surviving set lies
+strictly to the right of the mark. Thus the chosen sets $I_i$ are
+pairwise disjoint and the marks $z_i=\max I_i$ hit the entire family.
+For each selected set choose a qualifying pair $(k_i,N_i)$ and a unit
+witness $u_i$. Disjoint spectral support gives orthonormality. The
+number of witnesses is $O(B^4)$, since Dirichlet inclusion in a square
+of side $6N_*$ bounds $\rank\ind_{[0,9]}(T)$ by $C(1+N_*)^2$ using
+the square's separated eigenfunctions.
+
+\begin{lemma}\label{lem:span}
+For any nonempty subcollection of selected sets, write $a=\min z_i$,
+$b=\max z_i$, $c_0=(a+b)/2$, $M=(b-a)/2$, $m=\lfloor N_0/2\rfloor$
+and $w=B/N_0$. Every unit vector $v$ in the span of its witnesses satisfies
+\begin{align}
+ \norm{Tv}&\le 5, & \norm{(T-c_0)v}&\le M+C\e^{-c' N_0},\label{eq:spec}\\
+ \norm{v}_{r>2B}+\norm{P_{\le m}v}_{B<r<2B}&\le C\e^{-c'N_0},
+ & \norm{v}_{r>B}&\le C w .\label{eq:ext}
+\end{align}
+The same bounds hold for a single qualifying pair with $a=b=k^2$.
+\end{lemma}
+\begin{proof}
+The spectral support of $u_i$ lies within $128\eps_{N_i}$ of its mark.
+All supports lie below $5$. For the first estimate of \eqref{eq:ext}
+apply Cauchy--Schwarz to the coefficients of $v$ and
+\eqref{eq:qual}. The loss $O(B^2)$ is absorbed in the exponential.
+Also $\norm{\grad v}^2=\langle Tv,v\rangle\le5$. On $B<r<2B$ the
+norm of the modes above $m$ is at most $(2B/m)\norm{\grad v}$ by
+angular Parseval. This gives the last estimate. For a single pair the
+spectral radius about $k^2$ is at most $64\eps_N$.
+\end{proof}
+
+\section{A uniform trace bound at the reference circle}
+
+The distance from $D$ to the circle may be arbitrarily small.
+We need a trace estimate whose constant is independent of that distance.
+For $A_0$ equal to $T$ or $S$, extend $v\in\dom A_0$ and
+$f=A_0v$ separately by zero. Write $U(r,\theta)=\sqrt r\,v(r,\theta)$,
+$g(r)=\norm{U(r,\cdot)}_{L^2(\mathbb S^1)}$ and
+$h(r)=\norm{\sqrt r\,f(r,\cdot)}_{L^2(\mathbb S^1)}$.
+Use $\norm{v}_{A_0}=\norm v+\norm{A_0v}$.
+
+\begin{lemma}\label{lem:trace}
+On $|r-B|\le 1/4$, $g$ has Lipschitz constant at most $C\norm{v}_{A_0}$.
+Consequently each $\psi\in\dom S$ has
+\begin{equation}\label{eq:normal}
+       \norm{\partial_\nu\psi}_{L^2(\partial B_B)}
+                          \le C\norm{\psi}_S .
+\end{equation}
+For the unit vectors $v$ of Lemma~\ref{lem:span} one has
+\begin{equation}\label{eq:boundary}
+              \norm{v}_{L^2(\partial B_B)}=g(B)\le Cw .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On $I=(B-1/2,B+1/2)$ the zero extension of $v\in H^1_0$ gives
+$U\in H^1(I;L^2(\mathbb S^1))$ and
+$\norm{U}_{H^1(I;L^2)}\le C\norm{v}_{A_0}$ by the Dirichlet form.
+In the radial measure $\dd r\dd\theta$ the conjugated differential
+expression is
+$-\partial_r^2-r^{-2}\partial_\theta^2-(4r^2)^{-1}$.
+For $\delta>0$ set $g_\delta=(g^2+\delta^2)^{1/2}$. Test the weak
+equation with $\phi U/g_\delta$ for $0\le\phi\in C_c^\infty(I)$.
+This test has the Dirichlet condition of $v$. Indeed its scalar
+radial multiplier is in $H^1(I)$ and can be approximated there by
+smooth multipliers, since $U$ is bounded in angular $L^2$ on $I$.
+After taking real parts, the radial terms are
+\[
+       \int_I \phi' g_\delta'\dd r
+       +\int_I \frac{\phi}{g_\delta}
+                      (\norm{U'}^2-|g_\delta'|^2)\dd r .
+\]
+The second integrand is nonnegative. The angular term gives, in the
+distributional sense,
+\begin{equation}\label{eq:kato}
+      g_\delta''\ge -h-\frac{g}{4r^2}
+                     +\frac{\norm{\partial_\theta U}^2}{r^2g_\delta}.
+\end{equation}
+This argument uses the Dirichlet weak equation on the original domain.
+Zero extension is used only to evaluate the radial norms.
+
+Dropping the angular term and passing to $\delta=0$ gives
+$g''\ge-H$, $H=h+g/(4r^2)$, with $\norm H_{L^1(I)}\le C\norm{v}_{A_0}$.
+Add a double primitive of $H$ based at the left endpoint. The resulting
+convex function has supremum norm $O(\norm{v}_{A_0})$ on $I$, by
+one-dimensional Sobolev embedding. Its slopes on the middle half are
+bounded by the secants to the endpoints, giving the claimed Lipschitz
+constant after subtraction of the primitive.
+
+For $\psi\in\dom S$ the trace at $B$ vanishes. There is an empty inner
+collar of positive width at $B$. Local Dirichlet $H^2$ regularity at
+the smooth circle gives $\sqrt r\,\psi\in C^1_r(L^2_\theta)$ on a
+smaller closed inner collar, by one-dimensional Sobolev embedding.
+Hence $g(B-t)/t\to\norm{\sqrt B\,\partial_\nu\psi(B)}_{L^2_\theta}$.
+The Lipschitz estimate proves \eqref{eq:normal} with the same uniform
+constant.
+
+For $v$ in Lemma~\ref{lem:span}, retain the angular term in
+\eqref{eq:kato} on $B<r<B+1/4$. Set $q=\norm{P_{\le m}U}_{L^2_\theta}$.
+Angular Parseval gives $\norm{\partial_\theta U}^2\ge m^2(g^2-q^2)$.
+In the limit $(g^2-q^2)/g\ge g-q$ with the quotient taken as zero
+at $g=0$. Dominated convergence for this lower bound yields
+\[
+           g''\ge (m/(B+1/4))^2(g-q)-H .
+\]
+Set $t=B/m\le1/8$ by increasing $C_*$. Integration on $(B,B+t)$
+bounds $t^{-2}\int_B^{B+t}(g-q)\dd r$ by an absolute constant.
+Indeed, $g''+H$ is a positive measure there, the derivative has
+one-sided limits, and the Lipschitz estimate bounds both endpoint
+slopes. Since $\norm q_{L^2(B,B+t)}\le C\e^{-c'N_0}$,
+averaging and the Lipschitz bound now give
+\[
+        g(B)\le C t+C t^{-1/2}\e^{-c'N_0}\le C w .
+\]
+Here $B\ge1$ and $t$ is comparable to $w$. This proves \eqref{eq:boundary}.
+\end{proof}
+
+\section{Transfer of dimension and assignment to eigenvalues}
+
+Write $v_F$ for restriction to $F$. For $v\in\dom T$ and
+$\psi\in\dom S$, Green's identity takes the form
+\begin{equation}\label{eq:green}
+ \langle v_F,(S-c_0)\psi\rangle_F
+  =\langle ((T-c_0)v)|_F,\psi\rangle_F
+        -\int_{\partial B_B} v\,\overline{\partial_\nu\psi}\dd s .
+\end{equation}
+Indeed the zero extension of $\psi$ to $G$ is an admissible form test
+for $v$. To integrate by parts in the opposite direction, split
+$v_F$ with a smooth cutoff supported on an empty collar and equal to
+one near the circle. The interior piece belongs to $H^1_0(F)$ and the
+collar piece admits the ordinary boundary formula by local $H^2$
+regularity of $\psi$. This argument requires no normal trace on
+$\partial D$.
+
+\begin{lemma}\label{lem:rank}
+With the notation of Lemma~\ref{lem:span}, let
+$I'=[a-Lw,b+Lw]$. For a sufficiently large absolute $L$ the map
+$v\mapsto\ind_{I'}(S)v_F$ is injective on the witness span.
+\end{lemma}
+
+\begin{proof}
+Put $Q=1-\ind_{I'}(S)$. For a unit $f$ in the range of $Q$ take its
+reduced resolvent $\psi=(S-c_0)^{-1}f$ on that range. Then
+\[
+   \norm{\psi}\le (M+Lw)^{-1},\qquad
+   \norm{\psi}_S\le1+(1+|c_0|)/(M+Lw).
+\]
+Use \eqref{eq:spec}, \eqref{eq:normal} and \eqref{eq:boundary} in
+\eqref{eq:green}. Since $C\e^{-c'N_0}\le Cw$, duality gives, for
+unit $v$ in the span,
+\[
+       \norm{Qv_F}\le
+       \frac{M+Cw}{M+Lw}.
+\]
+Here the absolute numerator constant is independent of $L$ as soon as
+$Lw\le1$, since $M\le2$ and $|c_0|\le5$. First choose $L>C+1$,
+then take $C_*$ large. The right side is at most $1-w/3$, whereas
+\eqref{eq:ext} gives $\norm{v_F}\ge(1-Cw^2)^{1/2}>1-w/3$.
+This proves injectivity. An empty range for $Q$ gives the same
+conclusion directly.
+\end{proof}
+
+Apply Lemma~\ref{lem:rank} to a single failed cutoff with its own
+threshold $N_0=N$ and $a=b=k^2$, using Lemma~\ref{lem:trial}.
+The projection has positive rank, proving \eqref{eq:single} at $K=1$.
+
+For the common set of centers, connect each mark $z_i$ to every
+eigenvalue index of $S$ in $[z_i-Lw,z_i+Lw]$. Consider any subset
+of marks. Each connected component of the union of its closed
+intervals is $[a-Lw,b+Lw]$ for the extremal marks in that component.
+Lemma~\ref{lem:rank} applied to those marks gives at least as many
+eigenvalue indices there as marks. Distinct components have disjoint
+index sets. Adding their ranks proves Hall's condition for every
+subset, so there is one injective assignment of indices to all marks
+within this tolerance. Since $|z_i-k_i^2|\le64\eps_{N_i}\le Lw$,
+every assigned eigenvalue lies in $[1-2Lw,4+2Lw]$.
+
+Take $\Lambda=\{\sqrt{z_i}\}$. A failure at $(k,N)$ produces a
+qualifying set and hence a mark with
+$|k-\sqrt{z_i}|=|k^2-z_i|/(k+\sqrt{z_i})\le64\eps_N$.
+Outside the indicated intervals every prescribed direction passes.
+The enclosure and comparison-depth bounds of
+\cite[Secs.~1 and~5]{enclosure} yield \eqref{eq:list}. Rescaling
+energies by $K^2$ and frequencies by $K$ proves
+Theorem~\ref{th:transfer}.
+
+\section{Two explicit counts}
+
+Work again with $K=1$. Given $\eta$, choose $0<\sigma\le\rho$ so
+small that $\sigma/4<\eta$ and $\sigma/2\le\eta$. Increase $C_0$
+so that $2Lw\le\sigma$. All assigned eigenvalues are at most
+$E_+=4+\sigma$. Dirichlet inclusion gives a first count by the
+disk $B_B$. Tile the plane by squares of side $s=\sqrt B$. The squares
+meeting the disk have total area at most $\pi(B+\sqrt2 s)^2$.
+Extension by zero from the disk followed by restriction to these
+squares embeds its form domain isometrically for the $L^2$ and energy
+norms into the direct sum of the Neumann square form domains.
+On one square the Neumann eigenvalues are $\pi^2(p^2+q^2)/s^2$ with
+$p,q\ge0$ integers. Attaching a unit square in the positive
+quadrant to each lattice point bounds its count at $E_+$ by
+$\frac\pi4(s\sqrt{E_+}/\pi+\sqrt2)^2$. Min--max thus gives
+\[
+    \#\{j:\lambda_j(S)\le E_+\}
+    \le \frac{\pi(B+\sqrt2 s)^2}{s^2}\,
+          \frac\pi4\left(\frac{s\sqrt{E_+}}{\pi}+\sqrt2\right)^2
+    =\frac{E_+}4 B^2+O(B^{3/2}).
+\]
+This is at most $(1+\eta)B^2$ for $B\ge B_\eta$. On $1\le B<B_\eta$
+increase $C_0$ above $\sup N_*(B)/B$ on this bounded range.
+Then the qualifying family is empty and the same center bound holds.
+
+For the area estimate let $n$ normalized Dirichlet eigenfunctions with
+energies at most $E_+$ be orthonormal and extend them by zero. In the
+unitary planar Fourier convention
+$f(\xi)=\sum_{j=1}^n|\widehat u_j(\xi)|^2$ satisfies
+$0\le f\le A=|F|/(2\pi)^2$ by Bessel's inequality and $\int f=n$.
+Choose $r$ so that $A\pi r^2=n$. The sign of
+$(|\xi|^2-r^2)(f-A\ind_{|\xi|\le r})$ gives the Li--Yau estimate
+directly by integration and Plancherel,
+\[
+  n E_+\ge \sum_{j=1}^n\lambda_j
+     =\int |\xi|^2 f(\xi)\dd\xi
+     \ge A\pi r^4/2=2\pi n^2/|F|.
+\]
+Thus the count is at most $(2+\eta)|F|/\pi$. The scaled fluid area
+is $K^2$ times its physical area, proving Corollary~\ref{cor:count}.
+
+Two Lean theorems in the namespace \texttt{Schiffer.Frequency}
+formalize the finite selection argument. They are
+\texttt{spectral\_packing\_selection} and
+\texttt{simultaneous\_centers\_of\_packing}. The trace estimates, spectral comparison,
+Hall assignment and counting estimates above are paper proofs.
+
+\begin{thebibliography}{2}
+\bibitem{frequency} \emph{A fixed set of frequencies controls large candidate
+lists}, companion note in this series.
+\bibitem{enclosure} \emph{How far can a matching obstacle extend?},
+companion note in this series.
+\end{thebibliography}
+\end{document}

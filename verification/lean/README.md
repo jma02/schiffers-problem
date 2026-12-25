@@ -49,6 +49,19 @@ An inclusion-minimal candidate has no strictly smaller candidate contained in it
 
 [FiniteFrequencyWindows.lean](FiniteFrequencyWindows.lean) proves `Frequency.interval_selection` for finite positive measures and `Frequency.simultaneous_centers` for spectral weights satisfying the stated inequalities. This verifies the selection argument in the [frequency note](../../finite-list/one_wave_frequency.tex). Its residual and spectral mass estimates and the [planar enclosure](../../finite-list/one_wave_enclosure.tex) are paper proofs.
 
+[FiniteReferenceCover.lean](FiniteReferenceCover.lean) proves `Wave.classical_reference_cover_on` and `Wave.open_reference_cover_on`. Given any chosen match $M$ in a subfamily, at most $b(M)$ whole components cover all members extending outside $M$. The labels come from that same subfamily and each has a point outside $M$.
+
+[FiniteUpperInsert.lean](FiniteUpperInsert.lean) and [FiniteUpperCount.lean](FiniteUpperCount.lean) count the members containing a fixed match $M$. The declarations `Wave.classical_upper_counts` and `Wave.open_upper_counts` give a simultaneous bound $(a+1)B(b,s-1)$ at every cutoff $s\ge1$, with $a+b\le b(M)$. The theorems `classical_upper_two` and `open_upper_two` give $\lfloor(b(M)+2)^2/4\rfloor$. These are physical statements in the same solution classes.
+
+### Counting after the geometric reduction
+
+The new bounds in [the paper on crossing walls](../../finite-list/component_profiles.tex) use geometric alternatives proved on paper. The following checks start from those alternatives.
+
+- [Two pieces](FiniteTwoComponents.lean) proves a joint inequality for connected and two-piece counts. [Three pieces](FiniteThreeComponents.lean) gives a separate direct cubic estimate.
+- [A crossing](FiniteCountFree.lean), [a product of separated regions](FiniteCountProduct.lean) and [the comparison profiles](FiniteCountProfile.lean) treat all cutoffs at once. [Strict savings](FiniteCountStrict.lean) and [the general bounds](FiniteCountBounds.lean) give `FiniteList.ProfileBound.all_counts`.
+- [Cubic maximum](FiniteCountCubic.lean) and [pointwise maximum](FiniteProfileOptimum.lean) prove that `FiniteList.profileMax` is attained by some numerical profile at each cutoff, with exact formulas at cutoffs one, two and three. Attainment by physical obstacles is a separate question.
+- [Spectral packing](FiniteSpectralPacking.lean) checks finite interval selection given a bound on disjoint windows. The [fluid comparison](../../finite-list/fluid_spectrum.tex), [thin layer](../../finite-list/fluid_cutoff.tex) and [Fourier block estimates](../../finite-list/fourier_blocks.tex) are paper arguments.
+
 ### Geometric and analytic steps
 
 The [wall chart](FiniteDiniGraph.lean) uses the paper's integral condition $\int_0^1\omega(t)\,dt/t < \infty$. Passing to a summable sequence of dyadic bounds gives the [defining function formulation](Scattering.lean). The [reverse conversion](FiniteDiniImplicit.lean) proves that those defining functions have graph charts with an integral Dini modulus. `Wave.graphCandidates_eq` identifies the two families exactly. The [general theorem](FiniteTheorem.lean) works with the defining functions. The [local restriction proof](FiniteLocal.lean) keeps both witnesses in the specified class. In particular, `Wave.finite_list_C2` proves the same bounds if the list is restricted to C² walls.
@@ -116,11 +129,21 @@ To inspect the statements directly, a Lean buffer in this project can contain
 import ProblemOne
 import FiniteComponentOpen
 import FiniteFrequencyWindows
+import FiniteReferenceCover
+import FiniteUpperCount
+import FiniteProfileOptimum
+import FiniteSpectralPacking
 
 #check Schiffer.problem_one
 #check Schiffer.Wave.classical_list
 #check Schiffer.Wave.open_covered_counts
 #check Schiffer.Frequency.simultaneous_centers
+#check Schiffer.Frequency.simultaneous_centers_of_packing
+#check Schiffer.Wave.open_reference_cover_on
+#check Schiffer.Wave.open_upper_two
+#check Schiffer.FiniteList.ProfileBound.all_counts
+#check Schiffer.FiniteList.profileMax_three
+#eval Schiffer.FiniteList.profileMax 20 3
 #check OneWave.Open.extra_wall
 #check Schiffer.Incidence.planar
 #print axioms Schiffer.problem_one
