@@ -21,10 +21,10 @@ theorem scaled_exhaust {q : ℕ} {L : ℝ} (S : Configuration L)
     (small : ∀ i, A i ⊆ closedBall (s i) 1) (conn : ∀ i, IsPreconnected (wallGap (A i) (B i)))
     (k : ℝ) (hk : 0 < k) (p : Schiffer.Wave ℂ) (hp : p.k = k) (u : ℂ → ℂ)
     (mem : ∀ t, scaledChoice S A B k hk t ∈ p.openList)
-    (base : p.ClassicalField (closure (scaledChoice S A B k hk ∅)) u)
-    (top : p.ClassicalField (closure (scaledChoice S A B k hk Set.univ)) u)
+    (fields : ∀ t, p.ClassicalField (closure (scaledChoice S A B k hk t)) u)
     (nz : ∀ i x, Scale.dilation k hk x ∈ wallGap (A i) (B i) → u x ≠ 0) :
-    Wave.Exhausted p (scaledChoice S A B k hk) u := by
+    Wave.Exhausted p (scaledChoice S A B k hk) u ∧
+      Wave.CompactExhausted p (scaledChoice S A B k hk) u := by
   classical
   let e := (Scale.dilation k hk).toHomeomorph
   have sub (i) : A i ⊆ B i := (incl i).trans interior_subset
@@ -40,7 +40,7 @@ theorem scaled_exhaust {q : ℕ} {L : ℝ} (S : Configuration L)
     (scaledChoice S A B k hk) (compactC.isClosed.preimage e.continuous)
     (fun i => e.isCompact_preimage.mpr (outer i).compact) (fun _ _ hij => (apart hij).preimage e)
     (fun i => ((disjoint_center S).mono_left (inside i)).preimage e)
-    (fun i => (inner i).compact.isClosed.preimage e.continuous) ?_ ?_ ?_ mem u base top
+    (fun i => (inner i).compact.isClosed.preimage e.continuous) ?_ ?_ ?_ mem u fields
     (fun i => (gap i).symm ▸ e.isPreconnected_preimage.mpr (conn i))
     (fun i x hx => nz i x (show x ∈ e ⁻¹' wallGap (A i) (B i) from (gap i) ▸ hx))
     K compactK apartK cover c (by positivity) disks ?_

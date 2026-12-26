@@ -342,4 +342,11 @@ roots = [
   "OneWaveRadialTemplate",
   "OneWaveTemplateFit",
   "ProblemOneExact",
+  "OneWaveCompactExterior",
+  "OneWaveCompactDeletion",
+  "OneWaveExactMeasurement",
+  "OneWaveNodalRival",
+  "OneWavePointRival",
+  "OneWaveCompactList",
+  "ProblemOneCompact",
 ]

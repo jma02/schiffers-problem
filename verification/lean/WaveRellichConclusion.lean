@@ -135,11 +135,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 /-- Outside one ball, the difference of two candidate solutions is smooth
 and satisfies the homogeneous Helmholtz equation there. -/
-theorem exterior_difference (hd : Solid D) (hj : Solid J) (hu : p.Solves D u) (hv : p.Solves J v) :
+theorem exterior_difference_compact (hd : IsCompact D) (hj : IsCompact J) (hu : p.Solves D u) (hv : p.Solves J v) :
     ∃ R : ℝ, 0 < R ∧ ContDiffOn ℝ 3 (u-v) {x | R < ‖x‖} ∧
       ∀ x, R < ‖x‖ → laplacian (u-v) x = -(p.k^2) • (u-v) x := by
-  obtain ⟨B, hB⟩ := hd.compact.isBounded.exists_norm_le
-  obtain ⟨C, hC⟩ := hj.compact.isBounded.exists_norm_le
+  obtain ⟨B, hB⟩ := hd.isBounded.exists_norm_le
+  obtain ⟨C, hC⟩ := hj.isBounded.exists_norm_le
   let R := max 1 (max B C)
   have ext {x : E} (hx : R < ‖x‖) : x ∈ Dᶜ ∧ x ∈ Jᶜ := by
     refine ⟨fun h => hx.not_ge ((hB x h).trans ?_), fun h => hx.not_ge ((hC x h).trans ?_)⟩
@@ -158,23 +158,34 @@ theorem exterior_difference (hd : Solid D) (hj : Solid J) (hu : p.Solves D u) (h
     rw [sub_eq_add_neg, h₁.laplacian_add nh, neg, hu.pde x (ext hx).1, hv.pde x (ext hx).2]
     simp only [Pi.add_apply, Pi.neg_apply, smul_add, smul_neg]
 
-/-- In dimensions at least two, two Dirichlet candidates in the same
+/-- Specialization to solids in the original scattering class. -/
+theorem exterior_difference (hd : Solid D) (hj : Solid J) (hu : p.Solves D u) (hv : p.Solves J v) :
+    ∃ R : ℝ, 0 < R ∧ ContDiffOn ℝ 3 (u-v) {x | R < ‖x‖} ∧
+      ∀ x, R < ‖x‖ → laplacian (u-v) x = -(p.k^2) • (u-v) x :=
+  exterior_difference_compact hd.compact hj.compact hu hv
+
+/-- In dimensions at least two, two compact Dirichlet candidates in the same
 plane-wave experiment have identical fields outside one ball. -/
-theorem rellich (p : Wave E) (hn : 2 ≤ Module.finrank ℝ E) : p.Rellich := by
+theorem rellich_compact (p : Wave E) (hn : 2 ≤ Module.finrank ℝ E)
+    (hd : IsCompact D) (hj : IsCompact J) (hu : p.Solves D u) (hv : p.Solves J v) :
+    u =ᶠ[cocompact E] v := by
   letI : MeasurableSpace E := borel E
   letI : BorelSpace E := ⟨rfl⟩
   haveI : Nontrivial E := ⟨⟨p.d, 0, fun e => by simpa [e] using p.unit⟩⟩
   let μ : Measure E := Measure.addHaar
   letI : μ.IsAddHaarMeasure := by dsimp [μ]; infer_instance
-  intro D J u v hd hj hu hv
-  obtain ⟨R, hR,hreg,hpde⟩ := exterior_difference hd hj hu hv
+  obtain ⟨R, hR,hreg,hpde⟩ := exterior_difference_compact hd hj hu hv
   have hc : Continuous (u-v) := hu.continuous.sub hv.continuous
   have hzero := Rellich.exterior_zero_of_moment_equations μ hR.le p.positive hc hreg
-    (hu.far.weighted_difference hv.far) (weighted_radial_difference hd hj hu hv)
+    (hu.far.weighted_difference hv.far) (weighted_radial_difference_compact hd hj hu hv)
     (fun _ a hlo => Rellich.moment_ode μ hn hR a hc hreg hpde hlo)
   apply Metric.mem_cocompact_of_closedBall_compl_subset 0 ⟨R, ?_⟩
   intro x hx
   have hnorm : R < ‖x‖ := by simpa [mem_closedBall, dist_zero_right] using hx
   exact sub_eq_zero.mp (hzero x hnorm)
+
+/-- Rellich agreement for the original scattering class. -/
+theorem rellich (p : Wave E) (hn : 2 ≤ Module.finrank ℝ E) : p.Rellich :=
+  fun _ _ _ _ hd hj hu hv => p.rellich_compact hn hd.compact hj.compact hu hv
 
 end Schiffer.Wave

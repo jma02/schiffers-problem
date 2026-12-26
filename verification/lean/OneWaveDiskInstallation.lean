@@ -1,5 +1,6 @@
 import OneWavePhysicalVariation
 import OneWaveSitePassage
+import OneWaveCompactExterior
 
 /-!
 # Installing the single-disk refit
@@ -24,7 +25,9 @@ def ExactCube (q : ℕ) (p : Wave ℂ) : Prop :=
     (∀ t, OpenObstacle (U t) ∧ p.ClassicalField (closure (U t)) u ∧
       ∀ x ∈ frontier (closure (U t)), AnalyticWall (closure (U t)) x) ∧
     Wave.Exhausted p U u ∧ Wave.boundedChambers (closure (U univ)) u = ∅ ∧
-    p.openList = range U ∧ p.openList.ncard = 2^q
+    p.openList = range U ∧ p.openList.ncard = 2^q ∧
+    ∀ J v, IsCompact J → IsPreconnected Jᶜ → p.Solves J v →
+      ∃ t, interior J = U t ∧ v = (closure (U t))ᶜ.indicator u
 
 namespace ArraySetup
 
@@ -79,7 +82,7 @@ theorem wall_installation {b : Disk} {S : Configuration D.B} (hq : 0 < q)
     · exact Or.inl (Or.inl (Or.inr hd))
   · intro empty k hk
     rw [full] at empty
-    obtain ⟨G,V,mat',fields,exhaust⟩ := many_open_common_geometry_scaled hq a S d.inner d.outer
+    obtain ⟨G,V,mat',fields,exhaust,compact⟩ := many_open_common_geometry_scaled hq a S d.inner d.outer
       d.inner_piece d.outer_piece d.strict d.outer_inside d.outer_apart D.s d.nested d.inner_bound
       d.gap_connected _ d.emitted_total d.wall_zero d.gap_clear d.disk_zero k hk
     let u := (incidentPhase a + installedScatter h D.s c w) ∘ Scale.dilation k hk
@@ -92,9 +95,12 @@ theorem wall_installation {b : Disk} {S : Configuration D.B} (hq : 0 < q)
     have list : (Scale.wave (experiment a G) k hk).openList = range V :=
       Subset.antisymm (fun E hE => exhaust.1 E hE (top.2 hE))
         (range_subset_iff.mpr fun t => ⟨(fields t).1,u,(fields t).2.1⟩)
-    refine ⟨G,V,u,fields,exhaust,clean,list,?_⟩
-    rw [list,← image_univ,ncard_image_of_injective _ V.injective,
-      ← powerset_univ,ncard_powerset,ncard_univ,Nat.card_fin]
+    refine ⟨G,V,u,fields,exhaust,clean,list,?_,?_⟩
+    · rw [list,← image_univ,ncard_image_of_injective _ V.injective,
+        ← powerset_univ,ncard_powerset,ncard_univ,Nat.card_fin]
+    intro J v hJ conn sol
+    exact compact J v hJ conn sol ((fields univ).2.1.exterior_agreement_compact
+      (by simp) (fields univ).1 clean hJ sol)
 
 variable {D}
 

@@ -82,7 +82,9 @@ theorem many_open_common_geometry_scaled {q : ℕ} (hq : 0 < q) (a : ℝ) {L : �
       (∀ t, OpenObstacle (U t) ∧ (Scale.wave (experiment a F) k hk).ClassicalField (closure (U t))
           ((incidentPhase a + w) ∘ Scale.dilation k hk) ∧
         ∀ x ∈ frontier (closure (U t)), AnalyticWall (closure (U t)) x) ∧
-      Wave.Exhausted (Scale.wave (experiment a F) k hk) U ((incidentPhase a + w) ∘ Scale.dilation k hk) := by
+      Wave.Exhausted (Scale.wave (experiment a F) k hk) U ((incidentPhase a + w) ∘ Scale.dilation k hk) ∧
+      Wave.CompactExhausted (Scale.wave (experiment a F) k hk) U
+        ((incidentPhase a + w) ∘ Scale.dilation k hk) := by
   classical
   let select (b : Set (Fin q)) (i : Fin q) := if i ∈ b then B i else A i
   let D (b : Set (Fin q)) := material S (⋃ i, select b i)
@@ -159,7 +161,7 @@ theorem many_open_common_geometry_scaled {q : ℕ} (hq : 0 < q) (a : ℝ) {L : �
   refine ⟨F,Y,fun t => (geo t).regular,matchAll,?_⟩
   refine scaled_exhaust S A B s inner outer incl inside sep narrow conn k hk p
     (by simp [p,Scale.wave,experiment]) u (fun b => ⟨(matchAll b).1,u,(matchAll b).2.1⟩)
-    (matchAll ∅).2.1 (matchAll univ).2.1 ?_
+    (fun t => (matchAll t).2.1) ?_
   intro i x hx
   exact clear i (e x) hx
 
@@ -178,7 +180,7 @@ theorem many_open_common_order {q : ℕ} (hq : 0 < q) (a : ℝ) {L : ℝ} (S : C
     (aux : ∀ d ∈ S.val, ∀ z, dist z d.center = d.radius → (incidentPhase a + w) z = 0)
     (k : ℝ) (hk : 0 < k) :
     ∃ F, CompleteBelow (Scale.wave (experiment a F) k hk) q := by
-  obtain ⟨F, U, _, matchAll, exhaust⟩ := many_open_common_geometry_scaled hq a S A B inner outer
+  obtain ⟨F, U, _, matchAll, exhaust, _⟩ := many_open_common_geometry_scaled hq a S A B inner outer
     strict inside sep s incl narrow conn w emit zero clear aux k hk
   exact ⟨F, U, _, matchAll, exhaust⟩
 

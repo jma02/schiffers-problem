@@ -28,7 +28,7 @@ theorem many_open_common_geometry {q : ℕ} (hq : 0 < q) (a : ℝ) {L : ℝ} (S 
       (∀ t, OpenObstacle (U t) ∧ (experiment a F).ClassicalField (closure (U t)) (incidentPhase a + w) ∧
         ∀ x ∈ frontier (closure (U t)), AnalyticWall (closure (U t)) x) ∧
       Wave.Exhausted (experiment a F) U (incidentPhase a + w) := by
-  obtain ⟨F, U, mat, members, exhaust⟩ := many_open_common_geometry_scaled hq a S A B inner outer
+  obtain ⟨F, U, mat, members, exhaust, _⟩ := many_open_common_geometry_scaled hq a S A B inner outer
     strict inside sep s incl narrow conn w emit zero clear aux 1 zero_lt_one
   have scale : Scale.wave (experiment a F) 1 zero_lt_one = experiment a F := by
     simp [Scale.wave,experiment]
@@ -74,7 +74,7 @@ theorem many_open_scaled_exact_of_no_boundedChambers {q : ℕ} (hq : 0 < q) (a :
       (∀ t, closure (U t) = (Scale.dilation k hk) ⁻¹' material S (⋃ i, if i ∈ t then B i else A i)) ∧
       (Scale.wave (experiment a F) k hk).openList = range U ∧
       (Scale.wave (experiment a F) k hk).openList.ncard = 2^q := by
-  obtain ⟨F,U,mat,members,exhaust⟩ := many_open_common_geometry_scaled hq a S A B inner outer
+  obtain ⟨F,U,mat,members,exhaust,_⟩ := many_open_common_geometry_scaled hq a S A B inner outer
     strict inside sep s incl narrow conn w emit zero clear aux k hk
   have top := no_boundedChambers_preimage (Scale.dilation k hk).toHomeomorph _ _ empty
   have full : closure (U univ) = (Scale.dilation k hk) ⁻¹' material S (⋃ i, B i) := by

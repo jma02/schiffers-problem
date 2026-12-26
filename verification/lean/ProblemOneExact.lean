@@ -44,7 +44,9 @@ theorem problem_one_exact (k : ℝ) (hk : 0 < k) (d : ℂ) (hd : ‖d‖ = 1)
       p.openList.ncard = 2^q ∧ Wave.boundedChambers (closure (U univ)) u = ∅ ∧
       ∀ t, {D ∈ p.openList | D ⊆ U t} = U '' (𝒫 t) ∧
         {D ∈ p.openList | D ⊆ U t}.ncard = 2^t.ncard ∧
-        (Wave.boundedChambers (closure (U t)) u).ncard = q - t.ncard :=
-  problem_one_exact_of_angle k hk d hd q (fun θ => OneWave.Many.exact_all_scales q hq θ k hk)
+        (Wave.boundedChambers (closure (U t)) u).ncard = q - t.ncard := by
+  obtain ⟨F,u,U,fields,nz,fin,list,count,empty,_,intervals⟩ :=
+    problem_one_exact_of_angle k hk d hd q (fun θ => OneWave.Many.exact_all_scales q hq θ k hk)
+  exact ⟨F,u,U,fields,nz,fin,list,count,empty,intervals⟩
 
 end Schiffer

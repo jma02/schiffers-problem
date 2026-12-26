@@ -145,7 +145,7 @@ theorem AtInfinity.weighted_difference (hu : p.AtInfinity u) (hv : p.AtInfinity 
 /-- The outgoing Sommerfeld estimates also give decay of the scaled radial
 derivative of the difference. Only differentiability in the far exterior is
 needed to subtract these derivatives. -/
-theorem weighted_radial_difference (hd : Solid D) (hj : Solid J)
+theorem weighted_radial_difference_compact (hd : IsCompact D) (hj : IsCompact J)
     (hu : p.Solves D u) (hv : p.Solves J v) :
     Tendsto (fun x => spreading x • fderiv ℝ (u - v) x (direction x)) (cocompact E) (𝓝 0) := by
   have hs := hu.far.outgoing.sub hv.far.outgoing
@@ -153,7 +153,7 @@ theorem weighted_radial_difference (hd : Solid D) (hj : Solid J)
   have limit := hs.add hp
   simp only [sub_zero, mul_zero, add_zero] at limit
   apply limit.congr'
-  filter_upwards [hd.compact.compl_mem_cocompact, hj.compact.compl_mem_cocompact] with x hx hy
+  filter_upwards [hd.compl_mem_cocompact, hj.compl_mem_cocompact] with x hx hy
   have plane_diff : DifferentiableAt ℝ p.plane x := by
     change DifferentiableAt ℝ (fun y => Complex.exp (Complex.ofRealCLM (p.k * inner ℝ y p.d) * Complex.I)) x
     exact Complex.differentiableAt_exp.comp x ((Complex.ofRealCLM.differentiableAt.comp x
@@ -164,5 +164,11 @@ theorem weighted_radial_difference (hd : Solid D) (hj : Solid J)
   have fv : fderiv ℝ (p.scattered v) x = _ := fderiv_fun_sub vn plane_diff
   simp only [sommerfeld, fu, fv, fderiv_sub un vn, ContinuousLinearMap.sub_apply, scattered, Complex.real_smul]
   ring
+
+/-- Specialization to solids in the original scattering class. -/
+theorem weighted_radial_difference (hd : Solid D) (hj : Solid J)
+    (hu : p.Solves D u) (hv : p.Solves J v) :
+    Tendsto (fun x => spreading x • fderiv ℝ (u - v) x (direction x)) (cocompact E) (𝓝 0) :=
+  weighted_radial_difference_compact hd.compact hj.compact hu hv
 
 end Schiffer.Wave
