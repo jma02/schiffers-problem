@@ -23,13 +23,17 @@ noncomputable section
 namespace OneWave.Observation
 open DiskGeometry Angular Derivative Hankel Reference Real OneWaveLevel
 
-/-- A zero of the local equations supplies genuine zero traces on both
-walls, before the incoming wave has been identified with a physical array. -/
-def ZeroPair (h L : ℝ) (v : Coefficients × Regular L) : Prop :=
-  ∃ K W : Set ℂ, Nested L K W ∧ closedBall 0 h ⊆ interior K ∧
+/-- The physical zero-wall properties for a specified pair of filled sets. -/
+def ZeroPairAt (h L : ℝ) (v : Coefficients × Regular L) (K W : Set ℂ) : Prop :=
+  Nested L K W ∧ closedBall 0 h ⊆ interior K ∧
     (∀ z ∈ frontier K, total h L v z = 0) ∧
     (∀ z ∈ frontier W, total h L v z = 0) ∧ K ⊆ closedBall 0 1 ∧
     (∀ z ∈ wallGap K W, total h L v z ≠ 0)
+
+/-- A zero of the local equations supplies genuine zero traces on both
+walls, before the incoming wave has been identified with a physical array. -/
+def ZeroPair (h L : ℝ) (v : Coefficients × Regular L) : Prop :=
+  ∃ K W : Set ℂ, ZeroPairAt h L v K W
 
 theorem zeroPair_of_levels {L h : ℝ} (E : Emitter h)
     {t R : ℝ≥0} (ht : 0 < t) (hL : (R:ℝ) ≤ L)
@@ -72,35 +76,49 @@ theorem central_identity {L h : ℝ} (hh : 0 < h) (β θ : ℝ) :
     (plane_continuous L 0) (fun t _ h => central_plane t h) β θ (ball_subset_closedBall hz.2)
     (hh.trans hp)
 
-/-- The moving-wall residual is C¹ at the reference site. Its coefficient
-derivative is bijective, and nearby zeros give physical wall pairs. -/
-theorem site_equations_contDiffAt (emit : ∀ h, 0 < h → h ≤ 1 → Emitter h) (θ : ℝ) :
-    ∃ (L h β : ℝ) (c : Coefficients) (F : Coefficients × Regular L → Residual)
-      (dF : Coefficients × Regular L →L[ℝ] Residual),
-      0 < L ∧ 0 < h ∧ h ≤ 1 ∧
-      HasStrictFDerivAt F dF (c,target (plane L 0) β θ) ∧
-      ContDiffAt ℝ 1 F (c,target (plane L 0) β θ) ∧ F (c,target (plane L 0) β θ) = 0 ∧
-      Function.Bijective (fun u => dF (u,0)) ∧
-      ∀ᶠ v in 𝓝 (c,target (plane L 0) β θ), F v = 0 → ZeroPair h L v := by
-  have tiny : ∀ᶠ a : ℝ in 𝓝[>] 0, a < 1/2 :=
-    (eventually_lt_nhds (by norm_num : (0:ℝ) < 1/2)).filter_mono nhdsWithin_le_nhds
-  obtain ⟨a,⟨ha,ha',_,_,hZa,hda,_,b,hb,_,hab,hZb,hdb,hpos,sep⟩,ha₁⟩ :=
-    (roots_consecutive_separated.and tiny).exists
-  let β := -(realH 1 a).re/(realH 1 a).im
+/-- The incoming and emitted coefficients of the reference radial field. -/
+abbrev radialBase (h L β θ : ℝ) : Coefficients × Regular L :=
+  (firstOutgoing H h β,target (plane L 0) β θ)
+
+/-- The two moving walls and their common residual at fixed reference radii. -/
+structure SiteEquationData (a b h L β θ : ℝ) where
+  F : Coefficients × Regular L → Residual
+  dF : Coefficients × Regular L →L[ℝ] Residual
+  K : Coefficients × Regular L → Set ℂ
+  W : Coefficients × Regular L → Set ℂ
+  strictDeriv : HasStrictFDerivAt F dF (radialBase h L β θ)
+  smooth : ContDiffAt ℝ 1 F (radialBase h L β θ)
+  zero : F (radialBase h L β θ) = 0
+  bijective : Function.Bijective (fun u => dF (u,0))
+  trace : TraceFormula dF realH h a b
+  innerSandwich : Sandwich (𝓝 (radialBase h L β θ)) a K
+  outerSandwich : Sandwich (𝓝 (radialBase h L β θ)) b W
+  walls : ∀ᶠ v in 𝓝 (radialBase h L β θ), F v = 0 → ZeroPairAt h L v (K v) (W v)
+
+/-- Build the moving walls for two prescribed consecutive, mode-separated roots.
+The regular input disk may be enlarged beyond the auxiliary readout radius. -/
+theorem site_equations_for_roots (emit : ∀ h, 0 < h → h ≤ 1 → Emitter h) (θ : ℝ)
+    {a b L β : ℝ} (ha : 0 < a) (ha₁ : a < 1/2) (hab : a < b) (hb : 2 ≤ b)
+    (large : diskRadius ha hab ≤ L)
+    (hZa : profile (realH 1) β a = 0) (hda : deriv (profile (realH 1) β) a ≠ 0)
+    (hZb : profile (realH 1) β b = 0) (hdb : deriv (profile (realH 1) β) b ≠ 0)
+    (hpos : ∀ t ∈ Ioo a b, 0 < profile (realH 1) β t)
+    (sep : ∀ n : ℕ, ‖realH (n+2) a‖/‖realH n a‖ ≠ ‖realH (n+2) b‖/‖realH n b‖) :
+    let h := (annulus ha hab).inner
+    0 < h ∧ h < a ∧ h ≤ 1 ∧ b < L ∧ Nonempty (SiteEquationData a b h L β θ) := by
   let Z := profile (realH 1) β
   let r := annulus ha hab
-  let L := diskRadius ha hab
   have hp := ha.trans hab
   have hh : 0 < r.inner := r.positive
   have hsmall : r.inner < a/2 := by
     change a^2/(4*b) < a/2
     rw [div_lt_iff₀ (by positivity)]
     nlinarith [mul_pos ha (sub_pos.mpr hab)]
-  have hh' := (show r.inner ≤ 1 by linarith only [hsmall,ha'])
+  have hh' := (show r.inner ≤ 1 by linarith only [hsmall,ha₁])
   have E := emit r.inner hh hh'
-  obtain ⟨hi,hb',hR,s,hs,sr,hJ,hj⟩ := choose_radii ha hab
-  have hL : 0 < L := (hp.trans hb').trans hR
-  have hs' : s ∈ Ioo 0 L := ⟨(half_pos hL).trans hs.1,hs.2⟩
+  obtain ⟨hi,hb',hR₀,s,hs,sr,hJ,hj⟩ := choose_radii ha hab
+  have hR : r.outer < L := hR₀.trans_le large
+  have hs' : s ∈ Ioo 0 L := ⟨(hp.trans hb').trans sr, hs.2.trans_le large⟩
   have hZ (t : ℝ) (ht : 0 < t) : AnalyticAt ℝ Z t := profile_analytic (real_analytic 1 ht) β
   have hode (t : ℝ) (ht : t ∈ Ioo a b) :
       t^2*deriv (deriv Z) t + t*deriv Z t + (t^2-1)*Z t = 0 :=
@@ -109,7 +127,7 @@ theorem site_equations_contDiffAt (emit : ∀ h, 0 < h → h ≤ 1 → Emitter h
   have hg : Flux.band a b ⊆ (closedBall 0 r.inner)ᶜ ∩ ball (0:ℂ) L := by
     intro z hz
     have ho : 2*b < L := hR
-    have hm : b+1 < L := by linarith only [hb.1,ho]
+    have hm : b+1 < L := by linarith only [hb,ho]
     exact ⟨by rw [mem_compl_iff,mem_closedBall,dist_zero_right,not_le]; exact hsmall.trans_le hz.2,
       mem_ball.mpr ((mem_closedBall.mp hz.1).trans_lt hm)⟩
   let data (j : ℝ) (hp : 0 < j) (hin : j ∈ ({a,b}:Set ℝ)) (hz : Z j = 0) (hd : deriv Z j ≠ 0) :=
@@ -148,14 +166,33 @@ theorem site_equations_contDiffAt (emit : ∀ h, 0 < h → h ≤ 1 → Emitter h
   have bij := partial_bijective_of_mode_inputs (form.partialFormula hh ha hp)
     hh ha hab (fun n _ ht => nonzero n ht) sep
     (normalized_limit hh ha) (normalized_limit hh hp) (β:=β) hZa
-  refine ⟨L,r.inner,β,firstOutgoing H r.inner β,F,dF,hL,hh,hh',hf,hfc,hz,bij,?_⟩
+  refine ⟨hh,hi,hh',hb'.trans hR,⟨⟨F,dF,K,W,hf,hfc,hz,bij,form,hK,hW,?_⟩⟩⟩
   filter_upwards [levels,clear,hK (1/2) (by norm_num)] with v hv hzv hk he
   rw [he] at hv
   obtain ⟨nest,core,zk,zw⟩ := zeroPair_of_levels E (t:=Graph.lo r) r.positive (R:=Graph.hi r)
     hR.le hv
-  exact ⟨K v,W v,nest,core,zk,zw,hk.2.trans
+  exact ⟨nest,core,zk,zw,hk.2.trans
     ((ball_subset_ball (show a+1/2 ≤ 1 by linarith only [ha₁])).trans ball_subset_closedBall),
     hzv nest zk zw⟩
+
+/-- The moving-wall residual is C¹ at the reference site. Its coefficient
+derivative is bijective, and nearby zeros give physical wall pairs. -/
+theorem site_equations_contDiffAt (emit : ∀ h, 0 < h → h ≤ 1 → Emitter h) (θ : ℝ) :
+    ∃ (L h β : ℝ) (c : Coefficients) (F : Coefficients × Regular L → Residual)
+      (dF : Coefficients × Regular L →L[ℝ] Residual),
+      0 < L ∧ 0 < h ∧ h ≤ 1 ∧
+      HasStrictFDerivAt F dF (c,target (plane L 0) β θ) ∧
+      ContDiffAt ℝ 1 F (c,target (plane L 0) β θ) ∧ F (c,target (plane L 0) β θ) = 0 ∧
+      Function.Bijective (fun u => dF (u,0)) ∧
+      ∀ᶠ v in 𝓝 (c,target (plane L 0) β θ), F v = 0 → ZeroPair h L v := by
+  have tiny : ∀ᶠ a : ℝ in 𝓝[>] 0, a < 1/2 :=
+    (eventually_lt_nhds (by norm_num : (0:ℝ) < 1/2)).filter_mono nhdsWithin_le_nhds
+  obtain ⟨a,⟨ha,_,_,_,hZa,hda,_,b,hb,_,hab,hZb,hdb,hpos,sep⟩,ha₁⟩ :=
+    (roots_consecutive_separated.and tiny).exists
+  obtain ⟨hh,_,hh',hbL,⟨D⟩⟩ := site_equations_for_roots emit θ ha ha₁ hab hb.1
+    le_rfl hZa hda hZb hdb hpos sep
+  exact ⟨_,_,_,_,D.F,D.dF,(ha.trans hab).trans hbL,hh,hh',D.strictDeriv,D.smooth,
+    D.zero,D.bijective,D.walls.mono (fun v hv he => ⟨D.K v,D.W v,hv he⟩)⟩
 
 /-- One reference local equation works at each of finitely many sites. -/
 theorem site_equations (emit : ∀ h, 0 < h → h ≤ 1 → Emitter h) (θ : ℝ) :
