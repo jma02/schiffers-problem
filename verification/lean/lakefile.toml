@@ -312,4 +312,9 @@ roots = [
   "OneWaveMovingSmooth",
   "OneWaveRefit",
   "OneWaveManyRefit",
+  "OneWaveRefitVariation",
+  "OneWaveUniformRefit",
+  "OneWaveThirdRay",
+  "OneWaveInstallExact",
+  "OneWaveFullArray",
 ]

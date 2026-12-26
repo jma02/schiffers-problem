@@ -5,6 +5,9 @@ import OneWaveHankelSeparation
 import OneWaveRegularInterior
 import OneWaveConsecutive
 import OneWaveShellStable
+import OneWaveMovingSmooth
+import OneWaveDerivativeInvertible
+import OneWaveManyRefit
 
 /-! # The two moving walls before choosing the remote array
 
@@ -69,13 +72,15 @@ theorem central_identity {L h : ℝ} (hh : 0 < h) (β θ : ℝ) :
     (plane_continuous L 0) (fun t _ h => central_plane t h) β θ (ball_subset_closedBall hz.2)
     (hh.trans hp)
 
-/-- One reference local equation works at each of finitely many sites. -/
-theorem site_equations (emit : ∀ h, 0 < h → h ≤ 1 → Emitter h) (θ : ℝ) :
+/-- The moving-wall residual is C¹ at the reference site. Its coefficient
+derivative is bijective, and nearby zeros give physical wall pairs. -/
+theorem site_equations_contDiffAt (emit : ∀ h, 0 < h → h ≤ 1 → Emitter h) (θ : ℝ) :
     ∃ (L h β : ℝ) (c : Coefficients) (F : Coefficients × Regular L → Residual)
       (dF : Coefficients × Regular L →L[ℝ] Residual),
       0 < L ∧ 0 < h ∧ h ≤ 1 ∧
-      HasStrictFDerivAt F dF (c,target (plane L 0) β θ) ∧ F (c,target (plane L 0) β θ) = 0 ∧
-      (∀ y, ∃ u, dF (u,0) = y) ∧
+      HasStrictFDerivAt F dF (c,target (plane L 0) β θ) ∧
+      ContDiffAt ℝ 1 F (c,target (plane L 0) β θ) ∧ F (c,target (plane L 0) β θ) = 0 ∧
+      Function.Bijective (fun u => dF (u,0)) ∧
       ∀ᶠ v in 𝓝 (c,target (plane L 0) β θ), F v = 0 → ZeroPair h L v := by
   have tiny : ∀ᶠ a : ℝ in 𝓝[>] 0, a < 1/2 :=
     (eventually_lt_nhds (by norm_num : (0:ℝ) < 1/2)).filter_mono nhdsWithin_le_nhds
@@ -136,14 +141,14 @@ theorem site_equations (emit : ∀ h, 0 < h → h ≤ 1 → Emitter h) (θ : ℝ
     exact hv z hz i hi
   have analytic (v) := (total_analytic E v).mono hg
   have walls := nested_flux hh hi hab hb' hR.le hZ hode hZa hZb hda hdb analytic hconv
-  obtain ⟨F,dF,hf,hz,form,K,W,hK,hW,levels⟩ := Graph.local_equation
+  obtain ⟨F,dF,hf,hfc,hz,form,K,W,hK,hW,levels⟩ := Graph.local_equation_contDiffAt
     (data a ha (by simp) hZa hda).continuation (data b hp (by simp) hZb hdb).continuation
     hi hab hb' walls
   have clear := eventually_nonzero_wallGap (L := L) ha hab hZ hpos hda hdb analytic hconv hK hW
-  have surj := partial_surjective_of_mode_inputs (form.partialFormula hh ha hp)
+  have bij := partial_bijective_of_mode_inputs (form.partialFormula hh ha hp)
     hh ha hab (fun n _ ht => nonzero n ht) sep
     (normalized_limit hh ha) (normalized_limit hh hp) (β:=β) hZa
-  refine ⟨L,r.inner,β,firstOutgoing H r.inner β,F,dF,hL,hh,hh',hf,hz,surj,?_⟩
+  refine ⟨L,r.inner,β,firstOutgoing H r.inner β,F,dF,hL,hh,hh',hf,hfc,hz,bij,?_⟩
   filter_upwards [levels,clear,hK (1/2) (by norm_num)] with v hv hzv hk he
   rw [he] at hv
   obtain ⟨nest,core,zk,zw⟩ := zeroPair_of_levels E (t:=Graph.lo r) r.positive (R:=Graph.hi r)
@@ -151,5 +156,36 @@ theorem site_equations (emit : ∀ h, 0 < h → h ≤ 1 → Emitter h) (θ : ℝ
   exact ⟨K v,W v,nest,core,zk,zw,hk.2.trans
     ((ball_subset_ball (show a+1/2 ≤ 1 by linarith only [ha₁])).trans ball_subset_closedBall),
     hzv nest zk zw⟩
+
+/-- One reference local equation works at each of finitely many sites. -/
+theorem site_equations (emit : ∀ h, 0 < h → h ≤ 1 → Emitter h) (θ : ℝ) :
+    ∃ (L h β : ℝ) (c : Coefficients) (F : Coefficients × Regular L → Residual)
+      (dF : Coefficients × Regular L →L[ℝ] Residual),
+      0 < L ∧ 0 < h ∧ h ≤ 1 ∧
+      HasStrictFDerivAt F dF (c,target (plane L 0) β θ) ∧ F (c,target (plane L 0) β θ) = 0 ∧
+      (∀ y, ∃ u, dF (u,0) = y) ∧
+      ∀ᶠ v in 𝓝 (c,target (plane L 0) β θ), F v = 0 → ZeroPair h L v := by
+  obtain ⟨L,h,β,c,F,dF,hL,hh,hh',hf,_,hz,hbij,hzero⟩ := site_equations_contDiffAt emit θ
+  exact ⟨L,h,β,c,F,dF,hL,hh,hh',hf,hz,hbij.2,hzero⟩
+
+/-- A common reference site admits a single C¹ branch of fitted coefficients
+for all small simultaneous changes in background and feedback. Every fitted
+site has both physical zero walls and a zero-free open shell. -/
+theorem many_site_refit (emit : ∀ h, 0 < h → h ≤ 1 → Emitter h) (θ : ℝ) (q : ℕ) :
+    ∃ (L h β : ℝ) (c : Coefficients)
+      (x : (Fin q → Regular L) × ((Fin q → Coefficients) →L[ℝ] (Fin q → Regular L)) →
+        (Fin q → Coefficients)),
+      0 < L ∧ 0 < h ∧ h ≤ 1 ∧
+      x ((fun _ => target (plane L 0) β θ),0) = (fun _ => c) ∧
+      ∃ δ > 0, ∀ (b : Fin q → Regular L) (T : (Fin q → Coefficients) →L[ℝ] (Fin q → Regular L)),
+        ‖b - (fun _ => target (plane L 0) β θ)‖ < δ → ‖T‖ < δ →
+        ContDiffAt ℝ 1 x (b,T) ∧ ∀ i, ZeroPair h L (x (b,T) i,b i + T (x (b,T)) i) := by
+  obtain ⟨L,h,β,c,F,dF,hL,hh,hh',hf,hfc,hz,hbij,hzero⟩ := site_equations_contDiffAt emit θ
+  obtain ⟨x,hbase,δ,hδ,solve⟩ := Many.many_feedback_contDiffAt q hf hz hfc hbij
+    (show {v | F v = 0 → ZeroPair h L v} ∈ 𝓝 (c,target (plane L 0) β θ) from hzero)
+  refine ⟨L,h,β,c,x,hL,hh,hh',hbase,δ,hδ,?_⟩
+  intro b T hb hT
+  obtain ⟨hxc,hi⟩ := solve b T hb hT
+  exact ⟨hxc,fun i => (hi i).1 (hi i).2⟩
 
 end OneWave.Observation
