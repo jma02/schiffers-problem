@@ -38,6 +38,8 @@ At three sites the choices are indexed by the eight subsets of $\{1,2,3\}$. One 
 
 Read the [longer construction](one_wave_construction.tex) first. It sets up several sites where the inner or outer wall can be chosen independently. The [exact-count argument](one_wave_exact_count.tex) then addresses a different question. Could a new wall elsewhere produce a further candidate? Excluding such walls is what turns $2^q$ examples into an exhaustive list. Compare the [finite-list theorem](../finite-list/README.md).
 
+The [five-page alternative](one_wave_one_disk.tex) uses a fixed third angular mode at the start and one additional disk at the end. Its [formal verification record](../scratchpad/unconditional-round/357-one-disk.md) separates the checked implication from its realization by the physical array.
+
 | Further question | Supporting papers |
 |---|---|
 | What changes in higher dimensions? | [Higher-dimensional construction](one_wave_dimensions.tex) |

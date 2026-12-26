@@ -1,0 +1,367 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[hidelinks]{hyperref}
+\definecolor{sea}{RGB}{14,102,104}
+\definecolor{rust}{RGB}{153,66,28}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\List}{\mathcal L}
+\newcommand{\bd}{\partial}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\iu}{\mathrm i}
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{\color{sea}#1}\quad}
+\newcommand{\Ha}{H^{(1)}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\dist}{\operatorname{dist}}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries One extra disk suffices to finish the count}\\[6pt]
+{\small A shorter last step for \emph{Exactly \(2^q\) candidates in a one-wave list}}
+\end{center}
+
+\noindent
+Fix a wave number \(k>0\) and direction \(d\in S^1\). The incident wave is
+\(\exp(\iu k d\cdot x)\). A match is a bounded nonempty open set with
+one-sided \(C^2\) boundary and connected exterior giving the specified
+complex far field in every observation direction. The boundary condition
+is Dirichlet, and the scattered wave is outgoing.
+
+\begin{theorem}\label{main}
+In the planar construction with \(q\ge1\) sites, the initial array can
+be chosen so that adding just one more sound-soft disk and recomputing
+the walls gives exactly \(2^q\) matches. The center can be chosen in
+an open dense subset of any sufficiently remote open ball. For each such
+center all sufficiently small positive radii work.
+\end{theorem}
+
+The initial array can already contain many disks. The pattern may change
+when we adjust the radius. The assertion is about the full list for each
+resulting pattern. It also allows an arbitrarily small value of \(k\)
+times the perimeter of the least match, as in the exact-count paper.
+
+\topic{What is left to prove.}
+Work at \(k=1\) and divide lengths by \(k\) at the end. At each site
+there are two possible walls enclosing domains \(K_i\Subset W_i\).
+The array is common to all choices. Write \(T\) for the obstacle using
+all the outer walls, and \(U\) for the total field. By the containment
+argument, exactly the \(2^q\) choices match inside \(T\), provided the
+inner pieces fit in unit disks and \(U\) has no zeros in the open shells.
+A further match would have to protrude into \(E_T=\R^2\setminus\cl T\).
+
+\begin{center}
+\begin{tikzpicture}[x=.82cm,y=.82cm,font=\small]
+ \draw[gray] (0,0) ellipse (4.35 and 1.47);
+ \node[gray,above] at (0,1.47) {control region};
+ \filldraw[fill=sea!55,draw=sea] (-2.25,.03) circle (.9);
+ \draw[sea!90!black,densely dashed] (-2.25,.03) circle (.32);
+ \node at (-2.25,.03) {\(K_i\)};
+ \node at (-2.25,-.6) {\(W_i\)};
+ \foreach \x/\y in {-.7/-.76,.05/-.9,1.1/-.75,2.2/-.53,2.85/-.7}
+   \fill[sea] (\x,\y) circle (.10);
+ \draw[rust,thick] (.3,.17) ellipse (1.08 and .57);
+ \filldraw[fill=sea!15,draw=sea] (.13,.18) circle (.26);
+ \draw[very thick,sea!75!black] (.13,.18)--(1,.04)--(2,.63)--(4.9,.63);
+ \fill (4.9,.63) circle (.055) node[above] {\(a_0\)};
+ \fill[rust] (1.37,.26) circle (.075);
+ \node[rust,above] at (1.3,.91) {old zeros};
+ \draw[rust,->] (1.2,.89)--(.94,.65);
+ \draw[gray,dashed] (6.3,-.26) circle (.75);
+ \fill[sea] (6.3,-.26) circle (.10);
+ \node[below] at (6.3,-1.03) {one new disk};
+\end{tikzpicture}
+
+\small A path from a compact patch to the far fluid can cross an old zero
+curve.\\The new field needs to stay nonzero along the path.
+\end{center}
+
+\topic{The test.}
+A \emph{chamber} is a bounded component of \(\{x\in E_T:U(x)\ne0\}\).
+If this set has no bounded component, every match lies inside \(T\).
+Indeed, let \(G\) be the unbounded common exterior of \(T\) and a match.
+Rellich's lemma gives agreement there. The relative boundary of \(G\)
+in \(E_T\) lies on the other obstacle and has \(U=0\). Thus the component
+reaching infinity lies in \(G\). Without bounded chambers this component
+is dense in \(E_T\) by analyticity, so no open part of the match can
+protrude. Regularity gives \(\operatorname{int}\cl T=T\).
+
+\newpage
+\section*{1. One fixed angular order breaks the extra circles}
+
+Use the two-wall solution from Section 2 of the construction paper.
+Write \(H_j=\Ha_j\) and \(Z=J_1+\beta Y_1\). Take the first two roots
+\(a<b\) of \(Z\), with \(a\downarrow0\), so \(\beta=-J_1(a)/Y_1(a)\to0^+\)
+and \(2<b<10\). The reference total field is \(Z(r)\ee^{\iu\theta}\).
+Take the reporting radius \(L\) as large as needed with \(Z(L)\ne0\).
+
+\begin{lemma}\label{three}
+For all sufficiently small \(a\), and \emph{every} further root \(c>b\),
+the three complex numbers \(P(a),P(b),P(c)\) are noncollinear, where
+\(P=H_3/H_1\).
+\end{lemma}
+
+\begin{proof}
+The recurrence and the Wronskian give
+\[
+  P(r)=8/r^2-1-\frac{4H_0(r)}{rH_1(r)},\qquad
+  \Im P(r)=-\frac{8}{\pi r^2|H_1(r)|^2}.
+\]
+
+At a root \(r\), \(Y_1(r)Z'(r)=-2/(\pi r)\), so
+\(\Im P(r)=-2\pi Z'(r)^2/(1+\beta^2)\). This increases strictly along
+the roots. Indeed the order-one equation gives
+\[
+  \frac{d}{dr}\left[ Z^2+(Z'+Z/r)^2\right]=-2Z^2/r.
+\]
+The bracket equals \(Z'^2\) at a root and decreases strictly between
+distinct roots. This also applies to \(\beta=0\).
+
+If the claim fails, take a sequence \(a\to0\) with collinear triples.
+Pass to a subsequence with \(b\to b_*>0\) and \(c\to c_*\le\infty\).
+Then \(J_1(b_*)=0\). A finite \(c_*\) is a strictly later root of \(J_1\).
+Equality would force a double root by Rolle's theorem and local \(C^1\)
+convergence. For \(c_*=\infty\) use \(P(c)\to-1\).
+In either case \(\Im(P(c)-P(b))\) has a strictly positive limit.
+But \(a^2(P(a)-P(b))\to8\) by the small-argument expansions. The limiting
+vectors cannot be parallel.
+\end{proof}
+
+\topic{Use a regular third mode.}
+Perturb the incident field by \(\tau J_3(r)\ee^{3\iu\theta}\) and refit
+the two walls, with \(\tau\) real. In the linearized projected equations
+only the pair of orders \(-1,3\) is forced. All other blocks are
+invertible, including the constant with its gauge. The derivative
+of the second quadrature \(\Im(\ee^{-\iu\theta}U)\) on a reference
+circle is therefore
+\[
+ \Im\!\left(\ee^{2\iu\theta}
+      [J_3(r)+A H_3(r)-\cl{B}\,\cl{H_1(r)}]\right),
+ \qquad A,B\in\C .
+\]
+Motion of a circle contributes zero since this quadrature vanishes
+identically at the reference field. The bracket vanishes at \(a,b\).
+At any root, \(\cl{H_1}/H_1=\gamma\) is the same unit number, because
+\(J_1=-\beta Y_1\). Dividing the bracket by \(H_1\) gives
+\[
+        (A+1/2)P+(\gamma/2)\cl{P}-\gamma\cl{B} .
+\]
+This nonconstant real-affine map cannot vanish at three noncollinear
+points. Thus every further root has a nonzero second harmonic.
+
+On the nearby zero graph of the first quadrature, the second divided
+by \(\tau\) converges in \(C^1\) in angle to this harmonic. This follows
+by implicit differentiation at the simple radial root and interior
+derivative estimates. Its zeros are simple. There are only finitely many
+circles up to the fixed \(L\), so one small \(\tau\ne0\) works for all of
+them. Each extra circle gives four simple zeros.
+
+\newpage
+\section*{2. Pick the paths before adding the disk}
+
+Take the distant array \(A_0\) from Section 3 of the exact-count paper,
+using the perturbed regular wave from Section 1 above as target. The
+new summand is a Herglotz wave, so the approximation argument applies
+unchanged. The open shells remain zero-free by the radial derivative
+test in the two collars and compactness in between. The simple exterior
+zeros in the central reporting disks persist under this approximation.
+Elsewhere on their closed fluid parts away from the wall collars,
+a positive minimum off the small zero neighborhoods excludes new zeros.
+
+Let \(O\) be the complement of the closed central reporting disks and
+the closed unit disks about the array centers. They are pairwise
+disjoint. Write \(\Omega\) for the original exterior of the largest
+filling, \(U\) for its field. We can take \(U\ne0\) in the fluid
+of the array reporting disks by the collar argument of Section 3 of
+the exact-count paper. Thus
+\[
+             \{x\in\Omega\setminus O:U(x)=0\}
+                   \quad\text{is at most countable.}
+\]
+Outside some closed disk \(B=\cl{B_R(0)}\) containing all the reporting
+disks, \(|U|>3/4\). Fix an anchor \(a_0\notin B\).
+
+\topic{A lower bound on the area of a chamber.}
+For any of our fields at \(k=1\), a bounded chamber \(H\) supports a
+nonzero real quadrature \(f\in H^1_0(H)\) with
+\(\|\nabla f\|_2^2=\|f\|_2^2\). Truncation at levels \(\pm t\) gives
+compactly supported approximants in \(H\), even for irregular boundaries.
+Indeed \(f\) vanishes on \(\partial H\) by continuity of the Dirichlet
+zero extension. The truncation
+\(f_t=\operatorname{sgn}(f)(|f|-t)_+\) has compact support in \(H\).
+Testing the equation gives
+\(\int_{\{|f|>t\}}|\nabla f|^2=\int_H f f_t\). Passing to the limit
+gives the energy identity and convergence in \(H^1\), since the weak
+gradient vanishes almost everywhere on \(\{f=0\}\).
+
+For smooth compactly supported \(f\), integrate the derivative along the
+two halves of a horizontal line. Each half controls the value at the
+point, so \(2|f(x,y)|\le\int_\R|\partial_1 f(t,y)|\,dt\).
+Multiply by the vertical inequality, integrate and pass to the limit.
+With \(|H|\) denoting area,
+\[
+  4\|f\|_2^2\le\|\partial_1 f\|_1\|\partial_2 f\|_1
+       \le \tfrac12 |H|\,\|\nabla f\|_2^2,\qquad |H|\ge8 .
+\]
+This elementary estimate is enough for the argument.
+
+\topic{A finite task.}
+Choose finitely many closed balls in \(\Omega\cap\{U\ne0\}\) covering
+all but area less than one of \(B\cap\Omega\). This uses inner regularity,
+compactness and the fact that a nontrivial real-analytic field has a
+zero set of area zero. Join their centers to \(a_0\) by polygonal paths
+in \(\Omega\) with nonzero vertices, avoiding the countable exceptional
+set above. Indeed, start with a chain of open balls. In each overlap one
+can avoid the zero set and the countably many lines joining a fixed
+endpoint to a forbidden point. Insert an intermediate vertex in the
+last ball to handle both endpoints there.
+
+On each segment the restriction of \(U\) is real analytic with nonzero
+endpoints, hence has finitely many zeros. All these zeros are in \(O\).
+Let \(K\) be the union of the closed balls, the anchor and the segments.
+It is compact in the old fluid. Only now choose an open ball \(Y\)
+of possible centers so remote that every unit disk centered in \(Y\)
+misses \(K\cup B\) by a positive distance.
+
+\newpage
+\section*{3. Differentiate with the walls allowed to move}
+
+We give the one-center version of Section 4 of the exact-count paper.
+Fix \(y\in Y\). The new physical radius is \(t=\exp(-1/s)\) for \(s>0\).
+On regular inputs \(f\) on the unit disk about \(y\), write \(S_y(s)f\)
+for the outgoing wave scattered by that disk of radius \(t\). Set
+\(S_y(0)=0\). On each fixed region separated from \(y\),
+\[
+    S_y(s)f(x)=-s\frac{\iu\pi}{2}f(y)H_0(|x-y|)
+                  +O(s^2)\|f\|_\infty .
+\]
+Indeed the constant angular mode has multiplier
+\(-J_0(t)/H_0(t)=-\iu\pi s/2+O(s^2)\). The remaining modes are
+\(O(t^2)\) by the disk estimates. We can use the operator itself as
+the small parameter in the wall equations.
+
+\topic{Where the feedback enters.}
+Write \(P_0\) for the plane wave. The local regular inputs are \(p_i\),
+and \(w_i(p_i)\) are their fitted outgoing corrections, translated to
+their respective sites. Put \(v=\sum_i w_i(p_i)\), \(g=S_y(s)f\).
+Let \(\B\) scatter an input from the old fixed array \(A_0\).
+Write brackets for restriction to each reporting disk. Solve
+\[
+ \begin{aligned}
+  p_i&=[P_0+\sum_{j\ne i}w_j(p_j)+g+\B(P_0+v+g)]_i,\\
+  f&=[P_0+v+\B(P_0+v+g)]_y .
+ \end{aligned}
+\]
+The second equation omits the disk's own wave. At \(s=0\) it gives
+\(f=[U]_y\). The derivative of left minus right in \((p,f)\) is
+lower triangular there, with diagonal \(I-D\Phi,I\), where \(\Phi\)
+is the original fixed point map for \(p\).
+
+The first diagonal operator is invertible by the contraction estimate.
+More explicitly, use as parameter the tuple of restrictions of
+\(S_y(s)\) to the old reporting disks, in operator norm. The residual is
+\(C^1\) in this tuple and the unknowns by bounded linear scattering on
+the fixed disks and the local moving-wall construction. The implicit
+function theorem supplies exact solutions and a first variation at
+zero. All eliminated array waves are put back in
+\(U_{y,s}=P_0+v+g+\B(P_0+v+g)\).
+
+\topic{What depends analytically on the center.}
+With the derivatives evaluated at the old solution, put
+\[
+  g_y(x)=-\frac{\iu\pi}{2}U(y)H_0(|x-y|),\qquad
+  \dot p=(I-D\Phi)^{-1}\big([g_y+\B g_y]_i\big)_i,\qquad
+  \dot v=\sum_i D w_i(p_i)[\dot p_i].
+\]
+Uniformly on \(K\),
+\[
+ U_{y,s}(x)=U(x)+sV_y(x)+o(s),\qquad
+ V_y(x)=g_y(x)+\underbrace{\dot v(x)+\B(g_y+\dot v)(x)}_{E_x(y)} .
+\]
+On compact path portions inside a central reporting disk the multipole
+series converges with derivatives at radii above the control radius.
+Inside an old array annulus the fixed-disk Fourier series gives bounded
+evaluation on compact sets separated from the physical disk.
+For each path zero \(x\in O\), \(E_x\) extends real analytically to
+\(O\), including \(x\). Indeed only restrictions of \(g_y\) to the old
+reporting disks enter \(E_x\). Their positive distance to any fixed
+\(y\in O\) gives a common neighborhood of analyticity in the uniform
+norm by complexifying the two real coordinates of \(y\).
+The remaining operators are bounded and real linear. This is why the
+factor \(U(y)\) stays inside the response formula.
+
+\newpage
+\section*{4. One center clears every path}
+
+\topic{A zero of any order.}
+At a path zero \(x\), no nonzero real linear functional \(\ell\) on \(\C\)
+annihilates \(V_y(x)\) on an open subset of \(Y\). Such an identity would
+continue through \(O\setminus\{x\}\), which is connected. The expansion
+\(-\iu\pi H_0(r)/2=J_0(r)\log r+A(r^2)\), with \(A\) analytic at zero,
+would give
+\[
+    J_0(|y-x|)\ell(U(y))\log|y-x|+B_x(y)=0
+\]
+with both coefficients analytic across \(x\). If the first coefficient
+had a nonzero Taylor term, choose a ray seeing its first such term,
+of degree \(m\). Lower terms of \(B_x\) must vanish along this ray.
+Division by the radius to power \(m\) then leaves an unbounded logarithm
+plus a bounded term. Thus \(\ell(U)=0\) near \(x\) and throughout \(O\).
+But \(U(td)=\ee^{\iu t}+o(1)\) approaches both \(1\) and \(\iu\)
+along sequences. This proves the assertion even when \(U(x)=0\).
+
+Along a segment with unit tangent \(e\), factor
+\(U(x+he)=h^m b(h)\), where \(b(0)\ne0\) and \(b\) is analytic.
+The functional \(\ell(z)=\Im(\cl{b(0)}z)\) therefore excludes just
+a closed nowhere dense set of centers by the preceding argument.
+Intersect the finitely many open dense sets of allowed centers, one
+for each incidence of a segment with a zero. Fix any \(y\) in their
+intersection. Uniformly for small \(h\),
+\[
+ \Im(\cl{b(h)}U_{y,s}(x+he))
+    =s\left[\Im(\cl{b(h)} V_y(x+he))+o(1)\right].
+\]
+
+The bracket stays away from zero in a small interval for all small
+\(s>0\). Compactness gives nonvanishing on the remaining parts of the
+paths and on the chosen closed balls. They remain in the new exterior
+\(\Omega_s\) because they had positive clearance and the old walls move
+continuously.
+
+\topic{Finish the count.}
+Outside \(B\cup\cl{B_1(y)}\), \(U_{y,s}\) converges uniformly to \(U\).
+The new disk estimate is uniform there. The old outgoing waves converge
+on compact subsets away from their emitting pieces, with Cauchy data
+converging on a fixed large circle enclosing all disks. The exterior
+Green formula then gives uniform convergence beyond twice its radius.
+Thus the connected region outside the two disks belongs to the
+unbounded nonzero component, as do the paths and the closed balls.
+
+The area of \(\Omega_s\setminus\Omega\) tends to zero by convergence of
+the radial graphs of the finitely many old walls. The added disk can
+only remove fluid. Take that area below one. Any bounded chamber must
+fit in the union of the uncovered old fluid in \(B\), the newly exposed
+fluid, and the unit reporting disk about \(y\). Their combined area is at
+most \(2+\pi<8\). This contradicts Section 2.
+
+The shell, separation and small-core conditions are open under this
+refitting, by the collar estimates. To meet any strict perimeter budget,
+start with slack, use continuity of the inner perimeters, and add only
+\(2\pi\exp(-1/s)\). The test on page one proves Theorem~\ref{main}.
+\hfill\(\square\)
+
+\medskip
+\noindent{\small\textbf{Verification scope.} This proof uses the cited
+construction and the old-array estimates. The Lean theorem
+\texttt{DiskFamily.open\_dense\_exact} checks the last implication under
+explicit hypotheses on the recomputed fields, including membership of
+all the choices and exhaustion below the top. It uses a spectral area
+bound and a separate width bound for the extra disk.}
+\end{document}
