@@ -25,7 +25,7 @@ The [upper-family count](lean/FiniteUpperCount.lean) and [reference cover](lean/
 
 The [local reference cover](lean/FiniteLocalCover.lean) subtracts the chamber count of an enclosing match in the classical statement. For the [two-component square bound](../finite-list/two_component_square.tex), Lean proves the [degree estimate](lean/FiniteDegreeDrop.lean) and [weighted induction](lean/FiniteQuarter.lean). Construction of the graphs and induction alternatives from scattering data remains on paper. See the [square bound ledger](../scratchpad/unconditional-round/352-two-component-square.md).
 
-To evaluate the crossing comparison at $h=20$ and cutoff three, run `python3 verification/check_profiles.py --count 20 3`. The result is 902. Run `make check-profiles` to compare the recurrences and stopping rule through budget 400, [enumerate triangle-free graphs](check_degree_graph.py) through eight vertices and test the weighted bound through budget 150.
+To evaluate the crossing comparison at $h=20$ and cutoff three, run `python3 verification/check_profiles.py --count 20 3`. The result is 902. Run `make check-profiles` to compare the recurrences and stopping rule through budget 400, [enumerate triangle-free graphs](check_degree_graph.py) through eight vertices and test the weighted bound through budget 150. The same target checks the product estimate in the [fixed-cutoff paper](../finite-list/all_component_savings.tex) by [integer polynomial expansion](check_product_bernstein.py) and [separate rational subdivision](check_abel_product.py). See the [cutoff ledger](../scratchpad/unconditional-round/353-component-cutoffs.md) for the scope of these checks.
 
 ## Interval bounds for the prescribed layouts
 

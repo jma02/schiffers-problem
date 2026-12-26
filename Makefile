@@ -17,6 +17,8 @@ check-lean:
 check-profiles:
 	python3 verification/check_profiles.py 400
 	python3 verification/check_degree_graph.py 150
+	python3 verification/check_product_bernstein.py
+	python3 verification/check_abel_product.py
 
 finite_list_short.pdf: $(wildcard numerics/finite_list_*.pdf)
 counterexample/one_wave_walkthrough.pdf: $(wildcard numerics/one_wave_*.pdf)

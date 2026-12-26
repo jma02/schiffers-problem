@@ -1,0 +1,336 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\newcommand{\Int}{\operatorname{int}}
+\title{A binomial bound uniform in the component cutoff}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+Fix a nonempty list of all sound-soft obstacles yielding a specified
+full complex far field for one incident plane wave at positive
+frequency, in any dimension at least two. Use compact solids equal
+to the closures of their interiors, with connected exterior and
+one-sided $C^{1,\mathrm{Dini}}$ walls. Alternatively use closures of
+bounded open $C^2$ obstacles with connected exterior. Let $L_s$
+count the matches with at most $s$ connected material components.
+Write $h$ for the largest number of bounded connected components of
+the exterior nonzero set of the total field of any inclusion-minimal
+match. All global minima enter this budget.
+
+Take binomial coefficients to be zero outside their usual index range.
+For integers $n,j\ge0$ put $B(n,j)=\sum_{i=0}^j\binom ni$ and
+$B_+(n,j)=B(\max(n,0),j)$ for all integer $n$.
+
+\begin{theorem}\label{th:uniform}
+One absolute integer $C\ge2$ works for all the above data and
+all integers $s\ge2$. We have $L_s\le B(h+C,s)/2$. For $s\ge4$
+the stronger estimate is
+\[
+ L_s\le\frac12 B(h+C,s)-\frac1{10}B_+(h+C-4L_1,s).
+\]
+Consequently, along every sequence with $h\to\infty$ and
+$2\le s=o(h)$,
+\[
+                \limsup\frac{L_s}{B(h,s)}\le\frac12 .
+\]
+\end{theorem}
+
+The constant is existential. The separate estimate in \cite{all}
+gives explicit bounds with a shift $2s$ in a power at every cutoff.
+Here the binomial expression keeps the saving when $s$ grows faster
+than $\sqrt h$. The bounds concern list sizes and do not assert
+that a particular size is realized by obstacles.
+
+\section{Local formulation and choice of a failing list}
+
+Use the complete local lists and chamber budgets of \cite{all}.
+A fixed assembly $Q$ is separated from a variable region $V$,
+all enclosed matches contain $Q$, and $Q$ alone fails to match.
+Only variable components are counted. A budget $h$ bounds the
+chambers in $\Int V$ for every globally minimal match in the
+enclosure. The root has $Q$ empty. The $w$ auxiliary labels in
+\[
+ S_j(h,w)=\sum_{i=0}^{j-1}\binom wi L_{j-i}
+\]
+can be chosen independently and count toward the cutoff. Every
+augmented choice has at least one genuine variable piece. We write
+$r=L_1$, $T=h+w$, $N=T+C$, and
+\[
+               G(N,r)=\tfrac12 B(N,s)-\tfrac1{10}B_+(N-4r,s).
+\]
+The local assertion is $S_s\le G(N,r)$ for $s\ge4$ and
+$S_s\le B(N,s)/2$ at two and three. The active-component code and
+binomial convolution give $S_s(h,w)\le B(T,s)$.
+
+First, at every \emph{fixed} cutoff a sufficiently large shift works
+for every $h,w$ and local list. At ranks two and three use
+$S_j(h,w)\le(T+c_j)^j/(2j!)$, $c_2=2,c_3=3$, from \cite{all},
+and $j!B(N,j)\ge(N-j+1)^j$ for $N\ge j$.
+For $s\ge4$, uniformly for all integers $r\ge0$,
+\[
+ s!G(N,r)=N^s/2-(N-4r)_+^s/10+O_s((N+1)^{s-1}).
+\]
+The leading expression at $T+2s$ dominates the numerator of the
+fixed-cutoff augmented theorem of \cite{all}, which subtracts
+$(T+2s-3r)_+^s/6$. Its derivative at $v$ in place of $N$ is at
+least $2sv^{s-1}/5$. Integration from $T+2s$ to $N$ gains at least
+$2(C-2s)N^{s-1}/5$ when $C\ge2s$. This absorbs the uniform remainder
+for a shift depending only on $s$.
+
+Suppose now that arbitrarily large integer shifts fail the local
+assertion. For each such $C$ choose the least failing cutoff, and at
+that cutoff choose the smallest failing budget across all local lists
+and auxiliary counts. Work along a sequence with $C\to\infty$.
+The preceding paragraph gives $s\to\infty$. At every failing list
+\begin{equation}\label{eq:fail}
+                  B(T,s)\ge S_s>G(N,r)\ge 2B(N,s)/5.
+\end{equation}
+When $s\le n+1$, the last term $\binom ns$ is at most
+$(n-s+1)B(n,s-1)/s$. Therefore $B(n,s-1)/B(n,s)\ge\min(1,s/(n+1))$.
+Iterating Pascal's identity gives
+\[ B(N,s)/B(T,s)\ge(1+\min(1,s/N))^C. \]
+Consequently
+\begin{equation}\label{eq:sparse}
+                \rho=s/N\to0,\qquad C\rho=O(1).
+\end{equation}
+In particular $C/N\to0$. All limits below concern this sequence
+or a subsequence. There are finitely many geometric cases, so it
+suffices to exclude each case along an infinite subsequence.
+We will use
+$B(n,j)=\binom nj(1+O(j/n))$ uniformly when $1\le j=o(n)$,
+by summing the decreasing ratios below the top coefficient.
+
+\section{Crossings and their owner groups}
+
+Recall the crossing comparison of \cite{profiles,square,all}.
+There are $t\ge2$ distinct whole components meeting the visible
+frontier at the crossing. An owner group fixes one of them, $P$.
+Discarding the other exposed slopes costs $t-1$ chambers. The filled
+union of the original group isolates $P$ as a separate carrier,
+since its connected outer collar reaches the unbounded common
+exterior. Let $k=h-t+1$ and $p=s-1$.
+
+If $Q\cup P$ matches, each further genuine piece can be added
+individually by insertion. There are at most $k$ such additions by
+the active comparison and at most $h+1-r$ by the avoiding cover
+at $Q\cup P$ \cite{all}. The cover charges the other $r-1$ true
+singletons even when they are hidden, and the individual additions
+force distinct additional labels. This group counts at most
+$B(\min(k,h+1-r)+w,p)$ augmented choices and contains one singleton.
+
+If $Q\cup P$ fails, freeze a minimal filling of $P$ in the owner
+enclosure. The residual choices agree with the full owner's choices
+by the separated product and require material. Their budget is at
+most $k$. In the presence of a free group the residual budget can
+be taken at most $k-1$. Indeed after the $t-1$ discards pass from
+the owners and free members to the owner enclosure. A strict decrease
+costs one further chamber. If the enclosure stays the same,
+a free member $J$ still lies in the owner enclosure. It omits the
+crossing point of $P$. The separated product therefore gives
+$P\cap J$ as a proper filling of the $P$ carrier. Choose a minimal
+filling below it and freeze that filling. Every residual choice
+can be combined with it, and restoring $P$ recovers a member of
+the original group by completeness. For each
+global minimum formed with such a filling, the full $P$ is also
+available with all other fillings kept fixed. Its free frontier
+has zero trace for the minimum. A proper filling misses that frontier
+by nested contact. A nonzero point in the open difference gives a
+bounded chamber inside $P$, separate from all chambers in the residual
+region. Thus those residual chambers use at most $k-1$ places for
+every relevant global minimum. This argument allows an empty
+minimal filling of $P$ and uses no component count of the minimum.
+The smaller-cutoff theorem therefore bounds each nonmatching owner
+group by $B(k-1+w+C,p)/2$ with a free group and $B(k+w+C,p)/2$
+without one.
+
+\textbf{A free group.}
+Write $m$ for the number of singly matching owners and $r-m$ for
+the free connected count. The free group is complete in its filled
+union and has budget $h-\delta$, where $\delta=2t-1$, by the
+$2t$ membership-sector comparison \cite{profiles}. It obeys the
+proposed bound by minimality of $h$. We show that
+$\Delta G=G(N,r)-G(N-\delta,r-m)$ pays for all owner groups.
+Put $K=N-t$. Each nonmatching group costs at most $B(K,p)/2$.
+Each matching group costs at most $B(K,p)$ and at most
+$B(N-r-C+1,p)$.
+
+Define $g(j)=B(j,p)$ for $j\ge0$ and $g(j)=0$ for $j<0$, extending
+it linearly between successive integers. It is nondecreasing and
+convex. Across the join its next two forward differences are both
+one, and the subsequent differences are $B(j,p-1)$. The forward
+difference of $B_+(j,s)$ is $g(j)$ at integer $j$.
+The positive half of $\Delta G$ sums $g$ at the $\delta$ successive
+integers from $N-\delta$ to $N-1$, with midpoint $K$.
+
+If $4m\le\delta$, the defect subtracts one tenth of a lower-shifted
+initial segment of this sum of length $\delta-4m$. Its start is
+$N-\delta-4(r-m)$. Monotonicity bounds it by the corresponding
+fraction of the full sum. Jensen's inequality yields
+\[
+ \Delta G\ge(2\delta/5+2m/5)g(K)\ge(t+m)g(K)/2 .
+\]
+The last inequality follows from $m\le t$ and $t\ge2$.
+If $4m>\delta$ but $m<t$, the defect contributes positively and
+$\delta\ge t+m$, giving the same bound. If $m=t$, its positive
+contribution sums $2t+1$ terms with midpoint $N-4r+t$.
+Jensen's inequality on both sums, and then on the two midpoints,
+gives
+\[
+ \Delta G\ge(t-1/2)g(K)+\tfrac12 g(N-4r+t)
+       \ge t\,g(N-t-2r/t+1)\ge t\,g(N-r-C+1).
+\]
+Here $(2t+1)/10\ge1/2$ and the last arguments are ordered since
+$(r-t)(1-2/t)+C-2\ge0$. This pays for all matching owners.
+
+\textbf{No free member.}
+Each group now costs at most $B(N-t+1,p)$, retaining the extra place
+in the nonmatching budget. If $t\le N/2$, the ratio
+$t B(N-t+1,p)/B(N,s)$ is at most
+\[
+ (1+O(\rho))\frac{ts}{N}
+           \exp\left(-\frac{(t-2)(s-1)}{N-1}\right)
+                    \le e^{-1}+o(1).
+\]
+The first inequality compares the falling products after cancelling
+$\binom Ns$ and uses $1-u\le e^{-u}$. For the second maximize
+$v e^{-v}$ on $v\ge0$, noting $(s-1)N/[s(N-1)]\to1$.
+If $t>N/2$, bound $t$ by $N$ and the binomial argument by
+$\lceil N/2\rceil+1$. The resulting ratio is at most
+$O(s)(1/2+o(1))^{s-1}=o(1)$. Both conclusions contradict
+\eqref{eq:fail} since $e^{-1}<2/5$.
+
+\section{Separated choices}
+
+If there is no crossing, the variable region consists of separated
+whole carriers. At least one requires material. Minimal choices and
+their chamber budgets combine as in \cite{profiles,all}.
+
+\textbf{Two required regions.}
+Partition the carriers into two groups requiring material. Name them
+$A,B$ so their local budgets satisfy $H\le R$, $H+R\le h$.
+Put $y=R+w$, $D=H+y+C$. Each local region is considered with a
+minimal complementary filling frozen. We have the product binary
+bound $S_s\le B(H+y,s)$ by summation by parts and binomial
+convolution \cite{all}. If the product fails at $N$, then
+$B(H+y,s)>2B(D,s)/5$, since $D\le N$. The argument for
+\eqref{eq:sparse} gives $s/D\to0$, $Cs/D=O(1)$. In particular
+$y\ge(D-C)/2$ and $s/y\to0$.
+
+Sections 4 and 5 of \cite{profiles} give a convenient bound for
+region $B$. The required region has no empty filling. One profile
+of budget $R$ dominates its counts at every cutoff, including zero.
+Appending an optional label sends each profile to a profile of
+budget one larger. Indeed it replaces every cumulative count by
+the sum of that count and the preceding one. Applying this operation
+$w$ times produces a dominating profile of budget $y$. Thus for
+$2\le j\le s$ we have
+\begin{equation}\label{eq:regional}
+ 3S_j(B,w)\le 2B(y,j)+B(y,j-2)+4\binom y{j-2}
+              =\bigl(2+O((j/y)^2)\bigr) B(y,j).
+\end{equation}
+The estimate is uniform since each of the two steps down from the
+top coefficient costs at most $j/(y-j+1)$ and $s/y\to0$.
+
+Write $e_i(A)$ for exact counts. The product count is
+$\sum_{i=1}^{s-1}e_i(A)S_{s-i}(B,w)$. Only the partner at cutoff
+one is outside \eqref{eq:regional}, and its count is at most $R+1$.
+Therefore
+\[
+ S_s\le (2/3+o(1)) S_s(A,y)+(R+1)e_{s-1}(A).
+\]
+If $R>0$, then $H<h$, so $S_s(A,y)\le B(D,s)/2$ by the minimal
+budget choice. If $R=0$ then $H=0$ as well, and both regions have
+at most one option. The product costs at most $B(w,s-2)=o(B(D,s))$.
+In the case $R>0$, the remaining term is also $o(B(D,s))$.
+Indeed $e_{s-1}(A)\le B(H+C,s-1)/2$ by minimality of the cutoff
+and $H+C\le(D+C)/2=(1/2+o(1))D$. Increasing the argument to
+$\lceil(D+C)/2\rceil$ makes the sparse top-term comparison
+applicable, and $(R+1)B(H+C,s-1)/B(D,s)$ is
+$O(s)(1/2+o(1))^{s-1}$. This proves
+$S_s/B(D,s)\le1/3+o(1)<2/5$ and excludes the failing product.
+
+\textbf{One required carrier.}
+If all the other carriers admit empty fillings, each whole optional
+piece occurs separately by insertion. Write $t$ for the number of
+distinct such pieces. Their empty and individual choices charge
+$t$ chambers outside the required carrier. If its budget is $H$,
+then $H+t\le h$. The comparison with $w+t$ auxiliary labels on
+that carrier dominates the product exactly and preserves $r$.
+When $H<h$, use minimality of the failing budget and monotonicity
+of $G$ in $N$. The latter follows from Pascal's identity and
+$g(N-4r)\le g(N)$. Otherwise $H=h$, $t=0$, and only one carrier
+can vary. The full carrier adds $B(w,p)$ to the proper fillings.
+Its proper fillings miss its frontier and form a complete list of
+budget at most $h-1$ by nested contact. Their connected count is
+$r-1$. If none exist, including at $h=0$, their zero count still
+obeys $G(N-1,r-1)\ge0$.
+
+It remains to show that the smooth step cannot fail. The difference
+$G(N,r)-G(N-1,r-1)$ is at least $B(N-1,p)/2$, since the defect
+decreases. Failure therefore requires $B(w,p)>B(N-1,p)/2$.
+This forces $w>N/2$ eventually by the same falling-product bound
+as at the terminal crossing. With $q=s(N-w)/N=s(h+C)/N$, it gives
+\[
+                    0\le q\le\log2+o(1).
+\]
+Indeed $B(w,p)/B(N-1,p)\le(1+o(1))
+\exp[-p(N-1-w)/(N-1)]$. Put $a=sr/N$, so $0\le a\le q$.
+
+Use the smaller-cutoff half bounds in the definition of $S_s$
+for true cutoffs $2$ through $s-1$, the binary bound at $s$, and
+the actual connected count $r$ at one. By Vandermonde's identity,
+\[
+ S_s\le\tfrac12 B(N,s)-\tfrac12\binom ws
+     +[r-(h+C+1)/2]\binom w{s-1}+\tfrac12 B(h+C,s).
+\]
+For example the binary bound at the term of rank $s$ is at most
+$B(h+C,s)$, which accounts for the last half. We compare this
+expression with $G(N,r)$. If $v\ge0$ and $sv/N$ is bounded, then
+\[
+ \frac{\binom{N-v}s}{\binom Ns}=\exp(-sv/N+o(1))
+\]
+for integer $v$, uniformly on bounded ranges of $sv/N$.
+This follows by summing $\log(1-v/(N-i))$ for $0\le i<s$.
+The error is $O((sv/N)(s/N+v/N))$. It applies to $v=h+C$ and
+$v=4r$. Hence $B_+(N-4r,s)/\binom ws=\exp(q-4a+o(1))$.
+Also $B(h+C,s)/\binom ws=o(1)$, since $h+C=O(N/s)$ and the
+numerator can be increased to $B(\lceil N/2\rceil,s)$.
+Finally $(2r-h-C-1)\binom w{s-1}/\binom ws=2a-q+o(1)$.
+
+After division by $\binom ws/2$, the three terms competing with
+the subtraction of this quantity sum to at most
+\[
+                 2a-q+\tfrac15 e^{q-4a}+o(1).
+\]
+For $0\le a\le q\le\log 2+o(1)$ this increases in $a$, since its
+derivative is at least $2-4e^q/5>0$ eventually. At $a=q$ it is at
+most $\log2+1/40+o(1)<1$, using the monotonicity of $q+e^{-3q}/5$.
+Thus this branch also satisfies the proposed bound.
+
+Every possible failing sequence has been excluded. This proves the
+local assertion for some absolute integer $C$ and hence the bounds
+at the root. To obtain the limiting statement, for $2\le s=o(h)$
+compare each binomial coefficient in $B(h+C,s)$ with the one of
+the same rank in $B(h,s)$. Their ratios are at most
+$(1+C/(h-s+1))^s=1+o(1)$. This proves Theorem~\ref{th:uniform}.
+
+\textbf{Verification boundary.}
+The fixed-cutoff input from \cite{all} includes a finite exact
+integer certificate. The local budget improvement, the discrete
+comparison of potentials and the uniform limiting estimates here
+are paper arguments. This proof does not evaluate the least possible
+shift or give a lower bound for the physical list size.
+
+\begin{thebibliography}{3}
+\bibitem{all} \emph{Counting one-wave matches at every fixed component cutoff}.
+\bibitem{profiles} \emph{One comparison for every component cutoff}.
+\bibitem{square} \emph{A square bound for two-component obstacles}.
+\end{thebibliography}
+\end{document}

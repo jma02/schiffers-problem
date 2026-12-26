@@ -1,0 +1,339 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\title{Counting matches without a connected matching component}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+Fix the full complex far field of one incident plane wave at positive
+frequency in dimension $n\ge2$. Use the nonempty list of every
+matching sound-soft obstacle in the class of compact solids equal
+to the closures of their interiors with connected exterior and
+one-sided $C^{1,\mathrm{Dini}}$ walls. The argument also applies
+to the closures of bounded open $C^2$ obstacles with connected
+exterior. Let $h$ be the maximum over the inclusion-minimal matches
+of their numbers of bounded exterior nonzero chambers. Let $r=L_1$
+be the number of connected matches. We count candidates according
+to whether one of their whole material components is a connected
+match for the same data.
+
+\begin{theorem}\label{th:main}
+Put $q=h-r$. A candidate without a connected matching component
+can exist only if $q\ge0$. Write $U_s$ for their number with at
+most $s$ pieces. Whenever $q\ge0$,
+\[
+ U_2\le (q+3)^2/4,\qquad
+ U_s\le\frac{(q+2s)^s}{3s!}\quad(s\ge3).
+\]
+The total number $L_s$ of matches with at most $s$ pieces satisfies
+\[
+                  L_s\le U_s+r B(h-r+1,s-1),
+ \qquad B(v,j)=\sum_{i=0}^j\binom vi .
+\]
+\end{theorem}
+
+The first estimate subtracts the connected count before taking the
+power. Its proof follows the actual connected rivals through a
+comparison, including those that remain entirely inside an owner
+group's filled union. The component-count bound for a candidate
+does not restrict the components of a minimal witness.
+
+\section{Complete local lists and the comparison subfamily}
+
+Use the local setting of \cite{all,square}. Every match inside an
+enclosure $Q\cup V$ retains a fixed assembly $Q$ separated from
+the variable region $V$, and $Q$ alone fails to match. The budget
+$h$ bounds the number of chambers in the interior of the variable
+region for every global minimum inside the enclosure. A singleton
+in this paper means one connected variable filling $C$ for which
+$Q\cup C$ matches. At the root $Q$ is empty. Let $r$ count
+\emph{all} singletons of the complete original local list. Call a
+candidate eligible if none of its variable components is a
+singleton. Introduce $w\ge0$ auxiliary labels that can be chosen
+independently. Write $U_s(h,w)$ for the number of pairs of an
+eligible candidate and a subset of these labels whose combined
+component count is at most $s$. No eligible filling has one piece,
+so $U_2(h,w)=U_2(h,0)$.
+
+A matching assembly admits independent choices inside its separated
+components. In particular an eligible candidate cannot contain any
+singleton even as a proper subset. Indeed a connected singleton
+would lie in one variable component $P$ of the candidate. Its
+empty fillings in every other variable component could be combined
+with the full $P$, giving the singleton $P$. Fixing an eligible
+candidate, all $r$ singleton rivals therefore extend outside it.
+In the exterior reference-cover procedure each such rival forces
+its own genuine label, since an exposed owner shares its whole
+component. The successive decreases retain the reference and charge
+the chambers of one global minimum below it. Thus $q=h-r\ge0$
+whenever there is an eligible candidate.
+
+We use the following two conclusions of \cite{all,square}. The
+complete local list with auxiliary labels has counts $S_j(H,w)$
+at budget $H$. At rank two they satisfy
+$S_2(H,w)\le(H+w+2)^2/4$. At $j\ge3$ they satisfy
+\[
+ S_j(H,w)\le\frac{(H+w+c_j)^j}{2j!},\qquad c_j\le 2j.
+\]
+When its genuine connected count vanishes the factor $1/2$ improves
+to $1/3$ for all $j\ge3$, with a shift at most $2j$.
+The avoiding-cover argument and the triangle-free graph lemma
+from \cite{square} will be used separately at rank two.
+
+Fix $s$ and compare just the eligible candidates of at most $s$
+genuine pieces together with all $r$ actual singleton rivals.
+Use their filled union, the complement of their unbounded common
+exterior. It lies in the initial enclosure. The initial budget is
+still available. Every original singleton occurs in this subfamily
+and hence in its filled union. Conversely, every singleton in its
+filled union belongs to the original complete local list.
+Likewise every eligible filling with at most $s$ pieces in the new
+enclosure belongs to the original list and was included. Other
+matches, even when ineligible or above the cutoff, remain available
+for the geometric gluing and the choice of global minima.
+If there is no eligible candidate the desired count is zero.
+
+\section{Carrying singleton rivals through a crossing}
+
+Take a crossing belonging to $t\ge2$ distinct owner components in
+this comparison. Let $m$ of these components be actual singleton
+choices and let $\ell=t-m$. An eligible candidate can belong only
+to one of the $\ell$ other groups, or to the free group missing the
+crossing. Each singleton owner group consists just of its own singleton
+in the comparison subfamily. Consider an eligible owner $P$.
+Discard the other $t-1$ extreme slopes one at a time on private
+exposed patches, each time taking the fluid child and charging one
+chamber. The surviving enclosure has budget at most $h-t+1$.
+These steps have removed exactly the $m$ singleton owners. The
+other $r-m$ singleton rivals all remain.
+
+Let $R_P$ be the filled union of the $P$ owners, with fixed material
+understood. The whole $P$ is separated from the other carriers in
+$R_P$. Its connected outer collar avoids the rest of the owners'
+material and meets the old unbounded exterior at the crossing.
+Call $a$ of the remaining singleton rivals those inside $R_P$.
+We next obtain the budget
+\begin{equation}\label{eq:inter}
+             h-t+1-(r-m-a)=q-\ell+1+a
+\end{equation}
+for $R_P$. Inside the surviving enclosure, compare all $P$ owners
+and the $r-m$ remaining singleton rivals. As long as a rival
+extends outside $R_P$, there is a frontier point outside $R_P$.
+Otherwise the common unbounded exterior would be open and closed
+in the connected exterior of $R_P$ and would equal it. Choose a
+visible wall patch outside $R_P$. Only singleton rivals can own it.
+Two distinct ones cannot share its whole component. Taking the
+fluid child removes precisely one such singleton and strictly
+decreases the enclosure. Continue until all the remaining rivals
+lie inside $R_P$. The owners have survived throughout, so the
+last filled union is exactly $R_P$. These $r-m-a$ charges occur
+\emph{after} the $t-1$ slope discards, in successively smaller
+filled unions. All the charged chambers are disjoint for each
+global minimum inside $R_P$. This proves \eqref{eq:inter} without
+assuming that a hidden singleton ever owned an exposed patch.
+
+Each of the $a$ inside rivals lies entirely in one carrier.
+None can lie in $P$, since its empty residual filling would combine
+with full $P$ to make $P$ a singleton. If $a>0$, every such rival
+is therefore in the residual region, and its choice makes the empty
+filling of $P$ possible. Freeze $P$ empty. All residual choices for
+full $P$ can be realized with the \emph{original} fixed assembly
+$Q$ alone outside that residual region. In particular each remaining
+target is eligible there. Any residual singleton would be a true
+singleton of the original complete list. The residual connected
+count is at least $a$, since all the $a$ inside singleton rivals
+remain. Its chamber budget is at most \eqref{eq:inter}, so its
+budget minus its own connected count is at most $q-\ell+1$.
+
+If $a=0$, freeze any minimal filling of the $P$ carrier. The
+residual options still agree with the full $P$ options and require
+material, since otherwise $P$ would be a singleton. The residual
+budget is at most $q-\ell+1$ and its outside assembly can now be
+different. Here we count \emph{all} residual matches using the
+ordinary bounds. In either case fixing $P$ reduces the available
+component cutoff by one. Fixing a minimal filling avoids any
+assumption that a chosen minimum of a subfamily is globally minimal.
+
+If there are eligible free candidates, the complete local list
+inside their group's enclosure, including its free singleton rivals,
+has available budget $h'=h-2t+1$ by the $2t$ crossing-sector
+argument \cite{profiles}. It has exactly $r'=r-m$ connected
+choices. Every free singleton was included and each discarded
+singleton owns the crossing, which the free enclosure misses.
+The eligible free targets remain eligible in that local list, so
+$h'-r'\ge0$. Their effective budget is
+\begin{equation}\label{eq:free}
+                    q'=q-2\ell-m+1 .
+\end{equation}
+If there are no eligible free targets their contribution is zero,
+even when free singleton rivals remain.
+
+\section{The graph for eligible pairs}
+
+We prove $U_2\le(q+3)^2/4$ by induction on $h$. Use a graph whose
+vertices are actual nonsingleton component labels and whose edges
+are the eligible two-piece choices. It is triangle-free by the
+separated-product obstruction in \cite{square}. Every edge $D$
+has an avoiding cover of the other edges of size at most $q$,
+disjoint from its endpoints. Here one needs genuine labels before
+subtracting $r$. Compare $D$, the other eligible pairs and all
+singletons. The exterior procedure at $D$ must hit each singleton
+by itself, since none is contained in $D$. Cover the remaining
+proper fillings inside the components of $D$ using the interior
+procedure of \cite[Sec. 3]{square}. The chambers spent inside and
+outside are disjoint and sum to at most $h$. There is no matching
+singleton subunion of $D$, so no auxiliary endpoint is needed.
+Removing the $r$ singleton labels leaves the claimed cover of
+eligible edges. Adding the two endpoints gives a vertex cover
+containing both neighborhoods of total size at most $q+2$.
+
+In an eligible owner group a surviving inside singleton ($a>0$)
+would give an empty $P$ option. A remaining one-piece choice
+would then itself be a singleton, which an eligible pair cannot
+use. Thus such a pair group has $a=0$. By \eqref{eq:inter} and
+the connected-count bound it has at most $q-\ell+2$ members.
+It is also incident to one vertex in the graph. Write $E=U_2$,
+$\Delta$ for its maximum degree, and $T=q+3$.
+When there are no eligible free edges,
+$E\le\ell(q-\ell+2)\le T^2/4$. When $\ell=0$ only the smaller
+free budget is needed. In the remaining cases induction and
+\eqref{eq:free} bound the free edge count by $(T-2\ell-m+1)^2/4$.
+If $m\ge1$ this is at most $(T-2\ell)^2/4$, since $q'\ge0$.
+Adding $\ell(T-\ell-1)$ gives at most $T^2/4$.
+
+If $m=0$, then $\ell=t\ge2$. For $T\le4\ell$ the chamber bound gives
+\[
+ 4E\le(T-2\ell+1)^2+4\ell(T-\ell-1)\le T^2+1 .
+\]
+For $T>4\ell$, suppose $4E>T^2$. The dense-degree lemma of
+\cite[Sec. 4]{square} applies to the above neighborhood covers
+at parameter $T\ge8$ and gives $4\Delta\le3T-4$. Thus
+\[
+ 4E\le(T-2\ell+1)^2+\ell(3T-4)
+        =T^2+(\ell-2)(4\ell-T)+1\le T^2+1 .
+\]
+In both cases $4E\le T^2$ because a square is zero or one modulo
+four. The separated cases of this induction are included below.
+
+\section{Higher cutoffs and separated carriers}
+
+For each $s\ge3$ we prove the stronger augmented bound
+\begin{equation}\label{eq:main}
+                    U_s(h,w)\le N^s/(3s!),\qquad N=q+w+2s .
+\end{equation}
+Induct on the cutoff and, at a fixed cutoff, on the chamber budget.
+Write $p=s-1$. Each of the $\ell$ eligible owner groups, with the
+auxiliary labels, contributes at most $(N-\ell)^p/(2p!)$.
+Indeed for $a=0$ apply the ordinary half bound at rank $p$ and
+budget $q-\ell+1$. For $a>0$ apply the eligible bound at rank $p$
+and effective budget at most $q-\ell+1$. At $p=2$ it uses the
+already proved square with shift three, and the auxiliary labels
+cannot be used in an eligible two-piece choice. For $p\ge3$ the
+shift is at most $2p$. All these shifts plus one are at most $2s$.
+A group having an actual eligible choice has $\ell\le q+1$ by its
+residual budget in the first case and the nonnegative effective
+residual budget in the second case.
+
+If no free eligible filling occurs, use
+$\ell(N-\ell)^p/p!\le [(1-1/s)^{s-1}]N^s/s!$ by maximization.
+After the factor $1/2$ this fits \eqref{eq:main}.
+If $\ell=0$, only the free count at a smaller $h$ is needed.
+Otherwise let $d=2\ell-1$ for $\ell\ge2$, and let $d=2$ for
+$\ell=1$. In the latter case $t\ge2$ gives $m\ge1$.
+By \eqref{eq:free}, $q'\le q-d$. Integrating $v^p$ over
+$[N-d,N]$ and taking its midpoint shows that
+\[
+ \frac{N^s-(N-d)^s}{3s!}
+      \ge \frac{d(N-d/2)^p}{3p!}
+      \ge \frac{\ell(N-\ell)^p}{2p!}.
+\]
+Adding the inductive free count proves the crossing step.
+
+Without a crossing the comparison enclosure consists of separated
+whole carriers. Enlarge to the complete list inside it while
+recording eligibility against the original singletons. They are
+exactly the singletons of this enclosure by the initial choice
+of comparison subfamily. If two or more carrier regions require
+material then $r=0$. Thus the square bound of \cite{square} at
+rank two and the zero-connected-count bound in \cite{all} at every
+higher rank apply with $h=q$.
+
+If just one carrier $P$ requires material, all $r$ singletons are
+in $P$. The full $P$ is one of them, realized with empty choices
+elsewhere. Each eligible target therefore uses a proper filling of
+$P$. That filling is eligible for the list in $P$ with the original
+assembly $Q$, since the other carriers admit empty fillings.
+In particular it must have at least two pieces. Let $t$ count all
+distinct connected additions in the optional complement. Each
+whole optional piece can be added separately by insertion.
+The $t$ single additions consume $t$ chambers outside $P$, giving
+budget at most $h-t$ inside it. All proper fillings miss the boundary
+of $P$ by nested contact. Their filled union has budget at most
+$h-t-1$, with exactly $r-1$ connected choices. This decrease is
+strict whenever there is an eligible target. Hence the effective
+budget under the proper required fillings is at most $q-t$.
+At rank two an eligible target can use no extra piece, so induction
+gives the pair bound. At higher rank the auxiliary count in the
+proper enclosure may be increased from $w$ to $w+t$, since each
+complementary choice is recovered from its set of whole labels.
+The sum of effective budget and auxiliary count is at most $q+w$.
+Induction therefore proves \eqref{eq:main} without an extra term
+for the full carrier. This also covers the initial budget zero,
+where an eligible proper filling would require a strict decrease.
+
+\section{Combining the two counts}
+
+For a singleton $P$, every piece in an extension containing $P$
+can be adjoined to $P$ by itself. The genuine avoiding cover at
+$P$ charges all these additions together with the other $r-1$
+singletons. None of the latter can be an addition, since two
+disjoint singletons would permit the forbidden jointly empty
+filling. There are at most $q+1$ additions for each $P$. This
+proves the total-count bound in Theorem~\ref{th:main}.
+
+For $u=r/h$ and fixed $s\ge3$, consider any sequence with $h\to\infty$
+and $u\to v\in[0,1]$. Theorem~\ref{th:main} and the bound with the
+connected count in \cite{all} give
+\[
+ \limsup \frac{s!L_s}{h^s}\le
+ \min\left\{\frac12-\frac{(1-3v)_+^s}{6},\quad
+           \frac{(1-v)^s}{3}+s v(1-v)^{s-1}\right\}.
+\]
+This includes $q<0$, where there are only connected choices. For
+every fixed $s\ge4$ the maximum of this continuous minimum over
+$[0,1]$ is strictly below $1/2$. The first expression is strictly
+below $1/2$ for $v<1/3$. The second decreases for
+$v\ge1/3$, by differentiation, and its value there is at most
+$112/243$, obtained at $s=4$. The saving in these fixed-cutoff leading coefficients can be chosen
+uniformly over $s\ge4$. For $s\ge12$ and $v\le2/s$, the first
+expression saves at least $2^{-12}/6$ because
+$(1-6/s)^s\ge(1-6/12)^{12}$. For $v\ge2/s$, the second expression
+decreases with $v$ and its value at $2/s$ is at most
+$(7/3)e^{-2+2/s}\le(7/3)e^{-11/6}<0.38$. The finitely many
+maxima for $4\le s<12$ are already strictly below $1/2$.
+This assertion concerns the leading coefficients as $h\to\infty$
+at each fixed rank.
+
+These are upper bounds for physical list sizes. Equality in a counting step need not be realized by a
+scattering field.
+
+\textbf{Verification boundary.}
+The reference cover, the separation and the graph degree estimates
+are used with the verification boundaries recorded in
+\cite{profiles,square,all}. The effective budget after retaining
+singleton rivals and its inductive use here are mathematical proofs
+on paper.
+
+\begin{thebibliography}{3}
+\bibitem{all} \emph{Counting one-wave matches at every fixed component cutoff}.
+\bibitem{profiles} \emph{One comparison for every component cutoff}.
+\bibitem{square} \emph{A square bound for two-component obstacles}.
+\end{thebibliography}
+\end{document}

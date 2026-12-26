@@ -39,7 +39,7 @@ $$
  4(L_2+wL_1)\le(h+w+2)^2\quad(w=0,1,\ldots).
 $$
 
-The second inequality lets us use the connected count as well. For example, if $h=20$ and $L_1=18$, the first inequality gives 121 and the second with $w=14$ gives 72. If $L_1=h+1$, no candidate has exactly two components. Larger candidates can still occur.
+The second inequality lets us use the connected count as well. For example, if $h=20$ and $L_1=18$, the first inequality gives 121 and the second with $w=14$ gives 72. If $L_1=h+1$, this rules out two-piece candidates. The [connected-choice argument](connected_choices.tex) goes further and rules out every disconnected candidate in this case.
 
 The proof represents each two-piece match by an edge between its pieces. At a crossing, one component can account for a whole group of matches. Bounding the degrees in this graph controls how big those groups can be. The [proof record](../scratchpad/unconditional-round/352-two-component-square.md) explains the role of each geometric condition and which steps Lean checks.
 
@@ -56,6 +56,20 @@ The [first crossing argument](two_component_count.tex) explains why two crossing
 These are upper bounds. The [integer calculator](../verification/check_profiles.py) evaluates the comparison and [Lean](../verification/lean/FiniteProfileOptimum.lean) proves its exact maximum at the first three cutoffs. The geometric reduction of the whole list is a paper proof.
 
 For the sublist of candidates containing a specified match $M$, we can use $b(M)$ itself in place of $h$ in the unweighted square bound. [Lean checks this sublist theorem for the physical fields](../verification/lean/FiniteUpperCount.lean). Applying the full square bound requires no least match.
+
+### The role of the connected count
+
+For $s\ge3$, set $c_3=3$ and $c_s=2s$ for $s\ge4$. The [fixed-cutoff proof](all_component_savings.tex) gives
+
+$$
+ s!L_s\le \frac{(h+c_s)^s}{2}-\frac{(h+c_s-3L_1)_+^s}{6}.
+$$
+
+At $h=50$ this gives at most 12,406 matches with up to three pieces, down from 13,912 in the crossing comparison. Each bound can be better at different budgets. For example, at $h=20$ the earlier 902 is still smaller than $\lfloor23^3/12\rfloor$.
+
+The [uniform bound](uniform_component_count.tex) gives $L_s\le B(h+C,s)/2$ for a single absolute constant $C$ and every $s\ge2$, with $B(h,s)=\sum_{i=0}^s\binom hi$. Consequently the ratio to the binary bound is at most $1/2+o(1)$ even when $s$ grows with $h$, provided $s/h$ tends to zero. The proof does not specify $C$.
+
+[Counting candidates without a connected matching piece](connected_choices.tex) explains how knowing $L_1$ can lower the bound further. See the [proof and verification record](../scratchpad/unconditional-round/353-component-cutoffs.md).
 
 ## Why the list must end
 

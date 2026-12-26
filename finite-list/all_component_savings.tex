@@ -1,0 +1,535 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\newcommand{\Int}{\operatorname{int}}
+\title{Counting one-wave matches at every fixed component cutoff}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+Fix one incident plane wave at positive frequency in dimension $n\ge2$
+and the full complex far field of a nonempty sound-soft obstacle.
+The admissible obstacles are compact solids equal to the closures of
+their interiors, with connected exterior and one-sided
+$C^{1,\mathrm{Dini}}$ walls. Alternatively take closures of bounded
+open $C^2$ obstacles with connected exterior throughout.
+A chamber of a match is a bounded connected component of the nonzero
+set of its exterior total field. Write $h$ for the greatest chamber
+count of an inclusion-minimal match in the full list. Write $L_s$
+for the number of matches with at most $s$ material components.
+
+\begin{theorem}\label{th:main}
+For every integer $s\ge3$ take $c_3=3$ and $c_s=2s$ for $s\ge4$.
+Then for every $h\ge0$,
+\[
+ \boxed{\displaystyle
+ L_s\le \frac{(h+c_s)^s/2-(h+c_s-3L_1)_+^s/6}{s!}.}
+\]
+Here $v_+=\max(v,0)$. In particular, alongside the square bound
+$L_2\le (h+2)^2/4$ we obtain
+\[
+ L_3\le \left\lfloor\frac{(h+3)^3}{12}\right\rfloor.
+\]
+Thus for every fixed $s\ge2$ the leading coefficient of these upper
+estimates is $1/(2s!)$.
+\end{theorem}
+
+The earlier component-profile estimate had leading coefficient
+$2/(3s!)$ for each fixed $s\ge2$ \cite{profiles}. The comparison here
+counts hypothetical optional pieces along with the actual matches.
+This lets a single estimate handle both a crossing of walls and a
+region in which separate pieces can be chosen independently. For
+example, at $h=50$ the cubic bound drops from $13{,}912$ to $12{,}406$.
+The proof through cutoff three is analytic and uses only the square
+bound and the geometric comparisons. The calculation for cutoffs
+five through eleven is an exact finite polynomial check.
+
+\section{Local comparisons and optional pieces}
+
+Use the complete local list inside an enclosure $Q\cup V$, with a
+fixed assembly $Q$ separated from the variable region $V$. All
+matches in the enclosure retain $Q$, and $Q$ alone fails to match.
+Count only pieces in $V$. The variable enclosure may be taken to be
+the filled union of the fillings, which includes the bounded pockets
+of their common exterior. An available integer budget $h$ bounds the
+number of chambers inside $\Int V$ of each globally minimal match in
+the enclosure. The witness can have arbitrarily many components. At
+the root $Q$ is empty. An empty match would force the nonvanishing
+incident plane wave to satisfy the soft condition on a nonempty wall.
+
+We use the local comparisons of \cite{profiles,square}. A
+strictly smaller filled union costs a distinct chamber for every
+global minimum inside it. The active-component comparison with
+budget $H$ bounds the count at cutoff $j$ by
+$B(H,j)=\sum_{i=0}^j\binom Hi$. A component is active if some point
+of it is missing from another current member. In separated carriers
+the possible fillings form a product. Each realizing field can be
+used near its carrier and continued through the common exterior.
+Local minimal fillings can be combined, and the separate maximum
+interior chamber counts add to at most the available budget.
+Freezing a minimal filling in a complementary carrier makes it part
+of the fixed assembly in any smaller match. These facts also hold
+when a carrier in a filled union has a nonsmooth frontier.
+
+For integers $w\ge0$ and $s\ge1$ set
+\[
+ S_s(h,w)=\sum_{j=0}^{s-1}\binom wj L_{s-j}.
+\]
+This counts pairs consisting of a genuine filling and a subset of
+$w$ auxiliary labels, with their combined component count at most $s$.
+The notation suppresses the local list. Write $r=L_1$.
+The localized square theorem \cite{square} gives
+\[
+ r\le h+1,\qquad S_2(h,w)=L_2+w r\le(h+w+2)^2/4 .
+\]
+In particular, setting $A=h+2$ and using $w=(2r-A)_+$ gives
+\begin{equation}\label{eq:q}
+ L_2\le q_A(r),\qquad q_A(x)=A^2/4-(x-A/2)_+^2.
+\end{equation}
+Put $c_1=1$, $c_2=2$, $c_3=3$, and $c_j=2j$ for $j\ge4$.
+We will use the elementary padding inequality
+\begin{equation}\label{eq:padding}
+ j!B(v,j)\le j!\binom{v+j}j\le (v+(j+1)/2)^j .
+\end{equation}
+A subset of size at most $j$ can be padded to size $j$ with an
+initial segment of $j$ new labels. The last inequality is the
+arithmetic-geometric mean inequality on the $j$ successive factors.
+
+\textbf{The degree of a connected choice.}
+Suppose $P$ is a connected variable filling. Let $d$ count distinct
+whole components $E$ for which $Q\cup P\cup E$ occurs in the local
+list, with $E$ separated from the other material. Then
+\begin{equation}\label{eq:degree}
+                        d+r\le h+1 .
+\end{equation}
+Indeed the avoiding-cover argument of \cite[Secs. 3 and 8]{square}
+at $Q\cup P$ gives at most $h$ genuine labels outside its own label
+hitting every other singleton and every one-component extension.
+For clarity, first peel the exposed owners outside $Q\cup P$ while
+retaining it. Hidden proper nonempty fillings inside $P$ are covered
+separately by freezing a global minimum outside $P$ and peeling
+inside $P$. Remove the full label $P$ from this interior cover and
+use a component of the minimum to hit its own filling when necessary.
+These charges lie in disjoint regions and are paid by the same
+global minimum below $Q\cup P$. Equivalently take the avoiding
+cover for the edge of $P$ at auxiliary weight zero. Its only
+auxiliary vertex is the avoided endpoint. The other $r-1$
+singletons force their own labels, and every extension forces $E$.
+The two collections are disjoint. If both $P$ and $E$ were singleton
+choices, choosing the empty filling in each separated component
+of $P\cup E$ would give the forbidden $Q$.
+
+\section{The induction}
+
+For each $s\ge3$ we prove the stronger local estimate
+\begin{equation}\label{eq:local}
+ S_s(h,w)\le F(N,r),\qquad
+ F(N,r)=\frac{N^s/2-(N-3r)_+^s/6}{s!},\qquad N=h+w+c_s .
+\end{equation}
+First induct on $s$, then on $h$ for all auxiliary counts $w$
+together. Empty lists satisfy the estimate. At smaller cutoffs
+$j\ge2$ we may use
+$S_j(H,w)\le(H+w+c_j)^j/(2j!)$.
+Write $p=s-1$. The derivatives
+\[
+ p!F_N=N^p/2-(N-3r)_+^p/6,\qquad
+ p!F_r=(N-3r)_+^p/2
+\]
+show that $F$ increases in both arguments.
+
+\section{Crossing walls}
+
+At a crossing suppose $t\ge2$ distinct whole components own the
+frontier point. A candidate may own at most one. To bound one
+owner group, discard the other extreme slopes one at a time on
+private exposed patches. Its original filled union has budget
+$k=h-t+1$, even before a possible final owner replacement.
+The shared component $P$ is a separated carrier there. Its outer
+collar avoids the other material and meets the unbounded common
+exterior at the crossing. Put $K=N-t$.
+
+If $Q\cup P$ fails to match, freeze an inclusion-minimal filling of
+the $P$ carrier, possibly empty. The residual choices agree with
+those for the full $P$ by the product theorem. They require material,
+since an empty residual choice with the full $P$ would give the
+forbidden match $Q\cup P$. Their budget is at most $k$. The owner
+group, including the optional labels, therefore contributes at most
+$(k+w+c_p)^p/(2p!)\le K^p/(2p!)$.
+
+If $Q\cup P$ matches, every extra component of an owner is an
+individual addition to $P$. Insert it above $Q\cup P$ inside that
+owner, as in \cite[Sec. 1]{two}. The resulting matches belong to the
+complete list. If there are $d$ distinct additions in this group,
+its empty and single additions have at most one active component
+and give $d\le k$. The parent estimate \eqref{eq:degree} gives
+$d\le h+1-r$. There are at most $B(d+w,p)$ augmented choices.
+By \eqref{eq:padding} their count times $p!$ is at most
+\begin{equation}\label{eq:matching}
+ (d+w+s/2)^p\le\min\{K,N-r-1/4\}^{p}.
+\end{equation}
+Here $1+s/2\le c_s-1/4$. This group contains one connected choice.
+
+\textbf{A free group.}
+The candidates missing the crossing form a complete list inside
+their smaller filled union. Its budget is $h-2t+1$. For each global
+minimum there, a tangent section with the common vertical gives
+$2t$ strictly different sign sectors of the owner walls. Membership
+in each filled pair union of the minimum with an owner stays
+constant along a nonzero chamber. All but the common exterior
+sector therefore charge different chambers outside the smaller
+enclosure \cite[Sec. 3]{profiles}. Write $r-m$ for the free connected
+count. Thus $m$ among the $t$ owners match singly. Put
+$\delta=2t-1$ and $L=N-\delta/2$. In particular $K<L$.
+Along the line segment from $(N-\delta,r-m)$ to $(N,r)$ write
+$(v,x)=(N-\delta+u\delta,r-m+um)$ for $0\le u\le1$. The difference
+$\Delta F$ between the parent and free potentials satisfies
+\[
+ p!\Delta F=\frac{\delta}{2}\int_0^1 v^p\,du
+      +\frac{3m-\delta}{6}\int_0^1(v-3x)_+^p\,du .
+\]
+If $3m\le\delta$ then $(v-3x)_+^p\le v^p$, so Jensen's inequality
+bounds the right side below by $(\delta/3+m/2)L^p\ge(t+m)L^p/2$.
+If $3m>\delta$ and $m<t$, the first integral alone contributes at
+least $\delta L^p/2\ge(t+m)L^p/2$. These bounds pay for all
+$t-m$ nonmatching and $m$ matching owners.
+
+If $m=t$, Jensen's inequality on both integrals gives at least
+\[
+ (t-1/2)L^p+\tfrac12\big[L-3(r-t/2)\big]_+^p
+ \ge t\big[L-3(r-t/2)/(2t)\big]_+^p.
+\]
+The last base exceeds or equals $N-r-1/4$, since their difference
+is $(r-t)(1-3/(2t))\ge0$. Equation \eqref{eq:matching} pays for
+all the matching owners. Induction on the free list completes
+the crossing with a free candidate.
+
+\textbf{No free candidate.}
+Here $m=r$ and $0\le r\le t\le N$. Put $\alpha=t/N$ and $u=r/N$.
+The two owner estimates bound the normalized count
+$s!S_s/N^s$ by $s(\alpha+u)(1-\alpha)^p/2$.
+This is affine in $u$, while
+$\phi(u)=1/2-(1-3u)_+^s/6$ is concave. Check $u=0,\alpha$.
+At zero the cost is at most $(1-1/s)^{s-1}/2\le1/4<\phi(0)$,
+by maximizing in $\alpha$. At $u=\alpha\le1/2$ we have
+\[
+ \phi(\alpha)\ge\frac{1-(1-2\alpha)^s}{2}
+       \ge s\alpha(1-\alpha)^p .
+\]
+The first step uses $(1-3\alpha)_+\le1-2\alpha$. The second applies
+the midpoint inequality to $v^p$ on $[1-2\alpha,1]$.
+For $\alpha\ge1/2$, the cost decreases with $\alpha$, so it is at
+most $s/2^s\le1/2=\phi(\alpha)$.
+
+\section{Independent choices}
+
+Without a crossing the variable enclosure consists of separated
+whole carriers. At least one carrier requires material since the
+independent empty choices would give $Q$.
+
+\textbf{At least two required regions.}
+Partition the carriers into two groups, each requiring a nonempty
+filling, with local budgets $H,R$ and $H+R\le h$. Denote the lists
+by $A,B$. Each is a local list of the stated type after freezing a
+minimal filling on the other side. Write $e_i(A)$ for the number
+with exactly $i$ pieces. There are no connected choices in the
+product. Its count is
+\[
+       \sum_{i=1}^{s-1} e_i(A)S_{s-i}(B,w).
+\]
+At cutoff three put $X=H+2$, $Y=R+2$ and let $a,b$ be the two
+connected counts. The exact number of augmented choices is
+\[
+ bL_2(A)+aL_2(B)+(w-1)ab.
+\]
+The negative unit corrects for double counting a pair of singletons.
+Replace the two cumulative counts by $q_X(a)$ and $q_Y(b)$ from
+\eqref{eq:q} first. Raising either $a$ or $b$ to its midpoint if
+below it can now only increase this upper bound. For example,
+$q_X$ is constant on $[0,X/2]$ and $q_Y(b)\ge b$ for $b\le Y-1$,
+even at $w=0$. After these changes the bound is
+\[
+ ab(X+Y+w-1-a-b)\le (H+R+w+3)^3/27\le F(N,0)
+\]
+by the arithmetic-geometric mean inequality. For $s\ge4$, Section~5
+gives $(H+R+w+2s)^s/(3s!)\le F(N,0)$.
+
+\textbf{One required carrier.}
+Let its budget be $H$ and give the rest total budget $R$, so
+$H+R\le h$. The other carriers jointly admit the empty choice.
+Every component appearing there occurs by itself as an optional
+addition. Indeed freeze a minimal filling in the required carrier
+and insert that component above the match with empty complement.
+If there are $t$ such labels, their empty and single choices give
+$t\le R$ by the one-active-component comparison in the complement.
+Every complementary option is recovered from a subset of these
+$t$ labels, with subset size its number of components. It follows
+\emph{exactly} that
+\[
+                       S_s(h,w)\le S_s(A,w+t),
+\]
+where $A$ is the required-carrier list with empty complement. The
+actual connected count on both sides is $r$, before any auxiliary
+choices. If $H<h$, use induction at $H+w+t+c_s\le N$ and the monotonicity of $F$
+in its first argument.
+
+It remains that $H=h$, $R=t=0$. The other carriers have only their
+empty choice. The full required carrier is one connected option.
+Every proper filling misses its frontier by the nested-contact
+theorem. The proper choices, if present, form a complete list in a
+strictly smaller filled union of budget at most $h-1$ and connected
+count $r-1$. The full choice contributes $B(w,p)$. When no proper filling exists
+(in particular when $h=0$), its empty comparison also satisfies the
+numerical bound $0\le F(N-1,r-1)$.
+
+Along the segment from $(N-1,r-1)$ to $(N,r)$ the derivative is
+$F_N+F_r$. Put $M=N-1/2$ and $W=w+1$. Jensen's inequality gives
+\[
+ p!\big[F(N,r)-F(N-1,r-1)\big]\ge
+           M^p/2+(N-3r+1)_+^p/3 .
+\]
+\textbf{Restoration at cutoff three.}
+Put $v=(w+1)/N$. When $v\le2/3$, the first term $M^2/2$
+already pays for $2B(w,2)=w^2+w+2$. Indeed $M\ge(3w+2)/2$,
+which suffices for $w\ge2$ since the difference is then at least
+$(w-2)(w+6)/8$. For $w=0,1$ use $M\ge w+5/2$.
+
+For $v\ge2/3$, put $a=1-v=(h+2)/N$ and $u=r/N\in[0,a]$.
+Use the binary bound $6B(h,3)=h^3+5h+6\le(h+2)^3$ together
+with \eqref{eq:q}. Expanding $S_3$ gives
+\[
+ \frac{6S_3}{N^3}
+ \le a^3+6v q_a(u)+3v^2u .
+\]
+Let $D(u)$ be this upper bound minus $\phi(u)=1/2-(1-3u)_+^3/6$.
+It is convex on $[0,a/2]$. On $[a/2,a]$, the function
+$2D'(u)/3$ is concave with endpoint values
+$1-a-a^2/4$ and $(1+a)(1-3a)$, both nonnegative. Thus the
+maximum of $D$ is at zero or $a$. Directly,
+\[
+ D(0)\le 3a^2/2-1/3<0,\qquad
+ D(a)=-1/3+3a/2-3a^2/2-a^3/2\le-1/54 ,
+\]
+where the last polynomial increases up to $a=1/3$.
+This proves the cubic estimate even when the proper sublist is empty.
+
+\textbf{Restoration at higher cutoffs.}
+Assume now $s\ge4$, so $p\ge3$.
+If $w\le3p$, then $w+(p+1)/2\le 0.7M$, using $M\ge w+2p+3/2$.
+Since $0.7^p\le1/2$ for $p\ge3$, \eqref{eq:padding} pays for
+the full choice.
+
+For $w\ge3p$, successive ratios of the binomial coefficients give
+\[
+ B(w,p)\le \binom wp\left(1+\frac{p}{w-2p+1}\right),
+ \qquad p!\binom wp\le (w-(p-1)/2)^p .
+\]
+Bernoulli's inequality gives
+\[
+ \left(\frac{w+1}{w-(p-1)/2}\right)^p
+ \ge 1+\frac{p(p+1)}{2w-p+1}
+ \ge 1+\frac p{w-2p+1},
+\]
+where the second inequality uses $(p-1)w\ge2p^2$.
+Thus $p!B(w,p)\le W^p$. If the displayed increase of $F$ pays
+for $B(w,p)$, induction completes the proof. The remaining case
+has $W^p>M^p/2+(N-3r+1)_+^p/3$.
+
+\textbf{Many auxiliary labels at a smooth carrier.}
+Put $v=W/M$, $u=r/M$. Then $u\le1-v$ by $r\le h+1\le M-W$.
+The remaining condition implies
+\begin{equation}\label{eq:stop}
+                    v^p>1/2+(1-3u)_+^p/3 .
+\end{equation}
+Use the ordinary half bounds at cutoffs $2$ through $s-1$, the
+binary bound at cutoff $s$, and the actual connected count at
+cutoff one in the sum defining $S_s$. We have $M-W\ge h+c_j$
+for $2\le j<s$ and $M-W\ge h+(s+1)/2$. By \eqref{eq:padding}
+and $\binom wj\le W^j/j!$, the count times $s!/M^s$ is at most
+\[
+ R(v,u)=\tfrac12(1-v^s)+s[u-(1-v)/2]v^p+\tfrac12(1-v)^s .
+\]
+Now $R(v,u)-\phi(u)$ is increasing in $u$ because $v^p>1/2$
+and $\phi'(u)\le s/2$. It suffices to take $u=1-v$, which still
+satisfies \eqref{eq:stop}. With $\delta=(1-v)/v$, the desired
+inequality and this last condition become
+\[
+ s\delta+\delta^s+(1-2\delta)_+^s/3\le1,\qquad
+              (1+\delta)^p+2(1-2\delta)_+^p/3<2 .
+\]
+The left side of the first inequality is convex and equals $1/3$
+at zero. The second implies $\delta<d_p=2^{1/p}-1$.
+For $p\ge5$, $\log2\le(p+1)d_p\le6d_5<0.9$.
+For the upper inequality, both $p(e^{(\log2)/p}-1)$ and $d_p$
+decrease with $p$, by the exponential series. At $d_p$ the last
+term in the convex bound is at most
+$e^{-2(p+1)d_p}/3\le1/12$, and $d_p^s<0.001$.
+For $p=4$ use $0.18<d_4<0.19$. The endpoint sum is at most
+$0.95+0.19^5+0.64^5/3<1$.
+For $p=3$ the second condition forces $\delta<0.24$.
+Its left side exceeds two at $0.24$ and increases thereafter,
+as seen by differentiating on either side of $1/2$.
+The endpoint sum is at most $0.96+0.24^4+0.52^4/3<1$.
+Convexity proves the estimate in each range.
+
+It follows that $S_s\le F(M,r)\le F(N,r)$. This ends the
+geometric induction subject to the two-region calculation below.
+
+\section{Counting inside two required regions}\label{sec:two}
+
+For $s\ge4$ write $x=H$, $y=R+w$, and $D=x+y+2s$. We prove a bound of
+$D^s/(3s!)$ using only results at smaller cutoffs. We also have
+$S_s(A\times B,w)\le B(x+y,s)$. Indeed the single-region
+cumulative bounds are $B(H,i)$ and $B(R,j)$. Multiplying by
+nonincreasing partner counts and summing by parts bounds the product
+by binomial convolution. Adding $w$ optional labels gives $B(x+y,s)$.
+
+\textbf{Cutoff four.}
+Put $X=x+4$, $Y=y+4$, $a=L_1(A)$, $d=L_1(B)$, $b=e_2(A)$ and
+$c=S_2(B,w)$. The weighted cubic bound gives
+\[
+   24 S_4(A\times B,w)\le 2aY^3+24bc+2X^3d.
+\]
+We have $a\le X$, $d\le Y$ and
+\[
+ b\le X^2/4-(a-X/2)_+^2,\qquad c\le Y^2/4-(d-Y/2)_+^2 .
+\]
+For example $c+jd\le(Y+j)^2/4$ for every nonnegative integer $j$.
+Taking $j=(2d-Y)_+$ gives the stated formula. Use the same
+argument in $A$. If $a\le3X/4$, then $(X+Y)^4$ minus three times
+the upper bound for $24S_4$ is at least
+$(X^2-XY)^2+Y^4-XY^3/2+X^2Y^2/2\ge0$. The condition $d\le3Y/4$
+is symmetric. Otherwise $bc\le9X^2Y^2/256$ and the difference
+is at least $(X-Y)^2(X^2+Y^2)$. Since $X+Y=D$, this proves the claim.
+
+\textbf{The general product estimate.}
+Define
+\[
+ P_i=\binom si (x+2i)^i\big(y+2(s-i)\big)^{s-i}/D^s
+          \qquad(0\le i\le s).
+\]
+We first show
+\begin{equation}\label{eq:abel}
+               \sum_{i=0}^sP_i\le1+\frac{2s}{x+y}
+                         \qquad(x+y>0).
+\end{equation}
+Abel's binomial identity gives $\sum_i P_i x/(x+2i)=1$, and
+interchanging $x,y$ gives $\sum_i P_i y/(y+2(s-i))=1$. To verify
+the identity, multiply by $D^s$, differentiate in $y$, and apply
+induction at $s-1$ with $y+2$ replacing $y$. Both derivatives are
+$sD^{s-1}$. At $y=-x-2s$ the sum is $x$ times the $s$th finite
+difference of the polynomial $(x+2i)^{s-1}$ in $i$, hence zero.
+The initial case $s=0$ is immediate. With positive $x,y$ the weighted
+mean of the two fractions in each summand is at least $(x+y)/D$,
+by the Cauchy--Schwarz inequality with weights $x/(x+y),y/(x+y)$.
+This proves \eqref{eq:abel}, including a zero side by continuity.
+
+Let $z=2s/D$. If the binary bound from \eqref{eq:padding} exceeds
+$D^s/(3s!)$, then
+$(1-z(3s-1)/(4s))^s>1/3$. The inequality $1-u\le e^{-u}$ gives
+$z<4\log(3)/(3s-1)<8/(5s)$ for $s\ge5$. The case $x+y=0$ is therefore already
+covered. The smaller-cutoff half bounds give one quarter of the
+product of powers when both indices are at least two.
+At $i=1$ use the actual factor $x+1$ in place of $(x+2)/2$.
+The other endpoint has the analogous improvement using $L_1(B)\le y+1$.
+Indices zero and $s$ are absent. Thus $4s!S_s/D^s$ is at most the
+sum in \eqref{eq:abel}, plus two endpoint corrections. For
+$u=x/D$ the first correction, including the omitted $P_0$, is
+\[
+ su(1-u-2/D)^{s-1}-(1-u)^s
+ \le(1-u)^{s-1}[(s+1)u-1]
+ \le\left(\frac{s-1}{s+1}\right)^{s-1}.
+\]
+The maximum follows by differentiation at $u=2/(s+1)$. Write
+$f_s(u)=(1-u)^{s-1}[(s+1)u-1]$. The two endpoint corrections are
+bounded by $f_s(x/D)$ and $f_s(y/D)$.
+
+For $s\ge12$, at least one of $x/D,y/D$ is at least
+$(1-z)/2\ge13/30$. On this range $f_s$ decreases in $u$,
+and also in $s$, since
+\[
+ f_{s+1}(u)-f_s(u)=u(1-u)^{s-1}\big[2-(s+2)u\big].
+\]
+The unconstrained maximum $((s-1)/(s+1))^{s-1}$ decreases in $s$
+because $(1+2/p)^p$ increases. Using \eqref{eq:abel} we obtain
+\[
+ \frac{4s!S_s}{D^s}\le 1+\frac{8}{5s-8}
+       +\left(\frac{11}{13}\right)^{11}+f_{12}(13/30)<\frac43 .
+\]
+The last inequality is rational arithmetic at $s=12$.
+
+\textbf{Cutoffs five through eleven.}
+Here we give an exact polynomial calculation. Write $a=x/(x+y)$,
+$z=8q/(5s)$, so $0\le a,q\le1$. To simplify the numerical table use
+$d_1=1$, $d_2=2$, $d_3=4$, $d_i=2i$ for $i\ge4$.
+These shifts dominate $c_i$, with one unit of slack at three.
+Define
+\[
+ U_i(a,q)=a(1-z)+d_i z/(2s),\quad
+ P(a,q)=\sum_{i=1}^{s-1} b_i U_i(a,q)^i U_{s-i}(1-a,q)^{s-i}
+\]
+where $b_i=\binom si$ except at $i=1,s-1$, where it is twice this
+value. Then $4s!S_s/D^s\le P(a,q)$ by the lower-cutoff estimates.
+
+Write $a=(1-u)/2$. Symmetry in $a$ and $1-a$ cancels all odd powers
+of $u$, leaving a polynomial $P^*(b,q)$ in $b=u^2$ and $q$ of degrees
+at most $d=\lfloor s/2\rfloor$ and $s$. On the unit square its
+maximum is bounded by its largest coefficient in the product Bernstein
+basis. Indeed
+\[
+ B^d_i(b)B^s_j(q),\qquad B^d_i(b)=\binom di b^i(1-b)^{d-i}
+\]
+are nonnegative and sum to one over $0\le i\le d$, $0\le j\le s$.
+If $A_{kl}$ is the coefficient of $b^kq^l$ in $P^*$, the coefficient
+of the displayed basis element is
+\[
+ \sum_{k\le i,\,l\le j} A_{kl}
+          \frac{\binom ik\binom jl}{\binom dk\binom sl}.
+\]
+This follows from the binomial theorem applied to each monomial.
+The largest coefficients are as follows.
+\begin{center}\small
+\begin{tabular}{crrrrrrr}
+\toprule
+$s$ & 5 & 6 & 7 & 8 & 9 & 10 & 11\\
+\midrule
+Maximum &
+$\frac{31088151753}{24414062500}$ & $21/16$ & $21/16$ & $31/24$ &
+$21/16$ & $41/32$ & $209/160$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All are at most $21/16<4/3$. The companion integer calculation
+\texttt{check\_product\_bernstein} computes the same coefficients
+by substituting $q=y/(1+y)$ and $b=v/(1+v)$, clearing the powers of
+$1+y$ and $1+v$, then dividing by the basis binomial factors.
+The separate checker \texttt{check\_abel\_product} verifies the
+inequality directly on dyadic rectangles for $5\le s\le59$.
+
+This completes the two-region estimate, the induction and the proof
+of \eqref{eq:local}. At the root put $w=0$ to obtain
+Theorem~\ref{th:main}.
+
+\textbf{Scope of the proof.}
+The degree restriction on a connected choice and the geometry of
+crossings enter separately. Section~1 uses the local square bound
+of \cite{square}. The induction here is a paper proof, with the exact
+polynomial table at cutoffs five through eleven. A complementary
+estimate \cite{three} uses the number of two-piece choices in place
+of the number of connected choices. If $L_1=o(h)$ the connected-count
+term here gives the leading coefficient $1/(3s!)$ for each fixed $s\ge3$.
+For small budgets the earlier $B(h,s)$ bound may be stronger. The
+estimate supplies no construction attaining its leading coefficient.
+
+\begin{thebibliography}{4}
+\bibitem{profiles} \emph{One comparison for every component cutoff}.
+\bibitem{two} \emph{How many matches have one or two pieces?}
+\bibitem{square} \emph{A square bound for two-component obstacles}.
+\bibitem{three} \emph{A chamber bound for matches with three material components}.
+\end{thebibliography}
+\end{document}
