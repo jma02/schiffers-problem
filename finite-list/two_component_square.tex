@@ -350,44 +350,54 @@ connected count and total count. We prove simultaneously
 by induction on $H$. The bounds hold also for the empty family.
 On restricting to a smaller filled union the budget can only decrease.
 
-Here we summarize the crossing costs from \cite[Secs.~2--4]{two}.
-The joint-frontier and equal-normal theorems of \cite{extended}
-give a local chart with fluid above the maximum of the owner
-graphs. At a point $p$ where $t\ge2$ different components meet
-this frontier, the slopes are distinct. Each member containing $p$
-owns just one of these components. Call the members missing $p$
-the free group and set $\epsilon=1$ if it is nonempty, zero otherwise.
+At a point $p$ of the joint frontier suppose $t\ge2$ distinct
+whole components meet. Each member containing $p$ owns one of them.
+Call the members missing $p$ the free group. Put $\epsilon=1$ if
+this group is nonempty, and zero otherwise.
 
-\textbf{An owner group.}
-To retain a specified owner, repeatedly discard a different extreme
-slope. A direction of strict linear advantage exposes that wall alone
-near $p$. Each discard strictly enlarges the common exterior.
-After $t-1$ steps take the owner side once more if the free group
-is present. If this last step stalls, the comparison lemma replaces
-the common piece $P$ in every retained member by $P\cap J$ using
-one discarded member $J$. The replacement is injective and makes
-the enlargement strict. The inserted pieces are common to the branch.
-At most one component in each member can still vary. The binary
-bound with one active component gives at most $H-t+2-\epsilon$
-original members in this group. At most one is connected.
+\textbf{Count the sectors once.}
+Choose one representative $D_i$ of each owner group. At $p$ the
+wall normals are pairwise nonparallel. Indeed equal oriented normals
+give the same component by contact, and oppositely tangent walls
+cannot meet on the accessible frontier \cite{extended}. Choose a
+two-plane through $p$ on which their normal forms have distinct
+kernel lines. To do this choose one vector avoiding all kernels,
+then a second avoiding the finitely many hyperplanes on which two
+restricted forms become proportional. The lines cut out $2t$
+different sign patterns. Exactly $t$ lie on the fluid side of any
+chosen wall. Strict signs persist in open sets arbitrarily close
+to $p$ for the actual walls.
 
-\textbf{The free group.}
-Its filled union $R'$ misses a small ball about $p$. This ball misses
-all the free members and meets the original unbounded exterior.
-For any global minimum $M\subseteq R'$, take the filled union of
-$M$ with one representative of each owner group, separately. In a
-smaller box each pair union is exactly its owner's material side.
-The fluid half of the owner's chart misses $M$, is connected and
-meets the original unbounded exterior.
+\textbf{Which sectors are available?}
+Keep the free group alone if nonempty, or keep it together with
+one owner group $j$. Call the resulting filled union $R'$. In the
+first case $R'$ misses a ball about $p$. In the second its exterior
+near $p$ is precisely the fluid side of $D_j$, since all retained
+owners share their whole component there. This side is connected
+in a small chart and meets the original unbounded exterior.
 
-Each of the $t$ pair memberships is constant on a nonzero chamber
-of $M$. A section through the common vertical and a generic horizontal
-direction has $t$ distinct tangent lines. Their $2t$ sectors give
-different strict sign patterns which persist on open sets for the
-actual graphs. A nonzero point exists in each such set. Every pattern
-except the all-fluid one gives a distinct chamber of $M$ in
-$\I R\setminus R'$, by the two zero frontiers. Hence $R'$ has
-budget $H-2t+1$.
+Fix any global minimum $M\subseteq R'$. Within this local exterior
+the filled union of $M$ and $D_i$ agrees with $D_i$ near $p$.
+Indeed the fluid of $D_i$ there meets the old unbounded exterior
+and is locally connected across the chart. With owner $j$ retained
+and $i\ne j$, use a chart for just these two walls. Nonparallel
+normals give a common outward direction, so their common fluid
+lies above the maximum of two graphs in a small box.
+
+Choose a nonzero point of $U_M$ in each available sector having
+at least one material sign. The pair memberships are constant on
+each chamber of $M$ by the zero frontier property. These points
+therefore lie in distinct chambers, all in $\I R\setminus R'$.
+Only the all-fluid pattern may be lost. This charges $2t-1$
+chambers for the free group and $t-1$ for a retained owner.
+
+\textbf{One more decision.}
+For the retained owner take the owner side if free members remain.
+If the enclosure stalls, replace the shared piece $P$ by $P\cap J$
+for a free member $J$ as in \cite{two}. This preserves distinctness
+and opens fluid. The inserted material is common to the branch.
+At most one piece can vary, giving at most $H-t+2-\epsilon$ members
+by the one-active-piece bound. At most one is connected.
 
 \newpage
 \section*{6. Combining the crossing with the graph}
@@ -538,43 +548,49 @@ handled directly for this reason.
 The weighted form of Theorem~\ref{th:main} gives
 $L_2-L_1\le L_1(h+1-L_1)$ if $2L_1\ge h+2$.
 In particular, if there are $h+1$ connected matches, there is no
-match with exactly two pieces. Candidates with more pieces are
-outside the scope of this conclusion.
+match with exactly two pieces. The separate argument in
+\emph{Counting matches without a connected matching component}
+then excludes every disconnected candidate.
 
 \newpage
 \section*{9. Verification record}
 
-\textbf{What is formalized.}
-The Lean development uses the following division of the argument.
-The basic one-wave theorem, component cover and reference cover
-are theorems about classical exterior solutions with uniform
-far-field expansion. They apply to the closed regular solids and
-to the original open $C^2$ obstacles. The localized subtraction
-of the exterior chamber count of a matching upper obstacle has
-also been checked for these solutions.
+\textbf{The global theorem in Lean.}
+The file \texttt{FinitePhysicalSquare.lean}
+proves Theorem~\ref{th:main} for the two wall classes. In the
+namespace \texttt{Schiffer.Wave} the statements are
+\texttt{classical\_square} and \texttt{open\_square}. Given an attainable pattern, one
+inclusion-minimal member of the full list supplies the bound for
+all the weights. The counted members have at most two components.
+The witness is chosen before that restriction.
 
-The additional graph and counting theorems below are in the
-namespace \texttt{Schiffer.DegreeGraph}.
+\textbf{How the proof is assembled.}
 \begin{itemize}\raggedright
-\item \texttt{critical\_edges} and \texttt{row\_deficits} give
-the two-edge argument on page 6. The theorem
-\texttt{dense\_degree\_drop} proves Lemma~\ref{lem:drop}.
-\item \texttt{Count.graphCrossing} derives the crossing condition
-from the weighted graphs, their covers and the set of owner
-vertices. The graph may change with the weight.
-\item \texttt{Count.quarter} proves \eqref{eq:ind} by induction
-from the terminal, crossing and separated alternatives.
-\texttt{Count.optimized} gives the large-connected-count improvement.
+\item \texttt{FinitePhysicalGraph} constructs the weighted graph
+and its covers from physical matches. Interior and exterior charges
+are made in the same minimal field. The degree estimate
+\texttt{dense\_degree\_drop} in \texttt{Schiffer.DegreeGraph}
+uses the two-disjoint-edges argument of Section~4.
+\item \texttt{FiniteCrossingBudget} proves the chamber costs in
+Section~5. It uses the two native fields to rule out parallel
+tangents for distinct owners. Pairwise fluid charts suffice to
+turn the two-plane signs into different chambers of one field.
+\item \texttt{FiniteSmoothCount} proves the separated comparison,
+including the charge for optional pieces. The local budget covers
+every global minimum in the smaller enclosure, even one that is
+contained in no individual member of the sublist.
+\item \texttt{FiniteOwnerInduction} combines the two geometric
+cases. The numerical theorems \texttt{Count.quarter} and
+\texttt{Count.optimized} supply the weighted and optimized estimates.
 \end{itemize}
 
-\textbf{What is proved on paper.}
-The construction of the graph from physical matches, the proof
-of Lemma~\ref{lem:avoid}, and the geometric derivation of these
-alternatives use the arguments in Sections 2, 3, 5 and 7. This
-includes localization at a fixed outside assembly. The numerical
-theorems in Lean assume the corresponding input data. A full
-formalization of the square bound for classical scattering fields
-would have to supply those data.
+\textbf{Scope.}
+The lists in Lean consist of obstacles admitting classical exterior
+solutions with a uniform far-field expansion. General forward
+existence for every admissible obstacle is a separate question.
+Section~8 also counts variable pieces in a comparison with an
+arbitrary frozen outside assembly. That additional local version
+is a paper argument.
 
 \textbf{Independent finite tests.}
 The companion integer checks enumerate the 583 triangle-free graphs

@@ -120,13 +120,13 @@ variable {X Y : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteD
   [NormedAddCommGroup Y] [NormedSpace ℝ Y] {D J : Set X} {a q : X}
   (c : GraphCylinder Y q D J)
 
-/-- The physical height above the graph is an admissible vertical test.
-Rescaled cutoffs turn the resulting energy inequality into uniform
-contraction of the layer mass. -/
-theorem layerContraction_of_field {w : X → ℝ} {k : ℝ} (hw : WeakEnergy.Field k Dᶜ w) (hJ : IsClosed J)
-    (hwJ : ∀ x ∈ frontier J, c.coord.symm x ∈ c.base ×ˢ Ioo c.low c.high → w x = 0)
+/-- Use the lower native height to test mass inside any closed region on
+whose frontier the native field has zero trace within the chart. -/
+theorem layerContractionOn_of_field {w : X → ℝ} {k : ℝ} {K : Set X}
+    (hw : WeakEnergy.Field k Dᶜ w) (hK : IsClosed K)
+    (hwK : ∀ x ∈ frontier K, c.coord.symm x ∈ c.base ×ˢ Ioo c.low c.high → w x = 0)
     (A : (Y × ℝ) ≃L[ℝ] X) (aff : ∀ z, c.coord z = q + A z)
-    (hf : ContDiffOn ℝ 1 c.f c.base) : LayerContraction μ w c := by
+    (hf : ContDiffOn ℝ 1 c.f c.base) : c.LayerContractionOn (μ := μ) K w := by
   have hw0 (x : X) (hx : x ∈ D) : w x = 0 := hw.exterior x (by simpa using hx)
   intro M hM
   have hM0 : 0 ≤ M := by linarith
@@ -166,14 +166,14 @@ theorem layerContraction_of_field {w : X → ℝ} {k : ℝ} (hw : WeakEnergy.Fie
   have hreg {x : X} (hx : x ∈ tsupport η) : ContDiffAt ℝ 1 c.f (Z x).1 := by
     rw [hZ]
     exact ((hf _ (hbcy (ht hx)).1).contDiffAt (c.baseOpen.mem_nhds (hbcy (ht hx)).1)).of_le (by decide)
-  let v := J.indicator (fun x ↦ η x*w x)
+  let v := K.indicator (fun x ↦ η x*w x)
   let V := ∫ x, v x^2 ∂μ
-  let outer := layerMass μ w J P (2*s)
+  let outer := layerMass μ w K P (2*s)
   have hout : 0 ≤ outer := integral_nonneg fun _ ↦ sq_nonneg _
-  have hc := cutoff_integrals μ hJ hw.continuous hη hcomp hs ht hi hle hgrad
-  have hen : V ≤ 4*(ε*s)^2*‖e‖^2*(k^2*V + ∫ x in J, w x^2*‖fderiv ℝ η x‖^2 ∂μ) := by
-    apply WeakEnergy.layer_estimate μ hw hJ (h := height) hη hcomp
-    · exact fun x hx hxt ↦ hwJ x hx (hbcy (ht hxt))
+  have hc := cutoff_integrals μ hK hw.continuous hη hcomp hs ht hi hle hgrad
+  have hen : V ≤ 4*(ε*s)^2*‖e‖^2*(k^2*V + ∫ x in K, w x^2*‖fderiv ℝ η x‖^2 ∂μ) := by
+    apply WeakEnergy.layer_estimate μ hw hK (h := height) hη hcomp
+    · exact fun x hx hxt ↦ hwK x hx (hbcy (ht hxt))
     · exact fun x hx ↦ hZreg.snd.contDiffAt.sub ((hreg hx).comp x hZreg.fst.contDiffAt)
     · intro x hx
       have hf' := ((hreg hx).differentiableAt le_rfl).hasFDerivAt
@@ -191,7 +191,7 @@ theorem layerContraction_of_field {w : X → ℝ} {k : ℝ} (hw : WeakEnergy.Fie
       exact hthin _ ⟨hxP,hxn,hx⟩
   have hV := hc.2.1
   have hG := hc.2.2
-  have hbound : k^2*V + (∫ x in J, w x^2*‖fderiv ℝ η x‖^2 ∂μ) ≤ (k^2+(C/s)^2)*outer := by
+  have hbound : k^2*V + (∫ x in K, w x^2*‖fderiv ℝ η x‖^2 ∂μ) ≤ (k^2+(C/s)^2)*outer := by
     rw [add_mul]
     exact add_le_add (mul_le_mul_of_nonneg_left hV (sq_nonneg _)) hG
   have hs₁ : s ≤ 1 := hsd.le.trans (min_le_left ..)
@@ -209,6 +209,15 @@ theorem layerContraction_of_field {w : X → ℝ} {k : ℝ} (hw : WeakEnergy.Fie
     _ = _ := heq
     _ ≤ 1*outer := mul_le_mul_of_nonneg_right (hsmall.trans hcoef) hout
     _ = _ := one_mul _
+
+/-- The physical height above the graph is an admissible vertical test.
+Rescaled cutoffs turn the resulting energy inequality into uniform
+contraction of the layer mass. -/
+theorem layerContraction_of_field {w : X → ℝ} {k : ℝ} (hw : WeakEnergy.Field k Dᶜ w) (hJ : IsClosed J)
+    (hwJ : ∀ x ∈ frontier J, c.coord.symm x ∈ c.base ×ˢ Ioo c.low c.high → w x = 0)
+    (A : (Y × ℝ) ≃L[ℝ] X) (aff : ∀ z, c.coord z = q + A z)
+    (hf : ContDiffOn ℝ 1 c.f c.base) : LayerContraction μ w c :=
+  c.layerContractionOn_of_field μ hw hJ hwJ A aff hf
 
 end Schiffer.FiniteList.GraphCylinder
 

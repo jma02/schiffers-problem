@@ -164,7 +164,7 @@ theorem open_component_cover (p : Wave E) (hn : 2 ≤ Module.finrank ℝ E)
 
 /-- Restrict the replacement rule to C² walls, so the minimal witness
 is itself the closure of an obstacle in the measured open list. -/
-private theorem open_comparison_data (p : Wave E) (hn : 2 ≤ Module.finrank ℝ E)
+theorem open_comparison_data (p : Wave E) (hn : 2 ≤ Module.finrank ℝ E)
     (ha : p.openList.Nonempty) :
     ∃ r : Data E, closure '' p.openList = r.fiber ∧ Regular r ∧ IsCompact r.region ∧
       r.fiber.Finite ∧ (∀ H ∈ r.fiber, (chambers (r.field H)).Finite) ∧

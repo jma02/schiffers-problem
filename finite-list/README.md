@@ -53,7 +53,7 @@ The [first crossing argument](two_component_count.tex) explains why two crossing
 | Crossing bound | 21 | 142 | 902 | 4,116 |
 | Crossing and degree bounds | 21 | 121 | — | — |
 
-These are upper bounds. The [integer calculator](../verification/check_profiles.py) evaluates the comparison and [Lean](../verification/lean/FiniteProfileOptimum.lean) proves its exact maximum at the first three cutoffs. The geometric reduction of the whole list is a paper proof.
+These are upper bounds. The [integer calculator](../verification/check_profiles.py) evaluates the comparison and [Lean](../verification/lean/FiniteProfileOptimum.lean) proves its exact maximum at the first three cutoffs. The [global weighted square theorem](../verification/lean/FinitePhysicalSquare.lean) includes the geometric reduction for one and two components in Lean. For the higher-cutoff profiles that reduction remains a paper proof.
 
 For the sublist of candidates containing a specified match $M$, we can use $b(M)$ itself in place of $h$ in the unweighted square bound. [Lean checks this sublist theorem for the physical fields](../verification/lean/FiniteUpperCount.lean). Applying the full square bound requires no least match.
 

@@ -2,7 +2,7 @@
 
 ## A. Verdict
 
-The [paper argument](../../finite-list/two_component_square.tex) bounds all candidates having one or two material components, allowing many incomparable minimal matches. The graph theorem and the numerical induction have Lean proofs. The passage from the scattering problem to their hypotheses is a paper proof. The more restricted [bound above one specified match](../../verification/lean/FiniteUpperCount.lean) already has a Lean proof for the classical fields.
+The [paper argument](../../finite-list/two_component_square.tex) bounds all candidates having one or two material components, allowing many incomparable minimal matches. [Lean proves the weighted square theorem for both physical lists](../../verification/lean/FinitePhysicalSquare.lean). The further variable-component estimate with a fixed outside assembly in Section 8 remains a paper proof. The more restricted [bound above one specified match](../../verification/lean/FiniteUpperCount.lean) already has a Lean proof for the classical fields.
 
 ## B. Statement
 
@@ -27,9 +27,17 @@ In particular $L_2\le\lfloor(h+2)^2/4\rfloor$. If $2L_1\ge h+2$, taking $w=2L_1-
 ## D. Verification record
 
 - [Localized reference cover](../../verification/lean/FiniteLocalCover.lean) proves $g+b(W)\le b(M)$ when all compared matches lie inside a matching $W$, at the level of classical scattering solutions. The exterior chamber count of $W$ is reserved.
-- [Graph bound](../../verification/lean/FiniteDegreeGraph.lean), [cover reduction](../../verification/lean/FiniteDegreeCover.lean) and [degree drop](../../verification/lean/FiniteDegreeDrop.lean) prove the graph estimates, including $Y\le T(T-\Delta)$. [Weighted induction](../../verification/lean/FiniteQuarter.lean) and [graph crossing](../../verification/lean/FiniteQuarterGraph.lean) check the comparison given its graph and geometric input. The clean Lean run replayed 5,021 declarations in 219 modules. Safe declarations used only `propext`, `Classical.choice` and `Quot.sound`.
+- [Graph bound](../../verification/lean/FiniteDegreeGraph.lean), [cover reduction](../../verification/lean/FiniteDegreeCover.lean) and [degree drop](../../verification/lean/FiniteDegreeDrop.lean) prove the graph estimates, including $Y\le T(T-\Delta)$. [Weighted induction](../../verification/lean/FiniteQuarter.lean) and [graph crossing](../../verification/lean/FiniteQuarterGraph.lean) check the comparison given its graph and geometric input. The initial graph-only run replayed 5,021 declarations in 219 modules. The clean build including the physical reduction replayed 5,365 declarations in 241 modules. Safe declarations used only `propext`, `Classical.choice` and `Quot.sound`.
 - Independent reconstruction checked the local budget, pockets in intermediate filled unions, minimality of the frozen assembly, the charges for literal subunions, the small $T$ split and the two distinct graph estimates. An arbitrary feasible frozen assembly need not be retained. In a separated product first pass to minimal fillings under it and transport all variable choices by gluing.
 - Run `make check-profiles` for the [graph controls](../../verification/check_degree_graph.py) and the earlier [profile controls](../../verification/check_profiles.py). The graph check enumerates 583 triangle-free graphs up to isomorphism through eight vertices. Six exceed the square estimate at their minimum admissible $T\ge6$. The weighted recurrence passed through $H=150$, using the connected estimate to bound the unbounded range of weights.
+
+### Physical proof
+
+The physical proof chooses a witness from every inclusion-minimal match before restricting the list to a component cutoff. It permits a different minimum below each chosen edge. [The chamber budget](../../verification/lean/FiniteHullBudget.lean) applies even when a minimum is in the current enclosure and in no individual candidate in the comparison. [The physical graph](../../verification/lean/FinitePhysicalGraph.lean) obtains the avoiding covers and triangle condition from this budget. [The smooth case](../../verification/lean/FiniteSmoothCount.lean) covers both the grid and nested alternatives.
+
+[The crossing proof](../../verification/lean/FiniteCrossingBudget.lean) uses pairwise fluid charts. A generic two-plane cuts the $t$ tangent hyperplanes in distinct lines. Their $2t$ sectors give different membership patterns, including $t$ on the exterior side of any specified owner. For an enclosed witness $M$, use the pair exterior of $M$ with each original representative. Its membership is constant on chambers of $M$. A connected local box for just two original walls gives the correct pair signs on the retained fluid side, even if the full collection has no designated common vertical. Discarding the possible all-fluid pattern thus charges $2t-1$ for the free branch and $t-1$ for retaining one whole owner group with the free branch. [The induction](../../verification/lean/FiniteOwnerInduction.lean) uses these costs at every crossing.
+
+An independent statement audit checked the two wall classes, the extended component cardinality, every conversion to finite cardinality, recovery of open sets from their closures, and the common witness for all weights. The theorem assumes an attained pattern and counts obstacles admitting the specified classical exterior solution with uniform expansion.
 
 ## E. Negative tests
 
