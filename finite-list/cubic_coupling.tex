@@ -1,0 +1,287 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\pos}[1]{(#1)_+}
+\title{A strict cubic saving for the one-wave list}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+Consider the complete list of sound-soft obstacles with a prescribed full
+complex far field for one incident plane wave at positive frequency in
+dimension $n\ge2$. The obstacles are nonempty compact solids equal to the
+closures of their interiors, with connected exterior and one-sided
+$C^{1,\mathrm{Dini}}$ walls. The results also apply when the list is
+restricted throughout to closures of bounded open $C^2$ obstacles with
+connected exterior. Let $h$ be the maximum number of bounded exterior
+nonzero chambers of an inclusion-minimal match, and let $L_j$ count all
+matches with at most $j$ material components.
+
+\begin{theorem}\label{th:main}
+For every $h$,
+\[
+              L_3\le\left\lfloor\frac{23(h+3)^3}{288}\right\rfloor .
+\]
+\end{theorem}
+
+The previous cubic estimate was $(h+3)^3/12$ \cite{all}.
+At a crossing, each owner that matches singly limits the number of
+attachments and also removes a connected choice from the free group.
+Using both restrictions gives the stated coefficient. We also bound
+the number of two-component matches in terms of the largest number of
+single attachments at a connected match.
+
+\section{Local estimates}
+
+Use the complete local lists of \cite{all,square}. In a fixed assembly
+$Q$ and a separated variable enclosure $V$, every match inside $Q\cup V$
+retains $Q$, and $Q$ alone fails to match. The local budget $h$ bounds
+the number of chambers in the interior of $V$ for every global minimum
+inside $Q\cup V$. The local $L_j$ count variable pieces. In particular
+$r=L_1$ counts the connected variable choices. At the root $Q$ is empty.
+For $w$ auxiliary labels the augmented count is
+\[
+    S=L_3+wL_2+\binom w2r,\qquad N=h+w+3,\qquad C=23/48 .
+\]
+An auxiliary subset uses one component place per label.
+We prove $6S\le C N^3$ by induction on $h$ simultaneously for all
+nonnegative integers $w$. The existing augmented bound \cite{all} is
+\begin{equation}\label{eq:previous}
+     6S\le N^3/2-\pos{N-3r}^3/6 .
+\end{equation}
+At any node with $r\le N/6$ this gives
+\[
+   6S/N^3\le\tfrac12-\tfrac1{48}=C .
+\]
+It remains to handle $r>N/6$.
+
+\section{Crossings}
+
+Suppose $t\ge2$ distinct owner components meet at a frontier crossing.
+A member containing the crossing owns one of them. After discarding the
+other $t-1$ slopes the original owner group has budget at most
+$k=h-t+1$. Its owner component $P$ is a separated carrier, by the collar
+argument of \cite{all}. Write $Y$ for the augmented count of this group.
+If $Q\cup P$ fails to match, freezing a minimal filling of its carrier
+leaves a required residual problem of cutoff two. The augmented square
+bound gives $Y\le (k+w+2)^2/4=(N-t)^2/4$.
+
+If $Q\cup P$ matches, every added piece in an owner occurs separately
+above $Q\cup P$ by component insertion. Write $d$ for the number of
+distinct single additions there. The one-active-component comparison in
+the group gives $d\le k$, and the genuine avoiding cover at $Q\cup P$
+in the parent gives $d\le h+1-r$ \cite{all}. Thus
+\[
+   z=d+w\le N-\max(t,r)-2,\qquad 2Y\le z^2+z+2.
+\]
+These bounds include the empty attachment and all single attachments,
+even if no double attachment occurs. For any crossing the matching
+owner therefore satisfies $2Y\le(N-t)^2$, since $N-t\ge z+2$.
+
+If the free group is empty, summing over the $t$ owners gives
+$6S/N^3\le3(t/N)(1-t/N)^2\le4/9<C$. Here $0\le t\le N$ by
+the owner budget.
+
+Suppose the free group is nonempty. Its complete local list has budget
+at most $h-2t+1$ by the distinct crossing sectors \cite{all}. Hence
+$N\ge2t+2$. Put $K=N-t$, $n=N-2t+1$, $x=t-1/2$ and
+\[
+ J=\frac{C}{3t}(N^3-n^3)
+   =A\big[(K+1/2)^2+x^2/3\big],\qquad A=C(2-1/t).
+\]
+By induction the free group contributes at most $Cn^3/6$.
+Whenever $2Y\le J$ for every owner, their total contribution is at
+most $C(N^3-n^3)/6$. Every nonmatching owner satisfies this comparison,
+since $J\ge(3C/2)K^2\ge K^2/2$. For a matching owner set
+\[
+ M=\min(K,N-r),\qquad D(v)=v^2-3v+4.
+\]
+Here $M\ge2$ since $r\le h+1$. Substituting $z\le M-2$ gives
+$2Y\le D(M)\le M^2$, and $D$ increases for $v\ge2$.
+
+\textbf{The increment for an individual owner.}
+For $2\le t\le7$ we claim $J\ge D(\min(K,5N/6))$, which suffices
+since $r>N/6$. With $t$ fixed, $J-D(K)$ is concave in $N$.
+On $[2t+2,6t]$ its endpoint values are at least $227/32$ and $185/32$,
+respectively, by substitution of $t=2,\ldots,7$ in the displayed formula
+for $J$. At $6t$ the two caps agree. Beyond $6t$, the quadratic
+$J-D(5N/6)$ has leading coefficient $A-25/36\ge7/288$,
+and its derivative at $6t$ is $A(10t+1)-5(10t-3)/6\ge89/96$.
+This proves the claim.
+
+For $t\ge8$ and $r\ge t+N/19$, we have
+$M\le K-N/19\le18K/19$. Here $A\ge15C/8=115/128>(18/19)^2$,
+so $2Y\le M^2\le J$ again.
+
+\textbf{Counting the singletons in the free group.}
+It remains that $t\ge8$ and $N/6<r<t+N/19$. Let $m$ count the
+owners that match singly. The free group has exactly $r-m$
+singletons, since a connected choice either owns the crossing or
+misses it. Apply \eqref{eq:previous} there with parameter $n$.
+Increasing its singleton count to $t+N/19-m$, and using
+$D(M)\le D(K)$ for each matching owner, gives
+\[
+ 6S\le 3mD(K)+\tfrac32(t-m)K^2
+      +\tfrac12 n^3-\tfrac16\pos{n-3(t+N/19-m)}^3 .
+\]
+The right side increases for real $0\le m\le t$. Indeed its
+derivative is at least $\tfrac32[2D(K)-K^2-n^2]$, since the
+positive part is at most $n$. As $K\ge t+2$,
+\[
+  2D(K)-K^2-n^2=2K(t-4)+8-(t-1)^2
+          \ge t^2-2t-9>0 .
+\]
+We may therefore set $m=t$.
+
+Put $\alpha=t/N$ and $c=(16/19-2\alpha)_+$. The inequalities on
+$r$ and $N$ give $1/9<1/6-1/19<\alpha\le1/2$.
+Convexity gives $(n-3N/19)_+^3\ge N^3c^3+3N^2c^2$.
+Expanding the other terms at $m=t$ yields
+\begin{align*}
+6S\le{}&N^3(1/2-\alpha^3-c^3/6)\\
+ &+N^2(3/2-15\alpha+15\alpha^2-c^2/2)
+     +N(3/2+9\alpha)+1/2 .
+\end{align*}
+The last two terms sum to at most $N^2\alpha(2+9\alpha)/8$ since
+$N\alpha=t\ge8$. Thus the entire correction to the cubic term,
+divided by $N^2$, is at most
+\[
+  3/2-15\alpha+15\alpha^2-c^2/2+\alpha(2+9\alpha)/8 .
+\]
+This function is convex. Its first derivative is continuous and its
+second derivative is at least $113/4$ away from the join. At $1/9$,
+using $c>3/5$ gives a negative upper bound. At $1/2$ its value is
+$-59/32$. Thus the correction is nonpositive throughout.
+
+Finally $2\alpha+c\ge16/19$. H\"older's inequality gives
+\[
+  \alpha^3+c^3/6\ge
+    \frac{(2\alpha+c)^3}{(2\sqrt2+\sqrt6)^2}
+    \ge\frac{(16/19)^3}{28}>\frac1{48}.
+\]
+Consequently $6S\le (1/2-1/48)N^3=CN^3$. This treats every
+crossing with a free group.
+
+\section{Separated carriers}
+
+In the absence of a crossing, the enclosure consists of separated
+carriers. The fillings in distinct carriers form a product. If at least
+two regions require material, the rank-three product estimate of
+\cite{all} is $S\le N^3/27$, which suffices.
+If just one carrier is required, give it budget $H$ and let $p$ count
+the distinct connected optional additions in the complement. The
+separate budgets and the single additions give $H+p\le h$.
+The count is bounded by the required-carrier count at weight $w+p$,
+since each optional choice is recovered from its component labels.
+When $H<h$, induction proves the bound. Otherwise $p=0$.
+The full required carrier is a single choice. Every proper filling
+misses its frontier, and all the proper fillings, if present, form a
+complete list of budget at most $h-1$ \cite{all}. Restoring the full
+carrier adds $B(w,2)=1+w+\binom w2$ augmented choices.
+
+Write $W=w+1$ and $b=17/25$. If $W\le bN$, then
+\[
+  2B(w,2)=W^2-W+2\le C(N^2-N+1/3)
+               =\tfrac C3\big[N^3-(N-1)^3\big].
+\]
+For $N\ge7$, substitute $bN$ for $W$ on the left. The difference
+$(C-b^2)N^2+(b-C)N+C/3-2$ increases with $N$ since $b^2<C<b$,
+and is positive at seven. For $3\le N\le6$, substitution of $N-2$
+for $W$ gives a difference of at least $77/144$. Induction on the
+proper list, with zero contribution if it is empty, proves the estimate.
+
+If $W\ge bN$, the following argument applies directly to the entire
+local list, including at budget zero. Put $v=W/N$, $a=1-v=(h+2)/N$
+and $u=r/N\le a$. With $B(h,j)=\sum_{i=0}^j\binom hi$, the binary comparison gives
+$6L_3\le 6B(h,3)=h^3+5h+6\le(h+2)^3$.
+The optimized weighted square estimate gives
+$L_2/N^2\le q_a(u)=a^2/4-\pos{u-a/2}^2$ \cite{all,square}. Hence
+\[
+      6S/N^3\le a^3+6v q_a(u)+3v^2u .
+\]
+This is nondecreasing in $u$ on $[0,a]$. On $[0,a/2]$ its slope is
+$3v^2$. On $[a/2,a]$ its slope is at least $3v(v-2a)\ge0$.
+At $u=a$ the bound is $a^3+3a(1-a)^2$. Its derivative is
+$3(1-2a)^2$, so $a\le8/25$ gives $6S/N^3\le7448/15625<C$.
+This completes the induction. Taking $w=0$ at the root and using
+integrality gives Theorem~\ref{th:main}.
+
+\section{An independent restriction at rank two}
+
+The following estimate records how a connected match with many
+individual attachments affects the pairs with no connected matching
+component.
+
+\begin{theorem}
+Suppose $r\ge1$. Put $q=h-r$ and let $d\ge1$ be the largest number of
+distinct single additions at a singleton $P$ in the complete local
+list. The number $U_2$ of pairs without a singleton component satisfies
+\[
+ U_2\le(q+1-d)(q+1),\qquad
+ L_2\le r(1+d)+(q+1-d)(q+1).
+\]
+In particular, $d=q+1$ forces $U_2=0$.
+\end{theorem}
+\begin{proof}
+Let $W$ be the $d$ additions at $P$ and use the graph of two-piece
+choices on genuine component labels. No label of $W$ is a singleton,
+since the separated product would give the forbidden empty variable
+choice. Triangle-freeness \cite{square} implies that $W$ is independent.
+In the graph of eligible pairs, meaning pairs having no singleton
+component, every nonisolated vertex has degree at most $q+1$. Indeed
+the genuine avoiding cover at an eligible edge must name all $r$
+singleton rivals. The remaining at most $q$ labels must include every
+other eligible neighbor of either chosen endpoint \cite{connected}.
+If there are no eligible edges the stated bounds follow from
+$d\le q+1$. Hence suppose $q\ge0$.
+
+For each $E\in W$ apply the genuine part of the avoiding cover at the
+pair $P\cup E$, before introducing an auxiliary vertex \cite[Sec.~3]{square}.
+It avoids both endpoints and hits every other choice except literal
+subunions. Its size is at most $h-1$. Indeed, the singleton $P$
+realizes the empty filling in $E$. By the separated product a global
+minimum below $P\cup E$ must therefore be empty in $E$. In the
+interior cover relative to that minimum the full filling of $E$
+forces its own label. Removing this label preserves every hit on a
+proper nonempty filling there, and the empty minimal filling needs
+no replacement. The exterior charges and the other interior charges
+are paid by the same minimum. All $r-1$ other singleton labels
+are compulsory since none is $E$. The $d-1$ labels of $W\setminus\{E\}$
+are compulsory because all their pairs with $P$ occur. Delete these
+two disjoint sets. Restrict the remaining marks to the nonsingleton
+vertices outside $W$, obtaining a set $C_E$ of size at most
+$a=h-1-(r-1)-(d-1)=q+1-d$. It covers the eligible graph $G$
+induced outside $W$ and contains every eligible neighbor of $E$.
+In both claims the relevant
+two-piece rival is distinct from $P\cup E$ and therefore receives a
+genuine hit.
+
+Let $K=\bigcap_{E\in W}C_E$, of size $k$. Every vertex of $G-K$
+is absent from some $C_E$, so all its neighbors in $G-K$ belong to
+that $C_E\setminus K$. Thus $G-K$ has maximum degree and cover size
+at most $a-k$. Count first the eligible edges incident to $K$, then
+the remaining edges meeting $W$, then the edges of $G-K$. We obtain
+\[
+       U_2\le k(q+1)+d(a-k)+(a-k)^2
+       =a(q+1)-k(a-k)\le a(q+1),
+\]
+since $a+d=q+1$ and $0\le k\le a$. Each remaining
+choice of size at most two is a singleton or an extension of a
+singleton, giving the second assertion.
+\end{proof}
+
+The geometric crossing, product and genuine-cover statements used
+here have the verification status specified in the cited manuscripts.
+The cubic comparison and the attachment bound above are paper proofs.
+The estimates do not assert the existence of distinct physical matches.
+
+\begin{thebibliography}{3}
+\bibitem{all} \emph{Counting one-wave matches at every fixed component cutoff}.
+\bibitem{square} \emph{A square bound for two-component obstacles}.
+\bibitem{connected} \emph{Counting matches without a connected matching component}.
+\end{thebibliography}
+\end{document}

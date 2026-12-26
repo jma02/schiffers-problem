@@ -1,0 +1,182 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\M}{\mathcal M}
+\newcommand{\R}{\mathbb R}
+\newcommand{\inter}{\operatorname{int}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries Hypercubes in the graph of minimal obstacles}\\[4pt]
+{\large Equality in the minimum Kraft inequality}
+\end{center}
+
+Fix one incident plane wave at positive wavenumber in $\R^n$, $n\ge2$.
+Let $\F$ be the nonempty finite list of sound-soft obstacles giving a
+prescribed full complex far field. Its members are compact solids equal to
+the closures of their interiors, with connected exterior and one-sided
+$C^{1,\mathrm{Dini}}$ boundary. Write $\M$ for the inclusion minima of
+$\F$. The \emph{filled join} of a finite nonempty family is the complement
+of the unbounded component of the complement of its union.
+
+Define a graph $G$ on $\M$ by joining distinct $A,B$ if their filled join
+$A\vee B$ contains exactly two members of $\M$. Its edge enclosure can
+contain further, nonminimal obstacles. This graph records
+pair joins of minima, while the inclusion order on $\F$ also records the
+obstacles above them. Write $Q_d$ for the graph on $\{0,1\}^d$ with
+edges at Hamming distance one, including the one-vertex graph $Q_0$.
+
+For $M\in\M$, let $b(M)$ count the bounded connected components of the
+nonzero set of its exterior total field $U_M$. Let $m_M$ count the distinct
+connected filled solids bounded by compact admissible zero walls of $U_M$
+lying wholly in its exterior. Use the native sheet rank $r_M$ of
+Theorem~72 of the extended finite-list paper [1]. This is the dimension
+of the space of real chamber labels, zero on the unbounded chamber,
+whose signed jump is constant along each oriented sheet of
+$\{\Re U_M=0\}$ and vanishes on sheets with a transverse self-crossing,
+using the sheet continuation of that theorem. In particular $r_M\le b(M)$.
+Put $s_M=r_M-m_M$.
+
+\begin{theorem}
+If $\sum_{M\in\M}2^{-s_M}=1$, every connected component of $G$ is
+isomorphic to a hypercube.
+\end{theorem}
+
+\begin{corollary}
+If $h=\max_{M\in\M}b(M)$ and $|\F|=2^h$, every connected component
+of the minimum graph is a hypercube.
+\end{corollary}
+\begin{proof}
+Every obstacle contains a minimum. The wall reconstruction in
+Corollary~73 of [1] gives at most $2^{m_M}$ obstacles above $M$, one
+per permitted selection of its filled zero walls. Thus
+\[
+ |\F|\ \le\ \sum_M2^{m_M}
+      \ =\ \sum_M2^{r_M-s_M}
+      \ \le\ 2^h\sum_M2^{-s_M}\ \le\ 2^h ,
+\]
+where the last inequality is the minimum Kraft inequality
+(Theorem~148 of [1]). Equality of the endpoints gives the hypothesis
+of the theorem.
+\end{proof}
+
+\newpage
+\section*{Proof of the theorem}
+
+\textbf{Why every exposed query divides the mass in half.}
+For a family $S$ of surviving minima write $Y=\bigvee S$. A pure
+exposed patch of $\partial Y$ identifies one whole material component
+$B$ in each of its owners. Every nonowner misses the patch. A query
+asks which members own $B$ and is genuine if both answers occur.
+Every family of at least two minima admits a genuine query by the
+exposed-patch argument in Theorem~148 of [1]. Iteration therefore
+completes any partial query tree to one with singleton leaves.
+
+We recall why the depth bound $\ell_M\le s_M$ from that proof holds
+for \emph{any} such tree. An edge strictly shrinks the filled join.
+In the nonowning child a ball about a missed patch point reaches the
+old exterior. In the owning child $B$ is a whole component of the new
+join because its connected exterior collar misses the other material and
+reaches the common exterior through the patch. If the join had stayed
+the same, a discarded nonowner would give a proper filling of $B$
+there. Installing this local filling in a surviving owner while keeping
+its other coordinates would contradict minimality, by the local
+product theorem (Theorem~52 of [1]).
+
+Fix a terminal $M$. Each minimum $N$ has a binary column at $M$
+recording which bounded native chambers lie in $M\vee N$. The proof of
+Theorem~148 places all these columns in a space of dimension $s_M$.
+They obey the native sheet equations and have zero jump on each of
+the $m_M$ independent compact-wall jumps, since reopening such a wall
+would strictly reduce $N$. At each strict shrink on the path to $M$, the
+old frontier meets the new unbounded exterior. Indeed this exterior
+is connected and meets both the old exterior and the interior of the
+old join. Near such a frontier point choose an interior point of a
+discarded obstacle in the new exterior with $U_M\ne0$. The associated
+chamber coordinate is one for that discarded minimum and zero for
+every survivor, since the new exterior reaches infinity outside each
+survivor and $M$. These coordinates give a triangular matrix with
+unit diagonal for the successively discarded columns. Hence
+$\ell_M\le s_M$ for every leaf.
+
+Assign each $M$ mass $2^{-s_M}$. In any completed tree the leaf
+weights $2^{-\ell_M}$ sum to one. They dominate the assigned masses
+term by term, and the latter also sum to one. Therefore
+$\ell_M=s_M$ for every leaf in every completion. A reachable node
+of depth $j$ has mass $2^{-j}$ by summing over its subtree.
+Extending its path by any prescribed genuine query makes each answer
+have half the node mass. This argument allows the minima to have
+different ranks.
+
+\textbf{The two ownership classes on a connected frontier.}
+Call a node $S$ complete if it consists of all global minima contained
+in $Y=\bigvee S$. The root is complete. If $|S|>1$, $Y$ has a
+nonsmooth connected material component $P$ by Corollary~142 of [1].
+Indeed a smooth component of a join of minima is fixed whole. If a
+proper local filling exists, every local minimum misses a collar of
+its wall by nested contact, contradicting generation of the component.
+
+\newpage
+The frontier $\partial P$ is connected. Here $P$ is a connected
+one-sided Lipschitz solid with connected exterior (Theorem~41 and the
+frontier argument in Theorem~148 of [1]). For each distinct material
+component $B$ belonging to a member of $S$, take
+\[
+ T_B=\overline{\inter_{\partial P}(B\cap\partial P)}^{\,\partial P}
+\]
+and keep the nonempty sets. They form a finite closed cover because the
+original closed traces cover the frontier and the union of their
+relative interiors is dense. Each retained component has a pure
+patch in that interior. In fact another component sharing an open
+patch would be the same whole component by exposed-patch propagation,
+so the finitely many other closed traces can be avoided there.
+
+At least two sets are retained. Otherwise one full smooth solid
+$B\subseteq P$ covers $\partial P$, forcing $B=P$ by connectedness
+of the exterior of $B$. The intersection graph of the $T_B$ is
+connected, since a separation of this finite cover would disconnect
+$\partial P$. Neighboring sets correspond to intersecting distinct
+solids, which no single minimum can own together. Every vertex has
+a neighbor, so each ownership event is genuine and has half the
+mass of $S$. Two disjoint neighboring events must be exact complements
+because every minimum has positive mass. Along the connected graph
+all events are thus one of two complementary sets $S_+,S_-$.
+
+Each side is reachable by one query and complete under its own join.
+Choose a pure patch of the opposite class. Every member of the
+chosen side misses a common ball about a patch point, and that ball
+meets the exterior of $Y$, so filling their union leaves the point
+free. All opposite minima own it. Completeness of the parent now
+excludes any further global minimum below the child join. Any
+cross-side pair covers $\partial P$ between its two members, so
+its local filled join on $P$ is all of $P$.
+
+\textbf{Induction on the number of minima.}
+The local product theorem identifies the minima under $Y$ with the
+tuples of minimal fillings of its separated components. Pair joins are
+coordinatewise because local filled joins lie in those same components,
+and their separated union still has connected exterior. In particular the
+minima below a pair join form the product of the local minima below
+each coordinate join. This is the graph product of Theorem~150 of [1].
+Let $q$ count the local minima on $P$. Both classes occur, so $q\ge2$.
+If $q\ge3$, each cross-side pair join contains at least $q$ minima,
+hence gives no edge. If $q=2$, the two classes fix the two respective
+local fillings, whose local graph is $K_2$. The parent graph is
+then $K_2\mathbin\square G(S_+)$, since the other coordinates range
+independently in $S_+$. Here $G(S_+)$ is the induced minimum graph.
+In both cases edges within a child are determined by the same pair
+joins as in the parent. Starting at the single vertex $Q_0$, induction
+on complete reachable nodes finishes the proof. Disjoint union
+preserves cube components and $K_2\mathbin\square Q_d=Q_{d+1}$.
+\hfill$\square$
+
+\smallskip
+\small [1] \emph{Finitely many sound-soft obstacles give the same
+single-wave far field}, extended finite-list paper. Theorems~148
+and~150 appear in \emph{A bound for the entire list from the global minima}.
+\end{document}

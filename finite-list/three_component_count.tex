@@ -1,0 +1,454 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Int}{\operatorname{int}}
+
+\title{A chamber bound for matches with three material components}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+Fix one incident plane wave at positive frequency in dimension
+$n\ge2$ and its full complex far field. Take a nonempty list $\F$ of
+all admissible sound-soft matches for these data. We use nonempty
+compact solids equal to the closure of their interiors with connected
+exterior and one-sided $C^{1,\mathrm{Dini}}$ walls. One can equally
+use closures of bounded open $C^2$ obstacles with connected exterior.
+Let $L_i$ count matches with at most $i$ material components. Let $h$
+be the largest number of bounded nonzero chambers of the total field
+of an inclusion-minimal match in the full list. Write $x_+=\max(x,0)$.
+
+\begin{theorem}\label{thm:global}
+Let $m=L_2$ be the number of matches with at most two material
+components and put $v=h+3$. Then
+\[
+ L_3\le\left\lfloor \frac{v^3}{12}
+                 -\frac{(v^2-4m)_+^3}{36v^3}\right\rfloor .
+\]
+In particular, along any sequence with $h\to\infty$ and $L_2=o(h^2)$
+one has $L_3\le(1/18+o(1))h^3$.
+\end{theorem}
+
+When a component realizes the data on its own, every three-piece
+extension supplies two edges at the same vertex of the component
+graph. The number of such edges controls the number of extensions.
+For example, $h=50$ and $L_2\le100$ give $L_3\le9{,}797$.
+The cubic bound $\lfloor(h+3)^3/12\rfloor$ alone gives $12{,}406$.
+A companion estimate in \emph{Counting one-wave matches at every
+fixed component cutoff} uses the connected count $L_1$.
+
+\section{Local lists and budgets}\label{sec:local}
+
+For a finite family the filled union is the complement of the
+unbounded component of its common exterior. Work with a fixed
+assembly $Q$ separated from a variable enclosure $V$. Take the
+complete list of matches inside $Q\cup V$. Assume all of them contain
+$Q$ and that $Q$ alone is not a match. Count only material components
+in $V$, and continue to denote the cumulative counts by $L_j$.
+We may replace $V$ by the filled union of the variable fillings.
+An integer $h$ is an available budget if every global minimum
+inside this enclosure has at most $h$ chambers contained in $\Int V$.
+The root has $Q=\varnothing$. The empty obstacle cannot realize
+the measured scattering of a nonempty sound-soft obstacle for an
+incident plane wave.
+
+We use three geometric facts. The active-component comparison bounds
+the number of fillings with at most $i$ active components by
+$B(H,i)=\sum_{j=0}^i\binom Hj$ at budget $H$. It applies also when
+there is a common fixed filling. A strict decrease of a filled union
+charges a distinct chamber in the open difference for each global
+minimum inside the smaller enclosure. Its field has zero trace on
+each free frontier and is nonzero somewhere in the newly exposed
+open set. The chamber containing that point cannot leave the
+difference. Finally, fillings in separated carriers of a filled
+union can be combined independently, including for a carrier with
+nonsmooth frontier. A field realizing a given filling can be used
+near its carrier and continued through the common exterior. These
+facts are developed in Sections 2--4 of \emph{One comparison for
+every component cutoff} and in the full-source product theorem of
+the extended finite-list manuscript.
+
+In particular the separate maxima of the interior chamber counts
+over local minimal fillings are attained together. Their combination
+is globally minimal since any smaller match would shrink some filling.
+The native field in the fluid inside a carrier depends only on its own
+filling. Its free frontier has zero trace, so a chamber counted there
+cannot run out to a different carrier. The sum of the separate
+budgets is therefore at most the available budget. Freezing a minimal
+filling in another carrier leaves an enclosure in which all matches
+retain that filling. These statements concern chambers of genuine
+global minima even if they have more than three pieces.
+
+In this fixed-assembly setting with a required nonempty variable
+filling, Section 8 of \emph{A square bound for two-component obstacles}
+gives
+\begin{equation}\label{eq:quarter}
+ L_1\le H+1,\qquad L_2+wL_1\le (H+w+2)^2/4
+ \qquad (w\in\mathbb Z_{\ge0}).
+\end{equation}
+The two-component theorem is needed with the local budget $H$.
+Passing to the global budget at every crossing would lose the estimate.
+
+At weight zero the graph of that comparison has $m=L_2$ edges,
+one for each two-piece candidate and one edge to a common auxiliary
+vertex for each connected candidate. Sections 2, 3 and 8 of the
+same paper give triangle-freeness and a cover avoiding each chosen
+edge of size at most $H$. The degree-sensitive graph
+bound \texttt{Schiffer.DegreeGraph.edge\_count\_bound} therefore gives
+\begin{equation}\label{eq:graph}
+              m\le (H+2)(H+2-D)
+\end{equation}
+for its maximum degree $D$. We apply this to the local rank-two
+subfamily, at the budget of the complete enclosure, with the frozen
+assembly omitted from the component labels.
+
+\section{An estimate using the two-piece count}\label{sec:potential}
+
+For $v>0$ and $m\ge0$ define
+\[
+ F(v,m)=\frac{v^3}{12}-\frac{(v^2-4m)_+^3}{36v^3},
+ \qquad F(0,m)=0.
+\]
+We prove the following stronger local form of Theorem~\ref{thm:global}.
+\begin{theorem}\label{thm:local}
+For every complete local list in Section~\ref{sec:local},
+\[
+              L_3\le F(h+3,L_2).
+\]
+The estimate applies to both wall classes.
+\end{theorem}
+A given subfamily can first be enlarged to the complete list inside
+its enclosure. Its cubic count is bounded by that complete list. The
+quantity $L_2$ in the refined estimate counts the complete local list.
+
+At $v>0$ write
+$z=(1-4m/v^2)_+$. Direct differentiation gives
+\begin{equation}\label{eq:derivatives}
+ \frac{F_v}{v^2}=\frac14-\frac{z^2}{6}+\frac{z^3}{12},
+ \qquad \frac{F_m}{v}=\frac{z^2}{3}.
+\end{equation}
+Consequently $v^2/6\le F_v\le v^2/4$, $0\le F_m\le v/3$ and $F$ is
+concave in $m$. If $m\le v^2/4$, then $F_v\ge m$ since
+$F_v/v^2-m/v^2=z(3-2z+z^2)/12$. If $m>v^2/4$ then $F_v=v^2/4$.
+We will compare the potential at a parent with its value at a child.
+Put $G(v,m)=F(v,m)-v^3/12$. This function is jointly concave.
+Indeed the positive-part cube is twice continuously differentiable for
+$v>0$. In the region $z>0$ differentiation gives
+\[
+ G_{mm}=-\frac{8z}{3v},\qquad
+ G_{vm}=\frac{z(4-3z)}3,\qquad
+ G_{vv}-\frac{G_{vm}^2}{G_{mm}}
+       =v\left(-\frac{z^2}{6}+\frac{z^3}{24}\right)\le0.
+\]
+Completing the square in the Hessian gives a nonpositive quadratic
+form. Where $4m\ge v^2$ the Hessian vanishes, and continuity gives
+concavity up to $v=0$. The tangent plane of $G$ at $(v,m)$ therefore
+gives, for $0\le\delta\le v$ and $0\le u\le m$,
+\begin{equation}\label{eq:tangent}
+ F(v,m)-F(v-\delta,m-u)
+ \ge \delta F_v(v,m)+uF_m(v,m)-\delta^2v/4 .
+\end{equation}
+The exact cubic remainder also includes the nonnegative term
+$\delta^3/12$ on the right.
+
+\section{The original owner groups}\label{sec:owners}
+
+Suppose the joint frontier has a crossing in the variable region
+with $t\ge2$ different whole component owners. A candidate has at
+most one of these components. Fix one owner $P$. As in Section 3 of
+\emph{One comparison for every component cutoff}, discard another
+extreme slope at a private exposed patch and repeat, always taking
+the fluid child. After $t-1$ strict decreases the remaining list
+consists of the $P$ group and any free members missing the crossing.
+Its budget is at most $h-t+1$. We show that the choices outside $P$
+in the original owner group have budget
+\[
+ k=\begin{cases}
+     h-t,&\text{if there is a free member},\\
+     h-t+1,&\text{otherwise}.
+   \end{cases}
+\]
+
+In the owner group's filled union, $P$ is a separated whole carrier.
+Every member of the group has $P$ as a whole component. Finiteness
+gives a common outer collar of its connected wall disjoint from all
+other material in the group. The collar meets the old unbounded exterior at the
+crossing and hence lies in the unbounded exterior of the owner
+group. Thus filling hidden fluid pockets elsewhere cannot attach
+another part to $P$. The original fixed assembly remains separated.
+
+Pass to the owner's filled union. If there is a free member and this
+decrease is strict, the open difference charges one more chamber.
+If there is a free member $J$ and the two enclosures coincide, the
+filling $J\cap P$ is proper since $J$ misses the crossing.
+The separated product allows the same replacement of $P$ by
+$J\cap P$ for every residual choice. In this case choose a minimal
+filling $C$ below $J\cap P$. In all other cases choose any minimal
+filling $C$ of $P$. Freeze $C$ by adjoining it to $Q$. The filling
+$C$ may be empty. Every smaller enclosed match retains $C$ by
+minimality. Replacing $P$ by $C$ preserves all residual choices,
+and restoring $P$ recovers exactly the original group by completeness.
+
+In the case of coincident enclosures with a free member, each global
+minimum with $C$ frozen has a partner with the same residual filling
+and full $P$. The minimum's field vanishes on $\partial P$ by
+comparison with that partner. Nested contact gives positive clearance
+from $C$ to $\partial P$. A nonzero point of the minimum's field in
+$\Int P\setminus C$ thus lies in a bounded chamber inside $P$.
+This chamber is distinct from every chamber in the residual carriers.
+Hence their budget is at most $h-t$ in this case also.
+
+Write $Y_j$ for the original counts in this group, including $P$ in
+the component count. If $Q\cup P$ fails to match, the residual choices
+require material, since the empty choice would combine with full $P$
+to give $Q\cup P$. Each original three-piece choice has at most two
+residual components. Equation~\eqref{eq:quarter} on the residual
+carriers gives
+\[
+ Y_3\le(k+2)^2/4,\qquad Y_2\le k+1.
+\]
+The second bound counts fillings with at most one active residual piece.
+
+Now suppose that $Q\cup P$ is a match. Let $d$ count the distinct
+components $A$ such that $Q\cup P\cup A$ occurs in the original
+owner group with $A$ separated from $Q\cup P$. If $Q\cup P\cup A\cup B$
+occurs in the group, both $Q\cup P\cup A$ and $Q\cup P\cup B$ occur.
+Indeed the single-component insertion theorem above a fixed smaller
+match applies to $Q\cup P$ and this larger candidate
+(Section 1 of \emph{How many matches have one or two pieces?}).
+These partial insertions lie inside the original owner enclosure.
+They share $P$ and occur in the group because the parent list is
+complete. With $C$ frozen, the empty and the $d$ single residual
+choices have at most one active component each, so the residual
+budget gives $1+d\le B(k,1)=1+k$. We obtain
+\[
+ Y_2=1+d,\qquad Y_3\le1+d+\binom d2,\qquad d\le k .
+\]
+Every partner contributes an edge at $P$ in the complete parent's
+rank-two graph. The connected choice contributes the edge from $P$
+to the auxiliary vertex, giving $1+d\le D$. This count uses no
+nonzero partial far field on the residual carriers.
+
+If there is a free group, its filled union misses a ball about the
+crossing. It contains exactly the free candidates among all local
+matches. For every global minimum inside it, the membership
+indicators of the filled pair joins with representatives of the $t$
+owner groups give $2t$ distinct local patterns in a generic
+two-dimensional tangent section. Every pattern except the all-fluid
+one traps a different chamber in the old enclosure outside the free
+enclosure (Section 3 of the component-profile paper). The free
+budget can therefore be taken to be $n=h-2t+1$. Write $m'$ for its
+two-piece count. The exact partition yields
+\[
+ \Delta m=m-m'=\sum_{i=1}^t Y_{2,i},\qquad
+ 0\le\Delta m\le t(k+1).
+\]
+The existence of $Q\cup P$, membership in the owner group and
+the count of partners all refer to the same complete enclosure.
+
+\section{Crossings and the tangent estimate}\label{sec:small}
+
+At a free crossing put $v=h+3$, $\delta=2t-1$ and $u=m-m'$.
+Thus $n+3=v-\delta$ and $k=v-t-3$. For $v\ge12$ with either $t=2$
+or $v\ge12t$, we prove
+\begin{equation}\label{eq:step}
+       \sum_{i=1}^t Y_{3,i}\le F(v,m)-F(v-\delta,m').
+\end{equation}
+Use the derivatives at $(v,m)$. Each owner satisfies
+\begin{equation}\label{eq:owner}
+     Y_3-F_m Y_2\le \frac32 F_v-\frac98 v .
+\end{equation}
+For a nonmatching owner, $k+2=v-t-1\le v-3$. Hence
+$Y_3\le(v-3)^2/4\le v^2/4-9v/8$, and $3F_v/2\ge v^2/4$.
+
+For a matching owner write $y=1+d$ and $a=(3+z)/4$. The degree
+bound \eqref{eq:graph} yields
+\[
+  y\le h+2-\frac{m}{h+2}
+    \le v-1-\frac{\min(m,v^2/4)}{v}=av-1 .
+\]
+Set $q(y)=y^2/2-yF_m$ and $q_1(y)=q(y)-y/2+1$. The owner bound
+gives $Y_3-F_mY_2\le q_1(y)$. By convexity it suffices to check
+$y=1$ and $y=av-1$. At the first endpoint $q_1(1)=1-F_m\le1$,
+and $3F_v/2-9v/8\ge v^2/4-9v/8\ge1$. At the second endpoint use
+\[
+ \frac{F_v}{v^2}-\frac{a^2}{3}+\frac{2aF_m}{3v}
+       =\frac{36/25+(z-3/5)^2(20z+21)}{144}.
+\]
+Thus $3F_v/2-q(av)\ge3v^2/200$. By concavity in $z\in[0,1]$,
+$3a/2-z^2/3\ge9/8$ from its two endpoint values. Hence
+\[
+ q_1(av-1)=q(av)-(3av/2-F_m)+2\le q(av)-9v/8+2 .
+\]
+Since $v\ge12$ gives $3v^2/200\ge2$, this proves \eqref{eq:owner}.
+
+Combine \eqref{eq:owner} with \eqref{eq:tangent} and
+$u=\sum_iY_{2,i}$. The remaining margin in \eqref{eq:step} is
+at least
+\[
+ \left(\frac{t}{2}-1\right)\frac{v^2}{6}
+      +\frac{9tv}{8}-\frac{(2t-1)^2v}{4}
+ =\frac{(t-2)v}{12}\left(v-12t+\frac32\right).
+\]
+The last expression is zero for $t=2$ and nonnegative for $v\ge12t$.
+
+\section{The remaining crossings}\label{sec:large}
+
+Let $H=N+2T$ with $N,T\ge0$, and put $K=H-T$. For $m',u\ge0$,
+\begin{equation}\label{eq:interpolation}
+ F(H,m'+u)-F(N,m')
+ \ge \frac{TK^2}{4}+\frac K4\min\{u,TK\}.
+\end{equation}
+At $u=0$, integrating $F_v\ge v^2/6$ gives at least
+$(H^3-N^3)/18\ge TK^2/3$. At $u=TK$ the identity
+$H^2-4(m'+TK)=N^2-4m'$ makes the subtracted term in $F$ decrease.
+The increase in $F$ is at least $(H^3-N^3)/12\ge TK^2/2$.
+Both cubic inequalities follow from $H^3-N^3=6TK^2+2T^3$.
+For $N=0$ both subtracted terms in the second comparison vanish.
+Concavity in $m$ proves the bound between the endpoints.
+Monotonicity gives it for $u\ge TK$, including $T=0$.
+
+In the remaining free crossings, $t=2$ with $v\le11$, or $t\ge3$
+with $v<12t$. Put
+\[
+    T=t-\tfrac12,\quad N=n+3,\quad H=v,\quad
+    K=v-T=k+\tfrac72 .
+\]
+Here $k\ge t-1$ since $n\ge0$. If $k=1$, then $t=2$ and $h=3$.
+The direct bound $L_3\le B(3,3)=8\le F(6,0)=12$ proves the local
+theorem in this case. For $k\ge2$ the total owner count satisfies
+\begin{equation}\label{eq:chord}
+  \sum_iY_{3,i}\le \frac{t(k+2)^2}{4}
+                 +\frac{k-2}{4}\min\{u,tk\}.
+\end{equation}
+For a matching owner the quadratic $1+d(d+1)/2$ is at most
+$(k+2)^2/4+(k-2)d/4$ throughout $[0,k]$, by convexity and its two
+endpoint values. A nonmatching owner costs at most $(k+2)^2/4$.
+The matching owners' $d$ values sum to at most both $u$ and $tk$.
+
+At $u=0$ the potential increment is at least
+$TK^2/3\ge t(k+2)^2/4$, since $T\ge3t/4$ and $K\ge k+2$.
+At $u=tk$ the right side of \eqref{eq:chord} is $W/2$, where
+$W=t(k^2+k+2)$. We have $Ktk\ge W$ since $5k/2\ge2$.
+For $t=2$ we have $k=v-5\le6$. For $t\ge3$ we have
+$k=v-t-3\le11t-4$. In both cases $k\le12t-7$, so
+\[
+    TK^2-W=k(6t-7/2-k/2)+(49/4)T-2t\ge0 .
+\]
+Consequently both terms in $TK^2+\min\{Ktk,TK^2\}$ are at least
+$W$. Equation~\eqref{eq:interpolation} proves the endpoint
+comparison. Concavity up to $tk$ and monotonicity beyond $tk$
+now give \eqref{eq:step} for every $u$.
+
+At a terminal crossing put $J=k+2$. For every matching owner the
+same convex quadratic is at most $J^2/4+Jd/4$ on $[0,k]$, also
+when $k=0,1$. For the nonmatching owners use $J^2/4$. Thus
+\[
+     L_3\le tJ^2/4+(J/4)\min\{m,tJ\}.
+\]
+We compare the right side with $F(t+J,m)$. At $m=0$,
+$tJ^2/4\le(t+J)^3/27\le F(t+J,0)$. At $m=tJ$ use
+\eqref{eq:interpolation} with $m'=0$, $H=t+J$,
+$T=\min(t,J)$ and $K=\max(t,J)$. This gives
+$F(t+J,tJ)\ge TK^2/2\ge tJ^2/2$. Concavity and monotonicity
+give the result for every $m$. Since $t+J=h+3$, this proves
+the terminal bound.
+
+\section{Separated carriers}\label{sec:separated}
+
+In the absence of a crossing the variable enclosure consists of
+separated whole carriers (Section 3 of the component-profile paper).
+At least one carrier $P$ requires material, since empty choices
+everywhere would give $Q$. Give $P$ its local budget $H$ and the rest
+total budget $r$, with $H+r\le h$. Write $x,y,u$ for the cumulative
+counts in $P$ at one, two and three components. Freeze a minimum in
+each other carrier to apply \eqref{eq:quarter} in $P$. These choices
+and their chamber costs are justified in Section~\ref{sec:local}.
+
+\paragraph{Optional material outside the required carrier.}
+Suppose the other carriers jointly admit the empty choice. Let $p$
+count their distinct connected fillings, over their whole union.
+Freeze a minimal filling of $P$ and use the empty choice elsewhere
+as a fixed smaller match. The product produces every optional
+configuration above it. Individual insertion of each of its components
+then gives a connected optional choice. Thus there are at most
+$\binom p2$ choices with exactly two optional components. The empty and
+the $p$ single-component choices have at most one active component each,
+giving $p\le r$ by the local active bound. The complete product gives
+\[
+        m=y+px,\qquad L_3\le u+py+\binom p2x .
+\]
+
+For $p>0$ one has $H<h$. On $0\le s\le p$ put $v=H+3+s$ and
+$M=y+sx$. Applying \eqref{eq:quarter} with $w=\lceil s\rceil$ gives
+$M\le(H+\lceil s\rceil+2)^2/4\le v^2/4$. Hence $F_v(v,M)\ge M$ and
+$xF_m(v,M)\ge0$. Integrating along this line yields
+\[
+ F(H+3+p,y+px)-F(H+3,y)\ge py+p^2x/2
+                         \ge py+\binom p2x .
+\]
+Monotonicity in the budget permits $H+3+p$ to be replaced by $h+3$.
+
+If $p=0$, individual insertion shows the other carriers admit only
+the empty choice. The full required carrier $P$ gives one connected
+choice. By nested contact all proper fillings miss its whole frontier.
+If there are any, their filled union is a strict decrease with budget
+$n\le h-1$. Its complete list consists of the proper fillings and its
+two-piece count is $m-1$. Restoring $P$ adds one three-cutoff choice.
+Monotonicity in $m$ and $F_v(v,m)\ge v^2/6$ give
+\[
+ F(h+3,m)-F(n+3,m-1)\ge\int_{n+3}^{h+3} v^2/6\,dv\ge1 .
+\]
+When there is no proper filling the list has size one.
+
+\paragraph{Compulsory material outside the required carrier.}
+If the rest requires material, freeze a minimal filling of $P$.
+The rest is now a compulsory local problem of budget $r$. Conversely,
+freezing minimal fillings in the rest gives the compulsory problem
+in $P$. Denote these two lists by $\mathcal A$ (in $P$) and
+$\mathcal B$ (in the rest), with connected counts $a,b$. Put
+$X=H+2$ and $Y=r+2$. A choice with at most three pieces has a
+connected filling on at least one side. The $ab$ pairs connected
+on both sides give precisely the choices at cutoff two, so
+\[
+  m=ab,\qquad L_3=bL_2(\mathcal A)+aL_2(\mathcal B)-ab .
+\]
+Use \eqref{eq:quarter} with the integer $w=(2a-X)_+$ to obtain
+$L_2(\mathcal A)\le q_X(a)$, where
+$q_X(x)=X^2/4-(x-X/2)_+^2$. The same estimate applies on the
+other side. In $bq_X(a)+aq_Y(b)-ab$, raising $a$ to $X/2$ if
+it is smaller can only increase the expression. Indeed $q_X$ is
+constant up to $X/2$ and $q_Y(b)\ge b$ on $[0,Y-1]$. The
+corresponding increase of $b$ to $Y/2$ is valid since $a\le X-1$
+also holds after the first change. Denote the resulting arguments
+by $\alpha,\beta$. Above the midpoints $q_X(\alpha)=\alpha(X-\alpha)$
+and $q_Y(\beta)=\beta(Y-\beta)$. Thus the arithmetic-geometric
+mean inequality gives
+\[
+  L_3\le\alpha\beta(X+Y-1-\alpha-\beta)
+      \le\frac{(H+r+3)^3}{27}\le F(h+3,0)\le F(h+3,m).
+\]
+
+\section{Induction and the global count}\label{sec:finish}
+
+Induct on $h$ in Theorem~\ref{thm:local}. At a free crossing the child
+has budget $n=h-2t+1<h$. Its inductive bound and \eqref{eq:step}
+pay for the free group and all original owner groups, with the direct
+$h=3$ estimate covering the exception in Section~\ref{sec:large}.
+At an optional product with $p>0$, apply induction to $u$ in the required carrier at
+$H<h$. The product increment covers the remaining choices. When
+$p=0$, restoring one full carrier to its proper fillings uses the
+strict budget decrease above. The terminal comparisons are direct.
+Every singleton satisfies the bound since $F(3,0)=3/2>1$. At
+$h=0$ the active bound $B(0,3)=1$ applies. This proves the local
+theorem. Applying it at the root and taking the integer part gives
+the stated counting bound. If $m=o(h^2)$ and $h\to\infty$, then
+$(1-4m/v^2)_+\to1$ and $v/h\to1$, giving the asymptotic assertion
+of Theorem~\ref{thm:global}.
+\end{document}

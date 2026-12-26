@@ -1,0 +1,398 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\B}{B}
+\title{A binomial bound after subtracting the connected matches}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+Fix the full complex far field of one incident plane wave at positive
+frequency in dimension $n\ge2$. Consider the nonempty list of all
+matching sound-soft obstacles that are nonempty compact solids equal to the
+closures of their interiors, with connected exterior and one-sided
+$C^{1,\mathrm{Dini}}$ walls. One may instead use the class of closures
+of bounded open $C^2$ obstacles with connected exterior throughout.
+A chamber is a bounded connected component of the nonzero set of the
+exterior total field. Let $h$ be the largest chamber count among all
+inclusion-minimal matches. Write $L_s$ for the number of matches with
+at most $s$ material components, $r=L_1$, and $q=h-r$.
+
+Call a match \emph{eligible} if none of its whole material components
+is itself a connected match for these data. Let $U_s$ count the
+eligible matches with at most $s$ components. For nonnegative integers
+$v,j$ put $\B(v,j)=\sum_{i=0}^j\binom vi$, with binomial coefficients
+zero above their upper index.
+
+\begin{theorem}\label{th:eligible}
+If there is an eligible match then $q\ge0$. Whenever $q\ge0$,
+\[
+ U_s\le \B(q,s)\quad(s\ge0),\qquad
+ U_s\le\tfrac13\B(q+C,s)\quad(s\ge3)
+\]
+for an absolute integer $C$. In particular the total eligible count is
+at most $2^q$. The same bounds hold for complete local lists with $w$
+independent auxiliary labels after replacing $q$ on the right by $q+w$.
+\end{theorem}
+
+\begin{theorem}\label{th:all}
+Along every sequence with $h\to\infty$, $s\to\infty$ and $s=o(h)$,
+\[
+             \limsup\frac{L_s}{\B(h,s)}
+                  \le \frac12-\frac1{10e^4}.
+\]
+There is also an absolute integer $D$ such that for every list and
+every $s\ge3$,
+\[
+             L_s\le \left(\frac12-\frac1{120000}\right)\B(h+D,s).
+\]
+Both assertions hold in the augmented local setting with $h+w$
+in place of $h$.
+\end{theorem}
+
+\section{The local comparison}
+
+We recall the geometric inputs from
+\cite{profiles,eligible,uniform}. A complete local list consists of
+all matches in an enclosure with a fixed assembly $Q$ separated from
+the variable region. Each match retains $Q$, and $Q$ alone fails to
+match. The local budget $h$ bounds the chamber count in the interior
+of the variable region for every global minimum in the enclosure.
+A \emph{singleton} is a connected variable filling that matches with
+$Q$. Eligibility refers to the $r$ singletons of the complete local
+list. At the root $Q$ is empty. We also count pairs consisting of a
+filling and a subset of $w$ auxiliary labels, each chosen label
+costing one component place. Write $U_s(h,w)$ and $S_s(h,w)$ for
+the resulting eligible and unrestricted counts.
+
+The ordinary binary comparison yields $S_j(h,w)\le\B(h+w,j)$.
+The local uniform theorem \cite{uniform} gives an absolute integer
+$C_0\ge2$ such that
+\begin{align}
+ S_j(h,w)&\le \tfrac12\B(h+w+C_0,j) &&(j\ge2),\label{eq:ordinary}\\
+ S_j(h,w)&\le \tfrac12\B(h+w+C_0,j)
+       -\tfrac1{10}\B(\max(0,h+w+C_0-4r),j) &&(j\ge4).\label{eq:defect}
+\end{align}
+The fixed-cutoff estimate for eligible choices in \cite{eligible} is
+$U_j(h,w)\le(q+w+2j)^j/(3j!)$ for $j\ge3$ and $q\ge0$.
+We use the geometric and counting results of the cited papers with
+their stated scopes.
+
+The fillings in separated carriers can be chosen independently.
+Consequently an eligible match cannot even contain a singleton as a
+proper subset. Such a singleton would lie in one component $P$,
+and its empty choices in the other components could be combined
+with full $P$ to make $P$ a singleton. The exterior avoiding cover
+at an eligible match must therefore hit all $r$ singleton rivals.
+Each forces its own whole component as a genuine label, and their
+number is at most $h$ \cite{eligible}. This gives $q\ge0$.
+
+Fix $s$ and compare the genuine eligible targets with at most $s$
+pieces together with \emph{all} singletons. We may assume there is a
+target. A filled union means the complement of the unbounded common
+exterior. Shrinking to the filled union of this comparison retains
+all its targets and exactly the original singletons. Complete lists
+inside smaller enclosures remain available for gluing and taking
+global minima. Every strict decrease of successive filled unions
+charges a separate chamber for every global minimum inside the
+final one.
+
+\section{The owner budget in the presence of a free target}
+
+At a visible crossing let $t\ge2$ be the number of distinct whole
+owner components. Of these, $m$ are singletons, and $\ell=t-m$ can
+carry eligible targets. Every comparison member belongs to one
+owner group or misses the crossing and is called free. The $m$
+singleton owners carry no eligible target. There are $z=r-m$ free
+singleton rivals. When a free target exists, its group's filled
+union misses a neighborhood of the crossing. Its complete local list
+has precisely $z$ singletons and budget at most $h-2t+1$ by the
+$2t$ crossing sectors \cite{profiles}. Thus its budget minus its
+singleton count is at most
+\begin{equation}\label{eq:qfree}
+        q'=q-2\ell-m+1=q-\delta,\qquad \delta=2\ell+m-1.
+\end{equation}
+In particular $q'\ge0$ in that case. Eligibility agrees with
+original eligibility for the enclosed free choices, since any
+singleton component of such a choice also lies in the enclosure.
+
+Fix one of the $\ell$ remaining owners, with component $P$, and
+let $R_P$ be the filled union of its group, with $Q$ understood.
+Discard the other $t-1$ extreme slopes successively on private
+exposed patches, always keeping the fluid child. All $P$ owners
+and all free members survive. These steps cost $t-1$ chambers.
+The connected outer collar of $P$ reaches the unbounded exterior
+at the crossing, separating the whole $P$ from the residual region
+in $R_P$. In particular $Q\cup P$ fails to match and residual
+fillings paired with full $P$ require material.
+
+\begin{lemma}\label{lem:owner}
+If there is no free eligible target, each eligible owner group injects,
+after removal of $P$, into an unrestricted required residual list of
+budget at most $q-\ell+1$. If there is a free eligible target, each
+such group injects either into an unrestricted required residual list
+of budget at most $q-\ell$, or into the original eligible free list
+whose effective budget is at most $q'\le q-\ell$. In every injection
+one genuine component place is released and the auxiliary subset is
+retained.
+\end{lemma}
+
+\begin{proof}
+If a free singleton lies in $R_P$, it is contained in the residual
+region. Indeed a singleton in $P$ would supply an empty residual
+choice and gluing with full $P$ would make $P$ a singleton. The
+singleton in the residual region therefore supplies an empty filling
+of $P$. For each targeted owner use this empty choice and retain
+the owner's residual filling. The resulting match uses the original
+$Q$, misses the crossing and has no singleton component. Restoring
+$P$ recovers its owner. It is an original free eligible target at
+cutoff $s-1$, so this case requires a free target and gives the
+second injection by \eqref{eq:qfree}.
+
+Suppose now that none of the $z$ free singletons is contained in
+$R_P$. After the slope discards, compare the $P$ owners and these
+$z$ singletons. If there is an eligible free target, retain exactly
+one of them as well, denoting it by $J$. While any retained rival
+extends outside $R_P$, the common frontier has an exposed patch
+outside $R_P$. Indeed otherwise the unbounded common exterior
+would be both open and closed in the connected exterior of $R_P$.
+On a relatively open patch the owners share a whole component by
+the exposed-wall lemma. Distinct singleton rivals have distinct
+components and $J$ has no singleton component. Thus just one
+rival owns the patch. Keeping the fluid child removes precisely
+that rival and strictly decreases the filled union.
+
+All $z$ singletons must be removed before this process stops. The
+$P$ owners have survived, so the final enclosure is $R_P$. Without
+$J$ this leaves budget $h-(t-1)-z=q-\ell+1$. Freeze a minimal filling
+of $P$. Independence realizes every residual target with that filling,
+and full $P$ recovers its original. The residual requires material.
+If $J$ was removed during the peeling there is one more strict
+decrease and the budget is at most $q-\ell$.
+
+In the remaining case $J$ is contained in $R_P$. It misses the
+crossing and supplies a proper, possibly empty, filling of $P$.
+Freeze a minimal filling below that proper filling. For each global
+minimum in the resulting enclosure, full $P$ can be restored with
+the same residual choices. The minimum's field has zero trace on
+the free frontier of $P$, and its proper filling misses that frontier
+by nested contact. A nonzero point in the open difference from full
+$P$ therefore lies in a bounded chamber inside $P$. This chamber
+is separate from the exterior charges already made and from chambers
+in the residual region, as in \cite{uniform}. The residual budget is
+again at most $q-\ell$. Freezing minimal fillings ensures that the
+local budget applies to all relevant global minima.
+\end{proof}
+
+\section{The binary bound}
+
+We prove $U_s(h,w)\le\B(T,s)$, where $T=q+w$, by induction first on
+$s$, then on $h$, simultaneously for all $w$. Ranks zero and one
+have zero eligible count. At a crossing with no free eligible target
+there must be $\ell\ge1$ groups. Their residual budgets are
+nonnegative, so $q\ge\ell-1$. Lemma~\ref{lem:owner} and the ordinary
+binary count give
+\[
+        U_s(h,w)\le\ell\B(T-\ell+1,s-1)\le\B(T,s).
+\]
+For the last inequality reserve $\ell-1$ of the $T$ labels. The
+empty set and the singletons of these reserved labels distinguish
+the $\ell$ groups while using at most one place.
+
+With a free target, \eqref{eq:qfree} and the smaller budget give its
+count at most $\B(T-\delta,s)$. If $\ell=0$ this suffices. Otherwise
+Lemma~\ref{lem:owner}, the ordinary binary bound and the induction
+at cutoff $s-1$ give at most $\B(T-\ell,s-1)$ per owner. Since
+$\delta\ge\ell$, the last $\ell$ Pascal differences in
+$\B(T,s)-\B(T-\delta,s)$ pay for all these groups.
+
+Without a crossing the comparison enclosure is a union of separated
+whole carriers. At least one requires material. If at least two do,
+$r=0$ and the ordinary binary bound applies. If only $P$ requires
+material, full $P$ is a singleton and all $r$ singletons lie there.
+Every eligible target restricts to a proper eligible filling of $P$
+with the original fixed assembly. Let $b$ be the number of distinct
+whole components used in the optional complement. Each is individually
+insertable. The empty choice and those $b$ single additions charge
+at least $b$ chambers in the complement by its active code at rank
+one. Regional budgets add. The proper fillings of $P$ miss its frontier
+by nested contact, and their filled union is complete for those
+fillings, with budget at most $h-b-1$ and singleton count $r-1$.
+This is a strict decrease of $h$. Adding $b$ auxiliary labels for
+the actual complementary components recovers every original target
+and auxiliary subset injectively. The child's effective budget
+plus its auxiliary count is at most $(q-b)+(w+b)=T$. Induction
+proves the binary bound, including at an initial budget of zero.
+
+\section{A uniform factor of one third}
+
+For any fixed $s\ge3$, the known fixed-cutoff bound gives
+$U_s(h,w)\le\B(T+C,s)/3$ whenever $C\ge3s$. Indeed
+$s!\B(T+C,s)\ge(T+C-s+1)^s$. Suppose arbitrarily large shifts $C$
+fail. For each, take the smallest failing cutoff, and then the smallest
+failing genuine budget $h$ at that cutoff over lists and auxiliary
+counts. Along this sequence $s\to\infty$. Write $N=T+C$, $p=s-1$.
+Failure and the binary bound imply $\B(T,s)>\B(N,s)/3$.
+
+For $n\ge0$,
+$\B(n,s-1)/\B(n,s)\ge\min(1,s/(n+1))$. When $s\le n+1$, this
+follows by bounding the last binomial coefficient using the preceding
+one, and when $s>n+1$ the ratio is one. Iterating Pascal's identity,
+\[
+       \frac{\B(N,s)}{\B(T,s)}\ge(1+\min(1,s/N))^C.
+\]
+It follows that $s/N\to0$ and $Cs/N=O(1)$. For $j=o(n)$ the
+estimate $\B(n,j)=\binom nj(1+O(j/n))$ follows by summing the
+ratios below the top coefficient. We use it throughout this sequence.
+
+Consider a crossing with a free eligible target. The free count is
+at most $\B(N-\delta,s)/3$ by the smaller genuine budget. When
+$\ell>0$, every owner costs at most $\B(N-\ell,p)/2$.
+Indeed apply \eqref{eq:ordinary} with $C_0\le C$ to the unrestricted
+residual list of Lemma~\ref{lem:owner}. In its eligible alternative
+the smaller-cutoff bound even gives $\B(N-\ell,p)/3$, as $p\ge3$
+eventually. Let $g(j)=\B(j,p)$. Its piecewise linear interpolation
+for $j\ge0$ is convex since its forward differences are
+$\B(j,p-1)$. If $\ell\ge2$, the last $2\ell-1$ terms in the
+Pascal difference have midpoint $N-\ell$, hence
+\[
+ \frac{\B(N,s)-\B(N-\delta,s)}3
+    \ge\frac{2\ell-1}{3}g(N-\ell)
+    \ge\frac\ell2 g(N-\ell).
+\]
+If $\ell=1$, then $m\ge1$ and $\delta\ge2$. The last two terms
+suffice because $g(N-2)\ge g(N-1)/2$ by Pascal's identity.
+For $\ell=0$ the free count alone suffices.
+
+At a crossing without a free eligible target, \eqref{eq:ordinary}
+gives at most $\ell\B(N-\ell+1,p)/2$ in total. For $1\le\ell\le N/2$
+the top coefficients yield
+\[
+ \frac{\ell\B(N-\ell+1,p)}{\B(N,s)}
+ \le(1+o(1))\frac{\ell s}{N}
+       \exp\!\left(-\frac{(\ell-2)(s-1)}{N-1}\right)
+ \le e^{-1}+o(1).
+\]
+The falling-product bound applies directly for $\ell\ge2$.
+For $\ell=1$ the ratio is $O(s/N)$. The second inequality follows
+by maximizing $v e^{-v}$ and using
+$N(s-1)/(s(N-1))\to1$. For $\ell>N/2$ use $\ell\le q+1\le N$
+and increase the binomial argument to $\lceil N/2\rceil+1$.
+The ratio then is $O(s)(1/2+o(1))^{s-1}=o(1)$.
+Including the factor $1/2$ rules out failure in both ranges.
+
+For two or more required carriers partition them and their optional
+companions into two required regions $A,B$. Here $r=0$. Freeze a
+minimal complementary choice for each regional comparison. Name the
+regions so their budgets satisfy $H\le R$ and $H+R\le h$. Write
+$e_i(A)$ for the number of fillings of $A$ with exactly $i$ pieces,
+and put $y=R+w$. For partner cutoffs $j\ge2$,
+\eqref{eq:ordinary} bounds $S_j(B,w)$ by $\B(y+C_0,j)/2$.
+At cutoff one the count is at most $R+1$. Thus
+\begin{align*}
+ U_s(h,w)&\le \sum_{i=1}^{s-1}e_i(A) S_{s-i}(B,w)\\
+ &\le \tfrac12 S_s(A,y+C_0)+(R+1)e_{s-1}(A)\\
+ &\le \tfrac14\B(H+y+2C_0,s)+(R+1)\B(H,s-1).
+\end{align*}
+The last line uses \eqref{eq:ordinary} on $A$ and its ordinary
+binary bound. Eventually $C\ge2C_0$, so the first term is at most
+$\B(N,s)/4$. Since $H\le N/2$ and $R+1\le N+1$, the ratio of the
+second term to $\B(N,s)$ is $O(s)(1/2+o(1))^{s-1}$. This excludes a
+failing product. With a single required carrier, the proper-filling
+comparison in the binary proof preserves $T$ as an upper bound and
+strictly lowers $h$, so the proposed one-third bound transmits
+directly. These cases exhaust every failing sequence, proving
+Theorem~\ref{th:eligible}.
+
+\section{Counting all matches}
+
+Put $M=h+w$. At a singleton each additional genuine component can be
+adjoined individually by insertion. The genuine avoiding cover there
+charges these additions together with the other $r-1$ singletons,
+so the number of different additions is at most $h-r+1$
+\cite{eligible}. Thus $r\le h+1$ and
+\begin{equation}\label{eq:sum}
+       S_s(h,w)\le U_s(h,w)+r\B(M-r+1,s-1)\qquad(s\ge1).
+\end{equation}
+For $q<0$ the eligible term vanishes and the binomial argument in the
+remaining term is still nonnegative.
+
+Let $M\to\infty$, $s\to\infty$, $s=o(M)$, and pass to a subsequence
+along which $x=sr/M$ converges in $[0,\infty]$. For finite limit
+$a$, comparing falling products gives
+\[
+ \frac{\binom{M-v}s}{\binom Ms}=\exp(-sv/M+o(1))
+ \qquad (v=O(M/s)).
+\]
+This holds for signed integer $v$ as well, by summing
+$\log(1-v/(M-i))$ for $0\le i<s$. The lower binomial terms have
+relative size $O(s/M)$. Applying \eqref{eq:defect},
+Theorem~\ref{th:eligible} and \eqref{eq:sum} gives
+\begin{equation}\label{eq:envelope}
+ \limsup\frac{S_s(h,w)}{\B(M,s)}
+ \le \min\left\{\frac12-\frac{e^{-4a}}{10},\
+                      (a+\tfrac13)e^{-a}\right\}.
+\end{equation}
+For the second term use
+$\binom{M-1}{s-1}/\binom Ms=s/M$. The constant shifts have limiting
+factor one. At $a=\infty$ the second bound tends to zero as well.
+Indeed for $r\le M/2$ the two terms in \eqref{eq:sum} divided by
+$\B(M,s)$ are bounded respectively by
+$O(1)\exp[-s(r-C)/M]$ and
+$O(x)\exp[-(s-1)(r-2)/(M-1)]$ once $r>C+2$. For $r>M/2$ cap both
+binomial arguments by $\lceil M/2\rceil+C+1$ and use
+$O(s)(1/2+o(1))^{s-1}$. On $a\le1$ the first bound in
+\eqref{eq:envelope} gives the claimed gap, while on $a\ge1$ the
+second is decreasing and at most $4/(3e)<1/2-1/(10e^4)$.
+
+We give explicit fixed-cutoff margins to pass from this sparse limit
+to every list. At a fixed $s\ge4$ let $M\to\infty$ with
+$r/M\to v\in[0,1]$. The fixed-cutoff connected-count estimate of
+\cite{all} and \eqref{eq:sum} give
+\[
+ \limsup\frac{S_s(h,w)}{\B(M,s)}\le
+ \min\left\{\frac12-\frac{(1-3v)_+^s}6,\
+             F_s(v)\right\},\qquad
+ F_s(v)=(1-v)^{s-1}\left(sv+\frac{1-v}{3}\right).
+\]
+By differentiation $F_s$ decreases for $v\ge2/(3s-1)$. For $s=4$
+split at $v=3/10$. Below the split the first bound saves at least
+$1/60000$, and above it $F_4(3/10)<0.492$. For $s\ge5$ split at
+$v=7/(5s)$. At the lower values the first bound saves at least
+$(1-21/(5s))^s/6\ge(4/25)^5/6>1/60000$, since $(1-c/s)^s$
+increases for $s>c>0$. At the higher values,
+\[
+ F_s(7/(5s))\le\tfrac{26}{15}\exp\!
+    \left(-\tfrac75+\tfrac{21}{50s}+\tfrac{49}{50s^2}\right)
+       \le\tfrac{26}{15} e^{-5/4}<0.497 .
+\]
+Here $\log(1-b)\le-b-b^2/2$ for $0<b<1$. At cutoff three the
+augmented cubic estimate $6S_3(h,w)\le49(M+3)^3/100$ of
+\cite{cubic} gives limiting ratio at most $49/100$.
+
+Finally put $k=1/2-1/120000$. If arbitrarily large shifts $D$ failed
+the estimate $S_s(h,w)\le k\B(M+D,s)$, then
+$\B(M,s)>k\B(M+D,s)$ by the ordinary binary bound. The same Pascal
+ratio as before forces $s/(M+D)\to0$ and $Ds/(M+D)=O(1)$. At bounded
+cutoffs pass to a fixed $s$. Bounded $M$ is impossible, and for
+$M\to\infty$ the fixed-cutoff margins contradict failure. At cutoffs
+tending to infinity, $D/(M+D)\to0$, so $M\to\infty$ and $s=o(M)$.
+The growing-cutoff bound already proved gives a ratio strictly below
+$k$ even with denominator $\B(M,s)$. This proves
+Theorem~\ref{th:all}. Both absolute shifts are existential. The
+results are upper bounds and give no construction of distinct
+obstacles with the same far field.
+
+\begin{thebibliography}{9}
+\bibitem{profiles} \emph{One comparison for every component cutoff}.
+\bibitem{all} \emph{Counting one-wave matches at every fixed component cutoff}.
+\bibitem{eligible} \emph{Counting matches without a connected matching component}.
+\bibitem{uniform} \emph{A binomial bound uniform in the component cutoff}.
+\bibitem{cubic} \emph{A strict cubic saving for the one-wave list}.
+\end{thebibliography}
+\end{document}

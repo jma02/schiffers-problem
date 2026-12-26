@@ -5,7 +5,7 @@
 \newtheorem{theorem}{Theorem}
 \definecolor{leftwall}{HTML}{1C5975}
 \definecolor{rightwall}{HTML}{94451D}
-\title{Upper list sizes in an analytic zero-trace model\\without the Helmholtz equation or radiation condition}
+\title{Upper list sizes in an analytic zero-trace model\\with prescribed outgoing asymptotics}
 \author{}
 \date{}
 \begin{document}
@@ -19,12 +19,13 @@ zero trace on $\partial D$. Count all such solids, allowing disconnected materia
 A \emph{chamber} is a bounded connected component of the nonzero set in $E_D$.
 Write $L$ for the total number of matches, $r$ for the number of connected
 matches and $h$ for the largest chamber count among inclusion-minimal matches.
-The model imposes no differential equation, incident field or radiation condition.
+The list is defined by equality of analytic germs. Without the Helmholtz
+equation even a full outgoing expansion can be shared by different germs.
 
-For the one-wave scattering problem, \emph{Sizes near the maximum one-wave list}
-proves that when $r\ge2$, $k=h+1-r\ge1$ and $L>(r-\tfrac12)2^k$, the only
-possible sizes are $(r-\tfrac12)2^k+2^j$ for $0\le j<k$.
-We realize each of these integers in the analytic model.
+For one-wave scattering, \emph{Sizes near the maximum one-wave list} proves
+that if $r\ge2$, $k=h+1-r\ge1$ and $L>(r-\tfrac12)2^k$, each match has a
+component that itself matches and $L=(r-\tfrac12)2^k+2^j$ for some $0\le j<k$.
+We realize every such size in the analytic model.
 
 \begin{theorem}
 For every $r\ge2$, $k\ge1$ and $0\le j<k$ there is a planar germ with
@@ -130,4 +131,67 @@ With $P_2$, any subset of $\{B_1,B_2\}$ is admissible, giving $3+4=7$.
 In each native exterior the other pencil circle cuts off one crescent,
 and the two visible label circles divide it into three bounded chambers.}
 \end{figure}
+\clearpage
+\section*{At the threshold and at infinity}
+
+\paragraph{A match with no matching component.}
+Put points $a,b$ in the interiors of disjoint closed disks $A,B$,
+respectively. Enclose both disks in $\operatorname{int} S$ and enclose
+the disk $S$ in $\operatorname{int} P$, where $P$ is another disk.
+Place $k-1$ pairwise disjoint disks outside $P$ for any $k\ge1$.
+Use the product of all the circle factors $q_C$ divided by
+$|X-a|^2|X-b|^2$. The wall argument requires a union of disjoint disks
+covering both poles. Its choices are $A\cup B$, $S$, or $P$, together
+with any subset of the outside disks. The unique minimum $A\cup B$ has
+two chambers inside $P$, separated by $\partial S$, and one in each
+outside disk. Thus $r=2$, $h=k+1$, and
+$L=3\cdot2^{k-1}=(r-\tfrac12)2^k$. Neither component of the minimum
+covers both poles. The strict inequality in the matching-component
+conclusion is therefore sharp in the analytic model.
+
+\paragraph{Prescribing a scattered field to all orders at infinity.}
+Fix a plane wave $I(X)=e^{i\kappa d\cdot X}$, with $\kappa>0$ and $|d|=1$,
+and any outgoing Helmholtz field $v$ of wave number $\kappa$ outside a
+disk. For each circle arrangement above we construct a germ $U$ with
+the same matches and chambers such that, for some $c>0$ and every
+multi-index $\alpha$,
+\[
+       \partial^\alpha(U-I-v)(X)=O_\alpha(e^{-c|X|^2})
+                         \qquad (|X|\longrightarrow\infty).
+\]
+In particular $U-I$ has the far field and the entire outgoing expansion
+of $v$ and satisfies the Sommerfeld condition.
+
+Use Green's representation for $v$ on a fixed enclosing circle in its
+domain. In the single and double layers replace the distance
+$t=|X-Y|$ in the outgoing kernel $\tfrac i4H_0^{(1)}(\kappa t)$ by
+\[
+                s_R(t)=\sqrt{t^2+R^2 e^{-t^2/R^2}},
+\]
+taking the source normal derivative after replacement. The resulting
+field $\widetilde v$ is real analytic throughout the plane because the
+new kernel is analytic in $X,Y$ even on the diagonal and the integration
+circle is compact. Since $s_R\ge R$ and $|s'_R|\le1$, the large-argument
+Hankel bounds give $O(R^{-1/2})$ for both kernels, uniformly in $X,Y$.
+The layer densities are fixed, so take $R$ large enough that
+$\|\widetilde v\|_\infty<1/2$. At infinity $s_R(t)-t$ and each of its
+derivatives decay as a Gaussian times a polynomial. The differentiated
+Hankel bounds then give the displayed Gaussian estimate for
+$\widetilde v-v$, uniformly after integration over the fixed circle.
+
+Let $Z$ be the pole set and let $C$ run through all the listed disks.
+Define
+\[
+ U=(I+\widetilde v)
+   \prod_{p\in Z}\left(1+\frac{e^{-|X-p|^2}}{|X-p|^2}\right)
+   \prod_C(1-e^{-q_C(X)}).
+\]
+The products tend to one with Gaussian errors in every fixed derivative,
+giving the asserted estimate. Since $|I+\widetilde v|>1/2$, the circle
+zeros and inverse-square poles give exactly the previous list.
+At any pole $p$, $J=|X-p|^2 U$ is analytic with $J(p)\ne0$. In two
+dimensions $|X-p|^4(\Delta+\kappa^2)U\to4J(p)$. Analytic uniqueness on
+$\mathbb R^2\setminus Z$ therefore excludes the Helmholtz equation on
+every open exterior patch. Distinct choices of circles give distinct
+analytic germs with the same prescribed far field.
 \end{document}
