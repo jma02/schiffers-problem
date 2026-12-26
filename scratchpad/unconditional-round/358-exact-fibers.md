@@ -1,0 +1,45 @@
+# Exact planar fibers and what survives for compact rivals
+
+**Verdict.** Formally verified existence and exhaustive classification. A single prescribed plane wave can have an exact list of any size $2^q$ for positive integer $q$. This settles the issue left open by [containment](356-contained-matches.md) and the [conditional path argument](357-one-disk.md). The [six-page guide](../../counterexample/one_wave_sharpness.tex) explains the construction and the upper bound together.
+
+## The statement
+
+Fix $k>0$ and $d\in S^1$ **before** choosing $q\ge1$. The incident wave is $e^{ikd\cdot x}$. For the scattered part $w$ we require the uniform Sommerfeld condition and the uniform expansion
+
+$$
+ w(r\theta)=r^{-1/2}e^{ikr}\big(F(\theta)+O(r^{-1})\big).
+$$
+
+The total field is $C^2$ in the exterior, continuous up to the boundary, solves Helmholtz there and vanishes pointwise on the wall. Equality of measurements means equality of the complex function $F$ on the whole circle. No information about fields in the near region is among the data.
+
+[Schiffer.problem_one_exact](../../verification/lean/ProblemOneExact.lean) produces a nonzero $F$, one common field $u$ and nonempty bounded open sets $D_S$, indexed by subsets $S$ of the $q$ sites. Each wall is real analytic. Material may be disconnected, and every exterior is connected. The entire list of one-sided $C^2$ open obstacles giving $F$ is exactly $\{D_S\}$. Inclusion agrees with subset inclusion. Inside $D_S$ there are precisely $2^{|S|}$ matches, including $D_S$ itself. Exactly $q-|S|$ bounded components of the nonzero fluid remain. In particular $D_\varnothing$ is the unique minimal member and attains the bound $2^{b(D_\varnothing)}$ from the [finite-list theorem](../../finite_list_short.tex).
+
+[Schiffer.problem_one_compact](../../verification/lean/ProblemOneCompact.lean) gives the same count among all compact $J$ with connected complement, $J=\overline{\operatorname{int}J}$ and a matching classical field. No wall regularity is assumed on these competitors. Even without regular closedness, the interiors are exactly the $D_S$. Writing $K_S=\overline{D_S}$, a compact $J$ with connected complement matches exactly when, for a unique $S$,
+
+$$
+ K_S\subseteq J,\qquad u(x)=0\quad(x\in J\setminus K_S).
+$$
+
+The zero extension is then $u\mathbf1_{\mathbb R^2\setminus K_S}$. These are the only possible zero extensions, including under the weaker internal far-field limit. The [actual observation map](../../verification/lean/WaveMeasurement.lean) on its measured domain of one-sided Dini solids has a nonzero fiber order-isomorphic to the subsets of $q$ sites. This last assertion is `Schiffer.Incidence.exact_fibers`. The map's domain requires an admitted solution. The witnesses supply one, and the comparison covers every match with such a solution.
+
+## Proof and dependency record
+
+1. The [simultaneous fit](355-many-sites.md) gives a common field for the two choices at each site. Inner material and common disks are separately narrow. The open shells between the walls are connected and zero-free. All equations include multiple scattering.
+2. A [third angular mode](../../verification/lean/OneWaveThirdTrace.lean) has a nonzero first variation of the second rotating quadrature somewhere on each later radial zero circle. The [moving trace](../../verification/lean/OneWaveMovingTrace.lean) uses vanishing on both refitted walls. [Local passages](../../verification/lean/OneWaveLocalBranch.lean) use just one usable radial segment per later circle. Thin excluded bands and the uncertain wall collar cost at most $\epsilon/(q+1)$ per site. Here $2\epsilon$ is a lower bound on bounded chamber area at unit frequency.
+3. The [fluid region](../../verification/lean/OneWaveFluidDomain.lean) includes passage to the exterior of the reporting disks. [Squares](../../verification/lean/OneWaveSquareGuard.lean) enclose old disk windows. Their vertices are chosen off the old zero set. Their boundaries, together with a [finite network of paths](../../verification/lean/OneWaveAccessPlan.lean), must reach a far anchor. Patches reached by those paths miss area $<\epsilon$ in the retained part of the control disk. No claim about all the zeros in old windows is necessary.
+4. Fix the paths first. A new disk centered at $y$ has radius $\exp(-1/s)$ for $s>0$. For the [recomputed solution](../../verification/lean/OneWavePhysicalVariation.lean), the first variation at a crossing $x$ has a direct term $-i\pi u(y)H_0^{(1)}(|x-y|)/2$ plus a [response analytic in the center](../../verification/lean/OneWaveExternalResponse.lean) across $x$. This response includes the old array and both moving walls. An identity annihilating a real quadrature on a remote open ball would force the logarithmic coefficient to vanish identically near $x$. This contradicts the phases of the plane at infinity. At an order-$m$ path zero with $u(x+te)=t^m b(t)$, project against the moving $b(t)$, so the old contribution vanishes identically. One center avoids the finitely many bad sets.
+5. [Global access](../../verification/lean/OneWaveGlobalAccess.lean) puts the recomputed paths, squares and patches in the nonzero component reaching infinity. Trapped areas within squares and the separated new unit window fail the strip test. The other omitted area is at most $\epsilon+q\epsilon/(q+1)<2\epsilon$. There are no bounded chambers of the largest choice. This closes the physical existence step deferred in the earlier ledger.
+6. [Compact Rellich agreement](../../verification/lean/WaveRellichConclusion.lean) propagates throughout the [largest exterior](../../verification/lean/OneWaveCompactExterior.lean). First contact at a nonzero point is impossible. At each [shell](../../verification/lean/OneWaveShellRival.lean), either the entire outer wall is covered and connectedness forces the piece to be filled, or a missed point gives a ball of continuation into the shell. Agreement on all exposed shells identifies the field outside some $K_S$. Any new nonzero chamber inside $K_S$ would be trapped in a [narrow remaining piece](../../verification/lean/OneWaveCompactDeletion.lean). Therefore the zero extensions agree everywhere. Their zero sets have interior $D_S$ by analytic continuation. [Nodal enlargement](../../verification/lean/OneWaveNodalRival.lean) proves the converse. The [forward fiber transfer](../../verification/lean/OneWaveExactMeasurement.lean) preserves the physical inclusion order.
+
+## Verification and failed inferences
+
+- The pinned Lean 4.24.0 source rebuild, axiom audit and kernel replay passed at `8842d09` for 6,762 declarations in 333 local modules. The compact extension at `135d2d9` passed for 6,817 declarations in 340 modules. The checked source snapshots matched the index before each commit. The audit permitted only `propext`, `Classical.choice` and `Quot.sound`. Reproduction instructions are in the [Lean guide](../../verification/lean/README.md#replay). Replay uses the same Lean kernel and prebuilt external libraries.
+- Independent reviews checked the wave sign and asymptotic normalization against the [problem statement](../../problem_setup.pdf), the order of choices for paths and the source, access to the shells, and the absence of a containment premise. A separate reconstruction from just the geometric hypotheses obtained the same compact classification using a positive cosine comparison in each narrow strip.
+- **Containment alone was insufficient.** A further matching domain could have extended outside the largest choice. Access from infinity now rules out a protrusion with interior for these particular patterns.
+- **Connected exterior matters.** Cutting a small sealed cavity out of solid material and leaving the field zero in it preserves the data. The open cavity defeats the interior argument when the exterior is disconnected.
+- **A compact set need not equal its regular part.** Adding a single point of an unfilled outer wall keeps the complement connected and preserves the field. The [point construction](../../verification/lean/OneWavePointRival.lean) verifies uncountably many distinct nonregular matches in the same experiment. These are genuine compact sets and are excluded from both primary obstacle classes.
+- **Trace convention matters.** A pointwise continuous zero condition forbids adding a point where the exterior field is nonzero. The [variational manuscript](../../counterexample/one_wave_exact_count.tex) allows extra material of locally zero capacity there. That version has a different proof and is outside the formal compact theorem.
+
+## Open boundaries of the result
+
+The formal count is existential. It gives no explicit disk positions, bound on the perimeter or stability against measurement noise. It does not count the number of simple zeros in an individual omitted band. The positive-rank statements concern the plane. The fully connected material case and universal injectivity for two fixed distinct incidences remain separate problems. A useful test for this construction is whether a different incident direction can leave even two of its displayed choices indistinguishable.

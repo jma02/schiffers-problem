@@ -6,6 +6,7 @@
 |---|---|
 | Does one wave always determine the obstacle? | [`Schiffer.problem_one`](ProblemOne.lean) gives two distinct bounded open $C^2$ obstacles with the same nonzero full complex observation for every prescribed incident wave in the plane. |
 | Is there a uniform list bound for a fixed incident wave? | [`Schiffer.problem_one_many`](ProblemOneMany.lean) gives $2^q$ matching open obstacles for every $q\ge1$ in the plane. [`Schiffer.Incidence.unbounded_fibers`](ProblemOneMany.lean) proves unboundedness for the map to functions on the circle. |
+| Can the chamber bound be attained? | [Schiffer.problem_one_exact](ProblemOneExact.lean) realizes exactly $2^q$ matches and $q$ bounded chambers at the least match. [Schiffer.problem_one_compact](ProblemOneCompact.lean) includes rough competitors. |
 | How many obstacles can there be? | [`Schiffer.Wave.classical_list`](FiniteClassical.lean) gives Theorem 1 of the finite-list paper, including both chamber bounds, for one-sided $C^{1,\mathrm{Dini}}$ graph walls in all dimensions $N\ge 2$. |
 | What links the two proofs? | [`OneWave.Open.extra_wall`](ProblemOne.lean) locates the outer zero curve in the smaller obstacle's fluid and a bounded nonzero chamber between the two central walls. |
 | What can a second wave determine? | [`Schiffer.Wave.open_two_waves` and `open_adaptive`](WaveOpenObstacle.lean) put the finite exception set and the arbitrarily small change of direction in the original open-obstacle class. |
@@ -111,9 +112,18 @@ For each pair, choose [one bounded open comparison region](FiniteAgreementDomain
 
 ## Planar counterexample
 
-The strongest many-site statement here is [`Schiffer.problem_one_below`](ProblemOneMany.lean). For every positive integer $q$, fix one incident wave and label the $2^q$ constructed obstacles by subsets of the sites. The theorem proves that the full list inside each choice is exactly its subchoices. [Shell nonvanishing](OneWaveShellStable.lean), [rival classification](OneWaveMask.lean) and [chamber counts](OneWaveChamberExact.lean) give the proof. [The global test](OneWaveExteriorTest.lean) requires a separate fact about the exterior of the largest choice. See the [three-page argument](../../counterexample/one_wave_containment.tex).
+[Schiffer.problem_one_exact](ProblemOneExact.lean) proves the full list for the constructed patterns. Given $k>0$, $d\in S^1$ and positive $q$, the list has exactly $2^q$ members indexed by the subsets of $q$ sites. A member with $j$ enlarged sites has $q-j$ bounded chambers and contains $2^j$ matches.
 
-[OneWaveOneDisk](OneWaveOneDisk.lean) proves a conditional route to the unrestricted exact count. For a family of recomputed fields with the specified first variation, exterior control and containment classification, one generic center clears finitely many paths and excludes all additional matches. The [isolated-disk limit](OneWaveDiskLimit.lean) and [logarithmic coefficient](OneWaveHankelPole.lean) are proved for the physical disk. The [proof record](../../scratchpad/unconditional-round/357-one-disk.md) lists the hypotheses still to instantiate.
+| Proof step | Main files |
+|---|---|
+| Construct all the choices and classify contained rivals | [Simultaneous fit](ProblemOneMany.lean), [zero-free shells](OneWaveShellStable.lean), [masks](OneWaveMask.lean), [chamber counts](OneWaveChamberExact.lean) |
+| Get past the later zero circles in the model | [Third mode](OneWaveThirdTrace.lean), [moving walls](OneWaveMovingTrace.lean), [local passages](OneWaveTemplateFit.lean) |
+| Fix the paths before the new disk center | [Fluid region](OneWaveFluidDomain.lean), [guard squares](OneWaveSquareGuard.lean), [finite paths](OneWaveAccessPlan.lean) |
+| Solve the exact physical problem after adding a disk | [New disk](OneWaveDiskLimit.lean), [source dependence](OneWaveExternalResponse.lean), [refit](OneWavePhysicalVariation.lean), [wall installation](OneWaveDiskInstallation.lean) |
+| Exclude every bounded chamber of the largest choice | [Crossings](OneWaveCrossingClear.lean), [area and width tests](OneWaveOneDisk.lean), [physical realization](OneWaveGlobalAccess.lean) |
+| Classify every compact rival with a continuous classical field | [Exterior agreement](OneWaveCompactExterior.lean), [shell alternatives](OneWaveShellRival.lean), [small deletions](OneWaveCompactDeletion.lean), [nodal additions](OneWaveNodalRival.lean) |
+
+[Schiffer.problem_one_compact](ProblemOneCompact.lean) makes no smoothness assumption on a competing compact wall. Regular closed competitors give exactly the displayed closures. Without that condition there are [uncountably many compact sets](OneWavePointRival.lean) with the same data and just $2^q$ interiors. `Schiffer.Incidence.exact_fibers` gives the exact cardinality and order for the full measured domain. See the [walkthrough](../../counterexample/one_wave_sharpness.tex) and [audit](../../scratchpad/unconditional-round/358-exact-fibers.md).
 
 Start with [`OneWave.Open.counterexample`](OneWaveOpen.lean) for the detailed geometry. Each central piece is a strictly convex Jordan domain. Their closures and the common family of disks have the required separations. The full exterior is connected in each experiment. The [uniform expansion](WaveExpansion.lean) includes the paper's $O(1/r)$ remainder inside the far-field parentheses.
 

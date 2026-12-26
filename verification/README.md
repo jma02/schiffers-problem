@@ -15,9 +15,9 @@ The [forward uniqueness proof](lean/WaveForwardUniqueness.lean) identifies the f
 
 ## Arbitrarily large finite lists
 
-[Schiffer.problem_one_below](lean/ProblemOneMany.lean) proves an exact count under containment. The obstacle with all sites enlarged contains exactly the $2^q$ constructed matches. Any further member of the full list must protrude outside that obstacle. See the [short argument](../counterexample/one_wave_containment.tex) and [verification record](../scratchpad/unconditional-round/356-contained-matches.md).
+[Schiffer.problem_one_exact](lean/ProblemOneExact.lean) proves the full list has exactly $2^q$ open obstacles for the constructed nonzero pattern at any fixed planar incidence and $q\ge1$. [Schiffer.problem_one_compact](lean/ProblemOneCompact.lean) proves the same count for compact sets equal to the closure of their interior with connected exterior and a continuous classical Dirichlet field. Its theorem `Incidence.exact_fibers` gives the inclusion order and exact cardinality on the actual forward map's measured Dini domain.
 
-[Schiffer.problem_one_many](lean/ProblemOneMany.lean) proves that $q$ sites give at least $2^q$ distinct open obstacles for one nonzero observation. It keeps the wave number and incident direction fixed while $q$ varies. Inclusion among these obstacles agrees exactly with inclusion of subsets of the sites. One shared field gives all the exterior solutions. [Schiffer.Incidence.unbounded_fibers](lean/ProblemOneMany.lean) states the result directly for complex functions on the observation circle. The [proof record](../scratchpad/unconditional-round/355-many-sites.md) explains the simultaneous solve and which parts of the exact-count argument remain separate.
+The [proof guide](../counterexample/one_wave_sharpness.tex) and [verification record](../scratchpad/unconditional-round/358-exact-fibers.md) explain the additional global argument beyond [counting contained matches](../scratchpad/unconditional-round/356-contained-matches.md). The count requires no prescribed enclosure. Arbitrary compact sets can also include thin subsets of the zero set. There are [uncountably many such matches](lean/OneWavePointRival.lean) but just $2^q$ possible interiors. The pointwise zero trace matters for this statement.
 
 ## Finite-list proof
 

@@ -1,0 +1,406 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[hidelinks]{hyperref}
+\definecolor{sea}{RGB}{14,102,104}
+\definecolor{rust}{RGB}{153,66,28}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\List}{\mathcal L}
+\newcommand{\bd}{\partial}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\iu}{\mathrm i}
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{\color{sea}#1}\quad}
+\definecolor{ink}{RGB}{28,45,60}
+\definecolor{mist}{RGB}{236,246,245}
+\definecolor{silt}{RGB}{86,98,106}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\I}{\mathcal I}
+\newcommand{\ex}[1]{\R^2\setminus #1}
+\newcommand{\step}[2]{\noindent{\sffamily\small\bfseries\color{sea}#1}\par
+  \smallskip\noindent{\sffamily\LARGE\bfseries\color{ink}#2\par}\medskip}
+\newcommand{\where}[1]{\vfill\noindent{\color{sea}\rule{\linewidth}{.45pt}}\par
+  \smallskip\noindent{\small\color{silt}#1\par}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.055}
+\newcommand{\wallpair}[3]{
+  \begin{scope}[shift={#1}]
+    \foreach \x/\r in {-.48/#2,.48/#3}{
+      \draw[sea!60,dashed] (\x,0) circle (.36);
+      \filldraw[sea,fill=sea!48] (\x,0) circle (\r);
+    }
+    \foreach \x in {-.36,0,.36}\fill[ink] (\x,-.56) circle (.044);
+  \end{scope}}
+\begin{document}
+
+\step{ONE INCIDENT PLANE WAVE \quad / \quad 1 OF 6}{When the finite-list bound is attained}
+
+Fix the wave number \(k>0\) and a unit vector \(d\) in the plane.
+Illuminate a sound-soft obstacle with \(\ee^{\iu k d\cdot x}\).
+One measurement gives the \emph{complex} far field \(F(\hat x)\) for
+every observation direction \(\hat x\in S^1\). We keep the illumination
+fixed as the number of possible obstacles grows. Writing \(r=|x|\)
+and \(\hat x=x/r\), the field has the form
+\[
+ u(x)=\ee^{\iu k d\cdot x}
+       +\frac{\ee^{\iu kr}}{\sqrt r}\left(F(\hat x)+O(r^{-1})\right).
+\]
+The receivers give the coefficient \(F\) on the whole circle. They
+supply no values in the fluid near the obstacle.
+
+\begin{theorem}
+For every integer \(q\ge1\) there is a nonzero pattern with
+\emph{exactly} \(2^q\) matching obstacles. They have analytic walls.
+They can be labeled \(D_S\), for \(S\subseteq\I=\{1,\ldots,q\}\), so that
+\[
+ D_S\subseteq D_T\ \Longleftrightarrow\ S\subseteq T,\qquad
+ b(D_S)=q-|S|.
+\]
+Here \(b\) counts the bounded connected components of the fluid
+where the complex total field is nonzero.
+\end{theorem}
+
+We count nonempty bounded open obstacles with one-sided \(C^2\)
+walls and connected exterior. The material can be disconnected.
+The pattern may depend on \(k,d,q\). No box is prescribed for the rivals.
+
+\begin{center}
+\begin{tikzpicture}[x=1.17cm,y=1.02cm,>=Latex,font=\small]
+  \foreach \a/\b/\c/\d in {-.88/.64/-2.05/1.5,.88/.64/2.05/1.5,
+        -2.05/2.48/-.88/3.32,2.05/2.48/.88/3.32}
+    \draw[->,line width=.8pt,silt] (\a,\b)--(\c,\d);
+  \wallpair{(0,.35)}{.15}{.15}
+  \wallpair{(-2.6,2)}{.36}{.15}
+  \wallpair{(2.6,2)}{.15}{.36}
+  \wallpair{(0,3.65)}{.36}{.36}
+  \node[anchor=west] at (1.02,3.65) {\(D_{\{1,2\}}\), \(b=0\)};
+  \node[anchor=west] at (1.02,.32) {\(D_\varnothing\), \(b=2\)};
+  \node at (-2.6,2.8) {\(D_{\{1\}}\), \(b=1\)};
+  \node at (2.6,2.8) {\(D_{\{2\}}\), \(b=1\)};
+  \node[ink,align=center,font=\small\sffamily] at (0,2.0) {one pattern\\four matches};
+\end{tikzpicture}
+
+{\small Each upward step fills one shell. The dark dots stand for the same\\
+finite array of disks in every drawing. Distances are schematic.}
+\end{center}
+
+The finite-list theorem guarantees an inclusion-minimal match \(H\)
+with \(|\List(F)|\le 2^{b(H)}\). Here the least match \(D_\varnothing\)
+lies inside every match and has exactly \(q\) bounded chambers.
+The inequality is an equality for every positive \(q\). In particular
+\(q=1\) gives a list of exactly two.
+
+\where{This is a walkthrough of the proof. The main formal statements are
+\texttt{Schiffer.problem\_one\_exact} and \texttt{Schiffer.problem\_one\_compact}.
+The last page explains which compact obstacles are counted.}
+
+\newpage
+\step{THE CONSTRUCTION \quad / \quad 2 OF 6}{Why filling a shell leaves the data unchanged}
+
+Write \(K_S=\cl{D_S}\) for the closed material and \(E_S=\ex{K_S}\)
+for its exterior. With \(C\) the common disks, the construction gives
+\[
+ K_S=C\cup\bigcup_{i\in S}W_i\cup\bigcup_{i\notin S}A_i,\qquad
+ A_i\subset\operatorname{int}W_i .
+\]
+The closed pieces \(W_i\) and the disks are pairwise disjoint.
+Each shell \(H_i=\operatorname{int}W_i\setminus A_i\) is connected.
+A single field \(u\) solves the exterior problem for the least choice,
+vanishes on every outer wall, and has no zero in any \(H_i\).
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Latex]
+ \foreach \x in {-5.2,-4.72,-4.24}{
+  \draw[sea!65] (\x,-1.06)--(\x,1.06);
+ }
+ \draw[->,ink] (-5,.04)--(-3.64,.04);
+ \node[above] at (-4.7,1.1) {one plane wave};
+ \filldraw[fill=mist,draw=rust,dashed,thick] (-1.78,0) ellipse (1.31 and 1.08);
+ \filldraw[fill=sea!45,draw=sea] (-1.82,0) ellipse (.49 and .4);
+ \node at (-1.82,0) {\(A_i\)};
+ \node at (-1.73,.73) {\(H_i\)};
+ \node[rust] at (-1.78,-1.4) {\(u=0\) on the outer wall};
+ \draw[->,line width=1pt,ink] (.04,0)--(1.65,0) node[midway,above]{fill};
+ \filldraw[fill=sea!45,draw=sea,thick] (3.48,0) ellipse (1.31 and 1.08);
+ \node at (3.48,0) {\(W_i\)};
+ \node[ink] at (3.48,-1.4) {same exterior field};
+\end{tikzpicture}
+\end{center}
+
+On \(E_S\) we just restrict \(u\). It still solves
+\((\Delta+k^2)u=0\), has the prescribed incident plane and outgoing
+scattered part, and vanishes along the chosen walls. Every restriction
+agrees near infinity. That proves the lower bound \(2^q\).
+
+\topic{Where the two walls come from.}
+Scale to \(k=1\). Start with the local model
+\[
+ (J_1(r)+\beta Y_1(r))\ee^{\iu\theta},\qquad
+ \beta=-J_1(a)/Y_1(a).
+\]
+Choose small \(a>0\) and the next zero \(b\). Both circles are simple
+in the radial variable. When the local input changes, one real part
+of the field in a rotating frame still cuts out the walls. To make the other part
+zero as well, vary the outgoing angular coefficients. The equations
+for orders \(1-n,1+n\) give a two-by-two system for each \(n\ge1\).
+The inverses are uniformly bounded. A flux identity removes the last
+scalar error. This gives an open set of inputs for which both walls fit.
+
+\topic{How the prescribed wave enters.}
+A finite distant array approximates a suitable regular input at each
+site. The incident wave is always the given plane. The field returning
+to the sites from all the disks and the other sites is included in the
+equations. Solving them gives exact wall zeros for the finite array.
+
+\where{For the angular equations and the array see \emph{Two sound-soft
+obstacles, one plane wave} and the many-site construction. The local radial
+model alone would have the wrong incidence at infinity.}
+
+\newpage
+\step{THE UPPER BOUND \quad / \quad 3 OF 6}{How to rule out a hidden chamber}
+
+A rival might put material beyond the largest choice. To exclude this,
+we make sure every point of nonzero fluid outside \(K_{\I}\) connects
+through nonzero fluid to infinity. The obstacle walls stay fixed
+after the construction. During the construction they can move.
+
+\topic{Two ways a chamber can be too small.}
+At \(k=1\), fix \(\epsilon>0\) so that every bounded nonzero chamber
+has area at least \(2\epsilon\). One real projection of the complex field
+takes both signs there. Indeed, an open set where the field has fixed
+phase would force that phase throughout the connected exterior, at odds
+with the incident plane at infinity. The positive and negative parts
+give two disjoint Dirichlet tests of Rayleigh quotient one, each costing
+at least \(\epsilon\) in area by the planar Sobolev inequality.
+A chamber cannot fit in a strip of width less than \(\pi\) either.
+Page five gives an elementary proof of the width test.
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,x=1cm,y=1cm,font=\small]
+  \filldraw[draw=silt,fill=mist] (-3,0) circle (1.42);
+  \filldraw[draw=sea,fill=sea!50] (-3,0) circle (.51);
+  \foreach \r in {.84,1.18}{
+    \draw[rust!28,line width=4pt] (-3,0) circle (\r);
+    \draw[rust,dashed] (-3,0) circle (\r);
+  }
+  \draw[sea,very thick,->] (-3.65,0)--(-4.35,0);
+  \draw[sea,very thick,->] (-3,.63)--(-3,1.37);
+  \node at (-3,-1.8) {Passages through thin bands};
+  \fill[sea!9] (1.35,-1.1) rectangle (3.55,1.1);
+  \draw[silt,dashed] (2.45,0) circle (1.04);
+  \fill[ink] (2.45,0) circle (.14);
+  \draw[sea,very thick] (1.35,-1.1) rectangle (3.55,1.1);
+  \draw[sea,very thick,->] (3.55,1.1)--(4.27,.6)--(5.38,.9);
+  \node[above] at (4.96,.98) {to infinity};
+  \node at (2.45,-1.8) {A square around an old disk};
+\end{tikzpicture}
+\end{center}
+
+\topic{What to keep.}
+Use a large reporting disk at each site. The radial model has further
+zero circles there. A small third angular mode in the local target
+opens a radial passage through each later circle. For the local field \(U\), the quantity
+\(\Im(\ee^{-\iu\theta}U)\) starts at zero. Its derivative after
+refitting is nonzero at some angle on each later circle. On a short
+radial segment there, that derivative stays away from zero. A small
+positive perturbation therefore makes the segment clear. There are
+only finitely many circles up to the reporting radius. Keep a passage
+across each thin band and the closed annuli away from the circles. Thin omitted bands together with
+the uncertainty in the moving wall cost at most
+\(\epsilon/(q+1)\) per site.
+
+Around each old array disk we can omit a unit neighborhood.
+Draw a square enclosing it, with half-side \(1.02\) and center shifted
+by less than \(0.01\) to avoid zeros at the vertices. It fits in a
+disk of radius \(1.5\). If its edges reach infinity through nonzero
+fluid, any bounded chamber that enters the square must stay inside it,
+contradicting the width test.
+
+\where{The circles and squares are drawn schematically. Only the passages
+are needed. No count of the individual zeros left in a band is required.}
+
+\newpage
+\step{THE FINAL DISK \quad / \quad 4 OF 6}{Choose the paths first}
+
+Enclose the old array and the sites in a large disk \(B\). Beyond \(B\)
+the incident wave dominates the old scattered wave. Pick an anchor
+there. In the retained fluid, choose finitely many compact connected
+patches of nonzero field covering all but area \(<\epsilon\) inside
+\(B\). The old analytic field has a zero set of area zero in the fluid.
+
+Join the patches and square boundaries to the anchor by polygonal
+paths with nonzero vertices. The passages let the paths leave the
+site reporting disks without hitting zeros inside them. All crossings
+of zeros occur in the open region \(O\) outside the reporting disks.
+On each segment the old field is analytic and nonzero at the endpoints,
+so only finitely many crossings occur.
+
+\topic{Now choose a center.}
+Add a sound-soft disk of radius \(\exp(-1/s)\), \(s>0\), at a remote
+point \(y\). Recompute the walls and all the scattered waves.
+With \(U\) the old field and \(H_0=H_0^{(1)}\), the uniform expansion
+along the paths is
+\[
+ U_{y,s}(x)=U(x)+sV_y(x)+o(s),\qquad
+ V_y(x)=-\tfrac{\iu\pi}{2}U(y)H_0(|x-y|)+E_x(y).
+\]
+The second term includes the response of the old disks and the moving
+walls. It is real analytic in \(y\) throughout \(O\), even at \(y=x\).
+Only restrictions of the new disk wave to the old reporting disks
+enter this term. Those inputs vary analytically with \(y\) away from
+the reporting disks, and the linearized refit is bounded and real
+linear. The direct wave has the local expansion
+\[
+ -\tfrac{\iu\pi}{2}H_0(\rho)=J_0(\rho)\log\rho+A(\rho^2),
+ \qquad A \text{ analytic at }0.
+\]
+The factor \(U(y)\) must stay in the formula. It can itself vanish
+at the crossing.
+
+Suppose a nonzero real linear functional \(\ell\) kills \(V_y(x)\)
+for a whole open ball of centers. The identity continues through
+\(O\setminus\{x\}\). An analytic term cannot cancel a logarithm
+times a nonzero analytic germ. Restrict to a ray on which the first
+nonzero Taylor coefficient survives to see this. Thus \(\ell(U)\)
+vanishes near \(x\) and hence throughout \(O\), impossible since \(U\)
+approaches both \(1\) and \(\iu\) along sequences on the incident ray.
+
+\topic{One center works at every crossing.}
+Write \(U(x+te)=t^m b(t)\) with \(b(0)\ne0\) on the segment.
+Exclude the centers where
+\(\Im(\cl{b(0)}V_y(x))=0\). Each exclusion is closed with empty
+interior in a remote ball. Choose \(y\) outside their finite union.
+Then, uniformly near the crossing,
+\[
+ \Im\!\left(\cl{b(t)}U_{y,s}(x+te)\right)
+   =s\left[\Im\!\left(\cl{b(t)}V_y(x+te)\right)+o(1)\right]\ne0 .
+\]
+Compactness protects the remaining paths and the chosen patches.
+
+\where{The paths are fixed for the old field, then the center, then a
+sufficiently small positive radius. All measurements refer to the final
+physical configuration.}
+
+\newpage
+\step{THE CLASSIFICATION \quad / \quad 5 OF 6}{What can a rival change?}
+
+\topic{The largest choice has no bounded chamber.}
+The final field stays nonzero outside \(B\) and the unit reporting
+disk at the new center. This follows from uniform control of the
+outgoing corrections and the old lower bound there. The region
+outside both disks is connected. The anchor, paths and compact
+patches therefore belong to its unbounded nonzero component.
+
+A bounded chamber cannot cross into the guarded squares, or stay in
+the new unit disk, by the width test. Inside \(B\) the patches miss
+area \(<\epsilon\) of the retained fluid. The remaining possible loss
+near the moving walls and the omitted radial bands totals at most
+\(q\epsilon/(q+1)\). Their sum is below \(2\epsilon\), the minimum
+chamber area. This proves the claim.
+
+\topic{Continue the agreement from infinity.}
+Let \(J\) be any compact rival with connected complement and
+\(v\) its continuous total field extended by zero on \(J\).
+Rellich's theorem gives \(v=u\) sufficiently far out. The nonzero
+set in \(E_{\I}\) is now connected. A path in it cannot first meet
+\(J\), since continuation gives \(v=u\) up to first contact and
+\(v=0\) there. Thus agreement holds on that nonzero set.
+Analyticity makes it dense in \(E_{\I}\), so continuity gives
+\(v=u\) throughout \(E_{\I}\).
+
+\topic{Read off the choices.}
+If \(\bd W_i\subset J\), the connected fluid of \(J\) cannot enter
+\(W_i\) from infinity. The whole piece belongs to \(J\). Otherwise
+take a small ball around a point of \(\bd W_i\setminus J\) missing
+both \(J\) and \(K_\varnothing\). The fields agree on an open
+part of this ball outside the largest choice. Analytic continuation
+carries agreement into \(H_i\). The first-contact argument
+gives agreement on the entire connected, zero-free shell.
+
+Let \(S\) index the fully covered pieces. We have \(v=u\) on
+\(E_S\), including the exposed outer walls by continuity.
+A nonzero chamber of \(v\) inside \(K_S\) cannot escape across
+\(\bd K_S\), where \(v=0\). It would have to lie in one of the
+remaining inner pieces or fixed disks, each of diameter less than
+\(\pi\) at unit frequency. The width test rules this out.
+
+\topic{Why width suffices.}
+In a strip of width \(w<\pi\), center the transverse coordinate
+\(t\) at zero and choose \(1<\nu<\pi/w\). Then
+\(h(t)=\cos(\nu t)>0\) on the closed strip. For either real
+component \(f\) of the chamber field the quotient \(g=f/h\) solves
+\[
+  \Delta g+2\nabla\log h\cdot\nabla g+(1-\nu^2)g=0 .
+\]
+It vanishes on the chamber boundary. An interior positive maximum
+or negative minimum contradicts this equation.
+
+\where{Thus \(v\) is exactly the extension of \(u|_{E_S}\) by zero on \(K_S\).
+The argument has used no smoothness of the rival wall.}
+
+\newpage
+\step{THE SCOPE \quad / \quad 6 OF 6}{Exactly what is determined?}
+
+For a compact set \(J\) with connected complement, use the classical
+sound-soft problem. The total field is \(C^2\) in the exterior,
+continuous up to its boundary, and zero at every boundary point.
+Its scattered part is outgoing and has the specified complex
+far-field expansion, uniformly in direction.
+
+\topic{The interior.}
+The zero set of the extended field has interior exactly
+\(\operatorname{int} J\). Otherwise the field vanishes on a nonempty open
+subset of the connected exterior, contrary to continuation to the
+incident wave at infinity. Page five therefore gives
+\(\operatorname{int} J=D_S\) for a unique \(S\).
+
+\topic{The solid.}
+When \(J=\cl{\operatorname{int} J}\), we have \(J=K_S\).
+Consequently allowing arbitrary regular closed compact competitors
+with the stated classical solution gives exactly the same \(2^q\)
+possibilities. Taking interiors returns the original open obstacles.
+The nonzero fluid of \(D_S\) consists of the component reaching
+infinity and the \(q-|S|\) unfilled shells, separated by zero walls.
+This proves both counts on page one.
+
+\topic{Thin additions.}
+For arbitrary compact \(J\) with connected complement we have
+\[
+ J\text{ matches}\quad\Longleftrightarrow\quad
+ \exists!\,S\subseteq\I \quad
+ K_S\subseteq J\quad\text{and}\quad
+ u(x)=0\ \text{for all }x\in J\setminus K_S .
+\]
+Necessity follows from the field equality. Conversely, restrict the
+same field to the smaller fluid region. The extra points are already
+zeros, so both the Dirichlet condition and the far field are preserved.
+
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1cm,y=1cm,>=Latex]
+  \foreach \x/\a in {-3.7/45,0/122,3.7/-30}{
+   \draw[sea,dashed] (\x,0) ellipse (1.21 and .88);
+   \filldraw[fill=sea!40,draw=sea] (\x,0) ellipse (.44 and .32);
+   \fill[rust] ({\x+1.21*cos(\a)},{.88*sin(\a)}) circle (.085);
+  }
+\end{tikzpicture}
+
+{\small The extra point can be anywhere on the dashed outer wall.}
+\end{center}
+
+Adding one such point leaves the planar exterior connected. A path
+through the point can detour inside a small fluid disk. The wall
+offers uncountably many choices, all with the same interior.
+Regular closedness is therefore essential if we count the compact
+sets themselves.
+
+\where{This proof concerns one incident wave in two dimensions. Each match
+admits an actual solution. The proof needs no existence assumption for
+a general rough obstacle. A variational trace imposed only up to sets of
+zero capacity gives a different condition for thin additions.}
+\end{document}

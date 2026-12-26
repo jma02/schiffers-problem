@@ -11,12 +11,12 @@ Send a single plane wave toward a sound-soft obstacle. Measure the amplitude and
 
 Fix the wavenumber $k>0$ and incident direction $d$. Write $L(F)$ for the number of obstacles producing the full complex pattern $F$. Consider bounded obstacles with $C^2$ walls and connected exterior. The solid itself may have several pieces. The finite-list proof also covers one-sided $C^{1,\mathrm{Dini}}$ walls.
 
-- **The counterexample** starts with two nested planar obstacles. The field for the smaller obstacle already vanishes along a second, enclosing curve. Filling the gap up to that curve leaves the exterior field unchanged. With $q$ sites the [simultaneous construction](verification/lean/ProblemOneMany.lean) gives a nonzero pattern $F_q$ with $L(F_q)\geq 2^q$.
-- **The finite-list theorem** gives $L(F)<\infty$ for every attainable pattern in every dimension $n\geq 2$, with no common size bound. One candidate must have at least $\lceil\log_2 L(F)\rceil$ bounded chambers in its field.
+- **The finite-list theorem** gives $L(F)<\infty$ for every attainable pattern in every dimension $n\geq 2$. Some inclusion-minimal match $H$ satisfies $L(F)\le 2^{b(H)}$, where $b(H)$ counts bounded components of the nonzero fluid.
+- **The counterexample attains that bound.** For every positive integer $q$, a prescribed planar wave admits a nonzero pattern $F_q$ with **exactly $2^q$ matches**. The least match has $q$ bounded chambers. The case $q=1$ gives exactly two.
 
-The [extra-wall theorem](verification/lean/ProblemOne.lean) connects the proofs. Start at a point in the gap where the field is nonzero. Every path to infinity crosses the outer zero curve, so the point lies in a bounded chamber. The [exact-count draft](counterexample/one_wave_exact_count.tex) uses $q$ independent choices of wall to produce exactly $2^q$ candidates for any positive integer $q$.
+The [six-page illustrated proof guide](counterexample/one_wave_sharpness.tex) explains both inequalities. Each outer wall encloses a shell whose boundary is already a zero of the field. Filling $j$ sites leaves $q-j$ bounded chambers. A final disk and a refit of the walls exclude every additional match, even beyond the largest displayed obstacle.
 
-**Which matches have been classified?** The [three-page walkthrough](counterexample/one_wave_containment.tex) and [Lean theorem](verification/lean/ProblemOneMany.lean) show that exactly $2^j$ matches fit inside a constructed obstacle with $j$ sites enlarged. Any additional match must extend outside the largest constructed choice. Filling a site removes exactly one bounded chamber. The [verification record](scratchpad/unconditional-round/356-contained-matches.md) gives the remaining condition for the full count.
+**How much regularity is needed?** For these patterns the same count holds among compact obstacles equal to the closure of their interior, with connected complement and a classical solution continuous up to the wall. Dropping the closure requirement gives uncountably many compact matches but exactly the same $2^q$ interiors. See the [classification and checks](scratchpad/unconditional-round/358-exact-fibers.md).
 
 Once the first pattern is known, all but finitely many second directions distinguish its entire list. The exceptional directions can depend on that pattern. The general problem for **two directions fixed in advance** remains open here.
 
@@ -28,13 +28,13 @@ For planar experiments, see the [enclosure](finite-list/one_wave_enclosure.tex),
 
 ## Machine-checked statements
 
-For every prescribed planar wave, the far-field map has [finite fibers](verification/lean/SchifferResults.lean) of [unbounded size](verification/lean/ProblemOneMany.lean). The observation is a function on the unit circle. Fixing $k$ and $d$, each pattern has a finite list, but no single integer bounds all the lists. For example, at ten sites one pattern has at least 1,024 matches. The pattern can change with the number of sites.
+The [finite-list proof](verification/lean/SchifferResults.lean) and [exact count](verification/lean/ProblemOneExact.lean) apply at every prescribed planar incidence. For example, at ten sites some pattern has exactly 1,024 matches. The [compact theorem](verification/lean/ProblemOneCompact.lean) also proves this for the observation map on its full domain of Dini solids with a solution.
 
-The map is defined on obstacles admitting the specified classical scattering solution. Lean constructs one field that works for every subset of sites and proves forward uniqueness. A general existence theorem for every possible obstacle is outside this formalization. See the [verification record for many sites](scratchpad/unconditional-round/355-many-sites.md).
+The formalization constructs the fields for the examples and proves forward uniqueness. General forward existence for arbitrary obstacles is separate. The measurements are complex functions on the observation circle.
 
 ## Working with the papers
 
-For the detailed statements see the [open planar pair](verification/lean/ProblemOne.lean), the [finite-list bound](verification/lean/FiniteClassical.lean), and the [adaptive second wave](verification/lean/WaveOpenObstacle.lean). Run `make check-lean` after the [Lean project setup](verification/lean/README.md#replay). Both manuscripts are research drafts. The extensions to exact counts and particular numerical arrays require separate arguments. The [verification record](verification/README.md) also covers the interval calculations. The [numerical experiments](numerics/README.md) illustrate what receivers measure and how the example behaves.
+For the detailed statements see the [open planar pair](verification/lean/ProblemOne.lean), the [finite-list bound](verification/lean/FiniteClassical.lean), and the [adaptive second wave](verification/lean/WaveOpenObstacle.lean). Run `make check-lean` after the [Lean project setup](verification/lean/README.md#replay). Both manuscripts are research drafts. The particular numerical arrays have separate checks. The [verification record](verification/README.md) also covers the interval calculations. The [numerical experiments](numerics/README.md) illustrate what receivers measure and how the example behaves.
 
 Open either main `.tex` file at the repository root in VS Code. With Make and pdfLaTeX, run `make` for the two papers, `make counterexample` or `make finite-list` for one, and `make walkthroughs` for the illustrated guides. PDFs are kept beside their sources.
 

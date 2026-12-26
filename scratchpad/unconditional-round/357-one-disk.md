@@ -1,5 +1,7 @@
 # 357. One additional disk for the exact count
 
+The [next ledger](358-exact-fibers.md) discharges the physical construction for the existential exact count. This note records the earlier conditional step and the additional claims of the one-disk draft.
+
 ## Verdict
 
 [One extra disk suffices to finish the count](../../counterexample/one_wave_one_disk.tex) gives a proof on paper using the [planar construction](../../counterexample/one_wave_construction.tex) and Sections 1–3 of the [exact-count draft](../../counterexample/one_wave_exact_count.tex). The older [exterior bridge argument](../../Schiffer_Ansh/scratchpad/soft-satellite-exterior-bridges.md) suggests testing paths. Here the central walls are recomputed with the new disk present. The field derivative must include that change.

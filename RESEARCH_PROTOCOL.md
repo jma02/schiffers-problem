@@ -1,6 +1,6 @@
 # Research protocol for one-wave Schiffer uniqueness
 
-**Current handover.** The [construction and verification ledger](scratchpad/unconditional-round/343-one-wave.md) gives a proposed exact counterexample in the class below. The [earlier handover](scratchpad/unconditional-round/341-review.md) records the state before the construction. The review target is the passage from a local two-wall solution to the prescribed physical plane wave.
+**Current handover.** The [verification ledger](scratchpad/unconditional-round/358-exact-fibers.md) records a Lean proof that the planar uniqueness conjecture below is false and that the finite-list bound is attained. The [original pair](scratchpad/unconditional-round/343-one-wave.md) and [earlier handover](scratchpad/unconditional-round/341-review.md) preserve the stages of the investigation. The checkpoints below describe how to test a proposed proof against the exact hypotheses.
 
 ## The mathematical contract
 

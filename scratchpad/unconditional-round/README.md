@@ -1,5 +1,7 @@
 # Ten approaches to uniqueness from one prescribed plane wave
 
+**Exact lists.** The [current proof and verification ledger](358-exact-fibers.md) gives exactly $2^q$ matches for each positive rank at a prescribed planar incidence. It also classifies compact competitors. The [six-page walkthrough](../../counterexample/one_wave_sharpness.tex) explains the upper and lower bounds.
+
 **Finite-list update.** The [square bound](352-two-component-square.md) sharpens the [crossing comparisons](350-component-profiles.md) for matches with at most two components. The [component and frequency ledger](349-component-covers.md) gives the planar $O(A^4)$ bound on the logarithm of the full list and a quadratic bound outside narrow frequency intervals. The [fluid and spectrum ledger](351-fluid-bounds.md) refines the size and frequency bounds using one known candidate. These supersede the older size estimates below.
 
 **New draft.** See the [counterexample construction and audit](343-one-wave.md) and [illustrated LaTeX walkthrough](../../counterexample/one_wave_walkthrough.pdf). The [planar packing](346-packing.md), [invariant data](347-axis.md) and [size of the true scatterer](348-native.md) notes give the subsequent counting results. The earlier search below tracks the conjecture before that construction.
