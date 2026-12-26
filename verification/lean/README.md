@@ -55,6 +55,16 @@ An inclusion-minimal candidate has no strictly smaller candidate contained in it
 
 [FiniteUpperInsert.lean](FiniteUpperInsert.lean) and [FiniteUpperCount.lean](FiniteUpperCount.lean) count the members containing a fixed match $M$. The declarations `Wave.classical_upper_counts` and `Wave.open_upper_counts` give a simultaneous bound $(a+1)B(b,s-1)$ at every cutoff $s\ge1$, with $a+b\le b(M)$. The theorems `classical_upper_two` and `open_upper_two` give $\lfloor(b(M)+2)^2/4\rfloor$. These are physical statements in the same solution classes.
 
+### The total list and the sizes near its upper bound
+
+For every nonempty list, [`Wave.classical_total` and `Wave.open_total`](FinitePhysicalTotal.lean) select an inclusion-minimal obstacle that attains the largest chamber count $h$ among all minima. The open version counts open obstacles and identifies their actual open components. The result includes the unrestricted binary count, all binomial cutoffs, the weighted square and the [connected-count comparison](../../finite-list/connected_total.tex). When $r\ge1$ matches are connected the total satisfies $L\le r2^{h+1-r}$.
+
+Write $k=h+1-r$. For $r\ge2$ and $2L>(2r-1)2^k$, [`TopProfile`](FiniteTopProfile.lean) gives a unique matching whole component in every member and bounds the number with exactly $j+1$ components by $r\binom{k}{j}$. It gives equality in every layer when $L=r2^k$. For $k\ge1$ it proves $2L=(2r-1)2^k+2^{a+1}$ for some $0\le a<k$.
+
+- [Full enclosures](FiniteCompleteHull.lean) retain all smaller matches. [Individual attachments](FiniteTotalAttachments.lean) use the physical two-piece graph. The [smooth step](FiniteTotalSmooth.lean) projects a candidate to its required carrier.
+- [Hidden connected rivals](FiniteTotalHidden.lean) either permit deletion of the common component or cost one chamber apiece. [Owner groups](FiniteTotalGroups.lean), [ordinary counts](FiniteTotalArithmetic.lean) and [deficits](FiniteGapArithmetic.lean) enter the [induction](FiniteTotalCount.lean).
+- [Layer counts](FiniteBooleanRank.lean) use injective subset codes. [Joint realization](FiniteRosterRealization.lean) shows that every disjoint choice occurs. The [count by connected component](FiniteRosterCounts.lean), [independent-set sizes](FiniteIndependentGap.lean) and [sum of those sizes](FiniteRosterSum.lean) give the [size gaps](../../finite-list/connected_equality.tex).
+
 ### Counting after the geometric reduction
 
 The new bounds in [the paper on crossing walls](../../finite-list/component_profiles.tex) use geometric alternatives proved on paper. The following checks start from those alternatives.

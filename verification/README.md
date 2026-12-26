@@ -27,6 +27,8 @@ The [local reference cover](lean/FiniteLocalCover.lean) subtracts the chamber co
 
 To evaluate the crossing comparison at $h=20$ and cutoff three, run `python3 verification/check_profiles.py --count 20 3`. The result is 902. Run `make check-profiles` to compare the recurrences and stopping rule through budget 400, [enumerate triangle-free graphs](check_degree_graph.py) through eight vertices and test the weighted bound through budget 150. The same target checks the product estimate in the [fixed-cutoff paper](../finite-list/all_component_savings.tex) by [integer polynomial expansion](check_product_bernstein.py) and [separate rational subdivision](check_abel_product.py). See the [cutoff ledger](../scratchpad/unconditional-round/353-component-cutoffs.md) for the scope of these checks.
 
+The [total count](../finite-list/connected_total.tex) and the [near-equality theorem](../finite-list/connected_equality.tex) are [proved for both physical lists](lean/FinitePhysicalTotal.lean). One inclusion-minimal member attains the largest chamber count and supplies all bounds. [`TopProfile`](lean/FiniteTopProfile.lean) includes uniqueness of the matching component, the count in each layer and the restrictions on possible totals. The [circle model](../finite-list/circle_pencil.tex) is an independent paper construction. See the [verification record](../scratchpad/unconditional-round/354-connected-total.md).
+
 ## Interval bounds for the prescribed layouts
 
 Read [the computer-assisted proof](../counterexample/one_wave_certificate.pdf) alongside [the checker](one_wave/verify.py) and [the local estimates](one_wave/local_bounds.py). From the repository root, in an environment with Python 3.11 and `uv`, run

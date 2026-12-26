@@ -1,0 +1,183 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\F}{\mathcal F}
+\title{Sizes near the maximum one-wave list}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+Fix one incident plane wave at positive wave number in dimension $n\ge2$.
+Let $\F$ be the nonempty list of all sound-soft obstacles giving its
+prescribed full complex far field. Use nonempty compact solids equal to
+the closures of their interiors, with connected exterior and one-sided
+$C^{1,\mathrm{Dini}}$ walls. Alternatively use bounded open $C^2$
+obstacles with connected exterior. In the proof we work with their
+closures, which preserve inclusion and material components.
+
+For each match $D$ let $c(D)$ be the number of material components.
+A chamber is a bounded connected component of the set in the exterior
+where the complex total field is nonzero. Among the matches that contain
+no strictly smaller match, let $h$ be the largest chamber count.
+Write $L=|\F|$ and let $r$ count the connected matches.
+We know $r\le h+1$ and, for $r\ge1$, $L\le r2^{h+1-r}$ \cite{total}.
+
+\begin{theorem}\label{th:top}
+Suppose $r\ge2$. Put $k=h+1-r$ and $B=2^k$. If
+\[
+                         L>(r-\tfrac12)B,
+\]
+then each match has exactly one whole material component that itself
+belongs to $\F$. For each integer $j\ge0$,
+\[
+   \#\{D\in\F:c(D)=j+1\}\le r\binom{k}{j},
+\]
+with equality for all $j$ if $L=rB$. Moreover, if $k\ge1$ then
+\[
+       \boxed{\quad L=(r-\tfrac12)B+2^a
+                       \quad\text{for some integer }0\le a<k .\quad}
+\]
+If $k=0$, then $L=r$.
+\end{theorem}
+
+For example, $h=10$ and $r=6$ give $L\le192$. Above $176$ the
+only possible counts are $177,178,180,184,192$. At $192$ the list
+would have the following composition.
+\[
+\begin{array}{c|rrrrrr}
+ \text{material components}&1&2&3&4&5&6\\ \hline
+ \text{matches}&6&30&60&60&30&6
+\end{array}
+\]
+These are necessary conditions. Whether an acoustic experiment
+realizes any specified endpoint is a separate question.
+
+\newpage
+\section*{1. Finding a connected match in every candidate}
+
+Call a connected match a \emph{singleton}. We need a singleton
+among the components of each candidate. A singleton properly contained
+in a connected component would not suffice.
+
+Use the first comparison in the proof of \cite{total}. Its filled union
+is the complement of the unbounded common exterior. We recall the bounds
+needed in each of the two possible geometries.
+
+\paragraph{Separated whole components.}
+If no two different owner walls meet on the frontier, the filled union
+is itself a match. Exactly one of its components $P$ requires material.
+Indeed there must be one, and all singletons must lie in it. Let $d$
+count the distinct optional components outside $P$ that occur anywhere
+in the list. Each can be added separately to $P$, so $d\le k$.
+
+Inside $P$, the proper fillings have budget at most $h-d-1$ and
+include exactly $r-1$ singletons. The total count theorem applies to
+this smaller list. Restoring $P$ and allowing up to $2^d$ outside
+choices gives
+\[
+                L\le 2^d(1+(r-1)2^{k-d})=(r-1)B+2^d.
+\]
+The strict hypothesis forces $d=k$. The proper list then consists
+of its $r-1$ singletons alone. Hence the part of any candidate in
+$P$ is itself a singleton, separated from the remaining components.
+
+\paragraph{A crossing.}
+At a frontier point with $t\ge2$ distinct owner components, let $m$
+of them be singletons and $\ell=t-m$ be the rest. Candidates missing
+the point form the free group. It has $z=r-m$ singletons. Put
+$\delta=2\ell+m-1=\ell+t-1$.
+
+Suppose $z\ge1$. In units of $B$, each singleton owner group has
+size at most one. The free group has size at most $z2^{-\delta}$
+and each remaining owner group at most $z2^{-\ell}$ by the
+free-singleton comparison of \cite{total}. Thus
+\[
+     L/B\le m+z\bigl(2^{-\delta}+\ell 2^{-\ell}\bigr).
+\]
+For $\ell=0$ the parenthesis is at most $1/2$. For $\ell\ge1$ it is
+at most $(\ell+\tfrac12)2^{-\ell}\le3/4$. This excludes $z\ge2$
+and also the case $\ell=0$. If $z=1$ and $\ell\ge1$, there is at
+least one singleton owner since $m=r-1\ge1$. The extra chamber
+charge for a nonempty free group in \cite{total} bounds each such
+owner group by $2^{h-t}=B2^{-\ell}$. This saves at least $B/2$
+and excludes the remaining case.
+
+Suppose $z=0$. Now $t=r+\ell$. If the free group is nonempty,
+the same extra charge and the free budget $h-2t+1$ give
+\[
+   L/B\le (r+\ell)2^{-\ell-1}+2^{-r-2\ell}
+           \le r/2+1/4\le r-1/2 .
+\]
+With no free group and $\ell\ge1$, the bound is
+$(r+\ell)2^{-\ell}\le(r+1)/2\le r-1/2$. Thus every candidate owns
+the point and every owner component is a singleton.
+
+\newpage
+\section*{2. Which additions are compatible?}
+
+A candidate cannot have two different singleton components $P,P'$.
+They would be disjoint compact matches. The separated product rule
+would allow the empty choice on each by using the other singleton,
+giving an empty match. A plane wave of modulus one at infinity
+cannot satisfy such a match with the same data as a nonempty
+sound-soft obstacle. Equivalently, in this use of the product rule,
+the exterior fields glue to a whole-space solution with the same
+far field, whose outgoing part must vanish.
+
+The $r$ groups indexed by their singleton component therefore partition
+$\F$. Fix one singleton $P$. Make a graph whose vertices are the
+distinct additions $E$ for which $P\cup E$ is a match with exactly
+those two components. Join two vertices if their closed solids
+intersect. The degree bound in \cite{total} gives at most $k$ vertices.
+
+Every member of the group is $P$ together with an independent set of
+vertices. Indeed each additional component can be inserted separately.
+Conversely, the field of $P$ vanishes on the wall of each individual
+addition, by agreement in the connected exterior of $P\cup E$.
+A pairwise disjoint selection works simultaneously. These separated
+solids have connected joint exterior by the collar argument of
+\cite{square}, and the restricted field solves the problem there.
+The components recover the selection uniquely.
+
+This already proves the layer bound. At most $\binom{k}{j}$
+selections in each group use $j$ additions. If $L=rB$, every group
+uses all $2^k$ subsets, giving equality in every layer.
+
+\paragraph{How many selections can be lost?}
+Every group has more than $B/2$ members, since all other groups
+together contribute at most $(r-1)B$. Thus every graph has exactly
+$k$ vertices. One edge rules out $B/4$ subsets, so at most one
+graph has an edge.
+
+In that exceptional graph, suppose a vertex $v$ has degree $d\ge2$.
+At most a quarter of the subsets containing $v$ are independent.
+If an edge survived deletion of $v$, at most three quarters of
+the subsets omitting $v$ would be independent. This contradicts
+strict excess over half. Thus all edges meet $v$, and the count
+is $B/2+2^{k-d-1}$. Otherwise the edges are disjoint. Three edges
+already give density at most $(3/4)^3<1/2$. One edge gives
+$B/2+2^{k-2}$ choices and two give $B/2+2^{k-4}$. With no edges
+and $k\ge1$ the count is $B/2+2^{k-1}$. Adding the other groups
+proves Theorem~\ref{th:top}.
+
+\small
+\paragraph{Verification.}
+The physical conclusions appear in \texttt{Wave.classical\_total}
+and \texttt{Wave.open\_total} for classical solutions with the
+prescribed uniform far-field expansion. The Lean proof counts subsets
+by removing both endpoints of an edge. The companion circle construction
+\cite{pencil} realizes all the displayed sizes in an analytic zero-trace
+model without the Helmholtz equation.
+
+\begin{thebibliography}{3}
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{total} \emph{The total one-wave list with a prescribed connected count}.
+\bibitem{square} \emph{A square bound for two-component obstacles}.
+\bibitem{pencil} \emph{Upper list sizes in an analytic zero-trace model
+without the Helmholtz equation or radiation condition}.
+\end{thebibliography}
+\end{document}

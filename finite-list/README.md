@@ -20,6 +20,27 @@ Inclusion-minimal means no candidate is a proper subset of $H$. Other candidates
 
 **Example.** Three candidates require two disjoint bounded chambers in the field of **one** candidate. Pairwise comparisons alone could count overlapping regions in different fields. The point of the proof is to make the chambers coexist.
 
+## What the connected count tells us about the entire list
+
+Let $h$ be the largest chamber count among the inclusion-minimal matches, and $r$ the number of connected matches. The [unrestricted total](connected_total.tex) satisfies
+
+$$
+  L\le 2^h,\qquad L\le r2^{h+1-r}\quad(r\ge1).
+$$
+
+The second bound improves the first for $r\ge3$. Each connected match admits at most $h+1-r$ different individual additions. The key step counts disconnected candidates even if no single piece of theirs gives the observed pattern.
+
+For $r\ge2$ put $k=h+1-r$. [Near equality](connected_equality.tex), if $L>(r-\tfrac12)2^k$, every candidate has exactly one whole component that matches on its own. When $k\ge1$, the excess of $L$ above that threshold must be a power of two. At $L=r2^k$ exactly $r\binom{k}{j}$ candidates have $j+1$ components.
+
+| With $h=10$ and $r=6$ | Result |
+|---|---|
+| Binary bound | 1,024 |
+| Refined bound | 192 |
+| Only possible totals above 176 | 177, 178, 180, 184, 192 |
+| At 192, counts for one through six components | 6, 30, 60, 60, 30, 6 |
+
+The [Lean statements](../verification/lean/FinitePhysicalTotal.lean) treat both obstacle classes. The [circle example](circle_pencil.tex) explains the size gaps and illustrates why these counts alone cannot decide acoustic realizability. See the [proof record](../scratchpad/unconditional-round/354-connected-total.md).
+
 ## If candidates have few components
 
 Let $L_s$ count candidates with at most $s$ material components. A single inclusion-minimal match $H$ works for every cutoff $s$. Write $h=b(H)$. Then $L_s\le \sum_{i=0}^s\binom hi$. Suppose a collection of $g$ components covers this sublist, meaning each counted candidate has at least one of them as a **whole** component. The stronger bound is

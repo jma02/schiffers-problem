@@ -1,0 +1,213 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The total one-wave list with a prescribed connected count}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+Fix the incident direction, the positive wave number and the full
+complex far field for one plane wave in dimension at least two.
+Use the sound-soft condition, so the total field vanishes on the
+obstacle wall. Consider all matching nonempty
+compact solids equal to the closures of their interiors, with connected
+exterior and one-sided $C^{1,\mathrm{Dini}}$ walls. The argument also
+applies to closures of bounded open $C^2$ obstacles with connected
+exterior. For each inclusion-minimal match count the bounded connected
+components of the nonzero set of its exterior total field. Let $h$ be the
+largest of these chamber counts, $r$ the number of connected matches, and
+$L$ the size of the complete nonempty list.
+
+\begin{theorem}\label{th:total}
+If $r=0$, then $L\le 2^h$. If $r\ge1$, then
+\[
+                         L\le r\,2^{h-r+1}.
+\]
+\end{theorem}
+
+Relative to the ordinary binary bound $2^h$, the factor at $r\ge1$ is
+$r/2^{r-1}$. It first gives a strict improvement at $r=3$. At the
+endpoint $r=h+1$, the bound gives $L=r$.
+For example, with $h=10$ and six connected matches the upper bound
+falls from $1,024$ to $192$, including matches with arbitrarily many
+material components.
+
+Why might the connected count matter? A connected match leaves only
+$h+1-r$ possible individual additions. If every other match were built by
+adding pieces to a connected match, the bound would follow immediately.
+The difficulty is to count a disconnected match when none of its
+pieces works on its own. We do this by looking at which connected
+matches remain after a wall has been removed.
+
+\section*{Local counts}
+
+Use the complete local lists of \cite{profiles,all}. The filled union
+of a family is the complement of its unbounded common exterior.
+In a filled enclosure $Q\cup V$ a fixed assembly $Q$ is separated from
+the variable region $V$. Every match in the
+enclosure retains $Q$, and $Q$ alone fails to match. A singleton is a
+connected filling $P$ for which $Q\cup P$ matches. The local budget
+$h$ bounds the number of chambers in the interior of $V$ for every
+global minimum in the enclosure. We prove Theorem~\ref{th:total} for the
+number of all variable fillings and their singleton count $r$.
+At the root $Q$ is empty. Write $q=h-r$.
+
+The active-component code gives at most $2^h$ choices and $r\le h+1$
+\cite{cover,profiles}. For a particular singleton $P$, every
+other component of a filling having $P$ as a whole material component
+can be adjoined to $P$ separately by insertion. The degree
+bound of \cite{all} limits the number of such distinct additions to
+$h+1-r=q+1$. Thus at most $2^{q+1}$ fillings have $P$ as a component.
+
+Induct on $h$ simultaneously for all complete local lists. The binary
+bound handles $r=0,1$. Assume $r\ge2$, which implies $h\ge1$.
+
+\section*{A crossing in the complete list}
+
+At the crossing let $t\ge2$ be the number of distinct owner components,
+$m$ the number of owners that are themselves singleton choices, and
+$\ell=t-m$. Partition the complete list into these $t$ owner groups
+and the free group of fillings missing the point. Each filling owns at
+most one component there. Write $z=r-m$ for the number of free
+singletons and $e=1$ if the free group is nonempty, $e=0$ otherwise.
+When $e=1$ the free group is complete in its filled union. That enclosure
+misses a ball about the crossing, and the $2t$ crossing sectors give
+it budget at most $h-2t+1$ \cite{profiles}. Its budget minus its
+singleton count is at most
+\[
+                  q-\delta,\qquad \delta=2\ell+m-1\ge\ell .
+\]
+
+Suppose first that $z\ge1$, so the free group exists. The $m$
+singleton owners together contribute at most $m2^{q+1}$. By induction
+the free group contributes at most $2z\,2^{q-\delta}$.
+We claim that each of the $\ell$ remaining owner groups contributes
+at most $2z\,2^{q-\ell}$.
+
+Fix such an owner $P$ and write $R_P$ for its group's filled union,
+with $Q$ understood. Retain the $P$ owners and the free group.
+The remaining budget is at most $h-t+1$ \cite[Sec.~5]{square}.
+Indeed a generic two-plane through the crossing sees $t$ distinct
+sign sectors on the fluid side of $P$. All except possibly one
+have a material sign for some discarded wall. Their different signs
+locate $t-1$ distinct chambers outside the retained enclosure.
+In particular all $z$ free singletons survive this comparison. As in
+\cite{connected}, the connected outer collar of $P$ reaches the common
+exterior and separates $P$ from the rest of the material in $R_P$.
+We use the separated product for $P$ and that residual region.
+
+If none of the $z$ singleton rivals lies in $R_P$, compare them with
+the $P$ owners. While a rival protrudes, the frontier of this family's
+filled union has an exposed patch outside $R_P$. Otherwise its
+unbounded exterior would be both open and closed in the connected
+exterior of $R_P$. Such a patch is owned by a single rival, since
+distinct singleton choices cannot share a whole variable component.
+Taking the fluid child removes it while retaining all the owners.
+The $z$ strict decreases after the sector count leave budget at most
+$h-t+1-z=q-\ell+1$ in $R_P$. Freeze a minimal filling in the $P$
+carrier. The residual options agree with the full $P$ options by the
+product rule. They require material because $Q\cup P$ fails to match.
+The ordinary binary bound gives at most $2^{q-\ell+1}$ such choices,
+which is at most $2z\,2^{q-\ell}$.
+
+If a singleton rival lies in $R_P$, it lies wholly outside $P$.
+Indeed a singleton lying in $P$ would permit the empty residual
+choice, which could be combined with the full $P$ to give the match
+$Q\cup P$. The rival outside $P$ supplies an empty filling of the
+$P$ carrier. With this empty choice every residual filling of the
+owner group still gives a match with the original $Q$. It misses the
+crossing, and reinstating $P$ recovers the original owner. This
+injects the group into the complete free group, of size at most
+$2z\,2^{q-\delta}\le 2z\,2^{q-\ell}$. This proves the claim.
+
+Together the nonsingleton owner groups and the free group therefore
+cost at most
+\[
+        2z\,2^q\bigl(\ell 2^{-\ell}+2^{-\delta}\bigr)
+             \le 2z\,2^q ,
+\]
+since $\ell+1\le2^\ell$ for every integer $\ell\ge0$. Adding the
+singleton owners gives $(m+z)2^{q+1}=r2^{q+1}$.
+
+It remains to treat $z=0$, so $m=r$ and $t=r+\ell$.
+By the ordinary crossing comparison in \cite[Sec.~3]{profiles}, each
+owner group has at most $2^{h-t+1-e}$ choices. After charging $t-1$
+sectors, the presence of a free group allows one
+further charged decision. If the last owner decision stalls, the
+common replacement in the $P$ carrier preserves distinctness and
+opens the frontier. In particular the extra charge also applies to
+a singleton owner. With $e=0$ the total is at most
+\[
+             (r+\ell)2^{q-\ell+1}\le r2^{q+1},
+\]
+using $r+\ell\le r(1+\ell)\le r2^\ell$. With $e=1$ the extra charge
+reduces the owners' contribution to at most $r2^q$. The free group
+has zero singletons, so its ordinary binary count is at most
+$2^{q-\delta}\le r2^q$. This completes the crossing step.
+
+\section*{Separated carriers}
+
+In the absence of a crossing the enclosure consists of separated whole
+carriers. At least one requires material, since $Q$ alone fails.
+Two required carriers would preclude a singleton. Hence exactly one
+carrier, say $P$, requires material. Every singleton lies in $P$,
+and the whole $P$ is itself a singleton.
+
+Let $d$ count the distinct whole components occurring in the optional
+complement. Each can be added separately to the full $P$, so $d\le q+1$
+by the degree bound. There are at most $2^d$ complementary fillings.
+As in \cite{profiles,all}, the regional chamber budgets add, and the
+empty and $d$ individual complementary choices require at least $d$
+chambers there by the active code at cutoff one. Thus the required
+carrier has budget at most $h-d$.
+
+Nested contact gives every proper filling positive clearance from the
+frontier of $P$. The proper fillings exist because $r\ge2$. Their
+filled union is a strictly smaller enclosure, complete for those
+fillings, with budget at most $h-d-1$ and singleton count $r-1$.
+By induction it has at most $(r-1)2^{q-d+1}$ fillings. Restoring the
+full $P$ and accounting for the optional complement bounds the total by
+\[
+                2^d\bigl(1+(r-1)2^{q-d+1}\bigr)
+                      \le r2^{q+1}.
+\]
+This proves Theorem~\ref{th:total} at every budget.
+
+\paragraph{What the comparison permits.}
+
+The discrete comparison permits equality for a chain of $r$ nested
+singleton choices of budget $r-1$ together with $q+1$ independent
+optional labels. These choices have total budget $r+q$ and count
+$r2^{q+1}$. This calculation gives no lower bound for physical lists.
+
+The comparison also distinguishes total size from a component cutoff.
+For example, its separated and nested operations permit a full
+singleton carrier whose proper enclosure has two required regions,
+each with two nested singleton choices of budget one. The resulting
+comparison has $h=3$, $r=1$, and consists of the full carrier and
+four two-component fillings. Thus the formal operations alone do
+not give a bound of $r\sum_{i=0}^{s-1}\binom{q+1}{i}$ at every cutoff
+$s$, since this expression is only four at $s=2$.
+
+Lean verifies the global conclusion for both obstacle classes in
+\texttt{Wave.classical\_total} and \texttt{Wave.open\_total}.
+Both count obstacles admitting a classical solution with the prescribed
+uniform far-field expansion. The formal proof performs the induction
+on complete enclosures of actual matches. The version above that counts
+only the variable pieces with a frozen outside assembly $Q$ is a
+paper argument.
+
+\small
+\begin{thebibliography}{5}
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{cover} \emph{Counting candidates by their material components}.
+\bibitem{profiles} \emph{One comparison for every component cutoff}.
+\bibitem{all} \emph{Counting one-wave matches at every fixed component cutoff}.
+\bibitem{connected} \emph{Counting matches without a connected matching component}.
+\bibitem{square} \emph{A square bound for two-component obstacles}.
+\end{thebibliography}
+\end{document}
