@@ -317,4 +317,13 @@ roots = [
   "OneWaveThirdRay",
   "OneWaveInstallExact",
   "OneWaveFullArray",
+  "OneWaveDiskWindows",
+  "OneWaveProductWindows",
+  "OneWaveThirdTrace",
+  "OneWaveThirdIncident",
+  "OneWaveInstallData",
+  "OneWaveSquareGuard",
+  "OneWaveArrayFit",
+  "OneWaveWindowDomain",
+  "OneWaveThirdTarget",
 ]

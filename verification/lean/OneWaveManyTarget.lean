@@ -11,8 +11,9 @@ noncomputable section
 namespace OneWave.Many
 open DiskGeometry
 
-private def averageMode (β θ : ℝ) (x : ℂ) : ℂ :=
-  ⨍ t in Icc θ (θ+2*π), Density.modeOne β t * incidentPhase t x
+/-- The scalar Herglotz field of an angular density, averaged over one turn. -/
+def herglotzMean (θ : ℝ) (ρ : ℝ → ℂ) (x : ℂ) : ℂ :=
+  ⨍ t in Icc θ (θ+2*π), ρ t * incidentPhase t x
 
 private theorem phase_continuous (x : ℂ) : Continuous (fun t => incidentPhase t x) := by
   unfold incidentPhase
@@ -28,7 +29,7 @@ private theorem phase_shift (t : ℝ) (s x : ℂ) :
   push_cast
   ring
 
-private theorem average_value {R : ℝ} (θ : ℝ) (g : ℝ → ℂ) (hg : Continuous g)
+theorem average_value {R : ℝ} (θ : ℝ) (g : ℝ → ℂ) (hg : Continuous g)
     {x : ℂ} (hx : x ∈ closedBall (0:ℂ) R) :
     Regular.value (⨍ t in Icc θ (θ+2*π), g t • Observation.plane R 0 t) x =
       ⨍ t in Icc θ (θ+2*π), g t * incidentPhase t x := by
@@ -43,8 +44,8 @@ private theorem average_value {R : ℝ} (θ : ℝ) (g : ℝ → ℂ) (hg : Conti
     rw [map_smul,smul_eq_mul]
     exact congrArg _ (Observation.central_plane t hx)
 
-private theorem averageMode_decay (β θ : ℝ) {δ : ℝ} (hδ : 0 < δ) :
-    ∃ A : ℝ, ∀ x : ℂ, A < ‖x‖ → ‖averageMode β θ x‖ ≤ δ := by
+theorem modeOne_decay (β θ : ℝ) {δ : ℝ} (hδ : 0 < δ) :
+    ∃ A : ℝ, ∀ x : ℂ, A < ‖x‖ → ‖herglotzMean θ (Density.modeOne β) x‖ ≤ δ := by
   obtain ⟨K,hK,hdec⟩ := Hankel.common_decay
   let M := ‖1 + Complex.I*(β:ℂ)‖*K
   refine ⟨max 2 ((M/δ)^2),fun x hx => ?_⟩
@@ -59,7 +60,7 @@ private theorem averageMode_decay (β θ : ℝ) {δ : ℝ} (hδ : 0 < δ) :
   have hr := Reference.target_value_radial (Observation.plane_continuous ‖x‖ 0)
     (fun t z hz => Observation.central_plane t hz) β θ hxmem
   change Regular.value (Reference.target (Observation.plane ‖x‖ 0) β θ) x =
-    averageMode β θ x at he
+    herglotzMean θ (Density.modeOne β) x at he
   have hb : ‖RegularBessel.Jc 1 (‖x‖:ℝ)‖ ≤ K/sqrt ‖x‖ := by
     rw [← RegularBessel.Jc_ofReal,Complex.norm_real,Real.norm_eq_abs,← Hankel.regular 1 hx₀]
     exact (Complex.abs_re_le_norm _).trans (hdec _ hx₂.le).2
@@ -68,30 +69,33 @@ private theorem averageMode_decay (β θ : ℝ) {δ : ℝ} (hδ : 0 < δ) :
   exact (mul_le_mul_of_nonneg_left hb (norm_nonneg _)).trans
     ((by dsimp [M]; ring : ‖1+Complex.I*(β:ℂ)‖*(K/sqrt ‖x‖)=M/sqrt ‖x‖).le.trans hbound)
 
-private theorem separated_sum {q : ℕ} (s : Fin q → ℂ) (θ β : ℝ) (x : ℂ) :
+private theorem separated_sum {q : ℕ} (s : Fin q → ℂ) (θ : ℝ) (ρ : ℝ → ℂ) (hρ : Continuous ρ) (x : ℂ) :
     (⨍ t in Icc θ (θ+2*π),
-      (∑ j, Density.modeOne β t * incidentPhase t (-s j)) * incidentPhase t x) =
-      ∑ j, averageMode β θ (x-s j) := by
-  have he (t : ℝ) : (∑ j, Density.modeOne β t * incidentPhase t (-s j)) * incidentPhase t x =
-      ∑ j, Density.modeOne β t * incidentPhase t (x-s j) := by
+      (∑ j, ρ t * incidentPhase t (-s j)) * incidentPhase t x) =
+      ∑ j, herglotzMean θ ρ (x-s j) := by
+  have he (t : ℝ) : (∑ j, ρ t * incidentPhase t (-s j)) * incidentPhase t x =
+      ∑ j, ρ t * incidentPhase t (x-s j) := by
     simp_rw [Finset.sum_mul,mul_assoc,phase_shift]
-  simp_rw [he,averageMode,setAverage_eq]
+  simp_rw [he,herglotzMean,setAverage_eq]
   rw [integral_finset_sum,Finset.smul_sum]
-  exact fun i _ => ((Reference.mode_continuous β).mul (phase_continuous _)).integrableOn_Icc
+  exact fun i _ => (hρ.mul (phase_continuous _)).integrableOn_Icc
 
-/-- Translated first modes comprise one continuous angular density. On each receiving
-disk all terms from the other centers are uniformly small. -/
-theorem many_target (q : ℕ) (θ β : ℝ) {L : ℝ} (hL : 0 < L) (sep : ℝ)
-    {ε : ℝ} (pos : 0 < ε) :
+/-- Every regular input read from a decaying Herglotz field can be approximated
+uniformly on any finite number of arbitrarily separated windows by one density. -/
+theorem many_target_of_decay (q : ℕ) (θ : ℝ) {L : ℝ} (hL : 0 < L)
+    (ρ : ℝ → ℂ) (hρ : Continuous ρ) (p : Regular L)
+    (read : ∀ z ∈ closedBall (0:ℂ) L, Regular.value p z = herglotzMean θ ρ z)
+    (decay : ∀ δ > 0, ∃ A : ℝ, ∀ x : ℂ, A < ‖x‖ → ‖herglotzMean θ ρ x‖ ≤ δ)
+    (sep : ℝ) {ε : ℝ} (pos : 0 < ε) :
     ∃ (s : Fin q → ℂ) (B : ℝ) (density : ℝ → ℂ),
       0 < B ∧ (∀ i, ‖s i‖ + L < B) ∧ (∀ i j, i ≠ j → sep < dist (s i) (s j)) ∧
       Continuous density ∧ ∀ i z, z ∈ closedBall (0:ℂ) L →
         ‖Regular.value (⨍ t in Icc θ (θ+2*π), density t • Observation.plane B 0 t) (s i + z) -
-          Regular.value (Reference.target (Observation.plane L 0) β θ) z‖ ≤ ε := by
+          Regular.value p z‖ ≤ ε := by
   let δ := ε / ((q:ℝ)+1)
   have qpos : 0 < (q:ℝ)+1 := by positivity
   have hδ : 0 < δ := div_pos pos qpos
-  obtain ⟨A,hA⟩ := averageMode_decay β θ hδ
+  obtain ⟨A,hA⟩ := decay δ hδ
   let D := max 0 (max sep (A+L)) + 1
   have hD : 0 < D := by dsimp [D]; linarith only [le_max_left 0 (max sep (A+L))]
   have ds : sep < D := by
@@ -100,9 +104,9 @@ theorem many_target (q : ℕ) (θ β : ℝ) {L : ℝ} (hL : 0 < L) (sep : ℝ)
     dsimp [D]; linarith only [(le_max_right sep (A+L)).trans (le_max_right 0 _)]
   let s (i : Fin q) : ℂ := ((i.val:ℝ)*D : ℝ)
   let B := (q:ℝ)*D+L+1
-  let g (t : ℝ) := ∑ j, Density.modeOne β t * incidentPhase t (-s j)
+  let g (t : ℝ) := ∑ j, ρ t * incidentPhase t (-s j)
   have hg : Continuous g := continuous_finset_sum _ (fun j _ =>
-    (Reference.mode_continuous β).mul (phase_continuous _))
+    hρ.mul (phase_continuous _))
   have inB (i : Fin q) : ‖s i‖ + L < B := by
     have hi : (i.val:ℝ) ≤ q := by exact_mod_cast i.isLt.le
     dsimp only [s,B]
@@ -124,17 +128,15 @@ theorem many_target (q : ℕ) (θ β : ℝ) {L : ℝ} (hL : 0 < L) (sep : ℝ)
   have hnorm := mem_closedBall_zero_iff.mp hz
   have hx : s i+z ∈ closedBall (0:ℂ) B :=
     mem_closedBall_zero_iff.mpr ((norm_add_le ..).trans ((add_le_add_left hnorm _).trans (inB i).le))
-  have hi := average_value θ (Density.modeOne β) (Reference.mode_continuous β) hz
-  change Regular.value (Reference.target (Observation.plane L 0) β θ) z = averageMode β θ z at hi
-  rw [average_value θ g hg hx,hi,separated_sum s θ β]
-  let v (j : Fin q) := averageMode β θ (s i+z-s j)
-  have hself : v i = averageMode β θ z := by simp [v,add_sub_cancel_left]
+  rw [average_value θ g hg hx,read z hz,separated_sum s θ ρ hρ]
+  let v (j : Fin q) := herglotzMean θ ρ (s i+z-s j)
+  have hself : v i = herglotzMean θ ρ z := by simp [v,add_sub_cancel_left]
   have hrow (j : Fin q) (hne : j ≠ i) : ‖v j‖ ≤ δ := by
     apply hA
     have ht := dist_triangle (s i) (s i+z) (s j)
     rw [dist_eq_norm_sub (s i+z) (s j),dist_comm (s i) (s i+z),dist_self_add_left] at ht
     linarith only [ht,hnorm,da,spaced i j hne.symm]
-  change ‖(∑ j, v j)-averageMode β θ z‖ ≤ ε
+  change ‖(∑ j, v j)-herglotzMean θ ρ z‖ ≤ ε
   rw [← hself,← Finset.sum_erase_add _ v (Finset.mem_univ i),add_sub_cancel_right]
   calc
     _ ≤ ∑ j ∈ Finset.univ.erase i, δ :=
@@ -145,5 +147,18 @@ theorem many_target (q : ℕ) (θ β : ℝ) {L : ℝ} (hL : 0 < L) (sep : ℝ)
     _ ≤ ε := by
       have eq : ((q:ℝ)+1)*δ = ε := by dsimp [δ]; field_simp
       linarith only [eq,hδ]
+
+/-- Translated first modes comprise one continuous angular density. On each receiving
+disk all terms from the other centers are uniformly small. -/
+theorem many_target (q : ℕ) (θ β : ℝ) {L : ℝ} (hL : 0 < L) (sep : ℝ)
+    {ε : ℝ} (pos : 0 < ε) :
+    ∃ (s : Fin q → ℂ) (B : ℝ) (density : ℝ → ℂ),
+      0 < B ∧ (∀ i, ‖s i‖ + L < B) ∧ (∀ i j, i ≠ j → sep < dist (s i) (s j)) ∧
+      Continuous density ∧ ∀ i z, z ∈ closedBall (0:ℂ) L →
+        ‖Regular.value (⨍ t in Icc θ (θ+2*π), density t • Observation.plane B 0 t) (s i + z) -
+          Regular.value (Reference.target (Observation.plane L 0) β θ) z‖ ≤ ε := by
+  exact many_target_of_decay q θ hL (Density.modeOne β) (Reference.mode_continuous β) _
+    (fun _ hz => average_value θ _ (Reference.mode_continuous β) hz)
+    (fun _ => modeOne_decay β θ) sep pos
 
 end OneWave.Many
