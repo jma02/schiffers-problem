@@ -11,7 +11,7 @@ Send a single plane wave toward a sound-soft obstacle. Measure the amplitude and
 
 Fix the wavenumber $k>0$ and incident direction $d$. Write $L(F)$ for the number of obstacles producing the full complex pattern $F$. Consider bounded obstacles with $C^2$ walls and connected exterior. The solid itself may have several pieces. The finite-list proof also covers one-sided $C^{1,\mathrm{Dini}}$ walls.
 
-- **The counterexample** constructs a planar pattern with $L(F)\geq 2$. The field for the smaller obstacle already vanishes along a second, enclosing curve. Filling the gap up to that curve leaves the exterior field unchanged.
+- **The counterexample** starts with two nested planar obstacles. The field for the smaller obstacle already vanishes along a second, enclosing curve. Filling the gap up to that curve leaves the exterior field unchanged. With $q$ sites the [simultaneous construction](verification/lean/ProblemOneMany.lean) gives a nonzero pattern $F_q$ with $L(F_q)\geq 2^q$.
 - **The finite-list theorem** gives $L(F)<\infty$ for every attainable pattern in every dimension $n\geq 2$, with no common size bound. One candidate must have at least $\lceil\log_2 L(F)\rceil$ bounded chambers in its field.
 
 The [extra-wall theorem](verification/lean/ProblemOne.lean) connects the proofs. Start at a point in the gap where the field is nonzero. Every path to infinity crosses the outer zero curve, so the point lies in a bounded chamber. The [exact-count draft](counterexample/one_wave_exact_count.tex) uses $q$ independent choices of wall to produce exactly $2^q$ candidates for any positive integer $q$.
@@ -26,7 +26,9 @@ For planar experiments, see the [enclosure](finite-list/one_wave_enclosure.tex),
 
 ## Machine-checked statements
 
-The [combined theorem](verification/lean/SchifferResults.lean) gives a direct answer for the plane. For every prescribed $k>0$ and unit $d$, the far-field map is **finite-to-one and fails to be injective**. The observation is a function on the unit circle. The map is defined on obstacles admitting the specified classical scattering solution. Lean constructs both solutions in the ambiguous pair and proves forward uniqueness. A general existence theorem for every possible obstacle is outside this formalization.
+For every prescribed planar wave, the far-field map has [finite fibers](verification/lean/SchifferResults.lean) of [unbounded size](verification/lean/ProblemOneMany.lean). The observation is a function on the unit circle. Fixing $k$ and $d$, each pattern has a finite list, but no single integer bounds all the lists. For example, at ten sites one pattern has at least 1,024 matches. The pattern can change with the number of sites.
+
+The map is defined on obstacles admitting the specified classical scattering solution. Lean constructs one field that works for every subset of sites and proves forward uniqueness. A general existence theorem for every possible obstacle is outside this formalization. See the [verification record for many sites](scratchpad/unconditional-round/355-many-sites.md).
 
 ## Working with the papers
 

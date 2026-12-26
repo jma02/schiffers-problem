@@ -13,6 +13,8 @@ obstacle from its far-field patterns?
 
 ## A proposed counterexample for one prescribed wave
 
+**Arbitrarily many simultaneous choices.** For every prescribed planar incidence, each far field has a finite list, and the sizes of these lists are unbounded. The [Lean theorem](../verification/lean/ProblemOneMany.lean) constructs a common total field and a family ordered exactly like the subsets of $q$ sites. The [verification record](unconditional-round/355-many-sites.md) separates this lower bound from the additional argument required for an exhaustive count.
+
 **Start with the [six-page proof for one pair](../one_wave_pair.pdf) or its [LaTeX source](../one_wave_pair.tex).** The [illustrated walkthrough](../counterexample/one_wave_walkthrough.pdf) has space for notes in its [editable source](../counterexample/one_wave_walkthrough.tex). The new drafts give an exact construction for the sound-soft class in the problem setup. The exterior is connected. The material can have several pieces. Already two pieces per obstacle suffice. The drafts have undergone internal mathematical checks. The full proof awaits expert review.
 
 Fix any dimension \(N\ge2\), wavenumber \(k>0\), real direction \(d\) and integer \(q\ge1\). The construction gives a pattern for which the **entire** list consists of the \(2^q\) choices

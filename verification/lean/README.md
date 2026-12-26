@@ -5,6 +5,7 @@
 | Question | Lean statement |
 |---|---|
 | Does one wave always determine the obstacle? | [`Schiffer.problem_one`](ProblemOne.lean) gives two distinct bounded open $C^2$ obstacles with the same nonzero full complex observation for every prescribed incident wave in the plane. |
+| Is there a uniform list bound for a fixed incident wave? | [`Schiffer.problem_one_many`](ProblemOneMany.lean) gives $2^q$ matching open obstacles for every $q\ge1$ in the plane. [`Schiffer.Incidence.unbounded_fibers`](ProblemOneMany.lean) proves unboundedness for the map to functions on the circle. |
 | How many obstacles can there be? | [`Schiffer.Wave.classical_list`](FiniteClassical.lean) gives Theorem 1 of the finite-list paper, including both chamber bounds, for one-sided $C^{1,\mathrm{Dini}}$ graph walls in all dimensions $N\ge 2$. |
 | What links the two proofs? | [`OneWave.Open.extra_wall`](ProblemOne.lean) locates the outer zero curve in the smaller obstacle's fluid and a bounded nonzero chamber between the two central walls. |
 | What can a second wave determine? | [`Schiffer.Wave.open_two_waves` and `open_adaptive`](WaveOpenObstacle.lean) put the finite exception set and the arbitrarily small change of direction in the original open-obstacle class. |
@@ -147,6 +148,7 @@ To inspect the statements directly, a Lean buffer in this project can contain
 
 ```lean
 import ProblemOne
+import ProblemOneMany
 import FiniteComponentOpen
 import FiniteFrequencyWindows
 import FiniteReferenceCover
@@ -155,6 +157,8 @@ import FiniteProfileOptimum
 import FiniteSpectralPacking
 
 #check Schiffer.problem_one
+#check Schiffer.problem_one_many
+#check Schiffer.Incidence.unbounded_fibers
 #check Schiffer.Wave.classical_list
 #check Schiffer.Wave.open_covered_counts
 #check Schiffer.Frequency.simultaneous_centers
