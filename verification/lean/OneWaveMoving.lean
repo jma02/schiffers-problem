@@ -132,17 +132,18 @@ theorem local_equation [CompleteSpace P] (m : Continuation r a H u v₀)
     (hwalls : WallsWithFlux (𝓝 v₀) radius a b r.outer L (fun v z => (u v z / z).re) u) :
     ∃ (F : Coefficients × P → Residual) (dF : Coefficients × P →L[ℝ] Residual),
       HasStrictFDerivAt F dF v₀ ∧ F v₀ = 0 ∧ TraceFormula dF H r.inner a b ∧
-      ∀ᶠ v in 𝓝 v₀, LocalLevels L radius (lo r) (hi r) (u v) (F v) := by
+      ∃ K W, Sandwich (𝓝 v₀) a K ∧ Sandwich (𝓝 v₀) b W ∧
+        ∀ᶠ v in 𝓝 v₀, LocalLevelsAt L radius (lo r) (hi r) (u v) (F v) (K v) (W v) := by
   obtain ⟨K,W,χ,hK,hW,hr,h⟩ := hwalls
   obtain ⟨X,hx₀,hx,tx⟩ := m.trace ha (hab.trans hb) hK
   obtain ⟨Y,hy₀,hy,ty⟩ := n.trace (ha.trans hab) hb hW
   obtain ⟨F,dF,hf,hz,form,read⟩ := make_residual m n hx hy hx₀ hy₀
-  refine ⟨F,dF,hf,hz,form,?_⟩
+  refine ⟨F,dF,hf,hz,form,K,W,hK,hW,?_⟩
   filter_upwards [h,tx,ty] with v hv hxv hyv
   obtain ⟨nest,core,bound,h₁,h₂,C₁,C₂,ne⟩ := hv
   have tk := hxv nest.inner nest.origin (nest.strict.1.trans bound) (fun z hz => (h₁ z hz).1)
   have tw := hyv nest.outer (nest.inside (interior_subset nest.origin)) bound (fun z hz => (h₂ z hz).1)
-  exact ⟨K v,W v,_,_,χ,nest,core,tk,tw,read v,hr,C₁,C₂,ne⟩
+  exact ⟨_,_,χ,nest,core,tk,tw,read v,hr,C₁,C₂,ne⟩
 
 /-- The reference is the first angular mode of a real radial solution.
 Only fixed-radius continuation data, the radial ODE, and interior
@@ -157,7 +158,9 @@ theorem from_reference [CompleteSpace P] (m : Continuation r a H u v₀)
     (hC : C2ZeroOn (𝓝 v₀) (Flux.band a b) (fun v z => u v z-Flux.radialMode (Flux.firstMode Z) z)) :
     ∃ (F : Coefficients × P → Residual) (dF : Coefficients × P →L[ℝ] Residual),
       HasStrictFDerivAt F dF v₀ ∧ F v₀ = 0 ∧ TraceFormula dF H r.inner a b ∧
-      ∀ᶠ v in 𝓝 v₀, LocalLevels L radius (lo r) (hi r) (u v) (F v) :=
-  local_equation m n hinner hab hb (nested_flux hr hra hab hb hL hZ hode hZa hZb hda hdb hu hC)
+      ∀ᶠ v in 𝓝 v₀, LocalLevels L radius (lo r) (hi r) (u v) (F v) := by
+  obtain ⟨F,dF,hf,hz,form,K,W,_,_,lev⟩ := local_equation m n hinner hab hb
+    (nested_flux hr hra hab hb hL hZ hode hZa hZb hda hdb hu hC)
+  exact ⟨F,dF,hf,hz,form,lev.mono fun v hv => ⟨K v,W v,hv⟩⟩
 
 end OneWave.Graph

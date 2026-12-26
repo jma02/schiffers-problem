@@ -3,6 +3,8 @@ import OneWaveReference
 import OneWaveContinuationRegular
 import OneWaveHankelSeparation
 import OneWaveRegularInterior
+import OneWaveConsecutive
+import OneWaveShellStable
 
 /-! # The two moving walls before choosing the remote array
 
@@ -23,13 +25,16 @@ walls, before the incoming wave has been identified with a physical array. -/
 def ZeroPair (h L : ℝ) (v : Coefficients × Regular L) : Prop :=
   ∃ K W : Set ℂ, Nested L K W ∧ closedBall 0 h ⊆ interior K ∧
     (∀ z ∈ frontier K, total h L v z = 0) ∧
-    (∀ z ∈ frontier W, total h L v z = 0)
+    (∀ z ∈ frontier W, total h L v z = 0) ∧ K ⊆ closedBall 0 1 ∧
+    (∀ z ∈ wallGap K W, total h L v z ≠ 0)
 
 theorem zeroPair_of_levels {L h : ℝ} (E : Emitter h)
     {t R : ℝ≥0} (ht : 0 < t) (hL : (R:ℝ) ≤ L)
-    {v : Coefficients × Regular L} (lev : LocalLevels L h t R (total h L v) 0) :
-    ZeroPair h L v := by
-  obtain ⟨K,W,A,B,χ,nest,core,ta,tb,read,reg,h₁,h₂,hne⟩ := lev
+    {v : Coefficients × Regular L} {K W : Set ℂ}
+    (lev : LocalLevelsAt L h t R (total h L v) 0 K W) :
+    Nested L K W ∧ closedBall 0 h ⊆ interior K ∧
+    (∀ z ∈ frontier K, total h L v z = 0) ∧ (∀ z ∈ frontier W, total h L v z = 0) := by
+  obtain ⟨A,B,χ,nest,core,ta,tb,read,reg,h₁,h₂,hne⟩ := lev
   have pde (z : ℂ) (hz : z ∈ closure (wallGap K W)) :
       ContDiffAt ℝ 2 (total h L v) z ∧ laplacian (total h L v) z = -total h L v z := by
     have hzW := closure_minimal (show wallGap K W ⊆ W from fun _ h => interior_subset h.1)
@@ -46,7 +51,7 @@ theorem zeroPair_of_levels {L h : ℝ} (E : Emitter h)
     abel
   have ha : NegativeZero t A := fun n => (read.inner n).symm
   have hb : NegativeZero t B := fun n => (read.outer n).symm
-  exact ⟨K,W,nest,core,both_zero nest ta tb ht ha hb read.mean.symm
+  exact ⟨nest,core,both_zero nest ta tb ht ha hb read.mean.symm
     (fun z hz => (pde z hz).1) (fun z hz => (pde z (subset_closure hz)).2) reg h₁ h₂ hne⟩
 
 theorem total_analytic {L h : ℝ} (E : Emitter h) (v : Coefficients × Regular L) :
@@ -72,7 +77,10 @@ theorem site_equations (emit : ∀ h, 0 < h → h ≤ 1 → Emitter h) (θ : ℝ
       HasStrictFDerivAt F dF (c,target (plane L 0) β θ) ∧ F (c,target (plane L 0) β θ) = 0 ∧
       (∀ y, ∃ u, dF (u,0) = y) ∧
       ∀ᶠ v in 𝓝 (c,target (plane L 0) β θ), F v = 0 → ZeroPair h L v := by
-  obtain ⟨a,⟨ha,ha',_,hZa,hda,b,hb,hab,hZb,hdb⟩,sep⟩ := (roots.and separation).exists
+  have tiny : ∀ᶠ a : ℝ in 𝓝[>] 0, a < 1/2 :=
+    (eventually_lt_nhds (by norm_num : (0:ℝ) < 1/2)).filter_mono nhdsWithin_le_nhds
+  obtain ⟨a,⟨ha,ha',_,_,hZa,hda,_,b,hb,_,hab,hZb,hdb,hpos,sep⟩,ha₁⟩ :=
+    (roots_consecutive_separated.and tiny).exists
   let β := -(realH 1 a).re/(realH 1 a).im
   let Z := profile (realH 1) β
   let r := annulus ha hab
@@ -126,15 +134,22 @@ theorem site_equations (emit : ∀ h, 0 < h → h ≤ 1 → Emitter h) (θ : ℝ
         exact congrArg (total r.inner L v x - ·) (central_identity hh β θ hx))
     rw [← (hEq.iteratedFDeriv ℝ i).self_of_nhds]
     exact hv z hz i hi
-  obtain ⟨F,dF,hf,hz,form,levels⟩ := Graph.from_reference
+  have analytic (v) := (total_analytic E v).mono hg
+  have walls := nested_flux hh hi hab hb' hR.le hZ hode hZa hZb hda hdb analytic hconv
+  obtain ⟨F,dF,hf,hz,form,K,W,hK,hW,levels⟩ := Graph.local_equation
     (data a ha (by simp) hZa hda).continuation (data b hp (by simp) hZb hdb).continuation
-    hi hh hi hab hb' hR.le hZ hode hZa hZb hda hdb (fun v => (total_analytic E v).mono hg) hconv
+    hi hab hb' walls
+  have clear := eventually_nonzero_wallGap (L := L) ha hab hZ hpos hda hdb analytic hconv hK hW
   have surj := partial_surjective_of_mode_inputs (form.partialFormula hh ha hp)
-    hh ha hab (fun n _ ht => nonzero n ht) (sep b hb)
+    hh ha hab (fun n _ ht => nonzero n ht) sep
     (normalized_limit hh ha) (normalized_limit hh hp) (β:=β) hZa
   refine ⟨L,r.inner,β,firstOutgoing H r.inner β,F,dF,hL,hh,hh',hf,hz,surj,?_⟩
-  filter_upwards [levels] with v hv he
+  filter_upwards [levels,clear,hK (1/2) (by norm_num)] with v hv hzv hk he
   rw [he] at hv
-  exact zeroPair_of_levels E (t:=Graph.lo r) r.positive (R:=Graph.hi r) hR.le hv
+  obtain ⟨nest,core,zk,zw⟩ := zeroPair_of_levels E (t:=Graph.lo r) r.positive (R:=Graph.hi r)
+    hR.le hv
+  exact ⟨K v,W v,nest,core,zk,zw,hk.2.trans
+    ((ball_subset_ball (show a+1/2 ≤ 1 by linarith only [ha₁])).trans ball_subset_closedBall),
+    hzv nest zk zw⟩
 
 end OneWave.Observation

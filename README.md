@@ -16,6 +16,8 @@ Fix the wavenumber $k>0$ and incident direction $d$. Write $L(F)$ for the number
 
 The [extra-wall theorem](verification/lean/ProblemOne.lean) connects the proofs. Start at a point in the gap where the field is nonzero. Every path to infinity crosses the outer zero curve, so the point lies in a bounded chamber. The [exact-count draft](counterexample/one_wave_exact_count.tex) uses $q$ independent choices of wall to produce exactly $2^q$ candidates for any positive integer $q$.
 
+**Which matches have been classified?** The [three-page walkthrough](counterexample/one_wave_containment.tex) and [Lean theorem](verification/lean/ProblemOneMany.lean) show that exactly $2^j$ matches fit inside a constructed obstacle with $j$ sites enlarged. Any additional match must extend outside the largest constructed choice. Filling a site removes exactly one bounded chamber. The [verification record](scratchpad/unconditional-round/356-contained-matches.md) gives the remaining condition for the full count.
+
 Once the first pattern is known, all but finitely many second directions distinguish its entire list. The exceptional directions can depend on that pattern. The general problem for **two directions fixed in advance** remains open here.
 
 **How big can the entire list be?** Let $h$ be the largest bounded chamber count among the inclusion-minimal matches, and $r$ the number of connected matches. If $r>0$, the [total count](finite-list/connected_total.tex) gives $L\le r2^{h+1-r}$. For $h=10$ and $r=6$ this gives 192 in place of 1,024. The [near-equality theorem](finite-list/connected_equality.tex) leaves just five possible totals above 176. [Lean proves both bounds](verification/lean/FinitePhysicalTotal.lean) for both wall classes.

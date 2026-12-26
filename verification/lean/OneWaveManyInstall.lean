@@ -1,4 +1,5 @@
 import OneWaveManyOpen
+import OneWaveShellConnected
 import OneWaveSite
 import OneWaveEmission
 
@@ -33,10 +34,9 @@ theorem many_install_order {q : ℕ} (hq : 0 < q) (θ : ℝ) {L h B : ℝ}
     (aux : ∀ d ∈ S.val, ∀ z, dist z d.center = d.radius →
       incidentPhase θ z + ((∑ j, (fun x => control h (C j) (x-s j))) z + u z) = 0)
     (k : ℝ) (hk : 0 < k) :
-    ∃ (F : ℂ → ℂ) (U : Set (Fin q) ↪o Set ℂ),
-      ∀ t, U t ∈ (Scale.wave (experiment θ F) k hk).openList := by
+    ∃ F, CompleteBelow (Scale.wave (experiment θ F) k hk) q := by
   classical
-  choose K W nested core zeroK zeroW using pairs
+  choose K W nested core zeroK zeroW small nonzero using pairs
   let A (i : Fin q) := shift (s i) (K i)
   let T (i : Fin q) := shift (s i) (W i)
   let D := (⋃ i, A i) ∪ disksOf S
@@ -72,7 +72,33 @@ theorem many_install_order {q : ℕ} (hq : 0 < q) (θ : ℝ) {L h B : ℝ}
     exact Or.inl (mem_iUnion.mpr ⟨i,show x - s i ∈ K i from interior_subset (core i (relative_mem hx))⟩)
   have full : Emitted D w :=
     (Emitted.sum (s:=Finset.univ) (fun i _ => emission i) hc).add (scat.restrict subset_union_right) hc
-  apply many_open_common_order hq θ S A T inner outer incl bound apart w full _ aux k hk
+  let f (i : Fin q) := (IsometryEquiv.subRight (s i)).toHomeomorph
+  have shiftGap (i : Fin q) : wallGap (A i) (T i) = (f i) ⁻¹' wallGap (K i) (W i) := by
+    change interior ((f i) ⁻¹' W i) \ ((f i) ⁻¹' K i) = _
+    rw [← (f i).preimage_interior]
+    rfl
+  have interiorIncl (i : Fin q) : A i ⊆ interior (T i) := by
+    change (f i) ⁻¹' K i ⊆ interior ((f i) ⁻¹' W i)
+    rw [← (f i).preimage_interior]
+    exact preimage_mono (nested i).inside
+  have narrow (i : Fin q) : A i ⊆ closedBall (s i) 1 := by
+    intro x hx
+    rw [mem_closedBall,dist_eq_norm]
+    exact mem_closedBall_zero_iff.mp (small i hx)
+  have conn (i : Fin q) : IsPreconnected (wallGap (A i) (T i)) := by
+    rw [shiftGap]
+    exact (f i).isPreconnected_preimage.mpr (nested i).gap_preconnected
+  have global (i : Fin q) (z : ℂ) (hz : z - s i ∈ closedBall (0:ℂ) L) :
+      (incidentPhase θ + w) z = total h L (C i,v i) (z - s i) := by
+    simpa only [Pi.add_apply,w,scatter,add_sub_cancel] using (central i _ hz).symm
+  have clear (i : Fin q) (z : ℂ) (hz : z ∈ wallGap (A i) (T i)) :
+      (incidentPhase θ + w) z ≠ 0 := by
+    rw [shiftGap] at hz
+    have h : z-s i ∈ wallGap (K i) (W i) := hz
+    rw [global i z ((nested i).bound (interior_subset h.1))]
+    exact nonzero i _ h
+  apply many_open_common_order hq θ S A T inner outer incl bound apart s interiorIncl narrow conn
+    w full _ clear aux k hk
   intro i z hz
   have htot : z - s i ∈ closedBall (0:ℂ) L ∧ total h L (C i,v i) (z - s i) = 0 := by
     rcases hz with ha|ht
@@ -81,7 +107,6 @@ theorem many_install_order {q : ℕ} (hq : 0 < q) (θ : ℝ) {L h B : ℝ}
         zeroK i _ h⟩
     · have h := mem_frontier_shift.mp ht
       exact ⟨(nested i).bound ((nested i).outer.compact.isClosed.frontier_subset h),zeroW i _ h⟩
-  have he := (central i _ htot.1).symm.trans htot.2
-  simpa only [add_sub_cancel] using he
+  exact (global i z htot.1).trans htot.2
 
 end OneWave.Many

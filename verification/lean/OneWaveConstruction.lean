@@ -22,7 +22,7 @@ theorem pair_of_sources {M : Single} (m : Isolated M) (emit : ∀ h, 0 < h → h
     (mode_continuous β) (target:=target (plane L 0) β θ) rfl
   obtain ⟨i,x,good,eq⟩ := Realization.exact_finite_configuration family hf hz hs
     (show {v | F v = 0 → ZeroPair h L v} ∈ 𝓝 (c,target (plane L 0) β θ) from localZero)
-  obtain ⟨K,W,nest,core,hK,hW⟩ := good eq
+  obtain ⟨K,W,nest,core,hK,hW,_,_⟩ := good eq
   exact ⟨L,i.configuration,K,W,nest,i.matching (sources m hL.le hh hsmall E θ) x nest core hK hW⟩
 
 end OneWave.Observation

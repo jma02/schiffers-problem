@@ -95,8 +95,7 @@ set_option maxHeartbeats 1200000 in
 partial derivative and the size of its permitted perturbation are fixed
 before the separation, the target density or the disks are chosen. -/
 theorem coupled_order (q : ℕ) (hq : 0 < q) (θ k : ℝ) (hk : 0 < k) :
-    ∃ (F : ℂ → ℂ) (U : Set (Fin q) ↪o Set ℂ),
-      ∀ t, U t ∈ (Scale.wave (experiment θ F) k hk).openList := by
+    ∃ F, CompleteBelow (Scale.wave (experiment θ F) k hk) q := by
   obtain ⟨M,m⟩ := single_of_series all_series_radiate
   obtain ⟨L,h,β,c,F,dF,hL,hh,hsmall,hf,hz,hs,localZero⟩ :=
     site_equations all_series_radiate.central θ

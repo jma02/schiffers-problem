@@ -1,0 +1,238 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[hidelinks]{hyperref}
+\definecolor{sea}{RGB}{14,102,104}
+\definecolor{rust}{RGB}{153,66,28}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\List}{\mathcal L}
+\newcommand{\bd}{\partial}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\iu}{\mathrm i}
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{\color{sea}#1}\quad}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries How many matches fit inside one obstacle?}\\[6pt]
+{\small A companion to the planar one-wave construction}
+\end{center}
+
+Fix \(k>0\) and \(d\in S^1\). Illuminate a sound-soft obstacle \(D\)
+with \(\exp(\iu k d\cdot x)\). The total field solves
+\((\Delta+k^2)u=0\) in \(E_D=\R^2\setminus\cl D\), vanishes on
+\(\bd D\), and has an outgoing scattered part. We observe the complex
+coefficient \(F(\hat x)\) of \(r^{-1/2}\exp(\iu kr)\) in that scattered
+part for every \(\hat x\in S^1\).
+
+Let \(\List(F)\) contain \emph{all} nonempty bounded open obstacles with
+one-sided \(C^2\) boundary, connected exterior and this observation.
+The material may have several components. A \emph{chamber} of \(D\)
+is a bounded connected component of
+\(\{x\in E_D:u(x)\ne0\}\). Write \(b(D)\) for their number.
+
+\begin{theorem}\label{main}
+For every positive integer \(q\) there are a nonzero pattern \(F\), one
+field \(u\) and obstacles \(D_T\in\List(F)\) indexed by the subsets
+of \(I=\{1,\ldots,q\}\). All have analytic walls. The restriction of \(u\)
+to each exterior is its total field. The inclusions satisfy
+\(D_S\subseteq D_T\) exactly when \(S\subseteq T\). Moreover,
+\[
+ \boxed{\quad \{D\in\List(F):D\subseteq D_T\}
+                 = \{D_S:S\subseteq T\}.\quad}
+\]
+Thus precisely \(2^{|T|}\) matches fit inside \(D_T\). The chambers obey
+\[
+                 b(D_T)=b(D_I)+q-|T|.
+\]
+If \(b(D_I)=0\), the full list consists of these \(2^q\) obstacles.
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \i/\j/\name in {0/0/{\varnothing},1/0/{\{1\}},0/1/{\{2\}},1/1/{\{1,2\}}}{
+  \pgfmathsetmacro{\xx}{3.2*(\i-\j)}
+  \pgfmathsetmacro{\yy}{1.55*(\i+\j)}
+  \begin{scope}[shift={(\xx,\yy)}]
+    \foreach \x/\f in {-0.41/\i,0.41/\j}{
+      \draw[sea!65,dashed] (\x,0) circle (.33);
+      \ifnum\f=1
+        \filldraw[draw=sea,fill=sea!75] (\x,0) circle (.33);
+      \else
+        \fill[sea] (\x,0) circle (.135);
+      \fi
+    }
+    \node[below=8pt] at (0,0) {\(D_{\name}\)};
+  \end{scope}
+}
+\foreach \s in {-1,1}{
+  \draw[-{Stealth},thick,gray] (\s*.95,.23) -- (\s*2.3,1.23);
+  \draw[-{Stealth},thick,gray] (\s*2.22,1.90) -- (\s*1.0,2.88);
+}
+\end{tikzpicture}
+
+\small With two sites exactly four matches fit in \(D_{\{1,2\}}\).
+Each arrow fills one shell.\\
+Dashed circles indicate available outer walls. The common distant disks are omitted.
+\end{center}
+
+Any further match must extend outside \(D_I\). The finite-list theorem
+gives \(2^q\le|\List(F)|<\infty\). The pattern can change as \(q\) grows.
+
+\topic{For example.}
+At three sites, take \(T=\{1,3\}\). The four matches inside \(D_T\)
+are \(D_\varnothing\), \(D_{\{1\}}\), \(D_{\{3\}}\) and \(D_{\{1,3\}}\). There is no
+room for a fifth obstacle of a different shape, even if its boundary
+touches the existing walls.
+
+\topic{Verification.}
+The Lean theorem \texttt{Schiffer.problem\_one\_below} proves the
+statement above from the classical scattering equations. The separate
+exact-count argument seeks to arrange \(b(D_I)=0\).
+
+\newpage
+\section*{Where the binary choices come from}
+
+\noindent The input is the simultaneous construction in Sections 2--4 of
+\emph{One incident plane wave and many sound-soft obstacles in the plane}.
+Here are the features we need and how to arrange the extra condition
+on the shells.
+
+\topic{Two walls at one site.}
+First take \(k=1\). The reference total field in polar coordinates is
+\[
+  Z(r)e^{\iu\theta},\qquad Z(r)=J_1(r)+\beta Y_1(r),\qquad \beta>0.
+\]
+Choose the first two positive zeros \(a,b\) in increasing order.
+They are simple by the radial ODE. We can take \(a<1/2\), since
+\(J_1(r)\sim r/2\) and \(Y_1(r)\sim-2/(\pi r)\) at zero. On the first
+interval where \(J_1>0\), the ratio \(Y_1/J_1\) is strictly increasing
+by its Wronskian. In particular \(Z\) is nonzero throughout \((a,b)\).
+
+The local equations allow a small change in the incoming wave while
+moving both circles to analytic strictly convex walls, the boundaries
+of \(K\Subset W\). The resulting total field vanishes on both. Require
+also \(\cl K\subset B_1\). The open shell \(W\setminus\cl K\) stays
+zero-free. Indeed, in collars of \(a\) and \(b\) the radial derivative
+of \(\operatorname{Re}(e^{-\iu\theta}u)\) has constant nonzero sign in
+each collar by \(C^1\) closeness. On each ray the selected wall already
+uses its unique real zero there. Between the collars, \(|Z|\) has a
+positive minimum. The shell is connected because each ray from the
+common center cuts it in an interval with continuously varying endpoints.
+
+\topic{One field at all sites.}
+Let \(c_i\) be the outgoing coefficients at site \(i\) and \(p_i\) its
+regular incoming field. Write \(G(c_i,p_i)=0\) for the two-wall equations.
+The derivative in the coefficients is onto at the reference solution.
+For \(q\) copies, the implicit equation remains solvable when
+\[
+  p=p^{\rm bg}+(T_{\rm direct}+T_{\rm array})c
+\]
+and the background is close to the repeated reference input and the
+two operator norms are small. First separate the sites to make the
+direct interaction small. The sum of translated reference illuminations
+then approximates each local target because the other summands decay.
+The distant disks are chosen together to approximate this sum under
+one incident plane wave and to make their return operator small.
+Thus the two errors control the input to the local equations.
+The simultaneous solve gives exact zeros on the selected walls and
+the scattered field cancels the incoming wave on every disk.
+
+\topic{Filling a shell.}
+After dilation to wave number \(k\), let \(A\) be the union of the
+fixed disks. Each disk and each \(K_i\) fits in a disk of radius \(1/k\).
+The closed fixed disks and the \(\cl W_i\) are pairwise disjoint. Put
+\[
+ D_T=A\cup\bigcup_{i\in T} W_i\cup\bigcup_{i\notin T}K_i,
+ \qquad H_i=W_i\setminus\cl K_i .
+\]
+Filling \(H_i\) leaves the field in the remaining fluid unchanged.
+A point of \(H_i\) belongs to \(D_T\) exactly when \(i\in T\). This
+proves the inclusion equivalence. A zero far field would force the
+incident plane wave itself to vanish on a wall, which is impossible.
+
+\newpage
+\section*{Why the list inside the largest choice is exact}
+
+Let \(D\in\List(F)\) satisfy \(D\subseteq D_I\), and let \(v\) be its
+field. Far-field equality first gives \(u=v\) outside a large ball by
+Rellich's lemma. Unique continuation gives equality on the connected
+exterior \(E_{D_I}\). The shape and number of components of \(D\) are
+otherwise unrestricted.
+
+\topic{A rival cannot cut a shell.}
+Fix \(i\). If \(\bd W_i\subseteq\cl D\), then \(W_i\subseteq\cl D\).
+Indeed any point of \(W_i\) in \(E_D\) could be joined to infinity
+inside \(E_D\), necessarily crossing \(\bd W_i\). In the other case,
+choose \(x\in\bd W_i\setminus\cl D\). A small ball around \(x\) misses
+both \(\cl D\) and \(\cl{D_\varnothing}\). The fields are analytic there
+and already agree on its open part in \(E_{D_I}\). Thus they agree in
+the ball, which meets \(H_i\).
+
+Continue this equality on the component of \(H_i\cap E_D\) reached
+from the ball. Any boundary point of that component inside \(H_i\)
+would belong to \(\bd D\), so continuity would give \(u=v=0\) there.
+The shell is zero-free and connected. Consequently the whole shell
+lies in \(E_D\).
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+  \fill[sea!8] (0,0) circle(1.42);
+  \draw[sea,line width=1pt] (0,0) circle(1.42);
+  \filldraw[sea!80!black] (-.15,.06) ellipse (.49 and .42);
+  \node[white] at (-.15,.06) {\(K_i\)};
+  \node[sea] at (0,-.88) {\(H_i\)};
+  \draw[rust,dashed,thick] (1.42,0) circle(.63);
+  \fill[rust] (1.42,0) circle (1.8pt);
+  \node[rust,below right] at (1.42,0) {\(x\)};
+  \draw[->,thick,sea] (2.57,.15) .. controls (1.87,.38) and (1.21,.18) .. (.78,.16);
+  \node[anchor=west,sea] at (2.68,.29) {Agreement from the exterior};
+  \node[anchor=west,rust] at (2.68,-.25) {A ball missing both solids};
+  \draw[rust] (2.59,-.25) -- (2.0,-.25);
+  \node[anchor=east] at (-1.6,.34) {\(\bd W_i\)};
+  \draw[gray] (-1.55,.34) -- (-1.37,.34);
+\end{tikzpicture}
+
+\small If the rival misses \(x\), the ball carries equality into the entire shell.
+\end{center}
+
+\topic{The residual pieces are too narrow.}
+Set \(S=\{i:\cl W_i\subseteq\cl D\}\). The alternatives just proved
+give \(D\subseteq D_S\), since \(D\) is open and
+\(D_S=\operatorname{int}\cl{D_S}\).
+Any missing material \(D_S\setminus\cl D\) lies in the separated
+closed cores and fixed disks. If \(D\ne D_S\), this open gap is nonempty
+by \(D=\operatorname{int}\cl D\). On its boundary \(v\) vanishes.
+At points in \(E_D\) this follows by equality with \(u\) from
+\(E_{D_S}\), and elsewhere it is the boundary condition on \(D\).
+
+On a nonempty component \(V\) of the gap choose a nonzero real
+quadrature \(f\) of \(v\), possible by unique continuation. Then
+\(f\in H^1_0(V)\). Indeed its two signed truncations above height
+\(\varepsilon>0\) have compact support in \(V\) by continuity and the
+zero trace. Their difference tends to \(f\) in \(H^1\) by local
+boundary regularity and truncation. The connected set \(V\) fits in
+one of the disks of radius \(1/k\). Extend by zero into the enclosing
+strip of width \(2/k\). The one-dimensional Dirichlet inequality gives
+\[
+ k^2\int_V f^2=\int_V|\nabla f|^2
+       \ \ge\ (\pi k/2)^2\int_V f^2,
+\]
+a contradiction. Thus \(D=D_S\). Inclusion in \(D_T\) now says
+exactly that \(S\subseteq T\).
+
+\topic{Chambers and the outer boundary.}
+The nonzero fluid of \(D_T\) is the disjoint union of the nonzero
+fluid of \(D_I\) and the \(q-|T|\) remaining shells. The zero walls
+separate these open sets. If \(b(D_I)=0\), its nonzero fluid is
+connected, since \(|u|>0\) outside a large disk. Agreement from infinity
+then propagates through it for every rival by the same zero-trace
+argument. This set is dense in \(E_{D_I}\) by unique continuation.
+No open rival can protrude into it. Regularity gives \(D\subseteq D_I\),
+completing the conditional assertion.\hfill\(\square\)
+
+\end{document}

@@ -15,6 +15,8 @@ The [forward uniqueness proof](lean/WaveForwardUniqueness.lean) identifies the f
 
 ## Arbitrarily large finite lists
 
+[Schiffer.problem_one_below](lean/ProblemOneMany.lean) proves an exact count under containment. The obstacle with all sites enlarged contains exactly the $2^q$ constructed matches. Any further member of the full list must protrude outside that obstacle. See the [short argument](../counterexample/one_wave_containment.tex) and [verification record](../scratchpad/unconditional-round/356-contained-matches.md).
+
 [Schiffer.problem_one_many](lean/ProblemOneMany.lean) proves that $q$ sites give at least $2^q$ distinct open obstacles for one nonzero observation. It keeps the wave number and incident direction fixed while $q$ varies. Inclusion among these obstacles agrees exactly with inclusion of subsets of the sites. One shared field gives all the exterior solutions. [Schiffer.Incidence.unbounded_fibers](lean/ProblemOneMany.lean) states the result directly for complex functions on the observation circle. The [proof record](../scratchpad/unconditional-round/355-many-sites.md) explains the simultaneous solve and which parts of the exact-count argument remain separate.
 
 ## Finite-list proof

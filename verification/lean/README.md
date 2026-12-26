@@ -111,6 +111,8 @@ For each pair, choose [one bounded open comparison region](FiniteAgreementDomain
 
 ## Planar counterexample
 
+The strongest many-site statement here is [`Schiffer.problem_one_below`](ProblemOneMany.lean). For every positive integer $q$, fix one incident wave and label the $2^q$ constructed obstacles by subsets of the sites. The theorem proves that the full list inside each choice is exactly its subchoices. [Shell nonvanishing](OneWaveShellStable.lean), [rival classification](OneWaveMask.lean) and [chamber counts](OneWaveChamberExact.lean) give the proof. [The global test](OneWaveExteriorTest.lean) requires a separate fact about the exterior of the largest choice. See the [three-page argument](../../counterexample/one_wave_containment.tex).
+
 Start with [`OneWave.Open.counterexample`](OneWaveOpen.lean) for the detailed geometry. Each central piece is a strictly convex Jordan domain. Their closures and the common family of disks have the required separations. The full exterior is connected in each experiment. The [uniform expansion](WaveExpansion.lean) includes the paper's $O(1/r)$ remainder inside the far-field parentheses.
 
 Use [`OneWave.counterexample`](OneWaveCounterexample.lean) for the same construction in the finite-list convention. Its only inputs are $k>0$ and a unit direction $d$ in the plane. It gives a pattern, two strictly nested solids with analytic walls, and their total fields. Both solve the same scattering problem and agree throughout the larger solid's exterior. The list for this pattern is finite and has at least two members.
@@ -158,6 +160,7 @@ import FiniteSpectralPacking
 
 #check Schiffer.problem_one
 #check Schiffer.problem_one_many
+#check Schiffer.problem_one_below
 #check Schiffer.Incidence.unbounded_fibers
 #check Schiffer.Wave.classical_list
 #check Schiffer.Wave.open_covered_counts

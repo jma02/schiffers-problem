@@ -32,6 +32,8 @@ The six-page argument exhibits **at least two** candidates. It does not have to 
 
 ## From one pair to a whole list
 
+The [illustrated containment proof](one_wave_containment.tex) and [Schiffer.problem_one_below](../verification/lean/ProblemOneMany.lean) classify every match that fits inside any constructed choice. Enlarging $j$ sites gives an obstacle containing exactly $2^j$ matches. Each enlargement removes one bounded component of nonzero fluid. See the [scope of this count](../scratchpad/unconditional-round/356-contained-matches.md).
+
 At three sites the choices are indexed by the eight subsets of $\{1,2,3\}$. One total field solves the scattering problem for all eight obstacles. The inclusion $D_S\subseteq D_T$ holds exactly when $S\subseteq T$. The [Lean theorem](../verification/lean/ProblemOneMany.lean) gives this construction for every positive number $q$ of sites and every prescribed planar wave. Its proof includes scattering between sites and the return from a shared array of disks. The [verification record](../scratchpad/unconditional-round/355-many-sites.md) explains how the tolerances are chosen.
 
 Read the [longer construction](one_wave_construction.tex) first. It sets up several sites where the inner or outer wall can be chosen independently. The [exact-count argument](one_wave_exact_count.tex) then addresses a different question. Could a new wall elsewhere produce a further candidate? Excluding such walls is what turns $2^q$ examples into an exhaustive list. Compare the [finite-list theorem](../finite-list/README.md).

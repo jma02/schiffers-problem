@@ -140,11 +140,14 @@ structure Readout (h : ℝ≥0) (A B : ℤ → ℂ) (y : Residual) : Prop where
 /-- Local regular levels, trace series, and the test for the outer scalar.
 This predicate can be checked for a whole neighborhood of inputs before
 the choice of the array. The projections are allowed to be nonzero. -/
-def LocalLevels (L r : ℝ) (h R : ℝ≥0) (u : ℂ → ℂ) (y : Residual) : Prop :=
-  ∃ K W A B χ, Nested L K W ∧ closedBall 0 r ⊆ interior K ∧
+def LocalLevelsAt (L r : ℝ) (h R : ℝ≥0) (u : ℂ → ℂ) (y : Residual) (K W : Set ℂ) : Prop :=
+  ∃ A B χ, Nested L K W ∧ closedBall 0 r ⊆ interior K ∧
     Trace R u K A ∧ Trace R u W B ∧ Readout h A B y ∧
     ContDiff ℝ 2 χ ∧ (∀ z ∈ frontier K, χ ‖z‖ = 0) ∧
     (∀ z ∈ frontier W, χ ‖z‖ = 1) ∧ Factor u K W χ ≠ 0
+
+def LocalLevels (L r : ℝ) (h R : ℝ≥0) (u : ℂ → ℂ) (y : Residual) : Prop :=
+  ∃ K W, LocalLevelsAt L r h R u y K W
 
 theorem Response.pair_of_zero (i : Response f plane) (x : X)
     {h R : ℝ≥0} {r : ℝ} (hh : 0 < h) (hL : (R:ℝ) ≤ D.L) (hs : Sources f r)
