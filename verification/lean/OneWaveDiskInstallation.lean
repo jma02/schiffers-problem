@@ -2,6 +2,7 @@ import OneWavePhysicalVariation
 import OneWaveSitePassage
 import OneWaveCompactExterior
 import OneWaveSmallGaps
+import OneWaveSharedWall
 
 /-!
 # Installing the single-disk refit
@@ -27,7 +28,7 @@ def ExactCube (q : ℕ) (p : Wave ℂ) : Prop :=
       ∀ x ∈ frontier (closure (U t)), AnalyticWall (closure (U t)) x) ∧
     Wave.Exhausted p U u ∧ Wave.boundedChambers (closure (U univ)) u = ∅ ∧
     p.openList = range U ∧ p.openList.ncard = 2^q ∧
-    SmallGaps p.k U ∧
+    SmallGaps p.k U ∧ SharedWall U ∧
     ∀ J v, IsCompact J → IsPreconnected Jᶜ → p.Solves J v →
       ∃ t, interior J = U t ∧ v = (closure (U t))ᶜ.indicator u
 
@@ -97,12 +98,13 @@ theorem wall_installation {b : Disk} {S : Configuration D.B} (hq : 0 < q) (low :
     have list : (Scale.wave (experiment a G) k hk).openList = range V :=
       Subset.antisymm (fun E hE => exhaust.1 E hE (top.2 hE))
         (range_subset_iff.mpr fun t => ⟨(fields t).1,u,(fields t).2.1⟩)
-    refine ⟨G,V,u,fields,exhaust,clean,list,?_,?_,?_⟩
+    refine ⟨G,V,u,fields,exhaust,clean,list,?_,?_,?_,?_⟩
     · rw [list,← image_univ,ncard_image_of_injective _ V.injective,
         ← powerset_univ,ncard_powerset,ncard_univ,Nat.card_fin]
     · change SmallGaps (k * 1) V
       rw [mul_one]
       exact d.smallGaps upper low k hk V mat'
+    · exact d.sharedWall (b:=b) (by rw [added]; exact Finset.mem_insert_self _ _) k hk V mat'
     intro J v hJ conn sol
     exact compact J v hJ conn sol ((fields univ).2.1.exterior_agreement_compact
       (by simp) (fields univ).1 clean hJ sol)

@@ -1,5 +1,6 @@
 import OneWaveJointInterval
 import ProblemOneCompact
+import OneWaveSources
 
 /-!
 # Every new direction separates the constructed lists
@@ -37,7 +38,9 @@ private theorem exceptional_self {p : Wave ℂ} {q : ℕ} (hq : 0 < q)
 pattern with exactly 2^q regular compact matches. Every other direction,
 including the opposite one, separates this entire list. Without regular
 closedness, the two zero-extended fields and the common interior are still
-unique. JointInterval describes exactly which thin additions are possible. -/
+unique. JointInterval describes exactly which thin additions are possible.
+At any prescribed second frequency, the second pattern also identifies
+the direction and nonzero complex scale of the incident plane. -/
 theorem problem_one_separation (k : ℝ) (hk : 0 < k) (d : ℂ) (hd : ‖d‖ = 1)
     (q : ℕ) (hq : 0 < q) :
     ∃ (F u : ℂ → ℂ) (U : Set (Fin q) ↪o Set ℂ),
@@ -47,12 +50,12 @@ theorem problem_one_separation (k : ℝ) (hk : 0 < k) (d : ℂ) (hd : ‖d‖ = 
       (∃ w, ‖w‖ = 1 ∧ F w ≠ 0) ∧ p.openList = range U ∧ p.openList.ncard = 2^q ∧
       p.measured = closure '' range U ∧ p.regularCompactList = closure '' range U ∧
       p.regularCompactList.Finite ∧ p.regularCompactList.ncard = 2^q ∧
-      p.ClassifiesCompact U u ∧ p.exceptional = {d} ∧
+      p.ClassifiesCompact U u ∧ p.exceptional = {d} ∧ p.DeterminesSource ∧
       ∀ r : Wave ℂ, r.k = k → r.d ≠ d →
         p.JointDetermination r ∧ p.JointInterval r ∧ (p.openList ∩ r.openList).Subsingleton ∧
         (p.regularCompactList ∩ r.compactList).Subsingleton ∧
         (interior '' (p.compactList ∩ r.compactList)).Subsingleton := by
-  obtain ⟨F,u,U,fields,nz,_,list,count,empty,gaps,compact,_⟩ :=
+  obtain ⟨F,u,U,fields,nz,_,list,count,empty,gaps,shared,compact,_⟩ :=
     problem_one_exact_of_angle k hk d hd q (fun θ => OneWave.Many.exact_all_scales q hq θ k hk)
   let p : Wave ℂ := ⟨k,hk,d,hd,F⟩
   have h : p.ClassifiesCompact U u := compact
@@ -62,7 +65,8 @@ theorem problem_one_separation (k : ℝ) (hk : 0 < k) (d : ℂ) (hd : ‖d‖ = 
   have members (t) : U t ∈ p.openList := ⟨obs t,u,sol t⟩
   have joint (r : Wave ℂ) (freq : r.k = p.k) (dir : r.d ≠ p.d) : p.JointDetermination r :=
     h.joint obs (sol univ) empty gaps freq dir
-  refine ⟨F,u,U,fields,nz,list,count,meas,reg,fin,card,h,exceptional_self hq members joint,?_⟩
+  refine ⟨F,u,U,fields,nz,list,count,meas,reg,fin,card,h,exceptional_self hq members joint,
+    h.source (obs univ) (sol univ) empty shared,?_⟩
   intro r freq dir
   have det := joint r freq dir
   refine ⟨det,h.interval obs (sol univ) empty gaps freq dir,det.unique_open,det.unique_regular,?_⟩

@@ -21,7 +21,7 @@ theorem problem_one_exact_of_angle (k : ℝ) (hk : 0 < k) (d : ℂ) (hd : ‖d�
         ∀ x ∈ frontier (closure (U t)), AnalyticWall (closure (U t)) x) ∧
       (∃ w, ‖w‖ = 1 ∧ F w ≠ 0) ∧ p.openList.Finite ∧ p.openList = range U ∧
       p.openList.ncard = 2^q ∧ Wave.boundedChambers (closure (U univ)) u = ∅ ∧
-      OneWave.Many.SmallGaps p.k U ∧
+      OneWave.Many.SmallGaps p.k U ∧ OneWave.Many.SharedWall U ∧
       (∀ J v, IsCompact J → IsPreconnected Jᶜ → p.Solves J v →
         ∃ t, interior J = U t ∧ v = (closure (U t))ᶜ.indicator u) ∧
       ∀ t, {D ∈ p.openList | D ⊆ U t} = U '' (𝒫 t) ∧
@@ -33,7 +33,7 @@ theorem problem_one_exact_of_angle (k : ℝ) (hk : 0 < k) (d : ℂ) (hd : ‖d�
     have e : polar 1 a = -d := by
       apply Complex.ext <;> simp [polar,a,Complex.cos_arg hd',Complex.sin_arg (-d),norm_neg,hd]
     rw [e,neg_neg]
-  obtain ⟨G,U,u,fields,exhausted,empty,list,count,gaps,compact⟩ := all a
+  obtain ⟨G,U,u,fields,exhausted,empty,list,count,gaps,wall,compact⟩ := all a
   let p := OneWave.Scale.wave (experiment a G) k hk
   have eq : (⟨k,hk,d,hd,p.F⟩ : Wave ℂ) = p := by
     have freq : p.k = k := by simp [p,OneWave.Scale.wave,experiment]
@@ -52,7 +52,7 @@ theorem problem_one_exact_of_angle (k : ℝ) (hk : 0 < k) (d : ℂ) (hd : ‖d�
   refine ⟨p.F,u,U,?_⟩
   dsimp only
   rw [eq]
-  refine ⟨fields,nz,list.symm ▸ finite_range U,list,count,empty,?_,compact,?_⟩
+  refine ⟨fields,nz,list.symm ▸ finite_range U,list,count,empty,?_,wall,compact,?_⟩
   · simpa only [OneWave.Scale.wave,experiment,mul_one] using gaps
   intro t
   have interval : {D ∈ p.openList | D ⊆ U t} = U '' (𝒫 t) := by
