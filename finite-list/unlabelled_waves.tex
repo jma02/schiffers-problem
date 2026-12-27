@@ -1,0 +1,422 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\definecolor{sea}{RGB}{14,102,104}
+\definecolor{rust}{RGB}{153,66,28}
+\definecolor{ink}{RGB}{28,45,60}
+\definecolor{silt}{RGB}{86,98,106}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\U}{\mathbb S^{n-1}}
+\newcommand{\T}{\mathbb S^1}
+\newcommand{\bd}{\partial}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\iu}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\ran}{\operatorname{Ran}}
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{\color{sea}#1}\quad}
+\newcommand{\step}[2]{\noindent{\sffamily\small\bfseries\color{sea}#1}\par
+  \smallskip\noindent{\sffamily\LARGE\bfseries\color{ink}#2\par}\medskip}
+\newcommand{\where}[1]{\vfill\noindent{\color{sea}\rule{\linewidth}{.45pt}}\par
+  \smallskip\noindent{\small\color{silt}#1\par}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.04}
+\begin{document}
+
+\step{THE FINITE LIST \quad / \quad 1 OF 7}{An unknown second direction and amplitude}
+
+A plane wave of known direction and unit amplitude leaves a finite
+list of possible sound-soft obstacles. Suppose the next source is poorly
+calibrated. We know its wavenumber, but neither its direction nor its
+nonzero complex amplitude. Can the new recording tell us which obstacle
+was present, as well as what was sent?
+
+\topic{The experiment.}
+Work first in the plane. An obstacle \(D\) is a nonempty bounded open set
+with one-sided \(C^2\) boundary and connected exterior
+\(\R^2\setminus\cl D\). Multiple material components are allowed.
+For the incident plane \(\ee^{\iu k x\cdot e}\), let \(A_D(e)\) be the
+whole complex far field of the outgoing correction that makes the total
+field zero on \(\bd D\). At fixed \(k>0\), only \(e\in\T\) varies.
+Write \([A]\) for the complex line through a nonzero pattern \(A\).
+
+\begin{theorem}\label{th:pair}
+For distinct obstacles \(D,E\) and any \(k>0\), the set
+\[
+    \{(e,f)\in\T\times\T:[A_D(e)]=[A_E(f)]\}
+\]
+is finite. For \(D=E\) it is exactly the diagonal.
+\end{theorem}
+
+\begin{corollary}\label{th:list}
+Fix a finite list of obstacles and a positive wavenumber for a further
+wave. There is a finite set \(S\subset\T\) such that for every obstacle
+\(D\) on the list, every \(e\notin S\) and \(a\in\C\setminus\{0\}\),
+the recording \(aA_D(e)\) determines \(D,e,a\) uniquely. Competing
+directions need not be outside \(S\).
+\end{corollary}
+
+Indeed, take the union of both projections of the exceptional pairs
+over all distinct members. Once the obstacle and direction are known, a
+single nonzero value fixes the amplitude. Theorem~1 of the companion finite-list paper supplies the list
+from any one attained, calibrated first pattern. The second
+wavenumber can differ from the first.
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small]
+ \draw[very thick,sea] (-.78,0) ellipse (1.33cm and .84cm);
+ \draw[very thick,rust] (.78,0) ellipse (1.33cm and .84cm);
+ \foreach \y in {-.68,.68}{\fill[ink] (0,\y) circle (.067);}
+ \node[left,sea] at (-2.1,0) {\([A_D(e)]\)};
+ \node[right,rust] at (2.1,0) {\([A_E(f)]\)};
+ \draw[->,silt] (1.37,.97) -- (.09,.71);
+ \node[right,silt] at (1.32,1) {possible coincidence};
+\end{tikzpicture}
+\end{center}
+\noindent Each loop represents all possible recordings from one obstacle
+after ignoring an overall complex multiplier. The drawing is schematic.
+A crossing can involve different incident directions on the two loops.
+
+\where{We use complex data in all observation directions. The exception
+set depends on the list and second frequency. This does not give two
+universal prescribed illuminations. Repeating the first wave still fails
+whenever the original list has several members.}
+
+\newpage
+\step{THE ANALYTIC STEP \quad / \quad 2 OF 7}{From infinitely many matches to a whole curve}
+
+In \(\R^n\), \(n\ge2\), use the analogous obstacle class and
+\(\HH=L^2(\U;\C)\). Columns are normalized by the expansion
+\[
+ w(r\omega)=r^{-(n-1)/2}\ee^{\iu kr}
+                  \big(A_D(e)(\omega)+O(r^{-1})\big)
+\]
+for the scattered field \(w\). They depend real analytically on \(e\)
+in \(\HH\). Indeed, the incident trace is analytic in local coordinates
+with values in \(H^{1/2}(\bd D)\). Solve the exterior Dirichlet problem
+by the fixed bounded solution operator and take the far field, a bounded
+linear operation by the representation on an enclosing sphere.
+Differentiating in \(e\) holds the wall fixed.
+
+\topic{Each individual column curve is embedded.}
+No column is zero. Otherwise Rellich's lemma would make the scattered
+field zero throughout the exterior, leaving a nonvanishing plane on the
+wall. Similarly \(A_D(e)=a A_D(f)\) forces
+\(\ee^{\iu k x\cdot(e-f)}=a\) on \(\bd D\). If \(e\ne f\), a connected
+wall component would lie in one affine hyperplane. A compact smooth
+hypersurface without boundary cannot do this, since it would be open
+and closed in that hyperplane. Thus \(e=f\) and \(a=1\).
+
+To compare complex lines, use the local chart \(A\mapsto A/\ell(A)\) where \(\ell\) is a bounded
+complex linear functional nonzero at the column. A vanishing chart
+derivative in a nonzero tangent direction \(h\) would make the derivative
+column proportional to \(A_D(e)\). The incident derivative is
+\(\iu k(x\cdot h)\ee^{\iu kx\cdot e}\). The same argument would put the
+wall in a hyperplane. This proves immersion. Compactness gives embedding.
+
+\topic{Now take \(n=2\).}
+If infinitely many pairs match, choose an accumulation pair and a common
+chart. Write the two normalized curves as \(p(t),q(u)\) in local angles.
+Choose a real linear coordinate \(L\) with \((Lq)'(u_0)\ne0\). Near the
+pair the only possible matching angle is \(u(t)=(Lq)^{-1}(Lp(t))\).
+The analytic difference \(p(t)-q(u(t))\) vanishes along a sequence, hence
+on an interval, by applying the scalar identity theorem to all continuous
+linear functionals.
+
+\topic{From an arc to the whole circle.}
+Immersion on both sides gives \(u'(t)\ne0\) on the common arc.
+The set of first angles having a neighborhood of matches is now
+nonempty and open. It is closed, since every limit point of common
+arcs is again in such an arc by the same compactness and identity
+argument. Thus every first angle matches. The unique matching angles
+form an injective local diffeomorphism. Its image is open and compact,
+hence the full circle.
+
+\where{A single direction would give no analytic continuation in the
+incident angle. Infinitely many coincidences on a compact curve force
+the common arc, even if they accumulate at a tangency.}
+
+\newpage
+\step{THE OPERATOR TEST \quad / \quad 3 OF 7}{A comparison that detects inclusion}
+
+Write \(F_D g=\int_{\U} A_D(e)g(e)\,d\sigma(e)\). The incident
+field for this density is the Herglotz wave
+\(v_g(x)=\int_{\U}\ee^{\iu kx\cdot e}g(e)\,d\sigma(e)\).
+The modulus of the operator is the positive square root
+\(|F_D|=(F_D^*F_D)^{1/2}\). The inner product is linear in its first slot.
+
+\begin{theorem}\label{th:order}
+In every dimension \(n\ge2\), at every \(k>0\), \(D\subseteq E\) if
+and only if there exist \(C>0\) and a closed subspace \(X\subseteq\HH\)
+of finite codimension such that
+\[
+   \ip{|F_D|g}{g}\ \le\ C\ip{|F_E|g}{g}\qquad(g\in X).
+\]
+\end{theorem}
+
+\topic{How this finishes Theorem~\ref{th:pair}.}
+A global identification on page two would give an analytic diffeomorphism
+\(h\) and a nowhere-zero analytic scalar \(a\) such that
+\(A_D(e)=a(e)A_E(h(e))\). The scalar is a ratio of nonzero chart
+coordinates locally. Changing variables gives
+\[
+ F_D=F_E U,\qquad (Ug)(f)=a(h^{-1}(f))g(h^{-1}(f))\,J_{h^{-1}}(f),
+\]
+where \(J\) is the absolute surface Jacobian. Compactness makes \(U\)
+bounded and invertible on \(\HH\). Therefore
+\[
+ F_D F_D^*\le\|U\|^2 F_E F_E^*,
+ \qquad |F_D|\le\|U\|\,|F_E|.
+\]
+The second step uses normality, proved on page four, and monotonicity of
+the positive square root. For the latter, integrate
+\(I-s(A+sI)^{-1}\) against \(ds/(\pi\sqrt s)\) over \(s>0\).
+Spectral calculus gives \(\sqrt A\), and inversion reverses order for
+strictly positive operators. Applying the same reasoning to \(U^{-1}\)
+gives the reverse comparison. Theorem~\ref{th:order} then forces \(D=E\).
+
+\topic{A useful one-sided version.}
+The same proof shows that \(F_D=F_E U\) with just \(U\) bounded
+already implies \(D\subseteq E\). Invertibility is used only
+to obtain the reverse inclusion.
+
+\topic{Proof plan.}
+Compare the quadratic form for each obstacle with the incident
+\(H^1\) energy inside it. A finite-dimensional loss is harmless because
+we can concentrate incident waves while meeting any finite list of linear
+constraints.
+
+\where{No inverse of the interior Dirichlet problem is used. In particular
+we can work at a frequency where a nonzero Herglotz wave vanishes on
+the entire wall and has zero scattered field.}
+
+\newpage
+\step{THE ENERGY IDENTITY \quad / \quad 4 OF 7}{What the far-field form measures}
+
+Let \(\Phi(x,y)\) be the outgoing fundamental solution of
+\(-\Delta-k^2\). Its far coefficient is
+\(c_{n,k}\ee^{-\iu k\omega\cdot y}\), with \(c_{n,k}\ne0\). Set
+\(B_D=-F_D/c_{n,k}\). Take a sphere \(S_R=\bd B_R\) enclosing
+\(\cl D\), let \(A=B_R\setminus\cl D\), and write \(v=v_g\), \(w\)
+for its scattered field. With \(\nu\) pointing out of the material and
+\(\mathcal E_V(z)=\int_V (|\nabla z|^2-k^2|z|^2)\), we have
+\begin{align}
+ \ip{B_Dg}{g}
+   &=\int_{\bd D}\partial_\nu(v+w)\cl v \notag\\
+   &=\mathcal E_D(v)+\mathcal E_A(w)-\int_{S_R}\partial_r w\,\cl w .
+ \label{eq:green}
+\end{align}
+To check the sign, use the exterior representation
+\(w=\int_{\bd D}(w\partial_\nu\Phi-\Phi\partial_\nu w)\).
+Insert \(w=-v\) on the wall. Green's formula inside \(D\) turns this
+into \(-\int_{\bd D}\Phi\,\partial_\nu(v+w)\). Pair its far field with
+\(g\) to get the first equality. Green's formula on \(D\) and \(A\)
+gives the second, since the outward normal of \(A\) at \(\bd D\) is
+\(-\nu\). Boundary integrals are trace pairings when necessary.
+
+\topic{The imaginary part.}
+Move \(S_R\) to infinity in the flux, using the outgoing condition and
+the far expansion. With \(\gamma=k|c_{n,k}|^2\),
+\[
+  \Im\ip{B_Dg}{g}=-k\|F_Dg\|^2=-\gamma\|B_Dg\|^2 .
+\]
+Indeed, the flux on \(S_R\) has imaginary part tending to
+\(k\int_{\U}|F_Dg|^2\) and both volume energies are real.
+Expanding the square now gives
+\(\|(I-2\iu\gamma B_D)g\|^2=\|g\|^2\). The continuous pattern kernel
+makes \(B_D\) compact, so the Fredholm alternative makes this isometry
+surjective. It follows that \(B_D\) is normal, and each eigenvalue
+satisfies \(-\Im\lambda=\gamma|\lambda|^2\).
+
+\topic{The real part.}
+The exterior solution estimate gives
+\(\|w\|_{H^1(B_{R+1}\setminus\cl D)}\le C\|v\|_{H^1(D)}\).
+The map \(K\) from \(v\in H^1(D)\) to
+\((v|_D,w|_A,w|_{S_R},\partial_r w|_{S_R})\) in the product of
+the four \(L^2\) spaces is compact. Use Rellich compactness on the two
+bounded domains and interior elliptic estimates near \(S_R\).
+
+\where{For the map \(K\), arbitrary \(v\in H^1(D)\) supplies only the
+boundary data \(-v|_{\bd D}\) of \(w\). In \eqref{eq:green}, \(v\) is
+always the entire Herglotz wave.}
+
+\newpage
+\step{THE FINITE LOSS \quad / \quad 5 OF 7}{Only finitely many modes need special treatment}
+
+\begin{lemma}\label{lem:energy}
+There are constants \(a_D,b_D>0\) and a closed finite-codimensional
+subspace \(X_D\) of the densities such that
+\[
+ a_D\|v_g\|_{H^1(D)}^2 \le \ip{|F_D|g}{g}
+                \le b_D\|v_g\|_{H^1(D)}^2 \qquad(g\in X_D).
+\]
+The upper estimate holds for all densities.
+\end{lemma}
+
+\topic{Lower estimate.}
+In \eqref{eq:green} keep the interior gradient energy and drop the
+nonnegative exterior gradient energy. Bound the outer pairing by the
+two squared trace norms. For a constant \(C_D>0\) we get
+\[
+ \Re\ip{B_Dg}{g}\ge \|v_g\|_{H^1(D)}^2-C_D\|K v_g\|^2.
+\]
+Approximate \(K\) in operator norm by a finite-rank \(K_0\) to error
+less than \(1/\sqrt{2C_D}\). Impose \(K_0 v_g=0\) to define \(X_D\).
+On this subspace the right side is at least half the squared
+\(H^1\) norm. Normality gives \(\Re B_D\le |B_D|\), proving the lower
+bound after multiplication by \(|c_{n,k}|\).
+
+\topic{Upper estimate.}
+Only finitely many eigenvalues of \(B_D\), with multiplicities, have
+negative real part. Otherwise their span would meet \(X_D\) nontrivially.
+When \(\Re\lambda\ge0\) the flux identity gives
+\[
+    |\lambda|\le\Re\lambda+|\Im\lambda|
+                =\Re\lambda+\gamma|\lambda|^2 .
+\]
+Increase the coefficient of \(|\lambda|^2\) to include the finite
+exceptions. The compact normal spectral theorem now gives, for every \(g\),
+\[
+ \ip{|B_D|g}{g}\le \Re\ip{B_Dg}{g}+C\|B_Dg\|^2
+                  \le C'\|v_g\|_{H^1(D)}^2 .
+\]
+The last inequality follows from \eqref{eq:green}, the exterior solution
+estimate and the flux identity. This proves the lemma. For \(D\subseteq E\)
+the upper bound for \(D\), restriction of the volume norm and the lower
+bound for \(E\) give the desired comparison on \(X_E\).
+
+\where{On a disk with \(J_0(kR)=0\) the constant angular density
+produces a multiple of \(J_0(k|x|)\). Its interior energy norm is
+nonzero and the entire scattered field is zero. A lower estimate on
+all densities would fail.}
+
+\newpage
+\step{CONCENTRATING THE INPUTS \quad / \quad 6 OF 7}{An exposed ball defeats the comparison}
+
+Suppose the comparison of Theorem~\ref{th:order} holds but
+\(D\not\subseteq E\). Since \(E=\operatorname{int}\cl E\), there is a
+ball \(V\) with \(\cl V\subset D\setminus\cl E\).
+By Lemma~\ref{lem:energy}, on \(Y=X\cap X_D\) we have
+\begin{equation}\label{eq:bad}
+      \|v_g\|_{H^1(V)}\le C'\|v_g\|_{H^1(E)} .
+\end{equation}
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small]
+ \draw[sea,thick,fill=sea!6] (-1.42,0) ellipse (2cm and 1cm);
+ \draw[ink,thick,fill=ink!9,fill opacity=.6] (1.5,.03) ellipse (2cm and .87cm);
+ \draw[rust,thick,fill=rust!14] (-2.25,0) circle (.45);
+ \node[rust] at (-2.25,0) {\(V\)};
+ \node[sea] at (-1.23,.54) {\(D\)};
+ \node[ink] at (1.57,0) {\(E\)};
+ \draw[->,rust] (-4.34,0)--(-2.82,0) node[pos=.32,above] {plane};
+ \draw[->,silt] (4.85,0)--(3.65,0) node[midway,above] {zero};
+\end{tikzpicture}
+\end{center}
+
+\topic{Approximate a plane on \(V\) and zero on \(E\).}
+The closure of the range \(g\mapsto (v_g|_V,v_g|_E)\) in
+\(H^1(V)\oplus H^1(E)\) contains every pair
+\((\ee^{\iu k x\cdot e}|_V,0)\).
+To prove this, let \((L_V,L_E)\) be any continuous complex linear
+functional annihilating the range. It annihilates every pair of
+restrictions of the same plane by averaging over shrinking caps.
+For \(Z=V,E\), set
+\[
+    W_Z(y)=L_Z(\Phi(\cdot,y)|_Z),\qquad y\notin\cl Z.
+\]
+This is outgoing with far field \(c_{n,k}L_Z(\ee^{-\iu k\omega\cdot x}|_Z)\).
+The expansion holds in the required \(H^1(Z)\) norm by the uniform
+fundamental solution expansion and its first derivatives on bounded sets.
+
+The sum \(W_V+W_E\) has zero far field. The exterior of the union is
+connected, since paths in the exterior of \(E\) can detour around
+\(\cl V\) on a slightly larger sphere disjoint from \(\cl E\).
+Rellich's lemma and continuation give \(W_V=-W_E\) there.
+They patch to an entire outgoing solution, which vanishes by the flux
+identity and Rellich's lemma. Consequently \(W_V\) has zero far field.
+This proves the approximation by Hahn--Banach.
+
+\topic{Meet the constraints exactly.}
+Write \(m=\operatorname{codim}Y\). Take \(m+1\) distinct planes.
+They are independent on \(V\), by restriction to a line of distinct
+projected frequencies. Approximate each plane paired with zero to
+error \(\epsilon\). Some linear combination of the densities with unit
+coefficient vector lies in \(Y\), by dimension. Its field tends to zero
+on \(E\) as \(\epsilon\downarrow0\), while the norm on \(V\) stays
+bounded below by independence and compactness of the unit sphere.
+This contradicts \eqref{eq:bad} and proves the inclusion test in all dimensions.
+
+\where{Background inputs include classical exterior Dirichlet
+well-posedness, Green representation, Rellich's lemma and unique
+continuation. The finite-list theorem is only used to pass from the
+pair theorem to a first recording.}
+\newpage
+\step{HIGHER DIMENSIONS \quad / \quad 7 OF 7}{Which small turns can be trusted?}
+
+Let \(n\ge2\) and let \(D,E\) be distinct obstacles in \(\R^n\) as on
+page two. Put
+\[
+ S_{DE}=\{e\in\U:\ \text{some } f\in\U
+                   \text{ satisfies }[A_D(e)]=[A_E(f)]\}.
+\]
+This is closed by compactness. For any finite list use the union of these
+sets over the \emph{ordered} pairs of different members.
+
+\begin{theorem}
+The union \(S\) is closed, nowhere dense and of surface measure zero.
+Fix any starting direction \(d\). Outside a finite union of proper
+algebraic cones in the tangent space at \(d\), each unit tangent \(h\)
+has only finitely many exceptional turns
+\[
+   t\pmod{2\pi}\qquad\text{with}\qquad
+       (\cos t)d+(\sin t)h\in S .
+\]
+There is an open set of unit tangents and a common \(\epsilon>0\)
+on which every turn with \(0<|t|<\epsilon\) works.
+\end{theorem}
+
+\topic{A local equation.}
+At any match use normalized column charts \(p(x),q(y)\) as on page two.
+Take \(n-1\) continuous real linear coordinates \(L\) making the square
+derivative of \(Lq\) invertible. They exist by independence of the
+derivatives and extension of linear functionals from their span.
+The local match must use \(y(x)=(Lq)^{-1}(Lp(x))\). Compactness and
+injectivity of the second embedding exclude matches on other parts
+of its sphere after shrinking the neighborhood. Thus \(S_{DE}\) is
+locally the zero set of the real analytic function
+\(\|p(x)-q(y(x))\|_{\HH}^2\).
+
+If this function vanished on a neighborhood, the same would hold at any
+limit point of the interior of \(S_{DE}\) by analytic continuation.
+Connectedness would give the whole sphere. The local correspondences
+would be invertible by immersion of \(p\), with image open and closed,
+hence global. Page three would force \(D=E\). Thus each local equation
+is nontrivial. At each zero some finite derivative is nonzero, so the
+zeros are covered by countably many regular hypersurface patches of
+lower derivatives, giving the null-set assertion.
+
+\topic{Choose a great circle.}
+In geodesic coordinates at \(d\), take the first nonzero homogeneous
+term of each local equation through \(d\). Avoid its zero cone. Taylor
+expansion is uniform on a closed patch away from those cones. If infinitely many turns on one such great circle failed, one ordered pair
+would recur infinitely often. Its local equation vanishes on an interval
+about an accumulation point and hence along the whole circle, contradicting
+the good small turns.
+
+\where{Here a turn works if the full second recording has a unique
+explanation in the finite list, including its direction and its nonzero
+complex amplitude. Only the planar conclusion asserts finiteness on
+the whole incident sphere.}
+\end{document}

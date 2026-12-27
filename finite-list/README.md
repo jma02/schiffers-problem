@@ -20,6 +20,12 @@ Inclusion-minimal means no candidate is a proper subset of $H$. Other candidates
 
 **Example.** Three candidates require two disjoint bounded chambers in the field of **one** candidate. Pairwise comparisons alone could count overlapping regions in different fields. The point of the proof is to make the chambers coexist.
 
+## When the second source is uncalibrated
+
+Keep the first wave calibrated and allow any known positive second wavenumber. The [seven-page argument](unlabelled_waves.tex) proves that two distinct planar $C^2$ obstacles have only finitely many **pairs** of incident directions at which their patterns agree up to a complex multiplier. The second recording therefore determines the obstacle, direction and nonzero complex amplitude off finitely many true directions. This holds even if the rival bearing is allowed to vary freely.
+
+The proof includes an operator test for inclusion that allows interior resonances. Page seven gives the higher-dimensional conclusion for almost every direction and for small turns in a patch of tangents. See the [hypotheses and verification](../scratchpad/unconditional-round/361-unlabelled-waves.md).
+
 ## What the connected count tells us about the entire list
 
 Let $h$ be the largest chamber count among the inclusion-minimal matches, and $r$ the number of connected matches. The [unrestricted total](connected_total.tex) satisfies

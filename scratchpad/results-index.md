@@ -11,6 +11,8 @@ obstacle from its far-field patterns?
 - [Research notes and reproduction instructions](README.md)
 - [Research protocol for one-wave uniqueness](../RESEARCH_PROTOCOL.md) · [Current proof audit and ledger](unconditional-round/343-one-wave.md)
 
+- [A second wave with unknown direction and complex amplitude](unconditional-round/361-unlabelled-waves.md) · [Proof](../finite-list/unlabelled_waves.tex) · [Planar inverse theorem in Lean](../verification/lean/WaveUnlabelledGreen.lean)
+
 ## A proposed counterexample for one prescribed wave
 
 **Exact counts inside each choice.** The [three-page argument](../counterexample/one_wave_containment.tex) and [Lean theorem](../verification/lean/ProblemOneMany.lean) identify every match contained in any constructed obstacle and give the exact change of chamber count. [Verification and remaining exterior question](unconditional-round/356-contained-matches.md)

@@ -6,6 +6,7 @@ Both scattering arguments are research drafts. Start with the [Lean proof map](l
 |---|---|
 | [Planar counterexample](../one_wave_pair.tex) | [Existence proof in Lean](#planar-pair) and [interval checks](#interval-bounds-for-the-prescribed-layouts) for a separate computer-assisted construction |
 | [Finite-list theorem](../finite_list_short.tex) | [Finite-list proof in Lean](#finite-list-proof) and [radial estimates](#fixed-cell-of-scaled-radius-12781) for a companion packing argument |
+| [An uncalibrated second wave](../finite-list/unlabelled_waves.tex) | [Planar inverse theorem in Lean](lean/WaveUnlabelledGreen.lean) given [forward data on individual obstacles](../scratchpad/unconditional-round/361-unlabelled-waves.md) |
 
 ## Planar pair
 
