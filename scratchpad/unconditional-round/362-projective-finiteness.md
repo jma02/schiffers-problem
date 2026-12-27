@@ -14,6 +14,17 @@ All observation angles use the same factor. Both the direction and the frequency
 
 An equivalent experiment fixes a countable dense set of receiver bearings and divides the whole recording by its first nonzero value on that set. Every physical plane column is nonzero. The resulting ratio function has the same finite list. The large exact planar examples give at least $2^q$ candidates for a suitable ratio function for each positive integer $q$. A new gain could contribute further candidates.
 
+## What was already in the repository?
+
+Suppose the incident field is $A e^{i\phi} e^{ikx\cdot d}$. Its absolute complex value is unknown. Across space its ratios are known because $k$ and $d$ are known. At the receivers, the unknown factor $A e^{i\phi}$ cancels from every ratio to a nonzero reference bearing. If source and receiver both have an unknown global calibration, only their product enters the model. There is no separate identification of those two factors.
+
+- In the calibrated problem, fixing $\alpha$ fixes the ordinary far field. The [original finite-list theorem](../../finite_list_short.tex) applies separately to each such pattern.
+- For one unknown complex multiplier, commit `72d103a` proved [at most countably many candidates](41-curves-of-data.md). Commit `d1f1485` then gave [finitely many above every positive volume](48-projective-data.md). Both are dated December 1, 2026. That second argument explicitly left open a zero-volume limiting core. The [planar continuation](49-planar-forward-data.md) excluded zero capacity.
+- The [mixed-field theorem](../../Schiffer_Ansh/two_waves/one-mixed-field-for-all-directions.md) in `b19a68b` concerns the dimension of entire fields vanishing on a fixed patch. This is a different quantifier from counting obstacles for a fixed line of scattered patterns.
+- Commit `a49a7c4` removes the positive-volume cutoff in dimensions two and three. This is the step beyond the earlier arguments I found in this history. It is not a claim about all possible prior proofs.
+
+Losing just the magnitude or just the phase is easier. On page two, $\operatorname{Im}(\bar\alpha Q)=-k\|F\|_2^2\ne0$ puts $\alpha$ on a real affine line missing the origin. A known phase gives at most one point of that line. A known magnitude gives at most two. An unknown complex multiplier leaves a continuum at this stage.
+
 ## The main inference
 
 The calibrated theorem gives finiteness at each exact gain. A union over infinitely many gains would need a separate argument.

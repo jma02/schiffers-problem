@@ -40,10 +40,13 @@
 
 \pagehead{1}{One plane wave with unknown amplitude}
 
-Suppose we know the direction and wavelength of a plane wave. We measure
-the scattered wave in every observation direction, preserving relative
-amplitudes and phases. We have lost one complex factor common to the
-whole recording. Can infinitely many obstacles now fit the data?
+We know the wavenumber \(k\) and direction \(d\). The incident wave is
+\[
+       A\ee^{\iu\phi}\ee^{\iu k x\cdot d}
+       \qquad(A>0,\ \phi\in\R).
+\]
+Both \(A\) and \(\phi\) are unknown. We still know the phase difference
+and amplitude ratio between any two nonzero receiver values.
 
 \begin{theorem}\label{t:main}
 Fix \(n=2\) or \(3\), \(k>0\) and \(d\in\U\). Let \(D\subset\R^n\) range over nonempty
@@ -62,12 +65,20 @@ For every nonzero function \(F:\U\to\C\), the set
 is finite.
 \end{theorem}
 
-Here \(C^{1,\mathrm{Dini}}\) means that the gradient of each local
-wall graph has a modulus \(\omega\) with \(\int_0^1\omega(t)\,dt/t<\infty\). In particular \(C^2\) walls
-qualify. The factor \(\alpha\) is the unknown incident amplitude. The same formula
-describes an unknown complex calibration of the receiver. A single
-obstacle never gives a zero pattern, since Rellich's lemma would force
-\(w_D=0\) in its exterior, in conflict with its boundary values.
+Here the gradients of the local wall graphs have a modulus \(\omega\)
+with \(\int_0^1\omega(t)\,dt/t<\infty\). This includes \(C^2\) walls.
+
+\topic{What is measured?}
+The incident factor \(\alpha=A\ee^{\iu\phi}\) is the same at all angles.
+Pick any reference bearing \(\theta_0\) with \(F(\theta_0)\ne0\). Then
+\[
+     \frac{F(\theta)}{F(\theta_0)}
+     =\frac{\alpha F_D(\theta)}{\alpha F_D(\theta_0)}
+     =\frac{F_D(\theta)}{F_D(\theta_0)} .
+\]
+Conversely equality of these ratios gives a single multiplier for the
+whole recording. Separate unknown factors at different receivers would
+destroy this information.
 
 \topic{What needs proving.}
 For each fixed \(\alpha\), the calibrated finite-list theorem applies to
@@ -76,20 +87,10 @@ For each fixed \(\alpha\), the calibrated finite-list theorem applies to
 obstacles and no upper bound on their number of components.
 
 \topic{The idea.}
-Infinitely many distinct amplitudes would force a sequence of solids
-to shrink onto a common compact set \(K\). An energy identity turns
-the limiting source into a positive measure. The most informative point
-of \(K\) is a point furthest in the direction of the plane wave.
-
-Move that point to the origin and take \(d=e_1\).
-At distances \(r_j\downarrow0\) where the positive axis meets the
-shrinking walls, the proof gives two estimates on the same numbers,
-\[
-       \color{sea}\delta_j\ge c r_j,\qquad
-       \color{rust}\delta_j=o(r_j).
-\]
-The first comes from a sine comparison near the supporting plane. The second
-comes from the imaginary part of the field.
+An infinite list of amplitudes would force the solids to shrink onto a
+common compact core. At the front of this core the real and imaginary
+parts of the field give incompatible estimates on the shrinking walls.
+The decisive calculation is on page twelve.
 
 \where{The calibrated input is Theorem~1 of the companion finite-list
 paper. Taking closures identifies our open sets with its regular closed
@@ -117,7 +118,10 @@ contributes \(k\|F\|_2^2\), and the cross term gives
 \[
        \Im(\cl{\alpha_j}Q)=-k\|F\|_2^2 .
 \]
-In particular \(Q\ne0\). Set
+Hence the possible \(\alpha_j\) lie on a line missing the origin.
+A known phase picks a ray, leaving at most one amplitude. A known
+magnitude picks a circle, leaving at most two phases. Here both are
+unknown. Since \(Q\ne0\), set
 \[
     c_j=-\alpha_j/Q,\qquad W_j=w_j/(Qp)\text{ in }E_{D_j},\qquad
     W_j=c_j\text{ on }K_j.
@@ -129,12 +133,10 @@ point of a solid reaching that region can be approached along the
 outward ray where \(W_1=W_j\), which would give \(W_1=c_j\) there.
 
 \topic{The geometry.}
-Each compact boundary has finitely many connected components.
-Each such wall bounds a filled material component by Jordan--Brouwer
-separation. Indeed exterior points close to it on the fluid side
-must lie on the unbounded side by connectedness of the exterior.
-Thus the bounded side is filled, and a material path cannot cross
-the wall. This works also for a solid torus.
+The compact boundary has finitely many components. Each wall bounds
+a filled material component by Jordan--Brouwer separation. The connected
+exterior lies on the unbounded side. Thus the bounded side is filled
+and a material path cannot cross the wall.
 
 For two solids let \(G\) be the unbounded component of their common
 fluid. A point of \(\bd G\) cannot be on both walls, since approach
