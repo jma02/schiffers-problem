@@ -16,6 +16,10 @@
 
 [WaveMeasurement.lean](WaveMeasurement.lean) defines the map. Its domain at each incidence consists of the solids admitting a classical solution with the [uniform inverse-radius error](WaveExpansion.lean). The output is a function on the unit sphere. `Incidence.farField_eq` shows that any solution gives exactly that output. For the second measurement, injectivity is asserted on those members of the first list which admit a solution for that measurement. Existence is proved for both members of the constructed pair. General forward existence for arbitrary solids is a separate question in Lean.
 
+### Unknown second direction
+
+[Schiffer.problem_one_unknown_source](ProblemOneSource.lean) identifies the second direction and complex scale from a full recording for the exact lists. [Schiffer.problem_one_sensors](ProblemOneSensors.lean) gives a sharp three-reading stability estimate at unit amplitude. It assumes [AngularData](OneWaveSensorData.lean) for every listed solid. That hypothesis supplies forward fields on each fixed boundary as the angle varies, the response to the differentiated plane, and regularity of the angular traces. The inference of pairwise independent tangents and the lower estimate are proved. [Two readings cannot achieve that estimate](ReceiverTorus.lean) for any pair of closed smooth response curves with a shared value.
+
 ## What counts as a solution?
 
 A [classical field](WaveClassical.lean) is twice continuously differentiable in the exterior and continuous up to the boundary. The total field $u$ solves $\Delta u+k^2u=0$ there and vanishes on the boundary. For $k>0$ and $\|d\|=1$, the scattered field $w=u-e^{ikx\cdot d}$ satisfies

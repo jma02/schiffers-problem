@@ -1,0 +1,378 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[hidelinks]{hyperref}
+\definecolor{sea}{RGB}{14,102,104}
+\definecolor{rust}{RGB}{153,66,28}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\List}{\mathcal L}
+\newcommand{\bd}{\partial}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\iu}{\mathrm i}
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{\color{sea}#1}\quad}
+\definecolor{ink}{RGB}{28,45,60}
+\definecolor{mist}{RGB}{236,246,245}
+\definecolor{silt}{RGB}{86,98,106}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\I}{\mathcal I}
+\newcommand{\ex}[1]{\R^2\setminus #1}
+\newcommand{\step}[2]{\noindent{\sffamily\small\bfseries\color{sea}#1}\par
+  \smallskip\noindent{\sffamily\LARGE\bfseries\color{ink}#2\par}\medskip}
+\newcommand{\where}[1]{\vfill\noindent{\color{sea}\rule{\linewidth}{.45pt}}\par
+  \smallskip\noindent{\small\color{silt}#1\par}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.04}
+\newcommand{\Int}{\operatorname{int}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\B}{\overline B}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Sset}{\mathcal S}
+\begin{document}
+
+\step{THE EXPERIMENT \quad / \quad 1 OF 6}{Three readings when the angle is unknown}
+
+Send a unit plane wave \(\ee^{\iu kx\cdot d}\) toward a planar sound-soft
+obstacle. Fix \(k>0\) and a unit vector \(d\). The first recording is the
+complex far field in \emph{every} observation direction. For each
+\(q\ge1\) the construction in \emph{When the finite-list bound is attained}
+gives a nonzero recording compatible with exactly \(2^q\) bounded open
+\(C^2\) obstacles with connected exterior. The material may be disconnected.
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small,scale=1.13]
+\foreach \x in {0,7.0}{
+ \begin{scope}[shift={(\x,0)}]
+ \draw[silt,densely dashed] (0,0) circle (1.40);
+ \filldraw[fill=sea!19,draw=sea,thick] (-.24,0) circle (.41);
+ \foreach \a in {-55,-23,9,41,73}{
+   \fill[ink] (.54,0) ++(\a:.51) circle (.055);}
+ \end{scope}}
+\foreach \a in {0,10,...,350}{\fill[sea] (\a:1.4) circle (.038);}
+\foreach \a in {-54,12,65}{
+ \draw[rust,->] (7,0) ++(\a:.87) -- +(\a:.44);
+ \fill[rust] (7,0) ++(\a:1.4) circle (.082);}
+\foreach \x in {-2.72,-2.38,-2.04}{\draw[sea!75] (\x,-.70)--(\x,.70);}
+\draw[sea,very thick,->] (-2.99,0)--(-1.59,0) node[midway,above,fill=white,inner sep=1pt]{\(d\)};
+\begin{scope}[shift={(7,0)},rotate=27]
+ \foreach \x in {-2.72,-2.38,-2.04}{\draw[rust!75] (\x,-.68)--(\x,.68);}
+ \draw[rust,very thick,->] (-3.08,0)--(-1.59,0) node[midway,above,sloped,fill=white,inner sep=1pt]{\(d_t\)};
+\end{scope}
+\draw[->,silt,thick] (2.0,0)--(3.48,0) node[midway,above] {\(2^q\) choices};
+\node[ink] at (0,-1.77) {First wave, full pattern};
+\node[ink] at (7,-1.77) {Second wave, three real numbers};
+\end{tikzpicture}
+\end{center}
+
+Keep the same frequency and unit amplitude. Turn \(d\) by an unknown
+angle \(t\) to get \(d_t\). For candidate \(i\), write \(P_i(t,s)\) for
+the complex pattern in direction \(e_s=(\cos s,\sin s)\). At setting \(s\)
+record only
+\[
+ R_i(t,s)=\Re\!\left(\ee^{-\iu(\phi+s/4)}P_i(t,s)\right).
+\]
+Here \(\phi\) is fixed in advance. Each setting specifies both a bearing
+and a reference phase, so we use real angles with a chosen lift.
+
+\topic{Result.}
+For Lebesgue almost every triple of settings, the three readings determine the
+incident direction. Whenever \(d_t\ne d\), they also determine the obstacle.
+Each receiver can be confined to any prescribed open arc. The choice works
+for the whole list and every angle at once, including \(t=\pi\). Page five gives a uniform
+stability estimate. Two smooth real readings cannot give that estimate.
+
+\topic{How to use the readings.}
+For each candidate, plot the three predicted numbers as \(t\) goes around
+the circle. Look for the recorded point on these curves. The only
+intersection is the first pattern's triple, with all candidates at
+\(t=0\) modulo \(2\pi\). With noise, use a closest point on the curves.
+
+\where{The rings depict observation directions at infinity. The disks are
+schematic. Throughout, the first pattern is known exactly. The stability
+estimate concerns noise in the three additional readings.}
+
+\newpage
+\step{THE FULL SECOND PATTERN \quad / \quad 2 OF 6}{A shared disk fixes the incident wave}
+
+Write \(K_i\) for the closure of candidate \(i\), \(T\) for the largest
+choice and \(B\) for the smallest. Every choice contains the same array
+of auxiliary disks. Pick one disk \(M\). The same circle stays exposed on the
+boundary of the largest choice \(T\). Every point of \(\bd M\) can
+be approached from the connected exterior \(T^c\).
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small,scale=1.13]
+\fill[sea!7] (-5.9,-1.13) rectangle (5.9,1.13);
+\foreach \x in {-4.45,-2.37}{
+ \filldraw[draw=rust,fill=white,thick] (\x,0) circle (.81);
+ \filldraw[fill=ink!17,draw=ink] (\x,0) circle (.26);}
+\node[ink] at (-3.46,.86) {\(T\)};
+\node[ink] at (-4.45,0) {\(B\)};
+\foreach \y in {-.76,0,.76}{\filldraw[draw=ink,fill=ink!15,thick] (0,\y) circle (.28);}
+\node at (0,0) {\(M\)};
+\draw[sea,very thick,->] (5.55,-.47) to[out=155,in=16] (.29,0);
+\node[sea] at (3.6,.69) {common exterior \(T^c\)};
+\node[silt] at (3.3,-.8) {continue from infinity};
+\end{tikzpicture}
+\end{center}
+
+\topic{Suppose two explanations fit.}
+At a known second wavenumber \(\kappa>0\), even the complex amplitude
+can be unknown. Suppose the two incident waves are
+\(a\ee^{\iu\kappa x\cdot e}\) and \(b\ee^{\iu\kappa x\cdot f}\),
+with \(a\ne0\), and their entire scattered patterns coincide.
+Rellich's lemma makes the scattered fields equal near infinity. Both
+solve the same Helmholtz equation on \(T^c\), so they agree up to
+\(\bd M\). On that circle each cancels its own incident field. Thus
+\[
+       a\ee^{\iu\kappa x\cdot e}=b\ee^{\iu\kappa x\cdot f}
+                     \qquad(x\in\bd M).
+\]
+If \(e\ne f\), the values of \(x\cdot(e-f)\) fill a nondegenerate interval
+on the circle. Their exponentials cannot all equal \(b/a\). Hence \(e=f\)
+and \(a=b\).
+
+\topic{What remains ambiguous?}
+Return to the original \(k\). By the result of \emph{Every new direction
+separates this list}, equality for the same new wave forces \(K_i=K_j\)
+unless its direction is \(d\). Consequently the curves
+\(t\mapsto P_i(t,\cdot)\) are injective on the angle circle and meet
+one another precisely at the original pattern \(P_i(0,\cdot)=F\).
+
+\topic{Why the disk matters.}
+Rellich's lemma compares \emph{scattered} fields. The incident waves
+are still unknown, so there is no basis yet for equating the total
+fields. The shared wall converts equality of the scattered fields into
+a test on the incident planes.
+
+\where{Here and below a pattern is a function on the unit circle.
+Recovering an unknown complex multiplier uses the full second pattern
+on this page. The three readings on page one assume calibrated amplitude.}
+
+\newpage
+\step{THE FIRST DERIVATIVE \quad / \quad 3 OF 6}{Why the curves leave in different directions}
+
+Keep each obstacle fixed. Write \(Q_i(t,\cdot)=\partial_t P_i(t,\cdot)\).
+The derivative experiment uses the incident field
+\[
+  w_t(x)=\iu k(x\cdot d_t^\perp)\ee^{\iu kx\cdot d_t},
+  \qquad d_t^\perp=\partial_t d_t .
+\]
+Here \(Q_i(t,\cdot)\) is the scattered far field for input \(w_t\).
+Page six justifies differentiating the scattering problem. Since \(w_t\)
+does not vanish on all of \(\bd M\), the circle argument gives
+\(Q_i(t,\cdot)\ne0\). At \(t=0\) it also shows that
+\(a Q_i(0,\cdot)=b Q_j(0,\cdot)\) implies \(a=b\).
+
+\topic{Assume this common coefficient is nonzero.}
+The two ordinary total fields and the two derivative total fields
+then agree in pairs on \(T^c\). If \(K_i\ne K_j\), reverse the indices
+if necessary so that \(\Int K_j\setminus K_i\) is nonempty.
+Let \(G\) be the unbounded component of \(K_i^c\cap K_j^c\). It contains
+\(T^c\). Take a component \(A\) of \(K_i^c\setminus\cl G\) meeting
+\(\Int K_j\setminus K_i\). The two total fields for \(K_i\) vanish on
+\(\bd A\). At its points off \(K_i\), approach from \(G\) and use the
+zero values on \(K_j\). Indeed,
+any point of \(\bd A\) in \(K_i^c\) belongs to \(\bd G\), hence to \(K_j\).
+Otherwise a small ball of common fluid meeting \(G\) would lie in \(G\).
+Both equalities extend through \(G\) by continuation.
+
+\topic{Four real functions.}
+The real and imaginary parts of the two fields are independent on \(A\).
+A relation extends through the connected exterior of \(K_i\).
+At infinity the scattered terms decay, leaving
+\[
+   \Re\!\left[(\alpha+\beta\,\iu k x\cdot d^\perp)
+                     \ee^{\iu k x\cdot d}\right]=o(1).
+\]
+Put \(x=\xi d+n d^\perp\) and send the integer \(n\) to infinity.
+For each \(\xi\) the affine expression in \(n\) must vanish identically.
+Varying \(\xi\) gives \(\alpha=\beta=0\).
+
+\topic{Only three modes fit.}
+The construction places \(\Int T\setminus B\) in disjoint compact pieces
+of radius at most \(4/k\). The connected set \(A\) fits in one such disk.
+Extend the four functions by zero into a square of side \(8/k\) around it.
+Every nonzero element of their span has Dirichlet quotient \(k^2\).
+The square eigenvalues are \((m^2+n^2)\pi^2 k^2/64\) for \(m,n\ge1\).
+With multiplicities, the first four numerators are \(2,5,5,8\). Thus the
+fourth eigenvalue \(\pi^2 k^2/8\) exceeds \(k^2\), contradicting min--max. This proves pairwise
+independence of the tangents, even over \(\C\).
+
+\where{For an irregular \(A\), truncate each real solution \(v\) to
+\((v-\epsilon)_+-(-v-\epsilon)_+\) and pass to the limit in \(H^1\).
+This gives the zero trace needed for extension and the energy identity.}
+
+\newpage
+\step{CHOOSING THE SENSORS \quad / \quad 4 OF 6}{Why a triple works for all angles at once}
+
+For a complex pattern \(H(s)\), write
+\(r_H(s)=\Re(\ee^{-\iu(\phi+s/4)}H(s))\). The phase changes by a quarter
+turn when the bearing goes around once. Since \(H(s+2\pi)=H(s)\),
+\[
+  r_H(s+2\pi)=\Im\!\left(\ee^{-\iu(\phi+s/4)}H(s)\right).
+\]
+Thus if \(H\ne0\) is real analytic, \(r_H\) cannot vanish on an open
+interval. Every zero has finite order. This is why even a small aperture
+works when we prescribe the phase as a function of the angle.
+
+\topic{The simultaneous choice.}
+Let \(H_x(s)\) be a smooth family of such analytic patterns,
+with \(x\) ranging over at most two real parameters. Allow some patterns to
+be identically zero. Consider all settings for which
+\[
+   H_x\ne0,\qquad r_{H_x}(s_1)=r_{H_x}(s_2)=r_{H_x}(s_3)=0
+\]
+for some \(x\). We claim these triples have measure zero in \(\R^3\).
+
+Group solutions by the three positive orders of vanishing \(m_j\).
+At any solution in a fixed group the equations
+\[
+    \partial_{s_j}^{m_j-1}r_{H_x}(s_j)=0
+                \qquad (j=1,2,3)
+\]
+have an invertible diagonal Jacobian in the settings. Locally the group
+therefore lies on a smooth graph \((s_1,s_2,s_3)=g(x)\). There is a
+countable cover by such neighborhoods, since Euclidean space has a
+countable base. Each graph projects to a null set in settings space.
+Indeed, a Lipschitz map sends a bounded square subdivided into \(n^2\)
+pieces to a set covered by \(n^2\) balls of radius \(O(1/n)\).
+Use countably many compact squares inside the graph domains.
+
+\topic{Apply the claim three times.}
+Use the families below for every relevant choice of \(i,j\).
+\[
+\begin{array}{ll}
+ P_i(t,\cdot)-P_j(u,\cdot) & \text{preserve all distinct values},\\
+ Q_i(t,\cdot) & \text{preserve nonzero velocities},\\
+ aQ_i(0,\cdot)-bQ_j(0,\cdot),\quad a,b\in\R,\ i\ne j
+      & \text{preserve pairs of tangent lines}.
+\end{array}
+\]
+Outside one null set, the three readings have all three properties.
+
+\where{Each nonempty product of open intervals has positive measure.
+We may also exclude repeated physical bearings. The proof fixes \(\phi\)
+first and then chooses the three settings.}
+
+\newpage
+\step{THE STABILITY ESTIMATE \quad / \quad 5 OF 6}{How far apart are the readings?}
+
+Write \(Y_i(t)=(R_i(t,s_1),R_i(t,s_2),R_i(t,s_3))\).
+Let \(|t|_*\) denote the distance from \(t\) to \(2\pi\mathbb Z\).
+Measure the distance between two possible explanations by
+\[
+ \delta((i,t),(j,u))=
+ \begin{cases}
+   |t-u|_* & i=j,\\
+   |t|_*+|u|_* & i\ne j .
+ \end{cases}
+\]
+In the second case the shortest path goes through the common pattern.
+The distance identifies all copies of that point.
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small]
+ \draw[sea!60,thick] (-5.1,-.73) to[out=60,in=-168] (-4.62,-.47);
+ \draw[sea!60,thick] (-3,0) to[out=30,in=-110] (-1.25,.85);
+ \draw[rust!60,thick] (-5,.82) to[out=-25,in=140] (-3,0);
+ \draw[rust!60,thick] (-1.53,-.71) to[out=-17,in=160] (-1.05,-.86);
+ \draw[thick,sea,->] (-4.62,-.47) to[out=12,in=-150] (-3,0);
+ \draw[thick,rust,->] (-3,0) to[out=-40,in=163] (-1.53,-.71);
+ \fill[ink] (-3,0) circle (.065) node[above=4pt]{\(F\)};
+ \node[sea,below] at (-4.08,-.39) {\(|t|_*\)};
+ \node[rust,above right] at (-2.21,-.45) {\(|u|_*\)};
+ \node[text width=5.9cm,align=left,ink] at (2.37,.03)
+ {Local view at the common point.\\
+  The path to another circle goes through the first direction.};
+\end{tikzpicture}
+\end{center}
+\topic{One estimate.}
+For a triple as on page four, there are constants \(0<c\le C\) with
+\[
+  \boxed{\quad c\,\delta\ \le\
+  \|Y_i(t)-Y_j(u)\|_\infty\ \le\ C\,\delta\quad}
+\]
+for every pair of explanations. The upper bound follows by integrating
+the bounded velocities. On one circle consider
+\[
+  \frac{Y_i(t+h)-Y_i(t)}h=\int_0^1 Y_i'(t+\lambda h)\,d\lambda .
+\]
+The right side is continuous and nonzero for \(|t|,|h|\le\pi\).
+At \(h=0\) use the velocity. Elsewhere use injectivity. Its norm has
+positive minimum.
+
+On different circles, near the common point, the difference is
+\(tY_i'(0)-uY_j'(0)+o(|t|+|u|)\).
+The linear part has positive minimum norm on \(|t|+|u|=1\) by
+independence. Away from a small neighborhood of \((0,0)\), use
+compactness of the remaining angle square and absence of other
+intersections. Take the smallest constant over the finite list.
+
+\topic{With noise of size \(\epsilon\).}
+If two explanations both fit the readings to within \(\epsilon\) in
+each coordinate, then \(\delta\le2\epsilon/c\). In particular, when
+the true turn satisfies \(|t|_*>2\epsilon/c\), no other candidate fits.
+The constant depends on the list and the chosen settings.
+
+\where{At the first direction the entire original list still agrees.
+Even perfect settings cannot give a positive, angle-independent margin
+between distinct candidates as the turn tends to zero.}
+
+\newpage
+\step{OPTIMALITY AND INPUTS \quad / \quad 6 OF 6}{Why two real readings fall short}
+
+Suppose two real readings obey the lower bound on page five. Pick two
+candidates. Their responses are closed \(C^1\) curves \(f,g\) in \(\R^2\)
+meeting only at \(f(0)=g(0)\). Substituting \(t=ha,\ u=hb\), dividing
+by \(|h|\) and taking \(h\to0\) gives
+\[
+     \|af'(0)-bg'(0)\|_\infty\ge c(|a|+|b|).
+\]
+Thus they cross transversely just once. Here is a direct reason why this
+is impossible, even if we use only the lower bound between the two curves.
+
+\topic{Signed crossings cancel.}
+Set \(H(t,u)=f(t)-g(u)=(X,Y)\) on \([-\pi,\pi]^2\).
+Its only zero is \((0,0)\), where \(\det DH\ne0\). Choose a smooth
+nonnegative function \(\rho\) supported near zero in the target plane,
+positive there. By compactness we can make its support so small that
+\(\det DH\) has fixed strict sign wherever \(\rho(H)>0\).
+Consequently \(\int \rho(H)\det DH\,dt\,du\ne0\). But for
+\(A(x,y)=\int_0^x\rho(z,y)\,dz\),
+\[
+  \rho(H)\det DH=
+    \partial_t\!\left(A(H)Y_u\right)-
+    \partial_u\!\left(A(H)Y_t\right).
+\]
+The mixed derivatives of \(Y\) vanish. Integrating in the indicated
+variables gives zero by equality at the two ends of each period.
+This proves optimality for the uniform lower bound.
+
+\topic{Why the response is analytic.}
+For a fixed listed solid with analytic boundary \(\Gamma\), solve the
+exterior Dirichlet problem with boundary data
+\(-\ee^{\iu kx\cdot d_t}|_\Gamma\). The classical sound-soft direct
+problem gives a fixed bounded linear solution operator from
+\(H^{1/2}(\Gamma)\) to \(H^1\) on a bounded exterior collar reaching
+past an enclosing circle. The boundary data are analytic in \(t\) in
+this norm. Thus differentiation applies the same operator to
+\(-w_t|_\Gamma\). The far-field integral on the enclosing circle pairs
+the solution's Cauchy traces with \(\ee^{-\iu k e_s\cdot x}\) and its
+normal derivative. Both kernels are analytic in \(s\) in trace norms.
+This proves joint real analyticity and the derivative formula on page three.
+The outgoing expansion of the same integral gives the uniform
+\(O(1/r)\) error after removing \(\ee^{\iu kr}/\sqrt r\). Both total fields
+extend continuously by zero across the fixed material.
+
+\where{Lean verifies the inverse estimates assuming the fixed-obstacle
+angular experiments and their regularity. The direct-problem input here
+uses classical scattering theory. See Colton and Kress, \emph{Inverse
+Acoustic and Electromagnetic Scattering Theory}, 4th ed.}
+\end{document}

@@ -42,6 +42,8 @@ The least match has exactly $q$ bounded nonzero chambers for $2^q$ candidates. T
 
 For these examples the only bad second direction is the original one. The [second-wave walkthrough](one_wave_separation.tex) explains the four-field argument and shows why even compact matches with thin additions share the same interior after a turn. See the [proof and checks](../scratchpad/unconditional-round/359-second-direction.md).
 
+**What if the second angle is unknown?** A common exposed disk fixes the direction and a nonzero complex multiplier from a full second recording. At the original frequency and known amplitude, [three real readings](one_wave_receivers.tex) suffice even with unknown angle. They give a uniform lower bound on the distance between explanations, with every copy of the first direction treated as one point. Two smooth readings cannot give this bound. The [verification record](../scratchpad/unconditional-round/360-unknown-direction.md) separates the classical forward theory from the Lean proof.
+
 | Further question | Supporting papers |
 |---|---|
 | What changes in higher dimensions? | [Higher-dimensional construction](one_wave_dimensions.tex) |
