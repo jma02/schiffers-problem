@@ -136,7 +136,9 @@ vanishes on every outer wall, and has no zero in any \(H_i\).
 On \(E_S\) we just restrict \(u\). It still solves
 \((\Delta+k^2)u=0\), has the prescribed incident plane and outgoing
 scattered part, and vanishes along the chosen walls. Every restriction
-agrees near infinity. That proves the lower bound \(2^q\).
+agrees near infinity. This gives at least \(2^q\) matches. If \(F=0\),
+Rellich and continuation leave just the incident plane in the exterior.
+Its modulus is one, contradicting even one zero wall.
 
 \topic{Where the two walls come from.}
 Scale to \(k=1\). Start with the local model
@@ -149,8 +151,9 @@ in the radial variable. When the local input changes, one real part
 of the field in a rotating frame still cuts out the walls. To make the other part
 zero as well, vary the outgoing angular coefficients. The equations
 for orders \(1-n,1+n\) give a two-by-two system for each \(n\ge1\).
-The inverses are uniformly bounded. A flux identity removes the last
-scalar error. This gives an open set of inputs for which both walls fit.
+In normalized trace coordinates the inverses are uniformly bounded.
+A flux identity removes the last scalar error. Both walls then fit
+for an open set of inputs.
 
 \topic{How the prescribed wave enters.}
 A finite distant array approximates a suitable regular input at each
@@ -165,19 +168,19 @@ model alone would have the wrong incidence at infinity.}
 \newpage
 \step{THE UPPER BOUND \quad / \quad 3 OF 6}{How to rule out a hidden chamber}
 
-A rival might put material beyond the largest choice. To exclude this,
-we make sure every point of nonzero fluid outside \(K_{\I}\) connects
-through nonzero fluid to infinity. The obstacle walls stay fixed
-after the construction. During the construction they can move.
+To rule out an open protrusion beyond \(K_{\I}\), we connect every
+point of its nonzero exterior fluid to infinity through nonzero fluid.
+Thin additions on the zeros will need separate treatment.
 
 \topic{Two ways a chamber can be too small.}
 At \(k=1\), fix \(\epsilon>0\) so that every bounded nonzero chamber
 has area at least \(2\epsilon\). One real projection of the complex field
 takes both signs there. Indeed, an open set where the field has fixed
 phase would force that phase throughout the connected exterior, at odds
-with the incident plane at infinity. The positive and negative parts
-give two disjoint Dirichlet tests of Rayleigh quotient one, each costing
-at least \(\epsilon\) in area by the planar Sobolev inequality.
+with the incident plane at infinity. Truncating the two signs away
+from zero gives compactly supported tests whose Rayleigh quotients
+tend to one. The planar Sobolev inequality costs at least \(\epsilon\)
+in area on each sign region.
 A chamber cannot fit in a strip of width less than \(\pi\) either.
 Page five gives an elementary proof of the width test.
 
@@ -203,17 +206,17 @@ Page five gives an elementary proof of the width test.
 \end{center}
 
 \topic{What to keep.}
-Use a large reporting disk at each site. The radial model has further
-zero circles there. A small third angular mode in the local target
-opens a radial passage through each later circle. For the local field \(U\), the quantity
-\(\Im(\ee^{-\iu\theta}U)\) starts at zero. Its derivative after
-refitting is nonzero at some angle on each later circle. On a short
-radial segment there, that derivative stays away from zero. A small
-positive perturbation therefore makes the segment clear. There are
-only finitely many circles up to the reporting radius. Keep a passage
-across each thin band and the closed annuli away from the circles. Thin omitted bands together with
-the uncertainty in the moving wall cost at most
-\(\epsilon/(q+1)\) per site.
+At each site fix \(r_0<b<r<L\), with \(r<4\). Every refitted
+outer piece contains the disk of radius \(r_0\) and lies in the disk
+of radius \(r\). Work from \(r\) out to the reporting circle of
+radius \(L\). The radial model has finitely many later zero circles
+there. A small third angular mode opens a passage across each one.
+Indeed, \(\Im(\ee^{-\iu\theta}U)\) initially vanishes. Its derivative
+after refitting stays away from zero on a short radial segment across
+each circle. A small positive perturbation clears those segments.
+Keep them and the closed annuli away from the circles, all connected
+to the reporting circle. The omitted bands and the annulus from \(r_0\)
+to \(r\) together cost at most \(\epsilon/(q+1)\) per site.
 
 Around each old array disk we can omit a unit neighborhood.
 Draw a square enclosing it, with half-side \(1.02\) and center shifted
@@ -231,21 +234,21 @@ are needed. No count of the individual zeros left in a band is required.}
 Enclose the old array and the sites in a large disk \(B\). Beyond \(B\)
 the incident wave dominates the old scattered wave. Pick an anchor
 there. In the retained fluid, choose finitely many compact connected
-patches of nonzero field covering all but area \(<\epsilon\) inside
-\(B\). The old analytic field has a zero set of area zero in the fluid.
+patches of nonzero field. They miss area \(<\epsilon\) of the retained
+fluid in \(B\), since the old field's zeros there have area zero.
 
 Join the patches and square boundaries to the anchor by polygonal
 paths with nonzero vertices. The passages let the paths leave the
 site reporting disks without hitting zeros inside them. All crossings
-of zeros occur in the open region \(O\) outside the reporting disks.
-On each segment the old field is analytic and nonzero at the endpoints,
-so only finitely many crossings occur.
+lie in \(O\), the exterior of the closed site reporting disks and the
+old unit reporting disks. Analyticity along each segment and nonzero
+endpoints give only finitely many crossings.
 
 \topic{Now choose a center.}
 Add a sound-soft disk of radius \(\exp(-1/s)\), \(s>0\), at a remote
-point \(y\). Recompute the walls and all the scattered waves.
-With \(U\) the old field and \(H_0=H_0^{(1)}\), the uniform expansion
-along the paths is
+point \(y\) whose closed unit disk misses \(B\), the paths and patches.
+Refit all walls and waves. For each fixed such \(y\), uniformly on this
+compact network, with \(U\) the old field and \(H_0=H_0^{(1)}\),
 \[
  U_{y,s}(x)=U(x)+sV_y(x)+o(s),\qquad
  V_y(x)=-\tfrac{\iu\pi}{2}U(y)H_0(|x-y|)+E_x(y).
@@ -264,8 +267,8 @@ The factor \(U(y)\) must stay in the formula. It can itself vanish
 at the crossing.
 
 Suppose a nonzero real linear functional \(\ell\) kills \(V_y(x)\)
-for a whole open ball of centers. The identity continues through
-\(O\setminus\{x\}\). An analytic term cannot cancel a logarithm
+for a whole open ball of centers. Since \(O\setminus\{x\}\) is
+connected, the identity holds throughout it. An analytic term cannot cancel a logarithm
 times a nonzero analytic germ. Restrict to a ray on which the first
 nonzero Taylor coefficient survives to see this. Thus \(\ell(U)\)
 vanishes near \(x\) and hence throughout \(O\), impossible since \(U\)

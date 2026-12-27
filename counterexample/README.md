@@ -40,6 +40,8 @@ For a walkthrough of the full proof, start with [When the finite-list bound is a
 
 The least match has exactly $q$ bounded nonzero chambers for $2^q$ candidates. This gives equality in the [finite-list bound](../finite-list/README.md).
 
+For these examples the only bad second direction is the original one. The [second-wave walkthrough](one_wave_separation.tex) explains the four-field argument and shows why even compact matches with thin additions share the same interior after a turn. See the [proof and checks](../scratchpad/unconditional-round/359-second-direction.md).
+
 | Further question | Supporting papers |
 |---|---|
 | What changes in higher dimensions? | [Higher-dimensional construction](one_wave_dimensions.tex) |

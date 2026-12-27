@@ -1,0 +1,321 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[hidelinks]{hyperref}
+\definecolor{sea}{RGB}{14,102,104}
+\definecolor{rust}{RGB}{153,66,28}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\List}{\mathcal L}
+\newcommand{\bd}{\partial}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\iu}{\mathrm i}
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{\color{sea}#1}\quad}
+\definecolor{ink}{RGB}{28,45,60}
+\definecolor{mist}{RGB}{236,246,245}
+\definecolor{silt}{RGB}{86,98,106}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\I}{\mathcal I}
+\newcommand{\ex}[1]{\R^2\setminus #1}
+\newcommand{\step}[2]{\noindent{\sffamily\small\bfseries\color{sea}#1}\par
+  \smallskip\noindent{\sffamily\LARGE\bfseries\color{ink}#2\par}\medskip}
+\newcommand{\where}[1]{\vfill\noindent{\color{sea}\rule{\linewidth}{.45pt}}\par
+  \smallskip\noindent{\small\color{silt}#1\par}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.04}
+\newcommand{\Int}{\operatorname{int}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Sset}{\mathcal S}
+\begin{document}
+
+\step{THE SECOND MEASUREMENT \quad / \quad 1 OF 5}{Every new direction separates this list}
+
+A first plane wave can leave exactly \(2^q\) regular closed obstacles
+on the list, for any positive integer \(q\). Which second directions work
+at the same wave number?
+For the examples in \emph{When the finite-list bound is attained}, the only
+bad choice is to repeat the original wave.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\small]
+ \foreach \x/\r/\s in {-4.8/.15/.15,-1.6/.47/.15,1.6/.15/.47,4.8/.47/.47}{
+  \begin{scope}[shift={(\x,0)}]
+  \foreach \t in {-.91,-.63,-.35}{\draw[sea!55] (\t-.58,-.46)--(\t-.58,.46);}
+  \draw[->,very thick,sea] (-1.38,0)--(-.61,0);
+  \foreach \a/\b in {0/\r,1.05/\s}{
+     \draw[dashed,sea] (\a,.04) circle (.47);
+     \filldraw[fill=sea!42,draw=sea] (\a,.04) circle (\b);
+  }
+  \foreach \a in {.09,.35,.61,.87}{\fill[ink] (\a,-.68) circle (.039);}
+  \draw[->,rust,line width=1pt] (-.52,1.35)--(-.14,.63);
+  \end{scope}
+ }
+ \foreach \x/\n in {-4.48/1,-1.28/2,1.92/3,5.12/4}
+   \node[rust] at (\x,-1.15) {\(G_{\n}\)};
+\end{tikzpicture}
+
+{\small\color{silt}At two sites all four choices give the same first pattern \(F\).\\
+The teal arrow is the first incidence. The rust arrow is a new incidence.\\
+The four second patterns \(G_j\) are pairwise distinct whenever measured.}
+\end{center}
+
+\topic{The experiment.}
+Fix \(k>0\) and \(d\in S^1\). The total field for a compact sound-soft
+obstacle \(J\subset\R^2\) solves \((\Delta+k^2)v=0\) on \(J^c\)
+and extends continuously by zero across \(J\). We require the whole
+complement \(J^c\) to be connected. Subtract the
+incident plane \(\ee^{\iu k d\cdot x}\) to get the outgoing scattered field
+\(\ee^{\iu k|x|}|x|^{-1/2}(F(\hat x)+O(|x|^{-1}))\) uniformly in
+\(\hat x=x/|x|\). We observe the full complex function \(F\).
+
+\begin{theorem}
+For every prescribed \(k,d,q\) as above there is a nonzero \(F\) with
+exactly \(2^q\) regular closed matches \(J=\cl{\Int J}\). Their interiors
+are the \(2^q\) open matches, all with analytic walls. For every
+\(e\in S^1\setminus\{d\}\), any second pattern at \(k,e\) leaves
+at most one regular closed match.
+\end{theorem}
+
+\topic{How the proof works.}
+A disagreement between two rivals would force the two waves to
+vanish along the boundary of one small region. Each wave contributes
+two independent real functions. An energy estimate permits at most
+three such functions in that region. This is why the geometry of this
+list matters.
+
+Here open obstacles are nonempty bounded open sets with one-sided
+\(C^2\) walls and connected exterior. We compare them by taking
+their closures. Even among \emph{all} compact matches, the two measurements determine
+the interior and both zero-extended fields. When any match exists,
+there is a least one \(L\) and a greatest one \(Z\). Every closed set
+between them is a match. Page four identifies both endpoints.
+
+\where{We prove this for the constructed first patterns. We allow disconnected
+material and require a classical solution for each measurement being matched.
+The argument leaves open whether two prescribed waves work for every first pattern.}
+
+\newpage
+\step{THE LOCAL TEST \quad / \quad 2 OF 5}{Four independent fields in one disk}
+
+Let \(J\) be compact with nonempty interior and connected complement.
+Let \(v,f\) be its total fields for \(d,e\) at the same \(k\), with \(e\ne d\).
+Suppose a nonempty open region \(A\subset J^c\) has \(v=f=0\) on
+\(\bd A\). We claim \(A\) cannot fit in any disk of radius \(4/k\).
+
+\topic{There are four independent real functions on \(A\).}
+Write a proposed real relation as \(\Re(av+bf)=0\) with \(a,b\in\C\).
+Analyticity propagates it throughout \(J^c\). Write \(av+bf=P+w\), where
+\[
+ P=a\ee^{\iu k d\cdot x}+b\ee^{\iu k e\cdot x}
+\]
+and \(w\) is outgoing. Then \(\Re P\to0\) at infinity. Along any ray
+it is a finite sum of exponentials. Group equal frequencies and take
+the long-time mean of its squared modulus. This gives the sum of the
+squared coefficient moduli, hence zero. Thus \(\Re P=0\) everywhere.
+
+Now \(w\) is purely imaginary. The real part of its Sommerfeld condition
+gives \(k\sqrt{|x|}\,\Im w\to0\). Rellich's theorem and continuation give
+\(w=0\). Thus \(P\) vanishes on \(\bd J\). Each line perpendicular to
+\(d-e\) through an interior point reaches \(\bd J\). Along that line both
+plane waves acquire the same phase factor, so \(P=0\) on \(\Int J\).
+It follows that \(P=0\) everywhere and \(a=b=0\). This argument includes
+\(e=-d\), where the incident waves alone have dependent real parts.
+
+\topic{Only three square modes lie below the threshold.}
+If \(A\) fits in the disk, every real combination \(h\) of those four functions satisfies
+\[
+ h\in H^1_0(A),\qquad \int_A|\nabla h|^2=k^2\int_A h^2 .
+\]
+Indeed, test with
+\((h-\delta)_+-(-h-\delta)_+\), compactly supported in \(A\).
+The gradient integrals on \(\{|h|>\delta\}\) increase to the full
+energy. The right sides converge by domination. The truncations then
+converge in \(H^1\), using \(\nabla h=0\) almost everywhere on \(\{h=0\}\).
+
+A disk of radius \(4/k\) fits in a square of side \(8/k\).
+Extend by zero into that square. Its Dirichlet levels are
+\((m^2+n^2)(\pi k/8)^2\), \(m,n\ge1\).
+The first four values of \(m^2+n^2\) are \(2,5,5,8\), and
+\[
+  5 < 64/\pi^2 < 8.
+\]
+Only \((1,1),(1,2),(2,1)\) are at or below \(k^2\).
+A nonzero combination orthogonal to these three modes has quotient at
+least \(\pi^2 k^2/8>k^2\), a contradiction.
+
+\where{The entire boundary of the region must carry zero values of both fields.
+A small patch where the obstacles differ would not suffice. Page five gives
+the elementary estimate used in the formal proof.}
+
+\newpage
+\step{THE CONTINUATION ARGUMENT \quad / \quad 3 OF 5}{Where can two rivals disagree?}
+
+\topic{Three facts from the one-wave construction.}
+Let \(T\) be the largest regular closed choice, \(B\) the smallest, and
+\(u\) the first field for \(T\). Write
+\(\N=\{x\in T^c:u(x)\ne0\}\).
+\begin{enumerate}
+\item \(\N\) is connected and dense in \(T^c\). It contains the exterior
+of a sufficiently large disk.
+\item Every compact match \(J\) contains \(B\), with \(\Int B\ne\varnothing\).
+Such \(J\) may have extra points outside \(T\).
+\item \(\Int T\setminus B\) lies in finitely many pairwise disjoint compact
+pieces \(W_i\), each in a disk of radius \(4/k\).
+\end{enumerate}
+For the last fact scale to \(k=1\). The radial profile is
+\(J_1+\beta Y_1\) with \(\beta\to0\) as the inner radius shrinks.
+The alternating series gives \(J_1(1)>0\) and
+\[
+  J_1(4)<2\bigl(1-2+4/3-4/9+4/45\bigr)=-2/45 .
+\]
+Indeed the tail starts negative with decreasing term magnitudes.
+These signs persist for small \(\beta\), so the next root after the
+small inner one lies below four. Choose the refit small enough to
+preserve that strict bound.
+Only individual sites need to fit. The full array can be much larger.
+
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1cm,y=1cm,>=Latex]
+  \foreach \x in {-3.95,0,3.95}{
+    \draw[sea!70,dashed] (\x,0) circle (.99);
+    \filldraw[fill=mist,draw=sea,thick] (\x,.01) ellipse (.88 and .69);
+    \filldraw[fill=sea!55,draw=sea] (\x,.01) ellipse (.33 and .26);
+    \node at (\x,-1.25) {\(W_{\ifdim\x pt<0pt 1\else\ifdim\x pt>0pt 3\else 2\fi\fi}\)};
+  }
+  \draw[rust,thick,->] (0,0)--(.70,.70) node[above right]{\(4/k\)};
+  \draw[ink,->] (-2.02,.4)--(-3.58,.03);
+  \node[above,ink] at (-2,.41) {fixed material};
+  \node[align=center] at (2,-.06) {exterior\\fluid};
+\end{tikzpicture}
+\end{center}
+
+\topic{Agreement reaches the largest choice.}
+Suppose \(J,K\) match both patterns. Rellich gives agreement far away
+for each pair of fields. No path in \(\N\) starting far away can first
+hit \(J\) or \(K\). At a first hit, continuity would equate \(u\ne0\)
+with a zero boundary value. Hence \(\N\) is common fluid.
+Continue both field equalities through \(\N\), then use density and
+continuity to obtain equality on \(\cl{T^c}\).
+
+\where{The second field for \(T\) is never needed. The nonzero set of its
+first field supplies the paths along which we compare the two rivals at the
+second measurement.}
+
+\newpage
+\step{THE COMPACT CLASSIFICATION \quad / \quad 4 OF 5}{The smallest and largest matches}
+
+\topic{Continue both equalities.}
+Let \(G\) be the interior of the set where both pairs of extended fields
+agree. Then \(T^c\subseteq G\). If either equality fails in \(J^c\),
+the set
+\[
+       A=J^c\setminus\cl G
+\]
+is nonempty and open. Since \(B\subseteq J\), it lies in
+\(\Int T\setminus B\). Both fields for \(J\) vanish on \(\bd A\).
+Indeed they vanish on \(J\), and any remaining boundary point is
+in \(\cl G\). If it lies in \(K\), use continuity from \(G\).
+Otherwise a ball there is fluid for both rivals. It meets \(G\)
+and analyticity extends both equalities across the ball,
+contradicting contact with \(A\).
+
+Every connected component of \(A\) is open. Its boundary lies in
+\(\bd A\), since any ball inside \(A\) meeting the component lies
+entirely in it. Each component lies in a single \(W_i\) by separation
+of the pieces.
+Page two rules this out. Interchange \(J,K\) to obtain agreement
+everywhere. Write \(v,f\) for the two determined extensions.
+All rivals have the same interior, namely \(\Int\{v=0\}\), since \(v\)
+cannot vanish on an open part of any rival's connected exterior.
+
+\topic{Intersect all matches.}
+Suppose the joint list \(\Sset\) is nonempty and set
+\[
+     L=\bigcap_{J\in\Sset}J,\qquad Z=\{x:v(x)=f(x)=0\}.
+\]
+The set \(L\) is compact. Its complement is a union of connected
+exteriors sharing any point with \(v\ne0\). Each point of \(L^c\)
+inherits the two field equations from a rival whose exterior contains it.
+Both extensions vanish on \(L\). Their far fields are unchanged.
+Thus \(L\) itself matches.
+
+\topic{Add common zeros.}
+The set \(Z\) is closed and bounded since \(|v|\to1\).
+Let \(L\subseteq K\subseteq Z\) be closed. Its exterior contains
+\(\N\), where \(v=u\ne0\). Any component missing \(\N\) must be
+in \(\Int T\setminus B\), since it is open and \(\N\) is dense in \(T^c\).
+Its boundary lies in \(K\), so the local test applied to \(L\)
+rules it out. Thus \(K^c\) is connected. Restrict both fields to obtain
+\[
+ \boxed{\quad \Sset=\{K\ \text{closed}:L\subseteq K\subseteq Z\}.\quad}
+\]
+In particular \(Z\) matches. A regular closed match, when present,
+equals \(L\), since all interiors coincide and \(L\) is closed.
+
+\where{The compact match is unique exactly when \(L=Z\). For instance,
+if \(Z\setminus L\) consists of \(m\) points, the list has \(2^m\) members.
+The theorem does not assert that positive \(m\) occurs.}
+
+\newpage
+\step{INSIDE THE FORMAL PROOF \quad / \quad 5 OF 5}{How the square estimate is checked}
+
+The short argument on page two uses the spectrum of a square.
+Here is a direct proof of the one estimate we need. Rescale the
+physical disk by \(3k/8\) to a disk of radius \(3/2\) centered in
+\(Q=(0,\pi)^2\). The new wave number is \(8/3\).
+Four independent fields supply a nonzero real combination \(h\)
+orthogonal to
+\[
+ \sin x\sin y,\qquad \sin x\sin(2y),\qquad \sin(2x)\sin y.
+\]
+Its energy is \(64/9\) times its squared norm. We will show it must be
+at least eight times that norm.
+
+\topic{One interval.}
+For \(a\in C^1[0,\pi]\) vanishing at the endpoints let \(P\) denote
+orthogonal projection onto \(\sin x\). For every continuous \(g\)
+orthogonal to \(\sin x,\sin(2x)\), we claim
+\[
+ \|a'\|^2\ge 4\|a\|^2-3\|Pa\|^2+6\langle a,g\rangle-3\|g\|^2. \tag{1}
+\]
+Add \(\alpha\sin x+\beta\sin(2x)\) to \(a\) to get \(H\) vanishing
+at both trisection points. The two sines there have respective value
+pairs \((s,s),(s,-s)\), with \(s=\sqrt3/2\), so this is possible.
+On each third, with midpoint \(m\), put
+\(t(x)=\frac83\tan(\frac83(x-m))\). No pole lies in the interval.
+Integrating \((H'+tH)^2\) and using \(t'-t^2=64/9\) gives
+\(\|H'\|^2\ge7\|H\|^2\) after summation.
+
+Write \(E(a)=\|a'\|^2-4\|a\|^2\). Integration by parts gives
+\(E(H)=E(a)+3\|Pa\|^2-3\|PH\|^2\), since the second sine contributes
+zero. Now
+\[
+ E(H)\ge3\|H\|^2\ge6\langle H,g\rangle-3\|g\|^2,\qquad
+ \langle H,g\rangle=\langle a,g\rangle ,
+\]
+which proves (1).
+
+\topic{Two axes.}
+Let \(P_x,P_y\) be the first-sine projections in the respective variables.
+Apply (1) horizontally to smooth Dirichlet approximants of \(h\), using
+\(g=P_yh\) on each line. The three orthogonality conditions above
+justify this test since
+\[
+ (P_yh)(x,y)=\frac{2\sin y}{\pi}\int_0^\pi h(x,t)\sin t\,dt
+\]
+is orthogonal to \(\sin x,\sin(2x)\) for each \(y\). Use \(P_xh\)
+on vertical lines. Integrate and pass to the limit.
+Since \(\langle h,P_yh\rangle=\|P_yh\|^2\), the horizontal correction
+is \(3\|P_yh\|^2-3\|P_xh\|^2\). The vertical correction cancels it.
+Hence \(8\|h\|^2\le(64/9)\|h\|^2\), impossible.
+
+\where{Lean uses \(C^1\) truncations converging uniformly with the required
+energy limit. Only \(h\) has to satisfy the three moment equations.
+The full result is \texttt{Schiffer.problem\_one\_separation}.}
+\end{document}
