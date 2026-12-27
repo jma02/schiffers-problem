@@ -1,0 +1,732 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\definecolor{sea}{RGB}{14,102,104}
+\definecolor{rust}{RGB}{153,66,28}
+\definecolor{ink}{RGB}{28,45,60}
+\definecolor{silt}{RGB}{86,98,106}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\U}{\mathbb S^{n-1}}
+\newcommand{\T}{\mathbb S^1}
+\newcommand{\bd}{\partial}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\iu}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\ran}{\operatorname{Ran}}
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{\color{sea}#1}\quad}
+\newcommand{\step}[2]{\noindent{\sffamily\small\bfseries\color{sea}#1}\par
+  \smallskip\noindent{\sffamily\LARGE\bfseries\color{ink}#2\par}\medskip}
+\newcommand{\where}[1]{\vfill\noindent{\color{sea}\rule{\linewidth}{.45pt}}\par
+  \smallskip\noindent{\small\color{silt}#1\par}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.04}
+\newcommand{\Lc}{\mathcal L}
+\newcommand{\dx}{\partial_1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pagehead}[2]{\step{ONE WAVE WITH UNKNOWN GAIN \quad / \quad #1 OF 12}{#2}}
+\begin{document}
+
+\pagehead{1}{One plane wave with unknown amplitude}
+
+Suppose we know the direction and wavelength of a plane wave. We measure
+the scattered wave in every observation direction, preserving relative
+amplitudes and phases. We have lost one complex factor common to the
+whole recording. Can infinitely many obstacles now fit the data?
+
+\begin{theorem}\label{t:main}
+Fix \(n=2\) or \(3\), \(k>0\) and \(d\in\U\). Let \(D\subset\R^n\) range over nonempty
+bounded open sets with one-sided \(C^{1,\mathrm{Dini}}\) boundary and connected exterior
+\(E_D=\R^n\setminus\cl D\). Write \(F_D\) for the full complex far field
+of the outgoing solution \(w_D\) of
+\[
+     (\Delta+k^2)w_D=0\quad\text{in }E_D,\qquad
+     w_D=-p\quad\text{on }\bd D,\qquad p(x)=\ee^{\iu k d\cdot x}.
+\]
+For every nonzero function \(F:\U\to\C\), the set
+\[
+ \big\{(D,\alpha):\ \alpha\in\C\setminus\{0\},\quad
+                      \alpha F_D=F\big\}
+\]
+is finite.
+\end{theorem}
+
+Here \(C^{1,\mathrm{Dini}}\) means that the gradient of each local
+wall graph has a modulus \(\omega\) with \(\int_0^1\omega(t)\,dt/t<\infty\). In particular \(C^2\) walls
+qualify. The factor \(\alpha\) is the unknown incident amplitude. The same formula
+describes an unknown complex calibration of the receiver. A single
+obstacle never gives a zero pattern, since Rellich's lemma would force
+\(w_D=0\) in its exterior, in conflict with its boundary values.
+
+\topic{What needs proving.}
+For each fixed \(\alpha\), the calibrated finite-list theorem applies to
+\(F/\alpha\). We prove that only finitely many \emph{values of}
+\(\alpha\) are possible. There is no lower bound on the size of the
+obstacles and no upper bound on their number of components.
+
+\topic{The idea.}
+Infinitely many distinct amplitudes would force a sequence of solids
+to shrink onto a common compact set \(K\). An energy identity turns
+the limiting source into a positive measure. The most informative point
+of \(K\) is a point furthest in the direction of the plane wave.
+
+Move that point to the origin and take \(d=e_1\).
+At distances \(r_j\downarrow0\) where the positive axis meets the
+shrinking walls, the proof gives two estimates on the same numbers,
+\[
+       \color{sea}\delta_j\ge c r_j,\qquad
+       \color{rust}\delta_j=o(r_j).
+\]
+The first comes from a sine comparison near the supporting plane. The second
+comes from the imaginary part of the field.
+
+\where{The calibrated input is Theorem~1 of the companion finite-list
+paper. Taking closures identifies our open sets with its regular closed
+solids. The planar examples with multiple matches still apply.}
+
+
+\newpage
+\pagehead{2}{Different amplitudes keep the walls apart}
+
+Suppose infinitely many distinct amplitudes \(\alpha_j\) work.
+Keep one solid \(K_j=\cl{D_j}\) for each. Let \(w_j=\alpha_j w_{D_j}\),
+with far field \(F\) and wall value \(-\alpha_j p\). By Rellich and
+continuation the \(w_j\) agree near infinity. Our normalization is
+\(w_j(r\omega)=r^{-(n-1)/2}\ee^{\iu kr}(F(\omega)+O(r^{-1}))\).
+
+\topic{A common normalization.}
+On a sphere enclosing \(K_j\) set
+\[
+  Q=\int_{\bd B_R}(\cl p\,\partial_r w_j-w_j\partial_r\cl p).
+\]
+Green's identity makes this independent of the sphere and hence of \(j\).
+The total field \(\alpha_j p+w_j\) has zero imaginary flux there by its
+zero wall value. The plane contributes zero, the scattered part
+contributes \(k\|F\|_2^2\), and the cross term gives
+\[
+       \Im(\cl{\alpha_j}Q)=-k\|F\|_2^2 .
+\]
+In particular \(Q\ne0\). Set
+\[
+    c_j=-\alpha_j/Q,\qquad W_j=w_j/(Qp)\text{ in }E_{D_j},\qquad
+    W_j=c_j\text{ on }K_j.
+\]
+All \(c_j\) have the same imaginary part
+\(m=-k\|F\|_2^2/|Q|^2\ne0\). All solids lie in one ball. Indeed
+\(|W_1|<|m|\) outside a large ball enclosing \(K_1\). A furthest
+point of a solid reaching that region can be approached along the
+outward ray where \(W_1=W_j\), which would give \(W_1=c_j\) there.
+
+\topic{The geometry.}
+Each compact boundary has finitely many connected components.
+Each such wall bounds a filled material component by Jordan--Brouwer
+separation. Indeed exterior points close to it on the fluid side
+must lie on the unbounded side by connectedness of the exterior.
+Thus the bounded side is filled, and a material path cannot cross
+the wall. This works also for a solid torus.
+
+For two solids let \(G\) be the unbounded component of their common
+fluid. A point of \(\bd G\) cannot be on both walls, since approach
+from \(G\) would give \(c_i=c_j\). Thus each wall meeting \(\bd G\)
+is exposed in full. Its exposed part is closed, and open since the other
+solid is locally absent and the local fluid side is connected.
+
+The exposed walls enclose disjoint regions, since nested walls cannot
+both face infinity. Their joint exterior is connected. A path can detour
+through a connected outer collar of each wall, disjoint from the other
+regions, even when the regions are linked. This exterior contains \(G\)
+and misses \(\bd G\), so it is \(G\). Every material component lies in
+one of the exposed regions.
+
+\where{Each such region is itself a component of one solid. Other
+components inside it belong to the other solid. Thus two components
+from different solids are disjoint or one lies strictly inside the other.
+The entire common fluid is \(G\) and the two normalized fields agree there.}
+
+
+\newpage
+\pagehead{3}{The solids converge to their intersection}
+
+\topic{A fixed fluid point.}
+Fix a reference member \(K_i\). In its exterior, \(\Im W_i-m\) is
+real analytic and tends to \(-m\ne0\). Any point \(x\) there lies in
+only finitely many \(K_j\). Indeed, take a polygonal path in this
+exterior from \(x\) to a point beyond all the solids. Perturb its
+vertices other than \(x\) off the zero set of \(\Im W_i-m\), keeping
+the path in the fluid. Each compact segment has only finitely many
+zeros by one-variable analyticity. If \(x\in K_j\), the last point
+of the path in \(K_j\) has \(W_i=c_j\). Every such crossing thus
+fixes a single amplitude.
+
+\topic{A compact piece of fluid.}
+It follows by dominated convergence that
+\(|K_j\setminus K_i|\to0\). A material component disjoint from \(K_i\)
+would have a nonzero Dirichlet solution \(p(W_i-c_j)\) at \(k^2\)
+inside it. The boundary value follows by continuation from the common
+fluid. Identical vanishing inside would give \(W_i=c_j\) on the
+connected exterior of \(K_i\), impossible at infinity. By Faber--Krahn
+this component would have a volume bounded below in terms of \(k\).
+
+Hence every sufficiently late component meets \(K_i\). If infinitely
+many meet a fixed compact set \(L\) in the reference fluid, each of
+these must contain a component of \(K_i\). Pass to infinitely many
+containing the same one. They are totally ordered by inclusion, so
+their intersections with \(L\) have a common point by compactness.
+This contradicts the preceding paragraph about a fixed fluid point.
+
+\topic{The common core.}
+By compactness in the Hausdorff metric every subsequence has a further
+subsequence converging to a nonempty compact set. The compact fluid argument
+puts that set inside every \(K_i\), while the intersection belongs to
+every limit. Thus
+\[
+       K_j\longrightarrow K=\bigcap_i K_i,\qquad
+       |D_j\setminus K|\longrightarrow0.
+\]
+The volume conclusion follows by taking shrinking neighborhoods of \(K\).
+Off \(K\) the \(W_i\) agree wherever their native fluid regions overlap.
+Denote the resulting function by \(W\). On every compact set off \(K\)
+we have \(W_j=W\) for all sufficiently large \(j\).
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,scale=.94,font=\small]
+  \draw[sea,thick,fill=sea!7] (-2.85,0) ellipse (1.42cm and .97cm);
+  \draw[rust,thick] (-2.65,.04) ellipse (2.32cm and 1.27cm);
+  \draw[rust,thick,fill=rust!5] (1.7,0) ellipse (1.17cm and .94cm);
+  \draw[sea,thick,fill=sea!7] (1.21,.13) circle(.31);
+  \draw[sea,thick,fill=sea!7] (2.09,-.21) circle(.4);
+  \draw[sea,thick,fill=sea!7] (4.54,0) circle(.73);
+  \node[ink] at(-2.85,0) {\(K_i\)};
+  \node[rust] at(-1.2,.07) {\(K_j\)};
+  \node[ink] at(4.54,0) {\(K_i\)};
+  \node[rust] at(1.93,.54) {\(K_j\)};
+\end{tikzpicture}
+
+{\small\color{silt}Schematic of the nesting rule. Separate components can be ordered
+in opposite ways under this geometric rule.}
+\end{center}
+
+\where{If \(x\in K\cap\bd D_i\), the component of \(K_i\) through \(x\)
+lies in every \(K_j\). Indeed the component of \(K_j\) through \(x\)
+cannot lie strictly inside that of \(K_i\). Thus a contact would put an
+entire material component into \(K\). We use this observation twice.}
+
+
+\newpage
+\pagehead{4}{What carries the common far field?}
+
+Use coordinates with \(d=e_1\) and write \(q=x_1\).
+The normalization by \(p\) replaces the Helmholtz operator by
+\[
+  \Lc=\Delta+2\iu k\dx,\qquad
+  (\Delta+k^2)(p f)=p\Lc f .
+\]
+Each \(W_j\) belongs to \(H^1_{\rm loc}\) since the two traces agree.
+Its distributional source \(\sigma_j=\Lc W_j\) is the weak normal trace
+\(\partial_\nu W_j|_{\rm ext}\) on \(\bd D_j\), with \(\nu\) pointing
+into the fluid. This follows by integration by parts, since \(W_j\)
+is constant in the solid. Equivalently \(\Lc W_j\) is the divergence
+of \(\nabla W_j+2\iu k d W_j\). Compute its mass on an enclosing sphere,
+where this last vector has flux
+\[
+ \langle\sigma_j,1\rangle
+ = Q^{-1}\int_{\bd B_R}(\cl p\,\partial_r w_j-w_j\partial_r\cl p)=1 .
+\]
+Here \(\partial_r\cl p=-\iu k(d\cdot\nu)\cl p\).
+Distributional pairings are complex bilinear.
+A test equal to one near every solid is understood in the mass formula.
+
+\topic{An energy estimate.}
+Fix a large ball \(B\) with an outer collar where all fields agree.
+Take a smooth compactly supported cutoff \(\chi\) in \(B\) equal to
+one off that collar. Set \(E_j=\int_B|\nabla W_j|^2\). Then
+\[
+  \|W_j\|_{H^1(B)}^2\le C(1+E_j)
+\]
+by Poincaré with the values fixed on the collar. Along any subsequence
+with \(E_j\to\infty\),
+\[
+ \|W_j\|_{L^2(B\setminus K_j)}=o(\sqrt{E_j}).
+\]
+Indeed \(W_j/\sqrt{E_j}\) is precompact in \(L^2(B)\), and every limit
+vanishes off \(K\), since the unscaled fields there eventually agree on
+compact subsets. Also \(K\subset K_j\).
+
+For fixed smooth \(\varphi\), test the wall source with
+\(\chi\varphi\cl{W_j}\). The trace is \(\varphi\cl{c_j}\).
+The resulting identity along this subsequence is
+\begin{equation}\label{eq:big}
+   \cl{c_j}\,\langle\sigma_j,\varphi\rangle
+       =-\int_B\varphi|\nabla W_j|^2+o(E_j).
+\end{equation}
+Terms differentiating \(\chi\varphi\) and the first-order term are
+bounded by \(C_\varphi\sqrt{E_j}\|W_j\|_{L^2(B\setminus K_j)}\),
+since the gradient vanishes in the solid. Removing \(\chi\) from
+the main term costs only a bounded error.
+
+\where{In particular \(\cl{c_j}=-E_j+o(E_j)\) if \(E_j\to\infty\).
+Conversely bounded energy bounds \(c_j\), by the same test with
+\(\varphi=1\) and the full \(H^1\) bound.}
+
+
+\newpage
+\pagehead{5}{Two ways to obtain a positive source}
+
+Pass to a subsequence with either \(|c_j|\to\infty\) or \(c_j\to c\).
+We will obtain a probability measure \(\mu\) supported on \(K\) and
+the formula
+\begin{equation}\label{eq:potential}
+ W(x)=-\int_K \ee^{-\iu k(x_1-y_1)}\Phi(x-y)\,d\mu(y),
+                         \qquad x\notin K .
+\end{equation}
+Here \(\Phi\) is the outgoing fundamental solution of
+\(-\Delta-k^2\). With \(r=|z|\) we use
+\[
+ \Phi(z)=
+ \begin{cases}
+   \tfrac{\iu}{4}H_0^{(1)}(kr) & (n=2),\\[2pt]
+   \ee^{\iu kr}/(4\pi r) & (n=3).
+ \end{cases}
+\]
+In both cases we will also have \(|K|=0\) and \(K\Subset D_j\)
+for all retained indices.
+
+\topic{Case 1. Unbounded wall values.}
+Here \(E_j\to\infty\) and \(\cl{c_j}/E_j\to-1\).
+Since \(W_j=c_j\) on \(K\),
+\[
+        |K|\,|c_j|^2\le C(1+E_j),
+\]
+so \(|K|=0\). The contact observation on page three now gives
+\(K\Subset D_j\).
+
+The probability measures \(|\nabla W_j|^2\,dx/E_j\) on \(\cl B\)
+have a weakly convergent subsequence. Its limit \(\mu\) is supported
+on \(K\), since the fields stabilize off \(K\). By \eqref{eq:big}
+the sources \(\sigma_j\) converge to the same measure in distributions.
+
+To see the field representation, \(pW_j=-\Phi*(p\sigma_j)\), since the difference is entire
+and outgoing, hence zero by free-space uniqueness. To pass to the
+limit at a fixed \(x\notin K\), insert a smooth cutoff equal to one
+near \(K\) and zero near \(x\). The late sources lie where it is one.
+This proves \eqref{eq:potential} using only distributional convergence
+of the sources.
+
+\topic{Why the sign matters.}
+The wall sources themselves are complex. The conjugate test in
+\eqref{eq:big} replaces them, in the limit, by ordinary nonnegative
+energies. This is what will let us discard parts of an integral whose
+kernel has a fixed sign.
+
+\topic{Case 2. Convergent wall values.}
+Here we can take a weak limit of the fields themselves. To recover
+positivity we will test with their differences on the small region
+between a wall and the core.
+
+\where{Pages six and seven treat only Case 2. In Case 1 go straight
+to page eight. The proof of the kernel estimates will apply to both
+cases, without a prior bound on \(|c_j|\).}
+
+
+\newpage
+\pagehead{6}{The sign of the small wall values}
+
+Suppose \(c_j\to c\). The energies are bounded by
+page four, so take a weak \(H^1(B)\) limit of the \(W_j\).
+It extends \(W\) through \(K\). Set
+\[
+     g=W-c,\qquad \delta_j=c_j-c,\qquad \sigma=\Lc g .
+\]
+Discard the possible index with \(\delta_j=0\). All \(\delta_j\)
+are real, and \(\delta_j\to0\). The source \(\sigma\) has mass one
+and is supported on \(K\), by weak convergence of the \(\sigma_j\).
+
+\topic{Boundary values without smoothness of the core.}
+We say \(g=0\) on \(K\) to mean that
+\(\eta g\in H^1_0(B\setminus K)\) for every smooth cutoff
+\(\eta\) compactly supported in \(B\). Indeed
+\(\eta(W_j-c_j)\) is in this space by the smooth wall trace on
+\(D_j\) and \(K\subset K_j\), and the space is weakly closed.
+This implies zero almost everywhere on \(K\). If \(K\) touched
+\(\bd D_j\), it would contain a whole component through the contact
+point. There \(W\) would have interior trace \(c\) and exterior trace
+\(c_j\), impossible for an \(H^1\) function. Thus
+\[
+  K\Subset D_j,\qquad g=\delta_j\ \text{on }\bd D_j .
+\]
+
+\topic{A second energy test.}
+Let \(A_j=D_j\setminus K\). Define \(h=h_j=1-g/\delta_j\)
+in \(D_j\), extended by zero outside. Then \(h\in H^1_0(D_j)\),
+\(h=1\) on \(K\), and \(ph\) solves Helmholtz on \(A_j\).
+Since \(|A_j|\to0\), the comparison on the next page gives
+\(|h|\le2\) for all large \(j\). Set \(T_j=\int_{D_j}|\nabla h|^2\).
+
+For a smooth compactly supported test \(\varphi\) in \(B\), the source
+annihilates \(\varphi(1-\cl h)\) by the zero condition on \(K\) and
+density of smooth tests off \(K\). Thus
+\[
+ \langle\sigma,\varphi\rangle
+ =\langle\Lc g,\varphi\cl h\rangle
+ =\delta_j\int_{D_j}\varphi|\nabla h|^2
+                      +O_\varphi(|\delta_j|\sqrt{T_j}).
+\]
+Here \(\nabla g=-\delta_j\nabla h\) in \(D_j\), so the two error
+terms come from differentiating \(\varphi\) and from the first-order
+part of \(\Lc\). Taking \(\varphi=1\) near the solids gives
+\[
+     1=\delta_j T_j+O(|\delta_j|\sqrt{T_j}).
+\]
+Since \(\delta_j\to0\), first \(T_j\to\infty\) and then
+\(\delta_j T_j\to1\).
+
+\where{In particular \(\delta_j>0\) eventually, and
+\(\sigma=\mu\) is a positive probability measure. Indeed its action
+on each test is the limit of integration against \(|\nabla h_j|^2\,dx/T_j\).
+Formula~\eqref{eq:potential} follows since \(pW\) is outgoing and
+\((\Delta+k^2)(pW)=p\mu\).}
+
+
+\newpage
+\pagehead{7}{Why the core has zero volume}
+
+\topic{Comparison on small open sets.}
+For any sufficiently small-volume open subset \(A\) of a fixed ball,
+the first Dirichlet eigenvalue exceeds \(k^2\) by Faber--Krahn.
+Thus comparison for \(-\Delta-k^2\) holds by testing the negative
+part of a supersolution with nonnegative boundary values.
+
+In addition, Helmholtz boundary data of modulus at most one give
+a solution of modulus at most two. To see this let \(R_A\) be
+the inverse of the positive Dirichlet Laplacian. For bounded data,
+\(\|R_A\|_{\infty\to\infty}=o(1)\) as \(|A|\to0\).
+Indeed \(R_A1\) is bounded above by the integral over \(A\) of the kernel
+\[
+   \frac{1}{2\pi}\log\frac{L_0}{|x-y|}\quad(n=2),\qquad
+   \frac1{4\pi|x-y|}\quad(n=3),
+\]
+where \(L_0\) exceeds the diameter of the fixed ball. This positive
+potential solves the same Poisson equation. Its supremum tends to
+zero by Cauchy--Schwarz and local square integrability of the kernel.
+The Neumann series for \(S=1+k^2 R_A S\) gives \(1\le S\le2\).
+Compare every real rotation of the solution with \(S\).
+
+Boundary inequalities here mean that the forbidden part of the
+difference belongs to \(H^1_0(A)\). In the application to \(ph\),
+the data are \(p\) on \(K\) and zero on the outer wall. Subtract
+a cutoff of \(p\) supported in \(D_j\) and equal to \(p\) near \(K\).
+The remainder lies in \(H^1_0(A_j)\) by page six and a partition of
+unity. Approximate it there by compactly supported functions and
+truncate to justify the comparisons.
+
+\topic{Use the imaginary equation across \(K\).}
+Write \(h=a+\iu b\) on \(D_j\). Since \(\sigma\) is real,
+\[
+ \Delta b=-2k\dx a\quad\text{on }D_j,\qquad
+ \Delta a= 2k\dx b\quad\text{on }A_j.
+\]
+Test the first by \(q a\), the second by \(q b\), admissible since
+\(b\in H^1_0(A_j)\). The common gradient term cancels on subtraction.
+Using \(\int a\dx b=-\int b\dx a\) gives
+\[
+  2\int b\,\dx a=k\int |h|^2,\qquad
+  \|\nabla b\|_2^2=2k\int b\,\dx a=k^2\int |h|^2 .
+\]
+The second identity uses \(b\) in the first equation. All integrals
+are over \(D_j\). Since \(\nabla b=0\) almost everywhere on \(K\),
+the same test gives \(\|\nabla b\|_2\le 2k\|a\|_{L^2(A_j)}\to0\).
+
+\where{As \(h=1\) almost everywhere on \(K\), we get \(|K|=0\)
+and hence \(|D_j|\to0\). Only the imaginary equation was tested across
+the source. Using the real equation there would introduce a charge term.}
+
+
+\newpage
+\pagehead{8}{A sine comparison at the front of the core}
+
+Translate a point of \(K\) maximizing \(q=x_1\) to the origin and
+reset \(p=\ee^{\iu kq}\). Formula~\eqref{eq:potential} is unchanged,
+since its kernel depends on differences. Now \(K\subset\{q\le0\}\),
+\(0\in K\Subset D_j\), and \(\max_{K_j}q\to0\). Each outward ray
+\(t e\), \(|e|=1\), \(e_1>0\), first exits \(D_j\) at a point
+\(r_j(e)e\) with \(r_j(e)\to0\). These points are distinct, since
+\(W=c_j\) on the walls. Write \(t_j=r_j(d)\) on the axis.
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,scale=1.05,font=\small]
+  \draw[fill=sea!6,draw=sea,thick] (-1.82,0) ellipse (3.1cm and 1.17cm);
+  \draw[rust,dashed,thick] (-3.38,-1.3)--(-3.38,1.26)
+       node[above] {\(q=-\pi/(2k)\)};
+  \draw[silt] (0,-1.31)--(0,1.26) node[above]{\(q=0\)};
+  \draw[ink,very thick](-4,-.17) to[out=42,in=162] (-2.15,.38)
+       to[out=-18,in=176](0,0);
+  \draw[sea](-1.82,.05) ellipse (2.4cm and .82cm);
+  \node[ink] at(-1.73,-.2){\(K\)};
+  \node[sea] at(-1.44,-.96){\(D\)};
+  \draw[->,ink](0,0)--(3,0) node[right]{\(d\)};
+  \draw[->,silt](0,0)--(1.65,1.04)node[right]{\(e\)};
+  \fill[ink](0,0)circle(.055);
+  \fill[rust](.574,0)circle(.057)node[below=3pt]{\(t_j\)};
+\end{tikzpicture}
+\end{center}
+
+\topic{A lower bound in Case 2.}
+There \(u=p(W-c)=p g\) solves Helmholtz off \(K\),
+vanishes on \(K\) in the sense of page six, and equals
+\(\delta_jp\) on \(\bd D_j\). Fix \emph{one} sufficiently late
+\(D=D_i\), with \(\delta=\delta_i>0\). We have \(|u|\le2\delta\)
+in \(D\setminus K\) by page seven.
+
+Compare \(\Re u\) with \(3\delta\sin(kq)\) in the part of
+\(D\setminus K\) where \(q>-\pi/(2k)\). Both solve Helmholtz.
+The sine comparison is strictly below \(-2\delta\) near the cut
+and nonpositive on \(K\) in this strip. On the outer wall it is
+at most \(\delta\cos(kq)\), since this is true for
+\(-\pi/(2k)\le q\le0\) and for sufficiently small positive \(q\).
+The positive part of \(3\delta\sin(kq)-\Re u\) belongs to
+\(H^1_0\) of the comparison region. Indeed it vanishes in a whole
+strip at the artificial cut, has zero outer trace and can be approximated
+near \(K\) using the zero condition on page six. Testing with it gives
+\[
+    \color{sea}\Re u(t d)\ \ge\ 3\delta\sin(kt)
+                      \qquad(0<t\ll1).
+\]
+In particular \(\delta_j\cos(kt_j)\ge3\delta\sin(kt_j)\) for all
+sufficiently large \(j\). The number \(\delta\) on the right is fixed.
+
+\where{It remains to exclude unbounded wall values in Case 1 and to
+show \(\delta_j=o(t_j)\) in Case 2. The kernel step differs in the two
+dimensions. In the plane read page nine and then page twelve. In space
+read pages ten through twelve.}
+
+
+\newpage
+\pagehead{9}{The planar kernel}
+
+\topic{Exclude Case 1 in the plane.}
+On each wall take a highest point in the \(x_2\) coordinate. Here
+\(\dx W=0\) because \(W=c_j\) on the wall and its tangent is horizontal.
+The potential is smooth through the wall, since \(K\Subset D_j\).
+Differentiating \eqref{eq:potential} there gives
+\[
+ k|\Re c_j|\le\sup_{0<|z|\le R}
+      \left|\Im\big(\ee^{-\iu k z_1}\dx\Phi(z)\big)\right|<\infty ,
+\]
+where \(R\) bounds the diameters. Indeed, with \(r=|z|\),
+\[
+ \Phi(z)=-\frac1{2\pi}J_0(kr)\log r+B(r^2)+\frac{\iu}{4}J_0(kr)
+\]
+for real analytic \(B\) near zero. The real derivative of order
+\(1/r\) is multiplied by \(\sin(k z_1)\), and \(\Im\Phi\) is smooth.
+Since \(\Im c_j=m\), this excludes Case 1.
+
+\topic{The moment needed in Case 2.}
+Put \(b(t)=\Im W(t d)-m\). Then \(b(t_j)=0\). Passing to decreasing
+\(t_j\) and applying Rolle's theorem twice gives
+\(\tau_l\downarrow0\) with \(b''(\tau_l)=0\). Now
+\[
+ \Im\!\left(\ee^{-\iu k z_1}\Phi(z)\right)
+          =\frac{k}{2\pi}z_1\log|z|+R_1(z)
+\]
+with \(R_1\) of class \(C^2\) across zero. Indeed \(J_0\) is even with
+\(J_0(0)=1\), so the remaining log coefficient vanishes to order at
+least three. For \(z=t d-y\), \(z_1=t-y_1>0\) and
+\[
+    \dx^2(z_1\log|z|)
+      =\frac{z_1}{|z|^2}\left(3-\frac{2z_1^2}{|z|^2}\right)
+      \ge\frac{z_1}{|z|^2}.
+\]
+For every \(t>0\) differentiation under the integral is regular.
+Using the bounded second derivatives of \(R_1\) at the zeros of
+\(b''\), we get
+\[
+ \sup_l\int_K\frac{\tau_l-y_1}{|\tau_l d-y|^2}\,d\mu(y)<\infty.
+\]
+An atom at zero would contribute its mass divided by \(\tau_l\).
+Fatou's lemma therefore gives
+\[
+   \mu(\{0\})=0,\qquad
+   \int_{K\setminus\{0\}}\frac{|y_1|}{|y|^2}\,d\mu(y)<\infty .
+\]
+
+\where{The one-sided sign and the positivity of the source are essential.
+We have used no smoothness of the core. Continue to page twelve.}
+
+
+\newpage
+\pagehead{10}{In space, use the slope on the axis}
+
+Suppose \(n=3\). The derivative estimate at a highest point on page
+nine no longer has a bounded kernel. Instead we use the values on the
+axis and then differentiate along a wall.
+
+Write \(W=a+\iu b\). For \(t>0\) and \(y\in K\), set
+\[
+    s=-y_1\ge0,\quad \rho^2=y_2^2+y_3^2,\quad
+    r_t=|td-y|=\sqrt{(t+s)^2+\rho^2},\qquad
+    f(t)=\int_K\frac{t+s}{r_t}\,d\mu(y).
+\]
+The function \(f\) is bounded, nondecreasing and concave.
+On the axis, \eqref{eq:potential} gives
+\[
+   b(td)=\frac{k}{4\pi} f(t)+R(t),\qquad R\in C^{1,1}([0,1]).
+\]
+To check the error in all spatial directions, put \(z=x-y\),
+\(r=|z|\). The imaginary kernel is
+\(-\sin(k(r-z_1))/(4\pi r)\).
+Subtract \(kz_1/(4\pi r)-k/(4\pi)\). The remainder is of order
+\(r^2\), its gradient is \(O(r)\), and its Hessian is bounded for
+\(r>0\) near zero. This follows by differentiating the cubic sine
+remainder. The estimates persist after integration away from \(K\)
+and give the asserted one-sided regularity on the axis.
+
+\topic{What repeated values tell us.}
+Set \(f(0)=f(0+)\), allowing an atom at zero. The equalities
+\(b(t_jd)=m\) show that the secant slopes of \(f\) at \(t_j\) converge
+to \(-4\pi R'(0)/k\). By concavity this is its finite right derivative
+at zero. Taylor expansion of \(R\) at the same points gives
+\[
+   f(0)+t f'(0+)-f(t)=O(t^2)\qquad(t=t_j).
+\]
+For \(t>0\) the left side equals
+\[
+   \int_0^t(t-v)G(v)\,dv,\qquad
+   G(v)=-f''(v)=3\int_K\frac{(v+s)\rho^2}{r_v^5}\,d\mu(y)\ge0.
+\]
+This follows by integration from positive lower limits and passage
+to zero using \(f'(0+)<\infty\).
+
+\topic{A bound at the crossings themselves.}
+For \(t/4\le v\le t\), \(G(v)\) and \(G(t)\) are comparable, since
+both \(v+s\) and \(r_v\) are within a factor four of their endpoint
+values. In particular \(G(v)\ge G(t)/4\) in this range. Integrating first over \([t/4,t/2]\) bounds \(G(t)\).
+The weighted integral also bounds \(\int_0^{t/2}G\) by \(O(t)\).
+Thus \(\int_0^tG=O(t)\), so \(f'(0+)-f'(t)=O(t)\).
+
+\where{At the axial crossings \(t=t_j\) we now have
+\(G(t)=O(1)\) and \(\dx b(td)=O(t)\). A source directly on the
+axis contributes zero to \(G\). The wall geometry detects this missing term.}
+
+
+\newpage
+\pagehead{11}{A transverse tangent detects the missing term}
+
+In dimension three set
+\[
+     A(t)=\int_K\frac{t+s}{r_t^3}\,d\mu(y).
+\]
+We prove that \(A(t_j)\) is bounded. Assume to the contrary that
+\(A(t)\to\infty\) along a subsequence of the axial crossings.
+
+\topic{The real part.}
+The real kernel in \eqref{eq:potential} is
+\(-\cos(k(r-z_1))/(4\pi r)\).
+After subtracting \(-1/(4\pi r)\) it has bounded gradient and
+Hessian of order \(O(1/r)\) near zero. Hence
+\[
+    \dx a(td)=\frac{A(t)}{4\pi}+O(1),\qquad
+    \|D^2a(td)\|\le C\big(1+A(t)/t\big),
+\]
+since \(\int r_t^{-3}\,d\mu\le A(t)/t\).
+
+\topic{The imaginary part.}
+For every unit \(v\perp d\), page ten gives
+\begin{align*}
+ D^2_{vv}b(td)
+ &=\frac{k}{4\pi}\left(-A(t)
+         +3\int_K\frac{(t+s)(v\cdot y)^2}{r_t^5}\,d\mu(y)\right)+O(1)\\
+ &=-\frac{k}{4\pi}A(t)+O(1).
+\end{align*}
+Indeed \((v\cdot y)^2\le\rho^2\), so the integral with its factor
+three is bounded by \(G(t)\). These errors are uniform in the choice
+of the transverse direction.
+
+\topic{Use both parts of the boundary value.}
+The wall through \(td\) has a tangent plane of dimension two.
+Choose a unit vector \(v\) in that plane perpendicular to \(d\).
+Both \(a\) and \(b\) are constant along the wall, so their gradients
+are normal to it. As \(\dx a(td)\ne0\) along the late subsequence,
+\[
+    \nabla b(td)=\lambda\nabla a(td),\qquad
+    \lambda=\frac{\dx b(td)}{\dx a(td)}=O(t/A(t)).
+\]
+The function \(b-\lambda a\) is constant on the wall and has zero
+gradient at \(td\). Taylor expansion along a \(C^1\) wall curve
+\(td+\epsilon v+o(\epsilon)\) gives
+\(D^2_{vv}b(td)=\lambda D^2_{vv}a(td)=O(1)\).
+This contradicts the imaginary estimate, proving the bound.
+
+\where{There is no atom at zero, since it would contribute its mass
+divided by \(t^2\) to \(A(t)\). Fatou gives \(\int |y_1|/|y|^3\,d\mu<\infty\).
+Also \(\int \rho^2/|y|^3\,d\mu<\infty\) by \(f'(0+)<\infty\) and
+\(f'(t)=\int\rho^2/r_t^3\,d\mu\). Thus \(\int |y|^{-1}\,d\mu<\infty\)
+since \(s^2\le C s\). Since \(r_t\ge|y|\), this bounds
+\(|W(t_jd)|=|c_j|\) and excludes Case 1.}
+
+
+\newpage
+\pagehead{12}{The imaginary part gives the opposite bound}
+
+Only Case 2 remains. Consider \(I=\Im u\), with \(u=p(W-c)\) from page eight. We claim that on all outward rays it has one common
+quadratic expansion
+\[
+    I(te)=I_0+t\,\ell\cdot e+\tfrac12t^2 e^{\mathsf T} H e+o_e(t^2),
+         \qquad \operatorname{tr}H=-k^2 I_0 .
+\]
+This claim is only from the fluid side.
+
+\topic{Why a common Hessian exists.}
+In the integral for \(u\) the only singular term of \(I\) is
+\[
+       -\int_K\sin(ky_1)\,\Re\Phi(x-y)\,d\mu(y).
+\]
+For fixed \(e_1>0\) and \(t\ge0\) one has
+\(|te-y|\ge c_e(t+|y|)\) for all \(y\in K\). Indeed
+\(|te-y|\ge te_1\) and \(|y|\le t+|te-y|\). All derivatives through
+order two of the integrand, for \(0\le t\le1\) and \(y\ne0\), are
+therefore bounded by
+\[
+        C_e |y_1|(1+|y|^{-n}).
+\]
+This is integrable by page nine or eleven. The term with \(\Im\Phi\)
+is smooth. Dominated convergence gives the same limiting Cartesian
+derivatives on every ray, obtained by setting \(x=0\) inside the
+integral. Taylor's formula on the ray gives the expansion. Taking
+the trace in the kernel equation for \(y\ne0\) gives the stated trace,
+since \(\mu\) has no atom at zero.
+
+\topic{Determine the coefficients from the exits.}
+For each such \(e\), abbreviate \(r_j=r_j(e)\). The boundary value is
+\[
+     I(r_j e)=\delta_j\sin(k r_j e_1).
+\]
+First take the limit, then divide by \(r_j\) and take the limit.
+Since \(\delta_j\to0\), these operations give \(I_0=0\) and
+\(\ell\cdot e=0\) for every outward \(e\). The linear term is zero.
+Dividing by \(r_j^2\) gives \(e^{\mathsf T}H e\ge0\), since
+\(\delta_j>0\) eventually. By evenness and continuity the quadratic
+form is nonnegative everywhere. Its trace is zero, so \(H=0\).
+
+On the positive axis this says \(\delta_j\sin(kr_j)=o(r_j^2)\).
+Consequently
+\[
+    \color{rust}\Re u(r_jd)=\delta_j\cos(kr_j)=o(r_j),
+\]
+contrary to the fixed lower bound on page eight. This proves
+Theorem~\ref{t:main}.\hfill\(\square\)
+
+\where{The conclusion is finiteness for the whole complex line of data
+in two and three dimensions. It leaves open how many different amplitudes a given
+line admits. The direction and the wavenumber were fixed throughout.}
+\end{document}

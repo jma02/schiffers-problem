@@ -2,6 +2,8 @@
 
 [Project overview](../README.md) · [Counterexample](../counterexample/README.md) · [Finite-list proof](../finite-list/README.md) · [Detailed results index](results-index.md)
 
+**One missing calibration factor.** The [projective finiteness proof and review](unconditional-round/362-projective-finiteness.md) treat dimensions two and three and distinguish recent connected and disconnected counterexamples.
+
 **Current one-wave result.** The [proof audit](unconditional-round/343-one-wave.md) describes a proposed exact sound-soft counterexample with several material components and an exact list attaining the chamber bound. Start with the [walkthrough](../counterexample/one_wave_walkthrough.pdf). The case of one connected body and the question of several directions fixed in advance remain open here.
 
 The data are the *complex*

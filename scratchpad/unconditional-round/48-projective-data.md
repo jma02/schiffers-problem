@@ -1,5 +1,7 @@
 # Finiteness for a column known up to one complex gain
 
+**Update.** The [later proof in dimensions two and three](362-projective-finiteness.md) excludes the infinite family considered here for both positive and zero capacity.
+
 Fix a wavenumber \(k>0\), a direction \(d\), and an attained nonzero sound-soft column \(F\) in dimension \(n\ge2\). Take the usual far coefficient of \(r^{-(n-1)/2}e^{ikr}\) and the incident plane \(p=e^{ikd\cdot x}\). The projective list consists of all bounded nonempty solids with one-sided \(C^2\) walls and connected exterior whose column is \(sF\) for some complex \(s\). Disconnected solids are allowed.
 
 * For every \(v>0\) there are **only finitely many** candidates of volume at least \(v\). In particular there are only finitely many candidates containing any one prescribed positive-volume set.

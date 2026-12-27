@@ -1,5 +1,7 @@
 # Forward measurements and a possible infinite list with unknown calibration
 
+**Update.** The [supporting-plane argument](362-projective-finiteness.md) now rules out the remaining positive-capacity case and also handles dimension three.
+
 Fix a nonempty smooth sound-soft candidate, a positive wavenumber and one traveling incident plane with direction \(d\). Suppose its complex far-field pattern is specified up to one nonzero complex factor. An infinite projective list would have to converge to a compact zero-volume common core \(K\), and its normalized data would be the Fourier transform of a probability \(\mu\) on that core at the differences of incident and outgoing wavevectors. Each candidate contains \(K\) in its interior. Indeed if the core met its wall, the component through the contact point would be contained in each candidate at another gain by strict component nesting. Passing to a sequence of distinct gains would put the whole positive-volume component in \(K\). [Core and probability representation](48-projective-data.md)
 
 ## A planar accumulation core must have positive capacity

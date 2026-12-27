@@ -1,5 +1,7 @@
 # Ten approaches to uniqueness from one prescribed plane wave
 
+**Unknown complex gain.** The [projective finite-list argument](362-projective-finiteness.md) rules out the limiting core from [the earlier gain reduction](48-projective-data.md) in dimensions two and three. The [unknown second wave](361-unlabelled-waves.md) allows the competing incident directions themselves to differ.
+
 **Second measurement.** The [separation theorem and verification record](359-second-direction.md) show that every distinct second direction resolves the constructed exact lists. The [illustrated explanation](../../counterexample/one_wave_separation.tex) includes the classification for arbitrary compact rivals.
 
 **Exact lists.** The [current proof and verification ledger](358-exact-fibers.md) gives exactly $2^q$ matches for each positive rank at a prescribed planar incidence. It also classifies compact competitors. The [six-page walkthrough](../../counterexample/one_wave_sharpness.tex) explains the upper and lower bounds.

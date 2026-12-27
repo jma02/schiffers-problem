@@ -20,6 +20,12 @@ Inclusion-minimal means no candidate is a proper subset of $H$. Other candidates
 
 **Example.** Three candidates require two disjoint bounded chambers in the field of **one** candidate. Pairwise comparisons alone could count overlapping regions in different fields. The point of the proof is to make the chambers coexist.
 
+## When the first recording loses a complex factor
+
+The [twelve-page proof](projective_column.tex) treats dimensions two and three. Fix the wavenumber and direction. Even if the receiver records only the ratios of all complex values to one nonzero value, finitely many obstacles remain. The paper proves that there are only finitely many possible overall multipliers. At each one the calibrated theorem above applies. The total number can be arbitrarily large.
+
+Pages two through eight give the geometry, energy argument and lower bound. For the kernel estimate read page nine in the plane or pages ten and eleven in space. Both proofs finish on page twelve. The [audit](../scratchpad/unconditional-round/362-projective-finiteness.md) distinguishes this result from intensity-only data, the calibrated theorem and the connected-material question.
+
 ## When the second source is uncalibrated
 
 Keep the first wave calibrated and allow any known positive second wavenumber. The [seven-page argument](unlabelled_waves.tex) proves that two distinct planar $C^2$ obstacles have only finitely many **pairs** of incident directions at which their patterns agree up to a complex multiplier. The second recording therefore determines the obstacle, direction and nonzero complex amplitude off finitely many true directions. This holds even if the rival bearing is allowed to vary freely.

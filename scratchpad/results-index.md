@@ -11,6 +11,8 @@ obstacle from its far-field patterns?
 - [Research notes and reproduction instructions](README.md)
 - [Research protocol for one-wave uniqueness](../RESEARCH_PROTOCOL.md) · [Current proof audit and ledger](unconditional-round/343-one-wave.md)
 
+- [One wave up to a single complex factor, in dimensions two and three](unconditional-round/362-projective-finiteness.md) · [Proof](../finite-list/projective_column.tex)
+
 - [A second wave with unknown direction and complex amplitude](unconditional-round/361-unlabelled-waves.md) · [Proof](../finite-list/unlabelled_waves.tex) · [Planar inverse theorem in Lean](../verification/lean/WaveUnlabelledGreen.lean)
 
 ## A proposed counterexample for one prescribed wave
