@@ -1,6 +1,7 @@
 import OneWavePhysicalVariation
 import OneWaveSitePassage
 import OneWaveCompactExterior
+import OneWaveSmallGaps
 
 /-!
 # Installing the single-disk refit
@@ -26,6 +27,7 @@ def ExactCube (q : ℕ) (p : Wave ℂ) : Prop :=
       ∀ x ∈ frontier (closure (U t)), AnalyticWall (closure (U t)) x) ∧
     Wave.Exhausted p U u ∧ Wave.boundedChambers (closure (U univ)) u = ∅ ∧
     p.openList = range U ∧ p.openList.ncard = 2^q ∧
+    SmallGaps p.k U ∧
     ∀ J v, IsCompact J → IsPreconnected Jᶜ → p.Solves J v →
       ∃ t, interior J = U t ∧ v = (closure (U t))ᶜ.indicator u
 
@@ -47,7 +49,7 @@ structure Installed (D : ArraySetup q h L a) (y : ℂ) (r₀ r : ℝ) (v : ℂ �
 
 variable (D)
 
-theorem wall_installation {b : Disk} {S : Configuration D.B} (hq : 0 < q)
+theorem wall_installation {b : Disk} {S : Configuration D.B} (hq : 0 < q) (low : r < 4)
     (added : S.val = insert b D.A.config.val) (small : b.radius < 1)
     {c : Inputs q} {p : LocalInputs q L} {w : ℂ → ℂ}
     (d : InstallData (h:=h) a D.s S c p w)
@@ -95,9 +97,12 @@ theorem wall_installation {b : Disk} {S : Configuration D.B} (hq : 0 < q)
     have list : (Scale.wave (experiment a G) k hk).openList = range V :=
       Subset.antisymm (fun E hE => exhaust.1 E hE (top.2 hE))
         (range_subset_iff.mpr fun t => ⟨(fields t).1,u,(fields t).2.1⟩)
-    refine ⟨G,V,u,fields,exhaust,clean,list,?_,?_⟩
+    refine ⟨G,V,u,fields,exhaust,clean,list,?_,?_,?_⟩
     · rw [list,← image_univ,ncard_image_of_injective _ V.injective,
         ← powerset_univ,ncard_powerset,ncard_univ,Nat.card_fin]
+    · change SmallGaps (k * 1) V
+      rw [mul_one]
+      exact d.smallGaps upper low k hk V mat'
     intro J v hJ conn sol
     exact compact J v hJ conn sol ((fields univ).2.1.exterior_agreement_compact
       (by simp) (fields univ).1 clean hJ sol)
@@ -116,7 +121,8 @@ theorem RefitAt.unfold_total (j : D.RefitAt m C y) (t : ℝ) :
 
 /-- On the selected branch both sets of disk equations and the site
 equations are solved by one field. -/
-theorem RefitAt.installed (j : D.RefitAt m C y) (hq : 0 < q) (hy : D.Clearance y)
+theorem RefitAt.installed (j : D.RefitAt m C y) (hq : 0 < q) (low : r < 4)
+    (hy : D.Clearance y)
     (access : ∀ᶠ z in 𝓝 0, ∀ i,
         Nonempty (SitePassage h L r₀ r δ (C z i) (D.localInput (C z) z i))) :
     ∀ᶠ t in 𝓝[>] 0, ∃ F T, D.Installed y r₀ r (j.totalField t) F T := by
@@ -175,7 +181,7 @@ theorem RefitAt.installed (j : D.RefitAt m C y) (hq : 0 < q) (hy : D.Clearance y
   let inst : InstallData (h:=h) a D.s S c p (g + fresh) :=
     ⟨D.hh,D.small,D.inside,D.sep,fun i => (w i).walls,emit,chart,wall⟩
   rw [j.unfold_total]
-  exact D.wall_installation hq added small inst (fun i => (w i).inner) (fun i => (w i).outer)
+  exact D.wall_installation hq low added small inst (fun i => (w i).inner) (fun i => (w i).outer)
 
 end ArraySetup
 end OneWave.Many

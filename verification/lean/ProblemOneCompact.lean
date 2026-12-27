@@ -50,7 +50,7 @@ theorem problem_one_compact (k : ℝ) (hk : 0 < k) (d : ℂ) (hd : ‖d‖ = 1)
       p.ClassifiesCompact U u ∧
       ∀ J, J ∈ p.compactList ↔ IsCompact J ∧ IsPreconnected Jᶜ ∧
         ∃! t, closure (U t) ⊆ J ∧ ∀ x ∈ J \ closure (U t), u x = 0 := by
-  obtain ⟨F,u,U,fields,nz,_,list,count,_,compact,_⟩ :=
+  obtain ⟨F,u,U,fields,nz,_,list,count,_,_,compact,_⟩ :=
     problem_one_exact_of_angle k hk d hd q (fun θ => OneWave.Many.exact_all_scales q hq θ k hk)
   let p : Wave ℂ := ⟨k,hk,d,hd,F⟩
   have h : p.ClassifiesCompact U u := compact

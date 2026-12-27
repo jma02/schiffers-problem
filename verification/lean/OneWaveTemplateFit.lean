@@ -66,7 +66,7 @@ theorem branch_from_template (q : ℕ) {ε : ℝ} (he : 0 < ε) (T : RadialTempl
   have analytic : AnalyticOnNhd ℝ (profile (realH 1) T.β) (Ioi 0) :=
     fun t ht => profile_analytic (real_analytic 1 ht) T.β
   refine localBranch_of_radial q θ T.β T.h_pos T.h_le_one (T.h_lt_a.trans T.a_lt_b)
-    T.b_lt_L he analytic T.nonzero_L f hf ?_ ?_ ?_ ?_
+    T.b_lt_L T.b_lt_four he analytic T.nonzero_L f hf ?_ ?_ ?_ ?_
   · intro r₀ low r high
     exact wall_bounds (K:=D.K ∘ Q) (f:=f) outer walls low.2 high.1
   · intro x hx hxL

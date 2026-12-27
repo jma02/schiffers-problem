@@ -40,6 +40,7 @@ structure LocalBranch (q : ℕ) (a δ : ℝ) where
   lower : h < r₀
   gap : r₀ < r
   upper : r < L
+  r_lt_four : r < 4
   p : Regular L
   replicable : ArraySetup.Replicable q a p
   f : Regular L → Coefficients

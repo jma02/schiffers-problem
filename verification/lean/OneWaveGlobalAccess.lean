@@ -51,7 +51,7 @@ theorem Prepared.domain (data : D.Prepared C r₀ r ε) (hr : h < r) (sl : r < L
 
 /-- Every sufficiently small positive disk on this branch supplies
 a classical experiment with the required exterior and area bounds. -/
-theorem RefitAt.stage (j : D.RefitAt m C y) (hq : 0 < q)
+theorem RefitAt.stage (j : D.RefitAt m C y) (hq : 0 < q) (low : r < 4)
     (hy : D.Clearance y) (he : 0 < ε)
     (budget : ε ≤ rayleighVolume (volume : Measure ℂ) 1)
     (data : D.Prepared C r₀ r ε) (fluid : D.FluidDomain r (D.initial C) K Ω)
@@ -71,7 +71,7 @@ theorem RefitAt.stage (j : D.RefitAt m C y) (hq : 0 < q)
   let good (t : ℝ) (v : (ℂ → ℂ) × Set ℂ) := D.Installed y r₀ r (j.totalField t) v.1 v.2
   let selected (t : ℝ) := Classical.epsilon (good t)
   have chosen : ∀ᶠ t in 𝓝[>] 0, good t (selected t) := by
-    filter_upwards [j.installed hq hy data] with t ht
+    filter_upwards [j.installed hq low hy data] with t ht
     obtain ⟨F,T,h⟩ := ht
     exact Classical.epsilon_spec ⟨(F,T),h⟩
   have ext := far.exterior_of_uniform (T := fun t => (selected t).2)
@@ -87,7 +87,7 @@ theorem RefitAt.stage (j : D.RefitAt m C y) (hq : 0 < q)
 
 /-- The only location choice is made after the old field and its finite
 network of paths have been fixed. -/
-theorem Prepared.allScales (data : D.Prepared C r₀ r ε) (hq : 0 < q)
+theorem Prepared.allScales (data : D.Prepared C r₀ r ε) (hq : 0 < q) (low : r < 4)
     (hr : h < r) (sl : r < L) (hc : ContDiffAt ℝ 1 C 0) (he : 0 < ε)
     (budget : ε ≤ rayleighVolume (volume : Measure ℂ) 1) : AllScales q a := by
   obtain ⟨K,Ω,fluid,area⟩ := data.domain hr sl
@@ -113,7 +113,7 @@ theorem Prepared.allScales (data : D.Prepared C r₀ r ε) (hq : 0 < q)
     have clear : D.Clearance y := ⟨remote,central,reports⟩
     obtain ⟨M,m⟩ := single_of_series all_series_radiate
     obtain ⟨j⟩ := D.physical_variation m (hr.trans sl).le hc clear
-    exact j.stage hq clear he budget data fluid area far A guards apart
+    exact j.stage hq low clear he budget data fluid area far A guards apart
       (avoid.trans inter_subset_right) (anchor y apart)
 
 end ArraySetup
@@ -123,6 +123,6 @@ theorem LocalBranch.allScales {q : ℕ} {a ε : ℝ} (hq : 0 < q) (he : 0 < ε)
     (b : LocalBranch q a (ε / (q+1))) : AllScales q a := by
   obtain ⟨D,C,hc,data⟩ := b.install
   exact ArraySetup.Prepared.allScales (D:=D) (C:=C) (ε:=ε)
-    (r₀:=b.r₀) (r:=b.r) data hq (b.lower.trans b.gap) b.upper hc he budget
+    (r₀:=b.r₀) (r:=b.r) data hq b.r_lt_four (b.lower.trans b.gap) b.upper hc he budget
 
 end OneWave.Many

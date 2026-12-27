@@ -1,5 +1,6 @@
 import OneWaveSite
 import OneWaveThirdTrace
+import OneWaveRootFour
 import OneWaveAngularEmission
 import OneWaveEmission
 
@@ -23,6 +24,7 @@ structure RadialTemplate (θ : ℝ) where
   h_lt_a : h < a
   a_lt_b : a < b
   b_lt_L : b < L
+  b_lt_four : b < 4
   h_le_one : h ≤ 1
   control_radius : h = (annulus (h_pos.trans h_lt_a) a_lt_b).inner
   reporting_radius : diskRadius (h_pos.trans h_lt_a) a_lt_b < L
@@ -62,9 +64,15 @@ theorem radial_template_with_bounds (emit : ∀ h, 0 < h → h ≤ 1 → Emitter
     (θ η M : ℝ) (hη : 0 < η) : ∃ T : RadialTemplate θ, T.a < η ∧ M < T.L := by
   have tiny : ∀ᶠ a : ℝ in 𝓝[>] 0, a < min (1/2) η :=
     (eventually_lt_nhds (lt_min (by norm_num) hη)).filter_mono nhdsWithin_le_nhds
-  obtain ⟨a,⟨root,third⟩,ha₁⟩ :=
-    ((roots_consecutive_separated.and eventually_all_third_traces).and tiny).exists
+  obtain ⟨a,⟨root,third⟩,ha₁,hfour⟩ :=
+    ((roots_consecutive_separated.and eventually_all_third_traces).and (tiny.and eventually_profile_four_neg)).exists
   obtain ⟨ha,_,_,hβ,hZa,hda,hneg,b,hb,_,hab,hZb,hdb,hpos,sep⟩ := root
+  have hb₄ : b < 4 := by
+    rcases lt_trichotomy b 4 with lt | eq | gt
+    · exact lt
+    · exact False.elim (hfour.ne (eq ▸ hZb))
+    · have ha₄ : a < 4 := (lt_min_iff.mp ha₁).1.trans (by norm_num)
+      exact False.elim (hfour.not_gt (hpos 4 ⟨ha₄,gt⟩))
   obtain ⟨_,b',_,hab',hZb',hpos',read⟩ := third
   have same : b' = b := le_antisymm
     (le_of_not_gt fun lt => (hpos' b ⟨hab,lt⟩).ne' hZb)
@@ -88,6 +96,7 @@ theorem radial_template_with_bounds (emit : ∀ h, 0 < h → h ≤ 1 → Emitter
     h_lt_a := hha
     a_lt_b := hab
     b_lt_L := hbL
+    b_lt_four := hb₄
     h_le_one := h₁
     control_radius := rfl
     reporting_radius := (le_max_left _ _).trans_lt hL

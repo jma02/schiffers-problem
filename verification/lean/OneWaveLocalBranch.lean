@@ -58,7 +58,7 @@ private theorem simultaneous_rays {h b R L a : ℝ} {Z : ℝ → ℝ} {p : Regul
 quadrature at every exterior zero yields replicable local access data at any
 prescribed area tolerance. -/
 theorem localBranch_of_radial (q : ℕ) (a β : ℝ) {h b L ε : ℝ} {Z : ℝ → ℝ}
-    (hh : 0 < h) (small : h ≤ 1) (hb : h < b) (hL : b < L) (hε : 0 < ε)
+    (hh : 0 < h) (small : h ≤ 1) (hb : h < b) (hL : b < L) (hb₄ : b < 4) (hε : 0 < ε)
     (hZ : AnalyticOnNhd ℝ Z (Ioi 0)) (zL : Z L ≠ 0) (f : Regular L → Coefficients) :
     let p := Reference.target (plane L 0) β a
     ContDiffAt ℝ 1 f p →
@@ -72,7 +72,10 @@ theorem localBranch_of_radial (q : ℕ) (a β : ℝ) {h b L ε : ℝ} {Z : ℝ �
     Nonempty (LocalBranch q a ε) := by
   intro p smooth walls normRef base quadrature
   let E := all_series_radiate.central h hh small
-  obtain ⟨r₀,hr₀,r,hr,R,hR,_,area⟩ := analytic_radial_area_passage hh hb hL hε hZ zL
+  obtain ⟨r₀,hr₀,r',hr',R,hR',_,area⟩ := analytic_radial_area_passage hh hb hL hε hZ zL
+  obtain ⟨r,hbr,rb⟩ := exists_between (lt_min hr'.1 hb₄)
+  have hr : r ∈ Ioo b L := ⟨hbr,(rb.trans_le (min_le_left _ _)).trans hr'.2⟩
+  have hR : R ∈ Ioo r L := ⟨(rb.trans_le (min_le_left _ _)).trans hR'.1,hR'.2⟩
   have hpos := ((hh.trans hb).trans hr.1).trans hR.1
   obtain ⟨U,hU,rays⟩ := simultaneous_rays hh hb (hr.1.trans hR.1) hR.2 E hZ zL smooth base quadrature
   obtain ⟨η,hη,passage⟩ := area U hU
@@ -86,7 +89,7 @@ theorem localBranch_of_radial (q : ℕ) (a β : ℝ) {h b L ε : ℝ} {Z : ℝ �
   have ordinary := (walls r₀ hr₀ r hr).and close
   obtain ⟨t,ray,access,diff⟩ := (rays.and (Filter.Eventually.and (path ordinary.eventually_nhds)
     (path (smooth.eventually (by decide))))).exists
-  refine ⟨⟨h,L,r₀,r,hh,small,hr₀.1,hr₀.2.trans hr.1,hr.2,p+t • d,
+  refine ⟨⟨h,L,r₀,r,hh,small,hr₀.1,hr₀.2.trans hr.1,hr.2,rb.trans_le (min_le_right _ _),p+t • d,
     third_target_replicable q a β t ((hh.trans hb).trans hL),f,diff,?_⟩⟩
   filter_upwards [ray,access] with v lines hdata
   obtain ⟨⟨w,inner,outer⟩,approx⟩ := hdata
