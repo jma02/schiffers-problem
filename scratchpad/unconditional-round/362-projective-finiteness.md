@@ -44,6 +44,18 @@ The calibrated theorem gives finiteness at each exact gain. A union over infinit
 - Zero volume by itself does not imply zero capacity. An earlier approach needed a smooth patch, an isolated component or an open interval of prime ends on a conformal chart. An accessible point need not provide the required interval. The present argument uses supporting rays on the fluid side and avoids those hypotheses.
 - The TeX source compiled twice with no unresolved references or layout warnings. Pages were inspected at the intended paper size. The analytic argument still relies on standard exterior Dirichlet theory, Rellich and continuation, trace and Sobolev compactness, Faber–Krahn, and the elementary outgoing kernels.
 
+### Lean coverage
+
+- [GainCalibration](../../verification/lean/GainCalibration.lean) proves that each candidate matching the ratios has exactly one compatible multiplier. [GainMeasurement](../../verification/lean/GainMeasurement.lean) applies the calibrated finite-list theorem to the actual far-field map. For nonzero data, finiteness of the possible obstacles is equivalent to finiteness of the possible multipliers.
+- Given the flux equation, [GainFlux](../../verification/lean/GainFlux.lean) proves the normalization identity and the bounds for known phase or known magnitude.
+- [GainDeficit](../../verification/lean/GainDeficit.lean) compares the three-dimensional curvature kernels for $t/4\le v\le t$, also after integration. Under integrability, positivity, those comparisons and a weighted deficit at most $Ct^2$, it gives $G(t)\le32C$ and $\int_0^t G\le16386Ct$.
+- [GainWall](../../verification/lean/GainWall.lean) derives the tangential Hessian identity along a differentiable curve with continuous velocity at the crossing, given proportional first differentials and locally constant restrictions. [GainTangent](../../verification/lean/GainTangent.lean) derives the uniform moment bound from the identity and four derivative estimates.
+- [GainRays](../../verification/lean/GainRays.lean) derives the contradiction from shrinking positive exits, the wall values and offset signs, the common outward expansion, the trace identity and the axial lower bound.
+
+Lean 4.24.0 built all seven modules. A separate clean rebuild of those seven against the existing dependencies passed kernel replay for 43 declarations. The axiom audit found only `propext`, `Classical.choice` and `Quot.sound`.
+
+These are separate implications. In particular, deriving a limiting source from a hypothetical infinite family, obtaining the derivative and moment estimates from its potential, and proving the common expansion and axial lower bound still require the paper argument.
+
 ## Relation to recent preprints
 
 [Peijie Yin, Theorems 1 and 3](https://arxiv.org/pdf/2612.35174) gives a planar counterexample and finite preimages for calibrated measurements in a real-analytic obstacle class. [Chengyu Wu and Jiaqing Yang](https://arxiv.org/abs/2612.38266) give counterexamples with disjoint analytic components in dimensions two and three. [Huaian Diao, Hongyu Liu and Longyue Tao, Theorem 1.4 and Remark 1.3](https://arxiv.org/pdf/2612.39303#page=4) give connected examples with reentrant corners in all dimensions at least two. The last examples fall outside the one-sided $C^1$ hypothesis.

@@ -16,6 +16,12 @@
 
 [WaveMeasurement.lean](WaveMeasurement.lean) defines the map. Its domain at each incidence consists of the solids admitting a classical solution with the [uniform inverse-radius error](WaveExpansion.lean). The output is a function on the unit sphere. `Incidence.farField_eq` shows that any solution gives exactly that output. For the second measurement, injectivity is asserted on those members of the first list which admit a solution for that measurement. Existence is proved for both members of the constructed pair. General forward existence for arbitrary solids is a separate question in Lean.
 
+### One wave with unknown amplitude and phase
+
+One nonzero complex number multiplies every receiver value. [GainCalibration](GainCalibration.lean) proves that matching all ratios to a nonzero receiver determines the required multiplier for each candidate. [Schiffer.Incidence.ratios_finite_iff](GainMeasurement.lean) uses the calibrated finite-list theorem to reduce finiteness for the ratios to finiteness of the possible multipliers. [GainFlux](GainFlux.lean) gives the one- and two-point bounds when the phase or magnitude is known, given the flux equation.
+
+The [paper](../../finite-list/projective_column.tex) treats the case in which both are unknown in dimensions two and three. Lean verifies [kernel and deficit bounds](GainDeficit.lean), [the identity along a wall](GainWall.lean), [the crossing estimate](GainTangent.lean) and [the contradiction along outward rays](GainRays.lean) under their stated hypotheses. The [verification record](../../scratchpad/unconditional-round/362-projective-finiteness.md) describes the analytic steps still required for a complete Lean proof.
+
 ### Unknown second direction
 
 [Schiffer.problem_one_unknown_source](ProblemOneSource.lean) identifies the second direction and complex scale from a full recording for the exact lists. [Schiffer.problem_one_sensors](ProblemOneSensors.lean) gives a sharp three-reading stability estimate at unit amplitude. It assumes [AngularData](OneWaveSensorData.lean) for every listed solid. That hypothesis supplies forward fields on each fixed boundary as the angle varies, the response to the differentiated plane, and regularity of the angular traces. The inference of pairwise independent tangents and the lower estimate are proved. [Two readings cannot achieve that estimate](ReceiverTorus.lean) for any pair of closed smooth response curves with a shared value.

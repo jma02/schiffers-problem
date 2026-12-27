@@ -427,4 +427,11 @@ roots = [
   "ProjectivePotential",
   "ProjectiveRunge",
   "WaveUnlabelledGreen",
+  "GainCalibration",
+  "GainDeficit",
+  "GainFlux",
+  "GainMeasurement",
+  "GainRays",
+  "GainTangent",
+  "GainWall",
 ]
